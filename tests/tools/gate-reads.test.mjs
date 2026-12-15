@@ -15,6 +15,16 @@
 // is called. The shape of a check is taken only where `run` stands alone: with a dot, a question mark or a bracket
 // before it (`ctx.run(context, line)`, `other.run(ctx) {`) it is a call that names no command, and a fault (the lead's
 // ruling GC-37 point 1; the reader's finding). Any other `run` that is handed ctx first is such a call too.
+// What stands before `run` is read with its comments of both kinds taken out, so that a comment between the dot and
+// `run` hides no call (`ctx. /* note */ run(context, line)`; the lead's rulings GC-40 point 3, GC-41 and GC-42 point 1;
+// the reader's finding). It is read two ways, plainly and with quotes in mind, and the shape is a check's only where
+// neither reading ends in a dot, a question mark or a bracket. Each reading is asked from two starts: from the top of
+// the file, as ruled, and from the row `run` stands in, taking one row more above it only while it must
+// (`lastFromNear`). The second start is added because the first is fooled from far above: a comment mark in quotes or
+// a quote mark in a pattern fools a reading from the top for hundreds of rows below it (measured on
+// tools/lib/gate-core.mjs). A start only adds faults; it takes none away. `codeOf` is as it was.
+// THE NUMBERS ARE HELD (GC-40 point 3 (ii), GC-41 point 8): the calls of the runner, the checks' own functions and the
+// rows of NO_CALL of each library are held by their number (HELD). A number moves by a ruling of the lead alone.
 // Faults of their own, since such a call cannot be read here: `run` taken out of ctx or context in braces; any square
 // bracket that opens right after `ctx` or `context`; and `run` written whole in quotes in square brackets after a name
 // or a closing bracket (`other['run']`).
@@ -26,7 +36,28 @@
 //   On a receiver by another name, `run` handed on and called by another name, or called through `call` (`const go = c.run;`,
 //     `c.run.call(c, ...)`). On ctx and context themselves both are the fault "hands ctx.run on".
 //   A row of code that opens with a comment mark (`/* note */ ctx.run(...)`, or a row that opens with `*`): `codeOf`
-//     empties the whole row. A comment at the end of a row hides nothing. Today no row of the three libraries opens so.
+//     empties the whole row. Today no row of the three libraries opens so. A comment after code on a row is not
+//     emptied: a `run(` written in it is read as a call and judged, a false alarm at worst. (These words once said
+//     "a comment at the end of a row hides nothing", which was too wide: until the mend of GC-40 a comment between
+//     the dot and `run` hid a call.)
+//   The readings of what stands before `run` can be fooled all at once, and such a row reads as a check, with no
+//     fault. Two shapes are known, both held below as made rows:
+//     (1) all on the hidden call's own row: a pattern that holds one quote mark and, after it, quoted words that hold a
+//     comment mark, before the call that hides behind a comment
+//     (`const p = /'/, u = 'a/*', a = ctx. /* note */ run(context, line);`). The plain reading takes the quoted mark
+//     for a comment's opening, the other takes the pattern's quote for the opening of quoted words, from either start.
+//     (2) a hidden call whose comment runs over a row end and holds a comment's opening mark in its last row, after
+//     letters (`ctx. /* a` and then `b /* c */ run(context, line);`), where the readings from the top are fooled as
+//     well by what stands above: quoted words that hold a comment mark, for the plain one, and a pattern that holds a
+//     quote mark, for the other. The start at the near row cannot know that its row begins inside a comment.
+//     Neither passes unseen: the checks of the library then count one more than HELD holds.
+//   Two false alarms of the start at the near row, both on the safe side, held below as made rows. A check's own
+//     function reads as a call that names no command (a) after a pattern that holds one quote mark and a comment
+//     between marks, all on its row (`match: /don't/, /* kit */ run(ctx) {`), and (b) after a comment over rows that
+//     opens on a row of its own and whose last row opens with no star: `codeOf` empties the row it opens on, and a
+//     comment's end with no opening reads as a dot, since a call can hide so (`ctx.` at a row's end, the comment, `run`).
+//     Today no check of the three libraries is written so; a comment to the row's end, or a star at the head of each
+//     row of the comment, reads as a check.
 //   A value after a word that reads: it may carry an option that writes (`['diff', option]`, or --output written as a
 //     template). Only a word in plain letters that begins --output is judged.
 //   ffprobe told to write by a word other than -o: `-report` writes a log file into the folder it runs in (measured
@@ -59,6 +90,55 @@ const DOOR = '    if (NOT_RUN.reads.includes(cmd)) return ctx.run(cmd, args);';
 const CHECK = /^(?:ctx\) \{|context, line\))/;
 /** What may not stand before `run`, spaces and row ends passed over, for the shape of a check to be taken: a dot, a question mark, a bracket round or square. */
 const NO_CHECK_AFTER = /[.?()[\]]$/;
+/** A text with its comments of both kinds taken out, read plainly: two slashes to the row's end, and a slash and a star to the next star and slash. */
+const plainOf = (text) => text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');
+/** The same with quotes in mind: a comment mark inside quotes is no comment. Quotes of the two plain kinds end with their row; a pattern is not known as one. */
+function quotedOf(text) {
+  let out = ''; let quote = null;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text[i]; const two = text.slice(i, i + 2);
+    if (quote) {
+      out += c;
+      if (c === '\\') { i += 1; out += text[i] ?? ''; } else if (c === quote || (c === '\n' && quote !== '`')) quote = null;
+    } else if (two === '//') {
+      const end = text.indexOf('\n', i); if (end < 0) break; i = end - 1;
+    } else if (two === '/*') {
+      const end = text.indexOf('*/', i + 2); if (end < 0) { out += text.slice(i); break; } i = end + 1;
+    } else { if (c === '\'' || c === '"' || c === '`') quote = c; out += c; }
+  }
+  return out;
+}
+/** The last letter before `run` by one reading of the comments, the whole text before it read from its top. */
+const lastFromTop = (before, read) => read(before).trimEnd().slice(-1);
+/**
+ * The same, read from the nearest row upward: the row `run` stands in, and one row more above it for as long as the
+ * reading leaves nothing, or leaves the end of a comment whose opening stands higher up. Nothing far above in the file
+ * fools this start; a row that begins inside a comment and holds a comment's opening mark does. A comment's end with
+ * no opening up to the top reads as a dot.
+ */
+function lastFromNear(before, read) {
+  const rows = before.split('\n');
+  for (let from = rows.length - 1; from >= 0; from -= 1) {
+    const got = read(rows.slice(from).join('\n')).trimEnd();
+    if (got !== '' && !got.endsWith('*/')) return got.slice(-1);
+    if (from === 0 && got !== '') return '.';
+  }
+  return '';
+}
+/** The four ways the text before `run` is read: each of the two readings of its comments, from each of the two starts. The near start stands first, being the short one. */
+const WAYS = [lastFromNear, lastFromTop].flatMap((from) => [plainOf, quotedOf].map((read) => (before) => from(before, read)));
+/** Whether `run` stands alone after this text: by none of the four ways is a mark of NO_CHECK_AFTER the last thing before it. */
+const standsAlone = (before) => WAYS.every((last) => !NO_CHECK_AFTER.test(last(before)));
+/**
+ * The calls of the runner, the checks' own functions and the rows of NO_CALL of each library, held by their number (the
+ * lead's ruling GC-40 point 3 (ii); the numbers are those of GC-41 point 8). A number moves by a ruling of the lead,
+ * named in the commit that changes it.
+ */
+const HELD = {
+  'tools/lib/gate-core.mjs': { calls: 17, checks: 26, letters: 0 },
+  'tools/lib/gate-later.mjs': { calls: 4, checks: 0, letters: 0 },
+  'tools/lib/gate-seven.mjs': { calls: 6, checks: 0, letters: 1 },
+};
 /** The rows of each library where `run` and a bracket stand as letters of a pattern and nothing is called, letter for letter. */
 const NO_CALL = { 'tools/lib/gate-seven.mjs': ['    for (const m of words.matchAll(/\\bnpm (?:run ([a-z][\\w:-]*)|(test|ci)\\b)/g)) {'] };
 /** The gate's command, from which the last case walks the imports. */
@@ -115,7 +195,7 @@ function callsOf(source, noCalls = []) {
   for (const m of code.matchAll(/\brun\b\s*(?:\?\.)?\s*\(/g)) {
     const row = code.slice(0, m.index).split('\n').length;
     const rest = code.slice(m.index + m[0].length);
-    if (CHECK.test(rest) && !NO_CHECK_AFTER.test(code.slice(0, m.index).trimEnd())) { checks.push({ row }); continue; }
+    if (CHECK.test(rest) && standsAlone(code.slice(0, m.index))) { checks.push({ row }); continue; }
     if (noCalls.includes(rows[row - 1])) { letters.push({ row, text: rows[row - 1] }); continue; }
     const named = /^\s*'([^'\\]+)'\s*,\s*/.exec(rest);
     const list = named && rest[named[0].length] === '[' ? listAt(rest, named[0].length) : null;
@@ -278,6 +358,160 @@ describe('the commands the gate\'s lines ask for through the door of --no-machin
     // The door's row taken out of its place, or written another way, is named.
     const [core] = sources;
     expect(faultsOf(core.source.replace(DOOR, '    return ctx.run(cmd, args);'), core.name)).toEqual([expect.stringMatching(/: a call that does not name its command and its list in plain letters$/)]);
+  });
+});
+
+// The mend of the reader's finding (the lead's rulings GC-40 point 3, GC-41 points 1 to 3 and GC-42 points 1 and 2).
+// Before it the text before `run` was read as it stands, so a comment between the dot and `run` put a letter that is no
+// mark last, and the hidden call read as a check's own function: one check, no call, no fault.
+describe('a call hidden behind a comment, and the numbers of each library', () => {
+  /** How a made text reads: its checks, its calls, and its faults. */
+  const reading = (text) => { const got = callsOf(text); return { checks: got.checks.length, calls: got.calls.length, faults: faultsOf(text, 'x') }; };
+  const readings = (rows) => Object.fromEntries(Object.entries(rows).map(([what, text]) => [what, reading(text)]));
+  /** A call that names no command, found at a row: what each hidden call must read as. */
+  const noCommandAt = (row) => ({ checks: 0, calls: 1, faults: [`x, row ${row}: a call that does not name its command and its list in plain letters`] });
+  const check = { checks: 1, calls: 0, faults: [] };
+  /** The made rows that fool every reading at once: the limit said in the head's words, shapes (1) and (2). */
+  const FOOLS_BOTH = "const p = /'/, u = 'a/*', a = ctx. /* note */ run(context, line);";
+  const FOOLS_BOTH_OVER_ROWS = "const u = 'a/*';\nconst p = /'/; const a = ctx. /* a\n  b /* c */ run(context, line);";
+
+  it('holds the calls of the runner, the checks and the rows of NO_CALL of each library by their number', () => {
+    expect(Object.keys(HELD)).toEqual(LIBS);
+    const counted = Object.fromEntries(sources.map(({ name, source }) => { const got = callsOf(source, NO_CALL[name] ?? []); return [name, { calls: got.calls.length, checks: got.checks.length, letters: got.letters.length }]; }));
+    expect(counted).toEqual(HELD);
+    // A call hidden behind a comment, laid into each library in memory, is a fault; and one more check's own function, laid in, moves the number.
+    for (const { name, source } of sources) {
+      const hidden = faultsOf(`${source}\nconst a = ctx. /* note */ run(context, line);\n`, name);
+      expect(hidden, name).toEqual([expect.stringMatching(/, row \d+: a call that does not name its command and its list in plain letters$/)]);
+      expect(callsOf(`${source}\nconst more = [{ match: /a/, run(ctx) {\n} }];\n`, NO_CALL[name] ?? []).checks.length, name).toBe(HELD[name].checks + 1);
+    }
+  });
+
+  it('takes a call hidden behind a comment for no check, laid in as a row of its own after any row of any library', () => {
+    // Nothing that stands above hides it: each row of each library is tried as the row above the hidden call. Read from
+    // the top alone, both readings were fooled after 127 rows of tools/lib/gate-core.mjs (measured at the mend).
+    for (const { name, source } of sources) {
+      const rows = codeOf(source).split('\n');
+      const taken = [];
+      let above = '';
+      rows.forEach((row, i) => { above += `${row}\n`; if (standsAlone(`${above}const a = ctx. /* note */ `)) taken.push(i + 1); });
+      expect(rows.length, name).toBeGreaterThan(500);
+      expect(taken, name).toEqual([]);
+    }
+  });
+
+  it('reads the six shapes of a call hidden behind a comment, and two more, as a call that names no command: each read as a check before the mend', () => {
+    expect(readings({
+      'a comment in the row, between the dot and run': 'const a = ctx./* note */run(context, line);',
+      'a comment to the row\'s end after the dot, run on the next row': 'const a = ctx. // note\n  run(context, line);',
+      'a comment on both sides of the dot': 'const a = ctx /* one */ . /* two */ run(context, line);',
+      'a comment that runs over a row end': 'const a = ctx. /* note\n  more */ run(context, line);',
+      'another receiver, in the shape as it is written': 'const a = other. /* note */ run(ctx) {',
+      'a question mark before the dot': 'const a = ctx?. /* note */ run(context, line);',
+      // A seventh, which the start at the near row misses and the start at the top catches.
+      'a comment over a row end that holds an opening mark in its last row': 'const a = ctx. /* a\n  b /* c */ run(context, line);',
+      // An eighth, which the start at the top misses: `codeOf` empties the row the comment opens on, so its end stands with no opening.
+      'the dot at a row\'s end, then a comment that opens on a row of its own and closes before run': 'const a = ctx.\n/* note\n  more */ run(context, line);',
+    })).toEqual({
+      'a comment in the row, between the dot and run': noCommandAt(1),
+      'a comment to the row\'s end after the dot, run on the next row': noCommandAt(2),
+      'a comment on both sides of the dot': noCommandAt(1),
+      'a comment that runs over a row end': noCommandAt(2),
+      'another receiver, in the shape as it is written': noCommandAt(1),
+      'a question mark before the dot': noCommandAt(1),
+      'a comment over a row end that holds an opening mark in its last row': noCommandAt(2),
+      'the dot at a row\'s end, then a comment that opens on a row of its own and closes before run': noCommandAt(3),
+    });
+  });
+
+  it('reads a comment before the dot alone as it did: a call that names no command, a fault before the mend as well', () => {
+    expect(reading('const a = ctx /* one */ .run(context, line);')).toEqual(noCommandAt(1));
+  });
+
+  it('is not fooled by a comment mark in quotes, nor by a quote mark in a pattern: one reading sees what the other misses', () => {
+    const rows = {
+      'a slash and a star in quotes on an earlier row': "const u = 'a/*';\nconst a = ctx. /* note */ run(context, line);",
+      'a slash and a star in a template on an earlier row': 'const u = `a/*`;\nconst a = ctx. /* note */ run(context, line);',
+      'two slashes in quotes earlier in the row': "const a = ['https://x', ctx. /* note */ run(context, line)];",
+      'two slashes in quotes, the comment to the row\'s end': "const a = ['https://x', ctx. // note\n  run(context, line)];",
+      'a pattern that holds one quote mark': "const p = /'/; const a = ctx. /* note */ run(context, line);",
+      // Rows above that would fool both readings if they were read from the top: the plain one from the quoted mark on, the other from the pattern's quote on.
+      'a quoted comment mark and a pattern that holds a template\'s quote, on rows above': "const u = 'a/*';\nconst b = 1;\nconst p = /`/;\nconst a = ctx. /* note */ run(context, line);",
+    };
+    expect(readings(rows)).toEqual({
+      'a slash and a star in quotes on an earlier row': noCommandAt(2),
+      'a slash and a star in a template on an earlier row': noCommandAt(2),
+      'two slashes in quotes earlier in the row': noCommandAt(1),
+      'two slashes in quotes, the comment to the row\'s end': noCommandAt(2),
+      'a pattern that holds one quote mark': noCommandAt(1),
+      'a quoted comment mark and a pattern that holds a template\'s quote, on rows above': noCommandAt(4),
+    });
+    // Each reading by itself misses some of them, which is why both are asked. The text before the hidden run, read each way:
+    const lastOf = (read, text) => read(text.slice(0, text.lastIndexOf('run('))).trimEnd().slice(-1);
+    const ends = (read) => Object.values(rows).map((text) => lastOf(read, text)).join('');
+    expect(ends(plainOf)).toBe('aa::.a');
+    expect(ends(quotedOf)).toBe('....//');
+    // Read from the near row upward, each of them ends in the dot by one reading at the least.
+    for (const [what, text] of Object.entries(rows)) expect([plainOf, quotedOf].map((read) => lastFromNear(text.slice(0, text.lastIndexOf('run(')), read)), what).toContain('.');
+    // A comment's end whose opening stands nowhere above reads as a dot, and nothing at all before `run` as nothing.
+    expect(lastFromNear('more */ ', plainOf)).toBe('.');
+    expect(reading('more */ run(context, line);')).toEqual(noCommandAt(1));
+    expect(lastFromNear('\n  ', plainOf)).toBe('');
+    expect(lastFromNear('const a = [\n  // a note\n  ', quotedOf)).toBe('[');
+    // The two readings on small texts of their own.
+    expect(plainOf('a /* b */ c // d\ne /* f\ng */ h')).toBe('a  c \ne  h');
+    expect(quotedOf('a /* b */ c // d\ne /* f\ng */ h')).toBe('a  c \ne  h');
+    expect(quotedOf("a = 'x/*y'; // z\nb = \"//\"; c = `/*\n*/`; d")).toBe("a = 'x/*y'; \nb = \"//\"; c = `/*\n*/`; d");
+    expect(quotedOf("a = 'it\\'s /*'; /* b */ c")).toBe("a = 'it\\'s /*';  c");
+    expect(quotedOf('a /* never closed')).toBe('a /* never closed');
+  });
+
+  it('the other side: a check\'s own function after a comment that ends in a mark is a check, where it was a false alarm before the mend; and the two false alarms the mend brings', () => {
+    expect(readings({
+      'after a comment to the row\'s end whose last letter is a dot': 'const checks = [{ match: /a/, // see (kit).\n  run(ctx) {\n} }];',
+      'after a comment to the row\'s end whose last letter is a bracket': 'const checks = [{ match: /a/, // see (kit)\n  run(ctx) {\n} }];',
+      'after a comment between marks that ends in a dot': 'const checks = [{ match: /a/, /* kit. */\n  run(ctx) {\n} }];',
+      'after quoted words that hold two slashes and a bracket, and a comment': "const checks = [{ match: /a/, at: 'https://x.org/(a)', // note\n  run(ctx) {\n} }];",
+      'after quoted words that hold a slash and a star': "const checks = [{ match: /a/, at: 'src/*.', run(ctx) {\n} }];",
+    })).toEqual({
+      'after a comment to the row\'s end whose last letter is a dot': check,
+      'after a comment to the row\'s end whose last letter is a bracket': check,
+      'after a comment between marks that ends in a dot': check,
+      'after quoted words that hold two slashes and a bracket, and a comment': check,
+      'after quoted words that hold a slash and a star': check,
+    });
+    // Two false alarms the mend brings, both by the start at the near row, both on the safe side: a check's own
+    // function read as a call that names no command, where it read as a check before the mend. Said in the head's words.
+    expect(readings({
+      'after a pattern that holds one quote mark and a comment between marks, all on its row': "const checks = [{ match: /don't/, /* kit */ run(ctx) {\n} }];",
+      'after a comment over rows that opens on a row of its own, its last row opening with no star': 'const checks = [{ match: /a/,\n  /* kit\n  more */\n  run(ctx) {\n} }];',
+    })).toEqual({
+      'after a pattern that holds one quote mark and a comment between marks, all on its row': noCommandAt(1),
+      'after a comment over rows that opens on a row of its own, its last row opening with no star': noCommandAt(4),
+    });
+    // The same two, written as the libraries write them, are checks.
+    expect(reading("const checks = [{ match: /don't/, // kit\n  run(ctx) {\n} }];")).toEqual(check);
+    expect(reading('const checks = [{ match: /a/,\n  /* kit\n   * more */\n  run(ctx) {\n} }];')).toEqual(check);
+    // Alone, the two shapes are a check's own, as before.
+    expect(reading('const checks = [{ match: /a/, run(ctx) {\n  got = run(context, line);\n} }];')).toEqual({ checks: 2, calls: 0, faults: [] });
+  });
+
+  it('THE LIMIT, held as made rows: two shapes fool every reading at once and read as a check; the number of the library catches each', () => {
+    // Said in the head's words. If one of these ever reads as a fault, that limit is gone and those words are set right.
+    const [core] = sources;
+    for (const [what, text] of Object.entries({ 'all on one row': FOOLS_BOTH, 'over a row end, with rows above that fool the start at the top': FOOLS_BOTH_OVER_ROWS })) {
+      expect(reading(text), what).toEqual(check);
+      const laidIn = `${core.source}\n${text}\n`;
+      expect(faultsOf(laidIn, core.name), what).toEqual([]);
+      const got = callsOf(laidIn, NO_CALL[core.name] ?? []);
+      expect({ calls: got.calls.length, checks: got.checks.length, letters: got.letters.length }, what).toEqual({ ...HELD[core.name], checks: 27 });
+    }
+    expect(HELD[core.name].checks).toBe(26);
+    // The second shape with nothing above it that fools the start at the top is a fault, by that start; and so it is
+    // with one of the two things above it alone, since one reading from the top then still sees the dot.
+    expect(reading('const a = ctx. /* a\n  b /* c */ run(context, line);')).toEqual(noCommandAt(2));
+    expect(reading("const u = 'a/*';\nconst a = ctx. /* a\n  b /* c */ run(context, line);")).toEqual(noCommandAt(3));
+    expect(reading("const p = /'/; const a = ctx. /* a\n  b /* c */ run(context, line);")).toEqual(noCommandAt(2));
   });
 });
 
