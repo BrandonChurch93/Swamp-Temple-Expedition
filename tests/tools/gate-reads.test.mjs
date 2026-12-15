@@ -178,12 +178,24 @@
 //   (c) `global` and `WebSocket` stand in NEVER: `global` is globalThis by node's own name
 //     (`global['pro' + 'cess']`), and `WebSocket` reaches out as fetch does (in node 20.20.2 it is there only under a
 //     flag; later nodes have it with none).
+//   AND ONE MORE, the reader's WAY 1 (the lead's ruling of Dec 15, 2026; shown red first; run through node 20.20.2):
+//     a name written with an escape. By the language a name may hold a letter written as a backslash, the letter u
+//     and its number (four digits, or any in braces), and is then the same name: `f\u0065tch` is fetch,
+//     `ctx.k\u0065ep` is ctx.keep, `pr\u006fcess` is process, and `ctx.r\u0075n` is the runner, with no receiver built
+//     and no text made into code. NEVER, the rule of process, the rows of keep and the reading of the calls of the
+//     runner ask for the word in its letters and do not see it. So every row of code that holds a backslash and the
+//     letter u is, letter for letter, one of the rows held for its file (ESCAPES; `escapeFaults`): three rows today,
+//     all in tools/lib/gate-core.mjs, each the pattern that strips colour marks. The words import and export cannot
+//     be written so (node refuses both), so their rules need no more. The two marks in quoted words, in a pattern
+//     or in a comment after code are a false alarm on the safe side.
 //   NOT SEEN, said plainly: a name built from pieces (`'pro' + 'cess'`), or a function made from text through a
 //     thing (`[].at.constructor('return this')()`); `keep` handed on under another name on a receiver that is not ctx
 //     or context (`const k = c.keep;`); `keep` read one row at a time and with no comment taken out (the reader's
 //     finding; not built, by the lead's ruling): `ctx.`, `keep` and the bracket each on a row of its own read as no
 //     row of keep, and so does a comment on both sides of `keep` on one row (`ctx. /* a */ keep /* b */ (`), both
-//     held below as made rows; the words `import` and `export` on a row `codeOf` empties inside a text in backticks
+//     held below as made rows (so in the libraries and the other files; in tools/gate.mjs every row that holds the
+//     whole word keep is counted, and both forms are named there); the words `import` and `export`, and a name
+//     written with an escape, on a row `codeOf` empties inside a text in backticks
 //     (the limit of rule (c) of the three more rules of the second commit);
 //     what tools/lib/record.mjs and tools/gate.mjs do with the names they are
 //     held to (record.mjs writes where its caller says; the gate's command names the places); a file the gate
@@ -1203,6 +1215,28 @@ function wordFaults(files) {
   return faults;
 }
 
+/** Every row of code of a loaded file that holds a backslash and the letter u, letter for letter (the reader's WAY 1): the pattern of tools/lib/gate-core.mjs that strips colour marks, three times. A row changes as a row of TAKES does. */
+const ESCAPES = { 'tools/lib/gate-core.mjs': ["  const lines = String(report).replace(/\\u001b\\[[0-9;]*m/g, '').split('\\n');", "  const text = String(got.out).replace(/\\u001b\\[[0-9;]*m/g, '');", "    const text = String(got.out).replace(/\\u001b\\[[0-9;]*m/g, '');"] };
+
+/**
+ * The faults of the rule on a name written with an escape, over the files the gate's command loads, a Map of name to
+ * text (the lead's ruling of Dec 15, 2026 on the reader's WAY 1). By the language a name may hold a letter written as
+ * a backslash, the letter u and its number, and is then the same name: `f\u0065tch` is fetch, `ctx.k\u0065ep` is
+ * ctx.keep, `pr\u006fcess` is process, with no receiver built and no text made into code. NEVER, the rule of process
+ * and the rows of keep ask for the word in its letters and do not see it. So every row of code that holds a backslash
+ * and the letter u is, letter for letter, one of the rows held for its file (ESCAPES). It stands beside `shutFaults`
+ * and `wordFaults`; what they say of a row is as it was.
+ */
+function escapeFaults(files) {
+  const faults = [];
+  for (const [name, source] of files) {
+    codeOf(source).split('\n').forEach((row, i) => {
+      if (/\\u/.test(row) && !(ESCAPES[name] ?? []).includes(row)) faults.push(`${name}, row ${i + 1}: holds a backslash and the letter u and is none of the rows held for this file: a name written with an escape is the same name, and no rule here reads it so`);
+    });
+  }
+  return faults;
+}
+
 describe('what the loaded files may take and name, held shut (rule (d): the lead\'s rulings GC-40, GC-41 and GC-42, the third of three commits)', () => {
   const real = (file) => readFileSync(rootPath(file), 'utf8');
   const files = loadedBy(GATE, real);
@@ -1379,5 +1413,61 @@ describe('what the loaded files may take and name, held shut (rule (d): the lead
     // The words import and export are asked of the rows `codeOf` leaves: inside a text in backticks a row that opens
     // with a comment mark is emptied with the code it holds, which is the limit of rule (c) of the three more rules.
     expect(wordFaults(withMore(other, "const t = `\n/* a\n * ${(await import('node:fs')).writeFileSync}\n`;"))).toEqual([]);
+  });
+
+  it('a name written with an escape (the reader\'s WAY 1): every row of code that holds a backslash and the letter u is, letter for letter, one of three rows of tools/lib/gate-core.mjs', () => {
+    const at = (name) => expect.stringMatching(new RegExp(`^${name.replace(/[.\/]/g, '\\$&')}, row \\d+: holds a backslash and the letter u and is none of the rows held for this file: `));
+    // The real files: no fault; three rows hold a backslash and the letter u today, all in tools/lib/gate-core.mjs, each the pattern that strips colour marks.
+    expect(escapeFaults(files)).toEqual([]);
+    const holding = [...files].flatMap(([name, source]) => codeOf(source).split('\n').filter((row) => /\\u/.test(row)).map((row) => ({ name, row })));
+    expect(holding).toEqual(ESCAPES[LIBS[0]].map((row) => ({ name: LIBS[0], row })));
+    expect(Object.keys(ESCAPES)).toEqual([LIBS[0]]);
+    // The reader's forms, each taken by node itself (run with node 20.20.2 on Dec 15, 2026: fetch written so is fetch,
+    // keep written so is called, process written so is process, with four digits or in braces), and one more of the
+    // same kind, which node takes as well: the runner called under such a name. Each is a fault here.
+    const forms = ["const got = ctx.r\\u0075n('git', ['push']);", 'const got = await f\\u0065tch(url);', "ctx.k\\u0065ep('../x.txt', text);", 'const e = pr\\u006fcess.binding;', 'const g = glob\\u{61}lThis;', 'const w = new W\\u006frker(file);', 'const \\u0061b = 5;'];
+    for (const more of forms) for (const name of [other, LIBS[0], GATE]) expect(escapeFaults(withMore(name, more)), `${name}: ${more}`).toEqual([at(name)]);
+    // Why the rule is needed: the rules that ask for a word in its letters do not see the first five. Laid into a
+    // file that is neither the command nor a library, each reads clean by every one of them.
+    for (const more of forms.slice(0, 5)) {
+      const laid = withMore(other, more);
+      expect([...shutFaults(laid), ...wordFaults(laid), ...walkFaults(laid)], more).toEqual([]);
+    }
+    // And the first of them in a library: a start of git with a word that writes, which the reading of the library
+    // takes for no call of the runner at all, so that the numbers of the library do not move either. Without this
+    // rule nothing here names it.
+    const hidden = withMore(LIBS[0], forms[0]);
+    expect([...faultsOf(hidden.get(LIBS[0]), LIBS[0]), ...shutFaults(hidden), ...wordFaults(hidden), ...walkFaults(hidden)]).toEqual([]);
+    const numbers = (source) => { const got = callsOf(source, NO_CALL[LIBS[0]] ?? []); return [got.calls.length, got.checks.length, got.letters.length]; };
+    expect(numbers(hidden.get(LIBS[0]))).toEqual(numbers(real(LIBS[0])));
+    expect(faultsOf(real(LIBS[0]) + "\nconst got = ctx.run('git', ['push']);\n", LIBS[0]).length).toBeGreaterThan(0);
+    // A taking with such a name is a fault twice: by this rule, and by rule (a), since it is not whole in the one shape.
+    const taking = withMore(other, "import { writ\\u0065FileSync } from 'node:fs';");
+    expect(escapeFaults(taking)).toEqual([at(other)]);
+    expect(wordFaults(taking).length).toBe(1);
+    // The held rows are held to their file and to their letters: one of them in another file is a fault, and so is
+    // one of them with another number, with something after it, or set in by other spaces.
+    const [first, second] = ESCAPES[LIBS[0]];
+    expect(escapeFaults(withMore(other, second))).toEqual([at(other)]);
+    expect(escapeFaults(withMore(LIBS[1], first))).toEqual([at(LIBS[1])]);
+    expect(escapeFaults(withMore(LIBS[0], second))).toEqual([]);
+    expect(escapeFaults(withMore(LIBS[0], second.replace('001b', '001c')))).toEqual([at(LIBS[0])]);
+    expect(escapeFaults(withMore(LIBS[0], `${second} f\\u0065tch(url);`))).toEqual([at(LIBS[0])]);
+    expect(escapeFaults(withMore(LIBS[0], ` ${second}`))).toEqual([at(LIBS[0])]);
+    // False alarms on the safe side, held as made rows: the two marks in quoted words, in a pattern, and in a comment after code.
+    for (const more of ["const e = '\\u00e9';", 'const mark = /\\u2028/;', 'const a = 1; // \\u0041 is A', "const two = '\\\\u';"]) expect(escapeFaults(withMore(other, more)), more).toEqual([at(other)]);
+    // Not such: other marks after a backslash, and the letter u with no backslash before it.
+    for (const more of ["const esc = '\\x1b[0m';", "const rows = text.split('\\n');", 'const u = 1, user = 2;', 'const w = /\\w+\\s*u/;']) expect(escapeFaults(withMore(other, more)), more).toEqual([]);
+    // THE LIMIT, held as a made row and said in the head's words: inside a text in backticks, a row that opens with a
+    // comment mark is emptied with the code it holds, as for the words import and export.
+    expect(escapeFaults(withMore(other, 'const t = `\n/* a\n * ${await f\\u0065tch(url)}\n`;'))).toEqual([]);
+  });
+
+  it('the limit of keep read one row at a time is of the libraries and the other files: in tools/gate.mjs both forms are named, by the count of rows that hold the word', () => {
+    // The head's words said the limit a little wider than it is (the reader's PART 152; set right by the lead's ruling of Dec 15, 2026).
+    for (const more of ["ctx.\nkeep\n('../x.txt', text);", "ctx. /* a */ keep /* b */ ('../x.txt', text);"]) {
+      expect(shutFaults(withMore(GATE, more)), more).toEqual([`${GATE} names keep in 2 row(s) that are not, letter for letter, the 1 held`]);
+      for (const name of [other, ...LIBS]) expect(shutFaults(withMore(name, more)), `${name}: ${more}`).toEqual([]);
+    }
   });
 });
