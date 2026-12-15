@@ -33,13 +33,17 @@
 // NOT SEEN:
 //   `run` taken out in braces under another name from a thing that is not named ctx or context, then called by that name.
 //   A name built from pieces, or held in a value, in square brackets on a thing not named ctx or context (`c['r' + 'un'](...)`, `c[name](...)`).
-//   On a receiver by another name, `run` handed on and called by another name, or called through `call` (`const go = c.run;`,
-//     `c.run.call(c, ...)`). On ctx and context themselves both are the fault "hands ctx.run on".
-//   A row of code that opens with a comment mark (`/* note */ ctx.run(...)`, or a row that opens with `*`): `codeOf`
-//     empties the whole row. Today no row of the three libraries opens so. A comment after code on a row is not
-//     emptied: a `run(` written in it is read as a call and judged, a false alarm at worst. (These words once said
-//     "a comment at the end of a row hides nothing", which was too wide: until the mend of GC-40 a comment between
-//     the dot and `run` hid a call.)
+//   On a receiver by another name, `run` handed on and called by another name (`const go = c.run;`). On ctx and
+//     context themselves it is the fault "hands ctx.run on".
+//   `run` called through `call`, `apply` or `bind` is a fault on any receiver and on none (THREE MORE RULES, (b),
+//     below). Still not seen: one of the three names in square brackets (`c.run['call'](c, ...)`); `run` handed to
+//     another caller on a receiver by another name (`Reflect.apply(c.run, c, [...])`); and the shape (1) below, which
+//     fools both readings of the comments, with a comment between `run` and the dot. Nothing else catches these three.
+//   A row of code that opens with a comment mark is a fault (THREE MORE RULES, (c), below). Still not seen: inside a
+//     text in backticks that runs over rows, a row that opens with a comment mark and holds code in `${...}`. A
+//     comment after code on a row is not emptied: a `run(` written in it is read as a call and judged, a false alarm
+//     at worst. (These words once said "a comment at the end of a row hides nothing", which was too wide: until the
+//     mend of GC-40 a comment between the dot and `run` hid a call.)
 //   The readings of what stands before `run` can be fooled all at once, and such a row reads as a check, with no
 //     fault. Two shapes are known, both held below as made rows:
 //     (1) all on the hidden call's own row: a pattern that holds one quote mark and, after it, quoted words that hold a
@@ -60,8 +64,10 @@
 //     row of the comment, reads as a check.
 //   A value after a word that reads: it may carry an option that writes (`['diff', option]`, or --output written as a
 //     template). Only a word in plain letters that begins --output is judged.
-//   ffprobe told to write by a word other than -o: `-report` writes a log file into the folder it runs in (measured
-//     with ffprobe itself, Dec 14, 2026). Only -o is judged. Today no row of the three libraries holds -report.
+//   ffprobe told to write by a word that is no plain letters in single quotes (a value, a word in double quotes): only
+//     a word in plain letters is judged, for ffprobe as for git. The words judged are -o and -report in each way
+//     ffprobe takes them (THREE MORE RULES, (a), below); whether ffprobe knows another word that writes a file was not
+//     looked for beyond its own list of options.
 //   A command started by a way other than child_process is not looked for (`process.binding('spawn_sync')`, in a
 //     library and in another loaded file).
 //   The walk follows only imports written with a path in quotes. A file loaded by `import(...)` or require is a fault
@@ -69,6 +75,27 @@
 //   The walk looks for child_process and for `run` alone: not for an address a loaded file opens, nor for a file it
 //     writes. Today none of the files walked names fetch, node:http, node:https or node:net; tools/gate.mjs and
 //     tools/lib/record.mjs write files, as they are built to (the gate's kept lines and records).
+// THREE MORE RULES (the lead's rulings GC-41 and GC-42, the second of three commits; each was a limit said above until
+// then, and each was shown red on made rows before it was written):
+//   (a) ffprobe told to write its report is a fault, as -o is. `-report` writes a log file into the folder ffprobe
+//     runs in. Both words are judged in each way ffprobe itself takes them, measured with ffprobe 8.0.1 on Dec 14,
+//     2026: the word alone, with `no` before it (`-noreport`, `-noo`), and with a colon and more after it
+//     (`-report:x`, `-o:x`); each wrote the same file. `--report`, `--o` and `-output_file` ended in an error and
+//     wrote none. NOT SEEN: the setting FFREPORT makes ffprobe write the same report with no word at all (measured),
+//     and the gate's runner hands its own settings on to the command; a library that set it (`process.env.FFREPORT`)
+//     before its call would read clean here. Today the three libraries do not name `process` at all.
+//   (b) `run` followed by `.call`, `.apply` or `.bind` is a fault, on any receiver and on none, with or without a
+//     question mark, and with a row end or a comment between. It is looked for in the code as it stands and in both
+//     readings of its comments; a hit in any is the fault, so the letters in a comment after code or in quoted words
+//     are a false alarm on the safe side. Beside the three libraries the walk holds the same.
+//   (c) A row that opens with a comment mark and holds code is a fault, named by its row, in the three libraries and
+//     in every file the walk reads, since `codeOf` empties such a row whole and every reading here goes through it.
+//     Two kinds: a row that opens with a slash and a star, or with a star inside a comment, where the comment closes
+//     on the row and something that is no comment stands after it; and a row that opens with a star and stands in no
+//     comment, as a product written over two rows does. A row counts as inside a comment only where the comment
+//     opens at the head of a row and every row between opens with a star: so a comment that opens after code and
+//     goes on with a star, a comment with a row that opens with no star before one that does, and a row of a text in
+//     backticks that opens with a star are false alarms on the safe side. `codeOf` is as it was.
 // BESIDE THE DOOR (GC-30 point 2b): the three libraries are not all that `npm run gate` loads. The last case walks
 // every file tools/gate.mjs imports, and those they import: the only files that reach for child_process are
 // tools/gate.mjs, once, for the runner itself, and tools/lib/record.mjs, which starts git by a function of its own
@@ -183,6 +210,57 @@ function thingsOf(list) {
 const codeOf = (source) => source.split('\n').map((row) => (/^\s*(\/\/|\*|\/\*)/.test(row) ? '' : row)).join('\n');
 
 /**
+ * What a row holds after the comment that is open at `from` has closed, further comments on the row passed over: ''
+ * where nothing but comments follows, null where a comment is still open at the row's end.
+ */
+function afterClose(row, from) {
+  let rest = row.slice(from);
+  for (;;) {
+    const end = rest.indexOf('*/');
+    if (end < 0) return null;
+    rest = rest.slice(end + 2).trimStart();
+    if (rest === '' || rest.startsWith('//')) return '';
+    if (!rest.startsWith('/*')) return rest;
+    rest = rest.slice(2);
+  }
+}
+
+/**
+ * The rows `codeOf` empties that hold code, { row, why } (the lead's rulings GC-41 and GC-42, rule (c)). `closes`: the
+ * row opens with a slash and a star, or with a star inside a comment, the comment closes on the row and something
+ * that is no comment stands after it. `outside`: the row opens with a star and stands in no comment. A row is inside
+ * a comment only where the rows above it, each opening with a star and closing nothing, lead up to a row that opens
+ * with a slash and a star and leaves a comment open at its end.
+ */
+function emptiedCode(source) {
+  const rows = source.split('\n');
+  const out = [];
+  rows.forEach((row, i) => {
+    const m = /^\s*(\/\*|\*)/.exec(row);
+    if (!m) return;
+    if (m[1] === '/*') { if (afterClose(row, m[0].length)) out.push({ row: i + 1, why: 'closes' }); return; }
+    let up = i - 1;
+    while (up >= 0 && /^\s*\*/.test(rows[up]) && !rows[up].includes('*/')) up -= 1;
+    const opens = up >= 0 ? /^\s*\/\*/.exec(rows[up]) : null;
+    if (!opens || afterClose(rows[up], opens[0].length) !== null) out.push({ row: i + 1, why: 'outside' });
+    else if (afterClose(row, m[0].length - 1)) out.push({ row: i + 1, why: 'closes' });
+  });
+  return out;
+}
+/** The words of the two faults of `emptiedCode`, after the place. */
+const EMPTIED = {
+  closes: 'a row that opens with a comment mark holds code after the comment closes: the row is not read here',
+  outside: 'a row that opens with a star stands in no comment that opens a row: the row is not read here',
+};
+
+/** `run` followed by `.call`, `.apply` or `.bind`, on any receiver or none (rule (b)). */
+const THROUGH = /\brun\b\s*(?:\?\.|\.)\s*(?:call|apply|bind)\b/;
+/** Whether a code calls `run` through one of the three: read as it stands and by both readings of its comments, a hit in any. */
+const throughCall = (code) => [code, plainOf(code), quotedOf(code)].some((text) => THROUGH.test(text));
+/** The words ffprobe takes as an order to write a file (rule (a)): -o and -report, alone, with `no` before, or with a colon and more after. */
+const FFPROBE_WRITES = /^-(?:no)?(?:o|report)(?::|$)/;
+
+/**
  * Every `run` with a bracket after it in a source, on any receiver or none, comment rows left out. Returns { calls,
  * checks, letters, code }: `calls` are the calls of the runner, { row, cmd, things } where the command stands in plain
  * letters, else { row, text }; `checks` are the checks' own functions (CHECK), { row }; `letters` are the rows of
@@ -236,6 +314,7 @@ function faultsOf(source, name, reads = NOT_RUN.reads, noCalls = NO_CALL[name] ?
   if (/\b(?:ctx|context)\s*(?:\?\.|\.)\s*run\b(?!\s*(?:\?\.)?\s*\()/.test(code)) faults.push(`${name} hands ctx.run on without calling it: such a call cannot be read here`);
   if (/\{[^{}]*\brun\b[^{}]*\}\s*=\s*(?:ctx|context)\b/.test(code)) faults.push(`${name} takes run out of ctx in braces: such a call cannot be read here`);
   if (/[\w$)\]]\s*(?:\?\.)?\s*\[\s*(['"`])run\1\s*\]/.test(code) || /\b(?:ctx|context)\s*(?:\?\.)?\s*\[/.test(code)) faults.push(`${name} reads a name in square brackets (run, or a thing of ctx): such a call cannot be read here`);
+  if (throughCall(code)) faults.push(`${name} calls run through call, apply or bind: such a call cannot be read here`);
   for (const call of calls) {
     const at = `${name}, row ${call.row}`;
     if (call.cmd === undefined) { if (call.text !== DOOR) faults.push(`${at}: a call that does not name its command and its list in plain letters`); continue; }
@@ -246,9 +325,10 @@ function faultsOf(source, name, reads = NOT_RUN.reads, noCalls = NO_CALL[name] ?
       if (fault !== null) faults.push(fault);
       if (words.some((t) => t.word !== undefined && /^--output\b/.test(t.word))) faults.push(`${at}: git is told to write a file (--output)`);
     } else if (call.cmd === 'ffprobe') {
-      if (words.some((t) => t.word === '-o')) faults.push(`${at}: ffprobe is told to write a file (-o)`);
+      for (const t of words) if (t.word !== undefined && FFPROBE_WRITES.test(t.word)) faults.push(`${at}: ffprobe is told to write a file (${t.word})`);
     } else faults.push(`${at}: ${call.cmd} is let through by the door and this file holds no rule for it`);
   }
+  for (const { row, why } of emptiedCode(source)) faults.push(`${name}, row ${row}: ${EMPTIED[why]}`);
   return faults;
 }
 
@@ -600,6 +680,8 @@ function walkFaults(files) {
     if (/\bimport\s*\(/.test(code) || /\brequire\b|createRequire/.test(code)) faults.push(`${name} loads a file by a call (import or require): the walk cannot follow it`);
     if (/child_process/.test(code) && name !== GATE && name !== RECORD) faults.push(`${name} reaches for child_process`);
     if (!LIBS.includes(name) && (runsWithBracket(code) > 0 || /\.\s*run\b/.test(code))) faults.push(`${name} holds run with a bracket after it, or run after a dot: the runner is called in the three libraries alone`);
+    if (!LIBS.includes(name) && throughCall(code)) faults.push(`${name} calls run through call, apply or bind: the runner is called in the three libraries alone`);
+    for (const { row, why } of emptiedCode(source)) faults.push(`${name}, row ${row}: ${EMPTIED[why]}`);
   }
   return faults;
 }
@@ -670,5 +752,112 @@ describe('what the gate\'s command loads beside the three libraries (the lead\'s
     // The walk: a file reached through two others is read once, a path with dots is followed, and a file named in a comment is not.
     const made = { 'tools/a.mjs': "import { b } from './lib/b.mjs';\nimport './lib/c.mjs';\n// import { z } from './z.mjs';", 'tools/lib/b.mjs': "export { c } from './c.mjs';\nimport { d } from '../d.mjs';", 'tools/lib/c.mjs': "import { readFileSync } from 'node:fs';", 'tools/d.mjs': 'import { b } from "./lib/b.mjs";' };
     expect([...loadedBy('tools/a.mjs', (file) => made[file]).keys()]).toEqual(['tools/a.mjs', 'tools/lib/b.mjs', 'tools/lib/c.mjs', 'tools/d.mjs']);
+  });
+});
+
+describe('three more rules of the reading (the lead\'s rulings GC-41 and GC-42, the second of three commits)', () => {
+  const of = (text) => faultsOf(text, 'x');
+  const real = (file) => readFileSync(rootPath(file), 'utf8');
+  const files = loadedBy(GATE, real);
+  const other = [...files.keys()].find((name) => name !== GATE && name !== RECORD && !LIBS.includes(name));
+  const withMore = (name, more) => loadedBy(GATE, (file) => (file === name ? `${real(file)}\n${more}\n` : real(file)));
+
+  it('(a) ffprobe told to write its report is a fault, as -o is: each of the two words in every way ffprobe itself takes it', () => {
+    const told = (word) => `x, row 1: ffprobe is told to write a file (${word})`;
+    const call = (words) => `const a = ctx.run('ffprobe', ['-v', 'error', ${words}, file]);`;
+    expect(of(call("'-show_format'"))).toEqual([]);
+    expect(of(call("'-o', 'a.json'"))).toEqual([told('-o')]);
+    expect(of(call("'-report'"))).toEqual([told('-report')]);
+    // The other ways ffprobe takes the two words, each measured with ffprobe itself (version 8.0.1, Dec 14, 2026): a
+    // word with `no` before it and a word with a colon and more after it wrote the same file.
+    for (const word of ['-noreport', '-report:x', '-o:x', '-noo']) expect(of(call(`'${word}'`)), word).toEqual([told(word)]);
+    expect(of(call("'-report', '-o', 'a.json'"))).toEqual([told('-report'), told('-o')]);
+    // Words that only begin alike write no file: -of names the form of the answer, as the gate's own call does.
+    for (const word of ['-of', '-output_format', '-reports', '--report', '-noprivate', 'report', '-o_x']) expect(of(call(`'${word}'`)), word).toEqual([]);
+    // A command the door stops is not judged, as before.
+    expect(of("const a = ctx.run('npm', ['run', '-report']);")).toEqual([]);
+    // Laid into each library, the word is named by its row.
+    for (const { name, source } of sources) expect(faultsOf(`${source}\nconst a = ctx.run('ffprobe', ['-report', file]);\n`, name), name).toEqual([expect.stringMatching(/, row \d+: ffprobe is told to write a file \(-report\)$/)]);
+    // THE LIMIT, held as made rows: a word that is no plain letters in single quotes is not judged, for ffprobe as for git.
+    expect(of(call('option'))).toEqual([]);
+    expect(of(call('"-report"'))).toEqual([]);
+  });
+
+  it('(b) run called through call, apply or bind is a fault, on any receiver and on none', () => {
+    const through = 'x calls run through call, apply or bind: such a call cannot be read here';
+    const handsOn = 'x hands ctx.run on without calling it: such a call cannot be read here';
+    expect(of("c.run.call(c, 'git', ['push']);")).toEqual([through]);
+    expect(of("c.run.apply(c, ['git', ['push']]);")).toEqual([through]);
+    expect(of("const go = c.run.bind(c);\ngo('git', ['push']);")).toEqual([through]);
+    expect(of("other?.run?.call(other, 'git', ['push']);")).toEqual([through]);
+    expect(of("this.run . apply(this, list);")).toEqual([through]);
+    expect(of("run.call(c, 'git', ['push']);")).toEqual([through]);
+    // On ctx and context it was a fault before, by another name; it is now both.
+    expect(of("ctx.run.call(ctx, 'git', ['push']);")).toEqual([handsOn, through]);
+    expect(of("const go = context.run.bind(context);")).toEqual([handsOn, through]);
+    // A row end or a comment of either kind between `run` and the word hides nothing.
+    expect(of("c.run\n  .call(c, 'git', ['push']);")).toEqual([through]);
+    expect(of("c.run /* note */ . /* note */ call(c, 'git', ['push']);")).toEqual([through]);
+    expect(of("c.run // note\n  .call(c, 'git', ['push']);")).toEqual([through]);
+    // Not such: another name that only holds the letters, a call of the runner whose answer is then asked, a comment row.
+    for (const text of ["rerun.call(c, 'a');", "c.runner.call(c, 'a');", "c.run_.call(c, 'a');", "const a = c.run('git', ['ls-files']).call;", "c.call(run);", 'const a = run.called;', "// c.run.call(c, 'git', ['push']);"]) expect(of(text), text).toEqual([]);
+    // A false alarm on the safe side: the letters in a comment after code on a row, or in quoted words.
+    expect(of("const a = 1; // never c.run.call(c, 'git', ['push'])")).toEqual([through]);
+    expect(of("const words = 'run.bind is not used';")).toEqual([through]);
+    // Laid into each library it is a fault there; and beside the three libraries too, where `run` with no dot before
+    // it and no bracket after it read clean.
+    for (const { name, source } of sources) expect(faultsOf(`${source}\nc.run.call(c, 'git', ['push']);\n`, name), name).toEqual([through.replace(/^x/, name)]);
+    expect(walkFaults(withMore(other, "const { run } = ctx;\nrun.call(ctx, 'git', ['push']);"))).toEqual([`${other} calls run through call, apply or bind: the runner is called in the three libraries alone`]);
+    // THE LIMIT, held as made rows. Each reads clean; if one ever reads as a fault, the head's words are set right.
+    for (const text of ["c.run['call'](c, 'git', ['push']);", "Reflect.apply(c.run, c, ['git', ['push']]);", "const go = c.run;\ngo.call(c, 'git', ['push']);", "const p = /'/, u = 'a/*'; c.run /* note */ .call(c, 'git', ['push']);"]) expect(of(text), text).toEqual([]);
+  });
+
+  it('(c) a row that opens with a comment mark and holds code is a fault: the reading empties the whole row', () => {
+    const closes = (row) => `x, row ${row}: a row that opens with a comment mark holds code after the comment closes: the row is not read here`;
+    const outside = (row) => `x, row ${row}: a row that opens with a star stands in no comment that opens a row: the row is not read here`;
+    // The reading does empty such a row: the call in it is not found.
+    expect(callsOf("/* note */ ctx.run('git', ['push']);").calls).toEqual([]);
+    expect(callsOf("const a = 2\n  * ctx.run('git', ['push']).code;").calls).toEqual([]);
+    // As ruled: the row opens with a comment mark, the comment closes on the row, and code stands after it.
+    expect(of("/* note */ ctx.run('git', ['push']);")).toEqual([closes(1)]);
+    expect(of("const a = 1;\n  /** note */ const b = ctx.run('git', ['push']);")).toEqual([closes(2)]);
+    expect(of("/* a */ /* b */ ctx.run('git', ['push']);")).toEqual([closes(1)]);
+    expect(of("/* a\n * b */ ctx.run('git', ['push']);")).toEqual([closes(2)]);
+    expect(of("/**\n * a\n * b\n */ ctx.run('git', ['push']);")).toEqual([closes(4)]);
+    expect(of("/* a */ /* b\n * c */ ctx.run('git', ['push']);")).toEqual([closes(2)]);
+    // The other half of the same limit: a row that opens with a star and is no row of a comment, as a product written over two rows.
+    expect(of("const a = 2\n  * ctx.run('git', ['push']).code;")).toEqual([outside(2)]);
+    expect(of("/** a */\n * ctx.run('git', ['push']);")).toEqual([outside(2)]);
+    expect(of("/**\n * a\n */\n  * ctx.run('git', ['push']);")).toEqual([outside(4)]);
+    expect(of("const a = 1; /* note\n * more */ ctx.run('git', ['push']);")).toEqual([outside(2)]);
+    // Not such: comments as the libraries write them, and a row that opens with two slashes, which is a comment whole.
+    for (const text of ['/**\n * a\n * b\n */\nconst a = 1;', '/* a */\nconst a = 1;', '/* a */ // b\nconst a = 1;', '/* a */ /* b */\nconst a = 1;', '  /* a\n   * b */\nconst a = 1;', '/* a */ /* b\n * c\n */\nconst a = 1;', "// a */ ctx.run('git', ['push']);", "const a = 1; /* note */ // more"]) expect(of(text), text).toEqual([]);
+    // False alarms on the safe side, held as made rows: a comment that opens after code and goes on with a star; a
+    // comment with a row that opens with no star before one that does; a row of a text in backticks that opens with a star.
+    expect(of('const a = 1; /* note\n * more */\nconst b = 2;')).toEqual([outside(2)]);
+    expect(of('/* a\n   b\n * c\n */\nconst a = 1;')).toEqual([outside(3), outside(4)]);
+    expect(of('const css = `\n* { margin: 0; }\n`;')).toEqual([outside(2)]);
+    // Laid into each library the row is named; and beside the three libraries too, where such a row hid what the walk looks for.
+    for (const { name, source } of sources) expect(faultsOf(`${source}\n/* note */ ctx.run('git', ['push']);\n`, name), name).toEqual([expect.stringMatching(/, row \d+: a row that opens with a comment mark holds code after the comment closes: the row is not read here$/)]);
+    const walked = /^(.+), row \d+: a row that opens with a comment mark holds code after the comment closes: the row is not read here$/;
+    for (const [name, more] of [[other, "/* note */ const cp = await import('node:child_' + 'process');"], [GATE, "/* note */ spawnSync('git', ['push']);"], [RECORD, "/* note */ execFileSync('git', ['push']);"], [LIBS[2], "/* note */ ctx.run('git', ['push']);"]]) {
+      const faults = walkFaults(withMore(name, more));
+      expect(faults.length, name).toBe(1);
+      expect(walked.exec(faults[0])?.[1], name).toBe(name);
+    }
+    // THE LIMIT, held as a made row: inside a text in backticks a row can open with a comment mark and hold code that runs. It reads clean.
+    expect(of("const t = `\n/* a\n * ${ctx.run('git', ['push']).stdout}\n`;")).toEqual([]);
+  });
+
+  it('the real files hold none of the three: no row of the files the gate\'s command loads opens with a comment mark and holds code, none calls run through call, apply or bind, no call to ffprobe names a word that writes', () => {
+    expect(files.size).toBeGreaterThan(LIBS.length + 2);
+    expect(walkFaults(files)).toEqual([]);
+    for (const { name, source } of sources) expect(faultsOf(source, name), name).toEqual([]);
+    // What the rules read is there to be read: rows that open with a comment mark, and the gate's own calls to ffprobe.
+    const marked = [...files.values()].flatMap((source) => source.split('\n')).filter((row) => /^\s*(\/\*|\*)/.test(row));
+    expect(marked.length).toBeGreaterThan(400);
+    const ffprobe = sources.flatMap(({ name, source }) => callsOf(source, NO_CALL[name] ?? []).calls).filter((call) => call.cmd === 'ffprobe');
+    expect(ffprobe.length).toBeGreaterThan(0);
+    expect(ffprobe.flatMap((call) => call.things.map((t) => t.word)).includes('-of')).toBe(true);
   });
 });
