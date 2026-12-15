@@ -385,7 +385,7 @@ describe('freeze logged', () => {
     expect(got.evidence).toContain('40 letters');
   });
 
-  it('passes on a row that names a commit of the store, the head or an ancestor of it, by its whole id', () => {
+  it('is not met on a row that names a commit of the store, the head or an ancestor of it, by its whole id, while no preview record is kept', () => {
     const ctx = repo({ more: logOf(freezeRow()) });
     const got = lineOf(ctx, LINE.freeze);
     expect(got.status).toBe(NOT_THERE);
