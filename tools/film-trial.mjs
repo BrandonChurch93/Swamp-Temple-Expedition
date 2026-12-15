@@ -34,7 +34,7 @@ import { relative, resolve } from 'node:path';
 import { readConfig, readFlags, rootPath, mountainTime } from './lib/config.mjs';
 import { freeDiskGb, readCommit, sha256OfFile } from './lib/record.mjs';
 import { LIST_PATH } from './lib/cut-run.mjs';
-import { filmCommand, filmRunSettings } from './lib/film-command.mjs';
+import { filmCommand, filmRunSettings, qualityFault } from './lib/film-command.mjs';
 import { diskFault } from './lib/film-core.mjs';
 import { filmDrawer, undrawnWords } from './lib/film-draw.mjs';
 import { PAGE_MEMORY_AT, availableMemory, lanesThatFit, pageGate, pageMemoryGb } from './lib/page-memory.mjs';
@@ -76,10 +76,16 @@ export function trialOpenSeconds(config) {
   return value;
 }
 
-/** The quality the trial encodes with, as the config names it for the trial alone. Throws in words where it names none. */
+/**
+ * The quality the trial encodes with, as the config names it for the trial alone. Throws in words where it names none,
+ * and where the number it names is no quality: above 0 and at most 51, a fraction taken (the lead's rulings FC-39 of
+ * Dec 14, 2026, row 6, and FC-41, row 3), in words that name this key.
+ */
 export function trialQuality(config) {
   const quality = config?.tools?.film?.trial?.quality;
   if (typeof quality !== 'number' || !Number.isFinite(quality)) throw new Error(`${TRIAL_QUALITY_AT} holds no number: the trial encodes with a quality of its own, read there and nowhere else (the rough cut's and the film's are not the trial's)`);
+  const fault = qualityFault(TRIAL_QUALITY_AT, quality);
+  if (fault) throw new Error(fault);
   return quality;
 }
 

@@ -12,6 +12,7 @@ import { encodePng } from '../../tools/lib/png.mjs';
 import { shotsOf } from '../../tools/lib/film-core.mjs';
 import { readStanding, runFilm } from '../../tools/lib/film-run.mjs';
 import { PREVIEW_QUALITY_AT, filmCommand, filmRunSettings, planLines, sizeNameOf, takesOfShots } from '../../tools/lib/film-command.mjs';
+import { FILM_QUALITY_AT, QUALITY_MOST, qualityFault } from '../../tools/lib/film-command.mjs';
 
 const real = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
 const FILTER = 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p';
@@ -81,6 +82,39 @@ describe('the settings of a run, read from the config', () => {
     for (const film of [lost, block({ quality: 17, previewQuality: '14' }), block({ quality: 17, previewQuality: Number.NaN })]) {
       for (const tier of ['rough', 'preview']) expect(() => filmRunSettings({ config: configWith(film, { ...sized, ...rough(33) }), tier })).toThrow(/^tools\.film\.previewQuality holds no number: a run at the preview's size \(the tiers rough and preview\) reads its quality there and nowhere else, and no other number stands in for it$/);
     }
+  });
+
+  // The lead's ruling FC-39 of Dec 14, 2026, row 6: a quality is a finite number above 0 and at most 51, a fraction taken.
+  it('take a quality above 0 and at most 51, a fraction among them, and refuse every other number in words that name the key, the value and the range, at each of the two keys', () => {
+    const sized = { formats: { ...real.formats, film: FILM_SIZE } };
+    expect([FILM_QUALITY_AT, PREVIEW_QUALITY_AT, QUALITY_MOST]).toEqual(['tools.film.quality', 'tools.film.previewQuality', 51]);
+    const words = (at, value) => `${at} is ${value}: a quality is a number above 0 and at most 51, a fraction taken, and nothing is drawn or encoded with another`;
+    // The film tier reads tools.film.quality; the other key holds a number that is no quality, and is not asked.
+    const film = (quality) => () => filmRunSettings({ config: configWith(block({ quality, previewQuality: 60 }), sized), tier: 'film' });
+    // The tiers rough and preview read tools.film.previewQuality; the other key is not asked either.
+    const preview = (tier) => (previewQuality) => () => filmRunSettings({ config: configWith(block({ quality: -1, previewQuality }), sized), tier });
+    const TAKEN = [51, 50.999, 14.5, 1, 0.001, Number.MIN_VALUE];
+    const REFUSED = [[0, '0'], [-0.001, '-0.001'], [-1, '-1'], [51.001, '51.001'], [52, '52'], [1000, '1000']];
+    for (const value of TAKEN) expect(film(value)().quality, `film ${value}`).toBe(value);
+    for (const [value, said] of REFUSED) expect(film(value), `film ${value}`).toThrow(new Error(words('tools.film.quality', said)));
+    // A number that is not finite is a number to the kept refusal of this key, and is refused here.
+    for (const [value, said] of [[Infinity, 'Infinity'], [-Infinity, '-Infinity'], [NaN, 'NaN']]) expect(film(value), `film ${said}`).toThrow(new Error(words('tools.film.quality', said)));
+    for (const tier of ['rough', 'preview']) {
+      for (const value of TAKEN) expect(preview(tier)(value)().quality, `${tier} ${value}`).toBe(value);
+      for (const [value, said] of REFUSED) expect(preview(tier)(value), `${tier} ${value}`).toThrow(new Error(words('tools.film.previewQuality', said)));
+    }
+    // Where a key holds no number its kept refusal speaks, letter for letter, and not the new one.
+    expect(film(null)).toThrow(new Error('tools.film.quality is not named (it reads null): no chunk of the film tier is drawn or encoded until the lead names it, after a measure on a first real chunk'));
+    expect(preview('preview')(null)).toThrow(/^tools\.film\.previewQuality holds no number: /);
+    expect(preview('preview')(Infinity)).toThrow(/^tools\.film\.previewQuality holds no number: /);
+    // The words alone, for a value no caller hands in.
+    expect(qualityFault('a.key', 14.5)).toBeNull();
+    expect(qualityFault('a.key', '14')).toBe(words('a.key', '"14"'));
+    expect(qualityFault('a.key', undefined)).toBe(words('a.key', 'undefined'));
+    // The two numbers of the tree today are qualities, and the ruling's ground stands: the film command hands the encoder 8-bit pictures.
+    expect(qualityFault(PREVIEW_QUALITY_AT, real.tools.film.previewQuality)).toBeNull();
+    if (real.tools.film.quality !== null) expect(qualityFault(FILM_QUALITY_AT, real.tools.film.quality)).toBeNull();
+    expect(real.tools.animatic.file.pixelFormat).toBe('yuv420p');
   });
 
   it('refuse a chunk of the film tier while its quality is null', () => {

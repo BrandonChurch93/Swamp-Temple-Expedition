@@ -49,6 +49,22 @@ describe('the quality of the trial, a key of its own', () => {
     expect(() => filmRunSettings({ config: made, tier: 'film' })).toThrow(/tools\.film\.quality is not named/);
   });
 
+  // The lead's rulings FC-39 of Dec 14, 2026, row 6, and FC-41, row 3: the trial's own key holds a quality, above 0 and at most 51.
+  it('takes a quality above 0 and at most 51, a fraction among them, and refuses every other number in words that name the trial\'s own key, the value and the range', () => {
+    const of = (quality) => ({ tools: { film: { quality: -1, previewQuality: 60, trial: { quality } } }, film: { roughCut: { quality: 29 } } });
+    for (const value of [51, 50.999, 14.5, 1, 0.001, Number.MIN_VALUE]) expect(trialQuality(of(value)), `${value}`).toBe(value);
+    for (const [value, said] of [[0, '0'], [-0.001, '-0.001'], [-1, '-1'], [51.001, '51.001'], [52, '52'], [1000, '1000']]) {
+      expect(() => trialQuality(of(value)), said).toThrow(new Error(`tools.film.trial.quality is ${said}: a quality is a number above 0 and at most 51, a fraction taken, and nothing is drawn or encoded with another`));
+    }
+    // Where the key holds no number, its kept refusal speaks and not the new one.
+    for (const none of [null, '14', NaN, Infinity]) expect(() => trialQuality(of(none)), String(none)).toThrow(/^tools\.film\.trial\.quality holds no number: /);
+    // The number of the tree today is a quality, and the tool asks its own key before the film command asks its key.
+    expect(trialQuality(real)).toBe(real.tools.film.trial.quality);
+    const tool = readFileSync(rootPath('tools/film-trial.mjs'), 'utf8');
+    expect(tool.indexOf('const quality = trialQuality(read);')).toBeGreaterThan(0);
+    expect(tool.indexOf('const quality = trialQuality(read);')).toBeLessThan(tool.indexOf('const settings = filmRunSettings({ config, tier: flags.tier });'));
+  });
+
   it('leaves the quality as it stands where the config names none for the trial: the command is never handed a made-up number', () => {
     const bare = { ...real, tools: { ...real.tools, film: { ...real.tools.film, trial: undefined } } };
     expect(trialConfig(bare).tools.film.previewQuality).toBe(real.tools.film.previewQuality);

@@ -26,6 +26,21 @@ const isBlock = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
 
 /** Where the quality of a preview-size run of the film stands in the config: the tiers rough and preview read it there and nowhere else. */
 export const PREVIEW_QUALITY_AT = 'tools.film.previewQuality';
+/** Where the quality of a run of the film tier stands in the config. */
+export const FILM_QUALITY_AT = 'tools.film.quality';
+/** The most a quality may be (the lead's ruling FC-39 of Dec 14, 2026, row 6); it is a number above 0 and at most this. */
+export const QUALITY_MOST = 51;
+/**
+ * The words of the refusal where `value`, read at the key `at`, is no quality the encoder is handed, or null where it
+ * is one: a finite number above 0 and at most 51, a fraction taken (the lead's ruling FC-39 of Dec 14, 2026, row 6).
+ * The ruling stands for 8-bit pictures, which is what the film command hands the encoder today
+ * (tools.animatic.file.pixelFormat, yuv420p). The film command asks it of tools.film.quality and
+ * tools.film.previewQuality, the trial of its own key (tools/film-trial.mjs).
+ */
+export function qualityFault(at, value) {
+  if (typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= QUALITY_MOST) return null;
+  return `${at} is ${typeof value === 'number' ? String(value) : JSON.stringify(value) ?? String(value)}: a quality is a number above 0 and at most ${QUALITY_MOST}, a fraction taken, and nothing is drawn or encoded with another`;
+}
 /** The size a tier is drawn at: the name of its entry under `formats`. The film reads a size from nowhere else. */
 export const sizeNameOf = (tier) => (tier === 'film' ? 'film' : 'preview');
 
@@ -51,6 +66,9 @@ export function filmRunSettings({ config, tier, sound = false }) {
     quality = block.previewQuality;
     if (typeof quality !== 'number' || !Number.isFinite(quality)) throw new Error(`${PREVIEW_QUALITY_AT} holds no number: a run at the preview's size (the tiers rough and preview) reads its quality there and nowhere else, and no other number stands in for it`);
   }
+  // A number that is no quality is refused in words that name its key, its value and the range (FC-39, row 6).
+  const fault = qualityFault(tier === 'film' ? FILM_QUALITY_AT : PREVIEW_QUALITY_AT, quality);
+  if (fault) throw new Error(fault);
   if (sound && (!isWord(block.sound?.encoder) || !isWord(block.sound?.bitrate))) throw new Error('tools.film.sound.encoder and tools.film.sound.bitrate are not named (they read null): a join with sound is refused until the lead names them');
   if (!isWord(block.folder)) throw new Error('tools.film.folder is not named');
   // The second proof (the lead's ruling of Dec 9, 2026, 6:10 PM MT): no chunk is proven by the first alone.
