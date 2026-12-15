@@ -1,7 +1,7 @@
-// npm run page-still: makes the still of the visitor's first view (kit/02-SUBJECT.md, The page: "First view: a
+// npm run pagestill: makes the still of the visitor's first view (kit/02-SUBJECT.md, The page: "First view: a
 // still of the landing, as a frame of the world itself"; the lead's words SP-7 and SP-11 of Dec 14, 2026).
 //
-//   npm run page-still          no flag: what is drawn, and where it goes, is written here and in the config
+//   npm run pagestill          no flag: what is drawn, and where it goes, is written here and in the config
 //
 // One frame of the world itself, drawn by the repository's own still tool (tools/still.mjs) from the landing's
 // view at the film tier, 1920 by 1080, to out/work/stills/ with its record; then the file is put, byte for byte
@@ -42,7 +42,7 @@ export function pathOfStill(config) {
  */
 export async function runPageStill({ flags = {}, config = readConfig(), draw, publicDir = rootPath(PUBLIC), say = console.log }) {
   const unknown = Object.keys(flags);
-  if (unknown.length > 0) throw new Error(`page-still takes no flag, and was given ${unknown.map((name) => `--${name}`).join(', ')}. What it draws is written in tools/page-still.mjs and where it goes in the config (page.still). Nothing was drawn.`);
+  if (unknown.length > 0) throw new Error(`pagestill takes no flag, and was given ${unknown.map((name) => `--${name}`).join(', ')}. What it draws is written in tools/page-still.mjs and where it goes in the config (page.still). Nothing was drawn.`);
   const still = pathOfStill(config);
   const made = await draw({ scene: PAGE_STILL.scene, view: PAGE_STILL.view, tier: PAGE_STILL.tier, width: String(PAGE_STILL.width), height: String(PAGE_STILL.height), out: DRAWN_TO });
   if (!made || typeof made.file !== 'string') throw new Error('The still tool wrote no still. Nothing under the public folder was touched.');
@@ -54,7 +54,7 @@ export async function runPageStill({ flags = {}, config = readConfig(), draw, pu
   mkdirSync(dirname(file), { recursive: true });
   copyFileSync(made.file, file);
   const sha256 = createHash('sha256').update(bytes).digest('hex');
-  say(`page-still: ${PUBLIC}/${still}, ${bytes.length} bytes, ${size.width} by ${size.height}, sha256 ${sha256}`);
+  say(`pagestill: ${PUBLIC}/${still}, ${bytes.length} bytes, ${size.width} by ${size.height}, sha256 ${sha256}`);
   say(`  drawn by the still tool from the view ${PAGE_STILL.view} of the scene ${PAGE_STILL.scene} at the ${PAGE_STILL.tier} tier, at commit ${made.record?.code?.commit ?? 'unknown'}; its record stands beside ${DRAWN_TO}`);
   say('  a working still: write its commit and its sha256 into the config\'s page.stillNote, which tests/core/page-still.test.ts holds the file to');
   return { file, bytes: bytes.length, width: size.width, height: size.height, sha256, drawn: made };
@@ -65,7 +65,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   Promise.all([import('./still.mjs'), import('./lib/capture.mjs'), import('./lib/site-head.mjs')])
     .then(([{ runStill }, capture, { captureOfHead }]) => runPageStill({ flags: readFlags().flags, draw: (flags) => runStill({ flags, capture: captureOfHead(capture) }) }))
     .catch((e) => {
-      console.error(`page-still: ${e.message}`);
+      console.error(`pagestill: ${e.message}`);
       process.exit(1);
     });
 }

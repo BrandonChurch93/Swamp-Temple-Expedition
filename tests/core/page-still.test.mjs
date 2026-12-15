@@ -100,16 +100,16 @@ describe('the still of the first view, as the file the repo holds', () => {
     expect(note).toContain('the format is chosen again when the still is made for good');
     expect(note).toContain(`${PAGE_STILL.width} by ${PAGE_STILL.height}`);
     expect(note).toContain(`views.${PAGE_STILL.view}`);
-    expect(note).toContain('`npm run page-still`');
+    expect(note).toContain('`npm run pagestill`');
     expect(Object.hasOwn(CONFIG.views, PAGE_STILL.view), 'the view the tool names is a view of the config').toBe(true);
-    expect(JSON.parse(readFileSync(rootPath('package.json'), 'utf8')).scripts['page-still']).toBe('node tools/page-still.mjs');
-    const rows = readFileSync(rootPath('README.md'), 'utf8').split('\n').filter((row) => row.startsWith('| `npm run page-still`'));
+    expect(JSON.parse(readFileSync(rootPath('package.json'), 'utf8')).scripts.pagestill).toBe('node tools/page-still.mjs');
+    const rows = readFileSync(rootPath('README.md'), 'utf8').split('\n').filter((row) => row.startsWith('| `npm run pagestill`'));
     expect(rows).toHaveLength(1);
     expect(rows[0]).toContain('`page.still`');
   });
 });
 
-describe('npm run page-still, with a made drawing in place of the still tool', () => {
+describe('npm run pagestill, with a made drawing in place of the still tool', () => {
   const folders = [];
   const folder = () => { const made = mkdtempSync(join(tmpdir(), 'page-still-')); folders.push(made); return made; };
   afterAll(() => { for (const made of folders) rmSync(made, { recursive: true, force: true }); });
@@ -130,7 +130,7 @@ describe('npm run page-still, with a made drawing in place of the still tool', (
     expect(made.file).toBe(join(publicDir, ...CONFIG.page.still.split('/')));
     expect(readFileSync(made.file).equals(readFileSync(join(dir, 'drawn.png')))).toBe(true);
     expect([made.bytes, made.width, made.height]).toEqual([statSync(made.file).size, 1920, 1080]);
-    expect(said[0]).toBe(`page-still: public/${CONFIG.page.still}, ${made.bytes} bytes, 1920 by 1080, sha256 ${made.sha256}`);
+    expect(said[0]).toBe(`pagestill: public/${CONFIG.page.still}, ${made.bytes} bytes, 1920 by 1080, sha256 ${made.sha256}`);
     expect(said.join('\n')).toContain('a made commit');
   }, 60000);
 
