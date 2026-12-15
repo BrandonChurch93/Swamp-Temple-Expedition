@@ -19,6 +19,12 @@
 //   "A11 Log run ropes: one voice, at the middle of the solid Beam between the piers. A18 Falling grit: one voice;
 //   its place at a tick is the point of the top of the unit's box straight above the head."
 //
+// THE HEIGHT OF A18 IS RULED ANEW (the lead, SB-13 of the same day, point 5), since the escape's own box is the whole
+// way back out and its top stands far over the rooms: "A18 stands at the top of the box of the room the stretch runs
+// through, as the config's own note on the escape reads." (The note, `mix.rooms`: "the way back out: each stretch
+// takes the room of the unit it runs through".) So the top is that of the room the head is in at the tick, handed in
+// with the tick, and no longer that of the unit's box. The kit's row: "Grit and dust pouring from the ceiling."
+//
 // The boat's bed (A06) is not here: its place is the boat's own at the tick, handed in with the tick (./of-walk.ts).
 //
 // THE TABLE (RULED_PLACES) is those words as rows. `placedVoices` reads the rows against the layout's areas, handed
@@ -54,7 +60,7 @@ export type PlaceWords =
   | { at: 'point of the box'; along: number; across: number }
   /** The middle of a solid. */
   | { at: 'middle'; solid: string }
-  /** The point of the top of the unit's box straight above the head. */
+  /** The point of the top of the box of the room the head is in, straight above the head. */
   | { at: 'above the head' };
 
 /** One row of the ruling: a bed, a unit, and its voices there. */
@@ -84,7 +90,7 @@ export interface PlaceBox { centre: Vec3; half: Vec3; turnYDeg: number }
 export type PlaceRule =
   | { kind: 'nearest'; boxes: readonly PlaceBox[]; yM: number }
   | { kind: 'fixed'; p: Vec3 }
-  | { kind: 'above'; yM: number };
+  | { kind: 'above' };
 
 /** One voice of a placed bed: its own name, its bed, its unit, where it is, and what is to be told of it. */
 export interface PlacedVoice { id: string; bed: string; unit: string; rule: PlaceRule; told: string[] }
@@ -164,20 +170,19 @@ export function placedVoices(areas: readonly PlaceArea[], ruled: readonly RuledP
         rule = { kind: 'nearest', boxes, yM };
       } else if (words.at === 'middle') {
         rule = { kind: 'fixed', p: solid(words.solid).centre };
+      } else if (words.at === 'above the head') {
+        // The top is the room's of the tick, handed to `placeAt`: nothing of the unit's own box is read.
+        rule = { kind: 'above' };
       } else {
         if (!area.bounds) throw new Error(`the bed ${row.bed} is placed by the box of ${row.unit}, and the layout gives that unit no box`);
         const [min, max] = [vec(area.bounds.min, `the box of ${row.unit}`), vec(area.bounds.max, `the box of ${row.unit}`)];
-        if (words.at === 'above the head') {
-          rule = { kind: 'above', yM: max[1] };
-        } else {
-          const [x, z] = [max[0] - min[0], max[2] - min[2]];
-          if (x === z) throw new Error(`the bed ${row.bed} is placed by the longer floor side of the box of ${row.unit}, and its two floor sides are alike`);
-          const p: Vec3 = x > z ? [min[0] + words.along * x, 0, min[2] + words.across * z] : [min[0] + words.across * x, 0, min[2] + words.along * z];
-          if (!finite(area.floor_y)) throw new Error(`the bed ${row.bed} is placed at the height of the floor of ${row.unit}, and the layout gives that unit no floor`);
-          p[1] = finite(area.water_level_y) ? Math.max(area.floor_y, area.water_level_y) : area.floor_y;
-          for (const s of area.solids) if (holds(boxOf(s), p)) told.push(`the place of ${id} lies inside the solid ${JSON.stringify(s.name)}`);
-          rule = { kind: 'fixed', p };
-        }
+        const [x, z] = [max[0] - min[0], max[2] - min[2]];
+        if (x === z) throw new Error(`the bed ${row.bed} is placed by the longer floor side of the box of ${row.unit}, and its two floor sides are alike`);
+        const p: Vec3 = x > z ? [min[0] + words.along * x, 0, min[2] + words.across * z] : [min[0] + words.across * x, 0, min[2] + words.along * z];
+        if (!finite(area.floor_y)) throw new Error(`the bed ${row.bed} is placed at the height of the floor of ${row.unit}, and the layout gives that unit no floor`);
+        p[1] = finite(area.water_level_y) ? Math.max(area.floor_y, area.water_level_y) : area.floor_y;
+        for (const s of area.solids) if (holds(boxOf(s), p)) told.push(`the place of ${id} lies inside the solid ${JSON.stringify(s.name)}`);
+        rule = { kind: 'fixed', p };
       }
       out.push({ id, bed: row.bed, unit: row.unit, rule, told });
     });
@@ -185,10 +190,16 @@ export function placedVoices(areas: readonly PlaceArea[], ruled: readonly RuledP
   return out;
 }
 
-/** Where a voice is at a tick, from the place of the head. */
-export function placeAt(rule: PlaceRule, head: Vec3): Vec3 {
+/**
+ * Where a voice is at a tick, from the place of the head. `roomTopYM` is the height of the top of the box of the room
+ * the head is in; a voice above the head needs it, and is refused without it, never set to a height by guess.
+ */
+export function placeAt(rule: PlaceRule, head: Vec3, roomTopYM?: number): Vec3 {
   if (rule.kind === 'fixed') return [rule.p[0], rule.p[1], rule.p[2]];
-  if (rule.kind === 'above') return [head[0], rule.yM, head[2]];
+  if (rule.kind === 'above') {
+    if (!finite(roomTopYM)) throw new Error('a voice placed above the head is handed no top of the room the head is in');
+    return [head[0], roomTopYM, head[2]];
+  }
   if (rule.boxes.length === 0) throw new Error('a voice placed at the nearest point of its solids is handed no solid');
   let best: { p: Vec3; d: number } | null = null;
   for (const box of rule.boxes) {

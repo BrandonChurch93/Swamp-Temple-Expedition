@@ -316,7 +316,7 @@ describe('a placed bed with ruled places', () => {
     expect(ofBeds(v)).toEqual(['the bed A04 has more than 2 voices at once at tick 7: no rule says where in the file bed/A04/causeway/3 stands']);
   });
 
-  it('a voice at a fixed point stays there wherever the head goes; the grit is at the top of the unit\'s box straight above the head', () => {
+  it('a voice at a fixed point stays there wherever the head goes; the grit is straight above the head at the top of the box of the room he stands in', () => {
     for (const x of [0, 1.5]) {
       const head: Pose = { p: [x, 1.6, -3], q: [0, 0, 0, 1] };
       const [v] = run([tickOf(1, { stands: standsIn('logrun'), head })], SEED, placedWorld);
@@ -324,9 +324,19 @@ describe('a placed bed with ruled places', () => {
       expect(askOf(v, 'bed/A10/logrun').place).toEqual([-1, 0, -6]);
       expect(askOf(v, 'bed/A11/logrun').place).toEqual([0, 3, -7]);
       expect(ofBeds(v)).toEqual([]);
-      const [e] = run([tickOf(1, { stands: { at: 'escape.roots', unit: 'escape', room: 'roots' }, head })], SEED, placedWorld);
-      expect(askOf(e, 'bed/A18/escape').place).toEqual([x, 22, -3]);
+      // The room's box is the one its faces were measured on, and not the box of the escape (whose top here is 22).
+      const [e] = run([tickOf(1, { stands: { at: 'escape.logrun', unit: 'escape', room: 'logrun' }, head })], SEED, placedWorld);
+      expect(askOf(e, 'bed/A18/escape').place).toEqual([x, BOX.max[1], -3]);
+      expect(BOX.max[1]).not.toBe(22);
+      expect(ofBeds(e)).toEqual([]);
     }
+  });
+
+  it('in a room with no box handed in the grit is left out and named, and is set to no height by guess', () => {
+    const [e] = run([tickOf(1, { stands: { at: 'escape.roots', unit: 'escape', room: 'roots' } })], SEED, placedWorld);
+    expect(faces.has('roots')).toBe(false);
+    expect(e.asks.some((a) => a.id === 'bed/A18/escape')).toBe(false);
+    expect(ofBeds(e)).toEqual(['the bed A18 is placed at the top of the room of here, and the room of roots has no box handed in: bed/A18/escape is left out']);
   });
 
   it('a bed with ruled places and none for the unit he stands in is left out and named', () => {

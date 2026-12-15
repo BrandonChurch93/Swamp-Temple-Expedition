@@ -272,8 +272,12 @@ export function voiceAfter(world: VoiceWorld, kept: VoiceKept, tick: VoiceTick, 
         halves[voice.id] = free ?? 0;
         taken.add(halves[voice.id]);
       }
+      // The top of the box of the room the walker stands in (the same room `roomOfTick` takes): a voice above the head is there.
+      const roomUnit = tick.stands.room ?? tick.stands.unit;
+      const roomTop = world.faces.get(roomUnit)?.box.max[1];
       for (const { voice, share: part } of sounding) {
-        const place = placeAt(voice.rule, tick.head.p);
+        if (voice.rule.kind === 'above' && roomTop === undefined) { faults.push(`the bed ${id} is placed at the top of the room of here, and the room of ${roomUnit} has no box handed in: ${voice.id} is left out`); continue; }
+        const place = placeAt(voice.rule, tick.head.p, roomTop);
         const heard = heardPlay(tick.head, place, [bedDb(0, numbers.beds), dbOf(part), dropDb], { behindShutDoor: false, headUnderWater: tick.headUnder, sourceAboveSurface: above(place) }, numbers);
         const from = (seconds + (halves[voice.id] * row.seconds[0]) / 2) % row.seconds[0];
         if (heard.levelDb !== null) ask(voice.id, id, 0, true, from, 1, heard.levelDb, { left: heard.left, right: heard.rightSide }, place, heard.muffleHz);

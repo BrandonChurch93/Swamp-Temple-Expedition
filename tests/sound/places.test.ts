@@ -7,7 +7,8 @@
 //   the fixed point of a unit's box: the middle of its longer floor side, one quarter across its shorter from the
 //   face of the lower number, at the floor or the water's surface, whichever is the higher; a solid it lies inside
 //   is told and the point is left there;
-//   the middle of a solid; the top of the unit's box straight above the head;
+//   the middle of a solid; straight above the head, the top of the box of the room the head is in, handed in with
+//   the tick (the lead's ruling SB-13, point 5), and refused where no top is handed in;
 //   the file is sums and one table: it reaches for nothing, reads no clock, names no device, page or file.
 // The places of the real layout are printed, not pinned: the layout is another builder's and may change.
 import { readFileSync } from 'node:fs';
@@ -147,12 +148,21 @@ describe('the voices, read against a layout', () => {
     expect(placeAt(low.rule, [0, 0, 0])[1]).toBe(-2.2);
   });
 
-  it('the middle of a solid, wherever the head is; the top of the unit\'s box straight above the head', () => {
+  it('the middle of a solid, wherever the head is; straight above the head, the top of the room handed in with the tick, whatever the unit\'s own box is', () => {
     const [mid, top] = placedVoices(made, [{ bed: 'X', unit: 'dry', voices: [{ at: 'middle', solid: 'pier' }] }, { bed: 'Y', unit: 'wet', voices: [{ at: 'above the head' }] }]);
+    expect(top.rule).toEqual({ kind: 'above' });
     for (const head of [[0, 0, 0], [7, 2, -30]] as Vec3[]) {
       expect(placeAt(mid.rule, head)).toEqual([1, 1, -6]);
-      expect(placeAt(top.rule, head)).toEqual([head[0], 5, head[2]]);
+      // The top of the room of the tick: one room is low, the next is high, and the voice goes with it.
+      for (const roomTop of [3.4, 22]) expect(placeAt(top.rule, head, roomTop)).toEqual([head[0], roomTop, head[2]]);
     }
+    // The unit's own box is not read: a unit with no box has the voice all the same.
+    expect(placedVoices([{ unit: 'wet', solids: [] }], [{ bed: 'Y', unit: 'wet', voices: [{ at: 'above the head' }] }])[0].rule).toEqual({ kind: 'above' });
+  });
+
+  it('a voice above the head is refused where no top of a room is handed in: no height is set by guess', () => {
+    expect(() => placeAt({ kind: 'above' }, [0, 0, 0])).toThrow(/handed no top of the room the head is in/);
+    expect(() => placeAt({ kind: 'above' }, [0, 0, 0], Number.NaN)).toThrow(/handed no top of the room the head is in/);
   });
 
   it('what the ruling names and the layout does not have is refused, never guessed', () => {
@@ -160,7 +170,7 @@ describe('the voices, read against a layout', () => {
     expect(one({ bed: 'X', unit: 'none', voices: [{ at: 'above the head' }] })).toThrow(/the layout has no such unit/);
     expect(one({ bed: 'X', unit: 'wet', voices: [{ at: 'nearest', solids: ['c'] }] })).toThrow(/has 0 of that name there/);
     expect(() => placedVoices([{ ...made[0], solids: [made[0].solids[0], made[0].solids[0]] }], [{ bed: 'X', unit: 'wet', voices: [{ at: 'middle', solid: 'a' }] }])).toThrow(/has 2 of that name there/);
-    expect(() => placedVoices([{ unit: 'wet', solids: [] }], [{ bed: 'X', unit: 'wet', voices: [{ at: 'above the head' }] }])).toThrow(/gives that unit no box/);
+    expect(() => placedVoices([{ unit: 'wet', solids: [] }], [{ bed: 'X', unit: 'wet', voices: [{ at: 'point of the box', along: 1 / 2, across: 1 / 4 }] }])).toThrow(/gives that unit no box/);
     expect(() => placedVoices([{ unit: 'sq', floor_y: 0, bounds: { min: [0, 0, 0], max: [4, 4, 4] }, solids: [] }], [{ bed: 'X', unit: 'sq', voices: [{ at: 'point of the box', along: 1 / 2, across: 1 / 4 }] }])).toThrow(/two floor sides are alike/);
     expect(() => placedVoices([{ unit: 'nf', bounds: { min: [0, 0, 0], max: [4, 4, 8] }, solids: [] }], [{ bed: 'X', unit: 'nf', voices: [{ at: 'point of the box', along: 1 / 2, across: 1 / 4 }] }])).toThrow(/gives that unit no floor/);
     expect(() => placeAt({ kind: 'nearest', boxes: [], yM: 0 }, [0, 0, 0])).toThrow(/handed no solid/);
@@ -219,10 +229,14 @@ describe('the ruling against the layout as it stands', () => {
     }
   });
 
-  it('A11 is at the middle of the beam; A18 is at the top of the box of the escape, straight above the head', () => {
+  it('A11 is at the middle of the beam; A18 is straight above the head at the top of the room handed in, and reads nothing of the box of the escape', () => {
     const beam = areaOf('logrun').solids.find((s) => s.name === 'Beam between the piers')!;
     expect(placeAt(voice('bed/A11/logrun').rule, head)).toEqual(beam.centre);
-    expect(placeAt(voice('bed/A18/escape').rule, [3, 1.6, -8])).toEqual([3, areaOf('escape').bounds!.max[1], -8]);
+    expect(voice('bed/A18/escape').rule).toEqual({ kind: 'above' });
+    for (const room of ['heart', 'flooded', 'roots', 'logrun']) {
+      const top = areaOf(room).bounds!.max[1];
+      expect(placeAt(voice('bed/A18/escape').rule, [3, 1.6, -8], top), room).toEqual([3, top, -8]);
+    }
   });
 
   it('the places, and what the ruling asks to be told, printed and not pinned', () => {
@@ -232,7 +246,7 @@ describe('the ruling against the layout as it stands', () => {
       `THE PLACED BEDS, ${PLACES_RULED_BY}: ${voices.length} voices`,
       `  fixed: ${fixed.join('; ')}`,
       `  nearest, the height: ${voices.filter((v) => v.rule.kind === 'nearest').map((v) => `${v.id} ${v.rule.kind === 'nearest' ? v.rule.yM : ''}`).join('; ')}`,
-      `  above the head, the height: ${voices.filter((v) => v.rule.kind === 'above').map((v) => `${v.id} ${v.rule.kind === 'above' ? v.rule.yM : ''}`).join('; ')}`,
+      `  above the head, at the top of the room of the tick: ${voices.filter((v) => v.rule.kind === 'above').map((v) => v.id).join('; ')}`,
       `  to be told (${told.length}): ${told.length ? told.join('; ') : 'nothing'}`,
     ].join('\n'));
     expect(voices.length).toBeGreaterThan(0);
@@ -261,6 +275,6 @@ describe('the file, read as text', () => {
   });
 
   it('carries the ruling word for word, and says it is not heard', () => {
-    for (const words of ['starting places, not heard, heard again', 'the posts are not counted', 'so that the two are not one sound', 'counted from the face of the lower', 'the point of the top of the unit\'s box straight above the head']) expect(text.replace(/\n\/\/\s+/g, ' '), words).toContain(words);
+    for (const words of ['starting places, not heard, heard again', 'the posts are not counted', 'so that the two are not one sound', 'counted from the face of the lower', 'the point of the top of the unit\'s box straight above the head', 'A18 stands at the top of the box of the room the stretch runs through, as the config\'s own note on the escape reads.', 'Grit and dust pouring from the ceiling.']) expect(text.replace(/\n\/\/\s+/g, ' '), words).toContain(words);
   });
 });

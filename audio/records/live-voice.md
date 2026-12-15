@@ -46,6 +46,7 @@ What each of a room's six faces is (stone, water or open) is measured from the l
 - The life of the swamp (src/sound/life.ts): no places are handed in, so none of it is asked.
 - A shut door between a sound and the head: nothing handed to the voice says so, so nothing is muffled by a door.
 - The cross-over of beds begins at the tick the walker's unit changes and is done `mix.bedCrossM` metres on: the walk tells when an edge is passed, not how far ahead one lies.
+- The config's three numbers of a room (`mix.rooms`: width, length, height) are read by nobody in the live voice, which takes a room's size from the layout's box; the landing's length there is 28 m against the layout's 46 m (section 9). Left as they are, no change (the lead, SB-13, point 9).
 - The walk's own table of `beds` differs from the kit's table for A13, A15, A16, A17, A18 and A19. Ruled by the lead (SB-12, rows 11 and 12): A13 by the kit; the five beds of the escape by the walk's rows. Section 7.
 - The loops of mechanisms M02 and M06 are asked once, whole, as src/capture/cue-sound.ts does.
 - When a sound that is no loop is over is worked out by the sums from the sound list's own lengths (`seconds`, `files`).
@@ -78,7 +79,16 @@ All of these are the lead's ruling of Dec 14, 2026: "starting places, not heard,
 - A10 Drips: "One voice in each of its five units, at a fixed point of the unit's box: at the middle of the box's longer floor side and one quarter of the way across its shorter floor side, counted from the face of the lower number; at the height of the floor or of the water's surface under that point, whichever is the higher. If the point lies inside a solid, leave it there and tell me which."
   - The floor is the layout's `floor_y` of the unit and the water's surface its `water_level_y`. No point lies inside a solid; a point on the top face of the floor's own solid is on the face, not inside (nearer than a millionth of a millimetre counts as on the face, since the layout's decimal numbers do not meet to the last digit).
 - A11 Log run ropes: "one voice, at the middle of the solid Beam between the piers."
-- A18 Falling grit: "one voice; its place at a tick is the point of the top of the unit's box straight above the head." The unit is the escape; its box is the whole way back out, and its top stands far over the roof of the rooms the walk runs through. Built as ruled; told to the lead.
+- A18 Falling grit: "one voice; its place at a tick is the point of the top of the unit's box straight above the head." The unit is the escape; its box is the whole way back out, and its top stands far over the roof of the rooms the walk runs through. RULED ANEW by the lead (SB-13 of Dec 14, 2026, point 5): "A18 stands at the top of the box of the room the stretch runs through, as the config's own note on the escape reads." The kit's row does not stand against it: "Grit and dust pouring from the ceiling. The escape, placed." Built: the height is the top of the box of the room the walker stands in at the tick (the room of his state, the same one the ring is worked out for), straight above the head. In a room with no box handed in the voice is left out and named; no height is guessed. MEASURED through the whole take (tests/apart-sound/live-whole.test.ts prints it at each run), 4290 ticks in four rooms:
+
+  | room | top of its box (m) | ticks | over the head (m) | level asked (dB) |
+  | --- | --- | --- | --- | --- |
+  | heart | 22 | 693 | 21.28 to 22.55 | −117.8 to −44.6 |
+  | flooded | 3.4 | 994 | 1.75 to 3.95 | −29.9 to −22.9 |
+  | roots | 6.9 | 1191 | 5.23 to 5.25 | −32.4 |
+  | logrun | 3.7 | 1412 | 2.04 to 2.05 | −24.3 to −24.2 |
+
+  The heart's own box is as high as the escape's (top at 22 m), so there the grit stands as far over the head as before. A starting place, not heard.
 - A voice is named by its bed and unit (`bed/A04/landing`), and by its number where a unit has two (`bed/A04/causeway/1`).
 - The boat's bed (A06) is placed at the boat of the tick, as before.
 
@@ -133,7 +143,7 @@ NOT MEASURED here: the muffle; the ring (none is made); a sum of many sounds; th
 | take | highest sum, dB against full scale | sum of gains | ear | tick | unit | sounds asked at once | ticks with a side's sum over full scale |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | the short take of the landing | +2.77 | 1.3753 | right | 1194 | landing | 9 | 219 of 2267 |
-| the first whole take | +14.25 | 5.1601 | right | 13700 | gate | 11 | 8722 of 41394 |
+| the first whole take | +14.25 | 5.1601 | right | 13700 | gate | 11 | 8757 of 41394 (8722 before A18 was ruled anew, SB-13) |
 
 No guard is built. The lead rules on one after this row. No real source stands at full scale all the time, so this is the bound of the sum and not a level anyone would read; how it sounds is UNKNOWN.
 

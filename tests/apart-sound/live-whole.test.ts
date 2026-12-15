@@ -37,7 +37,7 @@ const world = worldOf(ROOT);
 const voiceWorld = voiceWorldOf(world);
 const out = new Written();
 /** What each tick came to, as far as the tests below read it. */
-interface Row { tick: number; at: string; unit: string; room?: string; beds: string[]; headUnder: boolean; outside: boolean; lit: boolean; boat: boolean; floor: string | null; levelYM: number | null; atTheEnd: boolean; voices: { id: string; cue: string; place: readonly number[] | null; offsetSeconds: number; levelDb: number }[]; cues: string[] }
+interface Row { head: readonly number[]; tick: number; at: string; unit: string; room?: string; beds: string[]; headUnder: boolean; outside: boolean; lit: boolean; boat: boolean; floor: string | null; levelYM: number | null; atTheEnd: boolean; voices: { id: string; cue: string; place: readonly number[] | null; offsetSeconds: number; levelDb: number }[]; cues: string[] }
 const rows: Row[] = [];
 const faults = new Map<string, number>();
 let atEnd = 0;
@@ -78,7 +78,7 @@ beforeAll(() => {
     highest.add(tick.tick, tick.stands.unit, due.asks);
     for (const f of due.faults) { const kind = f.replace(/tick \d+/, 'tick N'); faults.set(kind, (faults.get(kind) ?? 0) + 1); }
     rows.push({
-      tick: tick.tick, at: tick.stands.at, unit: tick.stands.unit, room: tick.stands.room, beds: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue),
+      head: tick.head.p, tick: tick.tick, at: tick.stands.at, unit: tick.stands.unit, room: tick.stands.room, beds: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => a.cue),
       headUnder: tick.headUnder, outside: isOutside(tick.stands), lit: tick.lantern !== null, boat: tick.places.A06 !== undefined, floor: due.room?.floor ?? null, levelYM: tick.levelYM, atTheEnd: due.asks.some((a) => a.id.startsWith('bed/') && a.cue === 'A19'),
       voices: due.asks.filter((a) => a.id.startsWith('bed/')).map((a) => ({ id: a.id, cue: a.cue, place: a.place, offsetSeconds: a.offsetSeconds, levelDb: a.levelDb })), cues: events.flatMap((e) => (e.kind === 'cue' ? [e.cue] : [])),
     });
@@ -217,6 +217,29 @@ describe('the live voice through the first whole take', () => {
       expect(apart, `tick ${r.tick}`).toBeCloseTo(seconds / 2, 6);
     }
     expect(both).toBeGreaterThan(0);
+  });
+
+  // The lead's ruling SB-13 of Dec 14, 2026, point 5: "A18 stands at the top of the box of the room the stretch runs through".
+  it('the grit (A18) stands straight above the head at the top of the box of the room the stretch runs through, at every tick it is asked; its level by room is printed, not pinned', () => {
+    const byRoom = new Map<string, { ticks: number; topYM: number; least: number; most: number; nearM: number; farM: number }>();
+    for (const r of rows) {
+      const grit = r.voices.find((v) => v.id === 'bed/A18/escape');
+      if (!grit) continue;
+      expect(r.room, `tick ${r.tick}`).toBeDefined();
+      const top = voiceWorld.faces.get(r.room!)!.box.max[1];
+      expect(grit.place, `tick ${r.tick}, ${r.at}`).toEqual([r.head[0], top, r.head[2]]);
+      const up = top - r.head[1];
+      const was = byRoom.get(r.room!) ?? { ticks: 0, topYM: top, least: Infinity, most: -Infinity, nearM: Infinity, farM: -Infinity };
+      byRoom.set(r.room!, { ticks: was.ticks + 1, topYM: top, least: Math.min(was.least, grit.levelDb), most: Math.max(was.most, grit.levelDb), nearM: Math.min(was.nearM, up), farM: Math.max(was.farM, up) });
+    }
+    expect(byRoom.size).toBeGreaterThan(1);
+    // The rooms differ in height, and the grit with them: it is no longer at one height through the escape.
+    expect(new Set([...byRoom.values()].map((v) => v.topYM)).size).toBeGreaterThan(1);
+    const all = [...byRoom.values()];
+    console.log([
+      `A18 THROUGH THE WHOLE TAKE, at the top of the box of the room of the tick: asked at ${all.reduce((n, v) => n + v.ticks, 0)} ticks; level from ${Math.min(...all.map((v) => v.least)).toFixed(1)} to ${Math.max(...all.map((v) => v.most)).toFixed(1)} dB`,
+      ...[...byRoom].map(([room, v]) => `  ${room}: top of the box at ${v.topYM} m, ${v.ticks} ticks, ${v.nearM.toFixed(2)} to ${v.farM.toFixed(2)} m over the head, level from ${v.least.toFixed(1)} to ${v.most.toFixed(1)} dB`),
+    ].join('\n'));
   });
 
   it('in the escape a room\'s floor counts as water at every tick the level stands over it, and is as the room has it before', () => {
