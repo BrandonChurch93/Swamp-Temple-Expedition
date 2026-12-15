@@ -33,7 +33,10 @@
 // loudness short of the program number, the stem and its record written. Any other fault ends it with 1, nothing
 // written.
 //
-// It makes no network call and no paid call, and starts no program but the decoder of a pack that is no wave file.
+// It makes no network call and no paid call. It starts two kinds of program and no other: the decoder of a pack that
+// is no wave file (ffprobe, then ffmpeg: ./lib/wav.mjs, decodeFile), and git, which the record helper asks three
+// times of the tree on this machine as the record is made (tools/lib/record.mjs, readCommit: rev-parse twice, status
+// once). Neither opens an address.
 // How the stem sounds is not known here: that is Brandon's to hear.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

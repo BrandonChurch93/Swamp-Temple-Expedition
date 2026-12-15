@@ -12,7 +12,8 @@
 //   that is not on the list stops the tick with its row;
 //   the command, started by node and its path: the stem and its record, the rate of the pack index, the file's kind,
 //   the program loudness and the peak's bound of the config, held also against the machine's own ffmpeg; its three
-//   ends; that it opens no address and starts no program but git, which the trap does not let start.
+//   ends; that it opens no address, and that on packs that are wave files all it asks to start is git, three times,
+//   which the trap does not let start.
 // One end is NOT reached by running the command: no take of this tree holds a cue event without a place (measured
 // Dec 14, 2026: the first take 9 cue events, the whole take 519, none without one), so the end for a cue with no
 // place is held on made rows, through the function the command itself calls (./mix-core.test.mjs, layTick, endOf).
