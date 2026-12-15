@@ -1,11 +1,17 @@
 // Tests of the trial of the film's drawer (tools/film-trial.mjs): what it refuses of its flags, the folder it writes
 // under, and the quality it encodes with, a key of the trial's own (the lead's ruling FC-15 of Dec 14, 2026, point 3).
-// Nothing is drawn, encoded or written here, no browser is started and no picture is opened: the functions are asked
-// by hand, and the tree's config is read as it stands.
-import { describe, expect, it } from 'vitest';
-import { readConfig } from '../../tools/lib/config.mjs';
+// No browser is started, no world is drawn and no picture is opened: the functions are asked by hand, the tree's
+// config is read as it stands, and the frames of the cases with ffmpeg are made by code, 96 by 54, in a folder of
+// their own under out/work/tests/, made by the run and removed by it.
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { filmRunSettings } from '../../tools/lib/film-command.mjs';
-import { TRIAL_FOLDER, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialQuality } from '../../tools/film-trial.mjs';
+import { chunkPlan, encodeArgs, proofFrames } from '../../tools/lib/film-core.mjs';
+import { finishChunk } from '../../tools/lib/film-run.mjs';
+import { encodePng } from '../../tools/lib/png.mjs';
+import { TRIAL_FOLDER, TRIAL_PROOF_EVERY, TRIAL_QUALITY_AT, TRIAL_WORDS, trialConfig, trialFaults, trialQuality } from '../../tools/film-trial.mjs';
 
 const real = readConfig();
 const FLAGS = { tier: 'rough', cut: 'out/work/film/trial/made-up/MADE-UP.cut.json', takes: 'out/work/film/trial/made-up/MADE-UP.takes.json' };
@@ -25,8 +31,8 @@ describe('the quality of the trial, a key of its own', () => {
     expect(JSON.stringify(real)).toBe(before);
     expect(made.film.roughCut.quality).toBe(real.tools.film.trial.quality);
     expect(made.tools.film.folder).toBe(`${real.tools.film.folder}/${TRIAL_FOLDER}`);
-    // Nothing else of the copy differs: put the two back and it is the config.
-    const back = { ...made, film: { ...made.film, roughCut: { ...made.film.roughCut, quality: real.film.roughCut.quality } }, tools: { ...made.tools, film: { ...made.tools.film, folder: real.tools.film.folder } } };
+    // Nothing else of the copy differs: put the three back (the quality, the folder, the step of the proof) and it is the config.
+    const back = { ...made, film: { ...made.film, roughCut: { ...made.film.roughCut, quality: real.film.roughCut.quality } }, tools: { ...made.tools, film: { ...made.tools.film, folder: real.tools.film.folder, proof: { ...made.tools.film.proof, everyFrames: real.tools.film.proof.everyFrames } } } };
     expect(JSON.stringify(back)).toBe(before);
     // The film command, handed the copy, encodes a preview-size run at the trial's number and writes under the trial folder.
     for (const tier of ['rough', 'preview']) {
@@ -53,6 +59,86 @@ describe('the quality of the trial, a key of its own', () => {
     expect(real.film.roughCut.quality).toBe(29);
     expect(real.tools.film.quality).toBeNull();
     expect(real.tools.film.proof.maxMeanDifference).toBe(0.5);
+  });
+});
+
+describe('the trial proves every frame of every chunk (the lead\'s ruling FC-17, point 2a)', () => {
+  it('hands the command a step of 1 for its proof and leaves the limits as they stand', () => {
+    expect(TRIAL_PROOF_EVERY).toBe(1);
+    const made = trialConfig(real);
+    expect(made.tools.film.proof).toEqual({ ...real.tools.film.proof, everyFrames: 1 });
+    const settings = filmRunSettings({ config: made, tier: 'rough' });
+    expect(settings.proof.everyFrames).toBe(1);
+    expect([settings.proof.maxMeanDifference, settings.proof.maxPartDifference, settings.proof.parts]).toEqual([0.5, 3, { across: 8, down: 6 }]);
+    // Every frame: of a chunk of 30, all 30; of a chunk of 3, all 3.
+    expect(proofFrames(30, settings.proof.everyFrames)).toEqual(Array.from({ length: 30 }, (_, i) => i));
+    expect(proofFrames(3, settings.proof.everyFrames)).toEqual([0, 1, 2]);
+    // Whatever step the config holds, the trial's is 1.
+    const coarse = { ...real, tools: { ...real.tools, film: { ...real.tools.film, proof: { ...real.tools.film.proof, everyFrames: 30 } } } };
+    expect(trialConfig(coarse).tools.film.proof.everyFrames).toBe(1);
+    expect(coarse.tools.film.proof.everyFrames).toBe(30);
+  });
+
+  describe('on frames made by code, encoded by ffmpeg', () => {
+    const W = 96; const H = 54; const COMMIT = '1'.repeat(40); const SUM = 'a'.repeat(64);
+    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+    const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-trial-'));
+    afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+    const folder = `out/work/tests/${basename(scratch)}/film`;
+    const FILTER = 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p';
+    const { threads, aqMode, preset } = real.film.roughCut.encoder;
+    // Frames this small hold the proof at a finer quality than the tree's own, and are read over 2 by 2 parts
+    // (as tests/tools/film-command.test.mjs lays it). The step of the proof stands at 30, as a config may hold it.
+    const block = { folder, proof: { maxMeanDifference: 0.5, everyFrames: 30, parts: { across: 2, down: 2 }, maxPartDifference: 3 }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null }, trial: { quality: 12 } };
+    const config = { ...real, formats: { ...real.formats, preview: { width: W, height: H, fps: 30 } }, tools: { ...real.tools, film: block } };
+    const COLOURS = [[200, 40, 30], [220, 120, 30], [60, 160, 40], [150, 170, 40], [120, 70, 30], [40, 120, 60]];
+    const frameBytes = (index) => encodePng(W, H, (x, y) => [...COLOURS[Math.floor(x / 16) % COLOURS.length].map((v) => Math.max(0, v - (index % 20) * 3 + Math.floor(y / 2))), 255]);
+    /** A chunk of five frames with its frames written as the drawer writes them, under the settings' folder. */
+    const chunkOf = (settings, id) => {
+      const [chunk] = chunkPlan({ shots: [{ id, first: 0, last: 4, frames: 5 }], takes: { [id]: { file: 'a-take.json', sha256: SUM, from: 0 } }, settings, commit: COMMIT });
+      mkdirSync(rootPath(chunk.framesFolder), { recursive: true });
+      for (let i = 0; i < 5; i += 1) writeFileSync(rootPath(chunk.framesFolder, `frame-${String(i).padStart(6, '0')}.png`), frameBytes(i));
+      return chunk;
+    };
+    // A stand-in for an encoder that bends ONE frame, the middle one (frame 2 of 0 to 4), and no other: `how` is
+    // added to that frame's brightness, a number or an expression of the place in the frame.
+    const bent = (how) => (given) => {
+      const args = encodeArgs(given);
+      const at = args.indexOf('-vf');
+      args[at + 1] = `${args[at + 1]},geq=lum='lum(X,Y)+if(eq(N,2),${how},0)':cb='cb(X,Y)':cr='cr(X,Y)'`;
+      return args;
+    };
+    const trial = filmRunSettings({ config: trialConfig(config), tier: 'rough' });
+    const coarse = filmRunSettings({ config: { ...config, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: 12 } } }, tier: 'rough' });
+
+    it('lets a chunk in whose every frame holds both limits, and deletes its frames as always', () => {
+      const chunk = chunkOf(trial, 'held');
+      const record = finishChunk({ settings: trial, chunk });
+      expect(record.proof).toMatchObject({ pass: true, limit: 0.5, frames: 5, parts: { pass: true, limit: 3 } });
+      expect(existsSync(rootPath(chunk.framesFolder))).toBe(false);
+    }, 60000);
+
+    it('fails a chunk with ONE frame beyond the limit over the whole frame, in words that name the frame, the channel and the number', () => {
+      const chunk = chunkOf(trial, 'one-frame');
+      expect(() => finishChunk({ settings: trial, chunk, args: bent('10') })).toThrow(/^chunk one-frame does not enter the join: frame 2: [RGB] lies \+\d+\.\d\d from the drawn frame, beyond 0\.5 of 255\. Its frames stay in /);
+      // Nothing of it is recorded and its frames stay, as the command's words say.
+      expect(existsSync(rootPath(chunk.record))).toBe(false);
+      expect(readdirSync(rootPath(chunk.framesFolder))).toHaveLength(5);
+    }, 60000);
+
+    it('fails a chunk with ONE frame beyond the limit over a part while its whole frame holds, naming the frame, the part, the channel and the number', () => {
+      const chunk = chunkOf(trial, 'one-part');
+      // The left half of the middle frame lighter and its right half darker by as much: the whole frame balances, its parts do not.
+      expect(() => finishChunk({ settings: trial, chunk, args: bent('if(lt(X,W/2),8,-8)') })).toThrow(/^chunk one-part does not enter the join: frame 2, part \d across and \d down of 2 by 2: [RGB] lies [+-]\d+\.\d\d of 255 from the drawn frame over that part, beyond 3\. Its frames stay in /);
+      expect(existsSync(rootPath(chunk.record))).toBe(false);
+    }, 60000);
+
+    it('shows what the step of 1 is for: read at the first and the last frame alone, the same bent chunk is called held', () => {
+      expect(proofFrames(5, coarse.proof.everyFrames)).toEqual([0, 4]);
+      const chunk = chunkOf(coarse, 'unseen');
+      const record = finishChunk({ settings: coarse, chunk, args: bent('10') });
+      expect(record.proof).toMatchObject({ pass: true, frames: 2 });
+    }, 60000);
   });
 });
 
