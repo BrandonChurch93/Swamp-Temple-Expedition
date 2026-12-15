@@ -21,7 +21,7 @@ import { soundNumbers } from '../../src/sound/numbers.ts';
 import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 import { voiceAfter, voiceStart, type Ask, type CueRow, type RoomAsk, type VoiceKept, type VoiceTick, type VoiceWorld } from '../../src/sound/voice.ts';
 import { HighestSum, Written, heldTo } from './live-output.ts';
-import { CAUSE_NOT_KNOWN, OVER_THE_BOUND, madeOnes, ofTheTwo } from './two-faults.ts';
+import { CAUSE_NOT_KNOWN, CAUSE_NOT_WHOLE, CAUSE_UNDER_NOUGHT, OVER_THE_BOUND, madeOnes, ofTheTwo } from './two-faults.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const STREAM = 'sound/voice';
@@ -273,5 +273,18 @@ describe('a scripted run of the walk: the short take of the landing', () => {
     expect(made.causeNotKnown.filter((f) => CAUSE_NOT_KNOWN.test(f))).toHaveLength(1);
     expect(made.overTheBound.filter((f) => CAUSE_NOT_KNOWN.test(f))).toEqual([]);
     expect(made.causeNotKnown.filter((f) => OVER_THE_BOUND.test(f))).toEqual([]);
+    // The voice prints whatever cause it was handed (src/sound/voice.ts), so the pattern takes a cause under 0 and a
+    // cause that is not whole as well (the lead's ruling SB-42 of Dec 14, 2026, point 3 (b)): the voice names each
+    // once, in its own words with the cause as handed, and the check of the two takes catches each.
+    expect(made.causeUnderNought).toEqual([`the set-back of tick ${first!.tick} has the cause ${CAUSE_UNDER_NOUGHT}, which the config does not have`]);
+    expect(made.causeNotWhole).toEqual([`the set-back of tick ${first!.tick} has the cause ${CAUSE_NOT_WHOLE}, which the config does not have`]);
+    expect(made.causeUnderNought.filter(ofTheTwo)).toHaveLength(1);
+    expect(made.causeNotWhole.filter(ofTheTwo)).toHaveLength(1);
+    expect(made.causeUnderNought.filter((f) => CAUSE_NOT_KNOWN.test(f))).toHaveLength(1);
+    expect(made.causeNotWhole.filter((f) => CAUSE_NOT_KNOWN.test(f))).toHaveLength(1);
+    // No other row of the voice is taken for it: the pattern still asks the whole wording, first word to last.
+    expect(CAUSE_NOT_KNOWN.test(`${made.causeNotWhole[0]} `)).toBe(false);
+    expect(CAUSE_NOT_KNOWN.test(`x${made.causeUnderNought[0]}`)).toBe(false);
+    expect(OVER_THE_BOUND.test(made.causeUnderNought[0]!)).toBe(false);
   });
 });
