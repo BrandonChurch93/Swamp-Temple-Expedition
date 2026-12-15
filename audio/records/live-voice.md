@@ -59,7 +59,7 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 - Where no pack stood when the site was built, the build calls the world silent and the live voice is not handed over: nothing is made and nothing is asked for. That is so on the machine this was built on.
 - Where the live voice is handed over, the flat voice of cues (src/capture/cue-voice.ts) is handed nothing, so no cue sounds twice. A take that is played back is handed its ticks as a walk is and sounds through the live voice (the lead's ruling SB-22 of Dec 14, 2026, A1: "a played take sounds in the page no less than it does on main"; until that ruling it was silent in the page on this line, by his words of SB-8, point 6, and SB-12, point 3 (c), which he withdrew). The film's sound is still made by the mix, not by the page.
 - Before the visitor has touched the page (a key or a button pressed) the device makes nothing and asks for no file. A sound that runs round waits; a sound that does not and could not begin at its tick is not begun late and is counted.
-- The room: no ring in the page for now (the lead, SB-12, row 5). "The device keeps the ring's length and the first echo it is handed, as built." His reason: "how loud the ring stands and what form it has is a matter of what sounds good, and it must be one ruling for the film's mix and the page, so that both ring alike." PROPOSED and not built, kept here as proposed: one key for the ring's level under the sound, and as form one delay of the first echo's length, fed back so that it has died away after the ring's length.
+- The room's ring. As it stood until the ruling SB-39: no ring in the page (the lead, SB-12, row 5). "The device keeps the ring's length and the first echo it is handed, as built." His reason: "how loud the ring stands and what form it has is a matter of what sounds good, and it must be one ruling for the film's mix and the page, so that both ring alike." This row held as PROPOSED and not built: one key for the ring's level under the sound, and as form one delay of the first echo's length, fed back so that it has died away after the ring's length. BUILT so on the lead's ruling SB-39 of Dec 14, 2026, point 5 ("I RULE A STARTING NUMBER, as I ruled the number of voices at once: minus 12 dB, one number for all rooms alike. It is a starting number, not judged by ear by anyone; Brandon sets it by listening later"), for the page and the film's mix alike: section 13.
 - The bound at the device's end: RULED by the lead (SB-14 of Dec 14, 2026, point 8) after the measure of section 9: a guard of two parts, a fixed trim and a limiter of the tree's own code at one place at the end of the chain. Section 11 says what of it is built.
 - OPEN, the lead's word (SB-12, row 6): "a guard against a sum over full scale must stand before any pack reaches a copy that a person hears in a headset".
 - The hearing in a real browser is built (section 8): the gains, the sides and a sound that runs round, as a browser's own engine gives them, are measured there. OPEN still: the muffle as a browser's engine gives it is not measured; and the page of the built site, with the walk's own world, is the runner's.
@@ -67,7 +67,7 @@ Built: the device (src/sound/device.ts), the voice of the page (src/sound/page-v
 - The pack index of the repo (audio/packs.json, its placing a placeholder) holds one bed, A07; the other beds have no slice and stay silent on the page.
 - What the sums leave out and name is not said on the page: it is counted by its wording (src/sound/page-voice.ts, `leftOut`).
 - A tick that is not the one after the last one handed ends every sound and begins the voice anew from its seeded stream (`sound/voice`, from the config's seed).
-- The page's cut of the config carries one more top key by the sound's list: `mix`, of it the 29 paths the sums read and no note. The sound's list holds 32 paths in all (src/sound/config-paths.ts at 352def50e): the 29 of `mix` and 3 of `danger`, which the walk's list names as well. This row said 25 until Dec 14, 2026; it is set to the count of the source on the lead's word (SB-36, point 3 (a)), by the reader's small row (h) of section 12.
+- The page's cut of the config carries one more top key by the sound's list: `mix`, of it the 30 paths the sums read and no note. The sound's list holds 33 paths in all (src/sound/config-paths.ts): the 30 of `mix` and 3 of `danger`, which the walk's list names as well. This row said 25 until Dec 14, 2026; it is set to the count of the source on the lead's word (SB-36, point 3 (a)), by the reader's small row (h) of section 12. It held 32 and 29 at 352def50e; the one more is the level of the room's ring, `mix.roomRingDb` (section 13).
 - The ticks that pass while the code of the voice is on its way are handed to the sums in their order as ticks that are gone.
 
 ## 6. The places of the placed beds: the lead's ruling of Dec 14, 2026 (SB-12, rows 7 to 10)
@@ -130,7 +130,7 @@ These rows were measured before the live trim (SB-14). With the trim every level
 
 UNKNOWN: how any of it sounds. These are levels read by code, and nobody has listened.
 
-NOT MEASURED here: the muffle; the ring (none is made); a sum of many sounds; the walk's own world and the kept packs in a browser; the page of the built site and a take played back in it (the runner's files); any headset.
+NOT MEASURED here: the muffle; the ring (the hearing hands its device no door for the ring, and the context it hands the device gives no delay, so none is made there: section 13); a sum of many sounds; the walk's own world and the kept packs in a browser; the page of the built site and a take played back in it (the runner's files); any headset.
 
 ## 9. Rows owed to the lead (SB-12, rows 5, 6 and 13), MEASURED on Dec 14, 2026
 
@@ -141,6 +141,7 @@ NOT MEASURED here: the muffle; the ring (none is made); a sum of many sounds; th
 - tools/measure.mjs: `'npm run sound and, once it is built, npm run mix'`. src/capture/interface.ts: "The take's sound events, for `npm run mix`. None exists yet."
 - No file under tools/, pipeline/, src/ or tests/ names a node or a filter that makes a ring (searched: amix, aecho, afir, reverb, convolver, createConvolver, createDelay).
 - The ring's length and the first echo are worked out in src/sound/mixing.ts (`roomOf`), called by src/sound/voice.ts alone (`roomOfTick`), handed on by src/sound/live.ts and kept by src/sound/device.ts (`roomAsked`). Nothing reads what the device keeps.
+- SINCE THEN (the lead's ruling SB-39 of Dec 14, 2026, point 5): the rows of this answer are the measure of their day. The film's mix stands (audio/records/mix.md) and lays a ring; src/sound/device.ts names `createDelay` and makes a ring of the room it keeps (section 13).
 
 **Row 6: the highest sum at one tick of the gains of all sounds asked at once, every source taken at full scale.** The gains are those the sums ask at each ear, added as they stand: what the device's end would come to if every source stood at full scale and all rose together. Measured in node, no browser (tests/sound/live-output.ts, `HighestSum`; printed at each run by tests/sound/live.test.ts and tests/apart-sound/live-whole.test.ts). The performer has two takes, and tools/kept-take.json names the second as the kept one (41394 ticks):
 
@@ -281,13 +282,13 @@ OPEN:
 
 ## 12. Open rows, one list (the lead, SB-31 of Dec 14, 2026, point 4 (b) and (c); SB-33, point 3)
 
-One list of what the plan speaks of and this line does not yet do, with what each row waits on. NONE OF IT IS BUILT NOW; the lead rules what is done and when, and the rows go on Brandon's list of what is left. The small rows are the reader's (its note of Dec 14, 2026, 09:29:54 PM MST), set down here as it sent them.
+One list of what the plan speaks of and this line does not yet do, with what each row waits on. NONE OF IT IS BUILT NOW; the lead rules what is done and when, and the rows go on Brandon's list of what is left. SINCE THEN row 1 of the six, the room's ring, is built on the lead's ruling SB-39 of Dec 14, 2026, point 5; it stays in the list with what it still waits on. The small rows are the reader's (its note of Dec 14, 2026, 09:29:54 PM MST), set down here as it sent them.
 
 Six things the plan speaks of and the line does not yet do live:
 
 | | What | As it stands | Waits on |
 | --- | --- | --- | --- |
-| 1 | The room's ring | Worked out by the voice and handed to the device, which keeps it and sounds none (src/sound/device.ts). The mix makes none either. | A number that says how loud a room's ring stands against the sound itself: none is in the config, and none is made up. Then a ruling to build it, on the page and in the mix alike. |
+| 1 | The room's ring | BUILT on the lead's ruling SB-39 of Dec 14, 2026, point 5 (section 13): the page's device makes it and the film's mix lays it, of the same three numbers of one sum (src/sound/ring.ts) at the config's one number `mix.roomRingDb`. Until then: worked out by the voice and handed to the device, which kept it and sounded none; the mix made none either. | Brandon's listening, which sets the number. A ruling on the form and on how the number is read, both the build's and ruled by nobody. A ruling on the live trim, which was worked out without the ring. A measure in a real browser: none is made. |
 | 2 | A shut door's muffle | Nothing handed to the voice says a door is shut, so nothing is muffled by a door (src/sound/voice.ts). | The walk handing in which doors stand shut between a sound and the head; a ruling on that hand-over. |
 | 3 | The life of the swamp | The sums stand (src/sound/life.ts); no place of a thing of life is known to the walk, so none is asked. | The places where the things of life could be, ruled or given by the world; then the hand-over to the voice. |
 | 4 | Speed and force choosing a cue's file and its level | The sum stands (src/sound/mixing.ts, `forceOf`); a cue of the walk carries no speed, so a cue's files are given in turn, by count. | The walk writing a speed with a cue event; a ruling on that, since it is the walk's contract. |
@@ -316,3 +317,53 @@ The reader's small rows, none a fault by its reading:
 - (f) Where more sounds that may not give way are asked than the bound allows, src/sound/voice.ts names it and goes on over the bound. RULED by the lead (SB-39 of Dec 14, 2026, point 3): "The behaviour stays as it stands in both"; "one check is added in each of the two test files"; "through the two kept takes no tick names either fault." The checks: one case each in tests/sound/live.test.ts and tests/apart-sound/live-whole.test.ts, with the fault's wording held in tests/sound/two-faults.ts and asked of the voice on a made row (section 3). Waits on nothing.
 - (g) A set-back whose cause the config does not have is named and left silent, not stopped on. RULED by the lead (SB-39 of Dec 14, 2026, point 3), in the same words as (f): the behaviour stays, and the same two cases hold that through the two kept takes no tick names it; its wording too is held in tests/sound/two-faults.ts and asked of the voice on a made row. Waits on nothing.
 - (h) Section 5 of this record said of `mix` "the 25 paths the sums read"; src/sound/config-paths.ts holds 32 paths at 352def50e, 29 of `mix` and 3 of `danger`, by the reader's count and by the builder's. TURNED on the lead's word (SB-36, point 3 (a)): section 5 now names the 32, the 29 and the 3. Waits on nothing.
+
+## 13. The room's ring: built on the lead's ruling SB-39 of Dec 14, 2026, point 5
+
+The ruling: "I RULE A STARTING NUMBER, as I ruled the number of voices at once: minus 12 dB, one number for all rooms alike. It is a starting number, not judged by ear by anyone; Brandon sets it by listening later", "and the config's note says so in those words". The number is `mix.roomRingDb` of config/showcase.json, -12, with its note beside it. Nobody has heard a ring: how it sounds is UNKNOWN until Brandon has listened.
+
+What is built:
+
+- The sum (src/sound/ring.ts, `ringOf`): of a room's two times, which the voice works out as before (src/sound/mixing.ts, `roomOf`), and the config's number it gives three numbers: the delay between two echoes, what each echo is of the one before it (the feedback), and what the first echo is of the sound.
+- The page (src/sound/device.ts): once the limiter stands, every sound goes to the limiter as before and beside it to one bus; a room asked gets a send from that bus, one delay fed back through a gain, and one gain from the delay to the limiter. The send of the room asked is led to 1 over one tick and the send of every other room to 0, so a room that is left rings out and takes in nothing new. A room asked again has its ring already. src/sound/page-voice.ts hands the device the sum with the config's number.
+- The film's mix (pipeline/sound/lib/mix-core.mjs, `LaidSound` with `ring`; pipeline/sound/mix.mjs): the same three numbers of the same sum, laid sample by sample, the sends led alike. Its record names every room rung (audio/records/mix.md, section 8).
+
+THE FORM IS NOT RULED. It is the form section 5 of this record held as proposed since the ruling SB-12: one delay of the length of the room's first echo, fed back so that the ring is 60 dB down after the room's ring length (the rule the ring length is worked out by names that time so). What a room gives back is a row of echoes, one each delay. It is the build's, heard by nobody.
+
+HOW THE NUMBER IS READ IS NOT RULED. The build's reading: the number says how far the whole ring stands under the sound itself by energy, the sum of the squares of all its echoes against the square of the sound. So a room that rings long and a room that rings short stand alike under the sound, as "one number for all rooms alike" asks; the long one has the fainter first echo.
+
+MEASURED by sum on Dec 14, 2026, at the config's -12 (the rooms as the voice works them out of the layout's boxes and the config's faces; each room with its own floor and, where the water may rise, with water; printed by a scratch file outside the tree, pinned by no test):
+
+| room | floor | ring length, s | first echo, ms | feedback | first echo, of the sound | a steady tone in step, with its ring, over the tone alone, dB |
+| --- | --- | --- | --- | --- | --- | --- |
+| landing | water | 1.10 | 58.02 | 0.6938 | 0.1809 | 4.03 |
+| boardwalk | water | 0.66 | 39.14 | 0.6640 | 0.1878 | 3.86 |
+| crossing | water | 0.61 | 36.50 | 0.6599 | 0.1887 | 3.83 |
+| causeway | water | 0.58 | 34.95 | 0.6576 | 0.1892 | 3.82 |
+| gate | stone | 0.37 | 24.35 | 0.6343 | 0.1942 | 3.70 |
+| gate | water | 0.37 | 24.35 | 0.6351 | 0.1940 | 3.70 |
+| logrun | stone | 1.25 | 9.66 | 0.9482 | 0.0798 | 8.10 |
+| logrun | water | 1.32 | 9.66 | 0.9507 | 0.0779 | 8.23 |
+| roots | stone | 5.64 | 16.33 | 0.9802 | 0.0498 | 10.91 |
+| roots | water | 6.42 | 16.33 | 0.9826 | 0.0467 | 11.31 |
+| flooded | water | 5.07 | 12.96 | 0.9825 | 0.0468 | 11.30 |
+| sideroom | stone | 3.03 | 8.77 | 0.9802 | 0.0498 | 10.91 |
+| sideroom | water | 3.41 | 8.77 | 0.9824 | 0.0469 | 11.28 |
+| heart | stone | 0.43 | 27.92 | 0.6355 | 0.1940 | 3.71 |
+| heart | water | 0.43 | 27.92 | 0.6362 | 0.1938 | 3.71 |
+| escape | open | 1.11 | 80.23 | 0.6063 | 0.1998 | 3.56 |
+| escape | water | 1.53 | 80.23 | 0.6963 | 0.1803 | 4.05 |
+
+- A broad sound and its ring together stand 0.27 dB over the sound alone, by power, in every room (held by tests/sound/ring.test.ts).
+- A steady tone is not held by that sum. At a pitch whose period goes a whole number of times into the delay the echoes come back in step and add up: the last column, 3.56 dB at the least and 11.31 dB at the most (the hall of roots with water). At other pitches less, and at some the ring takes away.
+- THE LIVE TRIM (section 11, `mix.live.trimDb`) was worked out without the ring: the highest sum of the gains asked, which tests/apart-sound/live-whole.test.ts bounds, counts the asks' gains alone and no ring. The key is not this builder's to open. The limiter stands behind the ring's last gain, so what the ring adds goes through it.
+
+NOT MEASURED: the ring in a real browser. The hearing (section 8) hands its device no door for the ring, and the context it hands gives no delay; it has no case of the ring. In node the device is held against a made-up audio context (tests/sound/device-ring.test.ts): which nodes are made, what they are joined to, and the numbers they are given.
+
+As it stands and ruled by nobody:
+
+- A context that gives no delay rings no room, and the device says nothing of it. A ring that cannot be made is said once ("The room's ring is not made: ..."), no ring is tried again, and the sounds sound on.
+- The page takes a room's delay in seconds; the mix lays it at the nearest whole number of samples, and at one sample where it is shorter than half of one.
+- A sound that began in the room left is no longer sent to that room's ring once its send has come to 0, and is sent to the ring of the room entered.
+
+The tests: tests/sound/ring.test.ts (8 cases, the sum and its text), tests/sound/device-ring.test.ts (6, the device), tests/sound/mix-ring.test.mjs (9, the mix against a sum made anew), one case each in tests/sound/numbers.test.ts (the key and its note), tests/sound/page-voice.test.ts (the page hands the sum with the config's number) and tests/sound/mix.test.mjs (the command's record of the rooms rung). Each was seen red once on a copy broken by hand.

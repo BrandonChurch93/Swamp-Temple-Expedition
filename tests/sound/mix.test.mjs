@@ -32,6 +32,7 @@ import { LiveVoice } from '../../src/sound/live.ts';
 import { soundNumbers } from '../../src/sound/numbers.ts';
 import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 import { VOICE_STREAM } from '../../src/sound/page-voice.ts';
+import { ringOf } from '../../src/sound/ring.ts';
 import { ANY_OTHER_FAULT, ENDS, FILE_KIND, LaidSound, NoPlace, layTick, loudnessOf, sampleOfTick, soundOfWav, truePeakOf } from '../../pipeline/sound/lib/mix-core.mjs';
 import { wavBytes } from '../../pipeline/sound/lib/wav.mjs';
 import { fileDir } from './helpers.mjs';
@@ -397,6 +398,31 @@ describe('the command as it is started, by node and its path', () => {
     const said = runs.first.stdout.trim().split('\n');
     expect(said[said.length - 1]).toBe(`mix: ${record.lastRow}`);
     expect(runs.first.stdout).toContain("this is the world's stem alone: no music and no spoken word is in it. How it sounds is not known here.");
+  });
+
+  // The lead's ruling SB-39 of Dec 14, 2026, point 5 (the room's ring: "minus 12 dB, one number for all rooms alike").
+  it('the rooms the voice asks through the take ring in the stem by the page\'s own sum at the config\'s one number, and the record names each room rung: its two times, its delay in samples, its two factors, and that sound was sent into it', () => {
+    const record = JSON.parse(readFileSync(join(out.first, recordName), 'utf8'));
+    expect(record.rooms.ringDb).toBe(config.mix.roomRingDb);
+    expect(record.rooms.rule).toContain('src/sound/ring.ts at the level mix.roomRingDb');
+    expect(record.rooms.rung.length).toBeGreaterThan(0);
+    const units = config.mix.rooms.map((room) => room.unit);
+    for (const rung of record.rooms.rung) {
+      expect(Object.keys(rung)).toEqual(['unit', 'floor', 'ringSeconds', 'firstEchoSeconds', 'delayFrames', 'feedback', 'firstEcho', 'ticksSentInto']);
+      expect(units, rung.unit).toContain(rung.unit);
+      const ring = ringOf(rung, { ringDb: config.mix.roomRingDb });
+      expect([rung.feedback, rung.firstEcho], rung.unit).toEqual([ring.feedback, ring.firstEcho]);
+      expect(rung.delayFrames, rung.unit).toBe(Math.max(1, Math.round(ring.delaySeconds * PACK_RATE)));
+      expect(rung.ticksSentInto, rung.unit).toBeGreaterThan(0);
+    }
+    // No room is rung twice. At every tick laid one room at the most is sent into, but for the tick of a change of room, where the room left is sent into once more while its send is led to 0.
+    expect(new Set(record.rooms.rung.map((r) => [r.unit, r.floor, r.ringSeconds, r.firstEchoSeconds].join('|'))).size).toBe(record.rooms.rung.length);
+    expect(record.rooms.rung.reduce((sum, r) => sum + r.ticksSentInto, 0)).toBeLessThanOrEqual(record.take.ticks + 1 + record.asked.roomAsks);
+    // The record no longer says that no ring is made, and says where the mix's ring is not the page's.
+    expect(record.notThePage.join(' ')).not.toContain('no ring is made');
+    expect(record.notThePage.join(' ')).toContain("a room's delay is laid at the nearest whole number of samples");
+    // The same take rings the same rooms twice.
+    expect(JSON.parse(readFileSync(join(out.second, recordName), 'utf8')).rooms).toEqual(record.rooms);
   });
 
   it('brings the stem to the config\'s program loudness with no true peak over the config\'s bound, by one gain; the numbers of the record are those of the file, measured here again and by the machine\'s own ffmpeg', () => {

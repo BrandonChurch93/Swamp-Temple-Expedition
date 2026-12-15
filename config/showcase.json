@@ -3294,6 +3294,8 @@
       "absorptionOpenNote": "The build's starting number (addendum 005, rule 23) of the world's sound, free to tune: an opening gives no sound back, so it keeps all of it (Sabine's open window); for the open sides and tops of the outside units and the open top of the heart.",
       "note": "How a room rings, worked out from its size in mix.rooms and from what its faces keep of a sound. Read by src/sound/numbers.ts and handed to src/sound/mixing.ts, which holds no number of its own. Which face of which room is stone, water or open is not set here."
     },
+    "roomRingDb": -12,
+    "roomRingDbNote": "The build's starting number (the lead's ruling SB-39 of Dec 14, 2026, point 5: \"minus 12 dB, one number for all rooms alike. It is a starting number, not judged by ear by anyone; Brandon sets it by listening later\"): how far the ring of a room stands against the sound itself, in dB, the same for every room. The build's reading of it, ruled by nobody and heard by nobody: the whole ring against the sound by energy, in the form of one delay of the room's first echo, fed back so that the ring is 60 dB down after the room's ring length (src/sound/ring.ts). Read by src/sound/numbers.ts; the page's device (src/sound/device.ts) and the film's mix (pipeline/sound/lib/mix-core.mjs) ring by it alike. The live trim mix.live.trimDb was worked out without the ring.",
     "bedCrossM": 3,
     "bedCrossMNote": "The build's starting number (addendum 005, rule 23) of the world's sound, free to tune: the width in metres, half on each side of the edge of two areas, over which the beds of the one go out and the beds of the other come in by equal power; kit/12-SOUND.md, 8: \"Beds cross over at the edges of areas with no cut.\"",
     "force": {

@@ -4,9 +4,10 @@
 //
 // This file takes the config as an object handed in and gives each pure file of src/sound the numbers it asks for,
 // in the shape it asks for them: mixing.ts (distance, room, muffle, variation, force, the beds under an event),
-// beds.ts (the cross-over), life.ts (the gap), loops.ts (the mechanism), setback.ts (the drop and the cues) and
-// limiter.ts (the ceiling, the look-ahead and the letting go). It opens no file and reads no clock. A number that
-// is missing, or is no number, is refused with its path: nothing is filled in by a guess.
+// ring.ts (how far a room's ring stands against the sound), beds.ts (the cross-over), life.ts (the gap), loops.ts
+// (the mechanism), setback.ts (the drop and the cues) and limiter.ts (the ceiling, the look-ahead and the letting go).
+// It opens no file and reads no clock. A number that is missing, or is no number, is refused with its path: nothing
+// is filled in by a guess.
 //
 // One number is not of `mix`: the drop of the world's sound at a set-back takes `danger.flashSeconds`, since the
 // set-back's sound plays with the flash (the lead's ruling, Dec 14, 2026: no second key).
@@ -43,6 +44,7 @@ export const SOUND_PATHS: readonly string[] = [
   'mix.room.absorptionWater',
   'mix.room.sabine',
   'mix.room.speedOfSoundMs',
+  'mix.roomRingDb',
   'mix.rooms',
   'mix.setBack.dropDb',
   'mix.setBack.returnSeconds',
@@ -60,6 +62,8 @@ export interface RoomRow { unit: string; space: string; size: RoomSize | null }
 export interface SoundNumbers {
   distance: DistanceNumbers;
   room: RoomNumbers;
+  /** How far a room's whole ring stands against the sound itself, in dB (`mix.roomRingDb`; ./ring.ts). */
+  ring: { ringDb: number };
   absorption: Absorption;
   rooms: RoomRow[];
   muffle: MuffleNumbers;
@@ -130,6 +134,7 @@ export function soundNumbers(config: unknown): SoundNumbers {
   return {
     distance: { nearM: n('mix.distance.nearM'), rolloff: n('mix.distance.rolloff'), farM: n('mix.distance.farM') },
     room: { speedOfSoundMs: n('mix.room.speedOfSoundMs'), sabine: n('mix.room.sabine') },
+    ring: { ringDb: n('mix.roomRingDb') },
     absorption: { stone: n('mix.room.absorptionStone'), water: n('mix.room.absorptionWater'), open: n('mix.room.absorptionOpen') },
     rooms,
     muffle: { shutDoorHz: n('mix.muffle.shutDoorHz'), underWaterHz: n('mix.muffle.underWaterHz') },

@@ -79,16 +79,17 @@ Each row stands in every record the command writes.
 - The rate is the pack index's; the page's device runs at its own.
 - A sound off its own speed is read between two samples in a straight line; speed, muffle and gains are led sample by sample over the tick they are asked in.
 - The muffle is a low-pass of the second order by the sum the browsers publish for theirs, with the resonance the browsers have where nobody sets one (`BROWSER_LOW_PASS_Q_DB` in mix-core: the page's device sets none).
-- No ring is made of the room the voice asks for, as the page makes none.
+- The room's ring is laid, as the page's device makes it, of the same three numbers of one sum (src/sound/ring.ts at the config's `mix.roomRingDb`; the lead's ruling SB-39 of Dec 14, 2026, point 5; audio/records/live-voice.md, section 13). Until that ruling this row said that no ring is made. Two rows of the record say where the mix's ring is not the page's: a room's delay is laid at the nearest whole number of samples, and the page's device takes it in seconds; what a room would ring on past the last sample laid is not laid.
+- The record names the rooms rung (`rooms`): the number, and for each room its two times, its delay in samples, its two factors and at how many ticks sound was sent into it.
 
-## 9. MEASURED on tones (Dec 14, 2026, the builder's machine; printed, not pinned by a test)
+## 9. MEASURED on tones (Dec 14, 2026, the builder's machine; printed, not pinned by a test; run anew with the room's ring)
 
 The packs: one file of tones made by sums on the builder's machine, outside the tree, with an index made beside it that names slices for some cues and not for others. A sound asked of a cue with no slice makes no sound and is counted and named in the record.
 
 | | the first take (`landing`) | the whole take (`whole`) |
 | --- | --- | --- |
 | end | 0 | 0 |
-| seconds the command took | 6.9 | 71.6 |
+| seconds the command took | 7.1 | 73.3 |
 | ticks, first to last | 2267, 1 to 2267 | 41394, 1 to 41394 |
 | length of the take | 37.783 s | 689.900 s |
 | cue events, of them with no place | 9, 0 | 519, 0 |
@@ -98,20 +99,24 @@ The packs: one file of tones made by sums on the builder's machine, outside the 
 | asked of cues with no slice | 11 sounds of 8 cues | 282 sounds of 62 cues |
 | samples an ear, at 48000 | 1815200 (37.817 s) | 33116800 (689.933 s) |
 | bytes of the stem | 10891244 | 198700844 |
-| as laid: loudness, true peak | -27.22 LUFS, -14.90 dB | -19.31 LUFS, -4.53 dB |
-| the one gain | 9.22 dB | 1.31 dB |
-| of the file: loudness, true peak | -18.00 LUFS, -5.67 dB | -18.00 LUFS, -3.22 dB |
+| rooms rung | 1 | 14 |
+| as laid: loudness, true peak | -27.26 LUFS, -15.00 dB | -20.32 LUFS, -4.03 dB |
+| the one gain | 9.26 dB | 2.32 dB |
+| of the file: loudness, true peak | -18.00 LUFS, -5.74 dB | -18.00 LUFS, -1.72 dB |
+
+Before the room's ring was laid (the measure of the same day, the same packs): 6.9 s and 71.6 s; as laid -27.22 LUFS, -14.90 dB and -19.31 LUFS, -4.53 dB; the one gain 9.22 dB and 1.31 dB; of the file -18.00 LUFS, -5.67 dB and -18.00 LUFS, -3.22 dB. Every other row of the table reads as it did. With the ring the tones of the whole take stand 1.01 dB lower in loudness as laid, and their true peak 0.50 dB higher: a steady tone and its ring add up or take away by the tone's pitch (audio/records/live-voice.md, section 13).
 
 - The first take twice: the same bytes. Under the trap of the network (tests/sound/no-network-trap.cjs): no entry of the network; the only program asked to start was git, three times: rev-parse twice and status once, which the record helper asks of the tree on this machine (tools/lib/record.mjs, readCommit), and the trap let none of the three start; the stem was the same, byte for byte. Put right on the lead's word (SB-38, point 2 (c)): this row named diff, which the helper does not ask. Held by test since (tests/sound/mix.test.mjs): the three starts as the trap wrote them down, word for word and in their order, and no other; each refused.
-- The machine's own ffmpeg read the stem of the first take at -18.0 LUFS and a true peak of -5.7 dBFS. The test holds the two within 0.1 dB and 0.15 dB of the command's own.
+- The machine's own ffmpeg read the stem of the first take at -18.0 LUFS and a true peak of -5.7 dBFS, before the ring was laid; it was not asked by hand again since. The test asks it at every run on its own made packs and holds the two within 0.1 dB and 0.15 dB of the command's own.
 - On packs of clicks (a click every twentieth of a second) the command ends with 4, the stem and its record are written, the true peak stands at the bound, and the loudness stands more than 1 dB short of the program number. Held by test.
 - These numbers are of tones. They say nothing of the world's sounds: no pack of a kept sound exists in this tree, and none was read.
 
 ## 10. The tests
 
 - tests/sound/mix-core.test.mjs, 29 cases, in the quick list: the sums alone, with no file and no take.
-- tests/sound/mix.test.mjs, 15 cases, in the slow list: behind the voice on made-up ticks and on the first take; the command as it is started, three runs of the first take on made packs and seven that end with 1. Two of the seven, added on the lead's word (SB-38, point 2 (d)), play a pack that is no wave file, one for each place the decoder refuses (pipeline/sound/lib/wav.mjs, decodeFile): words that are no sound, which ffprobe cannot read, and a pack whose head ffprobe reads and whose sound ffmpeg cannot decode. Each is run under the trap, and the trap's log tells which of the two programs were asked. Not played by a case of the mix: a pack that is no wave file and that decodes.
-- The whole take is not played by a test. One run of the command on it takes about 72 s on the builder's machine.
+- tests/sound/mix-ring.test.mjs, 9 cases, in the quick list: the room's ring as the mix lays it, on a click and a steady level made by sums, against a sum made anew.
+- tests/sound/mix.test.mjs, 16 cases, in the slow list: behind the voice on made-up ticks and on the first take; the command as it is started, three runs of the first take on made packs and seven that end with 1. Two of the seven, added on the lead's word (SB-38, point 2 (d)), play a pack that is no wave file, one for each place the decoder refuses (pipeline/sound/lib/wav.mjs, decodeFile): words that are no sound, which ffprobe cannot read, and a pack whose head ffprobe reads and whose sound ffmpeg cannot decode. Each is run under the trap, and the trap's log tells which of the two programs were asked. Not played by a case of the mix: a pack that is no wave file and that decodes.
+- The whole take is not played by a test. One run of the command on it takes about 73 s on the builder's machine (72 s before the room's ring was laid).
 
 ## 11. What stands open
 
@@ -121,5 +126,6 @@ The packs: one file of tones made by sums on the builder's machine, outside the 
 - Music and spoken words: stems of their own; who lays the stems together, and where, is not ruled.
 - A pack of kept sounds: none exists here. The whole run on true packs, its loudness, its true peak and whether the program number is reached, is measured when one does.
 - The length of a sound: the voice takes it from the sound list (`seconds`), not from the pack's own slice. Where the two differ the mix follows the voice, and counts a sound that stands past its slice's end (0 in both runs above).
-- The room's ring, a shut door's muffle, the life of the swamp, speed and force choosing a file, and a mechanism's start, loop and stop: the live voice does not yet do them (audio/records/live-voice.md, section 12), so the mix, which asks the voice, does not either. When the voice does, the mix follows with no change, but for the ring, which the mix would have to make as the page's device would.
+- A shut door's muffle, the life of the swamp, speed and force choosing a file, and a mechanism's start, loop and stop: the live voice does not yet do them (audio/records/live-voice.md, section 12), so the mix, which asks the voice, does not either. When the voice does, the mix follows with no change.
+- The room's ring: laid since the lead's ruling SB-39 of Dec 14, 2026, point 5. Its number is a starting number nobody has judged by ear; its form and the reading of the number are the build's and ruled by nobody (audio/records/live-voice.md, section 13).
 - No row in package.json, by the lead's word.

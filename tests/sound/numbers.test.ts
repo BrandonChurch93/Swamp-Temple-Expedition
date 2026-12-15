@@ -187,6 +187,32 @@ describe('the reading of the numbers', () => {
     expect(JSON.stringify(soundNumbers(longer))).toBe(JSON.stringify(n));
   });
 
+  // The lead's ruling SB-39 of Dec 14, 2026, point 5: "I RULE A STARTING NUMBER, as I ruled the number of voices at once: minus 12 dB, one number for all rooms alike. It is a starting number, not judged by ear by anyone; Brandon sets it by listening later, and the config's note says so in those words. My word to open config/showcase.json is GIVEN for that one key under mix and its note, and for nothing else in that file."
+  it('mix.roomRingDb is one number under 0 for all rooms alike, given as the config has it, with a note that says in the lead\'s words that it is a starting number nobody has judged by ear, and how the build reads it; it stands behind the block of the room and ahead of mix.bedCrossM', () => {
+    expect(typeof config.mix.roomRingDb).toBe('number');
+    expect(config.mix.roomRingDb).toBeLessThan(0);
+    expect(n.ring).toEqual({ ringDb: config.mix.roomRingDb });
+    expect(SOUND_PATHS).toContain('mix.roomRingDb');
+    const note = String(config.mix.roomRingDbNote);
+    expect(note.startsWith("The build's starting number (the lead's ruling SB-39 of Dec 14, 2026, point 5: ")).toBe(true);
+    for (const words of ['"minus 12 dB, one number for all rooms alike. It is a starting number, not judged by ear by anyone; Brandon sets it by listening later"', 'the same for every room', 'ruled by nobody and heard by nobody', 'the whole ring against the sound by energy', 'src/sound/ring.ts', 'The live trim mix.live.trimDb was worked out without the ring']) expect(note, words).toContain(words);
+    expect(note.slice(0, 60)).not.toBe("The build's starting number (addendum 005, rule 23), free to");
+    // One number, and no number of a room's own: no row of mix.rooms and no key of the block mix.room holds a level of a ring.
+    for (const room of config.mix.rooms as Record<string, unknown>[]) expect(Object.keys(room).filter((key) => /ring/i.test(key)), String(room.unit)).toEqual([]);
+    expect(Object.keys(config.mix.room).filter((key) => /ring/i.test(key))).toEqual([]);
+    expect(Object.keys(config.mix).filter((key) => /ring/i.test(key))).toEqual(['roomRingDb', 'roomRingDbNote']);
+    // Its place: the one key and its note, between the block of the room and the width of the beds' cross-over.
+    const keys = Object.keys(config.mix);
+    expect(keys.slice(keys.indexOf('room'), keys.indexOf('bedCrossM') + 1)).toEqual(['room', 'roomRingDb', 'roomRingDbNote', 'bedCrossM']);
+    // Moving it moves the ring's number of the reading and no other.
+    const moved = copy();
+    moved.mix.roomRingDb -= 6;
+    const { ring, ...rest } = soundNumbers(moved);
+    const { ring: _was, ...restWas } = n;
+    expect(ring).toEqual({ ringDb: config.mix.roomRingDb - 6 });
+    expect(JSON.stringify(rest)).toBe(JSON.stringify(restWas));
+  });
+
   // The lead's ruling SB-14 of Dec 14, 2026, point 10: "Its numbers are config keys: the ceiling is mix.truePeakMaxDb; the look-ahead starts at 5 ms and the letting go at 250 ms, neither heard, marked so."
   it('the limiter takes the ceiling mix.truePeakMaxDb and the look-ahead and the letting go of mix.live, each more than 0, each with a note that says it is not heard', () => {
     expect(n.limiter).toEqual({ ceilingDb: config.mix.truePeakMaxDb, lookAheadSeconds: config.mix.live.lookAheadSeconds, releaseSeconds: config.mix.live.releaseSeconds });

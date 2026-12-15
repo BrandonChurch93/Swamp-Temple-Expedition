@@ -5,7 +5,8 @@
 // THE WORLD is made from the same sources and the same systems as the page's own (../capture/walked.ts), so the
 // state the page hands over is read by the table it was made by. The numbers of the sums come from the page's cut
 // of the config (./config-paths.ts); the limiter's are among them, and are handed to the limiter's door with the
-// device's context (./limiter.ts: the limiter stands at the device's end, and without it nothing sounds).
+// device's context (./limiter.ts: the limiter stands at the device's end, and without it nothing sounds). So is the
+// level of a room's ring: the device is handed the ring of a room asked as the sum gives it (./ring.ts).
 //
 // THE TICKS. The layer is handed the ticks in their order. A tick that is not the one after the last one handed (the
 // walk was begun anew, or a tick was not handed) ends every sound and begins the voice anew from its seeded stream.
@@ -25,6 +26,7 @@ import { DeviceOutput, type DeviceContext, type DeviceCounts, type DeviceDoors, 
 import type { LimiterNumbers } from './limiter.ts';
 import { LiveVoice } from './live.ts';
 import { voiceTickOf, voiceWorldOf } from './of-walk.ts';
+import { ringOf } from './ring.ts';
 
 /** The name of the voice's seeded stream. */
 export const VOICE_STREAM = 'sound/voice';
@@ -83,7 +85,7 @@ export function pageVoice(world: World, slices: ReadonlyMap<string, readonly Sli
     doors.say(text);
   };
   const voiceWorld = voiceWorldOf(world);
-  const device = new DeviceOutput(slices, { ...doors, say, tickSeconds: world.tickSeconds, limiter: (context) => doors.limiter(context, voiceWorld.numbers.limiter) });
+  const device = new DeviceOutput(slices, { ...doors, say, tickSeconds: world.tickSeconds, limiter: (context) => doors.limiter(context, voiceWorld.numbers.limiter), ring: (room) => ringOf(room, voiceWorld.numbers.ring) });
   let voice: LiveVoice | null = null;
   let last: number | null = null;
   let letGo = false;

@@ -29,8 +29,17 @@
 // that is asked while the device is told that the ticks it hears of are gone (`past`). A cue the packs have no slice
 // for stays silent and is counted in `silent`.
 //
-// THE ROOM is kept as it was last asked and is not yet made: how loud a room's ring stands against the sound itself
-// is no number of the config, and none is made up here (audio/records/live-voice.md).
+// THE ROOM'S RING (the lead's ruling SB-39 of Dec 14, 2026, point 5; ./ring.ts). The room is kept as it was last
+// asked. Where the door `ring` is handed in and the device's context gives a delay, the room rings: every sound's
+// joiner goes, beside its way to the limiter, to one bus; the bus goes to the send of each room rung so far; behind
+// a room's send stands one delay of the room's first echo, fed back through a gain, and from the delay one gain
+// leads to the limiter and nowhere else. The three numbers of a room's ring are the door's: none is worked out
+// here. The send of the room asked is led to 1 over one tick of the walk and the send of every other room to 0, so
+// a room that is left rings out and takes in nothing new. A ring is made once for a room and kept. Where the door
+// is not handed in, or the context gives no delay, no ring is made and the device sounds as it did without one;
+// `rung()` tells how many rooms have a ring. A ring that cannot be made is said once and no ring is tried again.
+// A browser lets a delay that is fed back be no shorter than one block of its own (128 samples: 2.9 ms at 44100
+// samples a second); the shortest first echo of the world's rooms is 8.77 ms (audio/records/live-voice.md).
 //
 // The audio context, the fetching of a file and the words of a fault are handed in, so this file runs in node
 // against a made-up context as it runs on the page. It reads no clock but the device's own.
@@ -62,6 +71,9 @@ export interface DeviceSource extends DeviceNode {
 }
 export interface DeviceGain extends DeviceNode { gain: DeviceParam }
 export interface DeviceFilter extends DeviceNode { type: string; frequency: DeviceParam }
+export interface DeviceDelay extends DeviceNode { delayTime: DeviceParam }
+/** A room's ring as the sums give it (./ring.ts, Ring): the delay between two echoes, what each echo is of the one before it, and what the first is of the sound. */
+export interface DeviceRing { delaySeconds: number; feedback: number; firstEcho: number }
 /** The part of a browser's audio context this file uses. */
 export interface DeviceContext {
   readonly state: string;
@@ -74,6 +86,8 @@ export interface DeviceContext {
   createGain(): DeviceGain;
   createBiquadFilter(): DeviceFilter;
   createChannelMerger(inputs?: number): DeviceNode;
+  /** A delay of up to so many seconds. A context that gives none rings no room. */
+  createDelay?(maxSeconds?: number): DeviceDelay;
 }
 
 /** What the device is handed. */
@@ -88,6 +102,8 @@ export interface DeviceDoors {
   say(text: string): void;
   /** The length of a tick of the walk, in seconds: over it a sound that goes on is led to what is asked of it. */
   tickSeconds: number;
+  /** The ring of a room, by the sums (./ring.ts). Where it is not handed in, no ring is made. */
+  ring?(room: RoomAsk): DeviceRing;
 }
 
 /** What the device has done, counted. */
@@ -114,6 +130,10 @@ const SIDES = [0, 1] as const;
 
 interface Made { source: DeviceSource; filter: DeviceFilter; sides: [DeviceGain, DeviceGain]; join: DeviceNode }
 interface Wanted { ask: Ask; slice: Slice; made: Made | null }
+/** A room's ring as made: its send, and whether the send is led to 1 (the room asked) or to 0. */
+interface Rung { send: DeviceGain; on: boolean }
+/** A room by what makes its ring another one. */
+const roomKey = (room: RoomAsk): string => [room.unit, room.floor, room.ringSeconds, room.firstEchoSeconds].join('|');
 
 export class DeviceOutput implements SoundOutput {
   private made: DeviceContext | null = null;
@@ -130,6 +150,10 @@ export class DeviceOutput implements SoundOutput {
   private readonly wanted = new Map<string, Wanted>();
   private readonly said = new Set<string>();
   private roomNow: RoomAsk | null = null;
+  /** The bus every sound's joiner goes to beside the limiter, once the limiter stands; null where no ring can be made. */
+  private bus: DeviceGain | null = null;
+  private readonly rings = new Map<string, Rung>();
+  private noRing = false;
   private begun = 0;
   private missed = 0;
   private silent = 0;
@@ -185,11 +209,17 @@ export class DeviceOutput implements SoundOutput {
 
   room(room: RoomAsk | null): void {
     this.roomNow = room;
+    this.ring();
   }
 
-  /** The room as it was last asked. It is kept, and no ring is made of it yet. */
+  /** The room as it was last asked. It is kept; its ring is made where the door `ring` and the context's delay allow (the notes above). */
   roomAsked(): RoomAsk | null {
     return this.roomNow;
+  }
+
+  /** How many rooms have a ring made. */
+  rung(): number {
+    return this.rings.size;
   }
 
   /**
@@ -252,6 +282,7 @@ export class DeviceOutput implements SoundOutput {
     Promise.resolve().then(() => this.doors.limiter(context)).then((limiter) => {
       limiter.connect(context.destination as never);
       this.limiter = limiter;
+      this.ring();
       this.wake();
     }).then(undefined, (e: unknown) => {
       this.limiter = null;
@@ -287,6 +318,57 @@ export class DeviceOutput implements SoundOutput {
     param.linearRampToValueAtTime(value, to);
   }
 
+  /**
+   * Leads the send of the room asked to 1 and the send of every other room to 0, over one tick; makes the ring of
+   * the room asked where it is not made yet. Nothing is done before the limiter stands, where no door `ring` is
+   * handed in, or where the context gives no delay.
+   */
+  private ring(): void {
+    const context = this.made;
+    const limiter = this.limiter;
+    const door = this.doors.ring;
+    if (context === null || limiter === null || door === undefined || context.createDelay === undefined || this.noRing) return;
+    try {
+      this.bus ??= context.createGain();
+      const to = context.currentTime + this.doors.tickSeconds;
+      const key = this.roomNow === null ? null : roomKey(this.roomNow);
+      for (const [name, rung] of this.rings) {
+        if (name === key || !rung.on) continue;
+        this.lead(rung.send.gain, 0, to);
+        rung.on = false;
+      }
+      if (this.roomNow === null || key === null) return;
+      let rung = this.rings.get(key);
+      if (rung === undefined) {
+        const ring = door(this.roomNow);
+        const send = context.createGain();
+        const delay = context.createDelay(ring.delaySeconds);
+        const back = context.createGain();
+        const echo = context.createGain();
+        send.gain.value = 0;
+        delay.delayTime.value = ring.delaySeconds;
+        back.gain.value = ring.feedback;
+        echo.gain.value = ring.firstEcho;
+        this.bus.connect(send as never);
+        send.connect(delay as never);
+        delay.connect(back as never);
+        back.connect(delay as never);
+        delay.connect(echo as never);
+        // The one way out holds for the ring: its last gain goes to the limiter, never to the device's output.
+        echo.connect(limiter as never);
+        rung = { send, on: false };
+        this.rings.set(key, rung);
+      }
+      if (!rung.on) {
+        this.lead(rung.send.gain, 1, to);
+        rung.on = true;
+      }
+    } catch (e) {
+      this.noRing = true;
+      this.sayOnce(`The room's ring is not made: ${e instanceof Error ? e.message : String(e)}.`);
+    }
+  }
+
   private begin(want: Wanted, context: DeviceContext): void {
     const { ask, slice } = want;
     const limiter = this.limiter;
@@ -312,6 +394,8 @@ export class DeviceOutput implements SoundOutput {
       }
       // The one way out: the joiner goes to the limiter, never to the device's output.
       join.connect(limiter as never);
+      // And to the bus of the rooms' rings, where one stands: the ring's own way ends at the limiter too.
+      if (this.bus !== null) join.connect(this.bus as never);
       if (ask.loop) {
         source.loop = true;
         source.loopStart = slice.startSeconds;

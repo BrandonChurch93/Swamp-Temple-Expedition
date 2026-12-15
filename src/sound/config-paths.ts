@@ -29,6 +29,7 @@ export const configPaths: readonly string[] = [
   'mix.room.absorptionWater',
   'mix.room.sabine',
   'mix.room.speedOfSoundMs',
+  'mix.roomRingDb',
   'mix.rooms',
   'mix.setBack.dropDb',
   'mix.setBack.returnSeconds',

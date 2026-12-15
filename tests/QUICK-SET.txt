@@ -229,6 +229,7 @@ tests/sound/buy.test.mjs
 tests/sound/cause.test.mjs
 tests/sound/code.test.mjs
 tests/sound/device.test.ts
+tests/sound/device-ring.test.ts
 tests/sound/events.test.ts
 tests/sound/faces.test.ts
 tests/sound/files.test.mjs
@@ -244,6 +245,7 @@ tests/sound/live-pure.test.ts
 tests/sound/live.test.ts
 tests/sound/loops.test.ts
 tests/sound/mix-core.test.mjs
+tests/sound/mix-ring.test.mjs
 tests/sound/mixing.test.ts
 tests/sound/numbers.test.ts
 tests/sound/no-network-new.test.mjs
@@ -255,6 +257,7 @@ tests/sound/place.test.mjs
 tests/sound/places.test.ts
 tests/sound/promises.test.mjs
 tests/sound/pure.test.ts
+tests/sound/ring.test.ts
 tests/sound/ruled.test.mjs
 tests/sound/sampler-core.test.mjs
 tests/sound/setback.test.ts

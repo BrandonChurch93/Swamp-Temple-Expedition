@@ -26,6 +26,9 @@
 // with no true peak over `mix.truePeakMaxDb`; the peak holds; no limiter. The live trim of the page is one factor
 // on every sound alike, and the one gain takes it out again: no number of it is read here.
 //
+// THE ROOM'S RING (the lead's ruling SB-39 of Dec 14, 2026, point 5): laid by ./lib/mix-core.mjs of the three
+// numbers the page's own sum gives for a room (src/sound/ring.ts) at the voice's own number `mix.roomRingDb`.
+//
 // THE RATE (the same ruling, point 3): the `sampleRate` the pack index names. THE FILE: ./lib/mix-core.mjs, FILE_KIND.
 //
 // THREE ENDS, told apart (the same ruling, point 5; ./lib/mix-core.mjs, ENDS): 0 only where the program loudness is
@@ -57,10 +60,10 @@ const say = (text) => console.log(`mix: ${text}`);
 /** The parts of the world's own code the mix runs, each loaded as the performer's command loads its own (src/perform/run-perform.mjs). */
 async function parts() {
   const load = async (file) => (await runnerImport(resolve(root, file), { root, configFile: false })).module;
-  const [node, take, live, ofWalk, random, cueSound, pageVoice] = await Promise.all(
-    ['src/perform/perform-node.ts', 'src/perform/take.ts', 'src/sound/live.ts', 'src/sound/of-walk.ts', 'src/core/random.ts', 'src/capture/cue-sound.ts', 'src/sound/page-voice.ts'].map(load),
+  const [node, take, live, ofWalk, random, cueSound, pageVoice, ring] = await Promise.all(
+    ['src/perform/perform-node.ts', 'src/perform/take.ts', 'src/sound/live.ts', 'src/sound/of-walk.ts', 'src/core/random.ts', 'src/capture/cue-sound.ts', 'src/sound/page-voice.ts', 'src/sound/ring.ts'].map(load),
   );
-  return { names: node.names, worldOf: node.worldOf, perform: take.perform, LiveVoice: live.LiveVoice, voiceWorldOf: ofWalk.voiceWorldOf, voiceTickOf: ofWalk.voiceTickOf, Stream: random.Stream, readPackIndex: cueSound.readPackIndex, VOICE_STREAM: pageVoice.VOICE_STREAM };
+  return { names: node.names, worldOf: node.worldOf, perform: take.perform, LiveVoice: live.LiveVoice, voiceWorldOf: ofWalk.voiceWorldOf, voiceTickOf: ofWalk.voiceTickOf, Stream: random.Stream, readPackIndex: cueSound.readPackIndex, VOICE_STREAM: pageVoice.VOICE_STREAM, ringOf: ring.ringOf };
 }
 
 /** The packs the index names, decoded: one channel each, at the index's rate. */
@@ -104,7 +107,8 @@ async function main() {
   const name = typeof flags.take === 'string' ? flags.take : known.wholeTake;
   const seed = world.sources.config.seed;
   const voiceWorld = code.voiceWorldOf(world);
-  const laid = new LaidSound({ slices, packs, packRate: sampleRate, sampleRate, tickSeconds: world.tickSeconds });
+  // The room's ring is the page's own sum with the voice's own number (src/sound/ring.ts; the lead's ruling SB-39 of Dec 14, 2026, point 5): the mix lays what it gives.
+  const laid = new LaidSound({ slices, packs, packRate: sampleRate, sampleRate, tickSeconds: world.tickSeconds, ring: (room) => code.ringOf(room, voiceWorld.numbers.ring) });
   const voice = new code.LiveVoice(voiceWorld, new code.Stream(seed, code.VOICE_STREAM), laid);
   const leftOut = new Map();
   const heardRound = [];
@@ -168,6 +172,7 @@ async function main() {
     packs: { index: relative(root, indexPath), indexSha256: sumOf(indexText), sampleRate, placing: index.placing?.status ?? null, files: packRows },
     file: { name: fileName, kind: FILE_KIND, sampleRate, sampleRateFrom: 'the sampleRate of the pack index', frames: sound.frames, seconds: sound.frames / sampleRate, bytes: brought.bytes.length, sha256: sumOf(brought.bytes) },
     timing: { firstSampleIs: 'the start of the take, before its first tick', aTickBeginsAt: 'its number times the length of a tick', firstTick, lastTick, samplesATick: sampleOfTick(1, world.tickSeconds, sampleRate), ledOutAfterTheLastTick: 'one tick' },
+    rooms: { rule: 'each room the voice asks rings by the sum of src/sound/ring.ts at the level mix.roomRingDb: one delay of the room\'s first echo, fed back; the send of the room asked is led to 1 over one tick and the send of every other room to 0', ringDb: voiceWorld.numbers.ring.ringDb, rung: laid.rung() },
     asked: { cueEvents, heardAllRound: { list: heardAllRound, events: heardRound }, ...counts, gaveWay, leftOutByTheVoice: Object.fromEntries(leftOut) },
     levels: {
       rule: 'the whole by one gain to mix.programLufs with no true peak over mix.truePeakMaxDb; the peak holds; no limiter, no gain that moves',
@@ -180,7 +185,8 @@ async function main() {
       'the rate is the pack index\'s; the page\'s device runs at its own',
       'a sound off its own speed is read between two samples in a straight line; speed, muffle and gains are led sample by sample',
       'the muffle is a low-pass of the second order by the sum the browsers publish for theirs',
-      'no ring is made of the room the voice asks for, as the page makes none',
+      'a room\'s delay is laid at the nearest whole number of samples, and the page\'s device takes it in seconds',
+      'what a room would ring on past the last sample laid is not laid',
     ],
     ends: { ...ENDS, anyOtherFault: ANY_OTHER_FAULT, thisRun: end },
     lastRow,

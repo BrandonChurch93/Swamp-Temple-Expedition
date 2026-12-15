@@ -16,6 +16,14 @@
 //   a loop goes round its slice; a sound that is no loop is over at its slice's end;
 //   a cue the packs hold no slice of makes no sound and is counted; so is a sound that stands past its slice's end.
 //
+// THE ROOM'S RING (the lead's ruling SB-39 of Dec 14, 2026, point 5; src/sound/ring.ts), laid as the device makes
+// it, where `ring` is handed in: what all sounds lay at a sample goes, times the room's send, into the room's one
+// delay; what comes out of the delay is fed back into it times the ring's feedback, and is laid times the ring's
+// first echo. The send of the room asked is led to 1 in a straight line over the tick in which it is asked, and
+// the send of every other room to 0, so a room that is left rings out and takes in nothing new. The three numbers
+// of a ring come from `ring`, the page's own sum: none stands here. Where no `ring` is handed in, no room rings
+// and every sample is laid as it was without one.
+//
 // WHERE THIS IS NOT THE PAGE (the lead's ruling SB-26 of Dec 14, 2026, points 2 and 8):
 //   nothing waits for a touch or for a pack: every sound the voice asks begins at its tick;
 //   no limiter stands at the end (the live guard is the page's);
@@ -23,7 +31,8 @@
 //   a sound off its own speed is read between two samples in a straight line; the speed, the muffle and the gains
 //   are led sample by sample;
 //   the muffle is a low-pass of the second order by the sum the browsers publish for theirs (`lowPassOf`);
-//   the room the voice asks for is counted and no ring is made of it, as the page makes none.
+//   a room's delay is laid at the nearest whole number of samples, and the page's device takes it in seconds;
+//   what a room would ring on past the last sample laid is not laid.
 // How any of it sounds is not known here and no row of this file says so.
 
 /**
@@ -43,8 +52,9 @@ export const FILE_KIND = Object.freeze({ container: 'wave', ending: 'wav', chann
 export const BROWSER_LOW_PASS_Q_DB = 1;
 
 /**
- * Under this size a sound that is over is taken as fallen silent, and its filter is laid no further: one step of
- * the file's whole numbers is 2 to the power of -23, and this stands far under it.
+ * Under this size a sound that is over is taken as fallen silent, and its filter is laid no further (and so a
+ * room's ring that is sent nothing): one step of the file's whole numbers is 2 to the power of -23, and this stands
+ * far under it.
  */
 const FALLEN_SILENT = 2 ** -60;
 
@@ -107,7 +117,8 @@ export function lowPassOf(hz, sampleRate, qDb = BROWSER_LOW_PASS_Q_DB) {
  * ends what still sounds, lays the one tick in which it is led out, and gives the two ears.
  */
 export class LaidSound {
-  constructor({ slices, packs, packRate, sampleRate, tickSeconds, frames = 0 }) {
+  constructor({ slices, packs, packRate, sampleRate, tickSeconds, frames = 0, ring = null }) {
+    if (ring !== null && typeof ring !== 'function') throw new Error('the mix is handed a ring that is no sum: `ring` gives the ring of a room asked, or is left out');
     for (const [name, value] of Object.entries({ packRate, sampleRate, tickSeconds })) {
       if (!(typeof value === 'number' && Number.isFinite(value) && value > 0)) throw new Error(`the mix is handed no ${name} over 0`);
     }
@@ -128,6 +139,11 @@ export class LaidSound {
     /** Every sound begun: its name, its cue, its tick and its sample. */
     this.starts = [];
     this.roomNow = null;
+    /** The sum that gives a room's ring (src/sound/ring.ts, ringOf, with the config's number), or null: then no room rings. */
+    this.ringOf = ring;
+    /** The ring of each room asked so far: its delay's samples for each ear, its numbers, its send now and the send it is led to. */
+    this.rings = new Map();
+    this.dry = [new Float64Array(0), new Float64Array(0)];
     this.counted = { begun: 0, set: 0, ended: 0, pastItsEnd: 0, roomAsks: 0, mostAtOnce: 0, noSlice: new Map() };
   }
 
@@ -185,6 +201,26 @@ export class LaidSound {
   room(room) {
     this.roomNow = room;
     this.counted.roomAsks += 1;
+    if (this.ringOf === null) return;
+    const key = room === null ? null : [room.unit, room.floor, room.ringSeconds, room.firstEchoSeconds].join('|');
+    for (const [name, rung] of this.rings) if (name !== key) rung.toSend = 0;
+    if (room === null) return;
+    let rung = this.rings.get(key);
+    if (rung === undefined) {
+      const ring = this.ringOf(room);
+      for (const name of ['delaySeconds', 'feedback', 'firstEcho']) if (!(typeof ring?.[name] === 'number' && Number.isFinite(ring[name]))) throw new Error(`the ring of the room ${room.unit} holds no number \`${name}\``);
+      if (!(ring.delaySeconds > 0)) throw new Error(`the ring of the room ${room.unit}: its delay is over 0`);
+      if (!(ring.feedback >= 0 && ring.feedback < 1)) throw new Error(`the ring of the room ${room.unit}: its feedback is from 0 to under 1, or it never dies away`);
+      const frames = Math.max(1, Math.round(ring.delaySeconds * this.sampleRate));
+      rung = { unit: room.unit, floor: room.floor, ringSeconds: room.ringSeconds, firstEchoSeconds: room.firstEchoSeconds, frames, feedback: ring.feedback, firstEcho: ring.firstEcho, left: new Float64Array(frames), right: new Float64Array(frames), at: 0, send: 0, toSend: 0, still: frames, ticks: 0 };
+      this.rings.set(key, rung);
+    }
+    rung.toSend = 1;
+  }
+
+  /** The rooms rung, in the order they were first asked: each room's two times, its delay in samples, its two factors, and at how many ticks sound was sent into it. */
+  rung() {
+    return [...this.rings.values()].map((r) => ({ unit: r.unit, floor: r.floor, ringSeconds: r.ringSeconds, firstEchoSeconds: r.firstEchoSeconds, delayFrames: r.frames, feedback: r.feedback, firstEcho: r.firstEcho, ticksSentInto: r.ticks }));
   }
 
   /** Above how many Hz nothing comes through: what is asked, or all the rate has (as the device). */
@@ -207,6 +243,7 @@ export class LaidSound {
     for (const sound of this.sounding.values()) this.render(sound, from, to);
     for (const sound of this.leaving) this.render(sound, from, to);
     this.leaving = [];
+    if (this.rings.size > 0) this.ringOver(from, to);
     this.frames = to;
     this.last = tick;
   }
@@ -225,6 +262,50 @@ export class LaidSound {
   counts() {
     const c = this.counted;
     return { begun: c.begun, set: c.set, ended: c.ended, pastItsEnd: c.pastItsEnd, roomAsks: c.roomAsks, mostAtOnce: c.mostAtOnce, noSlice: Object.fromEntries([...c.noSlice.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) };
+  }
+
+  /** Lays the rings of the rooms over the samples of a tick, after every sound of the tick is laid: each room is sent what the sounds laid, never another room's ring or its own. */
+  ringOver(from, to) {
+    const count = to - from;
+    const awake = (rung) => rung.send !== 0 || rung.toSend !== 0 || rung.still < rung.frames;
+    if (![...this.rings.values()].some(awake)) return;
+    if (this.dry[0].length < count) this.dry = [new Float64Array(count), new Float64Array(count)];
+    const [dryLeft, dryRight] = this.dry;
+    dryLeft.set(this.left.subarray(from, to));
+    dryRight.set(this.right.subarray(from, to));
+    const left = this.left;
+    const right = this.right;
+    for (const rung of this.rings.values()) {
+      if (!awake(rung)) continue;
+      const { frames, feedback, firstEcho, send, toSend } = rung;
+      const heldLeft = rung.left;
+      const heldRight = rung.right;
+      const sends = send !== 0 || toSend !== 0;
+      let at = rung.at;
+      let still = rung.still;
+      for (let i = 0; i < count; i += 1) {
+        const sent = sends ? send + (toSend - send) * (i / count) : 0;
+        const backLeft = heldLeft[at];
+        const backRight = heldRight[at];
+        const inLeft = dryLeft[i] * sent + feedback * backLeft;
+        const inRight = dryRight[i] * sent + feedback * backRight;
+        heldLeft[at] = inLeft;
+        heldRight[at] = inRight;
+        left[from + i] += firstEcho * backLeft;
+        right[from + i] += firstEcho * backRight;
+        still = Math.abs(inLeft) < FALLEN_SILENT && Math.abs(inRight) < FALLEN_SILENT ? still + 1 : 0;
+        at = at + 1 === frames ? 0 : at + 1;
+      }
+      rung.at = at;
+      rung.still = still;
+      rung.send = toSend;
+      if (sends) rung.ticks += 1;
+      // A room that is sent nothing and whose whole delay has fallen silent is laid no further.
+      if (toSend === 0 && still >= frames) {
+        heldLeft.fill(0);
+        heldRight.fill(0);
+      }
+    }
   }
 
   reach(frames) {

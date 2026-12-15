@@ -20,6 +20,7 @@ import { SOUND_PATHS, soundNumbers } from '../../src/sound/numbers.ts';
 import { voiceTickOf, voiceWorldOf } from '../../src/sound/of-walk.ts';
 import { liveSound } from '../../src/sound/page.ts';
 import { VOICE_STREAM, isWalkState, pageVoice, voiceOfPage, type PageVoice } from '../../src/sound/page-voice.ts';
+import { ringOf } from '../../src/sound/ring.ts';
 import { Written } from './live-output.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -232,6 +233,51 @@ describe('the voice of the page through the short take of the landing', () => {
     expect(counts.begun).toBe(m.context.loops);
     expect(m.context.sources).toBe(m.context.loops);
     expect(counts.missed).toBeGreaterThan(from.missed);
+  });
+  // The lead's ruling SB-39 of Dec 14, 2026, point 5 (the room's ring at the config's one number for all rooms).
+  it('on a context that gives a delay the room the sums ask rings by the three numbers of the ring\'s sum at the config\'s level: one delay, made once, and nothing is said', async () => {
+    /** The made-up context, with a delay as a browser's has one: it writes down each delay and each gain made of it. */
+    class Ringing extends Context {
+      readonly delays: { most: number | undefined; delayTime: DeviceParam }[] = [];
+      readonly gains: DeviceParam[] = [];
+      override createGain() { const made = super.createGain(); this.gains.push(made.gain); return made; }
+      createDelay(maxSeconds?: number) {
+        const made = { connect() {}, disconnect() {}, most: maxSeconds, delayTime: { value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} } };
+        this.delays.push(made);
+        return made;
+      }
+    }
+    const context = new Ringing();
+    const said: string[] = [];
+    const voice = pageVoice(world, slices, seed, {
+      context: () => context,
+      limiter: async () => ({ connect() {}, disconnect() {} }),
+      bytes: async () => new ArrayBuffer(8),
+      say: (text) => { said.push(text); },
+    });
+    const out = new Written();
+    const beside = new LiveVoice(voiceWorldOf(world), new Stream(seed, VOICE_STREAM), out);
+    voice.touched();
+    let first = true;
+    await walk(async (state, events) => {
+      voice.stepped(state.tick, state, events);
+      beside.after(voiceTickOf(world, state, events as never));
+      if (first) await settled();
+      first = false;
+    });
+    // The room the sums ask through this take: the landing's, one room all along.
+    const room = out.roomNow!;
+    expect(room.unit).toBe('landing');
+    const ring = ringOf(room, { ringDb: raw.mix.roomRingDb });
+    expect(context.delays.length).toBe(1);
+    expect([context.delays[0].most, context.delays[0].delayTime.value]).toEqual([room.firstEchoSeconds, room.firstEchoSeconds]);
+    // The first four gains made are the ring's: the bus, the room's send, its feedback and its first echo.
+    expect(context.gains.slice(0, 4).map((gain) => gain.value)).toEqual([1, 0, ring.feedback, ring.firstEcho]);
+    expect(ring.firstEcho).toBeGreaterThan(0);
+    expect(ring.firstEcho).toBeLessThan(1);
+    expect(said).toEqual([]);
+    // Beyond the ring's four, every gain made is one of the two sides of a sound.
+    expect(context.gains.length - 4).toBe(2 * context.sources);
   });
 });
 
