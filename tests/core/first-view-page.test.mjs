@@ -603,6 +603,11 @@ describe('the lead\'s word SP-3: the world first, then the walker\'s own start',
     await plain.page.mouse.click(begin.x, begin.y);
     await plain.page.keyboard.press('Enter');
     await plain.page.keyboard.press('Space');
+    // The lead's word SP-30 of Dec 14, 2026, point 2: the six frames are counted, and the tick read, only once the
+    // page's own object is laid (src/capture/interface.ts lays it whole, after two awaited loads of src/main.ts).
+    // The session's part, which this case waited for above, has its box long before that; under load the read
+    // came first and found no tick at all. The wait is waitOnPage's own, PAGE_WAIT_MS, a third of the case's limit.
+    await waitOnPage(plain.page, () => Boolean(window.showcase && typeof window.showcase.state === 'function'));
     await framesPass(plain.page, 6);
     const held = await viewNow(plain.page);
     expect([held.stands, held.beginShown, held.cannotPress, held.covered, held.tick]).toEqual([true, true, 'true', true, 0]);
