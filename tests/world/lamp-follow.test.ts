@@ -73,6 +73,20 @@ const stood = (head: readonly number[]): Stood => {
   if (by.outside) return { own: null, between: true, fault: `the head is in no room, and the lamp's own rule (flameAreaAt) gives area ${by.id} of the outside: this is no strip between two rooms` };
   return { own: by, between: true, fault: null };
 };
+/**
+ * The same check as the walks from every stand hold it (the lead's ruling FF-22 of Dec 14, 2026, point 2): a head
+ * that is in no room passes only where the lamp's own rule (`flameAreaAt`) gives one of the two rooms the kit names
+ * as standing apart (APART: areas 6 and 7, the strip at the top of the flooded room's stair). `stood` alone lets
+ * such a head through beside any room of the inside; the way has one such strip and no other. The fault's words,
+ * or null.
+ */
+const strayFault = (head: readonly number[], check: (p: readonly number[]) => Stood = stood): string | null => {
+  const at = check(head);
+  if (at.fault !== null) return at.fault;
+  if (!at.between) return null;
+  if (at.own === null || !APART.ids.includes(at.own.id)) return `the head is in no room, and the lamp's own rule (flameAreaAt) gives area ${at.own === null ? 'none' : at.own.id}, which is neither of the areas ${APART.ids.join(' and ')} that ${APART.kit} names`;
+  return null;
+};
 // Broken copies of that check. The first lets every head without a room through; the second lets one through
 // wherever the rule gives any area, the outside too.
 const letsAll = (head: readonly number[]): Stood => {
@@ -212,6 +226,8 @@ describe('the carried light along the walk', () => {
           // the lamp's own rule gives for his head (`stood`, above). Any other head in no room fails here, as before.
           const at = stood(head);
           expect(at.fault, `${preset} ${turnDeg} tick ${tick}: the head at ${head.join(', ')}`).toBeNull();
+          // The lead's ruling FF-22, point 2: a head in no room passes here only between the two rooms the kit names.
+          expect(strayFault(head), `${preset} ${turnDeg} tick ${tick}: the head at ${head.join(', ')}`).toBeNull();
           const own = at.own;
           const reached = roomAt(flame);
           expect(own, `${preset} ${turnDeg} tick ${tick}`).not.toBeNull();
@@ -265,6 +281,42 @@ describe('the carried light along the walk', () => {
     // takes any area the rule gives lets the head over the outdoor area's side through.
     expect(red(letsAll)).toEqual([]);
     expect(red(letsOutside)).toEqual([made[0].name]);
+  });
+
+  it('lets a head in no room pass, in the walks from every stand, only between the two rooms the kit names: a head beside another room of the inside is red, and the check without that rule is caught', () => {
+    // A head beside a room of the inside that is neither of the two named: past one of its box's faces by a hand's
+    // width, at the box's middle on the two other axes, where no room's box holds it and the lamp's own rule gives
+    // that room. Found from the boxes; no number of the layout is typed.
+    const made: { name: string; p: number[]; room: Area }[] = [];
+    for (const r of rooms) {
+      if (r.outside || APART.ids.includes(r.id)) continue;
+      const mid = [0, 1, 2].map((i) => (r.bounds.min[i] + r.bounds.max[i]) / 2);
+      for (const i of [0, 1, 2]) for (const side of [-1, 1]) {
+        const p = [...mid];
+        p[i] = side < 0 ? r.bounds.min[i] - 0.25 : r.bounds.max[i] + 0.25;
+        if (roomAt(p) === null && flameAreaAt(areas, p) === r) made.push({ name: `beside area ${r.id}, past its ${side < 0 ? 'low' : 'high'} side on axis ${i}`, p, room: r });
+      }
+    }
+    // The case is met: there is such a place.
+    expect(made.length).toBeGreaterThan(0);
+    for (const m of made) {
+      // The older check alone lets it through, to that room of the inside; the walks' check is red and names the area.
+      expect(stood(m.p), m.name).toMatchObject({ own: m.room, between: true, fault: null });
+      expect(strayFault(m.p), m.name).toMatch(new RegExp(`gives area ${m.room.id}, which is neither of the areas ${APART.ids.join(' and ')}`));
+    }
+    // The strip the kit names passes, to one of its two rooms; a head in a room passes; the heads that were red stay red, by their own words.
+    const [a, b] = APART.ids.map((id) => rooms.find((r) => r.id === id)!);
+    const strip = [0, 1, 2].map((i) => (Math.max(a.bounds.min[i], b.bounds.min[i]) + Math.min(a.bounds.max[i], b.bounds.max[i])) / 2);
+    expect(roomAt(strip)).toBeNull();
+    expect(APART.ids).toContain(flameAreaAt(areas, strip)!.id);
+    expect(strayFault(strip)).toBeNull();
+    for (const preset of WAY) expect(strayFault(makeState(world, seed, preset).walker.head.p), preset).toBeNull();
+    expect(strayFault([0, 1e6, 0])).toMatch(/gives no area/);
+    // The broken copy: the walks' check with the new rule left out is `stood` itself, which shows none of the made heads red.
+    expect(made.filter((m) => stood(m.p).fault !== null)).toEqual([]);
+    // And the new rule over a broken copy of the older check still catches them: the copy that lets every head through gives a room, and the rule names it.
+    for (const m of made) expect(strayFault(m.p, letsOutside), m.name).not.toBeNull();
+    console.log(`LAMP-FOLLOW stray: ${made.length} made heads in no room beside rooms of the inside other than areas ${APART.ids.join(' and ')} (areas ${[...new Set(made.map((m) => m.room.id))].join(', ')}): each passes the older check and is red by the walks' check`);
   });
 
   it('meets that ground on the walk back up the flooded room\'s stair: an unbroken run of ticks with the head in no room, between the two rooms the kit names, and says how many', () => {
