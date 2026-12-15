@@ -102,6 +102,41 @@
 // (`git(args)`) when the gate writes its record. That file's shape is not the runner's, so it is read its own way:
 // its one start is the row named here, and every call of its `git(` is held to the same words of git that read.
 // tools/lib/record.mjs is not changed by this file.
+// WHAT THE LOADED FILES MAY TAKE AND NAME, HELD SHUT (rule (d): the lead's rulings GC-40, GC-41 point 6 and GC-42; the
+// reader's four ways; the third of three commits). The walk above looks for child_process and for `run`. Beside it,
+// what every file the gate's command loads takes from node, and a few names that write or reach out, are held by
+// name in tables, so that a new one is a red row and a question, and not a thing that slips in. A list of names held
+// shut is harder to pass than a list of bad words.
+// HOW A ROW OF A TABLE CHANGES: by a ruling of the lead, named in the commit that changes it. No other way.
+//   (1) What is taken from tools/lib/record.mjs, whose writeJson and writeText write files: held by file and name
+//     (TAKES; today tools/gate.mjs alone takes from it). The one row of tools/gate.mjs that makes `ctx.keep`, where
+//     the name is joined after the gate's own kept name, is held letter for letter (KEEP_MADE). Every row of another
+//     loaded file that calls `keep`, on any receiver or none, or names it after ctx or context, or takes it out in
+//     braces, or names it in square brackets, is held letter for letter (KEEPS), and each such row hands a plain
+//     name in single quotes with no slash (KEEP_SHAPE).
+//   (2) Of node:fs a loaded file other than tools/lib/record.mjs may take only names that read (FS_READS). `openSync`
+//     is not on that list, since it opens to write as well: tools/gate.mjs alone takes it, and the one row that
+//     names it is held letter for letter, with its 'r' (OPEN_ROW).
+//   (3) Every taking from node is held by file and name (TAKES, 13 takings in 5 files; the other 10 files take
+//     nothing from node). A taking is read in one shape alone: names in braces on one row, in single quotes, with
+//     `node:` before the name or not (both are held as `node:`). Any other shape is a fault: a star, a name with no
+//     braces, a name under another name (`as`), braces over rows, double quotes, an `export` from node, a taking
+//     after other code on its row. A name that is no file of the tree (a package) is read as a part of node by that
+//     name, and is a fault by the table. One taking has a row of its own: tools/lib/record.mjs takes node:os whole
+//     (WHOLE_OS), and the things of `os` it names are held. A taking that goes is a red row as well: the table then
+//     says what is no longer so.
+//   (4) `process` is held by file and name (PROCESS): argv, env, exit and version are the whole list, each in the
+//     one file that names it; `process` with no name after it, or with another, is a fault. No loaded file names
+//     globalThis, fetch, eval or Worker as a whole word (NEVER); Function stands beside them, being eval by another
+//     name. Of the eight words rule (d) began with: writeFileSync and appendFileSync, node:http, node:https,
+//     node:net and worker_threads are shut by the table of takings, fetch by NEVER, process.binding by PROCESS.
+//   NOT SEEN, said plainly: a name built from pieces (`'pro' + 'cess'`), or a function made from text through a
+//     thing (`[].at.constructor('return this')()`); `keep` handed on under another name on a receiver that is not ctx
+//     or context (`const k = c.keep;`); what tools/lib/record.mjs and tools/gate.mjs do with the names they are
+//     held to (record.mjs writes where its caller says; the gate's command names the places); a file the gate
+//     reaches by a way the walk does not follow, as said above. A word of NEVER in a comment after code or in quoted
+//     words is a false alarm on the safe side.
+//   After rule (d) this test rests: it is widened no further unless a fault is found and shown red first.
 // Nothing here starts a command or the gate: the files are read as text.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -859,5 +894,215 @@ describe('three more rules of the reading (the lead\'s rulings GC-41 and GC-42, 
     const ffprobe = sources.flatMap(({ name, source }) => callsOf(source, NO_CALL[name] ?? []).calls).filter((call) => call.cmd === 'ffprobe');
     expect(ffprobe.length).toBeGreaterThan(0);
     expect(ffprobe.flatMap((call) => call.things.map((t) => t.word)).includes('-of')).toBe(true);
+  });
+});
+
+/**
+ * THE TABLE OF TAKINGS (rule (d), ways (1) and (3)). What each file the gate's command loads takes, by the name of
+ * what it takes from: a part of node, written with `node:`, or tools/lib/record.mjs. A file that is not named takes
+ * nothing from either. HOW A ROW OF IT CHANGES: by a ruling of the lead, named in the commit that changes it.
+ */
+const TAKES = {
+  'tools/gate.mjs': {
+    'node:fs': ['closeSync', 'existsSync', 'openSync', 'readFileSync', 'readSync', 'readdirSync', 'statSync'],
+    'node:child_process': ['spawnSync'],
+    'node:path': ['join'],
+    'tools/lib/record.mjs': ['makeRecord', 'readCodeHashes', 'sha256OfFile', 'writeJson', 'writeText'],
+  },
+  'tools/lib/config.mjs': {
+    'node:fs': ['readFileSync'],
+    'node:url': ['fileURLToPath'],
+    'node:path': ['dirname', 'resolve'],
+  },
+  'tools/lib/record.mjs': {
+    'node:crypto': ['createHash'],
+    'node:child_process': ['execFileSync'],
+    'node:fs': ['existsSync', 'mkdirSync', 'readFileSync', 'readdirSync', 'statfsSync', 'writeFileSync'],
+    'node:os': ['os.cpus', 'os.platform', 'os.release', 'os.arch', 'os.totalmem'],
+    'node:path': ['dirname', 'join'],
+  },
+  'tools/lib/png.mjs': { 'node:zlib': ['deflateSync', 'inflateSync'] },
+  'tools/lib/record-list.mjs': { 'node:crypto': ['createHash'] },
+};
+/** The one shape a taking is read in: names in braces on one row, in single quotes. */
+const ONE_ROW = /^import \{ ([\w$]+(?:, [\w$]+)*) \} from '([^'\n]+)';$/;
+/** The one taking with a row of its own: tools/lib/record.mjs takes node:os whole. The things of `os` it names stand in the table. */
+const WHOLE_OS = "import os from 'node:os';";
+/** The names of node:fs that read (way (2)). `openSync` is not among them: it opens to write as well. */
+const FS_READS = ['closeSync', 'existsSync', 'readFileSync', 'readSync', 'readdirSync', 'statSync', 'statfsSync'];
+/** The one row that names `openSync` beside its taking, in tools/gate.mjs: it opens a file to read, 'r', letter for letter. */
+const OPEN_ROW = "  bytes: (path, n) => { try { const fd = openSync(rootPath(path), 'r'); const head = Buffer.alloc(n); const got = readSync(fd, head, 0, n, 0); closeSync(fd); return head.subarray(0, got); } catch { return null; } },";
+/** The names of `process` each loaded file holds (way (4)). A file that is not named does not name `process`. A row changes as a row of TAKES does. */
+const PROCESS = { 'tools/gate.mjs': ['env', 'exit'], 'tools/lib/config.mjs': ['argv'], 'tools/lib/record.mjs': ['version'] };
+/** The words no loaded file names as a whole word (way (4)). */
+const NEVER = ['globalThis', 'fetch', 'eval', 'Worker', 'Function'];
+/** The one row of tools/gate.mjs that makes `ctx.keep` (way (1)): the name is joined after the gate's own kept name, inside the gate's folder. */
+const KEEP_MADE = '  keep: (name, text) => writeText(join(outDir, `${kept}-${name}`), text),';
+/** Every row of another loaded file that calls or names `keep`, letter for letter (way (1)). A row changes as a row of TAKES does. */
+const KEEPS = { 'tools/lib/gate-core.mjs': ["  if (ctx.keep) ctx.keep('tests.txt', text);", "    if (ctx.keep) ctx.keep('walk-tests.txt', text);"] };
+/** The shape of a row of KEEPS: asked only where the gate's command made `keep`, and handed a plain name in single quotes with no slash. */
+const KEEP_SHAPE = /^\s*if \(ctx\.keep\) ctx\.keep\('[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*', text\);$/;
+/** Where a row names `keep` as a thing to call: after ctx or context, with a bracket after it on any receiver or none, through call, apply or bind, taken out in braces, or in square brackets. */
+const KEEP_AT = /\b(?:ctx|context)\s*(?:\?\.|\.)\s*keep\b|\bkeep\b\s*(?:\?\.)?\s*\(|\bkeep\b\s*(?:\?\.|\.)\s*(?:call|apply|bind)\b|\{[^{}]*\bkeep\b[^{}]*\}\s*=|\[\s*(['"`])keep\1\s*\]/;
+
+/** The file a path in a taking names, from the file that holds the taking. */
+function pathFrom(file, spec) {
+  const parts = file.split('/').slice(0, -1);
+  for (const part of spec.split('/')) { if (part === '..') parts.pop(); else if (part !== '.') parts.push(part); }
+  return parts.join('/');
+}
+
+/** Every taking of a source, wherever it stands in its code: an import or an export with `from` and a name in quotes, or an import of a name in quotes alone. { row, text, from }: the row it opens in, that row whole, and the name. */
+function takingsOf(source) {
+  const rows = source.split('\n');
+  const code = codeOf(source);
+  const out = [];
+  for (const m of code.matchAll(/\b(?:import|export)\b[^;'"`]*?\bfrom\s*(['"])([^'"\n]*)\1|\bimport\s*(['"])([^'"\n]*)\3/g)) {
+    const row = code.slice(0, m.index).split('\n').length;
+    out.push({ row, text: rows[row - 1], from: m[2] ?? m[4] });
+  }
+  return out;
+}
+
+/**
+ * The faults of rule (d) over the files the gate's command loads, a Map of name to text: a taking in a shape that is
+ * not read, or that the tables do not hold, or that they hold and is gone; a name of node:fs that does not read;
+ * `openSync`, `process`, `keep` named otherwise than held; a word of NEVER.
+ */
+function shutFaults(files) {
+  const faults = [];
+  const taken = {};
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const [name, source] of files) {
+    const code = codeOf(source);
+    const rows = code.split('\n');
+    const takingRows = new Set();
+    for (const t of takingsOf(source)) {
+      takingRows.add(t.row);
+      const at = `${name}, row ${t.row}`;
+      const own = t.from.startsWith('.');
+      const from = own ? pathFrom(name, t.from) : `node:${t.from.replace(/^node:/, '')}`;
+      if (own && !/^\s*(?:import|export)\b/.test(t.text)) faults.push(`${at}: a taking that does not open its row: the walk does not follow it`);
+      if (own && from !== RECORD) continue;
+      let names;
+      if (name === RECORD && t.text === WHOLE_OS) names = rows.filter((_, i) => i + 1 !== t.row).flatMap((row) => [...row.matchAll(/\bos\b(?:\s*(?:\?\.|\.)\s*([\w$]+))?/g)].map((m) => (m[1] ? `os.${m[1]}` : 'os')));
+      else {
+        const m = ONE_ROW.exec(t.text);
+        if (!m) { faults.push(`${at}: takes from ${t.from} in a shape that is not read here: names in braces on one row, and no other`); continue; }
+        names = m[1].split(', ');
+      }
+      ((taken[name] ??= {})[from] ??= []).push(...names);
+    }
+    const named = [...new Set([...code.matchAll(/\bprocess\b(?:\s*(?:\?\.|\.)\s*([\w$]+))?/g)].map((m) => m[1] ?? '(no name after it)'))].sort();
+    if (!same(named, PROCESS[name] ?? [])) faults.push(`${name} names of process: ${named.join(', ') || 'nothing'}; held: ${(PROCESS[name] ?? []).join(', ') || 'nothing'}`);
+    for (const word of NEVER) if (new RegExp(`\\b${word}\\b`).test(code)) faults.push(`${name} names ${word}`);
+    const keeps = rows.filter((row) => (name === GATE ? /\bkeep\b/ : KEEP_AT).test(row));
+    const held = name === GATE ? [KEEP_MADE] : KEEPS[name] ?? [];
+    if (!same(keeps, held)) faults.push(`${name} names keep in ${keeps.length} row(s) that are not, letter for letter, the ${held.length} held`);
+    const opens = rows.filter((row, i) => !takingRows.has(i + 1) && /\bopenSync\b/.test(row));
+    if (!same(opens, name === GATE ? [OPEN_ROW] : [])) faults.push(`${name} names openSync in ${opens.length} row(s), and not in the one row of ${GATE} that opens a file to read alone`);
+  }
+  for (const name of new Set([...Object.keys(TAKES), ...Object.keys(taken)])) {
+    const held = TAKES[name] ?? {}; const got = taken[name] ?? {};
+    for (const from of new Set([...Object.keys(held), ...Object.keys(got)])) {
+      const h = held[from] ?? []; const g = [...new Set(got[from] ?? [])];
+      for (const n of g) if (!h.includes(n)) faults.push(`${name} takes ${n} from ${from}: the table does not hold it`);
+      for (const n of h) if (!g.includes(n)) faults.push(`${name} does not take ${n} from ${from}: the table holds what is no longer so`);
+      if (from === 'node:fs' && name !== RECORD) for (const n of g) if (!FS_READS.includes(n) && !(name === GATE && n === 'openSync')) faults.push(`${name} takes ${n} from node:fs: no name of the list that reads, and the file is not ${RECORD}`);
+    }
+  }
+  return faults;
+}
+
+describe('what the loaded files may take and name, held shut (rule (d): the lead\'s rulings GC-40, GC-41 and GC-42, the third of three commits)', () => {
+  const real = (file) => readFileSync(rootPath(file), 'utf8');
+  const files = loadedBy(GATE, real);
+  const other = [...files.keys()].find((name) => name !== GATE && name !== RECORD && !LIBS.includes(name) && !(name in TAKES));
+  const withMore = (name, more) => loadedBy(GATE, (file) => (file === name ? `${real(file)}\n${more}\n` : real(file)));
+  const withTurned = (name, from, to) => { expect(real(name).split(from).length, `${name}: ${from}`).toBe(2); return loadedBy(GATE, (file) => (file === name ? real(file).replace(from, to) : real(file))); };
+  const shape = (name, from) => expect.stringMatching(new RegExp(`^${name.replace(/[.\/]/g, '\\$&')}, row \\d+: takes from ${from.replace(/[.\/]/g, '\\$&')} in a shape that is not read here: names in braces on one row, and no other$`));
+
+  it('the real files: every taking from node and from tools/lib/record.mjs is in the table and of the one shape, and process, keep and openSync stand as held', () => {
+    expect(shutFaults(files)).toEqual([]);
+    // What is read is there to be read: 13 takings from node in 5 files and one from tools/lib/record.mjs. The files
+    // walked are 15 today; their number is not held, since a new loaded file is held by the same rules.
+    const found = [...files].flatMap(([name, source]) => takingsOf(source).filter((t) => !t.from.startsWith('.') || pathFrom(name, t.from) === RECORD).map((t) => name));
+    expect(found.length).toBe(14);
+    expect([...new Set(found)]).toEqual(Object.keys(TAKES));
+    expect(Object.values(TAKES).flatMap((row) => Object.keys(row)).filter((from) => from.startsWith('node:')).length).toBe(13);
+    expect(files.size).toBeGreaterThan(LIBS.length + 2);
+    expect(other.startsWith('tools/lib/')).toBe(true);
+    // The tables themselves: the list that reads holds no name that writes and not openSync; the held rows are of the plain shapes.
+    expect(FS_READS.filter((n) => /write|append|open|mkdir|rm|unlink|rename|copy|link|chmod|chown|truncate|utimes/i.test(n))).toEqual([]);
+    expect(OPEN_ROW).toContain("openSync(rootPath(path), 'r')");
+    expect(KEEP_MADE).toContain('join(outDir, `${kept}-${name}`)');
+    for (const row of Object.values(KEEPS).flat()) expect(row).toMatch(KEEP_SHAPE);
+    for (const row of ["if (ctx.keep) ctx.keep('../x.txt', text);", "if (ctx.keep) ctx.keep('a/b.txt', text);", "if (ctx.keep) ctx.keep('.x', text);", 'if (ctx.keep) ctx.keep(name, text);', "ctx.keep('x.txt', text);", "if (ctx.keep) ctx.keep('a\\\\b', text);"]) expect(row).not.toMatch(KEEP_SHAPE);
+    expect([...new Set(Object.values(PROCESS).flat())].sort()).toEqual(['argv', 'env', 'exit', 'version']);
+  });
+
+  it('way (3): a new taking from node is a fault by the table, with node: before the name or not; and any shape but names in braces on one row is a fault', () => {
+    expect(shutFaults(withMore(other, "import { join } from 'node:path';"))).toEqual([`${other} takes join from node:path: the table does not hold it`]);
+    expect(shutFaults(withMore(other, "import { join } from 'path';"))).toEqual([`${other} takes join from node:path: the table does not hold it`]);
+    expect(shutFaults(withMore(LIBS[0], "import { request } from 'node:http';"))).toEqual([`${LIBS[0]} takes request from node:http: the table does not hold it`]);
+    expect(shutFaults(withMore('tools/lib/png.mjs', "import { gzipSync } from 'node:zlib';"))).toEqual(['tools/lib/png.mjs takes gzipSync from node:zlib: the table does not hold it']);
+    for (const [from, taking] of [['node:fs', "import * as fs from 'node:fs';"], ['node:fs', "import fs from 'node:fs';"], ['node:fs', "import fs, { readFileSync } from 'node:fs';"], ['node:fs', "import { readFileSync as read } from 'node:fs';"], ['node:fs', "import {\n  readFileSync,\n} from 'node:fs';"], ['node:fs', 'import { readFileSync } from "node:fs";'], ['node:fs', "import {readFileSync} from 'node:fs';"], ['node:fs', "export { writeFileSync } from 'node:fs';"], ['node:fs', "export * from 'node:fs';"], ['node:fs', "const a = 1; import { readFileSync } from 'node:fs';"], ['node:net', "import 'node:net';"], ['node:os', WHOLE_OS]]) expect(shutFaults(withMore(other, taking)), taking).toEqual([shape(other, from)]);
+    // A name that is no file of the tree is read as a part of node by that name, and is a fault by the table.
+    expect(shutFaults(withMore(other, "import { Vector3 } from 'three';"))).toEqual([`${other} takes Vector3 from node:three: the table does not hold it`]);
+    // A taking that goes is named too; and the things of os that tools/lib/record.mjs names are held.
+    expect(shutFaults(withTurned('tools/lib/record-list.mjs', "import { createHash } from 'node:crypto';", ''))).toEqual(['tools/lib/record-list.mjs does not take createHash from node:crypto: the table holds what is no longer so']);
+    expect(shutFaults(withMore(RECORD, 'os.setPriority(0);'))).toEqual([`${RECORD} takes os.setPriority from node:os: the table does not hold it`]);
+    expect(shutFaults(withMore(RECORD, 'const all = os;'))).toEqual([`${RECORD} takes os from node:os: the table does not hold it`]);
+    // A taking of a file of the tree after other code on its row is not followed by the walk: a fault.
+    expect(shutFaults(withMore(other, "const a = 1; import './made.mjs';"))).toEqual([expect.stringMatching(/, row \d+: a taking that does not open its row: the walk does not follow it$/)]);
+  });
+
+  it('way (2): a name of node:fs that does not read is a fault twice over, and openSync stands in its one row with its r', () => {
+    const noRead = (name, n) => `${name} takes ${n} from node:fs: no name of the list that reads, and the file is not ${RECORD}`;
+    const table = (name, n) => `${name} takes ${n} from node:fs: the table does not hold it`;
+    for (const n of ['writeFileSync', 'appendFileSync', 'mkdirSync', 'rmSync', 'openSync', 'createWriteStream']) expect(shutFaults(withMore(LIBS[1], `import { ${n} } from 'node:fs';`)), n).toEqual([table(LIBS[1], n), noRead(LIBS[1], n)]);
+    expect(shutFaults(withMore(GATE, "import { writeFileSync } from 'fs';"))).toEqual([table(GATE, 'writeFileSync'), noRead(GATE, 'writeFileSync')]);
+    // A name that reads is a fault by the table alone; in tools/lib/record.mjs a new name that writes is a fault by the table alone.
+    expect(shutFaults(withMore(LIBS[1], "import { readFileSync } from 'node:fs';"))).toEqual([table(LIBS[1], 'readFileSync')]);
+    expect(shutFaults(withMore(RECORD, "import { rmSync } from 'node:fs';"))).toEqual([table(RECORD, 'rmSync')]);
+    const opens = (n) => [`${GATE} names openSync in ${n} row(s), and not in the one row of ${GATE} that opens a file to read alone`];
+    expect(shutFaults(withTurned(GATE, "openSync(rootPath(path), 'r')", "openSync(rootPath(path), 'w')"))).toEqual(opens(1));
+    expect(shutFaults(withTurned(GATE, "openSync(rootPath(path), 'r')", 'openSync(rootPath(path), flag)'))).toEqual(opens(1));
+    expect(shutFaults(withMore(GATE, "const fd = openSync(rootPath('kit/PROGRESS.md'), 'a');"))).toEqual(opens(2));
+    expect(shutFaults(withTurned(GATE, OPEN_ROW, ''))).toEqual(opens(0));
+  });
+
+  it('way (1): what is taken from tools/lib/record.mjs is held by file and name, and every call of keep is a held row with a plain name', () => {
+    expect(shutFaults(withMore(LIBS[1], "import { writeText } from './record.mjs';"))).toEqual([`${LIBS[1]} takes writeText from ${RECORD}: the table does not hold it`]);
+    expect(shutFaults(withMore(other, "import { writeJson, makeRecord } from './record.mjs';"))).toEqual([`${other} takes writeJson from ${RECORD}: the table does not hold it`, `${other} takes makeRecord from ${RECORD}: the table does not hold it`]);
+    expect(shutFaults(withMore(LIBS[2], "import * as record from './record.mjs';"))).toEqual([shape(LIBS[2], './record.mjs')]);
+    expect(shutFaults(withMore(GATE, "import { git } from './lib/record.mjs';"))).toEqual([`${GATE} takes git from ${RECORD}: the table does not hold it`]);
+    const keeps = (name, n) => [`${name} names keep in ${n} row(s) that are not, letter for letter, the ${name === GATE ? 1 : (KEEPS[name] ?? []).length} held`];
+    for (const more of ["ctx.keep('../../kit/PROGRESS.md', text);", "if (ctx.keep) ctx.keep('more.txt', text);", "c.keep('a/b.txt', text);", "keep('x.txt', text);", 'const { keep } = ctx;', 'const k = ctx.keep;', "ctx['keep']('x.txt', text);", "c.keep.call(c, 'x.txt', text);", 'ctx?.keep?.(name, text);']) expect(shutFaults(withMore(LIBS[0], more)), more).toEqual(keeps(LIBS[0], 3));
+    expect(shutFaults(withMore(other, "ctx.keep('x.txt', text);"))).toEqual(keeps(other, 1));
+    expect(shutFaults(withTurned(LIBS[0], "ctx.keep('tests.txt', text)", "ctx.keep('../tests.txt', text)"))).toEqual(keeps(LIBS[0], 2));
+    expect(shutFaults(withTurned(GATE, KEEP_MADE, '  keep: (name, text) => writeText(join(outDir, name), text),'))).toEqual(keeps(GATE, 1));
+    expect(shutFaults(withMore(GATE, 'ctx.keep = (name, text) => writeText(name, text);'))).toEqual(keeps(GATE, 2));
+  });
+
+  it('way (4): process is held by file and name, and no loaded file names globalThis, fetch, eval, Worker or Function', () => {
+    const names = (name, got, held) => [`${name} names of process: ${got}; held: ${held}`];
+    expect(shutFaults(withMore(LIBS[1], "process.env.FFREPORT = 'file=x';"))).toEqual(names(LIBS[1], 'env', 'nothing'));
+    expect(shutFaults(withMore(other, "const fs = process.binding('fs');"))).toEqual(names(other, 'binding', 'nothing'));
+    expect(shutFaults(withMore(other, "const fs = process.getBuiltinModule('fs');"))).toEqual(names(other, 'getBuiltinModule', 'nothing'));
+    expect(shutFaults(withMore(GATE, 'const p = process;'))).toEqual(names(GATE, '(no name after it), env, exit', 'env, exit'));
+    expect(shutFaults(withMore(GATE, "process['binding']('fs');"))).toEqual(names(GATE, '(no name after it), env, exit', 'env, exit'));
+    expect(shutFaults(withMore('tools/lib/config.mjs', 'process.chdir(dir);'))).toEqual(names('tools/lib/config.mjs', 'argv, chdir', 'argv'));
+    expect(shutFaults(withMore(RECORD, "process.env.X = '1';"))).toEqual(names(RECORD, 'env, version', 'version'));
+    for (const [word, more] of [['fetch', 'const got = await fetch(url);'], ['globalThis', "const p = globalThis['pro' + 'cess'];"], ['eval', "const p = eval('pro' + 'cess');"], ['Worker', 'const w = new Worker(file);'], ['Function', "const p = new Function('return this')();"]]) expect(shutFaults(withMore(other, more)), word).toEqual([`${other} names ${word}`]);
+    // Other words that only hold the letters are no fault: evaluate, fetched, a worker in small letters.
+    expect(shutFaults(withMore(other, 'const evaluate = 1, fetched = 2, worker = 3, functions = 4;'))).toEqual([]);
+    // A false alarm on the safe side: the word in a comment after code.
+    expect(shutFaults(withMore(other, 'const a = 1; // no fetch here'))).toEqual([`${other} names fetch`]);
+  });
+
+  it('THE LIMIT of rule (d), held as made rows: each reads clean here', () => {
+    // Said in the head's words. If one of these ever reads as a fault, that limit is gone and those words are set right.
+    for (const more of ["const p = [].at.constructor('return this')()['pro' + 'cess'];", "const c = ctx; const k = c.keep;\nk('../x.txt', text);"]) expect(shutFaults(withMore(other, more)), more).toEqual([]);
   });
 });
