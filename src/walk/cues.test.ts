@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readWalkSources } from './sources-node.ts';
-import { allActs, allBeats, allMechanisms, buildWalkTable, outlineOf, timesOf, type ConfigTimes } from './table.ts';
+import { allActs, allBeats, allMechanisms, buildWalkTable, outlineOf, timesOf, wetStatesOf, type ConfigTimes } from './table.ts';
 import { SUBJECT_FILE, openPoints } from './copy.ts';
 import { cuesNamed, proveCuesHaveRows, proveFreeActsStay, proveTimesOnRows } from './proofs.ts';
 import { HAND_VERBS, play, startWalk, step } from './step.ts';
@@ -189,8 +189,12 @@ describe('the acts that change no state', () => {
     // Set down and let go: every thing the walker carries names what it sounds like.
     for (const verb of ['set down', 'lose']) for (const t of tools) expect(table.handRows.some((h) => h.verb === verb && h.thing === t), `${verb} ${t}`).toBe(true);
     const water = table.free.find((f) => f.cues.includes(cue('Hand through water')))!;
-    expect(water.holds).not.toBe('every state');
-    expect(water.holds.length).toBeGreaterThan(0);
+    // The list of the states that stand in water is the areas' own, by the builder run on the sources (the lead's rulings HR-4 and HR-6 of Dec 14, 2026): a list, not every state.
+    const wet: readonly string[] | 'every state' = wetStatesOf(src);
+    expect(wet).not.toBe('every state');
+    expect(wet.length).toBeGreaterThan(0);
+    // And every one of them has the hand through water: its row holds there (it holds in every state, the ruling HR-3 of the same day).
+    for (const s of wet) expect(water.holds === 'every state' || water.holds.includes(s), s).toBe(true);
   });
 });
 
@@ -292,7 +296,7 @@ describe('the rows the cue check asked for', () => {
     // The cue of the disc leaving the mud: only on an act that takes the disc, in a state that stands in water.
     const disc = table.tools.find((t) => t.hands === table.numbers.hands)!;
     const lifted = actsNaming(cue('Stone disc lifted out of the shallows'));
-    const wet = table.free.find((f) => f.cues.includes(cue('Hand through water')))!.holds;
+    const wet = wetStatesOf(src);
     expect(lifted.length).toBeGreaterThan(0);
     for (const r of lifted) { expect(r.gives, r.id).toBe(disc.id); expect(wet, r.id).toContain(r.from); }
     expect(lifted.some((r) => r.from === disc.foundIn)).toBe(true);

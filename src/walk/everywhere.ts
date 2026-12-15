@@ -55,10 +55,10 @@ export function everywhere(t: TableBuilder): void {
     cues: [HEAD_CUES.up],
   });
 
-  // A hand through water, in the states that stand in water (the list the areas give).
+  // A hand through water, in every state (the lead's ruling HR-3 of Dec 14, 2026): the waters' shapes alone say where a hand meets a surface.
   if (t.wet.length > 0) {
     t.free(HAND_ACT.verb, {
-      thing: HAND_ACT.thing, holds: [...new Set(t.wet)], kit: '| Wades', asks: 'a hand, with or without a thing in it',
+      thing: HAND_ACT.thing, kit: '| Wades', asks: 'a hand, with or without a thing in it',
       what: 'a hand is drawn through the water; ripples spread from it', cues: ['Hand through water'],
     });
   }

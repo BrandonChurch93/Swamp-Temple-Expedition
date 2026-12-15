@@ -1,12 +1,14 @@
-// The states that stand in water: the list the areas give (`b.wet` in ./areas/), in which the free row of the
-// hand drawn through the water holds (./everywhere.ts). These tests hold the list against the site's own world:
+// The states that stand in water: the list the areas give (`b.wet` in ./areas/), which `wetStatesOf` of ./table.ts
+// hands to the checks. The free row of the hand drawn through the water held in these states alone until the lead's
+// ruling HR-3 of Dec 14, 2026; it now holds in every state (./everywhere.ts), and the list is the areas' own.
+// These tests hold the list against the site's own world:
 // world/layout.json and the ground, the places and the waters of every folder that hands a system in. A state
 // stands in water where the route does: a point of the route in its unit lies in its place, under the surface of
 // water that stands. The route is the layout's path of the unit, its stops and the legs between them, and the leg
 // that leads in from the area before; the height along a leg is the leg's own, from stop to stop (the lines held
 // with scenes_far_builder, Dec 3, 2026, 9:04 AM MT). And where water rises: a set-back by water that a system moves holds in it, in
 // the obstacle and on its point. The list is those states and no other. How deep the hand is, and where, is
-// read by the scene from where the hand is; the list only says in which states the row can be asked for.
+// read by the scene from where the hand is; the list says in which states the walk stands him in water.
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import type { World } from './contract.ts';
@@ -15,7 +17,7 @@ import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, movingOf, setBackPresets } from './state.ts';
 import { placeOf } from './step.ts';
 import { gatherSystems } from './systems.ts';
-import { allSetBacks, allStates } from './table.ts';
+import { allSetBacks, allStates, wetStatesOf } from './table.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const seed = sources.config.seed;
@@ -87,7 +89,8 @@ function faultsOf(list: readonly string[], found: Map<string, How>): string[] {
 
 const rows = site.table.free.filter((f) => f.thing === 'water');
 const found = inWater(site);
-const held = rows[0]?.holds;
+// The list where it now lives: the areas' own, by the builder run on the world's sources (the lead's rulings HR-4 and HR-6 of Dec 14, 2026).
+const held = wetStatesOf(site.sources) as readonly string[] | 'every state';
 const list: readonly string[] = Array.isArray(held) ? held : [];
 
 describe('the states that stand in water', () => {

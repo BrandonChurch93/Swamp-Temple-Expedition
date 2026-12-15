@@ -209,6 +209,7 @@ tests/scenes/checks-parts.test.ts
 tests/scenes/checks.test.ts
 tests/scenes/escape-waters.test.ts
 tests/scenes/ground-kinds.test.ts
+tests/scenes/hand-rings.test.ts
 tests/scenes/hands-on-back.test.ts
 tests/scenes/hands-on-desk.test.ts
 tests/scenes/hands-on-strays.test.ts

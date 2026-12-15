@@ -315,7 +315,7 @@ export class AreaBuilder {
   start(what: string, ...names: string[]): void { this.t.start = { what, cues: names.map((n) => this.t.cue(n)) }; }
   /** An act that changes no state, in states of this area. */
   free(verb: string, o: FreeOptions): FreeRow { return this.t.free(verb, o); }
-  /** States that stand in water: where a hand can go through it. It is a list of the act's, and no state holds a ground kind. */
+  /** States that stand in water, as the area knows them. No act holds by the list (`wetStatesOf` hands it to the checks), and no state holds a ground kind. */
   wet(...states: string[]): void { this.t.wet.push(...states); }
   /** A bed of the sound list: the act that starts it and the acts that end it; none where it runs to the end of the walk. */
   bed(name: string, starts: ActRow, ends: ActRow[], open?: OpenMark): void {
@@ -532,11 +532,8 @@ function returnPlace(returnsTo: string, ridesAt: string | null): ToolPlace {
   return fail(`the words of returnsTo, "${returnsTo}", name no place the table knows.`);
 }
 
-/**
- * Builds the table from the checked config and the world files.
- * `upTo` is for a test: the table of the first areas only.
- */
-export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
+/** The builder with the rows of every written area said, in route order; `upTo` as in buildWalkTable. */
+function areasWritten(src: WalkSources, upTo?: number): TableBuilder {
   const t = new TableBuilder(src);
   // Route order is the order of the areas in world/layout.json.
   const written = src.layout.areas.filter((a) => a.unit in AREAS).slice(0, upTo);
@@ -549,7 +546,15 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
     AREAS[layoutArea.unit](b);
     if (b.rows.states.length === 0) fail(`area ${layoutArea.id} has no state.`);
   }
+  return t;
+}
 
+/**
+ * Builds the table from the checked config and the world files.
+ * `upTo` is for a test: the table of the first areas only.
+ */
+export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
+  const t = areasWritten(src, upTo);
   const m = src.config.messages;
   const hands = handsOf(src);
   const tools: ToolRow[] = [];
@@ -600,6 +605,8 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
 
 /** Every row of one kind, in route order. */
 export const allStates = (t: WalkTable) => t.areas.flatMap((a) => a.states);
+/** The states that stand in water, as the areas name them (`wet` in ./areas/), each once: the builder run on the sources. Checks alone call it (the lead's ruling HR-6 of Dec 14, 2026). */
+export const wetStatesOf = (src: WalkSources): string[] => [...new Set(areasWritten(src).wet)];
 
 /** The acts of a table laid end to end, kept by the table. */
 const actsKept = new WeakMap<WalkTable, ActRow[]>();

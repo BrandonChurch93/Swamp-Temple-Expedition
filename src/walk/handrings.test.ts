@@ -24,6 +24,7 @@ import { HAND_ACT, HAND_PART, handActRow, handActsIn, handRingsHanded, handRings
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, presetPlace, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
+import { wetStatesOf } from './table.ts';
 import { SLOW_TEST_MS, flatFloor } from './testworld.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
@@ -75,19 +76,25 @@ function run(world: World, ticks: number, inputs: (still: TickInputs, tick: numb
 /** The surface of the test's water over a point of the plan: the place the scenes give with the act. */
 const onSurface = (dx: number, dz: number, depthM: number): Vec3 => [base.p[0] + dx, base.p[1] + depthM, base.p[2] + dz];
 const plain = makeWorld(sources, []);
+/** The areas' list of the states that stand in water, by the builder run on the world's sources (the lead's ruling HR-6 of Dec 14, 2026). */
+const WET = wetStatesOf(plain.sources);
 const ROW = handActRow(plain) as string;
 const row = plain.table.free.find((f) => f.id === ROW);
 const KEEP = ringKeepTicks(plain);
 
 describe('the rings of the walker\'s hands', () => {
-  it('stand on the table\'s own row of the act, which holds in the first state of the test\'s unit and not in the dry one\'s, and on a strength of the config that is weaker than a wading step\'s', () => {
+  it('stand on the table\'s own row of the act, which holds in every state, the states that stand in water being a list of the table\'s own, and on a strength of the config that is weaker than a wading step\'s', () => {
     expect(ROW).toBeDefined();
     expect(row?.verb).toBe(HAND_ACT.verb);
     expect(row?.thing).toBe(HAND_ACT.thing);
     expect(row?.cues.length).toBeGreaterThan(0);
-    expect(row?.holds).not.toBe('every state');
-    expect(row?.holds).toContain(makeState(plain, cfg.seed, PRESET).walker.table.at);
-    expect(row?.holds).not.toContain(makeState(plain, cfg.seed, DRY_PRESET).walker.table.at);
+    // The row holds in every state (the lead's ruling HR-3 of Dec 14, 2026): where a hand meets water the waters' shapes say, not a list.
+    expect(row?.holds).toBe('every state');
+    // The states that stand in water are the areas' own list and no gate of the act: the first state of the test's unit is on it, the dry one's is not.
+    expect(WET.length).toBeGreaterThan(0);
+    expect(new Set(WET).size).toBe(WET.length);
+    expect(WET).toContain(makeState(plain, cfg.seed, PRESET).walker.table.at);
+    expect(WET).not.toContain(makeState(plain, cfg.seed, DRY_PRESET).walker.table.at);
     expect(STRENGTH).toBeGreaterThan(0);
     expect(STRENGTH).toBeLessThanOrEqual(1);
     // A step's ring has the share of him that stands under the water: in water of the full wading depth, that depth over his height.
@@ -133,13 +140,20 @@ describe('the rings of the walker\'s hands', () => {
       expect(waterOf(after)).toBeDefined();
       expect(Object.keys(waterOf(after) as WalkerWater)).not.toContain('handRings');
     }
-    // In a state the row does not hold in, the table refuses the act: no row of it in the list, and no ring. He stands dry there, so there is no slot.
-    const refused = run(worldOf(0, reports(() => [p]), DRY_PRESET), hz, (still) => still, DRY_PRESET);
+    // An act the table refuses: the act's verb said of a thing the table has no row for. No row of the act in the list, and no ring. He stands dry there, so there is no slot.
+    const other: Doing = (tick) => { tick.act({ verb: HAND_ACT.verb, thing: `no ${HAND_ACT.thing}` }, { p }); };
+    const refused = run(worldOf(0, other, DRY_PRESET), hz, (still) => still, DRY_PRESET);
     expect(refused.every(({ events }) => events.some((e) => e.kind === 'refused'))).toBe(true);
     for (const { after, events } of refused) {
       expect(events.some((e) => e.kind === 'table' && e.act === ROW)).toBe(false);
       expect(waterOf(after)).toBeUndefined();
     }
+    // The same report of the act itself in the same dry state, which the areas' list does not name, is taken, and the ring is born: the table holds no act back by a list of states.
+    const taken = run(worldOf(0, reports(() => [p]), DRY_PRESET), 1, (still) => still, DRY_PRESET)[0];
+    expect(WET).not.toContain(taken.after.walker.table.at);
+    expect(taken.events.some((e) => e.kind === 'refused')).toBe(false);
+    expect(taken.events.filter((e) => e.kind === 'table' && e.act === ROW).length).toBe(1);
+    expect(handsIn(taken.after).length).toBe(1);
     // The sound of the act, set off by a system at the same place with no act of the table: a cue in the list, and no ring.
     const sound = (row?.cues ?? [])[0];
     const sounded = run(worldOf(0, (tick) => tick.cue(sound, p)), hz);
