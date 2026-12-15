@@ -19,7 +19,7 @@ const { threads, aqMode, preset } = real.film.roughCut.encoder;
 /** The block as the lead ruled it, in a folder of the test's own. */
 // The second proof, as the tests name it: frames this small are read over 2 by 2 equal parts.
 const SECOND = { parts: { across: 2, down: 2 }, maxPartDifference: 3 };
-const block = (over = {}) => ({ folder: 'out/work/tests/filmcmd-none', proof: { maxMeanDifference: 0.5, everyFrames: 30, ...SECOND }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null }, ...over });
+const block = (over = {}) => ({ folder: 'out/work/tests/filmcmd-none', proof: { maxMeanDifference: 0.5, everyFrames: 30, ...SECOND }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, previewQuality: real.tools.film.previewQuality, sound: { encoder: null, bitrate: null }, ...over });
 /** The repo's config with the block laid over it (null: with no block); `over` changes a part of it for one test. */
 const { film: _blockOfTheRepo, ...toolsWithoutFilm } = real.tools;
 const configWith = (film = block(), over = {}) => ({ ...real, ...over, tools: { ...toolsWithoutFilm, ...(film === null ? {} : { film }) } });
@@ -44,24 +44,43 @@ describe('the settings of a run, read from the config', () => {
     expect(() => filmRunSettings({ config: configWith(), tier: 'note' })).toThrow(/one of rough, preview, film/);
   });
 
-  it('give a preview-size run the size of formats.preview and the rough cut\'s own quality, read where it stands', () => {
+  it('give a preview-size run the size of formats.preview and the quality of its own key, read where it stands', () => {
     const s = filmRunSettings({ config: configWith(), tier: 'preview' });
     expect([s.width, s.height, s.fps]).toEqual([real.formats.preview.width, real.formats.preview.height, real.film.fps]);
-    expect(PREVIEW_QUALITY_AT).toBe('film.roughCut.quality');
-    expect(s.quality).toBe(real.film.roughCut.quality);
+    expect(PREVIEW_QUALITY_AT).toBe('tools.film.previewQuality');
+    expect(s.quality).toBe(real.tools.film.previewQuality);
     expect(s.tier).toBe('preview');
     expect(s.folder).toBe('out/work/tests/filmcmd-none/preview');
-    const moved = configWith(block(), { film: { ...real.film, roughCut: { ...real.film.roughCut, quality: 21 } }, formats: { ...real.formats, preview: { width: 640, height: 360, fps: 30 } } });
+    const moved = configWith(block({ previewQuality: 21 }), { formats: { ...real.formats, preview: { width: 640, height: 360, fps: 30 } } });
     const t = filmRunSettings({ config: moved, tier: 'preview' });
     expect([t.width, t.height, t.quality]).toEqual([640, 360, 21]);
     const rough = filmRunSettings({ config: moved, tier: 'rough' });
     expect([rough.width, rough.height, rough.quality, rough.tier, rough.folder]).toEqual([640, 360, 21, 'rough', 'out/work/tests/filmcmd-none/rough']);
   });
 
-  it('never give a preview-size run the film\'s quality, and stop it where the rough cut names none', () => {
-    expect(filmRunSettings({ config: configWith(block({ quality: 14 })), tier: 'preview' }).quality).toBe(real.film.roughCut.quality);
-    const none = configWith(block({ quality: 14 }), { film: { ...real.film, roughCut: { ...real.film.roughCut, quality: null } } });
-    expect(() => filmRunSettings({ config: none, tier: 'preview' })).toThrow(/film\.roughCut\.quality holds no number/);
+  it('never give a preview-size run the film\'s quality, and stop it where its own key names none', () => {
+    expect(filmRunSettings({ config: configWith(block({ quality: 14, previewQuality: 21 })), tier: 'preview' }).quality).toBe(21);
+    const none = configWith(block({ quality: 14, previewQuality: null }));
+    expect(() => filmRunSettings({ config: none, tier: 'preview' })).toThrow(/tools\.film\.previewQuality holds no number/);
+  });
+
+  it('read one key at each tier and no other: tools.film.previewQuality at the tiers rough and preview, tools.film.quality at the tier film, and film.roughCut.quality at none (the lead\'s ruling FC-25, point 5c)', () => {
+    const sized = { formats: { ...real.formats, film: FILM_SIZE } };
+    const rough = (quality) => ({ film: { ...real.film, roughCut: { ...real.film.roughCut, quality } } });
+    const at = (config) => ['rough', 'preview', 'film'].map((tier) => { try { return filmRunSettings({ config, tier }).quality; } catch (error) { return error.message.split(' ')[0]; } });
+    // Three unlike numbers, one at each key: each tier takes its own key's.
+    expect(at(configWith(block({ quality: 17, previewQuality: 21 }), { ...sized, ...rough(33) }))).toEqual([21, 21, 17]);
+    // The rough cut's number moves, or is gone: no tier of the film command sees it.
+    expect(at(configWith(block({ quality: 17, previewQuality: 21 }), { ...sized, ...rough(5) }))).toEqual([21, 21, 17]);
+    expect(at(configWith(block({ quality: 17, previewQuality: 21 }), { ...sized, ...rough(null) }))).toEqual([21, 21, 17]);
+    // Its own key empty: each tier stops by the name of its own key, and the other tier's number is not taken for it.
+    expect(at(configWith(block({ quality: 17, previewQuality: null }), { ...sized, ...rough(33) }))).toEqual(['tools.film.previewQuality', 'tools.film.previewQuality', 17]);
+    expect(at(configWith(block({ quality: null, previewQuality: 21 }), { ...sized, ...rough(33) }))).toEqual([21, 21, 'tools.film.quality']);
+    // A block that has lost the key, or holds something there that is no number, stops a preview-size run in the same words.
+    const { previewQuality: _gone, ...lost } = block({ quality: 17 });
+    for (const film of [lost, block({ quality: 17, previewQuality: '14' }), block({ quality: 17, previewQuality: Number.NaN })]) {
+      for (const tier of ['rough', 'preview']) expect(() => filmRunSettings({ config: configWith(film, { ...sized, ...rough(33) }), tier })).toThrow(/^tools\.film\.previewQuality holds no number: a run at the preview's size \(the tiers rough and preview\) reads its quality there and nowhere else, and no other number stands in for it$/);
+    }
   });
 
   it('refuse a chunk of the film tier while its quality is null', () => {
@@ -170,11 +189,11 @@ describe('the command, on frames made by code', () => {
   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'filmcmd-'));
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
   const folder = `out/work/tests/${basename(scratch)}/film`;
-  // The rough cut's quality is read where it stands: here a finer one stands there, because frames this small do not hold
-  // the proof at the repo's own (MEASURED: +0.74 in red on a frame of 96 by 54 at quality 29).
+  // The quality of a preview-size run is read at its own key (tools.film.previewQuality): here a finer one stands there,
+  // because frames this small do not hold the proof at a coarse one (MEASURED: +0.74 in red on a frame of 96 by 54 at quality 29).
   const QUALITY = 12;
-  const small = { formats: { ...real.formats, preview: { width: 96, height: 54, fps: 30 }, film: { width: 192, height: 108 } }, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: QUALITY } } };
-  const config = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND } }), small);
+  const small = { formats: { ...real.formats, preview: { width: 96, height: 54, fps: 30 }, film: { width: 192, height: 108 } } };
+  const config = configWith(block({ folder, previewQuality: QUALITY, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND } }), small);
   const command = (over = {}) => filmCommand({
     flags: { tier: 'preview', takes: 'takes.json' }, config, cutList, takesList, code: { commit: COMMIT, changed: false },
     sha256OfTake: (path) => sums[path], standing: readStanding, run: runFilm, freeGb: () => 50, when: () => 'Dec 9, 2026, 6:30 PM MT', ...over,
@@ -271,7 +290,7 @@ describe('the command, on frames made by code', () => {
   it('hands the file of the sound to the join only where --sound is given and its encoder is named', async () => {
     const seen = [];
     const run = async (args) => { seen.push(args); return { drawn: [], reused: ['s01', 's02', 's03'], film: { file: 'f', bytes: 1, frames: 18, seconds: 0.6, sha256: 'x' } }; };
-    const named = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND }, sound: { encoder: 'aac', bitrate: '256k' } }), small);
+    const named = configWith(block({ folder, previewQuality: QUALITY, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND }, sound: { encoder: 'aac', bitrate: '256k' } }), small);
     const d = drawer();
     await command({ config: named, flags: { tier: 'preview', takes: 'takes.json', sound: 'out/work/sound/mix.wav' }, draw: d.draw, run });
     await command({ config: named, draw: d.draw, run });
@@ -366,7 +385,7 @@ describe('the entry, tools/film.mjs', () => {
     }
     const settings = filmRunSettings({ config: real, tier: 'preview' });
     expect([settings.width, settings.height, settings.fps]).toEqual([real.formats.preview.width, real.formats.preview.height, real.film.fps]);
-    expect(settings.quality).toBe(real.film.roughCut.quality);
+    expect(settings.quality).toBe(real.tools.film.previewQuality);
     expect(settings.folder).toBe(`${real.tools.film.folder}/preview`);
     expect(settings.proof).toEqual(real.tools.film.proof);
     expect([settings.processes, settings.freeDiskGb]).toEqual([real.work.renderProcessesPerMachine, real.work.freeDiskGb]);

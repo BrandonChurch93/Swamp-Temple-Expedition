@@ -75,15 +75,16 @@ export const TRIAL_PROOF_EVERY = 1;
 /**
  * The config as the trial hands it to the film command, in this copy alone:
  * - the film's folder moved into its folder named trial;
- * - the quality a preview-size run reads (film.roughCut.quality) standing at the trial's own (tools.film.trial.quality);
+ * - the quality a preview-size run reads (tools.film.previewQuality) standing at the trial's own (tools.film.trial.quality);
  * - the step of the proof (tools.film.proof.everyFrames) standing at 1: the command's own proof then reads EVERY
  *   frame of every chunk against its frame as drawn, by the limits as they stand (tools.film.proof.maxMeanDifference
  *   over the whole frame, tools.film.proof.maxPartDifference over each of the parts), and a chunk with one frame
  *   beyond a limit does not enter the join, in the command's words, which name the frame, the channel and the number.
  *   WHY (MEASURED Dec 14, 2026, the note of tools.film.trial): the frames of a chunk do not lie alike; a proof that
  *   reads the first and the last frame reads frames of the nearest kind alone. The limits are not changed here.
- * The config handed in is not changed, nothing else of it differs, and no file is written: the rough cut's own number
- * and the film's (tools.film.quality) stay in the config file as they are.
+ * The config handed in is not changed, nothing else of it differs, and no file is written: the preview-size run's own
+ * number and the film's (tools.film.quality) stay in the config file as they are. The rough cut's number
+ * (film.roughCut.quality) is the animatic's and seq's alone and is neither read nor laid here.
  */
 export function trialConfig(config) {
   const block = config?.tools?.film;
@@ -93,8 +94,7 @@ export function trialConfig(config) {
   const proof = block.proof !== null && typeof block.proof === 'object' ? { proof: { ...block.proof, everyFrames: TRIAL_PROOF_EVERY } } : {};
   return {
     ...config,
-    ...(own ? { film: { ...config.film, roughCut: { ...config.film?.roughCut, quality } } } : {}),
-    tools: { ...config.tools, film: { ...block, ...proof, folder: `${block.folder.replace(/\/+$/, '')}/${TRIAL_FOLDER}` } },
+    tools: { ...config.tools, film: { ...block, ...(own ? { previewQuality: quality } : {}), ...proof, folder: `${block.folder.replace(/\/+$/, '')}/${TRIAL_FOLDER}` } },
   };
 }
 
@@ -161,7 +161,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.arg
     const say = (line) => console.log(line);
     say(`film-trial: ${TRIAL_WORDS}. It lies under ${settings.folder}/.`);
     say(`film-trial: every frame of every chunk is held against its frame as drawn (the step of the proof is ${settings.proof.everyFrames}): ${settings.proof.maxMeanDifference} of 255 over the whole frame, ${settings.proof.maxPartDifference} over each of the ${settings.proof.parts.across} by ${settings.proof.parts.down} parts. A chunk with one frame beyond a limit does not enter the join.`);
-    say(`film-trial: the quality of this trial is ${quality}, the trial's own (${TRIAL_QUALITY_AT}); the rough cut's (film.roughCut.quality, ${JSON.stringify(read.film?.roughCut?.quality ?? null)}) and the film's (tools.film.quality, ${JSON.stringify(read.tools?.film?.quality ?? null)}) are not the trial's and stay as they are.`);
+    say(`film-trial: the quality of this trial is ${quality}, the trial's own (${TRIAL_QUALITY_AT}), laid for this run alone where the film command reads the quality of a preview-size run (tools.film.previewQuality, ${JSON.stringify(read.tools?.film?.previewQuality ?? null)} in the config); that number and the film's (tools.film.quality, ${JSON.stringify(read.tools?.film?.quality ?? null)}) are not the trial's and stay as they are.`);
     const room = () => { const fault = diskFault({ freeGb: freeDiskGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
     // The page's side is asked for only once a chunk has a frame to draw, and stands behind the door of the head.
     // The memory of a page (tools/lib/page-memory.mjs): the lanes are the least of the flag, the config and what fits;

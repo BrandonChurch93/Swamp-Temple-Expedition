@@ -577,8 +577,8 @@ describe('the film command with the drawer handed in, on frames made by code', (
   const FILTER = 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p';
   const { threads, aqMode, preset } = real.film.roughCut.encoder;
   // As tests/tools/film-command.test.mjs lays it: frames this small hold the proof at a finer quality than the repo's own, and are read over 2 by 2 parts.
-  const block = { folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, parts: { across: 2, down: 2 }, maxPartDifference: 3 }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null } };
-  const config = { ...real, formats: { ...real.formats, preview: { width: W, height: H, fps: 30 } }, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: 12 } }, tools: { ...real.tools, film: block } };
+  const block = { folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, parts: { across: 2, down: 2 }, maxPartDifference: 3 }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, previewQuality: 12, sound: { encoder: null, bitrate: null } };
+  const config = { ...real, formats: { ...real.formats, preview: { width: W, height: H, fps: 30 } }, tools: { ...real.tools, film: block } };
   // A made-up cut of two shots of three frames, and the list of their takes in the form of the trial.
   const cutList = { byFrame: { shots: [{ id: 't01', bar: 1, first: 0, last: 2, frames: 3 }, { id: 't02', bar: 2, first: 3, last: 5, frames: 3 }] } };
   const takesList = { t01: { take: TAKE_FILE, sha256: TAKE_SUM, from: 4 }, t02: { take: TAKE_FILE, sha256: TAKE_SUM, from: 31, view: 'walker' } };

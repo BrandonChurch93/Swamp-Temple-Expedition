@@ -31,10 +31,10 @@ describe('the quality of the trial, a key of its own', () => {
     const before = JSON.stringify(real);
     const made = trialConfig(real);
     expect(JSON.stringify(real)).toBe(before);
-    expect(made.film.roughCut.quality).toBe(real.tools.film.trial.quality);
+    expect(made.tools.film.previewQuality).toBe(real.tools.film.trial.quality);
     expect(made.tools.film.folder).toBe(`${real.tools.film.folder}/${TRIAL_FOLDER}`);
     // Nothing else of the copy differs: put the three back (the quality, the folder, the step of the proof) and it is the config.
-    const back = { ...made, film: { ...made.film, roughCut: { ...made.film.roughCut, quality: real.film.roughCut.quality } }, tools: { ...made.tools, film: { ...made.tools.film, folder: real.tools.film.folder, proof: { ...made.tools.film.proof, everyFrames: real.tools.film.proof.everyFrames } } } };
+    const back = { ...made, tools: { ...made.tools, film: { ...made.tools.film, previewQuality: real.tools.film.previewQuality, folder: real.tools.film.folder, proof: { ...made.tools.film.proof, everyFrames: real.tools.film.proof.everyFrames } } } };
     expect(JSON.stringify(back)).toBe(before);
     // The film command, handed the copy, encodes a preview-size run at the trial's number and writes under the trial folder.
     for (const tier of ['rough', 'preview']) {
@@ -42,15 +42,15 @@ describe('the quality of the trial, a key of its own', () => {
       expect(settings.quality).toBe(real.tools.film.trial.quality);
       expect(settings.folder).toBe(`${real.tools.film.folder}/${TRIAL_FOLDER}/${tier}`);
     }
-    // Handed the config itself, the command reads the rough cut's own number as before: the trial's key is the trial's alone.
-    expect(filmRunSettings({ config: real, tier: 'rough' }).quality).toBe(real.film.roughCut.quality);
+    // Handed the config itself, the command reads the number of its own key (tools.film.previewQuality): the trial's key is the trial's alone.
+    expect(filmRunSettings({ config: real, tier: 'rough' }).quality).toBe(real.tools.film.previewQuality);
     // The film tier stays refused while the film's own quality is unset, in the copy as in the config.
     expect(() => filmRunSettings({ config: made, tier: 'film' })).toThrow(/tools\.film\.quality is not named/);
   });
 
   it('leaves the quality as it stands where the config names none for the trial: the command is never handed a made-up number', () => {
     const bare = { ...real, tools: { ...real.tools, film: { ...real.tools.film, trial: undefined } } };
-    expect(trialConfig(bare).film.roughCut.quality).toBe(real.film.roughCut.quality);
+    expect(trialConfig(bare).tools.film.previewQuality).toBe(real.tools.film.previewQuality);
     expect(() => trialQuality(bare)).toThrow(/holds no number/);
   });
 
@@ -111,7 +111,7 @@ describe('the trial proves every frame of every chunk (the lead\'s ruling FC-17,
       return args;
     };
     const trial = filmRunSettings({ config: trialConfig(config), tier: 'rough' });
-    const coarse = filmRunSettings({ config: { ...config, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: 12 } } }, tier: 'rough' });
+    const coarse = filmRunSettings({ config: { ...config, tools: { ...config.tools, film: { ...config.tools.film, previewQuality: 12 } } }, tier: 'rough' });
 
     it('lets a chunk in whose every frame holds both limits, and deletes its frames as always', () => {
       const chunk = chunkOf(trial, 'held');

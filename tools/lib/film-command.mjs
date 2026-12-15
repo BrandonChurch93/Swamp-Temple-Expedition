@@ -4,8 +4,12 @@
 //
 // THE LEAD'S RULINGS (Dec 9, 2026, 6:10 PM MT), each held below:
 // - The settings stand in the config, in the block `tools.film`, put there by the lead's deputy. No block: no run.
-// - "quality: null for the film tier; the tool refuses a film-tier chunk while it is null". "A preview-size run takes the
-//   rough cut's own number, read where it stands": `film.roughCut.quality`.
+// - "quality: null for the film tier; the tool refuses a film-tier chunk while it is null". A preview-size run took "the
+//   rough cut's own number, read where it stands" until the lead's rulings FC-24 point 4 and FC-25 of Dec 14, 2026: it
+//   reads a key of its own now, `tools.film.previewQuality`, at the tiers rough and preview and nowhere else, and stops
+//   at once, in words that name the key, where the key holds no number. `film.roughCut.quality` is the animatic's and
+//   seq's alone and is not read here. WHY (MEASURED, the note beside the key): at the rough cut's 29 no frame of a first
+//   real chunk held the proof.
 // - "sound encoder and bitrate: null; a join with sound is refused while they are null."
 // - "Width and height: a preview run reads formats.preview. For the final ... formats.film ... The tool reads a size from
 //   nowhere else."
@@ -20,8 +24,8 @@ const isCount = (n) => Number.isInteger(n) && n > 0;
 const isWord = (s) => typeof s === 'string' && s.trim() !== '';
 const isBlock = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);
 
-/** Where the rough cut's own quality stands in the config: a preview-size run of the film reads it there. */
-export const PREVIEW_QUALITY_AT = 'film.roughCut.quality';
+/** Where the quality of a preview-size run of the film stands in the config: the tiers rough and preview read it there and nowhere else. */
+export const PREVIEW_QUALITY_AT = 'tools.film.previewQuality';
 /** The size a tier is drawn at: the name of its entry under `formats`. The film reads a size from nowhere else. */
 export const sizeNameOf = (tier) => (tier === 'film' ? 'film' : 'preview');
 
@@ -44,8 +48,8 @@ export function filmRunSettings({ config, tier, sound = false }) {
     quality = block.quality;
     if (typeof quality !== 'number') throw new Error('tools.film.quality is not named (it reads null): no chunk of the film tier is drawn or encoded until the lead names it, after a measure on a first real chunk');
   } else {
-    quality = config.film?.roughCut?.quality;
-    if (typeof quality !== 'number') throw new Error(`${PREVIEW_QUALITY_AT} holds no number: a preview-size run takes the rough cut's own quality, read there`);
+    quality = block.previewQuality;
+    if (typeof quality !== 'number' || !Number.isFinite(quality)) throw new Error(`${PREVIEW_QUALITY_AT} holds no number: a run at the preview's size (the tiers rough and preview) reads its quality there and nowhere else, and no other number stands in for it`);
   }
   if (sound && (!isWord(block.sound?.encoder) || !isWord(block.sound?.bitrate))) throw new Error('tools.film.sound.encoder and tools.film.sound.bitrate are not named (they read null): a join with sound is refused until the lead names them');
   if (!isWord(block.folder)) throw new Error('tools.film.folder is not named');

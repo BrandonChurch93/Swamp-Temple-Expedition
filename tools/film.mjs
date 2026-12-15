@@ -3,7 +3,8 @@
 // film go to the folder of `tools.film` in the config, each tier in a folder of its own.
 //
 //   --tier    the tier of the run. `film` is the final, at the size of `formats.film`; `preview` and `rough` are a
-//             preview-size run, at the size of `formats.preview` and at the rough cut's own quality (film.roughCut.quality).
+//             preview-size run, at the size of `formats.preview` and at the quality of a key of its own
+//             (tools.film.previewQuality); the run stops at once where that key holds no number.
 //   --takes   a JSON file: for each shot id of cut/CUTLIST.json { "take": the path of the take's file, "from": the frame
 //             of the take the shot starts on }.
 //   --sound   the file of the mixed sound, added at the join. Refused while tools.film.sound names no encoder and bitrate.
