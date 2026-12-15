@@ -4,6 +4,8 @@
 // With them, by the lead's ruling SB-34 of Dec 14, 2026: the sums of the film's mix (pipeline/sound/lib/mix-core.mjs)
 // are read here as the others are; the mix's command (pipeline/sound/mix.mjs) is held by a test of its own, named in
 // a list below, since it loads the build tool and the record helper, which the reading here does not allow.
+// And by his word SB-37 of the same day, point 4 (iii): the list of the files that stood before is held to a case of
+// its own here, the last of the first group. It was a list of names alone.
 //
 // Three ways: (1) by reading: every new file, and every file it loads, names no module that opens an address,
 // holds no fetch, no address and no word of git, and starts two programs by name, ffmpeg and ffprobe; the file that
@@ -33,6 +35,19 @@ const HELD_BY_A_TEST_OF_ITS_OWN = [{ path: 'pipeline/sound/mix.mjs', test: 'test
 const TEST_LISTS = ['tests/QUICK-SET.txt', 'tests/SLOW-SET.txt'];
 // The files of pipeline/sound that stood before them, as the tree held them when these were written.
 const STOOD_BEFORE = ['lib/buy.mjs', 'lib/cause.mjs', 'lib/checks.mjs', 'lib/code.mjs', 'lib/fix.mjs', 'lib/format.mjs', 'lib/ledger.mjs', 'lib/onmain.mjs', 'lib/pack.mjs', 'lib/place.mjs', 'lib/plan.mjs', 'lib/prompts.mjs', 'lib/records.mjs', 'lib/service.mjs', 'lib/wav.mjs'];
+/** The whole list of what stood before: the two commands and the files above, each by its path from the root. */
+const STOOD = ['pipeline/sound/sound.mjs', 'pipeline/sound/placing.mjs', ...STOOD_BEFORE.map((f) => `pipeline/sound/${f}`)];
+// What holds a file of that list (the last case of the first group). The placing's test reads the placing's command
+// and every file it loads: these are its own words for that, and its text is held to carry them.
+const PLACING_TEST = 'tests/sound/no-network.test.mjs';
+const PLACING_COMMAND = 'pipeline/sound/placing.mjs';
+const PLACING_TEST_READS = ["const PLACING_MJS = 'pipeline/sound/placing.mjs';", 'const ROOTS = [PLACING_MJS];', 'const { files, outside } = closure(ROOTS);'];
+// The files of the list the placing does not load: the buying's command and what it alone loads. No test says of
+// these that they make no network call, and none could: the command buys.
+const OF_THE_BUYING_ALONE = ['pipeline/sound/lib/buy.mjs', 'pipeline/sound/lib/cause.mjs', 'pipeline/sound/lib/code.mjs', 'pipeline/sound/lib/service.mjs', 'pipeline/sound/sound.mjs'];
+const BUYING_COMMAND = 'pipeline/sound/sound.mjs';
+// Of those, the ones that are not named below among the files that reach out: read here, each by itself.
+const OF_THE_BUYING_AND_READ_HERE = ['pipeline/sound/lib/cause.mjs'];
 // The modules a new file or a file it loads may name beside files of the repo. None opens an address.
 const NODE_MODULES_ALLOWED = ['node:child_process', 'node:crypto', 'node:fs', 'node:os', 'node:path', 'node:url', 'node:zlib'];
 // The files that reach out, or that start what reaches out: no new file loads one.
@@ -66,7 +81,7 @@ describe('the new files of pipeline/sound make no network call', () => {
     const all = [];
     const walk = (dir) => { for (const e of readdirSync(rootPath(dir), { withFileTypes: true })) { if (e.isDirectory()) walk(`${dir}/${e.name}`); else all.push(`${dir}/${e.name}`); } };
     walk('pipeline/sound');
-    const stood = ['pipeline/sound/sound.mjs', 'pipeline/sound/placing.mjs', ...STOOD_BEFORE.map((f) => `pipeline/sound/${f}`)];
+    const stood = STOOD;
     for (const path of NEW_FILES) expect(all).toContain(path);
     for (const path of all.filter((p) => /\.(mjs|cjs|js|ts)$/.test(p))) expect([...stood, ...NEW_FILES, ...HELD_BY_A_TEST_OF_ITS_OWN.map((row) => row.path)], `${path} is a file of pipeline/sound that no list of this test names`).toContain(path);
     // The added list: each row's file stands, and its test stands in the tree, on one of the two lists, and names it.
@@ -77,6 +92,50 @@ describe('the new files of pipeline/sound make no network call', () => {
       expect(existsSync(rootPath(test)), `${test}, named to hold ${path}, does not stand in the tree`).toBe(true);
       expect(listed, `${test}, named to hold ${path}, stands on neither ${TEST_LISTS.join(' nor ')}`).toContain(test);
       expect(readFileSync(rootPath(test), 'utf8').includes(path), `${test}, named to hold ${path}, does not name that path in its text`).toBe(true);
+    }
+  });
+
+  it('the list of the files that stood before is no list of names alone: each stands in the tree; the placing\'s test reads the placing\'s command and every file it loads, and every other file of the list is loaded by the buying\'s command alone, named among the files that reach out or read here by itself', () => {
+    const inSound = (files) => [...files.keys()].filter((path) => path.startsWith('pipeline/sound/')).sort();
+    // Each name of the list is a file that stands, named once, and on neither list of the new files.
+    expect(new Set(STOOD).size).toBe(STOOD.length);
+    for (const path of STOOD) {
+      expect(existsSync(rootPath(path)), `${path} of the list of what stood before does not stand in the tree`).toBe(true);
+      expect([...NEW_FILES, ...HELD_BY_A_TEST_OF_ITS_OWN.map((row) => row.path)], `${path} stands on two lists`).not.toContain(path);
+    }
+    // The placing's test stands in the tree, on one of the two lists of test files, and reads the placing's command with all it loads.
+    const listed = TEST_LISTS.flatMap((list) => readFileSync(rootPath(list), 'utf8').split('\n').filter((row) => row !== '' && !row.startsWith('#')).map((row) => row.split(' ')[0]));
+    expect(existsSync(rootPath(PLACING_TEST)), `${PLACING_TEST} does not stand in the tree`).toBe(true);
+    expect(listed, `${PLACING_TEST} stands on neither ${TEST_LISTS.join(' nor ')}`).toContain(PLACING_TEST);
+    const placingTest = readFileSync(rootPath(PLACING_TEST), 'utf8');
+    for (const words of PLACING_TEST_READS) expect(placingTest.includes(words), `${PLACING_TEST} does not hold the row: ${words}`).toBe(true);
+    expect(PLACING_TEST_READS[0]).toContain(`'${PLACING_COMMAND}'`);
+    // What the placing loads of pipeline/sound, worked out as that test works it out: every file of it is of the list.
+    const allByThePlacing = [...closure([PLACING_COMMAND]).files.keys()];
+    const byThePlacing = allByThePlacing.filter((path) => path.startsWith('pipeline/sound/')).sort();
+    expect(byThePlacing).toContain(PLACING_COMMAND);
+    for (const path of byThePlacing) expect(STOOD, `the placing loads ${path}, which is not of the list of what stood before`).toContain(path);
+    // Every other file of the list, by name: a file that leaves what the placing loads is seen here, and so is one that joins it.
+    expect(STOOD.filter((path) => !byThePlacing.includes(path)).sort()).toEqual(OF_THE_BUYING_ALONE);
+    // Those are loaded by the buying's command and by nothing else here: not by a new file, not by the mix's command.
+    const byTheBuying = inSound(closure([BUYING_COMMAND]).files);
+    const byTheNew = inSound(closure([...NEW_FILES, ...HELD_BY_A_TEST_OF_ITS_OWN.map((row) => row.path)]).files);
+    for (const path of OF_THE_BUYING_ALONE) {
+      expect(byTheBuying, `${path} is not loaded by ${BUYING_COMMAND}`).toContain(path);
+      expect(byTheNew, `a new file loads ${path}`).not.toContain(path);
+    }
+    // Each is named among the files that reach out, or is read here by itself; none is both, and none is neither.
+    expect(OF_THE_BUYING_ALONE.filter((path) => !REACH_OUT.includes(path))).toEqual(OF_THE_BUYING_AND_READ_HERE);
+    for (const path of OF_THE_BUYING_AND_READ_HERE) {
+      const code = codeOf(readFileSync(rootPath(path), 'utf8'));
+      // Every file it loads is one the placing's test reads, and no module named by it or by them opens an address.
+      const own = closure([path]);
+      for (const name of own.outside) expect(NODE_MODULES_ALLOWED, `${path}, or a file it loads, names ${name}`).toContain(name);
+      for (const loaded of [...own.files.keys()].filter((file) => file !== path)) expect(allByThePlacing, `${path} loads ${loaded}, which the placing's test does not read`).toContain(loaded);
+      expect(code, path).not.toMatch(/\bfetch\b|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\bimport\s*\(|\brequire\s*\(/);
+      expect(code, path).not.toMatch(/https?:\/\/|wss?:\/\//);
+      expect(code, path).not.toMatch(/\bspawnSync\b|\bexecSync\b|\bexecFileSync\b|\bexecFile\b|(?<!\.)\bexec\(|(?<!\.)\bfork\(|(?<!\.)\bspawn\(|child_process/);
+      expect(code, path).not.toMatch(/SOUND_CREDENTIAL|process\.env/);
     }
   });
 
