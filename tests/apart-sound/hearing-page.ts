@@ -52,6 +52,15 @@ export const LAYOUT = { rate: 48000, silence: 0.25, bedSeconds: 1, bedHz: 480, s
 const TICKS_A_SECOND = 60;
 const TICK_SECONDS = 1 / TICKS_A_SECOND;
 const FULL_SCALE = 32767;
+/**
+ * How far ahead of the browser's own clock the clock that the device reads is held while loops are asked in one turn,
+ * in seconds (the lead's ruling SB-23 of Dec 14, 2026, point 2). The test page's own number and no number of the build:
+ * long enough that every loop of the turn is begun before the browser's clock comes to it, short beside the half second
+ * the hearing then watches. Why it is held: src/sound/device.ts begins each sound by itself at the clock as it reads it
+ * at that moment, so sounds asked in one turn may begin in different blocks of the browser (MEASURED Dec 14, 2026: 3 of
+ * 22 runs of the hearing alone, the four loud loops of case (e) not of one phase). Held, they are all handed one time.
+ */
+const HELD_AHEAD_SECONDS = 0.1;
 const WINDOW = 32768;
 
 /** The tone, as the bytes of a WAV file of one channel in whole numbers of 16 bits. */
@@ -100,7 +109,12 @@ export interface Hearing {
   steady(settleSeconds: number, windows: number): Promise<Heard | null>;
   /** Reads one window once `seconds` of the device's clock have passed; the cue's tone is looked for at `shotRate` times its Hz, the rate the sums asked it at. Null where no device is made. */
   after(seconds: number, shotRate: number): Promise<Heard | null>;
-  /** Asks the device itself for these loops, all in one turn: they begin at one time of the device's clock, which is given (null where there is no device yet). */
+  /**
+   * Asks the device itself for these loops, all in one turn. While they are asked the clock that the device reads is held at
+   * one time, `HELD_AHEAD_SECONDS` ahead of the browser's own, and let go after: so they all begin at that one time, in one
+   * block. Gives the browser's own clock at the asking (null where there is no device yet). Where the browser's clock
+   * has come to the held time before the last loop was asked, it throws and says so: the page stalled.
+   */
   ask(loops: readonly Loop[]): number | null;
   /** Ends loops asked by `ask`; gives the device's clock. */
   endAsks(ids: readonly string[]): number | null;
@@ -180,6 +194,8 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
     [SHOT, [{ file: PACK, startSeconds: LAYOUT.silence + LAYOUT.bedSeconds + LAYOUT.silence, seconds: LAYOUT.shotSeconds }]],
   ]);
   let ear: Ear | null = null;
+  // The time the device's clock is held at while `ask` asks its loops; null at every other time: the browser's own clock.
+  let heldAt: number | null = null;
   let contexts = 0;
   let touches = 0;
   let hand: () => void = () => undefined;
@@ -202,7 +218,7 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
       ear = { context, meters };
       const made: DeviceContext = {
         get state() { return context.state; },
-        get currentTime() { return context.currentTime; },
+        get currentTime() { return heldAt ?? context.currentTime; },
         sampleRate: context.sampleRate,
         destination: join,
         resume: () => context.resume(),
@@ -284,6 +300,7 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
     return got;
   };
   const loop = (one: Loop): Ask => ({ id: one.id, cue: one.cue, take: 0, loop: true, offsetSeconds: 0, rate: 1, levelDb: 0, gainLeft: one.gainLeft, gainRight: one.gainRight, place: null, muffleHz: null });
+  const clockNow = (): number | null => (ear === null ? null : ear.context.currentTime);
   let last: Voiced | null = null;
   const tick = ({ tick: n, place, shot }: Step): Voiced => {
     const events: TickEvent[] = shot ? [{ kind: 'cue', cue: SHOT, from: 'hearing', p: shot }] : [];
@@ -303,8 +320,23 @@ export function hearing(config: unknown, seed: number, listen: boolean, held: bo
     },
     touched,
     ask(loops) {
-      for (const one of loops) device.start(one.id, loop(one));
-      return ear === null ? null : ear.context.currentTime;
+      // No device yet: the loops wait for the press, as before; there is no clock to hold.
+      const standing = ear;
+      if (standing === null) {
+        for (const one of loops) device.start(one.id, loop(one));
+        return clockNow();
+      }
+      const { context } = standing;
+      const held = context.currentTime + HELD_AHEAD_SECONDS;
+      heldAt = held;
+      try {
+        for (const one of loops) device.start(one.id, loop(one));
+      } finally {
+        heldAt = null;
+      }
+      const now = context.currentTime;
+      if (!(now < held)) throw new Error(`The hearing: the browser's clock stood at ${now} s once the loops were asked and they were held to begin at ${held} s: the page stalled, and they may not have begun at one time. This file runs alone.`);
+      return now;
     },
     endAsks(ids) {
       for (const id of ids) device.end(id);

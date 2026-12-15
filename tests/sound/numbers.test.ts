@@ -127,7 +127,7 @@ describe('the reading of the numbers', () => {
     const note = String(config.mix.voicesAtOnceNote);
     expect(note.startsWith("The build's starting number (the lead's ruling of Dec 14, 2026)")).toBe(true);
     for (const words of ['not measured on a device', 'the gain compared is the gain as heard at that tick, after distance', 'it is counted in what the voice hands back', 'A bed never gives way', 'is not brought back']) expect(note, words).toContain(words);
-    // The two keys stand behind the block of the set-back; behind them the block of the live guard (the lead's ruling SB-14 of Dec 14, 2026), then the note of the whole block, and nothing else was added to the block.
+    // The tail of the block from setBack on: the two keys stand behind the block of the set-back; behind them the block of the live guard (the lead's ruling SB-14 of Dec 14, 2026), then the note of the whole block. This check holds that tail and nothing ahead of setBack: a key ahead of it is not seen here (the ruled list mix.heardAllRound stands there and has a case of its own).
     const keys = Object.keys(config.mix);
     expect(keys.slice(keys.indexOf('setBack'))).toEqual(['setBack', 'voicesAtOnce', 'voicesAtOnceNote', 'live', 'note']);
   });
