@@ -5,6 +5,10 @@
 //                                                           page at the film tier for the format of the scene stills: text only, no file
 //                                                           (tools/lib/texels-core.mjs; the lead's ruling TX-1 of Dec 14, 2026). It is no
 //                                                           gate of the whole test run: it says truly what the world holds today
+//   npm run measure -- --texels --take whole                 the texture detail over a whole take of the performer (stage B; the lead's
+//                                                           ruling TX-2 of Dec 14, 2026, point 9; tools/lib/texels-take.mjs): two passes
+//                                                           of small frames at the film tier; text only, no pass line, in no gate; its
+//                                                           record, which lets a stopped run go on, lies in out/work/texels-take/
 // Every measure is read by code from unmarked files. Nothing is drawn on a picture or on a render to measure it:
 // the places of the patches are numbers in the record. A measure has no opinion in it and decides nothing.
 import { existsSync, readFileSync } from 'node:fs';
@@ -58,7 +62,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const config = readConfig();
     const { flags } = readFlags();
-    if (flags.texels !== undefined) {
+    if (flags.texels !== undefined && flags.take !== undefined) {
+      // The texture detail over a whole take (stage B): text, no gate, no pass line.
+      const [{ runTexelsTake }, capture] = await Promise.all([import('./lib/texels-take.mjs'), import('./lib/capture.mjs')]);
+      const { lines } = await runTexelsTake({ flags, config, capture, say: (line) => console.log(line) });
+      for (const line of lines) console.log(line);
+    } else if (flags.texels !== undefined) {
       const [{ runTexels }, capture] = await Promise.all([import('./lib/texels-run.mjs'), import('./lib/capture.mjs')]);
       const { lines, got } = await runTexels({ flags, config, capture });
       for (const line of lines) console.log(line);

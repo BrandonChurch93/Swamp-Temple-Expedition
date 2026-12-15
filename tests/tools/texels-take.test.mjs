@@ -1,0 +1,200 @@
+// The texture detail over a whole take (tools/lib/texels-take.mjs; the lead's ruling TX-2 of Dec 14, 2026, point 9):
+// its two passes, each part's lowest with its frame, and the record it goes on from. The page is a stand-in of this
+// file: nothing is drawn, no page is opened, and the record is written to a folder of the test's own.
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, lowestOf, recordPathOf, runTexelsTake, runsOf } from '../../tools/lib/texels-take.mjs';
+import { idBytesOf, readTexels } from '../../tools/lib/texels-core.mjs';
+import { TEXEL_STAND_IN, bytesOf, encodeNumber, focalPx, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
+
+const config = readConfig();
+const folder = mkdtempSync(join(tmpdir(), 'texels-take-'));
+afterAll(() => rmSync(folder, { recursive: true, force: true }));
+
+describe('the numbers of the take\'s two passes', () => {
+  it('stand in the config under quality.measures, each with a note that names the ruling', () => {
+    const m = config.quality.measures;
+    expect(m.texelsTakeEveryFrames).toBe(10);
+    expect(m.texelsTakeRoundFrames).toBe(20);
+    expect(m.texelsTakeSizePx).toEqual([544, 306]);
+    for (const key of ['texelsTakeEveryFramesNote', 'texelsTakeRoundFramesNote', 'texelsTakeSizePxNote']) expect(m[key].startsWith('A starting number of the lead\'s ruling TX-2 of Dec 14, 2026')).toBe(true);
+    // The small frame has the shape of the format: one factor serves both sides.
+    expect(m.texelsTakeSizePx[0] * config.formats.sceneStill.height).toBe(m.texelsTakeSizePx[1] * config.formats.sceneStill.width);
+  });
+
+  it('keeps its record under out/work, which git ignores', () => {
+    expect(recordPathOf('whole')).toBe(rootPath('out', 'work', 'texels-take', 'whole.json'));
+    expect(readFileSync(rootPath('.gitignore'), 'utf8').split('\n')).toContain('out/work/');
+    expect(MISSED_UNDER_PX).toBe(20);
+  });
+});
+
+describe('the frames of the two passes', () => {
+  it('pass 1 is every Nth frame from the first', () => {
+    expect(framesOfPassOne(25, 10)).toEqual([0, 10, 20]);
+    expect(framesOfPassOne(21, 10)).toEqual([0, 10, 20]);
+    expect(framesOfPassOne(20, 10)).toEqual([0, 10]);
+    expect(framesOfPassOne(3, 1)).toEqual([0, 1, 2]);
+  });
+
+  it('pass 2 is every frame of the round each lowest frame, inside the take, once each, without the frames read', () => {
+    expect(framesOfPassTwo([10], 2, 30, new Set([0, 10, 20]))).toEqual([8, 9, 11, 12]);
+    // Two runs that overlap are joined; the ends of the take cut a run.
+    expect(framesOfPassTwo([0, 3, 29], 2, 30, new Set([0]))).toEqual([1, 2, 3, 4, 5, 27, 28, 29]);
+    expect(runsOf([1, 2, 3, 4, 5, 27, 28, 29])).toEqual([[1, 5], [27, 29]]);
+    expect(runsOf([])).toEqual([]);
+    expect(framesOfPassTwo([], 20, 30)).toEqual([]);
+  });
+});
+
+describe('the lowest of each part', () => {
+  it('is the least over the frames of its value in a frame, with the first frame of it, and counts the pixels at the code\'s least apart', () => {
+    const frames = {
+      0: { counts: [6, 0, 0, 0, 0], noPattern: [], parts: [['wall', 900, 4, 0, 0], ['post', 700, 2, 2, 0]] },
+      10: { counts: [6, 0, 0, 0, 0], noPattern: [], parts: [['wall', 800, 5, 1, 3], ['post', 700, 1, 1, 0]] },
+      20: { counts: [6, 0, 0, 0, 0], noPattern: [], parts: [['wall', 800, 6, 2, 1], ['rope', null, 2, 2, 2]] },
+    };
+    const rows = lowestOf(frames);
+    expect(rows.map((row) => row.part)).toEqual(['rope', 'post', 'wall']);
+    expect(rows[2]).toEqual({ part: 'wall', lowStep: 800, frame: 10, pixels: 5, under: 1, framesSeen: 3, atLeastMost: 3, atLeastFrame: 10, atLeastFrames: 2 });
+    expect(rows[1]).toMatchObject({ lowStep: 700, frame: 0, pixels: 2, under: 2, framesSeen: 2, atLeastMost: 0, atLeastFrame: null });
+    // A part with no pixel that carries a number has no lowest and no frame of it; its pixels at the least are told.
+    expect(rows[0]).toMatchObject({ lowStep: null, frame: null, framesSeen: 1, atLeastMost: 2, atLeastFrame: 20 });
+  });
+
+  it('keeps of a frame what the reader gave: the 1-in-100 step of each part, its pixels, those under the bar, those at the least', () => {
+    const texels = Buffer.alloc(6 * 3);
+    const ids = Buffer.alloc(6 * 3);
+    [[encodeNumber(2), 'wall'], [encodeNumber(0.5), 'wall'], [bytesOf(0, 0), 'wall'], [encodeNumber(4), 'post'], [bytesOf(TEXEL_STAND_IN, 0), null], [encodeNumber(4), 'post']].forEach(([code, part], i) => {
+      texels.set(code, i * 3);
+      if (part) ids.set(idBytesOf(part), i * 3);
+    });
+    const kept = keptOfFrame(readTexels({ texels, ids, width: 6, height: 1, parts: ['wall', 'post'], times: 1, bar: 1 }));
+    expect(kept.counts).toEqual([5, 0, 1, 0, 0]);
+    expect(kept.parts).toEqual(expect.arrayContaining([['wall', stepOf(0.5), 3, 2, 1], ['post', stepOf(4), 2, 0, 0]]));
+    expect(kept.parts).toHaveLength(2);
+  });
+});
+
+describe('a run over a take', () => {
+  const width = 4;
+  const height = 3;
+  const frames = 30;
+  const small = { ...config, quality: { ...config.quality, measures: { ...config.quality.measures, texelsTakeEveryFrames: 10, texelsTakeRoundFrames: 2, texelsTakeSizePx: [width, height] } } };
+  // The wall is lowest at frame 11, which pass 1 does not read; the post is lowest at frame 20, which it reads.
+  const wallAt = (index) => (index === 11 ? 0.25 : index === 10 ? 0.5 : 2);
+  const postAt = (index) => (index === 20 ? 0.125 : 4);
+  const take = Buffer.from(JSON.stringify({ take: { preset: 'p', seed: 1, inputs: [], frames } }));
+
+  function pageOf({ commit = 'a'.repeat(40), built = ['ids', 'texels'], third = 'post', partsAfterIds = ['wall', third], wordTaken = (word) => word } = {}) {
+    const drawn = [];
+    const words = [];
+    const session = {
+      info: { hashes: { commit }, world: { drawn: true }, diagnostics: { built } },
+      page: {
+        evaluate: async (_fn, arg) => {
+          drawn.push(arg.index);
+          const texels = Buffer.alloc(width * height * 3);
+          const ids = Buffer.alloc(width * height * 3);
+          for (let i = 0; i < width * height; i += 1) {
+            const wall = i < 8;
+            texels.set(encodeNumber(wall ? wallAt(arg.index) : postAt(arg.index)), i * 3);
+            ids.set(idBytesOf(wall ? 'wall' : third), i * 3);
+          }
+          // At the set distance every pixel reads one number, whatever the frame.
+          const at = Buffer.alloc(width * height * 3);
+          for (let i = 0; i < width * height; i += 1) at.set(encodeNumber(1500), i * 3);
+          const word = arg.word ?? null;
+          if (word !== null) words.push(word);
+          return { coded: { base64: texels.toString('base64'), width: arg.width, height: arg.height }, named: { base64: ids.toString('base64'), width: arg.width, height: arg.height }, partsCoded: ['wall', third], partsNamed: partsAfterIds, held: word === null ? null : { base64: at.toString('base64'), width: arg.width, height: arg.height }, word: word === null ? null : wordTaken(word) };
+        },
+      },
+      close: async () => undefined,
+    };
+    return { drawn, words, session, capture: { openShowcase: async (options) => { session.options = options; return session; }, loadTake: async (_session, t) => ({ frames: t.frames }) } };
+  }
+  const run = (page, more = {}) => runTexelsTake({ flags: { texels: true, take: 'whole' }, config: small, capture: page.capture, readHead: () => 'a'.repeat(40), readTake: () => take, recordPath: join(folder, 'whole.json'), ...more });
+
+  it('reads every Nth frame, then every frame round each part\'s lowest, and gives each part its lowest with its frame', async () => {
+    const page = pageOf();
+    const { lines, record } = await run(page);
+    expect(page.session.options).toMatchObject({ mode: 'capture', tier: 'film', width, height, query: { scene: 'world' } });
+    // Pass 1: 0, 10, 20. Pass 2: round 10 (the wall's lowest of pass 1) and round 20 (the post's), without those.
+    expect(page.drawn).toEqual([0, 10, 20, 8, 9, 11, 12, 18, 19, 21, 22]);
+    const times = focalPx(width, config.formats.captureFovDegrees) / focalPx(config.formats.sceneStill.width, config.formats.captureFovDegrees);
+    const wall = record.parts.find((row) => row.part === 'wall');
+    const post = record.parts.find((row) => row.part === 'post');
+    expect(wall).toMatchObject({ lowStep: stepOf(0.25), frame: 11, pixels: 8, framesSeen: 11 });
+    expect(post).toMatchObject({ lowStep: stepOf(0.125), frame: 20, pixels: 4, framesSeen: 11 });
+    expect(record.key).toMatchObject({ commit: 'a'.repeat(40), tier: 'film', width, height, every: 10, round: 2, bar: 1 });
+    expect(record.key.times).toBeCloseTo(times, 12);
+    const text = lines.join('\n');
+    expect(text).toContain('STATED');
+    expect(text).toContain('formats.captureFovDegrees');
+    expect(text).toContain('window.showcase.testscene.parts()');
+    expect(text).toContain(`a part of fewer than ${MISSED_UNDER_PX} pixels at the format may be missed`);
+    expect(text).toContain('This is no gate and gives no pass line.');
+    expect(text).toContain('held things (hands.main, hands.other, hands.machete, hands.lantern, hands.disc, hands.idol): none is seen measured in a frame read.');
+    expect(text).toContain('pass 1: every 10th frame (quality.measures.texelsTakeEveryFrames): 3 frames, 3 drawn');
+    expect(text).toContain('2 runs after joining, without the frames of pass 1: 8 frames, 8 drawn');
+    expect(text).toMatch(/1\. post: [0-9.]+; frame 20; 4; 4; seen in 11; at the least 0$/m);
+    expect(text).toMatch(/2\. wall: [0-9.]+; frame 11; 8; 8; seen in 11; at the least 0$/m);
+    expect(numberOfStep(wall.lowStep) * times).toBeLessThan(1);
+    expect(existsSync(join(folder, 'whole.json'))).toBe(true);
+    expect(Object.keys(JSON.parse(readFileSync(join(folder, 'whole.json'), 'utf8')).frames)).toHaveLength(11);
+  });
+
+  it('goes on from its record: a second run of the same site, take, tier and size draws no frame again and gives the same parts', async () => {
+    const first = pageOf();
+    const one = await run(first);
+    const again = pageOf();
+    const two = await run(again);
+    expect(again.drawn).toEqual([]);
+    expect(two.record.parts).toEqual(one.record.parts);
+    expect(two.lines.join('\n')).toContain('the record held 11 frames of an earlier run');
+    // A site of another commit is another record: every frame is drawn again.
+    const other = pageOf({ commit: 'b'.repeat(40) });
+    await run(other, { readHead: () => 'b'.repeat(40) });
+    expect(other.drawn).toHaveLength(11);
+    // --fresh draws every frame again too.
+    const fresh = pageOf({ commit: 'b'.repeat(40) });
+    await runTexelsTake({ flags: { texels: true, take: 'whole', fresh: true }, config: small, capture: fresh.capture, readHead: () => 'b'.repeat(40), readTake: () => take, recordPath: join(folder, 'whole.json') });
+    expect(fresh.drawn).toHaveLength(11);
+  });
+
+  it('gives a held thing at arm\'s length as well: its lowest frame once more, with the word of the set distance', async () => {
+    const page = pageOf({ third: 'hands.lantern' });
+    const { lines, record } = await run(page, { recordPath: join(folder, 'held.json') });
+    // The eleven frames of the two passes, then the lantern's lowest frame once more.
+    expect(page.drawn).toEqual([0, 10, 20, 8, 9, 11, 12, 18, 19, 21, 22, 20]);
+    expect(page.words).toEqual([`held:${config.quality.measures.texelsHeldAtM}`]);
+    expect(record.held).toHaveLength(1);
+    expect(record.held[0]).toMatchObject({ part: 'hands.lantern', frame: 20, lowStep: stepOf(0.125), seen: true, pixels: 4, under: 0, atLeast: 0 });
+    const times = focalPx(width, config.formats.captureFovDegrees) / focalPx(config.formats.sceneStill.width, config.formats.captureFovDegrees);
+    expect(record.held[0].low).toBeCloseTo(numberOfStep(stepOf(1500)) * times, 9);
+    const text = lines.join('\n');
+    expect(text).toContain(`at arm's length (quality.measures.texelsHeldAtM: ${config.quality.measures.texelsHeldAtM} m from the eye, straight on)`);
+    expect(text).toMatch(/hands\.lantern: frame 20; where the take has it [0-9.]+; at arm's length [0-9.]+; 4; 0$/m);
+    // A second run draws it no more.
+    const again = pageOf({ third: 'hands.lantern' });
+    const two = await run(again, { recordPath: join(folder, 'held.json') });
+    expect(again.drawn).toEqual([]);
+    expect(two.record.held).toEqual(record.held);
+    // A page that does not take the word is refused.
+    await expect(run(pageOf({ third: 'hands.lantern', wordTaken: () => null }), { recordPath: join(folder, 'held-none.json') })).rejects.toThrow(/was asked for the `texels` view of frame 20 with the word "held:/);
+  });
+
+  it('refuses loudly what it cannot read truly', async () => {
+    expect(TAKE_FLAGS).toEqual(['texels', 'take', 'tier', 'fresh']);
+    await expect(run(pageOf(), { readTake: () => null })).rejects.toThrow(/There is no take at .*whole\.take\.json\. Make it first: npm run perform -- --take whole/);
+    await expect(run(pageOf({ commit: 'c'.repeat(40) }))).rejects.toThrow(/nothing was drawn: dist\/ was built from the commit c{40}/);
+    await expect(run(pageOf({ built: ['ids'] }))).rejects.toThrow(/draws no `texels` view/);
+    await expect(run(pageOf({ partsAfterIds: ['wall'] }), { recordPath: join(folder, 'other.json') })).rejects.toThrow(/list of parts after the texels draw of frame 0 is not its list after the ids draw/);
+    await expect(runTexelsTake({ flags: { texels: true, take: 'whole', still: 'x' }, config: small, capture: pageOf().capture, readTake: () => take })).rejects.toThrow(/does not know --still/);
+    await expect(runTexelsTake({ flags: { texels: true, take: true }, config: small, capture: pageOf().capture, readTake: () => take })).rejects.toThrow(/Give --texels --take/);
+    await expect(runTexelsTake({ flags: { texels: true, take: 'whole' }, config, capture: pageOf().capture, readHead: () => 'a'.repeat(40), readTake: () => Buffer.from('{"take":{}}'), recordPath: join(folder, 'none.json') })).rejects.toThrow(/holds no take with a count of frames/);
+  });
+});

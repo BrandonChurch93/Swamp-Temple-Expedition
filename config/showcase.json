@@ -136,7 +136,13 @@
       "note": "patchesPerView: how many fixed patches of each unit's test still are measured against the same patches of the picture it sits beside, every round. texelsPerPixelMin: texture points per pixel on everything in a judged view, read in the texels view. clipSeconds: the length of a unit's judged clip, along the performer's path. The planner's numbers (Dec 1, 2026).",
       "texelsPerPixelMin": 1,
       "texelsHeldAtM": 0.6,
-      "texelsHeldAtMNote": "A starting number of the lead's ruling TX-2 of Dec 14, 2026 (addendum 005, rule 23): arm's length, in metres from the eye to the held thing, straight on. The reader of the texels view reckons each held thing (the lantern, the carried tool, the disc, the idol, the hands and arms) at this distance as well as where the view has it, and gives both. The lead's ruling, Dec 14, 2026; kit/04-LOOK.md row 101 names no length; near performer.build.armReachM."
+      "texelsHeldAtMNote": "A starting number of the lead's ruling TX-2 of Dec 14, 2026 (addendum 005, rule 23): arm's length, in metres from the eye to the held thing, straight on. The reader of the texels view reckons each held thing (the lantern, the carried tool, the disc, the idol, the hands and arms) at this distance as well as where the view has it, and gives both. The lead's ruling, Dec 14, 2026; kit/04-LOOK.md row 101 names no length; near performer.build.armReachM.",
+      "texelsTakeEveryFrames": 10,
+      "texelsTakeEveryFramesNote": "A starting number of the lead's ruling TX-2 of Dec 14, 2026 (point 9): the first pass of the texture detail over a whole take reads every this-many-th frame (npm run measure -- --texels --take whole).",
+      "texelsTakeRoundFrames": 20,
+      "texelsTakeRoundFramesNote": "A starting number of the lead's ruling TX-2 of Dec 14, 2026 (point 9): the second pass reads every frame of this many on each side of each part's lowest frame of the first pass.",
+      "texelsTakeSizePx": [544, 306],
+      "texelsTakeSizePxNote": "A starting number of the lead's ruling TX-2 of Dec 14, 2026 (point 9): the size, in pixels across and down, at which both passes draw a frame at the film tier; it has the shape of formats.sceneStill, and each number is brought to that format."
     },
     "note": "aim and minimum are the shared quality bar's (kit/shared/quality-bar.md). hours is settled by Brandon's words of Dec 2, 2026 (pickedOn) and is the only clock of the build (kit/CLOCK.json); no phase has an hour box."
   },
