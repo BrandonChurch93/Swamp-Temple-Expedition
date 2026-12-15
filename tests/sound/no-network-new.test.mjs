@@ -135,7 +135,9 @@ describe('the new files of pipeline/sound make no network call', () => {
     expect(without).toBe(withNet);
   });
 
-  it('the control: the trap traps, and the tool with an address handed to it reaches nothing', () => {
+  // Named for what it holds (the lead's SB-20 of Dec 14, 2026, row 5): the trap alone, on a child of one line. The
+  // tool is not started here; that the tool asks nothing of the network is the case above.
+  it('the control: the trap traps: a child that asks for an address under it is stopped, and the ask is written down', () => {
     const dir = workDir();
     const log = join(dir, 'trap.jsonl');
     const env = { ...process.env, NO_NETWORK_LOG: log };
