@@ -196,14 +196,23 @@ all of them; FF-70 ruled the end sheets and lifted FF-50, point 1 for these thre
   end at 3.4 and the roof's sheet lies over them (taken, FF-73, point 3). The two leaning faces of unit roots'
   arched head at the left sheet are a known small place (the fourth pass above). UNKNOWN: how the flat sheet
   reads beside the worn stone; nobody has looked, no picture was opened.
-- The case's row of the openings counted looks through the worn hall end of the stair side walls as allowed. The
-  case let a look pass within 0.15 beside an opening's rectangle (0.10 since Dec 15, 2026: FF-73, point 4, see
-  the fourth pass above). With the hall-end sheets laid, the row
+- The case's row of the openings counted looks through the worn hall end of the stair side walls as allowed. AS
+  IT WAS FOUND AT THE SECOND PASS: the case let a look pass within 0.15 beside an opening's rectangle. With the
+  hall-end sheets laid, the row
   `through an opening the layout names` fell from 54091 (54570) to 37973 (37464) at the kept aims and from
   4285 (4315) to 2953 (2964) at the further aims, all of it in `From the hall, down the stair, onto roots`. Cast
   on from behind the sheets, those 16118 (17106) and 1332 (1351) looks pass the plane of the stair's mouth at
-  1.21 to 1.35 from the middle; none within the opening's own 1.2. No number of the case was changed for it; a
-  finding for the case, not mended here.
+  1.21 to 1.35 from the middle; none within the opening's own 1.2. No number of the case was changed for it then,
+  and this row ended that the finding was not mended here.
+  WHAT IS SO SINCE (FF-77, point 3 (a)): (1) the case reads two numbers of its own for this row, prints the
+  allowed row in three parts for each opening, and its case (i) holds the two parts outside the rectangle by
+  ceilings (FF-58, row 3, and FF-61, point 4; `agent/flooded-floor-shut` at `c4409bef`); (2) the three end sheets
+  of the fourth pass stop every look that crossed the plane beside the rectangle, 8750 (9452) at the kept aims
+  and 76 (90) at the further aims down to 0 (0) and 0 (0), and the ceilings beside stand at 0 (FF-70); (3) the
+  band beside a rectangle is 0.10 and no longer 0.15 (FF-73, point 4). The row
+  `through an opening the layout names` now reads 29200 (27994) at the kept aims and 2877 (2874) at the further
+  aims. WHAT IS NOT MENDED: the looks that end short of the plane on unit roots' stone, 17999 (16617) and
+  2847 (2836), held by their ceilings and no lower; see the one open row of the openings below.
 - TWO ROWS FOR THE QUALITY PASS (FF-58, row 3 (f)), measured on the files of `52568df8`, which the third pass did
   not touch at the stair's mouth:
   1. The sight lines that pass between 0.05 and 0.10 beside the rectangle of the stair's mouth. The case allows
