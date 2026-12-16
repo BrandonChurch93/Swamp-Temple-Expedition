@@ -563,6 +563,10 @@ Gathered for the unit's owner. The unit is `scenes_far_builder`'s (`kit/PROGRESS
 
 > - The pieces of the escape and the round door (`kit/03-METHOD.md`, lines 247 and 255), the spiked logs and the boat follow the same reading when they are built. Which of them bends is the builder's to say.
 
+`kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part C · The three rows of the record, line 27:
+
+> Rule 4. `logrun.test` stands at the preset `logrun`, tick 135. At tick 0 the first log hangs 0.45 m before the layout's camera and fills the frame.
+
 ## Its area in `world/layout.json`
 
 Copied from `world/layout.json` by the script so that the sheet can be read; the layout stays the source and wins (`kit/02-SUBJECT.md`, The route, line 47).
@@ -698,4 +702,5 @@ Read each from its file; nothing of them is copied here.
 - `kit/12-SOUND.md`, 3. The list; 5. Spending; 8. In the world.
 - `kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words.
 - `kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md`, Part A · Two lines of the kit that differ.
+- `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part A · What it rests on; Part C · The three rows of the record; Part D · The kit's two lines and the manager's word; Part F · What is open.
 - `world/layout.json`, area 9, `obstacles` and `changes`: the log run in the escape.

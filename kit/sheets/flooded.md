@@ -898,3 +898,4 @@ Read each from its file; nothing of them is copied here. Each heading named hold
 - `kit/addenda/007-the-card-third-version-figures-cue-row.md`, Part C · One cue row (line 143).
 - `kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words (line 103).
 - `kit/addenda/009-the-layouts-seventh-pass.md`, Addendum 009 · The layout's seventh pass (line 5); Part A · The entries of `world/layout.json` that change (lines 37, 39, 40, 70, 72); Why it exists (line 138).
+- `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part A · What it rests on (line 11); Part B · The rule (line 21).

@@ -1023,4 +1023,5 @@ Read each from its file; nothing of them is copied here. Each heading named hold
 - `kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md`, Part A · Two lines of the kit that differ (line 34).
 - `kit/addenda/019-playable-from-landing-to-escape-quality-last.md`, Part B · The lead's five points (line 19).
 - `kit/addenda/021-what-this-project-is-the-flood-at-the-end.md`, Part B · The added words, word for word as the lead's mail of 9:49 AM MT gives them (line 15).
-- `kit/addenda/README.md`, Addenda (lines 25, 26, 30, 35).
+- `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part A · What it rests on (lines 12, 14); Part C · The three rows of the record (line 29); Part D · The kit's two lines and the manager's word (lines 35, 39, 41); Part F · What is open (lines 52, 54).
+- `kit/addenda/README.md`, Addenda (lines 25, 26, 30, 35, 38).
