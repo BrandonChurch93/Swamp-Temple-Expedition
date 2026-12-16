@@ -23,7 +23,7 @@ import { hintWordsOf, sessionWordsHeightM, tableAtOf } from '../core/hint-sessio
 import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_DARK, sessionSaysOf, standingOf, ticksOfSeconds, type SessionSaysKind } from '../core/ending-session.ts';
 import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
-import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
+import { boxNameAt, HEADSET_SET, mapWhy, SessionSpare, spareValuesOf, type MapWhy, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
 import { ROOF_SET_NAMES, RoofSpare, roofValuesOf, type RoofSet } from '../core/session-spare-roof.ts';
 import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
 import { restPressed, TurnLine } from './session-controls.ts';
@@ -700,7 +700,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let liftRestedNow = false;
   let liftRestedAtM = 0;
   /** What was drawn into the session so far: its frames, the passes the last one was made of, and the cover that one was laid with (the name of its pass, how strong, its colour); null where it laid none. */
-  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null, drew: null as SessionDrawn | null, spared: null as SessionSpared | null };
+  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null, drew: null as SessionDrawn | null, spared: null as SessionSpared | null, mapAsked: null as MapWhy | null };
   /** The real time from one frame of a session to the next, as the session's own frames give it (../core/session-measure.ts). */
   const sessionTimes = sessionFrameTimes();
   const desktop = drawsWorld && deviceAsked !== 'headset' && (mode === 'live' || deviceAsked === 'desktop')
@@ -843,7 +843,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // (../core/session-spare.ts). Read from the run, after the tick; nothing is written.
     if (headset) {
       clock.onTick(() => {
-        if (run !== null && run.eventsAt(run.tick).some((e) => (e as { kind?: unknown } | null)?.kind === 'setBack')) spare.again();
+        if (run !== null && run.eventsAt(run.tick).some((e) => (e as { kind?: unknown } | null)?.kind === 'setBack')) spare.again('setBack');
       });
     }
     if (visitorMode) {
@@ -999,8 +999,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     frameTimes: sessionTimes.says(),
     // What a frame of the session spares (../core/session-spare.ts): the values in force, and of the last frame how
     // many models the far limit left out of the eyes and whether it drew the sun's shadow map; those two null before
-    // a frame is drawn and where no look draws the eyes. It only reports.
-    spared: { ...spare.values, hidden: sessionShown.spared?.hidden ?? null, shadowDrawn: sessionShown.spared?.shadowDrawn ?? null },
+    // a frame is drawn and where no look draws the eyes. `why` is the one word that names the cause of a frame that
+    // drew the map (MapWhy; the lead's ruling SS-31 of Dec 15, 2026, row 4), null where it drew none. It only reports.
+    spared: { ...spare.values, hidden: sessionShown.spared?.hidden ?? null, shadowDrawn: sessionShown.spared?.shadowDrawn ?? null, why: mapWhy(sessionShown.spared?.shadowDrawn === true, sessionShown.mapAsked) },
     // What a frame of the session spares under the roof (../core/session-spare-roof.ts): the values in force. In a
     // room `hidden`, above, counts the models the room's far limit left out of the eyes. It only reports.
     sparedUnderRoof: { ...roof.values },
@@ -1061,6 +1062,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       }
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier, null, cover);
       sessionShown.spared = grey!.sessionSpared;
+      // Why this frame's ask named the shadow map, for the report's word alone.
+      sessionShown.mapAsked = spare.why;
       // What the drawer says it laid over the eyes, read back from the drawer and not from what it was asked for.
       sessionShown.cover = grey!.sessionCover;
       // What the graphics side counted for that draw: its draw calls and triangles, whole and eye by eye.

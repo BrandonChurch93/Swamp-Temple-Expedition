@@ -85,12 +85,41 @@ export function shadowDueAt(everyFrames: number, frame: number, anew: boolean): 
   return everyFrames === 0 ? anew : frame % everyFrames === 0;
 }
 
+/**
+ * Why a frame of a session drew the sun's shadow map: one reporting word (the lead's rulings SS-31 of Dec 15,
+ * 2026, row 4, and SS-33, row 10). It only reports: nothing is drawn or left out by it.
+ *   first    the first frame of the session
+ *   runAnew  the run was made anew before the frame: a start-again, a take that was loaded
+ *   setBack  the walker was set back in a tick before the frame
+ *   key      the shadow key was set on the open page before the frame
+ *   area     the walker's eyes stand in another area than in the frame before
+ *   count    the shadow key holds 1 or more, and the frame's count is one of its frames
+ *   changed  the frame's ask named no map and the look drew one: the still things were not what they were when
+ *            the kept map was drawn (a model was laid, taken away or first moved), or the look held no map
+ * Where more than one holds in a frame the word is the first of them in this order.
+ */
+export type MapWhy = 'first' | 'runAnew' | 'setBack' | 'key' | 'area' | 'count' | 'changed';
+/** The words, in the order above. */
+export const MAP_WHYS: readonly MapWhy[] = ['first', 'runAnew', 'setBack', 'key', 'area', 'count', 'changed'];
+/** What the page may be told before a frame that makes a kept map be drawn anew. */
+export type AgainWhy = 'runAnew' | 'setBack';
+
+/**
+ * The word of a frame's report: null where the frame drew no map; the ask's own cause where it named one; and
+ * `changed` where the ask named none and the look drew a map all the same.
+ */
+export function mapWhy(drawn: boolean, asked: MapWhy | null): MapWhy | null {
+  return drawn ? asked ?? 'changed' : null;
+}
+
 /** The savings of an open page through its session: what is in force, and what each frame asks. */
 export class SessionSpare {
   private now: SpareValues;
   private count = 0;
   private area: string | null = null;
   private asked = false;
+  private askedBy: MapWhy | null = null;
+  private cause: MapWhy | null = null;
 
   constructor(values: SpareValues) {
     this.now = { ...values };
@@ -113,7 +142,7 @@ export class SessionSpare {
       headsetMirror: to.mirror === undefined ? Number(this.now.mirror) : Number(to.mirror),
       headsetLighterModels: Number(this.now.lighterModels),
     });
-    if (next.shadowEveryFrames !== this.now.shadowEveryFrames) this.asked = true;
+    if (next.shadowEveryFrames !== this.now.shadowEveryFrames) this.told('key');
     this.now = next;
     return this.values;
   }
@@ -123,11 +152,27 @@ export class SessionSpare {
     this.count = 0;
     this.area = null;
     this.asked = false;
+    this.askedBy = null;
+    this.cause = null;
   }
 
-  /** The walker was set back, or the walk was started again: the next frame draws the kept map anew. */
-  again(): void {
+  /** The walker was set back, or the walk was started again: the next frame draws the kept map anew. `why` names which, for the report alone. */
+  again(why: AgainWhy = 'runAnew'): void {
+    this.told(why);
+  }
+
+  /** The next frame is asked to draw the kept map anew; of the causes told since the last frame the first in the order of the words is kept. */
+  private told(why: MapWhy): void {
     this.asked = true;
+    if (this.askedBy === null || MAP_WHYS.indexOf(why) < MAP_WHYS.indexOf(this.askedBy)) this.askedBy = why;
+  }
+
+  /**
+   * Why the frame asked last (frame) draws the sun's shadow map, by the page's word: null where that ask names no
+   * map, and before a frame was asked. The ask itself holds no such word: it only reports.
+   */
+  get why(): MapWhy | null {
+    return this.cause;
   }
 
   /** What this frame of the session asks. `area` names the area the walker's eyes stand in, null where in none. Called once a frame. */
@@ -136,8 +181,10 @@ export class SessionSpare {
     const shadowKept = shadowEveryFrames === 0;
     const anew = shadowKept && (this.count === 0 || this.asked || area !== this.area);
     const shadowDue = shadowDueAt(shadowEveryFrames, this.count, anew);
+    this.cause = !shadowDue ? null : !shadowKept ? 'count' : this.count === 0 ? 'first' : this.asked ? this.askedBy ?? 'runAnew' : 'area';
     this.area = area;
     this.asked = false;
+    this.askedBy = null;
     this.count += 1;
     return { farLimitM, shadowDue, shadowKept, anew, mirror };
   }

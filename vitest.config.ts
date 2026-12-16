@@ -24,6 +24,7 @@ export const pageFiles = [
   'tests/core/session-measures-emulator.test.mjs',
   'tests/core/session-roof-emulator.test.mjs',
   'tests/core/session-spare-emulator.test.mjs',
+  'tests/core/session-why-emulator.test.mjs',
   'tests/creatures/live-page.test.mjs',
   'tests/hands/arrive-emulator.test.mjs',
   'tests/hands/desk-run.test.mjs',
