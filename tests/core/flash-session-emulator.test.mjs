@@ -7,7 +7,7 @@
 // session's own picture shows the sign.
 // The sign's colour in a session (the lead's ruling SS-12 of Dec 14, 2026, points 10 and 11): "in a session the sign
 // is a dip to the page's own dark, never white ... The flat page's flash stays white." This file was moved with that
-// ruling: the colour it expects of the eyes became the page's own dark, it asks no less than before, and it holds
+// ruling: the colour it expects of the eyes became the dark, the session's own by the lead's ruling SS-35, it asks no less than before, and it holds
 // besides that no colour brighter than a cover of that strength leaves stands in an eye, and that no eye is ever
 // the white of the flat page's flash.
 // Changed with the lead's ruling SS-35 of Dec 15, 2026, points 2 and 3: the eye of a session covered whole is no
@@ -144,7 +144,7 @@ const isFlatWhole = (eye) => eye.colours.length === 1 && eye.colours[0][3] === e
 const isFlat = (colour) => FLAT.every((c, i) => colour[i] === c);
 
 describe('the set-back\'s sign in a session of the headset emulator', () => {
-  it('stands in the session\'s own picture as a dip to the page\'s own dark: at the set-back every pixel of each eye is the dark, it falls with the walk\'s own count at the flat page\'s own strength, no eye is ever the white of the flat page\'s flash, and it is one sign, never repeated', async () => {
+  it('stands in the session\'s own picture as a dip to the session\'s own dark: at the set-back every pixel of each eye is the dark, it falls with the walk\'s own count at the flat page\'s own strength, no eye is ever the white of the flat page\'s flash, and it is one sign, never repeated', async () => {
     expect(COVER, 'the session\'s cover is not the flat page\'s: the dark and the white are two colours').not.toEqual(FLAT);
     for (const c of [0, 1, 2]) expect(COVER[c], 'the dark is darker than the white in every part').toBeLessThan(FLAT[c]);
     const hz = config.clock.tickHz;
@@ -236,7 +236,7 @@ describe('the set-back\'s sign in a session of the headset emulator', () => {
       expect(s.walker.table.at).toBe(SILL);
       const setBackTick = s.tick;
 
-      // The tick of the set-back, the strength whole: every pixel of every eye is the page's own dark, and none is the flat page's white.
+      // The tick of the set-back, the strength whole: every pixel of every eye is the session's own dark, and none is the flat page's white.
       expect(flashStrength(s.walker.flashTicks, WHOLE)).toBe(1);
       const whole = await eyes();
       expect(whole.tick).toBe(setBackTick);

@@ -816,7 +816,10 @@ export class RoomWater {
       r.setRenderTarget(mirror);
       r.setClearColor(0x000000, 1);
       r.clear();
-      r.render(group, ctx.camera);
+      // In a session that spares the mirror of a room's water (../core/session-spare-roof.ts; a row of the session
+      // builder's, by the lead's word SS-31 of Dec 15, 2026, row 7) the room is not drawn turned over: the mirror
+      // holds what it was cleared to, and for risen water the mist that is laid on it below.
+      if (ctx.spared?.room?.mirror !== false) r.render(group, ctx.camera);
     } catch (e) {
       // A draw that breaks leaves the drawer's sheets shown, as they were.
       for (const o of hidden) o.visible = true;

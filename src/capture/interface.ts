@@ -23,7 +23,8 @@ import { hintWordsOf, sessionWordsHeightM, tableAtOf } from '../core/hint-sessio
 import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_DARK, sessionSaysOf, standingOf, ticksOfSeconds, type SessionSaysKind } from '../core/ending-session.ts';
 import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
-import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
+import { boxNameAt, HEADSET_SET, mapWhy, SessionSpare, spareValuesOf, type MapWhy, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
+import { ROOF_SET_NAMES, RoofSpare, roofValuesOf, type RoofSet } from '../core/session-spare-roof.ts';
 import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
 import { restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
@@ -52,7 +53,7 @@ import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type PictureLea
 const DEVICES: readonly string[] = ['desktop', 'headset'];
 const HELD_UP = "The still is of a view beside no picture that names its folder's own unit: what that folder hands in is drawn held up into the walker's own view, as its drawing gives it (`heldUp`), in place of how the state has it; the state is not moved (the row's own words of its camera; the lead's note n2145, point 6: what falls outside the frame is not seen).";
 const HANDS_OUT = "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views).";
-const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. Each eye is drawn from the device's own head pose on the rig of the state. Where a look draws the sample of the flat view, it draws each eye of a session too: the look's own sample for the eye and the frame's last pass after it, with the look's grade, in buffers of the eye's own size. What an eye does not get there that the flat view gets: more than one sample a pixel, the shutter and the lens of a sample, what the flat view gathers over frames, and the vignette. Where no look draws, the grey world is drawn straight into the session's layer with no full-screen pass: no grade and no pass of a look run there. The set-back's sign is laid over the eyes after them, by the drawer: a cover in the page's own dark at the flat page's own strength, a dip to the dark and never the flat page's white. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. The hands, and what they hold, are drawn where the device has them at every drawn frame of a session; the walk's state reads the device at a tick alone. Not built: a switch for a left-handed walker; for an eye of a session, more than one sample a pixel and what the flat view gathers over frames.";
+const HEADSET_WAY = "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. Each eye is drawn from the device's own head pose on the rig of the state. Where a look draws the sample of the flat view, it draws each eye of a session too: the look's own sample for the eye and the frame's last pass after it, with the look's grade, in buffers of the eye's own size. What an eye does not get there that the flat view gets: more than one sample a pixel, the shutter and the lens of a sample, what the flat view gathers over frames, and the vignette. Where no look draws, the grey world is drawn straight into the session's layer with no full-screen pass: no grade and no pass of a look run there. The set-back's sign is laid over the eyes after them, by the drawer: a dark cover at the flat page's own strength, a dip to the dark and never the flat page's white. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. The hands, and what they hold, are drawn where the device has them at every drawn frame of a session; the walk's state reads the device at a tick alone. Not built: a switch for a left-handed walker; for an eye of a session, more than one sample a pixel and what the flat view gathers over frames.";
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
@@ -226,6 +227,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    * of Dec 15, 2026): the config's four keys as they are in force on this page. Nothing but a frame of a session reads it.
    */
   const spare = new SessionSpare(spareValuesOf(config.engine));
+  /**
+   * What a frame of a headset's session spares under the roof (../core/session-spare-roof.ts; the lead's ruling
+   * SS-31 of Dec 15, 2026, row 7): the config's two keys as they are in force on this page. The drawer is told
+   * them as a session is entered and where the page's function sets them; nothing but a frame of a session reads them.
+   */
+  const roof = new RoofSpare(roofValuesOf(config.engine));
   /** Whether a session stands: given below, where the session is held. */
   let sessionStands: () => boolean = () => false;
   const grey = drawsWorld
@@ -693,7 +700,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let liftRestedNow = false;
   let liftRestedAtM = 0;
   /** What was drawn into the session so far: its frames, the passes the last one was made of, and the cover that one was laid with (the name of its pass, how strong, its colour); null where it laid none. */
-  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null, drew: null as SessionDrawn | null, spared: null as SessionSpared | null };
+  const sessionShown = { frames: 0, passes: [] as readonly string[], cover: null as SessionCover | null, drew: null as SessionDrawn | null, spared: null as SessionSpared | null, mapAsked: null as MapWhy | null };
   /** The real time from one frame of a session to the next, as the session's own frames give it (../core/session-measure.ts). */
   const sessionTimes = sessionFrameTimes();
   const desktop = drawsWorld && deviceAsked !== 'headset' && (mode === 'live' || deviceAsked === 'desktop')
@@ -777,7 +784,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (lift.rests) liftRestedAtM = lift.nowM;
       });
       // A walk made anew begins with no lift and a new read (the lead's ruling SS-19 of Dec 14, 2026, point 2 (a)).
-      // A start-again made in a session is made at the tick its eyes go to the page's own dark, whole
+      // A start-again made in a session is made at the tick its eyes go to the session's own dark, whole
       // (againDarkLeft, below): the lift is gone inside the dark.
       walkMadeAnew = () => {
         headset.again();
@@ -836,7 +843,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // (../core/session-spare.ts). Read from the run, after the tick; nothing is written.
     if (headset) {
       clock.onTick(() => {
-        if (run !== null && run.eventsAt(run.tick).some((e) => (e as { kind?: unknown } | null)?.kind === 'setBack')) spare.again();
+        if (run !== null && run.eventsAt(run.tick).some((e) => (e as { kind?: unknown } | null)?.kind === 'setBack')) spare.again('setBack');
       });
     }
     if (visitorMode) {
@@ -864,7 +871,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // in the world as one more line of words, before the walker's head (../core/ending-session.ts); while both
       // controllers' triggers are down it says the second sentence, and held through the config's length they start
       // the walk again as the key does: the run is made anew at the start's preset, in the same session, with no
-      // load of the page. The eyes go to the page's own dark at that tick and come back over the config's count.
+      // load of the page. The eyes go to the session's own dark at that tick and come back over the config's count.
       if (headset) {
         const hz = config.clock.tickHz;
         const held = new SessionEnding(ticksOfSeconds(config.engine.headsetAgainHoldSeconds, hz));
@@ -992,8 +999,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     frameTimes: sessionTimes.says(),
     // What a frame of the session spares (../core/session-spare.ts): the values in force, and of the last frame how
     // many models the far limit left out of the eyes and whether it drew the sun's shadow map; those two null before
-    // a frame is drawn and where no look draws the eyes. It only reports.
-    spared: { ...spare.values, hidden: sessionShown.spared?.hidden ?? null, shadowDrawn: sessionShown.spared?.shadowDrawn ?? null },
+    // a frame is drawn and where no look draws the eyes. `why` is the one word that names the cause of a frame that
+    // drew the map (MapWhy; the lead's ruling SS-31 of Dec 15, 2026, row 4), null where it drew none. It only reports.
+    spared: { ...spare.values, hidden: sessionShown.spared?.hidden ?? null, shadowDrawn: sessionShown.spared?.shadowDrawn ?? null, why: mapWhy(sessionShown.spared?.shadowDrawn === true, sessionShown.mapAsked) },
+    // What a frame of the session spares under the roof (../core/session-spare-roof.ts): the values in force. In a
+    // room `hidden`, above, counts the models the room's far limit left out of the eyes. It only reports.
+    sparedUnderRoof: { ...roof.values },
     way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
     // The buttons of a session: the side of the main hand as the session entered last was told, how far the eyes are stood over the state's rig, the lift, whether the walk rests, and the line a button laid.
     mainSide: headset!.mainSide, raisedM: raisedOfSession(), lift: headset!.lift, resting: session !== null && pause.held,
@@ -1015,7 +1026,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     showWorld();
     // The set-back's sign in the session's own picture (./flash.ts; ../core/session-flash.ts): the flat page's cover
     // is no part of what a session draws, so the drawer lays a cover of its own over the eyes, at the strength the
-    // state has at this tick. Its colour is the page's own dark and not the flat page's white (the lead's ruling
+    // state has at this tick. Its colour is the session's own dark and not the flat page's white (the lead's ruling
     // SS-12 of Dec 14, 2026, point 10): in a session the sign is a dip to the dark, whole at the frame that first
     // shows the new place where the walk lays a flash for the set-back. That at a set-back for which the walk lays
     // none the eyes move with no dip is the walk's rule (the lead's ruling SS-17, point 6): on this line the walk
@@ -1025,7 +1036,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // autopilot plays.
     // The greatest strength of the sign in a session is the config's (engine.headsetFlashStrength01): at 1, the flat page's own strength.
     const sign = visitorMode && !handed.loaded && run !== null ? { strength: sessionStrength(seam!.flash?.(run.state) ?? 0, config.engine.headsetFlashStrength01), colour: SESSION_FLASH_COLOUR } : null;
-    // The dark of a start-again made in this session (../core/ending-session.ts): the same cover in the page's own dark,
+    // The dark of a start-again made in this session (../core/ending-session.ts): the same cover in the session's own dark,
     // whole at the tick of the start-again and less at each tick after it. A set-back's sign, where one stands, goes before it.
     const dark = againDarkLeft > 0 ? { strength: againDarkStrength(againDarkLeft, ticksOfSeconds(config.engine.headsetAgainDarkSeconds, config.clock.tickHz)), colour: AGAIN_DARK_COLOUR, as: SESSION_PASS_DARK } : null;
     const cover = sign !== null && sign.strength > 0 ? sign : dark ?? sign;
@@ -1051,6 +1062,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       }
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier, null, cover);
       sessionShown.spared = grey!.sessionSpared;
+      // Why this frame's ask named the shadow map, for the report's word alone.
+      sessionShown.mapAsked = spare.why;
       // What the drawer says it laid over the eyes, read back from the drawer and not from what it was asked for.
       sessionShown.cover = grey!.sessionCover;
       // What the graphics side counted for that draw: its draw calls and triangles, whole and eye by eye.
@@ -1091,6 +1104,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (!session) {
       // The savings count the session's frames from its first, which draws the sun's shadow map.
       spare.begin();
+      // What the session spares under the roof, as it is in force now: the drawer hands it to a room's sample.
+      grey!.spareUnderRoof(roof.values);
       session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
     }
     return { inSession: true, way: HEADSET_WAY };
@@ -1105,6 +1120,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (to === null || typeof to !== 'object' || Array.isArray(to)) throw new Error('spareHeadset() takes what to set: { farLimitM, shadowEveryFrames, mirror }, each left out where it stays.');
     for (const name of Object.keys(to)) if (!['farLimitM', 'shadowEveryFrames', 'mirror'].includes(name)) throw new Error(`spareHeadset() sets farLimitM, shadowEveryFrames and mirror; "${name}" is none of them.`);
     return { ...spare.set(to) };
+  };
+  /**
+   * Sets the savings of a session under the roof on the open page (../core/session-spare-roof.ts; the lead's
+   * ruling SS-31 of Dec 15, 2026, row 8): the room's far limit, the mirror of a room's water, each where it is
+   * named. Under the guard of enterHeadset. Nothing calls it but a test or a helper: a page it is not called on
+   * holds the config's keys.
+   */
+  const spareHeadsetRoof = (to: RoofSet): Record<string, unknown> => {
+    if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
+    if (to === null || typeof to !== 'object' || Array.isArray(to)) throw new Error('spareUnderRoof() takes what to set: { farLimitM, mirror }, each left out where it stays.');
+    for (const name of Object.keys(to)) if (!(ROOF_SET_NAMES as readonly string[]).includes(name)) throw new Error(`spareUnderRoof() sets farLimitM and mirror; "${name}" is none of them.`);
+    const values = roof.set(to);
+    grey?.spareUnderRoof(values);
+    return { ...values };
   };
   // The start panel: one button that enters, shown only where the browser says it can give such a session, and
   // beside it the one control by which the walker switches smooth turning on (walk.turn.smoothNote). A session is
@@ -1497,6 +1526,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      */
     spareHeadset(to: SpareSet): Record<string, unknown> {
       return spareHeadset(to);
+    },
+
+    /**
+     * Sets what a frame of a session spares under the roof on this page (the lead's ruling SS-31 of Dec 15, 2026,
+     * row 8): of `farLimitM` and `mirror` the ones named, as the keys engine.headsetRoomFarLimitM and
+     * engine.headsetRoomMirror hold them; the rest stays. Answers the values in force. A test's and a helper's:
+     * the page calls it nowhere.
+     */
+    spareUnderRoof(to: RoofSet): Record<string, unknown> {
+      return spareHeadsetRoof(to);
     },
 
     /**

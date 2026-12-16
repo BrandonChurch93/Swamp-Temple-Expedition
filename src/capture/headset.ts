@@ -26,7 +26,7 @@
 // at the speed the button lowers the head by.
 // The lift is one walk's, and has a way back down (the lead's ruling SS-19 of Dec 14, 2026, point 2; SS-20):
 //   - a walk that is started again begins with no lift, at once, and with a new read (`again`): the page calls it
-//     at the tick of the start-again, where a session's eyes are in the page's own dark;
+//     at the tick of the start-again, where a session's eyes are in the session's own dark;
 //   - within one walk the lift never leaves him higher than it first laid him, which is walk.eyeHeightM: once he
 //     has held a higher head of his own than the lift was sized for, through engine.headsetLiftBackSeconds
 //     without a break, the lift's size becomes what keeps the LOWEST head of that time at walk.eyeHeightM, or

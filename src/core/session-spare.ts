@@ -16,6 +16,7 @@
 // (./models.ts, stillMark): a model that is laid, taken away or moved for the first time makes the map be drawn
 // again, since the files of a visitor's page arrive while the session runs.
 import type { Ball, Box } from './moved.ts';
+import type { RoofValues, RoomSpared } from './session-spare-roof.ts';
 
 /** The name under which a thing names its lighter file for a session (`files` of a model, ./draw.ts). */
 export const HEADSET_SET = 'headset';
@@ -84,12 +85,41 @@ export function shadowDueAt(everyFrames: number, frame: number, anew: boolean): 
   return everyFrames === 0 ? anew : frame % everyFrames === 0;
 }
 
+/**
+ * Why a frame of a session drew the sun's shadow map: one reporting word (the lead's rulings SS-31 of Dec 15,
+ * 2026, row 4, and SS-33, row 10). It only reports: nothing is drawn or left out by it.
+ *   first    the first frame of the session
+ *   runAnew  the run was made anew before the frame: a start-again, a take that was loaded
+ *   setBack  the walker was set back in a tick before the frame
+ *   key      the shadow key was set on the open page before the frame
+ *   area     the walker's eyes stand in another area than in the frame before
+ *   count    the shadow key holds 1 or more, and the frame's count is one of its frames
+ *   changed  the frame's ask named no map and the look drew one: the still things were not what they were when
+ *            the kept map was drawn (a model was laid, taken away or first moved), or the look held no map
+ * Where more than one holds in a frame the word is the first of them in this order.
+ */
+export type MapWhy = 'first' | 'runAnew' | 'setBack' | 'key' | 'area' | 'count' | 'changed';
+/** The words, in the order above. */
+export const MAP_WHYS: readonly MapWhy[] = ['first', 'runAnew', 'setBack', 'key', 'area', 'count', 'changed'];
+/** What the page may be told before a frame that makes a kept map be drawn anew. */
+export type AgainWhy = 'runAnew' | 'setBack';
+
+/**
+ * The word of a frame's report: null where the frame drew no map; the ask's own cause where it named one; and
+ * `changed` where the ask named none and the look drew a map all the same.
+ */
+export function mapWhy(drawn: boolean, asked: MapWhy | null): MapWhy | null {
+  return drawn ? asked ?? 'changed' : null;
+}
+
 /** The savings of an open page through its session: what is in force, and what each frame asks. */
 export class SessionSpare {
   private now: SpareValues;
   private count = 0;
   private area: string | null = null;
   private asked = false;
+  private askedBy: MapWhy | null = null;
+  private cause: MapWhy | null = null;
 
   constructor(values: SpareValues) {
     this.now = { ...values };
@@ -112,7 +142,7 @@ export class SessionSpare {
       headsetMirror: to.mirror === undefined ? Number(this.now.mirror) : Number(to.mirror),
       headsetLighterModels: Number(this.now.lighterModels),
     });
-    if (next.shadowEveryFrames !== this.now.shadowEveryFrames) this.asked = true;
+    if (next.shadowEveryFrames !== this.now.shadowEveryFrames) this.told('key');
     this.now = next;
     return this.values;
   }
@@ -122,11 +152,27 @@ export class SessionSpare {
     this.count = 0;
     this.area = null;
     this.asked = false;
+    this.askedBy = null;
+    this.cause = null;
   }
 
-  /** The walker was set back, or the walk was started again: the next frame draws the kept map anew. */
-  again(): void {
+  /** The walker was set back, or the walk was started again: the next frame draws the kept map anew. `why` names which, for the report alone. */
+  again(why: AgainWhy = 'runAnew'): void {
+    this.told(why);
+  }
+
+  /** The next frame is asked to draw the kept map anew; of the causes told since the last frame the first in the order of the words is kept. */
+  private told(why: MapWhy): void {
     this.asked = true;
+    if (this.askedBy === null || MAP_WHYS.indexOf(why) < MAP_WHYS.indexOf(this.askedBy)) this.askedBy = why;
+  }
+
+  /**
+   * Why the frame asked last (frame) draws the sun's shadow map, by the page's word: null where that ask names no
+   * map, and before a frame was asked. The ask itself holds no such word: it only reports.
+   */
+  get why(): MapWhy | null {
+    return this.cause;
   }
 
   /** What this frame of the session asks. `area` names the area the walker's eyes stand in, null where in none. Called once a frame. */
@@ -135,8 +181,10 @@ export class SessionSpare {
     const shadowKept = shadowEveryFrames === 0;
     const anew = shadowKept && (this.count === 0 || this.asked || area !== this.area);
     const shadowDue = shadowDueAt(shadowEveryFrames, this.count, anew);
+    this.cause = !shadowDue ? null : !shadowKept ? 'count' : this.count === 0 ? 'first' : this.asked ? this.askedBy ?? 'runAnew' : 'area';
     this.area = area;
     this.asked = false;
+    this.askedBy = null;
     this.count += 1;
     return { farLimitM, shadowDue, shadowKept, anew, mirror };
   }
@@ -163,6 +211,8 @@ export interface SampleSpared {
   forEye(): () => void;
   /** False: the water's mirror is not drawn; the water mirrors the one colour of the fog. */
   mirror: boolean;
+  /** For a room: there only where the drawer was told what a session spares under the roof (./session-spare-roof.ts). */
+  room?: RoomSpared;
 }
 
 /** How far the nearest point of a ball or a box lies from a place, in metres: 0 where the place is inside it. */
@@ -227,6 +277,15 @@ export class SampleSpare<Root extends { visible: boolean }> {
   private due = false;
   private mark: number | null = null;
   private told: SessionSpared | null = null;
+  private roof: RoofValues | null = null;
+
+  /**
+   * What the frames of a session spare under the roof from here on (./session-spare-roof.ts): null, and until it
+   * is told, a room's sample is handed nothing of it and is drawn as before.
+   */
+  underRoof(values: RoofValues | null): void {
+    this.roof = values === null ? null : { ...values };
+  }
 
   /** What the last frame spared: null where it was asked nothing since `forget`. */
   get said(): SessionSpared | null {
@@ -259,6 +318,7 @@ export class SampleSpare<Root extends { visible: boolean }> {
         for (const root of shown) root.visible = true;
       };
     };
+    const roof = this.roof;
     return {
       shadowDue: this.due,
       mirror: ask.mirror,
@@ -272,6 +332,17 @@ export class SampleSpare<Root extends { visible: boolean }> {
         told.hidden = far.length;
         return hide(far);
       },
+      // Under the roof: the room's own limit, asked where a room is drawn, and whether its water's mirror is drawn.
+      ...(roof === null ? {} : {
+        room: {
+          mirror: roof.mirror,
+          forEye: () => {
+            const beyond = models !== null && roof.farLimitM > 0 ? models.beyond(head, roof.farLimitM) : [];
+            told.hidden = beyond.length;
+            return hide(beyond);
+          },
+        },
+      }),
     };
   }
 }

@@ -42,11 +42,14 @@ function colourOfRule(rule: RegExp, name: string): number[] {
 /** One part of a pixel under a cover of a strength: what stands there keeps (1 - strength), the cover's part comes in at strength. */
 const mixed = (part: number, cover: number, strength: number): number => (1 - strength) * part + strength * cover;
 
-describe("the colour of the set-back's sign in a session: a dip to the page's own dark", () => {
+describe("the colour of the set-back's sign in a session: a dip to the session's own dark", () => {
   it("is the session's own dark: no part of a pixel can be darker than it, so it is no brighter in any part than the page's ground, the colour the rule of html, body in index.html names; the same as the dark of a start-again", () => {
     expect(SESSION_FLASH_COLOUR).toHaveLength(3);
     const ground = colourOfRule(/html,\s*body\s*\{([^}]*)\}/, 'html, body');
     for (const c of [0, 1, 2]) {
+      // A part of a colour is a whole number from 0 to 255 (the lead's ruling SS-38 of Dec 15, 2026, row 5, after the
+      // reader's PART 280: without this a part under 0 would pass the rows below).
+      expect(Number.isInteger(SESSION_FLASH_COLOUR[c]) && SESSION_FLASH_COLOUR[c] >= 0 && SESSION_FLASH_COLOUR[c] <= 255, `part ${c} of the dark, ${SESSION_FLASH_COLOUR[c]}, is a whole number from 0 to 255`).toBe(true);
       // Every value a part of a pixel can hold, as the sums below walk them: none is under the dark's.
       for (let part = 0; part <= 255; part += 1) expect(SESSION_FLASH_COLOUR[c], `part ${c} of the dark, beside a part of ${part}`).toBeLessThanOrEqual(part);
       expect(SESSION_FLASH_COLOUR[c], `part ${c} of the dark, beside the page's ground`).toBeLessThanOrEqual(ground[c]);
