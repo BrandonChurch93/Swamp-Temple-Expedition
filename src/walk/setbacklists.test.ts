@@ -73,6 +73,31 @@ describe.runIf(site)('the set-back lists', () => {
     });
   }, SLOW_TEST_MS);
 
+  it('a tick short fails for every list, whatever its last step: the played inputs less the last tick, from the list\'s preset, run one tick less and hold no set-back', () => {
+    // The check above ends early where a list's last step is no wait. This one is held of every list of danger.causes.
+    expect(lists.length).toBe(causes.length);
+    let held = 0;
+    lists.forEach((l, i) => {
+      const whole = plays[i];
+      // The played list holds the inputs of every tick it ran (./play.ts, Played.inputs).
+      expect(whole.ticks, l.name).toBeGreaterThan(0);
+      expect(whole.inputs.length, l.name).toBe(whole.ticks);
+      // The same ticks but the last, as they reached the state, from the same preset.
+      const short = playList(world, { ...l.list, steps: [{ do: 'ticks', inputs: whole.inputs.slice(0, -1) }] });
+      // It truly ran one tick less and ended one tick earlier.
+      expect(short.inputs.length, l.name).toBe(whole.inputs.length - 1);
+      expect(short.ticks, l.name).toBe(whole.ticks - 1);
+      expect(short.state.tick, l.name).toBe(whole.state.tick - 1);
+      // What takes him has not come yet: no set-back in it, and the list does not hold.
+      expect(short.events.filter((e) => e.kind === 'setBack').length, l.name).toBe(0);
+      const verdict = verdictOf(l, short);
+      expect(verdict.setBacks, l.name).toBe(0);
+      expect(verdict.verdict, l.name).toBe('FAIL');
+      held += 1;
+    });
+    expect(held).toBe(causes.length);
+  }, SLOW_TEST_MS);
+
   it('the ways in are places of the folders and stops of the layout\'s path: for every set-back of the table there is at least the standing', () => {
     for (const row of allSetBacks(world.table)) {
       const ways = waysIn(world, row);
