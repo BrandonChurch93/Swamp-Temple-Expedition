@@ -1,8 +1,6 @@
 # Addendum 023 · A judged view shows its scene, not one part of it
 
-A DRAFT. NOT IN FORCE. Nothing in this file holds until the lead has read it and said so in his own words. Until then no step rests on it, `kit/addenda/README.md` does not list it and `kit/PROGRESS.md` logs nothing of it. Where a thing is not ruled, the word OPEN stands in its place, and Part F says in one row what the question is.
-
-From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the texels view builder on the lead's mail TX-33 of 10:20 PM MT that day, which gives its substance, and on his mails TX-34 of 10:25 PM MT and TX-35 of 10:28 PM MT, which rule on the places the drafts left open; the wording is the drafter's and the lead reads it. The number 022 is kept for an addendum under the heading Tests and is not this file.
+From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the texels view builder on the lead's mail TX-33 of 10:20 PM MT that day, which gives its substance, and on his mails TX-34 of 10:25 PM MT and TX-35 of 10:28 PM MT, which rule on the places the drafts left open; the wording is the drafter's and the lead reads it. In force by the lead's ruling of 10:37 PM MT, Dec 15, 2026, after the reader's reading of commit three (e81fcd4a8). The number 022 is kept for an addendum under the heading Tests and is not this file.
 
 This file is read whole when it arrives. It rewrites no kit file and changes no key of `config/showcase.json`, no entry of `world/layout.json`, no test and no check. Nothing in it allows a paid call, a film render, a publish, a removal, or a check loosened or removed.
 
