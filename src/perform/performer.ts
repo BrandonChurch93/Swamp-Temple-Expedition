@@ -816,9 +816,13 @@ export class Performer {
   /** Walks the way that is set until he is there. */
   arrive(seconds = 600): boolean { return this.until(() => !this.walking, seconds); }
 
-  /** Waits until a hand has come to the end of its reach and has settled there. */
-  settled(hand: HandName, seconds = 6): boolean {
-    return this.until(() => !this.handBusy(hand) && this.handSpeed(hand) < 0.08, seconds);
+  /**
+   * Waits until a hand has come to the end of its reach and has settled there: its speed is under
+   * performer.build.handSettledUnderMps. Where no time is named the wait is performer.build.handSettledMostSeconds at
+   * the longest. Says whether the hand settled.
+   */
+  settled(hand: HandName, seconds: number = this.n.handSettledMostSeconds): boolean {
+    return this.until(() => !this.handBusy(hand) && this.handSpeed(hand) < this.n.handSettledUnderMps, seconds);
   }
 
   /** How far a point is from the feet, seen from above. */

@@ -16,6 +16,8 @@ export interface PerformBuild {
   gainMps2: number; brakeMps2: number; steerMps2: number; strollShare01: number; passWithinM: number; arriveWithinM: number;
   stepRiseM: number; breathM: number; breathSeconds: number; idleHeadDeg: number; idleHandM: number; armSwingM: number;
   handSettleSeconds: number; swingSettleSeconds: number; reachSecondsPerM: number; reachLeastSeconds: number; reachBulge01: number; reachVary01: number;
+  /** The wait for a settled hand (Performer.settled): its longest time where none is named, and the speed under which the hand counts as settled. */
+  handSettledMostSeconds: number; handSettledUnderMps: number;
   armReachM: number; standOffM: number; gripWithin01: number; liftM: number; duckM: number;
   swingSpeedTimes: number; swingLengthM: number; walkLookDownDeg: number;
   clearHeadHandM: number; clearHandsM: number; clearWorldM: number;
@@ -50,6 +52,8 @@ const STONE_OVER_0 = [
   'stoneLiftSlowTimes', 'stoneLiftedSeconds', 'stoneLookFarM', 'stoneRestSlowTimes', 'stoneHeadRisenM', 'stoneFacedSeconds', 'stoneDrawBackM', 'stoneDrawBackSlowTimes',
   'stoneBackSeconds', 'stoneSwingM', 'stoneSwingSeconds', 'stoneSwingRiseDeg', 'stoneLetGoOverMps', 'stoneWatchSeconds', 'stoneEyesFreeSeconds', 'stoneHoldSlowTimes', 'stoneEndSeconds',
 ] as const;
+/** The wait for a settled hand: a time and a speed, each over 0 (a time of none would end every wait at once, a speed of none could never be gone under). */
+const SETTLED_OVER_0 = ['handSettledMostSeconds', 'handSettledUnderMps'] as const;
 const TEXTS = ['takesFolder', 'landingTake', 'wholeTake', 'stoneTake', 'stoneTakePreset'] as const;
 const PAIRS = [
   'lookSeconds', 'stepBackStepTimes', 'wayLookFirstSeconds', 'wayLookSeconds', 'wayLookFootingSeconds', 'wayLookGapSeconds', 'wayLookAsidePaceTimes', 'wayLookFootingPaceTimes',
@@ -66,6 +70,7 @@ const NUMBERS = [
   'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM', 'glanceCarryLowerM', 'readCarryLowerM', 'carryLowerM', 'curtainStandBackM',
   'curtainHandUnderM', 'curtainEyesLowShare01', 'curtainEyesAsideM', 'curtainPassSmoothTimes', 'wayTrunkTallTimes', 'wayTrunkMostShare01', 'wayLookSolidMostShare01',
   ...STONE_OVER_0, 'stoneTossYawDeg',
+  ...SETTLED_OVER_0,
 ] as const;
 /** The stone take's lists of three numbers: a place from his feet, and a bow in the world. */
 const STONE_TRIPLES = ['stoneSwingMidM', 'stoneSwingBowM'] as const;
@@ -123,6 +128,7 @@ export function buildOf(world: Pick<World, 'sources'>): PerformBuild {
   if (!Array.isArray(passes) || passes.length === 0 || !passes.every((row: Partial<PassRow> | null) => row !== null && typeof row === 'object' && pairOf(row.from) && pairOf(row.to) && pairOf(row.bow) && typeof row.times === 'number' && row.times > 0)) {
     throw new Error('The performer: performer.build.curtainPasses is no list of passes (from, to and bow: pairs of numbers; times: a number over 0).');
   }
+  for (const key of SETTLED_OVER_0) if (!((build[key] as number) > 0)) throw new Error(`The performer: performer.build.${key} (${String(build[key])}) is not over 0.`);
   stoneChecked(build);
   const out = build as unknown as PerformBuild;
   cache.set(config, out);
