@@ -7,14 +7,19 @@
 // It refuses too a folder whose page's script names no commit (commit: null, as a build made from a git archive
 // with no .git says), or says dirty: true or null, or, with --commit <sha> (a whole name or its first 7 letters
 // or more), names another commit: npm run lockcheck -- --folder <path> --commit <sha>.
+// A packed file's inside is not read, so a folder that holds one is refused. One packed file is read inside:
+// the take the working page plays, takes/whole.take.json.gz, and only that path. It is unpacked whole (one gzip
+// member, its sum and length right, no byte behind it, 64 MiB at most), held to the take file the walk writes
+// (the name of its format is read from src/walk/play.ts of this tree), and its unpacked bytes are searched for
+// the names too; its line, lock.replay, says what was counted (the lead's order GC-REPLAY-1 of Dec 16, 2026).
 // It builds nothing, opens no page and no address, and writes nothing: it reads the folder as it lies, every
 // file whole. It ends with 0 where the folder is passed, with 1 where it is refused or cannot be read.
 // The deputy's notes n3820 of Dec 10, 2026, 6:38 PM MT (the lead's order lead-1836, point 5) and n3822, 6:45 PM MT.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { readConfig, readFlags } from './lib/config.mjs';
+import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { hostcheckSettings } from './lib/hostcheck-core.mjs';
-import { ASKED_COMMIT, folderLines, lockNames, lockcheckEnd } from './lib/lockcheck-core.mjs';
+import { ASKED_COMMIT, REPLAY, folderLines, lockNames, lockcheckEnd } from './lib/lockcheck-core.mjs';
 
 const { flags } = readFlags();
 const stop = (why) => { console.error(`lockcheck: ${why}`); process.exit(1); };
@@ -37,11 +42,17 @@ const walk = (dir, under) => {
   }
 };
 walk(folder, '');
-// Every file is read whole, a byte to a letter, so that a name is found in a file of any kind.
+/** The name the walk gives its take file, from the walk's own text (TypeScript, so read and not imported); null where it names none. */
+const takeFormat = () => {
+  try { return /^export const TAKE_FORMAT = '([^']+)';$/m.exec(readFileSync(rootPath('src', 'walk', 'play.ts'), 'utf8'))?.[1] ?? null; } catch { return null; }
+};
+// Every file is read whole, a byte to a letter, so that a name is found in a file of any kind. The one packed
+// take is handed over in its bytes as well, to be unpacked and read inside.
 const lines = folderLines({
   settings, files, commit,
   namesOf: (path) => lockNames(readFileSync(`${folder}/${path}`, 'latin1')),
   read: (path) => readFileSync(`${folder}/${path}`, 'utf8'),
+  replay: () => ({ bytes: readFileSync(`${folder}/${REPLAY}`), format: takeFormat() }),
 });
 const end = lockcheckEnd(lines);
 console.log(`lockcheck: the folder ${folder}`);
