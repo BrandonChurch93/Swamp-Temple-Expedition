@@ -10,8 +10,9 @@
 // bytes unpack whole and hold a take as the walk writes it (the lead's order GC-REPLAY-1 of Dec 16, 2026,
 // 11:26 AM MT). Every other packed file stays unread and UNKNOWN, as before.
 // Plain functions on data: nothing here reads a disk or opens an address.
+import { constants } from 'node:buffer';
 import { gunzipSync, inflateRawSync } from 'node:zlib';
-import { FAIL, PASS, UNKNOWN, firstLoadFiles, siteLines } from './hostcheck-core.mjs';
+import { FAIL, MEGABYTE, PASS, UNKNOWN, firstLoadFiles, siteLines } from './hostcheck-core.mjs';
 import { walkTakeOf } from './seq-core.mjs';
 
 /** The word every name of that interface holds, in any case of letters, with the letters that stand beside it. */
@@ -39,8 +40,17 @@ const PACKED = /\.(gz|br|zst|zip|tgz|7z)$/i;
  * another folder, is not this file.
  */
 export const REPLAY = 'takes/whole.take.json.gz';
-/** The most bytes the take may unpack to (64 MiB: about three times the whole walk's take of Dec 15, 2026). More is refused, not read. */
-export const REPLAY_MAX_BYTES = 64 * 1024 * 1024;
+/**
+ * The config's key for the most the take may unpack to, in MB of MEGABYTE bytes: more is refused, not read. The
+ * number is the config's alone (addendum 005, rule 23; the lead's ruling GC-REPLAY-2 of Dec 16, 2026, 11:42 AM MT):
+ * none of it stands in this file, and where the config holds none the take is not read.
+ */
+export const REPLAY_LIMIT_KEY = 'tools.lockcheck.replayUnpackedMaxMb';
+/** That limit in bytes, from the whole config; null where the key holds no whole number of MB above zero. */
+export function replayLimit(config) {
+  const mb = config?.tools?.lockcheck?.replayUnpackedMaxMb;
+  return Number.isSafeInteger(mb) && mb > 0 && Number.isSafeInteger(mb * MEGABYTE) ? mb * MEGABYTE : null;
+}
 /** The keys the walk writes into its take file and into the take there (src/walk/play.ts, takeOf): no other key passes. */
 const FILE_KEYS = ['format', 'list', 'take', 'areas'];
 const TAKE_KEYS = ['preset', 'seed', 'inputs', 'frames'];
@@ -77,11 +87,14 @@ function unpackedWhole(bytes, limit) {
  * preset and plays the take to its end is not measured here: that needs the page.
  * The names of the mouse lock inside are read twice: in the unpacked bytes, a byte to a letter, and in the JSON
  * written anew, where no \u escape hides a letter. `inside` lists them, for lock.names.
- * It FAILS where the bytes are not such a file, and is UNKNOWN where `format` is no name: nothing passes unread.
+ * `limit` is the most bytes it may unpack to, the caller's from the config (replayLimit): there is none here.
+ * It FAILS where the bytes are not such a file, and is UNKNOWN where `format` is no name or `limit` is no whole
+ * number of bytes above zero that node holds in one piece: nothing passes unread.
  */
-export function replayLine({ bytes, format, limit = REPLAY_MAX_BYTES }) {
+export function replayLine({ bytes, format, limit }) {
   const line = (result, text, inside = []) => ({ id: 'lock.replay', result, text, inside });
   if (typeof format !== 'string' || !format) return line(UNKNOWN, `${REPLAY} is not read: the walk names no format for its take file (src/walk/play.ts, TAKE_FORMAT), so what a take is could not be measured`);
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > constants.MAX_LENGTH) return line(UNKNOWN, `${REPLAY} is not read: config/showcase.json holds no whole number of MB above zero, that node can hold in one piece, in ${REPLAY_LIMIT_KEY}, so how far the take may be unpacked could not be measured`);
   try {
     const { plain, deflate } = unpackedWhole(bytes, limit);
     let file;
@@ -93,7 +106,7 @@ export function replayLine({ bytes, format, limit = REPLAY_MAX_BYTES }) {
     if (!Number.isInteger(take.seed) || take.seed > SEED_MOST) throw new Error(`the seed of the take inside is no whole number from 0 to ${SEED_MOST}: ${JSON.stringify(take.seed)}`);
     const inside = [{ path: `${REPLAY}, unpacked`, names: lockNames(plain.toString('latin1')) }, { path: `${REPLAY}, its JSON written anew`, names: lockNames(JSON.stringify(file)) }];
     const times = inside.map((f) => f.names.reduce((sum, n) => sum + n.times, 0));
-    return line(PASS, `${REPLAY} read whole: ${bytes.length} packed bytes, one gzip member (${GZIP_HEAD} of header, ${deflate} packed, ${GZIP_END} of sum and length, 0 behind), sum and length right by zlib; ${plain.length} unpacked bytes, JSON in UTF-8; the take as the walk writes it ("${format}"): preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} input(s) from tick ${take.inputs[0].tick} to tick ${take.inputs[take.inputs.length - 1].tick}, ${take.frames} frame(s), ${entries.length} area(s); the mouse lock is named ${times[0]} time(s) in the unpacked bytes and ${times[1]} in the JSON written anew`, inside.filter((f) => f.names.length > 0));
+    return line(PASS, `${REPLAY} read whole: ${bytes.length} packed bytes, one gzip member (${GZIP_HEAD} of header, ${deflate} packed, ${GZIP_END} of sum and length, 0 behind), sum and length right by zlib; ${plain.length} unpacked bytes, JSON in UTF-8 (of ${limit} it may unpack to, ${REPLAY_LIMIT_KEY}); the take as the walk writes it ("${format}"): preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} input(s) from tick ${take.inputs[0].tick} to tick ${take.inputs[take.inputs.length - 1].tick}, ${take.frames} frame(s), ${entries.length} area(s); the mouse lock is named ${times[0]} time(s) in the unpacked bytes and ${times[1]} in the JSON written anew`, inside.filter((f) => f.names.length > 0));
   } catch (e) {
     return line(FAIL, `${REPLAY} is not read whole, and no packed file passes unread: ${e.message.length > 600 ? `${e.message.slice(0, 600)}...` : e.message}`);
   }
@@ -103,10 +116,10 @@ export function replayLine({ bytes, format, limit = REPLAY_MAX_BYTES }) {
  * The lines on the lock. `files` is every file of the folder as { path, bytes }; `namesOf(path)` gives
  * lockNames of the file's whole content, packed or not. Returns a list of { id, result, text }; a file that names
  * the lock fails `lock.names` and is named there with its names. A packed file makes `lock.packed` UNKNOWN.
- * `replay()`, where it is handed in and the folder holds REPLAY, gives { bytes, format } of that one file: the
- * file's own bytes and the walk's name for its take file. Its line is then `lock.replay` (replayLine), the names
- * inside it count for `lock.names`, and it is left out of `lock.packed`. Where no `replay` is handed in, or it
- * cannot give the bytes, the file is never passed: it stays UNKNOWN.
+ * `replay()`, where it is handed in and the folder holds REPLAY, gives { bytes, format, limit } of that one file:
+ * its own bytes, the walk's name for its take file, and the config's limit (replayLimit). Its line is then
+ * `lock.replay` (replayLine), the names inside it count for `lock.names`, and it is left out of `lock.packed`.
+ * Where no `replay` is handed in, or it cannot give the bytes, the file is never passed: it stays UNKNOWN.
  */
 export function lockLines({ files, namesOf, replay }) {
   const lines = [];

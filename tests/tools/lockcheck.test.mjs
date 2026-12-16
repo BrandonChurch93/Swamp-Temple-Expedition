@@ -11,7 +11,14 @@ import { FAIL, MEGABYTE, PASS, UNKNOWN, hostcheckSettings } from '../../tools/li
 import { buildFacts, buildLines, folderLines, lockLines, lockNames, lockcheckEnd } from '../../tools/lib/lockcheck-core.mjs';
 // The one packed take that is read inside (the lead's order GC-REPLAY-1 of Dec 16, 2026): the groups at the end.
 import { gzipSync } from 'node:zlib';
-import { REPLAY, REPLAY_MAX_BYTES, replayLine } from '../../tools/lib/lockcheck-core.mjs';
+import { REPLAY, REPLAY_LIMIT_KEY, replayLimit, replayLine as replayLineOf } from '../../tools/lib/lockcheck-core.mjs';
+// The most the take may unpack to is the config's number (the lead's ruling GC-REPLAY-2 of Dec 16, 2026,
+// 11:42 AM MT): the cases hand in the limit the command reads from config/showcase.json of this tree, in bytes,
+// wherever they name no other. The tool holds no number of its own: the group at the very end.
+import { constants } from 'node:buffer';
+import { cpSync } from 'node:fs';
+const REPLAY_MAX_BYTES = replayLimit(readConfig());
+const replayLine = (given) => replayLineOf({ limit: REPLAY_MAX_BYTES, ...given });
 
 const settings = hostcheckSettings(readConfig());
 const PAGE = '<script type="module" src="./assets/index.js"></script>';
@@ -336,13 +343,13 @@ const pack = (inside, options = { level: 9 }) => gzipSync(Buffer.isBuffer(inside
 const GOOD = pack(takeFile());
 const rawNames = (bytes) => lockNames(bytes.toString('latin1'));
 /** A folder in memory whose files are bytes or texts; the reader of the packed take is handed in as the command hands it. */
-const held = (texts, { format = FORMAT, reader = true } = {}) => {
+const held = (texts, { format = FORMAT, reader = true, limit = REPLAY_MAX_BYTES } = {}) => {
   const files = Object.keys(texts).map((path) => ({ path, bytes: texts[path].length }));
   return folderLines({
     settings, files,
     namesOf: (path) => rawNames(Buffer.from(texts[path])),
     read: (path) => Buffer.from(texts[path]).toString('utf8'),
-    replay: reader ? () => ({ bytes: Buffer.from(texts[REPLAY]), format }) : undefined,
+    replay: reader ? () => ({ bytes: Buffer.from(texts[REPLAY]), format, limit }) : undefined,
   });
 };
 const SITE = { 'index.html': PAGE, 'assets/index.js': FREE };
@@ -373,7 +380,7 @@ describe('the one packed take, read inside', () => {
   it('holds the packed bytes to the largest hosted file, whatever is inside', () => {
     const files = [{ path: 'index.html', bytes: PAGE.length }, { path: 'assets/index.js', bytes: FREE.length }, { path: REPLAY, bytes: settings.hostedFileMaxMb * MEGABYTE + 1 }];
     const texts = { ...SITE, [REPLAY]: GOOD };
-    const lines = folderLines({ settings, files, namesOf: () => [], read: (path) => String(texts[path]), replay: () => ({ bytes: GOOD, format: FORMAT }) });
+    const lines = folderLines({ settings, files, namesOf: () => [], read: (path) => String(texts[path]), replay: () => ({ bytes: GOOD, format: FORMAT, limit: REPLAY_MAX_BYTES }) });
     expect(lineOf(lines, 'lock.replay').result).toBe(PASS);
     expect(lineOf(lines, 'site.largest')).toMatchObject({ result: FAIL });
     expect(lockcheckEnd(lines)).toMatchObject({ ok: false });
@@ -594,5 +601,140 @@ describe('the command on a folder that holds the packed take', () => {
     const done = run('--folder', put('large', { ...SITE, [REPLAY]: large }));
     expect(done.status).toBe(1);
     expect(done.stdout).toContain(`FAIL    lock.replay: ${REPLAY} is not read whole, and no packed file passes unread: it unpacks to more than ${REPLAY_MAX_BYTES} bytes`);
+  });
+});
+
+// The limit of the packed take is the config's (the lead's ruling GC-REPLAY-2 of Dec 16, 2026, 11:42 AM MT;
+// addendum 005, rule 23): tools.lockcheck.replayUnpackedMaxMb, in MB. The tool holds no number of its own.
+const withLimit = (mb) => ({ tools: { lockcheck: { replayUnpackedMaxMb: mb } } });
+/** A whole take that unpacks to `bytes` bytes: the small take, then spaces, which JSON lets stand behind it. */
+const takeOfBytes = (bytes) => {
+  const text = Buffer.from(JSON.stringify(takeFile()));
+  return pack(Buffer.concat([text, Buffer.alloc(bytes - text.length, 0x20)]), { level: 1 });
+};
+
+describe('the limit of the packed take, from the config', () => {
+  it('is tools.lockcheck.replayUnpackedMaxMb of config/showcase.json: 64 MB, the build\'s starting number, with its unit and its reason', () => {
+    const { lockcheck } = readConfig().tools;
+    expect(REPLAY_LIMIT_KEY).toBe('tools.lockcheck.replayUnpackedMaxMb');
+    expect(lockcheck.replayUnpackedMaxMb).toBe(64);
+    expect(replayLimit(readConfig())).toBe(64 * 1024 * 1024);
+    expect(REPLAY_MAX_BYTES).toBe(replayLimit(readConfig()));
+    for (const words of ['The build\'s starting number', 'addendum 005, rule 23', 'in MB of 1,048,576 bytes', 'The reason for 64:', REPLAY]) expect(lockcheck.note, words).toContain(words);
+    expect(replayLimit(withLimit(3))).toBe(3 * MEGABYTE);
+  });
+
+  it('stands as a number nowhere in the tool: neither file holds 64 or its bytes', () => {
+    for (const file of [['tools', 'lockcheck.mjs'], ['tools', 'lib', 'lockcheck-core.mjs']]) expect(readFileSync(rootPath(...file), 'utf8'), file.join('/')).not.toMatch(/\b64\b|67108864|67,108,864/);
+  });
+
+  it('is no limit where the key is missing or holds no whole number of MB above zero', () => {
+    for (const bad of [undefined, null, 0, -64, 1.5, '64', true, [64], { mb: 64 }, NaN, Infinity, 2 ** 53]) expect(replayLimit(withLimit(bad)), String(bad)).toBeNull();
+    for (const config of [undefined, null, {}, { tools: {} }, { tools: { lockcheck: {} } }, { tools: { lockcheck: { replayUnpackedMaxMB: 64 } } }, { tools: { hostcheck: { replayUnpackedMaxMb: 64 } } }]) expect(replayLimit(config), JSON.stringify(config)).toBeNull();
+  });
+
+  it('reads no take without it: not measured, the folder refused, and no number is taken in its place', () => {
+    for (const limit of [undefined, null, 0, -1, 1.5, '67108864', true, NaN, Infinity, constants.MAX_LENGTH + 1, replayLimit(withLimit('64'))]) {
+      const line = replayLineOf({ bytes: GOOD, format: FORMAT, limit });
+      expect(line, String(limit)).toMatchObject({ id: 'lock.replay', result: UNKNOWN, inside: [] });
+      expect(line.text).toBe(`${REPLAY} is not read: config/showcase.json holds no whole number of MB above zero, that node can hold in one piece, in ${REPLAY_LIMIT_KEY}, so how far the take may be unpacked could not be measured`);
+      const lines = held({ ...SITE, [REPLAY]: GOOD }, { limit: limit ?? null });
+      expect(lineOf(lines, 'lock.replay'), String(limit)).toMatchObject({ result: UNKNOWN });
+      expect(lockcheckEnd(lines)).toMatchObject({ ok: false });
+      expect(lockcheckEnd(lines).text).toContain('could not be measured (lock.replay)');
+    }
+    expect(replayLineOf({ bytes: GOOD, format: FORMAT }).result).toBe(UNKNOWN);
+    expect(replayLineOf({ bytes: GOOD, format: FORMAT, limit: REPLAY_MAX_BYTES }).result).toBe(PASS);
+  });
+
+  it('holds a take to it to the byte, and says the limit it read', () => {
+    const limit = replayLimit(withLimit(1));
+    const line = replayLineOf({ bytes: takeOfBytes(limit), format: FORMAT, limit });
+    expect(line.result).toBe(PASS);
+    expect(line.text).toContain(`${limit} unpacked bytes, JSON in UTF-8 (of ${limit} it may unpack to, ${REPLAY_LIMIT_KEY})`);
+    const over = replayLineOf({ bytes: takeOfBytes(limit + 1), format: FORMAT, limit });
+    expect(over).toMatchObject({ result: FAIL, inside: [] });
+    expect(over.text).toContain(`it unpacks to more than ${limit} bytes`);
+    expect(replayLineOf({ bytes: takeOfBytes(limit + 1), format: FORMAT, limit: replayLimit(withLimit(2)) }).result).toBe(PASS);
+  });
+
+  it('leaves a folder that holds no packed take, or only another packed file, as it was', () => {
+    const other = { ...SITE, 'takes/other.take.json.gz': GOOD };
+    for (const limit of [null, 0, 1]) {
+      expect(held(SITE, { limit })).toEqual(held(SITE));
+      expect(held(other, { limit })).toEqual(held(other));
+    }
+    expect(held(SITE, { limit: null }).map((l) => l.id)).toEqual(['lock.names', 'build.commit', 'build.dirty', 'site.total', 'site.limits', 'site.largest', 'site.firstLoad']);
+    expect(lockcheckEnd(held(SITE, { limit: null }))).toMatchObject({ ok: true });
+    expect(lineOf(held(other, { limit: null }), 'lock.packed')).toMatchObject({ result: UNKNOWN });
+    expect(lineOf(held(other, { limit: null }), 'lock.replay')).toBeUndefined();
+  });
+});
+
+describe('the command reads the limit from the config of the tree it stands in', () => {
+  const dir = rootPath('out', 'work', 'test-lockcheck-limit');
+  const tree = `${dir}/tree`;
+  const put = (name, files) => {
+    for (const [path, bytes] of Object.entries(files)) {
+      const file = `${dir}/${name}/${path}`;
+      mkdirSync(file.slice(0, file.lastIndexOf('/')), { recursive: true });
+      writeFileSync(file, bytes);
+    }
+    return `${dir}/${name}`;
+  };
+  /** The command of this tree, on a folder. */
+  const own = (folder) => spawnSync(process.execPath, [rootPath('tools', 'lockcheck.mjs'), '--folder', folder], { cwd: rootPath(), encoding: 'utf8' });
+  /** The command of a copy of the tool, on a folder, with `change` made to the copy's config: this tree's files stay as they are. */
+  const copy = (change, folder) => {
+    const config = readConfig();
+    change(config);
+    writeFileSync(`${tree}/config/showcase.json`, JSON.stringify(config));
+    return spawnSync(process.execPath, [`${tree}/tools/lockcheck.mjs`, '--folder', folder], { cwd: tree, encoding: 'utf8' });
+  };
+  beforeAll(() => {
+    rmSync(dir, { recursive: true, force: true });
+    for (const path of [['tools', 'lockcheck.mjs'], ['tools', 'lib'], ['src', 'walk', 'play.ts']]) cpSync(rootPath(...path), `${tree}/${path.join('/')}`, { recursive: true });
+    mkdirSync(`${tree}/config`, { recursive: true });
+  });
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  it('passes a take of over 1 MB at the 64 of this tree, refuses it at 1, passes it at 2, and reads no config that lies in the folder', () => {
+    const bytes = MEGABYTE + 1;
+    const folder = put('over-one', { ...SITE, [REPLAY]: takeOfBytes(bytes), 'config/showcase.json': JSON.stringify(withLimit(1)) });
+    const here = own(folder);
+    expect(here.stdout).toContain(`${bytes} unpacked bytes, JSON in UTF-8 (of ${REPLAY_MAX_BYTES} it may unpack to, ${REPLAY_LIMIT_KEY})`);
+    expect(here.status).toBe(0);
+    const same = copy(() => {}, folder);
+    expect(same.stdout).toBe(here.stdout);
+    expect(same.status).toBe(0);
+    const one = copy((config) => { config.tools.lockcheck.replayUnpackedMaxMb = 1; }, folder);
+    expect(one.stdout).toContain(`FAIL    lock.replay: ${REPLAY} is not read whole, and no packed file passes unread: it unpacks to more than ${MEGABYTE} bytes`);
+    expect(one.status).toBe(1);
+    const two = copy((config) => { config.tools.lockcheck.replayUnpackedMaxMb = 2; }, folder);
+    expect(two.stdout).toContain(`${bytes} unpacked bytes, JSON in UTF-8 (of ${2 * MEGABYTE} it may unpack to, ${REPLAY_LIMIT_KEY})`);
+    expect(two.status).toBe(0);
+  });
+
+  it('ends with 1, not measured, where the key is missing or wrong and the folder holds the packed take; a folder with none ends as before', () => {
+    const whole = put('whole', { ...SITE, [REPLAY]: GOOD });
+    const plain = put('plain', SITE);
+    const before = own(plain);
+    expect(before.status).toBe(0);
+    expect(own(whole).status).toBe(0);
+    for (const [name, change] of [
+      ['no group', (config) => { delete config.tools.lockcheck; }],
+      ['no key', (config) => { delete config.tools.lockcheck.replayUnpackedMaxMb; }],
+      ['zero', (config) => { config.tools.lockcheck.replayUnpackedMaxMb = 0; }],
+      ['words', (config) => { config.tools.lockcheck.replayUnpackedMaxMb = '64'; }],
+    ]) {
+      const done = copy(change, whole);
+      expect(done.stdout, name).toContain(`UNKNOWN lock.replay: ${REPLAY} is not read: config/showcase.json holds no whole number of MB above zero, that node can hold in one piece, in ${REPLAY_LIMIT_KEY}`);
+      expect(done.stdout, name).toContain('lockcheck: REFUSED: no file names the mouse lock; 1 line(s) could not be measured (lock.replay)');
+      expect(done.stdout, name).not.toContain('pass    lock.replay');
+      expect(done.status, name).toBe(1);
+      const none = copy(change, plain);
+      expect(none.stdout, name).toBe(before.stdout);
+      expect(none.status, name).toBe(0);
+    }
   });
 });

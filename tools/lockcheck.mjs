@@ -9,7 +9,8 @@
 // or more), names another commit: npm run lockcheck -- --folder <path> --commit <sha>.
 // A packed file's inside is not read, so a folder that holds one is refused. One packed file is read inside:
 // the take the working page plays, takes/whole.take.json.gz, and only that path. It is unpacked whole (one gzip
-// member, its sum and length right, no byte behind it, 64 MiB at most), held to the take file the walk writes
+// member, its sum and length right, no byte behind it, unpacking to no more than the MB that this tree's
+// config/showcase.json holds in tools.lockcheck.replayUnpackedMaxMb), held to the take file the walk writes
 // (the name of its format is read from src/walk/play.ts of this tree), and its unpacked bytes are searched for
 // the names too; its line, lock.replay, says what was counted (the lead's order GC-REPLAY-1 of Dec 16, 2026).
 // It builds nothing, opens no page and no address, and writes nothing: it reads the folder as it lies, every
@@ -19,7 +20,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { hostcheckSettings } from './lib/hostcheck-core.mjs';
-import { ASKED_COMMIT, REPLAY, folderLines, lockNames, lockcheckEnd } from './lib/lockcheck-core.mjs';
+import { ASKED_COMMIT, REPLAY, folderLines, lockNames, lockcheckEnd, replayLimit } from './lib/lockcheck-core.mjs';
 
 const { flags } = readFlags();
 const stop = (why) => { console.error(`lockcheck: ${why}`); process.exit(1); };
@@ -31,8 +32,8 @@ if (flags.commit !== undefined) {
   commit = typeof flags.commit === 'string' ? flags.commit.toLowerCase() : '';
   if (!ASKED_COMMIT.test(commit)) stop('--commit takes the name of a commit, whole or its first 7 letters or more: --commit <sha>');
 }
-let settings;
-try { settings = hostcheckSettings(readConfig()); } catch (error) { stop(error.message); }
+let settings; let limit;
+try { const config = readConfig(); settings = hostcheckSettings(config); limit = replayLimit(config); } catch (error) { stop(error.message); }
 
 const files = [];
 const walk = (dir, under) => {
@@ -52,7 +53,7 @@ const lines = folderLines({
   settings, files, commit,
   namesOf: (path) => lockNames(readFileSync(`${folder}/${path}`, 'latin1')),
   read: (path) => readFileSync(`${folder}/${path}`, 'utf8'),
-  replay: () => ({ bytes: readFileSync(`${folder}/${REPLAY}`), format: takeFormat() }),
+  replay: () => ({ bytes: readFileSync(`${folder}/${REPLAY}`), format: takeFormat(), limit }),
 });
 const end = lockcheckEnd(lines);
 console.log(`lockcheck: the folder ${folder}`);
