@@ -23,7 +23,7 @@ export interface PageConfig {
   tiers: { rough: { samples: number }; preview: { samples: number }; film: { samples: number } };
   film: { fps: number; shutterDegrees: number; finalResolution: string };
   walk: { eyeHeightM: number; bodyWidthM: number; turn: { headset: string; snapDegrees: number; smoothDegreesPerSecond: number } };
-  messages: { readDistanceM: number };
+  messages: { readDistanceM: number; headsetLineLowestM: number; headsetLineHighestM: number; headsetLineDropM: number };
   /** The engine's own numbers (addendum 005, rule 23). */
   engine: {
     standInGreyMiddle01: number;
@@ -70,6 +70,24 @@ export interface PageConfig {
     headsetStickDeadZone01: number;
     headsetSnapStick01: number;
     headsetGripClosed01: number;
+    /** The greatest strength of the set-back's sign in a headset's session, as a share of the flat page's own (src/core/session-flash.ts). */
+    headsetFlashStrength01: number;
+    /** The end of the walk in a headset's session (src/capture/ending.ts, SessionEnding; ./ending-session.ts): the hold that starts it again, when its line is laid anew, and the dark of the start-again. */
+    headsetAgainHoldSeconds: number;
+    headsetEndingAwayDegrees: number;
+    headsetEndingAwaySeconds: number;
+    headsetAgainDarkSeconds: number;
+    /** The buttons of a session (src/capture/headset.ts): the speed the head is lowered by, the read and the margin of the lift, how long a higher head is held before the lift comes down, and how long the line of the turn stands. */
+    headsetLowerMps: number;
+    headsetLiftSeconds: number;
+    headsetLiftMarginM: number;
+    headsetLiftBackSeconds: number;
+    headsetTurnLineSeconds: number;
+    /** What a frame of a session spares (./session-spare.ts): the far limit of the models, how often the sun's shadow map is drawn, whether the water's mirror is drawn, whether the lighter files of a session are drawn. */
+    headsetFarLimitM: number;
+    headsetShadowEveryFrames: number;
+    headsetMirror: number;
+    headsetLighterModels: number;
     /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
     windowKeptFramesMostMb: number;
   };
@@ -129,6 +147,9 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'walk.turn.snapDegrees': 'number',
   'walk.turn.smoothDegreesPerSecond': 'number',
   'messages.readDistanceM': 'number',
+  'messages.headsetLineLowestM': 'number',
+  'messages.headsetLineHighestM': 'number',
+  'messages.headsetLineDropM': 'number',
   'engine.standInGreyMiddle01': 'number',
   'engine.standInGreyUp01': 'number',
   'engine.standInGreyRight01': 'number',
@@ -173,6 +194,20 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetStickDeadZone01': 'number',
   'engine.headsetSnapStick01': 'number',
   'engine.headsetGripClosed01': 'number',
+  'engine.headsetFlashStrength01': 'number',
+  'engine.headsetAgainHoldSeconds': 'number',
+  'engine.headsetEndingAwayDegrees': 'number',
+  'engine.headsetEndingAwaySeconds': 'number',
+  'engine.headsetAgainDarkSeconds': 'number',
+  'engine.headsetLowerMps': 'number',
+  'engine.headsetLiftSeconds': 'number',
+  'engine.headsetLiftMarginM': 'number',
+  'engine.headsetLiftBackSeconds': 'number',
+  'engine.headsetTurnLineSeconds': 'number',
+  'engine.headsetFarLimitM': 'number',
+  'engine.headsetShadowEveryFrames': 'number',
+  'engine.headsetMirror': 'number',
+  'engine.headsetLighterModels': 'number',
   'engine.windowKeptFramesMostMb': 'number',
 };
 

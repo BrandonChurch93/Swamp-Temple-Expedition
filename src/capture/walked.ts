@@ -216,6 +216,19 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
           heldUp = [...(heldUp ?? []), d.slot];
         }
       }
+      // A frame of a session in a headset: the folder whose things are on the walker's hands hands in its part with
+      // each hand the device tracks where the device has it at this frame, where its drawing knows how (`tracked`:
+      // the hands'). Its things and its light are then drawn so; the state is not moved, and the picture names the
+      // slots. Never in a still that leaves the hands out, stands a walker elsewhere or holds his things up.
+      let tracked: string[] | undefined;
+      if (leave?.tracked !== undefined && !leave.hands && !stood && leave.shows === undefined) {
+        for (const d of drawings) {
+          if (typeof d.tracked !== 'function') continue;
+          if (slots === state.slots) slots = { ...state.slots };
+          slots[d.slot] = d.tracked(slots[d.slot], state.tick, world, leave.tracked, { rig: state.walker.rig, ...(state.walker.sunkM ? { sunkM: state.walker.sunkM } : {}) });
+          tracked = [...(tracked ?? []), d.slot];
+        }
+      }
       const all = drawEach(drawings, slots, state.tick, world, units);
       // A still that sits beside a picture: what the hands' folder hands in is not drawn, and the picture names it.
       // What that folder says is not on the walker (`waiting`: on its post, on its hook, lying) stays, and is named too.
@@ -300,6 +313,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         rigParts: partsOfSlots(each, options.rigSlots ?? []),
         ...(stoodAt === undefined ? {} : { stoodAt }),
         ...(heldUp === undefined ? {} : { heldUp }),
+        ...(tracked === undefined ? {} : { tracked }),
         // The camera is the walker's eyes: the head of the state, in the world's frame; or of the walker who stands at a place of his own.
         eyes,
         // The rig a session stands its eyes on: the state's, at this tick, lower by what the walk names under a low roof (walker.sunkM); the state's own rig stays the point on the floor.

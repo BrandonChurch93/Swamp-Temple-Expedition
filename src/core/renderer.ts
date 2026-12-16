@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import { gatherSample, gatherShare, keptFrames, type Sample } from './sampler.ts';
 import { BOXES_MOST, BOX_FURTHER, MOVED_MOST, type Ball, type Box } from './moved.ts';
 import { seenThroughOrder, solidOrder } from './draw-order.ts';
+import type { EyeBuffer, EyeBuffers } from './session-measure.ts';
+import type { SampleSpared } from './session-spare.ts';
 
 /**
  * The height of the view in degrees, for a view `widthDegrees` wide in a picture `aspect` times as wide as it
@@ -51,6 +53,13 @@ export interface SampleContext {
    * material's uniforms stand as `accumulate` leaves them when this returns.
    */
   accumulateUnder(material: THREE.RawShaderMaterial | undefined, layers: readonly SampleLayer[]): void;
+  /**
+   * There only in a frame of a headset's session that spares (./session-spare.ts; the lead's rulings SS-26 and
+   * SS-27 of Dec 15, 2026): whether the sun's shadow map is drawn in this sample, what is hidden for it and for
+   * the eye, and whether the water's mirror is drawn. Left out in every other draw: the flat view, a still and a
+   * film frame are drawn as before.
+   */
+  spared?: SampleSpared;
 }
 
 /** One thing laid over a sample after the scene's last pass and before the sum: a line of the words that float. */
@@ -1125,6 +1134,21 @@ export class FrameRenderer {
       o.layer.scissor.copy(was.scissor);
       o.layer.scissorTest = was.scissorTest;
     }
+  }
+
+  /**
+   * The buffers an eye of a session is drawn through, as they stand (drawEye): their size and, for each, what its
+   * colour is held in and whether it holds a depth, read from the buffers themselves. Null until an eye is drawn
+   * by drawEye: a session without a look draws straight into its layer and has none (./session-measure.ts).
+   */
+  get eyeBuffers(): EyeBuffers | null {
+    if (!this.eye) return null;
+    const of = (name: string, target: THREE.WebGLRenderTarget): EyeBuffer => {
+      const type = target.texture.type;
+      if (type !== THREE.HalfFloatType && type !== THREE.UnsignedByteType) throw new Error(`The buffer "${name}" of an eye holds its colour in a type this report has no word for (${type}).`);
+      return { name, holds: type === THREE.HalfFloatType ? 'half floats' : '8 bits', depth: target.depthTexture !== null };
+    };
+    return { width: this.eye.width, height: this.eye.height, buffers: [of('scene', this.eye.scene), of('accum', this.eye.accum), of('final', this.eye.final)] };
   }
 
   /** A frame is trusted only if the graphics side took every call of it: one refused draw is one thing missing. Throws if not. */

@@ -11,7 +11,7 @@ import type { LookHook } from '../core/look-hook.ts';
 import type { ViewCameras } from '../core/view-camera.ts';
 import { faultsOf, type DrawList, type FolderDrawing, type Standing } from '../core/draw.ts';
 import type { WorldPicture } from '../core/standins.ts';
-import type { World } from '../walk/contract.ts';
+import type { Pose, World } from '../walk/contract.ts';
 
 /** What the page's start hands over. `S` is the one state and `I` the inputs of one tick, as src/walk/ has them. */
 export interface WorldSeam<S = unknown, I = unknown> {
@@ -58,14 +58,28 @@ export interface WorldSeam<S = unknown, I = unknown> {
    * under the place, looking straight ahead; what the hands' folder hands in is on him (the contract's `stand`), and the
    * carried light is where that folder has it on him, so that the still is lit by the lantern that is seen.
    * It throws, in words, where no floor lies under the place.
+   * With `leave.tracked` (a frame of a session in a headset) what the hands' folder hands in is drawn where the
+   * device has each hand it tracks at that frame, the poses in the rig's frame as an input has them, and what a
+   * hand holds with it (the contract's `tracked`); the carried light is where that folder has it so. The picture
+   * names the slots (`tracked`). The state is not moved. Not with `hands`, `stood` or `shows`: those are stills.
    */
-  picture(state: S, leave?: { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing; shows?: string }): WorldPicture;
+  picture(state: S, leave?: PictureLeave): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
   /** True where the walk has ended in this state: nothing the walker does leads on from it. Left out where the state has no end. */
   ended?(state: S): boolean;
   /** How strong the set-back's flash stands in this state, from 0 (none) to 1 (the whole picture). Left out where the state has no set-back. */
   flash?(state: S): number;
+}
+
+/** What a picture leaves out, or draws in place of what the state has (WorldSeam.picture). */
+export interface PictureLeave {
+  hands?: boolean;
+  standing?: Standing & { eyesY?: number };
+  stood?: Standing;
+  shows?: string;
+  /** Where the device has each hand it tracks at a frame, in the rig's frame; a hand left out is not tracked. */
+  tracked?: Partial<Record<'main' | 'other', Pose>>;
 }
 
 /** An input as a list holds it: the tick from which it holds, and the inputs of a tick beside it. */

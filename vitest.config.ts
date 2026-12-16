@@ -13,15 +13,23 @@ refuseTypedWords();
  * there falls back among the others: no file is lost by this list.
  */
 export const pageFiles = [
+  'tests/core/controls-emulator.test.mjs',
+  'tests/core/ending-session-emulator.test.mjs',
   'tests/core/first-view-world.test.mjs',
+  'tests/core/flash-none-emulator.test.mjs',
+  'tests/core/flash-session-emulator.test.mjs',
+  'tests/core/hint-height-emulator.test.mjs',
   'tests/core/hint-session-emulator.test.mjs',
   'tests/core/page.test.mjs',
+  'tests/core/session-measures-emulator.test.mjs',
+  'tests/core/session-spare-emulator.test.mjs',
   'tests/creatures/live-page.test.mjs',
   'tests/hands/arrive-emulator.test.mjs',
   'tests/hands/desk-run.test.mjs',
   'tests/hands/disc-emulator.test.mjs',
   'tests/hands/dropped-emulator.test.mjs',
   'tests/hands/emulator.test.mjs',
+  'tests/hands/hands-frame-emulator.test.mjs',
   'tests/hands/lost-emulator.test.mjs',
   'tests/hands/page.test.mjs',
   'tests/hands/reading-places.test.mjs',

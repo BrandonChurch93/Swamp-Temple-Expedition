@@ -1545,7 +1545,20 @@ export class OutsideLook implements DrawableScene {
   drawSample(ctx: SampleContext): void {
     const r = ctx.frame.renderer;
     const camera = ctx.camera;
-    if (this.shadowStale) this.castShadows(r);
+    // What a frame of a headset's session spares (../core/session-spare.ts; the lead's rulings SS-26 and SS-27 of
+    // Dec 15, 2026; rows of the session builder's, by the lead's word): there only in such a frame. The map that
+    // stands is kept where the frame does not ask for one; where the map is one that is kept, the things that move
+    // are hidden while it is drawn; and the models beyond the far limit are hidden for the eye's own passes alone.
+    const spared = ctx.spared ?? null;
+    if (this.shadowStale && (spared === null || spared.shadowDue || this.sun.shadow.map === null)) {
+      const moversBack = spared?.forShadow();
+      try {
+        this.castShadows(r);
+      } finally {
+        moversBack?.();
+      }
+    }
+    const farBack = spared?.forEye();
     // The cards of the world (a maker's sheets with alpha) are cut where this sample of the frame cuts, after the
     // shadow's map is drawn with the one cut, and stand at the one cut again when the sample is drawn.
     const uncut = cutCards(this.world, cutOfSample(ctx.sample.index, ctx.sample.count, this.facts.look.surfaces.sheets.alphaCut01));
@@ -1553,6 +1566,7 @@ export class OutsideLook implements DrawableScene {
       this.drawCut(ctx);
     } finally {
       uncut();
+      farBack?.();
     }
   }
 
@@ -1581,9 +1595,12 @@ export class OutsideLook implements DrawableScene {
     this.sun.shadow.matrix.copy(this.shadowMatrix).multiply(this.mirrorMatrix);
     r.clippingPlanes = this.cut;
     r.setRenderTarget(this.mirror);
-    r.setClearColor(0x000000, 1);
+    // In a session that spares the mirror (../core/session-spare.ts) the world is not drawn turned over: the
+    // mirror holds the one colour of its fog, which is what a thing far off comes to in it.
+    const noMirror = ctx.spared?.mirror === false;
+    r.setClearColor(noMirror ? this.mirrorFog.color : 0x000000, 1);
     r.clear();
-    r.render(this.scene, camera);
+    if (!noMirror) r.render(this.scene, camera);
     // The world's pass keeps the one fog, at nought, and one plane, that cuts nothing.
     r.clippingPlanes = this.noCut;
     this.sun.shadow.matrix.copy(this.shadowMatrix);

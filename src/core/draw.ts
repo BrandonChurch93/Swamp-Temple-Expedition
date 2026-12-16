@@ -444,6 +444,18 @@ export interface FolderDrawing<Part = unknown> {
    */
   heldUp?(part: Part, tick: number, world: World): Part;
   /**
+   * Left out by every folder but the one whose things are on the walker's hands (the hands'). The part of the
+   * state as it is drawn at a frame of a session in a headset, between two ticks: each hand the device tracks
+   * where the device has it at that frame, and what that hand holds with it, the rest as this part has it.
+   * `hands` are the poses the device gives, in the rig's frame, as an input of a tick has them (a hand left out
+   * is not tracked and stays); `by` is the rig of the state and how far the walk lays the walker lower
+   * (walker.sunkM). `draw` and `light` of it are his things and his flame at that frame. The state is not moved
+   * by it: the walk reads the device at a tick alone. A frame of a session is drawn with it (src/capture/
+   * interface.ts); every still, every take and the flat page draw the part as the state has it. Pure, like
+   * `draw`. A folder without the member: its part is drawn as the state has it, the same bytes as before it.
+   */
+  tracked?(part: Part, tick: number, world: World, hands: Partial<Record<'main' | 'other', Pose>>, by: { rig: { p: Vec3; yawDeg: number }; sunkM?: number }): Part;
+  /**
    * Left out by every folder whose things do not move through the water. The marks its things leave on the water
    * at this part of the state (`WaterMark`, above): the engine lays them into the picture of the tick as
    * `waterMarks` (src/core/standins.ts, WorldPicture), every folder's after the other in the folders' own order,

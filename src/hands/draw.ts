@@ -18,6 +18,7 @@ import { handsHolding, type HandsSlot } from './slot.ts';
 import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
+import { trackedSlot, type Carries, type TrackedHands } from './tracked.ts';
 import { STONE, holdPoint, stoneMarks, stonePartOf } from './stones.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
@@ -96,6 +97,13 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
    * the flame as he holds them up. The state is not moved by it. Pure.
    */
   heldUp(part: HandsSlot, tick: number, world: World): HandsSlot;
+  /**
+   * The slot as it is drawn at a frame of a session in a headset (./tracked.ts): each hand the device tracks
+   * where the device has it at that frame, laid into the world as the walk lays it at a tick, and what that hand
+   * holds with it; `draw` and `light` of it are the things and the flame at that frame. With the poses of the
+   * tick itself it draws what the state's own slot draws. The state is not moved by it. Pure.
+   */
+  tracked(part: HandsSlot, tick: number, world: World, hands: TrackedHands, by: Carries): HandsSlot;
   /** The marks the hands' things leave on the water at this part of the state (src/core/draw.ts, `marks`): the rings of the thrown stones. Pure. */
   marks(part: HandsSlot, tick: number, world: World): readonly WaterMark[];
 }
@@ -164,6 +172,9 @@ export const drawing: HandsDrawing = {
   },
   heldUp(slot, _tick, world) {
     return heldUpSlot(world, slot);
+  },
+  tracked(slot, _tick, world, hands, by) {
+    return trackedSlot(world, slot, hands, by);
   },
   marks(slot, tick, world) {
     return MARK_GIVERS.flatMap((give) => give(slot, tick, world));

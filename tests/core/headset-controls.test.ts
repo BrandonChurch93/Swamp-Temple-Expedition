@@ -1,0 +1,710 @@
+// The buttons of a headset's session (src/capture/headset.ts; src/capture/session-controls.ts; the words in
+// src/capture/ending.ts; the lead's rulings SS-10, SS-12 and SS-13 of Dec 14, 2026), on poses and buttons written
+// by the test: no session is entered here. The runs in the emulator are in tests/core/controls-emulator.test.mjs
+// and tests/core/lift-emulator.test.mjs. Nothing here says how any of it feels in a real headset: that is UNKNOWN.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { MAIN_HAND_SIDE, OTHER_HAND_SIDE, type Side } from '../../src/capture/hand-side.ts';
+import { FACE_BUTTONS, HeadsetDevice, liftFor, PAD_OF_SOURCE, readTracked, readTriggers, sidesFor, TURNS, type FaceButtons, type FrameLike, type HeadsetNumbers, type Tracked, type TrackedHand } from '../../src/capture/headset.ts';
+import { restPressed, TurnLine } from '../../src/capture/session-controls.ts';
+import { SESSION_RESTING_FIRST, SESSION_SNAP_TURNING_WORDS, sessionRestingWords, sessionTurnWords } from '../../src/capture/ending.ts';
+import { PAUSED_WORDS, PAUSE_KEY, Pause } from '../../src/capture/pause.ts';
+import { SMOOTH_TURNING_WORDS } from '../../src/copy.ts';
+import { onRig, poseOnRig, SESSION_SAYS, sessionSaysOf, ticksOfSeconds } from '../../src/core/ending-session.ts';
+import type { Pose, TickInputs } from '../../src/walk/contract.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8');
+const config = readRawConfig(ROOT) as { clock: { tickHz: number }; walk: { eyeHeightM: number; turn: { headset: string; snapDegrees: number; smoothDegreesPerSecond: number } }; engine: Record<string, number> };
+const HZ = config.clock.tickHz;
+const EYES = config.walk.eyeHeightM;
+const plain = (turn = config.walk.turn.headset): HeadsetNumbers => ({
+  turn,
+  snapDegrees: config.walk.turn.snapDegrees,
+  smoothDegreesPerSecond: config.walk.turn.smoothDegreesPerSecond,
+  tickHz: HZ,
+  stickDeadZone01: config.engine.headsetStickDeadZone01,
+  snapStick01: config.engine.headsetSnapStick01,
+  gripClosed01: config.engine.headsetGripClosed01,
+});
+const LOWER = { mps: config.engine.headsetLowerMps, toHeadM: config.engine.desktopLoweredHeadM };
+const LIFT = { seconds: config.engine.headsetLiftSeconds, marginM: config.engine.headsetLiftMarginM, eyeHeightM: EYES, mps: config.engine.headsetLowerMps, backSeconds: config.engine.headsetLiftBackSeconds };
+/** The numbers as the page hands them (src/capture/interface.ts): with the lowering and the lift. */
+const whole = (turn = config.walk.turn.headset): HeadsetNumbers => ({ ...plain(turn), lower: LOWER, lift: LIFT });
+const SHARE = LOWER.mps / HZ;
+const LIFT_TICKS = Math.round(LIFT.seconds * HZ);
+const BACK_TICKS = Math.round(LIFT.backSeconds * HZ);
+
+const at = (x: number, y: number, z: number): Pose => ({ p: [x, y, z], q: [0, 0, 0, 1] });
+const STILL: TickInputs = { head: at(0, EYES, 0), hands: { main: at(0, EYES, 0), other: at(0, EYES, 0) }, grip: { main: false, other: false }, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+const controller = (pose: Pose, face?: Partial<FaceButtons>, stick: [number, number] = [0, 0], closed01 = 0): TrackedHand => ({ pose, kind: 'controller', closed01, stick, ...(face && (face.lower || face.upper) ? { face: { lower: face.lower === true, upper: face.upper === true } } : {}) });
+const MAIN_AT = at(0.25, 1.1, -0.4);
+const OTHER_AT = at(-0.25, 1.05, -0.35);
+/** What a session tracks: the head at a height, and a controller on each side with the face buttons the test names, by the side. */
+const frame = (headM: number, faces: Partial<Record<Side, Partial<FaceButtons>>> = {}, main: Side = MAIN_HAND_SIDE): Tracked => {
+  const other: Side = main === 'right' ? 'left' : 'right';
+  return { head: at(0.1, headM, -0.05), hands: { [main]: controller(MAIN_AT, faces[main]), [other]: controller(OTHER_AT, faces[other]) } as Partial<Record<Side, TrackedHand>> };
+};
+/** One tick: a frame is read and the tick's inputs are taken. */
+const tick = (d: HeadsetDevice, tracked: Tracked): TickInputs => {
+  d.read(tracked);
+  return d.take(STILL);
+};
+/** A device whose read for the lift is over: a head of `headM` stood through it. */
+const readOver = (headM: number, numbers = whole()): HeadsetDevice => {
+  const d = new HeadsetDevice(numbers);
+  d.enter();
+  for (let i = 0; i < LIFT_TICKS; i += 1) tick(d, frame(headM));
+  return d;
+};
+
+/** A frame of WebXR as the emulator gives it: a controller on each side with the buttons the test presses, by their numbers. */
+const webFrame = (pressed: Partial<Record<Side, number[]>>, values: Partial<Record<Side, Record<number, number>>> = {}): FrameLike => {
+  const source = (side: Side) => ({
+    handedness: side,
+    gripSpace: side,
+    [PAD_OF_SOURCE]: { buttons: [0, 1, 2, 3, 4, 5].map((i) => ({ value: values[side]?.[i] ?? ((pressed[side] ?? []).includes(i) ? 1 : 0), pressed: (pressed[side] ?? []).includes(i) })), axes: [0, 0, 0, 0] },
+  });
+  return {
+    session: { inputSources: [source('left'), source('right')] },
+    getViewerPose: () => ({ transform: { position: { x: 0, y: 1.6, z: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } }),
+    getPose: (space: unknown) => ({ transform: { position: { x: space === 'left' ? -0.2 : 0.2, y: 1, z: -0.3 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } }),
+  } as unknown as FrameLike;
+};
+
+describe('the face buttons by their numbers (xr-standard)', () => {
+  it('the lower face button is button 4 and the upper is button 5, on either controller; no other button is a face button', () => {
+    expect(FACE_BUTTONS).toEqual({ lower: 4, upper: 5 });
+    expect(readTracked(webFrame({ right: [4] }), 'floor')!.hands.right!.face).toEqual({ lower: true, upper: false });
+    expect(readTracked(webFrame({ left: [5] }), 'floor')!.hands.left!.face).toEqual({ lower: false, upper: true });
+    expect(readTracked(webFrame({ left: [4, 5] }), 'floor')!.hands.left!.face).toEqual({ lower: true, upper: true });
+    for (const other of [0, 1, 2, 3]) expect('face' in readTracked(webFrame({ right: [other], left: [other] }), 'floor')!.hands.right!, String(other)).toBe(false);
+  });
+
+  it('with no face button pressed a frame names none: it reads key for key as it did before they were read (SS-13, point 1)', () => {
+    const got = readTracked(webFrame({}), 'floor')!;
+    for (const side of ['left', 'right'] as const) expect(Object.keys(got.hands[side]!).sort()).toEqual(['closed01', 'kind', 'pose', 'stick']);
+  });
+});
+
+describe('the triggers do nothing else anywhere in the walk (SS-10, A2)', () => {
+  it('a tick is the same with both triggers pulled whole as with none: head, hands, grip, move and turn', () => {
+    const [a, b] = [new HeadsetDevice(whole()), new HeadsetDevice(whole())];
+    for (const d of [a, b]) d.enter();
+    for (let i = 0; i < 200; i += 1) {
+      const pulled = webFrame({ left: [0], right: [0] });
+      const none = webFrame({});
+      a.read(readTracked(pulled, 'floor')!);
+      a.pull(readTriggers(pulled));
+      b.read(readTracked(none, 'floor')!);
+      b.pull(readTriggers(none));
+      expect(a.take(STILL), String(i)).toEqual(b.take(STILL));
+    }
+    expect(a.bothTriggersDown()).toBe(true);
+    expect(b.bothTriggersDown()).toBe(false);
+    expect([a.presses(), a.turn, a.raisedM]).toEqual([b.presses(), b.turn, b.raisedM]);
+  });
+
+  it('what a frame tracks holds nothing of a trigger: a pulled trigger changes no key of it', () => {
+    expect(readTracked(webFrame({ left: [0], right: [0] }), 'floor')).toEqual(readTracked(webFrame({}), 'floor'));
+  });
+
+  it('the page asks of the triggers in one place alone, at the walk\'s end (read as text)', () => {
+    const src = ['src/capture/interface.ts', 'src/capture/headset.ts', 'src/capture/session-controls.ts', 'src/capture/ending.ts'].map(read).join('\n');
+    expect(src.match(/\.bothTriggersDown\(\)/g)?.length).toBe(1);
+    expect(read('src/capture/interface.ts')).toContain('held.after(true, headset.bothTriggersDown())');
+    // No other file of the page's sources reads a controller's button 0 as a trigger.
+    expect(src.match(/readTriggers\(/g)?.length).toBe(2);
+  });
+});
+
+describe('the main hand\'s lower face button, held, lowers the head (SS-10, A3)', () => {
+  it('goes down at engine.headsetLowerMps, a tick\'s share a tick, to engine.desktopLoweredHeadM and no lower; the hands go down with the head', () => {
+    expect(LOWER).toEqual({ mps: 0.7, toHeadM: 0.6 });
+    const d = readOver(1.7);
+    expect(d.lift).toEqual({ toM: 0, nowM: 0, rests: true });
+    const held = frame(1.7, { [MAIN_HAND_SIDE]: { lower: true } });
+    for (let i = 1; i <= 200; i += 1) {
+      const got = tick(d, held);
+      const lowered = Math.min(1.7 - LOWER.toHeadM, i * SHARE);
+      expect(got.head.p[1], String(i)).toBeCloseTo(1.7 - lowered, 9);
+      expect(got.hands.main.p[1], String(i)).toBeCloseTo(MAIN_AT.p[1] - lowered, 9);
+      expect(got.hands.other.p[1], String(i)).toBeCloseTo(OTHER_AT.p[1] - lowered, 9);
+      // Nothing but the height is moved.
+      expect([got.head.p[0], got.head.p[2], got.head.q]).toEqual([0.1, -0.05, [0, 0, 0, 1]]);
+      expect(d.raisedM).toBeCloseTo(0 - lowered, 9);
+    }
+    // 1.1 m at 0.7 m a second: down after 95 ticks, and it stands there.
+    expect(Math.ceil((1.7 - LOWER.toHeadM) / SHARE)).toBe(95);
+    expect(tick(d, held).head.p[1]).toBeCloseTo(LOWER.toHeadM, 9);
+  });
+
+  it('let go, it comes up at the same speed, and stands at the wearer\'s own height again, exactly', () => {
+    const d = readOver(1.7);
+    const held = frame(1.7, { [MAIN_HAND_SIDE]: { lower: true } });
+    for (let i = 0; i < 30; i += 1) tick(d, held);
+    const low = tick(d, held).head.p[1];
+    expect(low).toBeCloseTo(1.7 - 31 * SHARE, 9);
+    for (let i = 1; i <= 31; i += 1) expect(tick(d, frame(1.7)).head.p[1], String(i)).toBeCloseTo(low + i * SHARE, 9);
+    const up = tick(d, frame(1.7));
+    expect(up.head).toEqual(at(0.1, 1.7, -0.05));
+    expect(up.hands).toEqual({ main: MAIN_AT, other: OTHER_AT });
+    expect(d.raisedM).toBe(0);
+  });
+
+  it('follows the head the wearer moves while it is held: a head that he bends lower is laid no lower than the desktop\'s lowered head', () => {
+    const d = readOver(1.7);
+    for (let i = 0; i < 200; i += 1) tick(d, frame(1.7, { [MAIN_HAND_SIDE]: { lower: true } }));
+    // He bends to 1.2 m: the button holds 0.6 m of head over the floor, so the lowering goes back, a share a tick.
+    let got = tick(d, frame(1.2, { [MAIN_HAND_SIDE]: { lower: true } }));
+    for (let i = 0; i < 200; i += 1) got = tick(d, frame(1.2, { [MAIN_HAND_SIDE]: { lower: true } }));
+    expect(got.head.p[1]).toBeCloseTo(LOWER.toHeadM, 9);
+    // A head that is under that height already goes no lower by the button.
+    const low = readOver(1.7);
+    for (let i = 0; i < 50; i += 1) expect(tick(low, frame(0.5, { [MAIN_HAND_SIDE]: { lower: true } })).head.p[1]).toBe(0.5);
+  });
+
+  it('nothing changes while the button is not pressed: every tick is what the device gave before the button was read, key for key', () => {
+    // The same frames through a device with the lowering and one without it (as the device stood before SS-10).
+    const [withIt, without] = [new HeadsetDevice({ ...plain(), lower: LOWER }), new HeadsetDevice(plain())];
+    withIt.enter();
+    for (let i = 0; i < 300; i += 1) {
+      const t = frame(1.2 + (i % 50) * 0.01, i % 7 === 0 ? { [OTHER_HAND_SIDE]: { lower: true, upper: true }, [MAIN_HAND_SIDE]: { upper: true } } : {});
+      withIt.read(t);
+      without.read(t);
+      const got = withIt.take(STILL);
+      expect(got, String(i)).toEqual(without.take(STILL));
+      // The very poses that were tracked are handed on, not copies moved by nothing.
+      expect(got.head).toBe(t.head);
+      expect(withIt.raisedM).toBe(0);
+    }
+  });
+
+  it('is the MAIN hand\'s button: the other hand\'s lower face button lowers nothing, and a bare hand lowers nothing', () => {
+    const d = readOver(1.7);
+    for (let i = 0; i < 60; i += 1) expect(tick(d, frame(1.7, { [OTHER_HAND_SIDE]: { lower: true } })).head.p[1]).toBe(1.7);
+    const bare: Tracked = { head: at(0, 1.7, 0), hands: { [MAIN_HAND_SIDE]: { pose: MAIN_AT, kind: 'hand', closed01: 1, stick: null } } as Partial<Record<Side, TrackedHand>> };
+    for (let i = 0; i < 60; i += 1) expect(tick(d, bare).head.p[1]).toBe(1.7);
+  });
+
+  it('the device\'s own head, by which a line of words is laid, does not go down with the button: the lowering lasts only while it is held', () => {
+    const d = readOver(1.7);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.7, { [MAIN_HAND_SIDE]: { lower: true } }));
+    expect(d.head()!.p[1]).toBe(1.7);
+    expect(d.hands()!.main!.p[1]).toBeCloseTo(MAIN_AT.p[1] - 60 * SHARE, 9);
+  });
+});
+
+describe('the upper face buttons, pressed once (SS-10, A4 and A5)', () => {
+  it('the main hand\'s changes the turn at each press, to the other way, and a button held down is one press', () => {
+    const d = new HeadsetDevice(whole('snap'));
+    d.enter();
+    d.read(frame(1.7));
+    expect(d.turn).toBe('snap');
+    for (let i = 0; i < 20; i += 1) d.read(frame(1.7, { [MAIN_HAND_SIDE]: { upper: true } }));
+    expect(d.turn).toBe('smooth');
+    expect(d.presses()).toEqual({ rest: 0, turn: 1 });
+    d.read(frame(1.7));
+    d.read(frame(1.7, { [MAIN_HAND_SIDE]: { upper: true } }));
+    expect(d.turn).toBe('snap');
+    expect(d.presses()).toEqual({ rest: 0, turn: 1 });
+    expect(d.presses()).toEqual({ rest: 0, turn: 0 });
+    expect(TURNS).toEqual(['snap', 'smooth']);
+  });
+
+  it('after the change the stick turns by the new way from the next tick', () => {
+    const d = new HeadsetDevice(whole('snap'));
+    d.enter();
+    const pushed = (face?: Partial<FaceButtons>): Tracked => ({ head: at(0, 1.7, 0), hands: { [MAIN_HAND_SIDE]: controller(MAIN_AT, face, [1, 0]) } as Partial<Record<Side, TrackedHand>> });
+    expect(tick(d, pushed()).turnDeg).toBe(0 - config.walk.turn.snapDegrees);
+    expect(tick(d, pushed({ upper: true })).turnDeg).toBeCloseTo(0 - config.walk.turn.smoothDegreesPerSecond / HZ, 12);
+  });
+
+  it('the other hand\'s is counted as a press of the rest and changes nothing in the device: no tick, no turn', () => {
+    const d = new HeadsetDevice(whole('snap'));
+    d.enter();
+    d.read(frame(1.7));
+    const before = d.take(STILL);
+    d.read(frame(1.7, { [OTHER_HAND_SIDE]: { upper: true } }));
+    d.read(frame(1.7, { [OTHER_HAND_SIDE]: { upper: true } }));
+    expect(d.take(STILL)).toEqual(before);
+    expect(d.turn).toBe('snap');
+    d.read(frame(1.7));
+    d.read(frame(1.7, { [OTHER_HAND_SIDE]: { upper: true } }));
+    expect(d.presses()).toEqual({ rest: 2, turn: 0 });
+  });
+
+  it('the presses are read at a frame, not at a tick: a walk that rests, and makes no tick, still hears the button', () => {
+    const d = new HeadsetDevice(whole());
+    d.enter();
+    d.read(frame(1.7));
+    d.read(frame(1.7, { [OTHER_HAND_SIDE]: { upper: true } }));
+    expect(d.presses().rest).toBe(1);
+    d.read(frame(1.7));
+    d.read(frame(1.7, { [OTHER_HAND_SIDE]: { upper: true } }));
+    expect(d.presses().rest).toBe(1);
+  });
+
+  it('a button that is down at the first frame of a session presses nothing until it was let go', () => {
+    const d = new HeadsetDevice(whole('snap'));
+    d.enter();
+    for (let i = 0; i < 5; i += 1) d.read(frame(1.7, { left: { upper: true }, right: { upper: true } }));
+    expect([d.presses(), d.turn]).toEqual([{ rest: 0, turn: 0 }, 'snap']);
+    d.read(frame(1.7));
+    d.read(frame(1.7, { left: { upper: true }, right: { upper: true } }));
+    expect([d.presses(), d.turn]).toEqual([{ rest: 1, turn: 1 }, 'smooth']);
+  });
+
+  it('a bare hand presses nothing', () => {
+    const d = new HeadsetDevice(whole('snap'));
+    d.enter();
+    const bare = (closed01: number): Tracked => ({ head: at(0, 1.7, 0), hands: { left: { pose: OTHER_AT, kind: 'hand', closed01, stick: null }, right: { pose: MAIN_AT, kind: 'hand', closed01, stick: null } } });
+    for (let i = 0; i < 20; i += 1) d.read(bare(i % 2));
+    expect([d.presses(), d.turn]).toEqual([{ rest: 0, turn: 0 }, 'snap']);
+  });
+});
+
+describe('the rest, by the rule of the page\'s own key (src/capture/pause.ts)', () => {
+  const live = { live: true, underTake: false, hasRun: true, held: false, ended: false };
+
+  it('a press holds the visitor\'s own walk and the next lets it go; never under a take, never outside live, never before a walk stands', () => {
+    expect(restPressed(live)).toBe(true);
+    expect(restPressed({ ...live, held: true })).toBe(true);
+    expect(restPressed({ ...live, live: false })).toBe(false);
+    expect(restPressed({ ...live, underTake: true })).toBe(false);
+    expect(restPressed({ ...live, hasRun: false })).toBe(false);
+  });
+
+  it('at the walk\'s end it holds nothing, as the key holds nothing there; a walk that is held is let go even so', () => {
+    expect(restPressed({ ...live, ended: true })).toBe(false);
+    expect(restPressed({ ...live, ended: true, held: true })).toBe(true);
+  });
+
+  it('holds by the page\'s own Pause and its own key: the clock stops following at the press and follows again at the next, from its tick', () => {
+    const calls: string[] = [];
+    const clock = { step: (n: number) => (calls.push(`step ${n}`), 0), resume: () => void calls.push('resume') };
+    const pause = new Pause();
+    expect(pause.press(PAUSE_KEY, clock)).toBe(PAUSED_WORDS);
+    expect(pause.held).toBe(true);
+    expect(pause.press(PAUSE_KEY, clock)).toBeNull();
+    expect(pause.held).toBe(false);
+    expect(calls).toEqual(['step 0', 'resume']);
+    const page = read('src/capture/interface.ts');
+    // One Pause for the key and for the button; the button presses the key's own code.
+    expect(page.match(/new Pause\(\)/g)?.length).toBe(1);
+    expect(page).toContain('if (pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);');
+    // The key itself still does nothing in a session.
+    expect(page).toContain('if (e.repeat || handed.loaded || run === null || session !== null) return;');
+  });
+});
+
+describe('the words of a session\'s buttons (src/capture/ending.ts; SS-12, points 7 and 8)', () => {
+  it('the rest\'s line is the first sentence of the page\'s own words as it stands, and one sentence that names the control which ends the rest', () => {
+    expect(SESSION_RESTING_FIRST).toBe('The walk is held still.');
+    expect(PAUSED_WORDS.startsWith(`${SESSION_RESTING_FIRST} `)).toBe(true);
+    expect(sessionRestingWords('left')).toBe('The walk is held still. Press the upper button on the left controller to go on.');
+    expect(sessionRestingWords('right')).toBe('The walk is held still. Press the upper button on the right controller to go on.');
+    // Two sentences, and the control is the OTHER hand's: for the main hand of the constant, the other side.
+    expect(sessionRestingWords(OTHER_HAND_SIDE).split('. ').length).toBe(2);
+    expect(sessionRestingWords(sidesFor(MAIN_HAND_SIDE).other)).toContain(`the ${OTHER_HAND_SIDE} controller`);
+  });
+
+  it('it names no key of a keyboard, and the page\'s own words stand as they stood', () => {
+    for (const side of ['left', 'right'] as const) {
+      const words = sessionRestingWords(side);
+      expect(words).not.toMatch(/\bP\b|\bkey\b|Enter|Space|Shift|Esc/);
+      expect(words).not.toContain(PAUSED_WORDS.slice(SESSION_RESTING_FIRST.length).trim());
+    }
+    expect(PAUSED_WORDS).toBe('The walk is held still. Press P to go on.');
+  });
+
+  it('the turn\'s line says \'Smooth turning\', the start panel\'s own words, when the turn becomes smooth, and \'Snap turning\' when it becomes the snap', () => {
+    expect(SMOOTH_TURNING_WORDS).toBe('Smooth turning');
+    expect(sessionTurnWords(true)).toBe(SMOOTH_TURNING_WORDS);
+    expect(SESSION_SNAP_TURNING_WORDS).toBe('Snap turning');
+    expect(sessionTurnWords(false)).toBe('Snap turning');
+    // The new words are the session's: src/copy.ts does not hold them.
+    expect(read('src/copy.ts')).not.toContain('Snap turning');
+  });
+
+  it('the turn\'s line stands for engine.headsetTurnLineSeconds of the walk\'s ticks, and a new change starts the count again', () => {
+    const ticks = ticksOfSeconds(config.engine.headsetTurnLineSeconds, HZ);
+    expect(ticks).toBe(120);
+    const line = new TurnLine(ticks);
+    expect(line.shown).toBeNull();
+    line.changed(true);
+    for (let i = 0; i < ticks - 1; i += 1) {
+      line.after();
+      expect(line.shown, String(i)).toBe('Smooth turning');
+    }
+    line.changed(false);
+    for (let i = 0; i < ticks - 1; i += 1) {
+      line.after();
+      expect(line.shown, String(i)).toBe('Snap turning');
+    }
+    line.after();
+    expect(line.shown).toBeNull();
+    line.after();
+    expect(line.shown).toBeNull();
+    line.changed(true);
+    line.clear();
+    expect(line.shown).toBeNull();
+    expect(() => new TurnLine(0)).toThrow(/headsetTurnLineSeconds/);
+  });
+
+  it('each is one more line of words in the world, with an id of its own, of the unit the walker stands in', () => {
+    expect(sessionSaysOf('rest', 'words', 'walk.start', [1, 2, 3], 0.05)).toEqual({ is: 'words', id: 'rest', unit: 'walk', text: 'words', at: [1, 2, 3], letterHeightM: 0.05, why: SESSION_SAYS.rest.why });
+    expect(sessionSaysOf('turn', 'Snap turning', 'walk', [1, 2, 3], 0.05)!.id).toBe('turn');
+    for (const none of [sessionSaysOf('rest', null, 'walk', [1, 2, 3], 0.05), sessionSaysOf('rest', '', 'walk', [1, 2, 3], 0.05), sessionSaysOf('rest', 'w', null, [1, 2, 3], 0.05), sessionSaysOf('rest', 'w', 'walk', null, 0.05)]) expect(none).toBeNull();
+  });
+});
+
+describe('the side of the main hand, read once when the session is entered (SS-10, A6)', () => {
+  const pushes = (side: Side): { walk: TrackedHand; turnAndLower: TrackedHand } => ({
+    walk: controller(at(side === 'right' ? -0.25 : 0.25, 1.05, -0.35), undefined, [0, -1], 1),
+    turnAndLower: controller(at(side === 'right' ? 0.25 : -0.25, 1.1, -0.4), { lower: true }, [1, 0], 0),
+  });
+
+  it('until a control gives it, it is the constant\'s', () => {
+    expect(new HeadsetDevice(whole()).mainSide).toBe(MAIN_HAND_SIDE);
+    const d = new HeadsetDevice(whole());
+    d.enter();
+    expect(d.mainSide).toBe(MAIN_HAND_SIDE);
+    expect(sidesFor('right')).toEqual({ main: 'right', other: 'left' });
+    expect(sidesFor('left')).toEqual({ main: 'left', other: 'right' });
+    expect(read('src/capture/interface.ts')).toContain('const mainSideAsked = (): Side => MAIN_HAND_SIDE;');
+  });
+
+  for (const side of ['right', 'left'] as const) {
+    const other: Side = side === 'right' ? 'left' : 'right';
+    it(`with the main hand on the ${side} the whole map lies so: the ${side} stick turns, its lower button lowers, its upper changes the turn; the ${other} stick walks and its upper button rests`, () => {
+      const d = new HeadsetDevice(whole('smooth'));
+      d.enter(side);
+      expect(d.mainSide).toBe(side);
+      for (let i = 0; i < LIFT_TICKS; i += 1) tick(d, frame(1.7, {}, side));
+      const p = pushes(side);
+      d.read({ head: at(0, 1.7, 0), hands: { [side]: p.turnAndLower, [other]: p.walk } as Partial<Record<Side, TrackedHand>> });
+      const got = d.take(STILL);
+      // The main hand's stick turns and its lower button lowers; the other's stick walks; each hand's squeeze is its own.
+      expect(got.turnDeg).toBeCloseTo(0 - config.walk.turn.smoothDegreesPerSecond / HZ, 12);
+      expect(got.move).toEqual({ forward: 1, right: 0, run: false });
+      expect(got.grip).toEqual({ main: false, other: true });
+      expect(got.head.p[1]).toBeCloseTo(1.7 - SHARE, 9);
+      expect(got.hands.main.p).toEqual([p.turnAndLower.pose.p[0], expect.closeTo(1.1 - SHARE, 9), -0.4]);
+      expect(got.hands.other.p).toEqual([p.walk.pose.p[0], expect.closeTo(1.05 - SHARE, 9), -0.35]);
+      expect(Object.keys(d.hands()!).sort()).toEqual(['main', 'other']);
+      expect(d.hands()!.main!.p[0]).toBe(p.turnAndLower.pose.p[0]);
+      // The upper buttons: the main side's changes the turn, the other side's rests.
+      d.read(frame(1.7, { [side]: { upper: true } }, side));
+      expect([d.turn, d.presses()]).toEqual(['snap', { rest: 0, turn: 1 }]);
+      d.read(frame(1.7, {}, side));
+      d.read(frame(1.7, { [other]: { upper: true } }, side));
+      expect([d.turn, d.presses()]).toEqual(['snap', { rest: 1, turn: 0 }]);
+    });
+  }
+
+  it('the same frames give swapped ticks for the two sides: what one side\'s device does by a controller, the other side\'s does by the other controller', () => {
+    const [r, l] = [new HeadsetDevice(whole('smooth')), new HeadsetDevice(whole('smooth'))];
+    r.enter('right');
+    l.enter('left');
+    const t: Tracked = { head: at(0, 1.7, 0), hands: { right: controller(at(0.25, 1.1, -0.4), undefined, [1, 0], 1), left: controller(at(-0.25, 1.05, -0.35), undefined, [0, -1], 0) } };
+    const [gr, gl] = [tick(r, t), tick(l, t)];
+    expect(gr.hands.main).toEqual(gl.hands.other);
+    expect(gr.hands.other).toEqual(gl.hands.main);
+    expect([gr.grip.main, gr.grip.other]).toEqual([gl.grip.other, gl.grip.main]);
+    // Right-handed: the right stick turns, the left walks forward. Left-handed: the left stick (pushed away) turns nothing, the right (pushed right) walks to the right.
+    expect([gr.move, gr.turnDeg]).toEqual([{ forward: 1, right: 0, run: false }, expect.closeTo(0 - config.walk.turn.smoothDegreesPerSecond / HZ, 12)]);
+    expect([gl.move, gl.turnDeg]).toEqual([{ forward: 0, right: 1, run: false }, 0]);
+  });
+
+  it('the side holds for the whole session and is read anew at the next entry, where what a button held before is gone', () => {
+    const d = new HeadsetDevice(whole('snap'));
+    d.enter('left');
+    for (let i = 0; i < LIFT_TICKS + 40; i += 1) tick(d, frame(1.2, { left: { lower: true } }, 'left'));
+    expect(d.mainSide).toBe('left');
+    expect(d.raisedM).not.toBe(0);
+    expect(d.lift.toM).toBeGreaterThan(0);
+    d.read(frame(1.2, { right: { upper: true } }, 'left'));
+    d.enter('right');
+    expect([d.mainSide, d.raisedM, d.lift, d.presses()]).toEqual(['right', 0, { toM: null, nowM: 0, rests: false }, { rest: 0, turn: 0 }]);
+  });
+});
+
+describe('the lift of a wearer whose head stands low (SS-10, point 8, a trial)', () => {
+  it('the keys: read over 2 seconds of the walk\'s ticks, a margin of 0.15 m under walk.eyeHeightM', () => {
+    expect([LIFT.seconds, LIFT.marginM, EYES, LIFT_TICKS]).toEqual([2, 0.15, 1.65, 120]);
+    expect(liftFor(1.2, EYES, LIFT.marginM)).toBeCloseTo(0.45, 12);
+    // The margin: lower by 0.15 m or less, no lift; by more, the lift to the walk's eyes.
+    expect(liftFor(1.5, EYES, LIFT.marginM)).toBe(0);
+    expect(liftFor(1.51, EYES, LIFT.marginM)).toBe(0);
+    expect(liftFor(1.49, EYES, LIFT.marginM)).toBeCloseTo(0.16, 12);
+    expect(liftFor(1.65, EYES, LIFT.marginM)).toBe(0);
+    expect(liftFor(1.8, EYES, LIFT.marginM)).toBe(0);
+    expect(liftFor(Number.NEGATIVE_INFINITY, EYES, LIFT.marginM)).toBe(0);
+  });
+
+  it('a first head of 1.20 m is lifted by 0.45 m: through the read nothing is lifted, then the lift comes a tick\'s share a tick, and the walk reads his eyes at 1.65 m after', () => {
+    const d = new HeadsetDevice(whole());
+    d.enter();
+    for (let i = 1; i <= LIFT_TICKS; i += 1) {
+      expect(tick(d, frame(1.2)).head.p[1], String(i)).toBe(1.2);
+      expect(d.lift.toM, String(i)).toEqual(i < LIFT_TICKS ? null : expect.closeTo(0.45, 12));
+    }
+    expect(d.lift).toEqual({ toM: expect.closeTo(0.45, 12), nowM: 0, rests: false });
+    const coming = Math.ceil(0.45 / SHARE);
+    expect(coming).toBe(39);
+    for (let i = 1; i <= coming; i += 1) {
+      const got = tick(d, frame(1.2));
+      const lifted = Math.min(0.45, i * SHARE);
+      expect(got.head.p[1], String(i)).toBeCloseTo(1.2 + lifted, 9);
+      expect(got.hands.main.p[1], String(i)).toBeCloseTo(MAIN_AT.p[1] + lifted, 9);
+      expect(got.hands.other.p[1], String(i)).toBeCloseTo(OTHER_AT.p[1] + lifted, 9);
+      expect(d.lift.rests, String(i)).toBe(i === coming);
+    }
+    for (let i = 0; i < 300; i += 1) expect(tick(d, frame(1.2)).head.p[1]).toBeCloseTo(EYES, 12);
+    expect(d.raisedM).toBeCloseTo(0.45, 12);
+    expect(d.head()!.p[1]).toBeCloseTo(EYES, 12);
+    // He bends after: the walk reads the bend, under the lifted height.
+    expect(tick(d, frame(1.0)).head.p[1]).toBeCloseTo(1.45, 12);
+  });
+
+  it('a head that starts bent at 1.30 m and stands to 1.65 m within the 2 seconds gets no lift: the GREATEST height is what counts', () => {
+    const d = new HeadsetDevice(whole());
+    d.enter();
+    // Bent for the first second, standing up through half a second, standing for the rest.
+    for (let i = 0; i < LIFT_TICKS; i += 1) tick(d, frame(i < 60 ? 1.3 : i < 90 ? 1.3 + ((i - 59) / 30) * 0.35 : 1.65));
+    expect(d.lift).toEqual({ toM: 0, nowM: 0, rests: true });
+    for (let i = 0; i < 200; i += 1) expect(tick(d, frame(1.65)).head).toEqual(at(0.1, 1.65, -0.05));
+    // And one that stands only at the last tick of the read: still no lift.
+    const late = new HeadsetDevice(whole());
+    late.enter();
+    for (let i = 0; i < LIFT_TICKS; i += 1) tick(late, frame(i < LIFT_TICKS - 1 ? 1.3 : 1.65));
+    expect(late.lift.toM).toBe(0);
+    // One that stands a tick after the read is lifted by what the read found.
+    const after = new HeadsetDevice(whole());
+    after.enter();
+    for (let i = 0; i < LIFT_TICKS + 1; i += 1) tick(after, frame(i < LIFT_TICKS ? 1.3 : 1.65));
+    expect(after.lift.toM).toBeCloseTo(0.35, 12);
+  });
+
+  it('a head of 1.80 m, of 1.65 m and of 1.50 m gets none, and every tick is the wearer\'s own, key for key', () => {
+    for (const headM of [1.8, 1.65, 1.5]) {
+      const [d, without] = [new HeadsetDevice(whole()), new HeadsetDevice(plain())];
+      d.enter();
+      for (let i = 0; i < LIFT_TICKS + 100; i += 1) {
+        const t = frame(headM);
+        d.read(t);
+        without.read(t);
+        expect(d.take(STILL), `${headM} ${i}`).toEqual(without.take(STILL));
+      }
+      expect(d.lift, String(headM)).toEqual({ toM: 0, nowM: 0, rests: true });
+      expect(d.raisedM).toBe(0);
+    }
+  });
+
+  it('the keys of the way back down: a higher head held through 1 second of the walk\'s ticks', () => {
+    expect([LIFT.backSeconds, BACK_TICKS]).toEqual([1, 60]);
+  });
+
+  it('a start-again puts the lift into the start\'s own state, at once, and the read begins anew: a wearer low before it and tall after it is not lifted, and one low after it is lifted again after its 2 seconds (SS-19, point 2 (a))', () => {
+    const d = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.2));
+    expect(d.lift).toEqual({ toM: expect.closeTo(0.45, 12), nowM: expect.closeTo(0.45, 12), rests: true });
+    expect(d.raisedM).toBeCloseTo(0.45, 12);
+    // The walk is made anew: no lift, at once and not at the lift's speed, and nothing read.
+    d.again();
+    expect(d.lift).toEqual({ toM: null, nowM: 0, rests: false });
+    expect(d.raisedM).toBe(0);
+    expect(d.head()!.p[1], 'the head a line of words is laid by: his own').toBe(1.2);
+    // He stands tall in the new walk: his head is his own at every tick, through the read and after it.
+    for (let i = 1; i <= LIFT_TICKS + 200; i += 1) {
+      expect(tick(d, frame(1.8)).head.p[1], String(i)).toBe(1.8);
+      expect(d.lift, String(i)).toEqual(i < LIFT_TICKS ? { toM: null, nowM: 0, rests: false } : { toM: 0, nowM: 0, rests: true });
+    }
+    // Once more, and the new read finds him low: lifted again after its 2 seconds, a tick's share a tick, in the open.
+    d.again();
+    for (let i = 1; i <= LIFT_TICKS; i += 1) expect(tick(d, frame(1.2)).head.p[1], String(i)).toBe(1.2);
+    expect(d.lift).toEqual({ toM: expect.closeTo(0.45, 12), nowM: 0, rests: false });
+    expect(tick(d, frame(1.2)).head.p[1]).toBeCloseTo(1.2 + SHARE, 12);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.2));
+    expect(d.lift).toEqual({ toM: expect.closeTo(0.45, 12), nowM: expect.closeTo(0.45, 12), rests: true });
+    // The side of the main hand, the turn and the session stay as they are: a start-again is no new session.
+    expect(d.mainSide).toBe(MAIN_HAND_SIDE);
+    // Read as text: the page tells the device at the one place a walk is made anew, and enters a session nowhere else.
+    expect(read('src/capture/headset.ts').match(/device\.enter\(/g)?.length).toBe(1);
+    expect(read('src/capture/interface.ts')).not.toMatch(/headset!?\.enter\(/);
+    expect(read('src/capture/interface.ts').match(/headset\.again\(\)/g)?.length).toBe(1);
+    expect(read('src/capture/interface.ts')).toMatch(/run = new WorldRun\(seam!, withSeed, withPreset, config\.clock\.tickHz\);\n    grey!\.seed = withSeed;\n    walkMadeAnew\(\);/);
+    expect(read('src/capture/interface.ts').match(/new WorldRun\(/g)?.length, 'a walk is made at one place of the page').toBe(1);
+  });
+
+  it('a start-again keeps what the button lowered the head by, but lays no head under the height the button lowers it to', () => {
+    const d = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.2));
+    // Lowered from the lifted height, 1.65 m, as far as it goes: to the desktop's lowered head.
+    let got = STILL;
+    for (let i = 0; i < 200; i += 1) got = tick(d, frame(1.2, { [MAIN_HAND_SIDE]: { lower: true } }));
+    expect(got.head.p[1]).toBeCloseTo(LOWER.toHeadM, 9);
+    d.again();
+    got = tick(d, frame(1.2, { [MAIN_HAND_SIDE]: { lower: true } }));
+    expect(got.head.p[1], 'no lift now: his own 1.20 m is lowered to the same height and no lower').toBeCloseTo(LOWER.toHeadM, 9);
+    expect(d.raisedM).toBeCloseTo(LOWER.toHeadM - 1.2, 9);
+  });
+
+  it('within one walk the lift has a way back down: a wearer read low who then stands is not left above the height the lift first gave him, and the lift does not rise again when he sits (SS-19, point 2 (b))', () => {
+    const d = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.2));
+    expect(tick(d, frame(1.2)).head.p[1], 'the height the lift first gave him').toBeCloseTo(EYES, 12);
+    // He stands: 1.45 m of his own. Through one tick short of the second the lift is whole, and the walk has his eyes above.
+    for (let i = 1; i < BACK_TICKS; i += 1) {
+      expect(tick(d, frame(1.45)).head.p[1], String(i)).toBeCloseTo(1.9, 12);
+      expect(d.lift, String(i)).toEqual({ toM: expect.closeTo(0.45, 12), nowM: expect.closeTo(0.45, 12), rests: true });
+    }
+    // The tick that makes the second: the lift's size becomes what keeps that head at walk.eyeHeightM, 0.20 m; it has not moved yet.
+    expect(tick(d, frame(1.45)).head.p[1]).toBeCloseTo(1.9, 12);
+    expect(d.lift).toEqual({ toM: expect.closeTo(0.2, 12), nowM: expect.closeTo(0.45, 12), rests: false });
+    // Down at the speed it came by, a tick's share a tick, to that size, and there it rests: his eyes at walk.eyeHeightM.
+    const going = Math.ceil((0.45 - 0.2) / SHARE - 1e-9);
+    expect(going).toBe(22);
+    for (let i = 1; i <= going; i += 1) {
+      const got = tick(d, frame(1.45));
+      const lifted = Math.max(0.2, 0.45 - i * SHARE);
+      expect(got.head.p[1], String(i)).toBeCloseTo(1.45 + lifted, 9);
+      expect(got.hands.main.p[1], 'the hands go with the head').toBeCloseTo(MAIN_AT.p[1] + lifted, 9);
+      expect(d.lift.rests, String(i)).toBe(i === going);
+    }
+    for (let i = 0; i < 300; i += 1) expect(tick(d, frame(1.45)).head.p[1]).toBeCloseTo(EYES, 12);
+    // He sits again, for five seconds: the lift does not rise; his eyes are his own head and what is left of the lift.
+    for (let i = 0; i < 300; i += 1) {
+      expect(tick(d, frame(1.2)).head.p[1], String(i)).toBeCloseTo(1.4, 12);
+      expect(d.lift, String(i)).toEqual({ toM: expect.closeTo(0.2, 12), nowM: expect.closeTo(0.2, 12), rests: true });
+    }
+    // He stands taller than the walk's eyes for a second: the lift goes down to none, and his eyes are his own from then on.
+    for (let i = 0; i < BACK_TICKS; i += 1) tick(d, frame(1.8));
+    expect(d.lift.toM).toBe(0);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.8));
+    expect(d.lift).toEqual({ toM: 0, nowM: 0, rests: true });
+    expect(tick(d, frame(1.8)).head.p[1]).toBe(1.8);
+    // And it never comes again in this walk, however low he sits and for however long.
+    for (let i = 0; i < 600; i += 1) expect(tick(d, frame(1.0)).head.p[1], String(i)).toBe(1.0);
+    expect(d.lift).toEqual({ toM: 0, nowM: 0, rests: true });
+    expect(d.raisedM).toBe(0);
+  });
+
+  it('the way back down counts a second without a break and sizes the lift for the LOWEST head of it; a head at the height it was read at, or under it, counts nothing', () => {
+    // A dip back under within the second starts the count anew.
+    const dips = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(dips, frame(1.2));
+    for (let i = 0; i < BACK_TICKS - 1; i += 1) tick(dips, frame(1.45));
+    tick(dips, frame(1.2));
+    for (let i = 0; i < BACK_TICKS - 1; i += 1) tick(dips, frame(1.45));
+    expect(dips.lift, 'twice one tick short, a dip between').toEqual({ toM: expect.closeTo(0.45, 12), nowM: expect.closeTo(0.45, 12), rests: true });
+    tick(dips, frame(1.45));
+    expect(dips.lift.toM, 'the tick that makes the second').toBeCloseTo(0.2, 12);
+    // The lowest head of the second is what the size is made for: he sways between 1.40 m and 1.50 m.
+    const sways = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(sways, frame(1.2));
+    for (let i = 0; i < BACK_TICKS; i += 1) tick(sways, frame(i % 2 === 0 ? 1.5 : 1.4));
+    expect(sways.lift.toM).toBeCloseTo(0.25, 12);
+    // He sways on: a head at the lowest of that second counts nothing, so the size stands; the lift comes down to it and rests.
+    for (let i = 0; i < 60; i += 1) tick(sways, frame(i % 2 === 0 ? 1.5 : 1.4));
+    expect(sways.lift).toEqual({ toM: expect.closeTo(0.25, 12), nowM: expect.closeTo(0.25, 12), rests: true });
+    expect(tick(sways, frame(1.4)).head.p[1], 'the lowest head of the second stands at walk.eyeHeightM').toBeCloseTo(EYES, 12);
+    // A head at the height it was read at, or bent under it, for a minute: nothing is counted, the lift is whole.
+    const still = readOver(1.2);
+    for (let i = 0; i < 3600; i += 1) tick(still, frame(i % 3 === 0 ? 1.2 : 1.0));
+    expect(still.lift).toEqual({ toM: expect.closeTo(0.45, 12), nowM: expect.closeTo(0.45, 12), rests: true });
+    // What is not decided here, for a headset: a small shift upward held for a second wears the lift down by that much.
+    const shifts = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(shifts, frame(1.2));
+    for (let i = 0; i < BACK_TICKS; i += 1) tick(shifts, frame(1.22));
+    expect(shifts.lift.toM).toBeCloseTo(0.43, 12);
+    // A wearer nobody lifted has nothing to come down: every head is his own.
+    const tall = readOver(1.65);
+    for (let i = 0; i < 200; i += 1) expect(tick(tall, frame(1.9)).head.p[1]).toBe(1.9);
+    expect(tall.lift).toEqual({ toM: 0, nowM: 0, rests: true });
+  });
+
+  it('only a new session, or a walk made anew, reads again: while a walk runs no later head makes the lift larger', () => {
+    const d = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.2));
+    for (const headM of [0.8, 1.2, 1.0]) {
+      for (let i = 0; i < 200; i += 1) tick(d, frame(headM));
+      expect(d.lift.nowM, String(headM)).toBeCloseTo(0.45, 12);
+    }
+    d.enter();
+    expect(d.lift).toEqual({ toM: null, nowM: 0, rests: false });
+  });
+
+  it('the read counts the ticks the walk runs: frames that make no tick (a walk that rests) read nothing', () => {
+    const d = new HeadsetDevice(whole());
+    d.enter();
+    for (let i = 0; i < LIFT_TICKS - 1; i += 1) tick(d, frame(1.2));
+    for (let i = 0; i < 500; i += 1) d.read(frame(1.9));
+    expect(d.lift.toM).toBeNull();
+    tick(d, frame(1.2));
+    expect(d.lift.toM).toBeCloseTo(0.45, 12);
+  });
+
+  it('the button lowers a lifted head from the lifted height, down to the desktop\'s lowered head and no lower', () => {
+    const d = readOver(1.2);
+    for (let i = 0; i < 60; i += 1) tick(d, frame(1.2));
+    let got = tick(d, frame(1.2, { [MAIN_HAND_SIDE]: { lower: true } }));
+    expect(got.head.p[1]).toBeCloseTo(EYES - SHARE, 9);
+    for (let i = 0; i < 200; i += 1) got = tick(d, frame(1.2, { [MAIN_HAND_SIDE]: { lower: true } }));
+    expect(got.head.p[1]).toBeCloseTo(LOWER.toHeadM, 9);
+    expect(d.raisedM).toBeCloseTo(LOWER.toHeadM - 1.2, 9);
+    // The line's height reads the lifted head, the lowering not counted.
+    expect(d.head()!.p[1]).toBeCloseTo(EYES, 12);
+  });
+});
+
+describe('a head as a device has it, laid into the world on the walk\'s rig (src/core/ending-session.ts, poseOnRig)', () => {
+  it('on a still rig it is the pose itself; on a rig turned and moved, its place is onRig\'s and its turn the rig\'s and then its own', () => {
+    const head: Pose = { p: [0.1, 1.6, -0.2], q: [0, 0.3826834323650898, 0, 0.9238795325112867] };
+    const still = poseOnRig({ p: [0, 0, 0], yawDeg: 0 }, head);
+    expect(still.p).toEqual(head.p);
+    for (let i = 0; i < 4; i += 1) expect(still.q[i]).toBeCloseTo(head.q[i], 12);
+    const rig = { p: [3, 0.5, -7] as [number, number, number], yawDeg: 90 };
+    const on = poseOnRig(rig, head);
+    expect(on.p).toEqual(onRig(rig, head.p));
+    // 45 degrees of its own on a rig turned 90: 135 about the upright.
+    const half = (135 * Math.PI) / 360;
+    expect(on.q[1]).toBeCloseTo(Math.sin(half), 12);
+    expect(on.q[3]).toBeCloseTo(Math.cos(half), 12);
+    expect(on.q[0]).toBeCloseTo(0, 12);
+    expect(on.q[2]).toBeCloseTo(0, 12);
+  });
+});
+
+describe('where the page reads the buttons (src/capture/interface.ts, read as text)', () => {
+  const page = read('src/capture/interface.ts');
+
+  it('hands the device the lowering and the lift from the config\'s keys', () => {
+    expect(page).toContain('lower: { mps: config.engine.headsetLowerMps, toHeadM: config.engine.desktopLoweredHeadM },');
+    expect(page).toContain('lift: { seconds: config.engine.headsetLiftSeconds, marginM: config.engine.headsetLiftMarginM, eyeHeightM: config.walk.eyeHeightM, mps: config.engine.headsetLowerMps, backSeconds: config.engine.headsetLiftBackSeconds },');
+  });
+
+  it('reads the presses at each frame of the session before its ticks, and lays a button\'s line after them, before the picture', () => {
+    const body = page.slice(page.indexOf('const sessionFrame = (elapsedSeconds: number): void => {'));
+    const order = ['buttonsOfFrame();', 'if (visitorMode) clock.follow(elapsedSeconds);', 'saysOfFrame();', 'showWorld();'].map((row) => body.indexOf(row));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it('stands a session\'s eyes on a rig moved by what the device raised: what the wearer sees is what the walk reads', () => {
+    expect(page).toContain('raisedOfSession = () => (session !== null && headset && headset.touched && !handed.loaded ? headset.raisedM : 0);');
+    expect(page).toContain('p: [taken.rig.p[0], taken.rig.p[1] + raisedM, taken.rig.p[2]]');
+  });
+
+  it('one line stands at a time: the end\'s, else a button\'s, else the line of the next owed act where the tick laid it before the head', () => {
+    expect(page).toContain('const said = ended ?? says ?? (hinted && sessionHintAt ? { ...hinted, at: sessionHintAt } : hinted);');
+  });
+
+  it('enters a session with the side of the main hand, and at its end lets a held walk go', () => {
+    expect(page).toContain('() => { session = null; sessionLeft(); }, mainSideAsked());');
+    expect(page).toContain('if (pause.held && pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);');
+  });
+});
