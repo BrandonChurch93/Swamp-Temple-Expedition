@@ -15,7 +15,7 @@
 //     that walks straight ahead from the same preset; a session is entered while the take plays.
 // Held, in both: the walk sets him back and lays the whole count of the flash into the state; at that tick and at
 // each count read while it falls, the session's frame names no pass of the sign (SESSION_PASS_FLASH), no eye is
-// the page's own dark whole, and no eye is the white of the flat page's flash; the flat page's cover is handed no
+// the session's own dark whole, and no eye is the white of the flat page's flash; the flat page's cover is handed no
 // strength either. Read from the page's state and from its own reading of the session's layer (headsetEyes),
 // never from a picture: this file draws its page small, takes no picture and opens none. The clock is stepped,
 // and the test hands the page's display frames out itself. A page whose graphics context the machine lost is

@@ -6,7 +6,7 @@
 // lays a cover of its own inside the session: one colour over every pixel of each eye, after the eyes are drawn,
 // mixed in at the strength, which is the opacity of the flat page's cover: what stands there keeps (1 - strength)
 // of itself. At strength 1 every pixel is the cover's colour; at 0 nothing is drawn at all.
-// The colour in a session is the page's own dark and not the flat page's white (the lead's ruling SS-12 of
+// The colour in a session is the session's own dark and not the flat page's white (the lead's ruling SS-12 of
 // Dec 14, 2026, point 10: a dip to the dark, never a brightening): mixed over a pixel, the dark can only lower it.
 // No number of its own: the colour and the strength are handed in (src/capture/flash.ts has both, the strength
 // from the walk's own count of danger.flashSeconds). The greatest strength the sign has in a session is one number

@@ -42,7 +42,7 @@ function colourOfRule(rule: RegExp, name: string): number[] {
 /** One part of a pixel under a cover of a strength: what stands there keeps (1 - strength), the cover's part comes in at strength. */
 const mixed = (part: number, cover: number, strength: number): number => (1 - strength) * part + strength * cover;
 
-describe("the colour of the set-back's sign in a session: a dip to the page's own dark", () => {
+describe("the colour of the set-back's sign in a session: a dip to the session's own dark", () => {
   it("is the session's own dark: no part of a pixel can be darker than it, so it is no brighter in any part than the page's ground, the colour the rule of html, body in index.html names; the same as the dark of a start-again", () => {
     expect(SESSION_FLASH_COLOUR).toHaveLength(3);
     const ground = colourOfRule(/html,\s*body\s*\{([^}]*)\}/, 'html, body');

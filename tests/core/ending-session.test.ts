@@ -14,7 +14,7 @@
 //     departs from them on a carried rig alone, which the builder's THIRD MAIL names to the lead); it is laid anew
 //     before the head once the head has been turned more than engine.headsetEndingAwayDegrees away from it through
 //     engine.headsetEndingAwaySeconds;
-//   - the dark of the start-again (3h): the page's own dark, whole at the start-again and gone after
+//   - the dark of the start-again (3h): the session's own dark, whole at the start-again and gone after
 //     engine.headsetAgainDarkSeconds, by even shares;
 //   - the lines of the page that run it (src/capture/interface.ts), read as text: that they are there, and that the
 //     flat page's key handler stands as it stood. That a page runs them is the emulator case's to show.

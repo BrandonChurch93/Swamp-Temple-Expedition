@@ -2,11 +2,12 @@
 // src/capture/flash.ts, FLASH_COLOUR and SESSION_FLASH_COLOUR). No page and nothing drawn here: the drawn session
 // is read in the headset emulator by tests/core/flash-session-emulator.test.mjs. What is held here:
 //   - the flat page's cover has the flat page's own colour, the colour the rule of `#flash` in index.html names
-//     (FLASH_COLOUR); a session's cover is not that colour but the page's own dark (SESSION_FLASH_COLOUR; the
+//     (FLASH_COLOUR); a session's cover is not that colour but the session's own dark (SESSION_FLASH_COLOUR; the
 //     lead's ruling SS-12 of Dec 14, 2026, point 10: "in a session the sign is a dip to the page's own dark, never
-//     white"), and that the dark is the colour the rule of `html, body` names is held by
+//     white"; the lead's rulings SS-35 of Dec 15, 2026, point 2, and SS-38, row 4: the dark is the session's
+//     own, the darkest there is, whatever ground the flat page keeps), and that it is that dark is held by
 //     tests/core/flash-dark.test.ts. The words of this header and the name of the first case were corrected to
-//     say so (the lead's SS-14 of Dec 14, 2026, point 2: words alone, no body of a case changed);
+//     say so (the lead's SS-14 of Dec 14, 2026, point 2, and SS-38: words alone, no body of a case changed);
 //   - the cover takes no strength of its own: within 0 to 1 it is the strength it is handed, bit for bit, and the
 //     strength it is handed is the walk's own count over the whole count of danger.flashSeconds;
 //   - the greatest strength of the sign in a session is one key of the config, engine.headsetFlashStrength01 (the
@@ -31,7 +32,7 @@ function ofHex(hex: string): number[] {
 }
 
 describe("the set-back's sign in a session: what the cover is handed", () => {
-  it("on the flat page has the flat page's own colour, the colour the rule of #flash in index.html names; a session's cover is the page's own dark instead, which tests/core/flash-dark.test.ts holds", () => {
+  it("on the flat page has the flat page's own colour, the colour the rule of #flash in index.html names; a session's cover is the session's own dark instead, which tests/core/flash-dark.test.ts holds", () => {
     const rule = /#flash\s*\{([^}]*)\}/.exec(read('index.html'));
     expect(rule, 'index.html has a rule of #flash').not.toBeNull();
     const colour = /background(?:-color)?\s*:\s*#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\s*[;}]/.exec(`${rule![1]};`);
