@@ -426,11 +426,18 @@ describe('a typed command that holds a word of rule (vi) starts no run', () => {
  * nor whether a later row writes the real one over it. The other ways to a browser in the two files (localLauncher
  * called by itself, openShowcase with a launcher handed in, and runLocal with its part `load`) are not read by this
  * case, and neither file is run by it.
+ * Four small ways the case does not catch, none of which stands in the two files today (the reader's PART 267 of
+ * Dec 15, 2026): a live call on a row that opens with a block of words; a call by a dotted or spaced word, or under
+ * a second name; a spread written behind a launch, which may write nothing over it; and the word launchBrowser with
+ * its colon one level down inside the vi.mock call. And of the count of openShowcase: a call inside quoted text that
+ * runs over several rows is still counted as a call.
  */
 describe('the test files that call the real opener hand in a browser of their own', () => {
   /**
    * Every call of `name` in the code rows of `text`: its row, and the text between its two brackets with the words
    * after two slashes left out (null where no end is found). Brackets inside quotes and inside such words do not count.
+   * `quoted` is true where the word stands inside quoted text that opened on its own row: a row of another file's
+   * text, written out between quotes, and no call.
    */
   function callsOf(text, name) {
     const calls = [];
@@ -447,7 +454,11 @@ describe('the test files that call the real opener hand in a browser of their ow
       }
       const given = depth === 0 ? kept : null;
       // A reading that ran on into a later call has not found where this one ends.
-      calls.push({ row: text.slice(0, found.index).split('\n').length, given: given !== null && given.includes(`${name}(`) ? null : given });
+      let within = null;
+      for (let at = rowStart; at < found.index; at += 1) {
+        if (within) { if (text[at] === '\\') at += 1; else if (text[at] === within) within = null; } else if (text[at] === '\'' || text[at] === '"' || text[at] === '`') within = text[at];
+      }
+      calls.push({ row: text.slice(0, found.index).split('\n').length, given: given !== null && given.includes(`${name}(`) ? null : given, quoted: within !== null });
     }
     return calls;
   }
@@ -482,6 +493,9 @@ describe('the test files that call the real opener hand in a browser of their ow
     }
     return { faults, throughTheDoor };
   }
+
+  /** The calls of `name` that are no quoted text. */
+  const liveCallsOf = (text, name) => callsOf(text, name).filter((call) => !call.quoted);
 
   /** What stands against a file that calls openShowcase: no stand-in put in the place of launchBrowser of tools/lib/browser.mjs for the whole file. */
   function standInFaults(text, file) {
@@ -524,7 +538,14 @@ describe('the test files that call the real opener hand in a browser of their ow
     expect(standInFaults([...mock.map((row) => `// ${row}`), call].join('\n'), 'a sample')).toEqual(noStandIn);
     const launcherFile = 'tests/tools/launcher.test.mjs';
     const launcherText = readFileSync(rootPath(...launcherFile.split('/')), 'utf8');
-    expect(callsOf(launcherText, 'openShowcase').length, `${launcherFile} no longer calls openShowcase by that word`).toBeGreaterThan(0);
+    // The count leaves quoted rows out (the lead's ruling of Dec 15, 2026, 9:25 PM MT): that file holds a row of the
+    // text of tools/lib/capture.mjs between quotes, with the word and its bracket, and such a row is no call.
+    const quotedRow = "      \"export async function openShowcase({ mode = 'capture', launcher = null } = {}) {\",";
+    expect(callsOf(quotedRow, 'openShowcase')).toHaveLength(1);
+    expect(liveCallsOf(quotedRow, 'openShowcase')).toEqual([]);
+    expect(liveCallsOf(['const rows = [`a row that calls openShowcase({})`];', "const more = 'it\\'s openShowcase({}) again';"].join('\n'), 'openShowcase')).toEqual([]);
+    expect(liveCallsOf([call, "const said = 'opened'; await openShowcase({ launcher });", quotedRow].join('\n'), 'openShowcase').map(({ row }) => row)).toEqual([1, 2]);
+    expect(liveCallsOf(launcherText, 'openShowcase').length, `${launcherFile} no longer calls openShowcase by that word`).toBeGreaterThan(0);
     expect(standInFaults(launcherText, launcherFile)).toEqual([]);
   });
 });
