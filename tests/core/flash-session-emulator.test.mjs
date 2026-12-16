@@ -10,6 +10,10 @@
 // ruling: the colour it expects of the eyes became the page's own dark, it asks no less than before, and it holds
 // besides that no colour brighter than a cover of that strength leaves stands in an eye, and that no eye is ever
 // the white of the flat page's flash.
+// Changed with the lead's ruling SS-35 of Dec 15, 2026, points 2 and 3: the eye of a session covered whole is no
+// surface of the page, and its dark is the session's own, whatever ground the flat page keeps. The colour this file
+// expects of the eyes is read from the line's constant (src/capture/flash.ts, SESSION_FLASH_COLOUR) where it was
+// read from the rule of `html, body` in index.html; it is typed nowhere here.
 // On the site as it is built, in mode live, with the emulator (iwer, a dev dependency) put into the page by the
 // browser's driver, as tests/core/hint-session-emulator.test.mjs does it: the page is opened at the log run's own
 // preset, a session is entered, and the stick of the other hand walks the walker straight ahead from the sill. On
@@ -22,7 +26,7 @@
 // Held of the session's picture:
 //   - before the set-back no eye is the cover's colour whole (the reading is not blind);
 //   - at the tick of the set-back, where the strength is 1, every pixel of every eye that has a size is the page's
-//     own dark (read from the rule of `html, body` in index.html): one colour, as many pixels as the eye has;
+//     own dark (read from the line's constant, SESSION_FLASH_COLOUR): one colour, as many pixels as the eye has;
 //   - while the walk counts down, at the strength the flat page's own sum gives for the state's count
 //     (flashStrength of src/capture/flash.ts: no new strength), every colour the reading names stands no further
 //     from the cover's colour than a cover of that strength leaves it: (1 - strength) of 255 in each of red, green
@@ -49,7 +53,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
-import { flashStrength } from '../../src/capture/flash.ts';
+import { SESSION_FLASH_COLOUR, flashStrength } from '../../src/capture/flash.ts';
 import { SESSION_PASS_FLASH } from '../../src/core/session-flash.ts';
 import { handHeld } from '../../src/capture/hand-rest.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
@@ -85,8 +89,8 @@ function colourOfRule(found, name) {
 }
 /** The colour of the flat page's cover, read from the rule of `#flash` in index.html: the white no eye of a session is ever. */
 const FLAT = colourOfRule(/#flash\s*\{([^}]*)\}/, '#flash');
-/** The colour of the session's cover: the page's own dark, read from the rule of `html, body` in index.html (the lead's ruling SS-12 of Dec 14, 2026, point 10). */
-const COVER = colourOfRule(/html,\s*body\s*\{([^}]*)\}/, 'html, body');
+/** The colour of the session's cover: the session's own dark, read from the line's constant and typed nowhere here (the lead's rulings SS-12 of Dec 14, 2026, point 10, and SS-35 of Dec 15, 2026, point 3). */
+const COVER = [...SESSION_FLASH_COLOUR];
 
 let server;
 let launched;

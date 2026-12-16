@@ -22,9 +22,10 @@ export function flashStrength(flashTicks: number, wholeTicks: number): number {
 export const FLASH_COLOUR: readonly [number, number, number] = [255, 255, 255];
 
 /**
- * The colour of the set-back's sign in a headset's session, red, green and blue of 255: the page's own dark, as the
- * rule of `html, body` in index.html has it (held to that rule by tests/core/flash-dark.test.ts). The lead's ruling
- * SS-12 of Dec 14, 2026, point 10: in a session the sign is a dip to the dark and never the flat page's white. The
+ * The colour of the set-back's sign in a headset's session, red, green and blue of 255: the session's own dark,
+ * the darkest there is, whatever ground the flat page keeps, since the eye of a session covered whole is no surface
+ * of the page (the lead's ruling SS-35 of Dec 15, 2026, point 2; held by tests/core/flash-dark.test.ts). The lead's
+ * ruling SS-12 of Dec 14, 2026, point 10: in a session the sign is a dip to the dark and never the flat page's white. The
  * cover is mixed over what stands in each eye by its strength, so with this colour every part of every pixel can
  * only fall or stay: a dimming and never a brightening. Where the walk lays a flash for a set-back
  * (`walker.flashTicks` at its whole count at that tick), the cover is whole at the frame that first shows the new

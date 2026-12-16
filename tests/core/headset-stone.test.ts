@@ -58,9 +58,9 @@ function moved(pose: Pose, by: readonly [number, number, number], turn: number):
   const len = Math.hypot(...q);
   return { p: [pose.p[0] + by[0], pose.p[1] + by[1], pose.p[2] + by[2]], q: [q[0] / len, q[1] / len, q[2] / len, q[3] / len] };
 }
-/** The stone as a picture draws it: its one stand-in of the list, by the stone's own id. */
+/** The stone as a picture draws it: its one built file of the list (the model src/hands/draw.ts lays for a loose stone), by the stone's own id. Read as a stand-in until the stone's body was made; the lead's ruling SS-35 of Dec 15, 2026, point 4. */
 function drawnStone(things: readonly DrawThing[], id: string): { pose: Pose } {
-  const found = things.filter((t) => t.is === 'standin' && t.part === STONE_PART && t.piece === id);
+  const found = things.filter((t) => t.is === 'model' && t.part === STONE_PART && t.piece === id);
   expect(found.length, `the stone ${id} is drawn once`).toBe(1);
   return found[0] as unknown as { pose: Pose };
 }

@@ -2,9 +2,13 @@
 // "in a session the sign is a dip to the page's own dark, never white ... The flat page's flash stays white."
 // No page and nothing drawn here: the drawn session is read in the headset emulator by
 // tests/core/flash-session-emulator.test.mjs and tests/core/flash-none-emulator.test.mjs. What is held here:
-//   - the session's colour (src/capture/flash.ts, SESSION_FLASH_COLOUR) is the page's own dark, the colour the rule
-//     of `html, body` in index.html names, the same the dark of a start-again has (src/capture/ending.ts), and it is
-//     not the flat page's colour, which stays the colour of the rule of `#flash`;
+//   - the session's colour (src/capture/flash.ts, SESSION_FLASH_COLOUR) is the session's own dark (the lead's
+//     ruling SS-35 of Dec 15, 2026, points 2 and 3: the eye of a session covered whole is no surface of the page,
+//     and its dark is the darkest there is, whatever ground the flat page keeps): no part of a pixel can be darker
+//     than it, so it is no brighter in any part than the page's ground, the colour the rule of `html, body` in
+//     index.html names; it is the same the dark of a start-again has (src/capture/ending.ts), and it is not the
+//     flat page's colour, which stays the colour of the rule of `#flash`. The case that held it to the rule of
+//     `html, body` was changed with that ruling;
 //   - a dimming and never a brightening, by sums: a cover is mixed over what stands there by its strength, so a
 //     part of a pixel keeps (1 - strength) of itself and takes strength of the cover's. With the dark, at every
 //     strength the walk's count gives and for every value a part of a pixel can hold, the mix is no brighter than
@@ -39,8 +43,14 @@ function colourOfRule(rule: RegExp, name: string): number[] {
 const mixed = (part: number, cover: number, strength: number): number => (1 - strength) * part + strength * cover;
 
 describe("the colour of the set-back's sign in a session: a dip to the page's own dark", () => {
-  it('is the colour the rule of html, body in index.html names, the same as the dark of a start-again', () => {
-    expect([...SESSION_FLASH_COLOUR]).toEqual(colourOfRule(/html,\s*body\s*\{([^}]*)\}/, 'html, body'));
+  it("is the session's own dark: no part of a pixel can be darker than it, so it is no brighter in any part than the page's ground, the colour the rule of html, body in index.html names; the same as the dark of a start-again", () => {
+    expect(SESSION_FLASH_COLOUR).toHaveLength(3);
+    const ground = colourOfRule(/html,\s*body\s*\{([^}]*)\}/, 'html, body');
+    for (const c of [0, 1, 2]) {
+      // Every value a part of a pixel can hold, as the sums below walk them: none is under the dark's.
+      for (let part = 0; part <= 255; part += 1) expect(SESSION_FLASH_COLOUR[c], `part ${c} of the dark, beside a part of ${part}`).toBeLessThanOrEqual(part);
+      expect(SESSION_FLASH_COLOUR[c], `part ${c} of the dark, beside the page's ground`).toBeLessThanOrEqual(ground[c]);
+    }
     expect([...SESSION_FLASH_COLOUR]).toEqual([...AGAIN_DARK_COLOUR]);
   });
 

@@ -20,6 +20,9 @@
 // never from a picture: this file draws its page small, takes no picture and opens none. The clock is stepped,
 // and the test hands the page's display frames out itself. A page whose graphics context the machine lost is
 // taken once more, and no third time (tests/hands/once-more.mjs).
+// The dark this file watches for is the colour the line lays (src/capture/flash.ts, SESSION_FLASH_COLOUR), read
+// from that constant where it was read from the rule of `html, body` in index.html: the lead's ruling SS-35 of
+// Dec 15, 2026, point 3. The eye of a session covered whole is no surface of the page.
 // NOT held here: a film frame or a still itself (they are made with no session); a real headset (UNKNOWN).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -28,6 +31,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
+import { SESSION_FLASH_COLOUR } from '../../src/capture/flash.ts';
 import { handHeld } from '../../src/capture/hand-rest.ts';
 import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
 import { SESSION_PASS_FLASH } from '../../src/core/session-flash.ts';
@@ -74,9 +78,9 @@ function colourOfRule(found, name) {
   const digits = hex[1].length === 3 ? [...hex[1]].map((d) => d + d) : [hex[1].slice(0, 2), hex[1].slice(2, 4), hex[1].slice(4, 6)];
   return digits.map((d) => Number.parseInt(d, 16));
 }
-/** The white of the flat page's flash, and the page's own dark a session's sign has. */
+/** The white of the flat page's flash, read from its rule; and the dark a session's sign has, the colour the line lays, read from the line's constant. */
 const FLAT = colourOfRule(/#flash\s*\{([^}]*)\}/, '#flash');
-const DARK = colourOfRule(/html,\s*body\s*\{([^}]*)\}/, 'html, body');
+const DARK = [...SESSION_FLASH_COLOUR];
 
 let server;
 let launched;

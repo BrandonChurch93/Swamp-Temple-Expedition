@@ -47,8 +47,9 @@ export const SESSION_SNAP_TURNING_WORDS = 'Snap turning';
 export const sessionTurnWords = (smooth: boolean): string => (smooth ? SMOOTH_TURNING_WORDS : SESSION_SNAP_TURNING_WORDS);
 
 /**
- * The colour the eyes of a session go to at the start-again, red, green and blue of 255: the page's own dark, as
- * the rule of `html, body` in index.html has it (held to that rule by tests/core/ending-session.test.ts).
+ * The colour the eyes of a session go to at the start-again, red, green and blue of 255: the session's own dark,
+ * the same the set-back's sign has (./flash.ts, SESSION_FLASH_COLOUR) and the darkest there is, whatever ground the
+ * flat page keeps (the lead's ruling SS-35 of Dec 15, 2026, point 2; held by tests/core/ending-session.test.ts).
  */
 export const AGAIN_DARK_COLOUR: readonly [number, number, number] = [0, 0, 0];
 

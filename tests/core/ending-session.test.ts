@@ -22,6 +22,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { AGAIN_DARK_COLOUR, AGAIN_KEY, ENDED_WORDS, SESSION_ENDED_WORDS, SESSION_HOLDING_WORDS, SessionEnding } from '../../src/capture/ending.ts';
+import { SESSION_FLASH_COLOUR } from '../../src/capture/flash.ts';
 import { HeadsetDevice, PAD_OF_SOURCE, readTriggers, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
 import type { Pose, Vec3 } from '../../src/core/draw.ts';
@@ -332,12 +333,20 @@ describe('the dark of the start-again in a session', () => {
   /** The red, green and blue of 255 a colour of three or six hex digits names. */
   const ofHex = (hex: string): number[] => (hex.length === 3 ? [...hex].map((d) => d + d) : [hex.slice(0, 2), hex.slice(2, 4), hex.slice(4, 6)]).map((d) => parseInt(d, 16));
 
-  it('has the page\'s own dark: the colour the rule of html, body in index.html names', () => {
+  // Changed with the lead's ruling SS-35 of Dec 15, 2026, points 2 and 3: the case held the dark to the rule of
+  // `html, body`; the eye of a session covered whole is no surface of the page, and its dark is the session's own.
+  it('has the session\'s own dark, the one the set-back\'s sign has: no part of a pixel can be darker, so it is no brighter in any part than the page\'s ground, the colour the rule of html, body in index.html names', () => {
+    expect([...AGAIN_DARK_COLOUR]).toEqual([...SESSION_FLASH_COLOUR]);
     const rule = /html,\s*body\s*\{([^}]*)\}/.exec(read('index.html'));
     expect(rule, 'index.html has a rule of html, body').not.toBeNull();
     const colour = /background(?:-color)?\s*:\s*#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\s*[;}]/.exec(`${rule![1]};`);
     expect(colour, 'the rule of html, body names its colour in hex').not.toBeNull();
-    expect([...AGAIN_DARK_COLOUR]).toEqual(ofHex(colour![1]));
+    const ground = ofHex(colour![1]);
+    expect(AGAIN_DARK_COLOUR).toHaveLength(3);
+    for (const c of [0, 1, 2]) {
+      for (let part = 0; part <= 255; part += 1) expect(AGAIN_DARK_COLOUR[c], `part ${c} of the dark, beside a part of ${part}`).toBeLessThanOrEqual(part);
+      expect(AGAIN_DARK_COLOUR[c], `part ${c} of the dark, beside the page's ground`).toBeLessThanOrEqual(ground[c]);
+    }
   });
 
   it('is whole at the start-again and gone after the config\'s length, by even shares; no length, no dark', () => {
