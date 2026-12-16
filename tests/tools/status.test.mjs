@@ -9,6 +9,7 @@ import { readConfig, rootPath } from '../../tools/lib/config.mjs';
 import { runStatus, STATUS_DIR, STILLS_DIR } from '../../tools/lib/status-run.mjs';
 import { reducedSize, newest, previewNumber, newestPreview, screenshotName, readPhases, statusLines, ledgerTotal, liveAddress } from '../../tools/lib/status-core.mjs';
 import { encodePng, decodePng, pngSize } from '../../tools/lib/png.mjs';
+import { parseLedger, runningTotal } from '../../pipeline/sound/lib/ledger.mjs';
 
 const config = readConfig();
 const { count, longestEdgePx } = config.work.statusScreenshots;
@@ -213,5 +214,80 @@ describe('status: the small parts', () => {
     expect(liveAddress('## Status\n\n- Live address: none\n').address).toBe(null);
     const lines = statusLines({ progress, buildOrder, config, time, landed: null, attached: [], counts: { stills: 0, previews: 0 }, ledger: 'time,running total\nx,250\n', code }).lines;
     expect(lines.find((l) => l.startsWith('Renders'))).toContain('250 of');
+  });
+
+  // The ledger is comma-separated values, and the status reads it as such. The rows below are made here;
+  // the heading is the ledger's own, and the time is written as the ledger writes it, in quotes.
+  const heading = 'time_mt,cue_file,model,seconds,loop,planned_credits,charged_credits,running_total,outcome,note';
+  const when = '"Dec 3, 2026, 1:23 AM MT"';
+
+  it('reads a ledger whose fields stand in quotes: a time with commas, a comma in the outcome, doubled quotes, a note', () => {
+    expect(ledgerTotal(`${heading}\n${when},A01,m,2,no,40,40,40,kept,\n${when},A02,m,3,no,60,60,100,kept,the second take\n`)).toEqual({ credits: 100, calls: 2 });
+    expect(ledgerTotal(`${heading}\n${when},A01,m,2,no,40,0,0,"refused, nothing charged",\n${when},A02,m,3,no,60,60,60,kept,"asked for ""rain"", got wind, kept"\n`)).toEqual({ credits: 60, calls: 2 });
+    expect(ledgerTotal(`${heading}\n${when},A01,m,2,no,40,40,40,kept,"2,500"\n${when},A02,m,3,no,7,7,47,"kept",""\n${when},A03,m,3,no,3,3,50,kept,""""\n`)).toEqual({ credits: 50, calls: 3 });
+    const lines = statusLines({ progress, buildOrder, config, time, landed: null, attached: [], counts: { stills: 0, previews: 0 }, ledger: `${heading}\n${when},A01,m,2,no,40,40,40,kept,\n${when},A02,m,3,no,1210,1210,1250,kept,\n`, code }).lines;
+    expect(lines.find((l) => l.startsWith('Renders'))).toContain('1,250 of');
+    expect(lines.find((l) => l.startsWith('Renders'))).toContain('in 2 calls (MEASURED');
+  });
+
+  it('reads either end of line, an end of line inside quotes, and rows with nothing in them', () => {
+    expect(ledgerTotal(`${heading}\r\n${when},A01,m,2,no,40,40,40,kept,\r\n${when},A02,m,3,no,60,60,100,kept,"one, two"\r\n`)).toEqual({ credits: 100, calls: 2 });
+    expect(ledgerTotal(`${heading}\n${when},A01,m,2,no,40,40,40,kept,"a note\nof two lines, with a comma"\n${when},A02,m,3,no,60,60,100,kept,"and\r\none more"\n`)).toEqual({ credits: 100, calls: 2 });
+    expect(ledgerTotal(`${heading}\n${when},A01,m,2,no,40,40,40,kept,\n${when},A02,m,3,no,60,60,100,kept,\n\n\n  \n\r\n`)).toEqual({ credits: 100, calls: 2 });
+    expect(ledgerTotal(`\n${heading}\n\n${when},A01,m,2,no,40,40,40,kept,\n   \n${when},A02,m,3,no,60,60,100,kept,`)).toEqual({ credits: 100, calls: 2 });
+    expect(ledgerTotal(`\ufeff${heading}\n${when},A01,m,2,no,40,40,40,kept,\n`)).toEqual({ credits: 40, calls: 1 });
+    expect(ledgerTotal(`${heading}\n\n\r\n`)).toBe(null);
+    expect(ledgerTotal('\n\n')).toBe(null);
+  });
+
+  it('reads the short headings of an older ledger as before', () => {
+    expect(ledgerTotal('time,running total\nx,250\n')).toEqual({ credits: 250, calls: 1 });
+    expect(ledgerTotal('time,cue,credits charged,running total,note\n"Dec 3, 2026",A01,40,40,\n"Dec 3, 2026",A02,60,100,"kept, the second"\n')).toEqual({ credits: 100, calls: 2 });
+    expect(ledgerTotal('time,cue,total\r\n"Dec 3, 2026",A01,12.5\r\n')).toEqual({ credits: 12.5, calls: 1 });
+    // The heading that names the total is that name whole: one that only holds the word is passed over.
+    expect(ledgerTotal('time,total_seconds,subtotal, Running_Total ,note\nx,9,8,250,\n')).toEqual({ credits: 250, calls: 1 });
+    expect(ledgerTotal('time,totals of the day,RUNNING TOTAL\nx,9,250\ny,9,300\n')).toEqual({ credits: 300, calls: 2 });
+  });
+
+  it('stops at a ledger it cannot read, and tells no such ledger as a measured zero', () => {
+    const good = `${when},A01,m,2,no,40,40,40,kept,`;
+    const faulty = {
+      'a quote that is never closed': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,100,kept,"the note runs on\n`, /line 3: a quote opens and is never closed/],
+      'a row short of a field': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,100,kept\n`, /line 3: 9 fields under a heading of 10/],
+      'a row with a field too many': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,100,refused, nothing charged,\n`, /line 3: 11 fields under a heading of 10/],
+      'a time out of its quotes': [`${heading}\nDec 3, 2026, 1:23 AM MT,A01,m,2,no,40,40,40,kept,\n`, /line 2: 12 fields under a heading of 10/],
+      'a running total left empty': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,,kept,\n`, /line 3: the running total reads "", which is no number/],
+      'a running total in words': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,one hundred,kept,\n`, /line 3: the running total reads "one hundred"/],
+      'a running total with a comma in it': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,"2,500",kept,\n`, /line 3: the running total reads "2,500"/],
+      'a fault in a row that is not the last': [`${heading}\n${when},A01,m,2,no,40,40,forty,kept,\n${when},A02,m,3,no,60,60,100,kept,\n`, /line 2: the running total reads "forty"/],
+      'a row of commas alone': [`${heading}\n${good}\n,,,,,,,,,\n`, /line 3: the running total reads ""/],
+      'text after a closing quote': [`${heading}\n${good}\n"Dec 3, 2026" late,A02,m,3,no,60,60,100,kept,\n`, /line 3: text stands after a closing quote/],
+      'a quote inside a bare field': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,100,kept,the 5" pipe\n`, /line 3: a quote stands inside a field/],
+      'a row after a note of two lines': [`${heading}\n${when},A01,m,2,no,40,40,40,kept,"one\ntwo"\n${when},A02,m,3,no,60,60,kept,\n`, /line 4: 9 fields under a heading of 10/],
+      'a heading with no running total': ['time,cue,credits charged,note\nx,A01,40,\n', /line 1: the heading names no running total/],
+      'a running total too long to be a number': [`${heading}\n${good}\n${when},A02,m,3,no,60,60,${'9'.repeat(400)},kept,\n`, /line 3: the running total reads "9{40}", which is no number/],
+      'a row after a note with a bare CR in it': [`${heading}\n${when},A01,m,2,no,40,40,40,kept,"one\rtwo"\n${when},A02,m,3,no,60,60,kept,\n`, /line 4: 9 fields under a heading of 10/],
+      'a row after a note with CRLF in it': [`${heading}\n${when},A01,m,2,no,40,40,40,kept,"one\r\ntwo"\n${when},A02,m,3,no,60,60,kept,\n`, /line 4: 9 fields under a heading of 10/],
+      'a heading that only holds the word total': ['time,cue,subtotal,total_seconds,note\nx,A01,40,2,\n', /line 1: the heading names no running total/],
+      'a heading of the word running alone': ['time,running\nx,250\n', /line 1: the heading names no running total/],
+      'a heading with two running totals': ['time,total,running total,note\nx,40,40,\n', /line 1: the heading names 2 running totals \(total, running total\)/],
+    };
+    for (const [name, [text, words]] of Object.entries(faulty)) {
+      expect(() => ledgerTotal(text), name).toThrow('the ledger of the sound cannot be read');
+      expect(() => ledgerTotal(text), name).toThrow(words);
+    }
+    // And the status with it: no line is made, so none says "0 of" or "holds no call" of a ledger with a fault.
+    const lines = (ledger) => statusLines({ progress, buildOrder, config, time, landed: null, attached: [], counts: { stills: 0, previews: 0 }, ledger, code }).lines;
+    expect(() => lines(faulty['a running total left empty'][0])).toThrow('the ledger of the sound cannot be read: line 3');
+    expect(() => lines(faulty['a heading with no running total'][0])).toThrow('the ledger of the sound cannot be read: line 1');
+    // What is no fault stays as it was: no ledger, and a ledger of its heading alone.
+    expect(lines(null).find((l) => l.startsWith('Renders'))).toContain('there is no ledger of the sound yet');
+    expect(lines(`${heading}\n`).find((l) => l.startsWith('Renders'))).toContain('MEASURED: the ledger of the sound holds no call');
+  });
+
+  it('agrees with the ledger\'s own reader on the public ledger: its rows, and the sum of what they count for', () => {
+    const text = readFileSync(rootPath('audio', 'LEDGER.csv'), 'utf8');
+    const rows = parseLedger(text);
+    expect(ledgerTotal(text)).toEqual(rows.length ? { credits: runningTotal(rows), calls: rows.length } : null);
   });
 });

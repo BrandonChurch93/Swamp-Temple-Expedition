@@ -53,14 +53,73 @@ export function readPhases(progress, buildOrder) {
   });
 }
 
-/** The running total of the sound ledger, from the text of audio/LEDGER.csv, or null when there is no row. */
+// A ledger that cannot be read stops the status: no number is given for it, and above all no zero.
+function ledgerFault(line, what) {
+  throw new Error(`the ledger of the sound cannot be read: line ${line}: ${what}`);
+}
+
+/**
+ * The rows of a ledger, as comma-separated values are written: a field in quotes may hold commas, ends of
+ * line and, doubled, quotes; a row ends at LF, at CRLF or at CR; a row with nothing in it is no row.
+ * Each row is { line, fields }, the line being where it begins. Throws where the text is not valid.
+ */
+function ledgerRows(text) {
+  const rows = [];
+  let fields = [];
+  let field = '';
+  let state = 'start'; // of a field: 'start', 'plain', 'quoted', or 'closed' once its closing quote is read
+  let quotes = false; // a field of this row stood in quotes
+  let line = 1;
+  let from = 1;
+  const endField = () => { fields.push(field); field = ''; state = 'start'; };
+  const endRow = () => {
+    endField();
+    if (quotes || fields.length > 1 || fields[0].trim() !== '') rows.push({ line: from, fields });
+    fields = [];
+    quotes = false;
+  };
+  for (let i = text.charCodeAt(0) === 0xfeff ? 1 : 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (state === 'quoted') {
+      // An end of line inside quotes is counted as one outside is: LF, CR, and CRLF once.
+      if (ch !== '"') { field += ch; if (ch === '\r' || (ch === '\n' && text[i - 1] !== '\r')) line += 1; } else if (text[i + 1] === '"') { field += '"'; i += 1; } else state = 'closed';
+    } else if (ch === ',') endField();
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i += 1;
+      endRow();
+      line += 1;
+      from = line;
+    } else if (state === 'closed') ledgerFault(line, 'text stands after a closing quote');
+    else if (ch !== '"') { field += ch; state = 'plain'; } else if (state === 'plain') ledgerFault(line, 'a quote stands inside a field that does not begin with one');
+    else { state = 'quoted'; quotes = true; }
+  }
+  if (state === 'quoted') ledgerFault(from, 'a quote opens and is never closed');
+  endRow();
+  return rows;
+}
+
+/**
+ * The running total of the sound ledger, from the text of audio/LEDGER.csv, or null when there is no row.
+ * The total is the last row's, under the heading that names it; the calls are the rows under the heading.
+ * The heading that names it is "running_total", "running total" or "total", whole, and one heading only:
+ * a heading that merely holds one of those words (a subtotal, the seconds in total) is not it.
+ * Throws where a row cannot be read (it does not have the heading's count of fields, or its running total
+ * is no number), so that a ledger with a fault in it is never told as one that holds no call.
+ */
 export function ledgerTotal(text) {
   if (!text) return null;
-  const rows = text.trim().split('\n').filter(Boolean).map((r) => r.split(','));
-  if (rows.length < 2) return null;
-  const at = rows[0].findIndex((h) => /running|total/i.test(h));
-  const value = at >= 0 ? Number(rows[rows.length - 1][at]) : NaN;
-  return Number.isFinite(value) ? { credits: value, calls: rows.length - 1 } : null;
+  const [head, ...rows] = ledgerRows(text);
+  if (!head || rows.length === 0) return null;
+  const named = head.fields.map((h, i) => (/^(running[ _])?total$/i.test(h.trim()) ? i : -1)).filter((i) => i >= 0);
+  if (named.length === 0) ledgerFault(head.line, 'the heading names no running total');
+  if (named.length > 1) ledgerFault(head.line, `the heading names ${named.length} running totals (${named.map((i) => head.fields[i].trim()).join(', ')})`);
+  const at = named[0];
+  const number = (field) => (/^\d+(\.\d+)?$/.test(field.trim()) ? Number(field) : NaN);
+  for (const row of rows) {
+    if (row.fields.length !== head.fields.length) ledgerFault(row.line, `${row.fields.length} fields under a heading of ${head.fields.length}`);
+    if (!Number.isFinite(number(row.fields[at]))) ledgerFault(row.line, `the running total reads "${row.fields[at].slice(0, 40)}", which is no number`);
+  }
+  return { credits: number(rows[rows.length - 1].fields[at]), calls: rows.length };
 }
 
 /** The live address as a status names it. */
