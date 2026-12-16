@@ -231,6 +231,9 @@ export function rideLists(world: World, ride: Ride, from: WorldState, each?: Eac
  * boards, down to its last step." Each steps to one side of the way, a body's width clear of the boat's side,
  * goes down the flight beside the boat until something stops him, and presses on from there for the press of
  * rule 4: one of each side on down the flight, one of each side on to that side, away from the boat. None boards.
+ * Where a solid beside the head of the flight stands higher than his step, the side is shut to him there: he
+ * then first goes on down the way, a tick's walk at a time, to the first place from which he comes that far to
+ * the side. Where the side is open at the head he goes no way down first.
  * `from`: the state of the performer's list they leave it at (`leavesHere`). `each`: handed every state of every
  * list as it is made (EachMade).
  */
@@ -242,6 +245,9 @@ export function flightLists(world: World, ride: Ride, from: WorldState, each?: E
   const first = firstUnit(world);
   const length = Math.hypot(wx, wz);
   const down: Plan = [wx / length, wz / length];
+  // A tick's walk, and the ticks' walks in the way from the head of the flight to the boat.
+  const tickM = world.sources.config.walk.walkSpeedMps * world.tickSeconds;
+  const most = Math.ceil(length / tickM);
   const out: FreeList[] = [];
   for (const [name, sign] of [['left', -1], ['right', 1]] as const) {
     // To the right of one who looks down the flight, seen from above; to the left with the sign turned.
@@ -251,9 +257,14 @@ export function flightLists(world: World, ride: Ride, from: WorldState, each?: E
     const besideM = halfM + world.sources.config.walk.bodyWidthM;
     for (const [last, way] of [['down', down], ['side', side]] as const) {
       const what = `flight/${name}/${last}`;
+      // The place on the way so many ticks' walk down from its head, and whether he comes beside the way from there.
+      const onWay = (k: number): Plan => [site.land[0] + down[0] * k * tickM, site.land[2] + down[1] * k * tickM];
+      const comes = (k: number, w: Driven): boolean => (k === 0 || w.to(onWay(k), false)) && w.to([onWay(k)[0] + side[0] * besideM, onWay(k)[1] + side[1] * besideM], false);
+      let k = 0;
+      while (k < most && !comes(k, new Driven(world, left(world, ride, from)))) k++;
       const d = new Driven(world, left(world, ride, from), each && ((state) => each(nameOf('escape', 'press', what), state)));
-      const beside: Plan = [site.land[0] + side[0] * besideM, site.land[2] + side[1] * besideM];
-      if (!d.to(beside, false)) throw new Error(`The boats' lists: at the head of the flight a walker does not come ${besideM} m to the ${name} of the way (he stands at x ${d.state.walker.feet[0]}, z ${d.state.walker.feet[2]}).`);
+      const beside: Plan = [onWay(k)[0] + side[0] * besideM, onWay(k)[1] + side[1] * besideM];
+      if (!comes(k, d)) throw new Error(`The boats' lists: at the head of the flight and down the whole of it a walker does not come ${besideM} m to the ${name} of the way (he stands at x ${d.state.walker.feet[0]}, z ${d.state.walker.feet[2]}).`);
       d.to([beside[0] + down[0] * far, beside[1] + down[1] * far], false);
       pressWay(world, d, way, figures.pressTicks);
       if (ride.carried.includes(d.state.walker.table.at)) throw new Error(`The boats' lists: a walker who goes down the flight on the ${name} of the boat boards it (tick ${d.state.tick}).`);
