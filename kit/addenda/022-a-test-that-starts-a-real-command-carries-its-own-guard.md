@@ -1,6 +1,6 @@
 # Addendum 022 · A test that starts a real command carries its own guard
 
-From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the film commands builder on the lead's mail of 11:09 PM MT that day, which gives the rule, its meaning and whom it binds. The words of rules 1 and 3 to 6 are the lead's; the rest of the wording is the drafter's, and the lead reads it. It is in force when the lead lands it on `main`. Addendum 023 kept the number 022 for it.
+From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the film commands builder on the lead's mail of 11:09 PM MT that day, which gives the rule, its meaning and whom it binds, and on his mail of 11:18 PM MT that day, which rules on the places the draft left open. The words of rules 1 and 3 to 6 are the lead's; the rest of the wording is the drafter's, and the lead reads it. It is in force when the lead lands it on `main`. Addendum 023 kept the number 022 for it.
 
 This file is read whole when it arrives. It rewrites no kit file and changes no key of `config/showcase.json`, no test and no check. It orders no mend by itself.
 
@@ -18,15 +18,23 @@ The line is given by its number as the repo stood at commit 21b096dc5.
 
 Rule 1. A test that starts a real command carries its second refusal from its first run on.
 
-Rule 2. A real command, here, is one of the project's own commands, started by a test as a process of its own inside the tree, the way a builder starts it: a script of `package.json`, or the file that script runs. A rule of a command that a test calls as a function is no start. This rule is the drafter's reading (F1).
+Rule 2. A real command, here, is one of the project's own commands, started by a test as a process of its own inside the tree, the way a builder starts it: a script of `package.json`, or the file that script runs. A rule of a command that a test calls as a function is no start. Three cases, as the lead ruled them on Dec 15, 2026, 11:18 PM MT:
 
-Rule 3. The first refusal is the command's own: it declines by its flag or its floor.
+- A build of the site that a test starts is no real command under this file. It makes no paid call, no film frame, no publish and no removal, and the disk floors hold for it.
+- A copy of a command run in a made-up tree outside this one is a start all the same where the copy could still make a paid call, draw a film frame, publish, or write or remove outside its made-up tree. Where it can do none of these it is no start.
+- A command started with a trap in front of it is a start. It takes the guard of rule 4 like any other, and the trap stays beside it.
 
-Rule 4. The second refusal is the test's own guard: the test does not start the real command at all unless a named switch says it may.
+Rule 3. The first refusal is the command's own, which declines by its flag or its floor.
 
-Rule 5. The guard stands in the test's first form, before its first run, and is not added after one.
+Rule 4. The second refusal is the test's own guard: the test does not start the real command at all unless a named switch says it may. The switch, as the lead ruled it on Dec 15, 2026, 11:18 PM MT:
 
-Rule 6. The rule binds every new test from its first form, and a standing test at its next change. It orders no mend by itself.
+- There is one switch for all commands, a name of the environment: `REAL_COMMANDS_START`, given when it is set to `1`. The name is the drafter's, in the pattern of the names the tests read today, and it stands unless the lead rules otherwise.
+- Where the switch is not given, the case starts nothing, is shown as skipped by the test runner's own means, and says in one row which switch starts it.
+- The lines of the phase gates and the rows of the two sets of tests give the switch, so that no case is lost there. A case that a phase gate skips would be a check loosened, and this file allows none. So no standing test takes the guard before the phase gates and the two sets give the switch.
+
+Rule 5. That guard stands in the test's first form, before its first run, and is not added after one.
+
+Rule 6. The rule binds every new test from its first form and a standing test at its next change. It orders no mend by itself.
 
 Rule 7. Why there are two. A new test is first run to be seen red, against a command that does not yet hold what the test asks of it. Where the test asks for a refusal, that refusal is the one thing not there on that run. The guard of rule 4 does not rest on the command, so it holds on that first run as on every later one.
 
@@ -47,8 +55,8 @@ It is told as it happened, and it is no fault laid on anyone.
 
 ## Part E · What is open
 
-- F1. What a real command is (rule 2). Not ruled: a build of the site that a test starts, a copy of a command run in a made-up tree outside this one, and a command started with a trap in front of it.
-- F2. The switch (rule 4). The mail asks that it is named. Not ruled: its name, whether there is one for all commands or one for each, and what a case says when the switch is not given.
+F1, on what a real command is, and F2, on the switch, were ruled by the lead on Dec 15, 2026, 11:18 PM MT, and stand in rules 2 and 4. One point stays.
+
 - F3. The standing tests that start a real command today. Their list went to the lead with the drafter's hand-in and is not in this file. They are mended at their next change, or sooner on the lead's order (rule 6).
 
 Nothing in this file allows a paid call, a film render, a publish, a removal, or a check loosened or removed.
