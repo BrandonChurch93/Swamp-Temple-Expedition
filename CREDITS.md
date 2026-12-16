@@ -20,7 +20,7 @@ The build writes the name, the version, the licence field and the whole licence 
 | `vite` | 8.4.1 | MIT | Copyright (c) 2019-present, VoidZero Inc. and Vite contributors |
 | `@fontsource/literata` (the font Literata) | 5.3.0 | OFL-1.1 | Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata) |
 
-`ASSETS.md`, Terms of the tools, has a row for the reader (`opentype.js`) and says that its own row for the font is owed.
+`ASSETS.md`, Terms of the tools, has a row for the reader (`opentype.js`) and, since Dec 15, 2026, a row for the font.
 
 ## Tools of the build that do not ship
 
