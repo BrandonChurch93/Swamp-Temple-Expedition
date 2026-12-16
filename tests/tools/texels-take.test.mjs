@@ -3,11 +3,13 @@
 // over the frames where the part holds enough pixels, and the print from the record alone (TX-6 of Dec 14, 2026,
 // point 8). The page is a stand-in of this file: nothing is drawn, no page is opened, and the record is written to a
 // folder of the test's own.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { HandsAtHead, PresetNotBuilt } from '../../tools/lib/preset-core.mjs';
 import { KINDS_WORD, MISSED_UNDER_PX, TAKE_FLAGS, framesOfPassOne, framesOfPassTwo, keptOfFrame, kindsOver, kindsPathOf, lowestHoldingOf, lowestOf, recordPathOf, runTexelsTake, runsOf, underSumOf } from '../../tools/lib/texels-take.mjs';
 import { WORDS_LIMIT, idBytesOf, readTexels } from '../../tools/lib/texels-core.mjs';
 import { TEXEL_KINDS, TEXEL_MEASURED, TEXEL_STAND_IN, bytesOf, encodeNumber, focalPx, numberOfStep, stepOf } from '../../src/world/texel-code.mjs';
@@ -147,33 +149,70 @@ describe('a run over a take', () => {
   const postAt = (index) => (index === 20 ? 0.125 : 4);
   const take = Buffer.from(JSON.stringify({ take: { preset: 'p', seed: 1, inputs: [], frames } }));
 
-  function pageOf({ commit = 'a'.repeat(40), built = ['ids', 'texels'], third = 'post', partsAfterIds = ['wall', third], wordTaken = (word) => word } = {}) {
+  // The page's own interface, stood in for (window.showcase): the tool's page calls, the engine's drawing of a frame
+  // and the door's reading of the state run against it as they are written. `handAtHead(index)` says whether the
+  // main hand stands exactly at the head once frame `index` is drawn (null: after the load, before any frame).
+  function pageOf({ commit = 'a'.repeat(40), built = ['ids', 'texels'], third = 'post', partsAfterIds = ['wall', third], wordTaken = (word) => word, handAtHead = () => false, presetLacks = null, sumOf = (bytes) => createHash('sha256').update(bytes).digest('hex') } = {}) {
     const drawn = [];
     const words = [];
+    const head = [1.5, 0.95, 49];
+    let size = { width: 0, height: 0 };
+    let view = null;
+    let word = null;
+    let index = null;
+    let rgb = null;
+    const showcase = {
+      setFormat: (format) => { size = { width: format.width, height: format.height }; },
+      setTier: () => undefined,
+      setDiagnostic: (name, second = null) => {
+        view = name;
+        word = second;
+        if (second !== null) words.push(second);
+        return { lightGroup: second === null ? null : wordTaken(second) };
+      },
+      frame: async (at) => {
+        index = at;
+        // One row of `drawn` a frame asked of the tool: its first draw, the texels view with no word.
+        if (view === 'texels' && word === null) drawn.push(at);
+        rgb = Buffer.alloc(width * height * 3);
+        for (let i = 0; i < width * height; i += 1) {
+          const wall = i < 8;
+          if (view === 'ids') rgb.set(idBytesOf(wall ? 'wall' : third), i * 3);
+          else if (word === null) rgb.set(encodeNumber(wall ? wallAt(at) : postAt(at)), i * 3);
+          // At the set distance every pixel reads one number, whatever the frame.
+          // Asked for the kinds: six pixels of the wall are of kind 1 and two of kind 3; the post is of kind 4.
+          else rgb.set(word === 'kinds' ? bytesOf(TEXEL_MEASURED, i < 6 ? 1 : i < 8 ? 3 : 4) : encodeNumber(1500), i * 3);
+        }
+        return {};
+      },
+      pixels: () => ({ base64: rgb.toString('base64'), width: size.width, height: size.height, record: null }),
+      testscene: { parts: () => (view === 'ids' ? partsAfterIds : ['wall', third]).map((part) => ({ part })) },
+      state: () => ({ tick: index ?? 0, walker: { head: { p: [...head] }, hands: { main: { p: handAtHead(index) ? [...head] : [1.7, 0.7, 48.6] }, other: { p: [1.3, 0.7, 48.6] } } } }),
+    };
     const session = {
       info: { hashes: { commit }, world: { drawn: true }, diagnostics: { built } },
       page: {
-        evaluate: async (_fn, arg) => {
-          drawn.push(arg.index);
-          const texels = Buffer.alloc(width * height * 3);
-          const ids = Buffer.alloc(width * height * 3);
-          for (let i = 0; i < width * height; i += 1) {
-            const wall = i < 8;
-            texels.set(encodeNumber(wall ? wallAt(arg.index) : postAt(arg.index)), i * 3);
-            ids.set(idBytesOf(wall ? 'wall' : third), i * 3);
+        evaluate: async (fn, arg) => {
+          const had = globalThis.window;
+          globalThis.window = { showcase };
+          try { return await fn(arg); } finally {
+            if (had === undefined) delete globalThis.window;
+            else globalThis.window = had;
           }
-          // At the set distance every pixel reads one number, whatever the frame.
-          const at = Buffer.alloc(width * height * 3);
-          const word = arg.word ?? null;
-          // Asked for the kinds: six pixels of the wall are of kind 1 and two of kind 3; the post is of kind 4.
-          for (let i = 0; i < width * height; i += 1) at.set(word === 'kinds' ? bytesOf(TEXEL_MEASURED, i < 6 ? 1 : i < 8 ? 3 : 4) : encodeNumber(1500), i * 3);
-          if (word !== null) words.push(word);
-          return { coded: { base64: texels.toString('base64'), width: arg.width, height: arg.height }, named: { base64: ids.toString('base64'), width: arg.width, height: arg.height }, partsCoded: ['wall', third], partsNamed: partsAfterIds, held: word === null ? null : { base64: at.toString('base64'), width: arg.width, height: arg.height }, word: word === null ? null : wordTaken(word) };
         },
       },
       close: async () => undefined,
     };
-    return { drawn, words, session, capture: { openShowcase: async (options) => { session.options = options; return session; }, loadTake: async (_session, t) => ({ frames: t.frames }) } };
+    const capture = {
+      openShowcase: async (options) => { session.options = options; return session; },
+      loadTake: async (_session, t) => ({ frames: t.frames, preset: t.preset, presetBuilt: presetLacks === null, presetLacks }),
+      // As the engine draws a frame of the take (tools/lib/capture.mjs): the page's frame, then the sum of its pixels.
+      drawFrame: async (of, at) => {
+        const got = await of.page.evaluate(async (i) => { await window.showcase.frame(i); return window.showcase.pixels(); }, at);
+        return { pixelSha256: sumOf(Buffer.from(got.base64, 'base64')), width: got.width, height: got.height };
+      },
+    };
+    return { drawn, words, session, capture };
   }
   const run = (page, more = {}) => runTexelsTake({ flags: { texels: true, take: 'whole' }, config: small, capture: page.capture, readHead: () => 'a'.repeat(40), readTake: () => take, recordPath: join(folder, 'whole.json'), ...more });
 
@@ -420,6 +459,80 @@ describe('a run over a take', () => {
     await expect(kindsRun(pageOf({ commit: head, built: ['ids'] }), { kindsPath: join(folder, 'k2.json') })).rejects.toThrow(/draws no `texels` view/);
     await expect(kindsRun(pageOf({ commit: head, wordTaken: () => null }), { kindsPath: join(folder, 'k3.json') })).rejects.toThrow(/was asked for the `texels` view of frame 11 with the word "kinds"/);
     expect(readFileSync(path).equals(before)).toBe(true);
+  });
+
+  it('passes the door between the load and the first draw and behind each draw, and where the door says no gives its one line, which names the frame, and leaves no record (TX-25)', async () => {
+    // A hand at the head once the take is loaded: the door's no before any frame, and no frame is drawn.
+    const atLoad = pageOf({ handAtHead: (index) => index === null });
+    const pathLoad = join(folder, 'door-load.json');
+    const noLoad = await run(atLoad, { recordPath: pathLoad }).catch((error) => error);
+    expect(noLoad).toBeInstanceOf(HandsAtHead);
+    expect(noLoad.frame).toBe(null);
+    expect(noLoad.message).toMatch(/^the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "p"\. After the take is loaded the page gives the hand "main"/);
+    expect(atLoad.drawn).toEqual([]);
+    expect(existsSync(pathLoad)).toBe(false);
+    // A preset the page says is not built: the door's other no, with the page's line, before any frame.
+    const notBuilt = pageOf({ presetLacks: 'No floor is laid under it.' });
+    const noPreset = await run(notBuilt, { recordPath: pathLoad }).catch((error) => error);
+    expect(noPreset).toBeInstanceOf(PresetNotBuilt);
+    expect(noPreset.message).toBe('the preset "p" is not built, so nothing is drawn or recorded of it. No floor is laid under it.');
+    expect(notBuilt.drawn).toEqual([]);
+    expect(existsSync(pathLoad)).toBe(false);
+    // A hand at the head at a later frame, though the load and the first frame are clear: one line that names the
+    // frame; the frame is drawn and not read, no frame is drawn after it, and no record stands.
+    const later = pageOf({ handAtHead: (index) => index === 10 });
+    const pathLater = join(folder, 'door-later.json');
+    const noLater = await run(later, { recordPath: pathLater }).catch((error) => error);
+    expect(noLater).toBeInstanceOf(HandsAtHead);
+    expect(noLater.frame).toBe(10);
+    expect(noLater.message).toMatch(/^the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "p"\. At frame 10 of the take the page gives the hand "main"/);
+    expect(noLater.message).not.toContain('\n');
+    expect(later.drawn).toEqual([0, 10]);
+    expect(existsSync(pathLater)).toBe(false);
+    // What the run wrote before the frame is removed: a take of 300 frames, each one read, keeps its record at the
+    // 100th frame drawn; the door says no at frame 150.
+    const long = Buffer.from(JSON.stringify({ take: { preset: 'p', seed: 1, inputs: [], frames: 300 } }));
+    const each = { ...small, quality: { ...small.quality, measures: { ...small.quality.measures, texelsTakeEveryFrames: 1 } } };
+    const pathLong = join(folder, 'door-long.json');
+    const said = [];
+    const wrote = pageOf({ handAtHead: (index) => index === 150 });
+    const noLong = await run(wrote, { config: each, readTake: () => long, recordPath: pathLong, say: (line) => { said.push([line, existsSync(pathLong)]); } }).catch((error) => error);
+    expect(noLong).toBeInstanceOf(HandsAtHead);
+    expect(noLong.frame).toBe(150);
+    expect(said).toHaveLength(1);
+    expect(said[0][1]).toBe(true);
+    expect(wrote.drawn).toHaveLength(151);
+    expect(existsSync(pathLong)).toBe(false);
+    expect(existsSync(`${pathLong}.part`)).toBe(false);
+    // What the run went on from is removed as well: a whole record of the same site and take, then the door's no.
+    const pathOn = join(folder, 'door-on.json');
+    await run(pageOf(), { recordPath: pathOn });
+    expect(existsSync(pathOn)).toBe(true);
+    const on = pageOf({ handAtHead: (index) => index === null });
+    await expect(run(on, { recordPath: pathOn })).rejects.toBeInstanceOf(HandsAtHead);
+    expect(on.drawn).toEqual([]);
+    expect(existsSync(pathOn)).toBe(false);
+    // A record of another site is not this run's: the door's no leaves it as it lay.
+    await run(pageOf(), { recordPath: pathOn });
+    const before = readFileSync(pathOn);
+    await expect(run(pageOf({ commit: 'b'.repeat(40), handAtHead: (index) => index === null }), { recordPath: pathOn, readHead: () => 'b'.repeat(40) })).rejects.toBeInstanceOf(HandsAtHead);
+    expect(readFileSync(pathOn).equals(before)).toBe(true);
+    // The kinds run takes the same door: at the load, and behind each draw of each part's lowest frame.
+    const pathKinds = join(folder, 'door-on.kinds.json');
+    const kindsOf = (page) => runTexelsTake({ flags: { texels: true, take: 'whole', kinds: true }, config: small, capture: page.capture, readHead: () => 'a'.repeat(40), readTake: () => take, recordPath: pathOn, kindsPath: pathKinds });
+    const kindsLoad = pageOf({ handAtHead: (index) => index === null });
+    await expect(kindsOf(kindsLoad)).rejects.toBeInstanceOf(HandsAtHead);
+    expect(kindsLoad.drawn).toEqual([]);
+    const kindsLater = pageOf({ handAtHead: (index) => index === 20 });
+    const noKinds = await kindsOf(kindsLater).catch((error) => error);
+    expect(noKinds).toBeInstanceOf(HandsAtHead);
+    expect(noKinds.message).toMatch(/At frame 20 of the take the page gives the hand "main"/);
+    expect(kindsLater.drawn).toEqual([11, 20]);
+    expect(existsSync(pathKinds)).toBe(false);
+    // The record the kinds run reads is not its own, and stands.
+    expect(readFileSync(pathOn).equals(before)).toBe(true);
+    // The pixels read behind the door are those of the draw: a draw whose sum is another is refused.
+    await expect(run(pageOf({ sumOf: () => '0'.repeat(64) }), { recordPath: join(folder, 'door-sum.json') })).rejects.toThrow(/The pixels the page hands on after the `texels` draw of frame 0 are not those of that draw/);
   });
 
   it('refuses loudly what it cannot read truly', async () => {

@@ -30,10 +30,18 @@
 // the patterns of code. What it reads is kept beside the record and apart from it; the record is not written.
 //
 // The site is drawn only where dist/ was built from the tree's head (./site-head.mjs).
+//
+// The door (the lead's ruling TX-25 of Dec 15, 2026; ./preset-core.mjs): the take is given, so a place is asked for.
+// Between the load and the first draw the tool passes mayRecord, and behind each draw mayKeep, before what the draw
+// gave is read, kept or compared. Each draw is the engine's own drawing of a frame of the take (./capture.mjs), under
+// the view the tool has set; the pixels are then asked of the page as before. Where the door says no the run ends
+// with the door's one line, which names the frame, and what this run kept or went on from is removed: no record
+// stands of a take that was refused.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { rootPath } from './config.mjs';
+import { HandsAtHead, PresetNotBuilt, mayKeep, mayRecord } from './preset-core.mjs';
 import { ofHead } from './site-head.mjs';
 import { AT_LEAST_WORDS, HELD_PARTS, WORDS_LIMIT, kindName, readKinds, readTexels, shown } from './texels-core.mjs';
 import { heldWordOf } from './texels-run.mjs';
@@ -179,37 +187,27 @@ export function underSumOf(frames) {
   return { frames: indexes.length, pixels, under, parts: rows, half };
 }
 
-/** The two draws of one frame, as the page hands them on, with the list of parts asked of the page after each draw. */
-async function frameOf(session, { index, width, height, tier, word = null }) {
-  const got = await session.page.evaluate(async ({ index, width, height, tier, word }) => {
+// The two draws of one frame, as the page hands them on, with the list of parts asked of the page after each draw,
+// and a third with a word where one is given. Each draw passes the door behind it (drawOf, below).
+async function frameOf(session, capture, loaded, { index, width, height, tier, word = null }) {
+  await session.page.evaluate(({ width, height, tier }) => {
     const s = window.showcase;
     s.setFormat({ width, height });
     s.setTier(tier);
-    s.setDiagnostic('texels', null);
-    await s.frame(index);
-    const coded = s.pixels();
-    const partsCoded = s.testscene.parts().map((row) => row.part);
-    s.setDiagnostic('ids', null);
-    await s.frame(index);
-    const named = s.pixels();
-    const partsNamed = s.testscene.parts().map((row) => row.part);
-    const out = { coded: { base64: coded.base64, width: coded.width, height: coded.height }, named: { base64: named.base64, width: named.width, height: named.height }, partsCoded, partsNamed, held: null, word: null };
-    if (word !== null) {
-      // The second word is the look's to know: the page hands it on as it was given, and says so.
-      const set = s.setDiagnostic('texels', word);
-      await s.frame(index);
-      const at = s.pixels();
-      out.held = { base64: at.base64, width: at.width, height: at.height };
-      out.word = set?.lightGroup ?? null;
-      s.setDiagnostic('texels', null);
-    }
-    return out;
-  }, { index, width, height, tier, word });
-  if (got.coded.width !== got.named.width || got.coded.height !== got.named.height) throw new Error(`The texels view and the ids view of frame ${index} are not of one size. Nothing was read of it.`);
-  if (JSON.stringify(got.partsCoded) !== JSON.stringify(got.partsNamed)) throw new Error(`The page's list of parts after the texels draw of frame ${index} is not its list after the ids draw. Nothing was read of it.`);
-  if (word !== null && (got.word !== word || got.held === null || got.held.width !== got.coded.width || got.held.height !== got.coded.height)) throw new Error(`The page was asked for the \`texels\` view of frame ${index} with the word "${word}" and took ${got.word === null || got.word === undefined ? 'none' : `"${got.word}"`}, or drew it at another size. Nothing was read of it.`);
-  return { texels: Buffer.from(got.coded.base64, 'base64'), ids: Buffer.from(got.named.base64, 'base64'), held: got.held === null ? null : Buffer.from(got.held.base64, 'base64'), width: got.coded.width, height: got.coded.height, parts: got.partsCoded };
+  }, { width, height, tier });
+  const coded = await drawOf(session, capture, loaded, index, 'texels', null);
+  const named = await drawOf(session, capture, loaded, index, 'ids', null);
+  // The second word is the look's to know: the page hands it on as it was given, and says so.
+  const held = word === null ? null : await drawOf(session, capture, loaded, index, 'texels', word);
+  if (word !== null) await session.page.evaluate(() => { window.showcase.setDiagnostic('texels', null); });
+  if (coded.width !== named.width || coded.height !== named.height) throw new Error(`The texels view and the ids view of frame ${index} are not of one size. Nothing was read of it.`);
+  if (JSON.stringify(coded.parts) !== JSON.stringify(named.parts)) throw new Error(`The page's list of parts after the texels draw of frame ${index} is not its list after the ids draw. Nothing was read of it.`);
+  if (word !== null && (held.word !== word || held.width !== coded.width || held.height !== coded.height)) throw new Error(`The page was asked for the \`texels\` view of frame ${index} with the word "${word}" and took ${held.word === null || held.word === undefined ? 'none' : `"${held.word}"`}, or drew it at another size. Nothing was read of it.`);
+  return { texels: coded.bytes, ids: named.bytes, held: held === null ? null : held.bytes, width: coded.width, height: coded.height, parts: coded.parts };
 }
+
+// What the door refuses: a preset that is not built, and a hand at the head. No record stands of such a take.
+const doorSaidNo = (error) => error instanceof HandsAtHead || error instanceof PresetNotBuilt;
 
 const wholeAbove0 = (v) => Number.isInteger(v) && v > 0;
 
@@ -254,6 +252,8 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
   const open = ofHead(capture.openShowcase, readHead);
   const session = await open({ mode: 'capture', width, height, tier, query: { scene: 'world' } });
   const started = now();
+  // True once the file at the record's path is this run's: gone on from, or written.
+  let mine = false;
   try {
     if (!(session.info?.world && session.info.world.drawn === true)) throw new Error('The page does not draw the world: the texels view is the world\'s. Nothing was read.');
     const views = session.info?.diagnostics?.built;
@@ -269,6 +269,7 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
         if (JSON.stringify(had.key) === JSON.stringify(key) && had.frames && typeof had.frames === 'object') {
           record = { ...record, frames: had.frames, heldAt: had.heldAt && typeof had.heldAt === 'object' ? had.heldAt : {} };
           kept = Object.keys(had.frames).length;
+          mine = true;
         }
       } catch { /* A record that cannot be read is not gone on from. */ }
     }
@@ -276,15 +277,17 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(`${path}.part`, JSON.stringify(record));
       renameSync(`${path}.part`, path);
+      mine = true;
     };
     const loaded = await capture.loadTake(session, take);
+    await mayRecord(session, loaded, { given: true });
     if (loaded?.frames !== take.frames) throw new Error(`The page loaded the take with ${String(loaded?.frames)} frames, and ${takePath} names ${take.frames}. Nothing was read.`);
     const readFrames = async (frames, pass) => {
       let drawn = 0;
       const from = now();
       for (const index of frames) {
         if (record.frames[index]) continue;
-        const got = await frameOf(session, { index, width, height, tier });
+        const got = await frameOf(session, capture, loaded, { index, width, height, tier });
         record.frames[index] = keptOfFrame(readTexels({ texels: got.texels, ids: got.ids, width: got.width, height: got.height, parts: got.parts, times, bar }));
         drawn += 1;
         if (drawn % 100 === 0) {
@@ -314,7 +317,7 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
       if (!HELD_PARTS.includes(row.part) || row.frame === null) continue;
       const at = `${row.part} ${row.frame}`;
       if (!record.heldAt[at]) {
-        const got = await frameOf(session, { index: row.frame, width, height, tier, word: heldWordOf(heldAtM) });
+        const got = await frameOf(session, capture, loaded, { index: row.frame, width, height, tier, word: heldWordOf(heldAtM) });
         const read = readTexels({ texels: got.texels, ids: got.ids, held: got.held, width: got.width, height: got.height, parts: got.parts, times, bar });
         const of = read.parts.find((r) => r.part === row.part)?.held ?? null;
         record.heldAt[at] = of === null ? { seen: false } : { seen: true, low: of.low, middle: of.middle, pixels: of.pixels, under: of.under, atLeast: of.atLeast };
@@ -324,9 +327,30 @@ export async function runTexelsTake({ flags, config, capture, readHead, readTake
     record.held = held;
     keep();
     return { lines: linesOfTake({ name, takePath, takeSha, take, tier, width, height, format, times, bar, every, round, passOne, passTwo: record.passTwo, rows, ofOne, used, kept, path, commit, held, heldAtM, leastPx, seconds: (now() - started) / 1000 }), record };
+  } catch (error) {
+    // A take the door refuses leaves no record: neither what this run wrote before the frame, nor what it went on from.
+    if (doorSaidNo(error) && mine) rmSync(path, { force: true });
+    throw error;
   } finally {
     await session.close();
   }
+}
+
+// One draw of a frame of the loaded take under a view: the view is set, the frame is drawn by the engine's own call,
+// the door is passed behind it, and then the pixels and the list of parts are asked of the page as it hands them on.
+// The pixels read are those of that draw: their sum is held against the sum the draw gave.
+async function drawOf(session, capture, loaded, index, view, word) {
+  const set = await session.page.evaluate(({ view, word }) => window.showcase.setDiagnostic(view, word)?.lightGroup ?? null, { view, word });
+  const drawn = await capture.drawFrame(session, index);
+  await mayKeep(session, loaded, index, { given: true });
+  const got = await session.page.evaluate(() => {
+    const s = window.showcase;
+    const at = s.pixels();
+    return { base64: at.base64, width: at.width, height: at.height, parts: s.testscene.parts().map((row) => row.part) };
+  });
+  const bytes = Buffer.from(got.base64, 'base64');
+  if (createHash('sha256').update(bytes).digest('hex') !== drawn.pixelSha256) throw new Error(`The pixels the page hands on after the \`${view}\` draw of frame ${index} are not those of that draw. Nothing was read of it.`);
+  return { bytes, width: got.width, height: got.height, parts: got.parts, word: set };
 }
 
 /**
@@ -423,6 +447,8 @@ async function kindsOfTake({ flags, config, name, capture, readHead, readTake, p
   const open = ofHead(capture.openShowcase, readHead);
   const session = await open({ mode: 'capture', width: key.width, height: key.height, tier: key.tier, query: { scene: 'world' } });
   const started = now();
+  // True once the file at the record's path is this run's: gone on from, or written.
+  let mine = false;
   try {
     if (!(session.info?.world && session.info.world.drawn === true)) throw new Error('The page does not draw the world: the texels view is the world\'s. Nothing was read.');
     const views = session.info?.diagnostics?.built;
@@ -436,6 +462,7 @@ async function kindsOfTake({ flags, config, name, capture, readHead, readTake, p
         if (JSON.stringify(had.key) === JSON.stringify(kept.key) && had.frames && typeof had.frames === 'object') {
           kept = { ...kept, frames: had.frames };
           keptFrames = frames.filter((index) => had.frames[index]).length;
+          mine = true;
         }
       } catch { /* What cannot be read is not gone on from. */ }
     }
@@ -443,13 +470,15 @@ async function kindsOfTake({ flags, config, name, capture, readHead, readTake, p
       mkdirSync(dirname(kindsPath), { recursive: true });
       writeFileSync(`${kindsPath}.part`, JSON.stringify(kept));
       renameSync(`${kindsPath}.part`, kindsPath);
+      mine = true;
     };
     const loaded = await capture.loadTake(session, take);
+    await mayRecord(session, loaded, { given: true });
     if (loaded?.frames !== key.take.frames) throw new Error(`The page loaded the take with ${String(loaded?.frames)} frames, and the record names ${key.take.frames}. Nothing was read.`);
     let drawn = 0;
     for (const index of frames) {
       if (kept.frames[index]) continue;
-      const got = await frameOf(session, { index, width: key.width, height: key.height, tier: key.tier, word: KINDS_WORD });
+      const got = await frameOf(session, capture, loaded, { index, width: key.width, height: key.height, tier: key.tier, word: KINDS_WORD });
       kept.frames[index] = keptOfKinds(readKinds({ texels: got.texels, kinds: got.held, ids: got.ids, width: got.width, height: got.height, parts: got.parts, times: key.times, bar: key.bar }));
       drawn += 1;
       if (drawn % 50 === 0) {
@@ -460,6 +489,10 @@ async function kindsOfTake({ flags, config, name, capture, readHead, readTake, p
     keep();
     const sum = underSumOf(Object.fromEntries(one.map((index) => [index, used[index]])));
     return { lines: linesOfKinds({ name, shownPath, kindsPath, key, format, commit, rows, frames, kinds: kept.frames, drawn, keptFrames, sum, seconds: (now() - started) / 1000 }), kinds: kept, record };
+  } catch (error) {
+    // A take the door refuses leaves no kinds kept of it; the record is not this run's, and is not touched.
+    if (doorSaidNo(error) && mine) rmSync(kindsPath, { force: true });
+    throw error;
   } finally {
     await session.close();
   }
