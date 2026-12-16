@@ -1,6 +1,6 @@
 # Addendum 022 · A test that starts a real command carries its own guard
 
-From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the film commands builder on the lead's mail of 11:09 PM MT that day, which gives the rule, its meaning and whom it binds, and on his mail of 11:18 PM MT that day, which rules on the places the draft left open. The words of rules 1 and 3 to 6 are the lead's; the rest of the wording is the drafter's, and the lead reads it. It is in force when the lead lands it on `main`. Addendum 023 kept the number 022 for it.
+From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the film commands builder on the lead's mail of 11:09 PM MT that day, which gives the rule, its meaning and whom it binds, and on his mails of 11:18 PM MT and 11:21 PM MT that day, which rule on the places the draft left open. The words of rules 1 and 3 to 6 are the lead's; the rest of the wording is the drafter's, and the lead reads it. It is in force when the lead lands it on `main`. Addendum 023 kept the number 022 for it.
 
 This file is read whole when it arrives. It rewrites no kit file and changes no key of `config/showcase.json`, no test and no check. It orders no mend by itself.
 
@@ -30,7 +30,7 @@ Rule 4. The second refusal is the test's own guard: the test does not start the 
 
 - There is one switch for all commands, a name of the environment: `REAL_COMMANDS_START`, given when it is set to `1`. The name is the drafter's, in the pattern of the names the tests read today, and it stands unless the lead rules otherwise.
 - Where the switch is not given, the case starts nothing, is shown as skipped by the test runner's own means, and says in one row which switch starts it.
-- The lines of the phase gates and the rows of the two sets of tests give the switch, so that no case is lost there. A case that a phase gate skips would be a check loosened, and this file allows none. So no standing test takes the guard before the phase gates and the two sets give the switch.
+- The lines of the phase gates and the rows of the two sets of tests give the switch, so that no case is lost there. A case that a phase gate skips would be a check loosened, and this file allows none. So no standing test takes the guard before the phase gates and the two sets give the switch. How the phase gates and the two sets give the switch is settled by the first mend that needs it, on the lead's order; until then no standing test takes the guard.
 
 Rule 5. That guard stands in the test's first form, before its first run, and is not added after one.
 
@@ -42,9 +42,9 @@ Rule 7. Why there are two. A new test is first run to be seen red, against a com
 
 It is told as it happened, and it is no fault laid on anyone.
 
-- Dec 15, 2026, 9:42:27 AM MT, in a builder's own tree: the first form of a new test of `npm run seq` was run to be seen red, before the command held the refusal the test asked of it. One of its cases started the real command once under the lower floor's flag. A second case of that run started it once more without that flag; it left nothing behind, and whether a page was opened for a moment is not known.
-- The command as it then stood did not decline. The lower floor took the first run and ended it: code 1, 0 frames written, about 1.6 s. No frame, no clip and no video was made. It left two lines in the lower floor's file of lines, the note of the run, and one folder holding one record of 1727 bytes. The lines and the note stay; the folder was removed by its name on the lead's ruling of that morning.
-- The builder found it the same morning by reading, while mending the test on another point, and told the lead unasked. In that mend each start gained a handed figure at which the command declines. By the meaning in Part A that is the command's own refusal once more, the first one. The guard of rule 4 is a different thing, and that test takes it at its next change (rule 6).
+- Dec 15, 2026, 9:42:27 AM MT, in a builder's own tree: the first form of a new test of `npm run seq` was run to be seen red, before the command held the refusal the test asked of it. One of its cases started the real command once under the lower floor's flag.
+- The command as it then stood did not decline. The lower floor took the run and ended it: code 1, 0 frames written, about 1.6 s. No frame, no clip and no video was made. It left two lines in the lower floor's file of lines, the note of the run, and one folder holding one record of 1727 bytes. The lines and the note stay; the folder was removed by its name on the lead's ruling of that morning.
+- The builder found it the same morning by reading, while mending the test on another point, and told the lead unasked. In that mend each start gained a handed figure at which the command declines. By the meaning in Part A that is the command's own refusal once more, the first one. The guard of rule 4 is a different thing, and that test takes it at its next change and not before rule 4 lets it (rule 6).
 
 ## Part D · What is changed and what is not
 
