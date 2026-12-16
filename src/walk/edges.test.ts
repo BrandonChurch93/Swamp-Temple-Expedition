@@ -13,7 +13,8 @@
 // No number of the layout or the config is written down here.
 import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
-import type { World, WorldState } from './contract.ts';
+import { partOf } from '../scenes/area.ts';
+import type { Solid, World, WorldState } from './contract.ts';
 import { REACHED_M } from './drive.ts';
 import { edgeFloors, edgeLists, type EdgeList } from './edges.ts';
 import { bedsOff, freeFigures } from './free.ts';
@@ -155,20 +156,46 @@ describe('the lists off the edges of the dry ways', () => {
     }
   });
 
-  // WAITING for a ruling of the manager's (the lead's note of Dec 4, 2026, 12:30 AM MT, point 2; the finding mailed
-  // to the lead at 12:34 AM MT). MEASURED that day: on the paved way he ends each list with his feet inside a
-  // kerb, a solid of the ground whose top is a step's rise over his floor and no more; the step stops him only at
-  // a solid higher than a step (./state.ts), and what holds him is the floor's edge. This test says what is
-  // wanted and is marked as failing: it goes red the day it holds, and the mark leaves then.
-  it.fails('WAITING for the ruling on the kerbs: at the end of a list his feet stand inside no solid of the ground', () => {
+  // The manager's ruling of Dec 4, 2026, 1:31 AM MT (kit/PROGRESS.md, Session log, Dec 4, 1:34 AM MT and
+  // Dec 11, 11:01 PM MT): the causeway's kerbs stay as laid; the walk is right. At a step's rise the floor
+  // edge holds him, not the kerb (./state.ts, stopOf).
+  it("at each list's end his feet stand inside no ground solid, except a kerb on the paved way no higher than a step's rise over his floor", () => {
+    const deck = partOf('causeway', 'Causeway deck (paved way)');
+    const kerbs = new Set(['Kerb, left', 'Kerb, right'].map((name) => partOf('causeway', name)));
+    const paved = lists.filter((l) => l.floor.id === deck);
+    expect(paved.length).toBeGreaterThan(0);
+    expect(new Set(paved.map((l) => JSON.stringify(l.place))).size).toBeGreaterThanOrEqual(figures.atLeast);
+
+    function check(list: EdgeList, solid: Solid): string {
+      const [x, y, z] = onSite(list).end.walker.feet;
+      const top = topOf(solid.shape);
+      if (!(inside(solid.shape, x, z) && bottomOf(solid.shape) <= y + REACHED_M && top > y + REACHED_M)) return 'clear';
+      if (list.floor.id === deck && kerbs.has(solid.id) && top <= topOf(list.floor.shape) + sources.config.walk.build.stepRiseM) return 'kerb';
+      return `${list.name}: in "${solid.id}"`;
+    }
+
+    const met: { list: EdgeList; solid: Solid }[] = [];
     const inSolid: string[] = [];
     for (const list of lists) {
-      const [x, y, z] = onSite(list).end.walker.feet;
       for (const solid of world.ground.solids) {
-        if (inside(solid.shape, x, z) && bottomOf(solid.shape) <= y + REACHED_M && topOf(solid.shape) > y + REACHED_M) inSolid.push(`${list.name}: in "${solid.id}"`);
+        const result = check(list, solid);
+        if (result === 'kerb') met.push({ list, solid });
+        else if (result !== 'clear') inSolid.push(result);
       }
     }
     expect(inSolid).toEqual([]);
+    expect(met.map(({ list }) => list.name)).toEqual(paved.map((l) => l.name));
+    expect(new Set(met.map(({ solid }) => solid.id))).toEqual(kerbs);
+
+    // Two broken copies at the same end, not a new walk that could stop him short of it.
+    const { list, solid } = met[0];
+    const raised = structuredClone(solid);
+    if (raised.shape.kind !== 'box') throw new Error(solid.id);
+    raised.shape.centre[1] += body / 2;
+    raised.shape.size[1] += body;
+    const other = { ...solid, id: partOf('causeway', 'Not a kerb') };
+    expect(check(list, raised)).toBe(`${list.name}: in "${raised.id}"`);
+    expect(check(list, other)).toBe(`${list.name}: in "${other.id}"`);
   });
 
   it('fail where the sides are open, the beds floors a fall ends on: each list leaves its floor or is set back (the broken copy)', () => {
