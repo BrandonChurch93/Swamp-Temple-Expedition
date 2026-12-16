@@ -391,7 +391,7 @@ Gathered for the unit's owner. The unit is `scenes_far_builder`'s (`kit/PROGRESS
   "state": {
     "preset": "logrun",
     "tick": 135,
-    "note": "The build's own reading (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2): the unit as the walker first comes to it, the world made anew from the preset `logrun` at tick 0, with the config's seed and no inputs. To be checked beside its picture (S06). Added Dec 4, 2026, 1:13 AM MT. A TRIAL since Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1), not ruled: tick 135 in place of tick 0. At tick 0 the first log hangs on the corridor's axis, 0.45 m before this camera, and is all the view sees. At tick 135 the three logs are at the far ends of their swing: the first, the nearest, 0.8 m to the left, as S06 has it; the second to the right and the third to the left, each opposite to the one before it, where S06 has the second in the middle and the third to the right. The corridor shows between them (MEASURED by rays from the camera against the stand-ins, and seen in the still). Kept as the trial has it by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (A): tick 135 or tick 45 is judged by day beside S06 (written 2:53 AM MT)."
+    "note": "RULED by addendum 023, rules 4 and 10, in force Dec 15, 2026, 10:37 PM MT: this view stands at the preset `logrun`, tick 135, and is a trial no longer. The world is made anew from the preset with the config's seed and no inputs. The look by day between tick 135 and tick 45 beside S06 is not owed: tick 135 stands, and rule 2 of that addendum is the way if the quality round wants another tick. To be checked beside its picture (S06). Reworded Dec 16, 2026, by the lead's mail TX-43 of 11:17:34 AM MT, the step of F1 of that addendum. HISTORY, kept from the note as it stood; its measures are of Dec 4, 2026 and were not measured again at the reword: at tick 0 the first log hangs on the corridor's axis, 0.45 m before this camera, and is all the view sees. At tick 135 the three logs are at the far ends of their swing: the first, the nearest, 0.8 m to the left, as S06 has it; the second to the right and the third to the left, each opposite to the one before it, where S06 has the second in the middle and the third to the right. The corridor shows between them (MEASURED Dec 4, 2026 by rays from the camera against the stand-ins, and seen in the still of that day). The build's own reading was the unit as the walker first comes to it, the preset `logrun` at tick 0 (the lead's note n2205 of Dec 4, 2026, 1:08 AM MT, points 1 and 2; added Dec 4, 2026, 1:13 AM MT). Tick 135 stood in place of tick 0 as a trial from Dec 4, 2026, 2:35 AM MT (the lead's note n2260 of 2:11 AM MT, point 1) and was kept as the trial had it by the lead's note n2300 of Dec 4, 2026, 2:51 AM MT (A), which left tick 135 or tick 45 to be judged by day beside S06 (written 2:53 AM MT)."
   }
 }
 ```
@@ -563,6 +563,10 @@ Gathered for the unit's owner. The unit is `scenes_far_builder`'s (`kit/PROGRESS
 
 > - The pieces of the escape and the round door (`kit/03-METHOD.md`, lines 247 and 255), the spiked logs and the boat follow the same reading when they are built. Which of them bends is the builder's to say.
 
+`kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part C · The three rows of the record, line 27:
+
+> Rule 4. `logrun.test` stands at the preset `logrun`, tick 135. At tick 0 the first log hangs 0.45 m before the layout's camera and fills the frame.
+
 ## Its area in `world/layout.json`
 
 Copied from `world/layout.json` by the script so that the sheet can be read; the layout stays the source and wins (`kit/02-SUBJECT.md`, The route, line 47).
@@ -698,4 +702,5 @@ Read each from its file; nothing of them is copied here.
 - `kit/12-SOUND.md`, 3. The list; 5. Spending; 8. In the world.
 - `kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words.
 - `kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md`, Part A · Two lines of the kit that differ.
+- `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part A · What it rests on; Part C · The three rows of the record; Part D · The kit's two lines and the manager's word; Part F · What is open.
 - `world/layout.json`, area 9, `obstacles` and `changes`: the log run in the escape.

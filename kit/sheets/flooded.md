@@ -456,7 +456,7 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("fl
   "state": {
     "preset": "flooded",
     "tick": 0,
-    "note": "A trial of engine_builder, not ruled (the lead's note n3030 of Dec 5, 2026, 11:45 AM MT, as tools_builder passed its point 5 on: a view at S10's camera): the world made anew from the preset `flooded` at tick 0, with the config's seed and no inputs: the same state and the same tick as views.flooded.test. To be checked beside its picture (S10). Added Dec 5, 2026, 12:58 PM MT."
+    "note": "RULED by the lead's mail TX-43 of Dec 16, 2026, 11:17:34 AM MT: this view stands at the preset `flooded`, tick 0, the same state and the same tick as views.flooded.test, and is a trial no longer. Its camera stands under the water on purpose, as rule 2 of addendum 023 has it; its camera, preset and tick do not change. The world is made anew from the preset with the config's seed and no inputs. To be checked beside its picture (S10). Reworded Dec 16, 2026, by that mail. HISTORY, kept from the note as it stood: a trial of engine_builder (the lead's note n3030 of Dec 5, 2026, 11:45 AM MT, as tools_builder passed its point 5 on: a view at S10's camera), added Dec 5, 2026, 12:58 PM MT."
   },
   "note": "The camera is the layout's own for S10 and stands under the water's top: the still shows the room from under the surface, whatever the walker's own head does in that state. A still beside a picture: no hands, no tools and no messages are drawn in it."
 }
@@ -898,3 +898,4 @@ Read each from its file; nothing of them is copied here. Each heading named hold
 - `kit/addenda/007-the-card-third-version-figures-cue-row.md`, Part C · One cue row (line 143).
 - `kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words (line 103).
 - `kit/addenda/009-the-layouts-seventh-pass.md`, Addendum 009 · The layout's seventh pass (line 5); Part A · The entries of `world/layout.json` that change (lines 37, 39, 40, 70, 72); Why it exists (line 138).
+- `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part A · What it rests on (line 11); Part B · The rule (line 21).

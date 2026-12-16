@@ -1034,5 +1034,6 @@ Read each from its file; nothing of them is copied here.
 - `kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change; Part B · Rules in words (no data changed); Why it exists.
 - `kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words.
 - `kit/addenda/014-the-layouts-ninth-pass.md`, Part A · The layout's ninth pass; Part B · The roots on the hall's walls and floor.
+- `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part A · What it rests on; Part D · The kit's two lines and the manager's word.
 - `world/layout.json`, area 9, `obstacles` and `changes`: the hall of roots in the escape.
 - `kit/sheets/spider.md`: the sheet of the unit `spider`, whose area is 6 too (`config/showcase.json`, `units.spider.area`).
