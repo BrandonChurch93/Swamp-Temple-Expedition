@@ -6,8 +6,14 @@
 // It is refused too where the page's script names no commit, or one built from changed files, or, a commit
 // being asked for, another one (the deputy's note n3822 of Dec 10, 2026, 6:45 PM MT: a build made from a git
 // archive, with no .git, says commit:null and dirty:null).
+// One packed file is read inside: the take the working page plays, at the one path REPLAY, and only where its
+// bytes unpack whole and hold a take as the walk writes it (the lead's order GC-REPLAY-1 of Dec 16, 2026,
+// 11:26 AM MT). Every other packed file stays unread and UNKNOWN, as before.
 // Plain functions on data: nothing here reads a disk or opens an address.
-import { FAIL, PASS, UNKNOWN, firstLoadFiles, siteLines } from './hostcheck-core.mjs';
+import { constants } from 'node:buffer';
+import { gunzipSync, inflateRawSync } from 'node:zlib';
+import { FAIL, MEGABYTE, PASS, UNKNOWN, firstLoadFiles, siteLines } from './hostcheck-core.mjs';
+import { walkTakeOf } from './seq-core.mjs';
 
 /** The word every name of that interface holds, in any case of letters, with the letters that stand beside it. */
 const NAME = /[A-Za-z0-9_$]*pointerlock[A-Za-z0-9_$]*/gi;
@@ -29,17 +35,105 @@ export function lockNames(text) {
 const PACKED = /\.(gz|br|zst|zip|tgz|7z)$/i;
 
 /**
- * The lines on the lock. `files` is every file of the folder as { path, bytes }; `namesOf(path)` gives
- * lockNames of the file's whole content. Returns a list of { id, result, text }; a file that names the lock
- * fails `lock.names` and is named there with its names. A packed file makes `lock.packed` UNKNOWN.
+ * The one packed file whose inside is read: the take the working page plays, by its whole path from the folder's
+ * root, letter for letter. A packed file of any other name, or of this name in another case of letters or in
+ * another folder, is not this file.
  */
-export function lockLines({ files, namesOf }) {
+export const REPLAY = 'takes/whole.take.json.gz';
+/**
+ * The config's key for the most the take may unpack to, in MB of MEGABYTE bytes: more is refused, not read. The
+ * number is the config's alone (addendum 005, rule 23; the lead's ruling GC-REPLAY-2 of Dec 16, 2026, 11:42 AM MT):
+ * none of it stands in this file, and where the config holds none the take is not read.
+ */
+export const REPLAY_LIMIT_KEY = 'tools.lockcheck.replayUnpackedMaxMb';
+/** That limit in bytes, from the whole config; null where the key holds no whole number of MB above zero. */
+export function replayLimit(config) {
+  const mb = config?.tools?.lockcheck?.replayUnpackedMaxMb;
+  return Number.isSafeInteger(mb) && mb > 0 && Number.isSafeInteger(mb * MEGABYTE) ? mb * MEGABYTE : null;
+}
+/** The keys the walk writes into its take file and into the take there (src/walk/play.ts, takeOf): no other key passes. */
+const FILE_KEYS = ['format', 'list', 'take', 'areas'];
+const TAKE_KEYS = ['preset', 'seed', 'inputs', 'frames'];
+/** The largest seed the page takes (src/capture/interface.ts, loadTake). */
+const SEED_MOST = 0xffffffff;
+/** A gzip file's plain header and its end, the sum (CRC-32) and the length, in bytes (RFC 1952). */
+const GZIP_HEAD = 10;
+const GZIP_END = 8;
+
+/**
+ * The bytes inside a file packed with gzip, where the file is one whole member and nothing else: a plain header
+ * of ten bytes (as `gzip -n` and node write it), the packed bytes read to their own end, then the eight bytes of
+ * sum and length, and no byte behind them. zlib's own reader then checks the sum and the length. Never more than
+ * `limit` bytes are unpacked. Throws in words; returns { plain, deflate }: the bytes, and how many packed bytes held them.
+ */
+function unpackedWhole(bytes, limit) {
+  if (bytes.length < GZIP_HEAD + GZIP_END || bytes[0] !== 0x1f || bytes[1] !== 0x8b || bytes[2] !== 8) throw new Error('it is no file packed with gzip (it does not start with the bytes 1f 8b 08, or is shorter than a header and an end)');
+  if (bytes[3] !== 0) throw new Error(`its gzip header holds more than the plain ten bytes (flags ${bytes[3]}): pack the take with gzip -9 -n`);
+  const unpack = (run) => {
+    try { return run(); } catch (e) { throw new Error(e.code === 'ERR_BUFFER_TOO_LARGE' ? `it unpacks to more than ${limit} bytes` : `it cannot be unpacked (${e.message})`); }
+  };
+  const raw = unpack(() => inflateRawSync(bytes.subarray(GZIP_HEAD), { info: true, maxOutputLength: limit }));
+  const behind = bytes.length - GZIP_HEAD - raw.engine.bytesWritten - GZIP_END;
+  if (behind < 0) throw new Error(`its end is cut off: ${-behind} of the ${GZIP_END} bytes of its sum and length are missing`);
+  if (behind > 0) throw new Error(`${behind} byte(s) lie behind its one gzip member`);
+  return { plain: unpack(() => gunzipSync(bytes, { maxOutputLength: limit })), deflate: raw.engine.bytesWritten };
+}
+
+/**
+ * The line on the packed take, `lock.replay`, from the file's bytes. It passes only where the file was read whole:
+ * one gzip member with its sum and length right (unpackedWhole), UTF-8, JSON, the take file as the walk writes it
+ * (walkTakeOf of ./seq-core.mjs, held to `format`, the walk's own name for that file) with no key the walk does
+ * not write, a preset, and a seed the page takes. Its text says what was counted. Whether the page knows the
+ * preset and plays the take to its end is not measured here: that needs the page.
+ * The names of the mouse lock inside are read twice: in the unpacked bytes, a byte to a letter, and in the JSON
+ * written anew, where no \u escape hides a letter. `inside` lists them, for lock.names.
+ * `limit` is the most bytes it may unpack to, the caller's from the config (replayLimit): there is none here.
+ * It FAILS where the bytes are not such a file, and is UNKNOWN where `format` is no name or `limit` is no whole
+ * number of bytes above zero that node holds in one piece: nothing passes unread.
+ */
+export function replayLine({ bytes, format, limit }) {
+  const line = (result, text, inside = []) => ({ id: 'lock.replay', result, text, inside });
+  if (typeof format !== 'string' || !format) return line(UNKNOWN, `${REPLAY} is not read: the walk names no format for its take file (src/walk/play.ts, TAKE_FORMAT), so what a take is could not be measured`);
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > constants.MAX_LENGTH) return line(UNKNOWN, `${REPLAY} is not read: config/showcase.json holds no whole number of MB above zero, that node can hold in one piece, in ${REPLAY_LIMIT_KEY}, so how far the take may be unpacked could not be measured`);
+  try {
+    const { plain, deflate } = unpackedWhole(bytes, limit);
+    let file;
+    try { file = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain)); } catch (e) { throw new Error(`its ${plain.length} unpacked byte(s) are no JSON in UTF-8 (${e.message})`); }
+    const { take, entries } = walkTakeOf(file, { format, name: 'the file inside' });
+    const more = [...Object.keys(file).filter((key) => !FILE_KEYS.includes(key)), ...Object.keys(take).filter((key) => !TAKE_KEYS.includes(key)).map((key) => `take.${key}`)];
+    if (more.length) throw new Error(`the file inside holds what the walk does not write: ${more.join(', ')}`);
+    if (typeof take.preset !== 'string' || !take.preset) throw new Error('the take inside names no preset');
+    if (!Number.isInteger(take.seed) || take.seed > SEED_MOST) throw new Error(`the seed of the take inside is no whole number from 0 to ${SEED_MOST}: ${JSON.stringify(take.seed)}`);
+    const inside = [{ path: `${REPLAY}, unpacked`, names: lockNames(plain.toString('latin1')) }, { path: `${REPLAY}, its JSON written anew`, names: lockNames(JSON.stringify(file)) }];
+    const times = inside.map((f) => f.names.reduce((sum, n) => sum + n.times, 0));
+    return line(PASS, `${REPLAY} read whole: ${bytes.length} packed bytes, one gzip member (${GZIP_HEAD} of header, ${deflate} packed, ${GZIP_END} of sum and length, 0 behind), sum and length right by zlib; ${plain.length} unpacked bytes, JSON in UTF-8 (of ${limit} it may unpack to, ${REPLAY_LIMIT_KEY}); the take as the walk writes it ("${format}"): preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} input(s) from tick ${take.inputs[0].tick} to tick ${take.inputs[take.inputs.length - 1].tick}, ${take.frames} frame(s), ${entries.length} area(s); the mouse lock is named ${times[0]} time(s) in the unpacked bytes and ${times[1]} in the JSON written anew`, inside.filter((f) => f.names.length > 0));
+  } catch (e) {
+    return line(FAIL, `${REPLAY} is not read whole, and no packed file passes unread: ${e.message.length > 600 ? `${e.message.slice(0, 600)}...` : e.message}`);
+  }
+}
+
+/**
+ * The lines on the lock. `files` is every file of the folder as { path, bytes }; `namesOf(path)` gives
+ * lockNames of the file's whole content, packed or not. Returns a list of { id, result, text }; a file that names
+ * the lock fails `lock.names` and is named there with its names. A packed file makes `lock.packed` UNKNOWN.
+ * `replay()`, where it is handed in and the folder holds REPLAY, gives { bytes, format, limit } of that one file:
+ * its own bytes, the walk's name for its take file, and the config's limit (replayLimit). Its line is then
+ * `lock.replay` (replayLine), the names inside it count for `lock.names`, and it is left out of `lock.packed`.
+ * Where no `replay` is handed in, or it cannot give the bytes, the file is never passed: it stays UNKNOWN.
+ */
+export function lockLines({ files, namesOf, replay }) {
   const lines = [];
-  const naming = files.map((f) => ({ path: f.path, names: namesOf(f.path) })).filter((f) => f.names.length > 0);
+  let inside = null;
+  if (typeof replay === 'function' && files.some((f) => f.path === REPLAY)) {
+    try { inside = replayLine(replay()); } catch (e) { inside = { id: 'lock.replay', result: UNKNOWN, text: `${REPLAY} could not be read (${e.message})`, inside: [] }; }
+  }
+  const naming = [...files.map((f) => ({ file: f.path, path: f.path, names: namesOf(f.path) })).filter((f) => f.names.length > 0), ...(inside?.inside ?? []).map((f) => ({ file: REPLAY, ...f }))];
+  const also = inside?.result === PASS ? `, and none inside ${REPLAY}, unpacked` : '';
   lines.push(naming.length
-    ? { id: 'lock.names', result: FAIL, text: `${naming.length} of ${files.length} file(s) name the mouse lock: ${naming.map((f) => `${f.path} (${f.names.map((n) => `${n.name} x${n.times}`).join(', ')})`).join('; ')}. The hosting refuses such a folder; the build for the working address holds none (npm run build -- --mode working)` }
-    : { id: 'lock.names', result: PASS, text: `none of ${files.length} file(s) names the mouse lock (no "pointerlock" in any case of letters, in any file, read whole)` });
-  const packed = files.filter((f) => PACKED.test(f.path));
+    ? { id: 'lock.names', result: FAIL, text: `${new Set(naming.map((f) => f.file)).size} of ${files.length} file(s) name the mouse lock: ${naming.map((f) => `${f.path} (${f.names.map((n) => `${n.name} x${n.times}`).join(', ')})`).join('; ')}. The hosting refuses such a folder; the build for the working address holds none (npm run build -- --mode working)` }
+    : { id: 'lock.names', result: PASS, text: `none of ${files.length} file(s) names the mouse lock (no "pointerlock" in any case of letters, in any file, read whole${also})` });
+  if (inside) lines.push({ id: inside.id, result: inside.result, text: inside.text });
+  const packed = files.filter((f) => PACKED.test(f.path) && !(inside && f.path === REPLAY));
   if (packed.length) lines.push({ id: 'lock.packed', result: UNKNOWN, text: `${packed.length} packed file(s) whose inside is not read: ${packed.map((f) => f.path).join(', ')}` });
   return lines;
 }
@@ -103,10 +197,11 @@ export function buildLines({ files, read, commit }) {
 /**
  * Every line of the check: the lock, the build, then hostcheck's own lines on the site's files, bytes, largest file and
  * first load (./hostcheck-core.mjs, siteLines). Its line on the sound packs is left to hostcheck, which reads
- * the packs' index. `read(path)` gives a file's text; `commit` is the commit asked for, or undefined.
+ * the packs' index. `read(path)` gives a file's text; `commit` is the commit asked for, or undefined; `replay`
+ * is lockLines' reader of the one packed take, or undefined.
  */
-export function folderLines({ settings, files, namesOf, read, commit }) {
-  return [...lockLines({ files, namesOf }), ...buildLines({ files, read, commit }), ...siteLines({ settings, files, read }).filter((l) => l.id !== 'site.packs')];
+export function folderLines({ settings, files, namesOf, read, commit, replay }) {
+  return [...lockLines({ files, namesOf, replay }), ...buildLines({ files, read, commit }), ...siteLines({ settings, files, read }).filter((l) => l.id !== 'site.packs')];
 }
 
 /** The end: refused where a line fails or could not be measured. Nothing passes by silence. */
