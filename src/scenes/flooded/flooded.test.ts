@@ -389,6 +389,35 @@ describe('one closing hand, one pull', () => {
     expect(stepState(site, state, aim(state, second)).state.walker.table.tools.lantern).toBe('rides');
   });
 
+  it.each([0, 0.09])('takes both closings for one pull, each hand %s m from the second ring centre', (dz) => {
+    const main = aim(ready, [second[0], second[1], second[2] - dz]).hands.other;
+    const other = aim(ready, [second[0], second[1], second[2] + dz]).hands.other;
+    const open = { ...still, hands: { main, other }, grip: { main: false, other: false } };
+    const shut = { ...open, grip: { main: true, other: true } };
+    const free = stepState(site, ready, open).state;
+    const hands = (s: WorldState) => [handsOf(s).hands.main.holds, handsOf(s).hands.other.holds];
+    expect(free.walker.table.at).toBe('flooded.catch1');
+    expect(free.walker.table.tools.lantern).toBe('rides');
+    expect(hands(free)).toEqual([null, null]);
+    let s = free;
+    const seen = [shut, shut, open].map((input) => {
+      const { state, events } = stepState(site, s, input);
+      s = state;
+      const acts = events.flatMap((e) => e.kind === 'table' && (e.event.kind === 'mechanism' || e.event.kind === 'tool') ? [e.event.kind] : []);
+      return [s.walker.table.at, acts, s.walker.table.tools.lantern, hands(s), s.walker.grip];
+    });
+    expect(seen).toEqual([
+      ['flooded.catch2', ['mechanism'], 'rides', [null, null], shut.grip],
+      ['flooded.catch2', [], 'rides', [null, null], shut.grip],
+      ['flooded.catch2', [], 'rides', [null, null], open.grip],
+    ]);
+    // Both close at the same points, but only the main hand met the ring a tick before.
+    const clear = stepState(site, free, { ...open, hands: { main, other: still.head } }).state;
+    const draw = stepState(site, clear, shut).state;
+    expect(draw.walker.table.at).toBe('flooded.catch2');
+    expect(hands(draw)).toEqual([null, 'lantern']);
+  });
+
   it('lets the main hand draw on the same tick as the other hand pulls', () => {
     const main = { ...still.hands.main, p: inRig(handsOf(ready).rides.machete, ready.walker) };
     const rest = aim(ready, second);

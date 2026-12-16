@@ -284,8 +284,8 @@ export interface TickContext {
   stream(part?: string): Stream;
   /** Reports an act of the table, which steps at once and says whether it held. `p` is where it happened;
    * `met` is what a thing met, for a row whose cue goes by it (wood, stone, water, mud, reeds).
-   * `grip` names a hand whose closing this act uses up if the table takes it. */
-  act(input: Input, where?: { p?: Vec3; met?: string; grip?: HandName }): StepResult;
+   * `grip` names the hand or hands whose closing this act uses up if the table takes it. */
+  act(input: Input, where?: { p?: Vec3; met?: string; grip?: HandName | 'both' }): StepResult;
   /** Asks for the set-back of the obstacle the walker is in. `by` says in a word what got the walker. False where the table has no set-back there. */
   setBack(by: string): boolean;
   /** Sets off a cue of the sound list that no row's act carries by itself (a bed, a sound that runs while a hand turns). */

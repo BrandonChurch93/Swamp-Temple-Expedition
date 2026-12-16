@@ -653,7 +653,7 @@ export interface Reach {
   shape: Shape;
   /** `tool`: the hand that holds the row's tool comes into the shape. `grip`: a hand closes inside it. `feet`: the walker steps into it. */
   by: 'tool' | 'grip' | 'feet';
-  /** The pull of a ring has the closing hand to itself for this tick. */
+  /** The pull of a ring has each hand that closes on it to itself for this tick. */
   usesGrip?: boolean;
 }
 
@@ -728,7 +728,7 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
     const row = actsFrom(tick.world.table, tick.table().at).find((r) => actsOn(r, reach.verb, reach.thing));
     if (!row) continue;
     let where: Vec3 | null = null;
-    let grip: HandName | undefined;
+    let grip: HandName | 'both' | undefined;
     if (reach.by === 'feet') {
       const [now, was] = [tick.walker.feet, tick.before.walker.feet];
       if (inside(reach.shape, now[0], now[2]) && !inside(reach.shape, was[0], was[2])) where = now;
@@ -744,9 +744,10 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
       } else {
         for (const hand of HANDS) {
           if (tick.gripped[hand] && !tick.gripUsed?.[hand] && meets(handShape(slot, tick.world, hand), reach.shape)) {
-            where = tick.walker.hands[hand].p;
-            if (reach.usesGrip) grip = hand;
-            break;
+            // One pull at the first hand's point, even when both close on this ring.
+            where ??= tick.walker.hands[hand].p;
+            if (!reach.usesGrip) break;
+            grip = grip ? 'both' : hand;
           }
         }
       }
@@ -757,9 +758,9 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
         const now = tick.walker.hands[hand].p;
         const entered = reach.by === 'tool' ? !holds(reach.shape, tick.before.walker.hands[hand].p) : tick.gripped[hand] && !tick.gripUsed?.[hand];
         if (holds(reach.shape, now) && entered) {
-          where = now;
-          if (reach.usesGrip) grip = hand;
-          break;
+          where ??= now;
+          if (!reach.usesGrip) break;
+          grip = grip ? 'both' : hand;
         }
       }
     }
