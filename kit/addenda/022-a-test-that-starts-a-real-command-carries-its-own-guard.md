@@ -1,6 +1,6 @@
 # Addendum 022 · A test that starts a real command carries its own guard
 
-From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the film commands builder on the lead's mail of 11:09 PM MT that day, which gives the rule, its meaning and whom it binds, and on his mails of 11:18 PM MT and 11:21 PM MT that day, which rule on the places the draft left open. The words of rules 1 and 3 to 6 are the lead's; the rest of the wording is the drafter's, and the lead reads it. It is in force when the lead lands it on `main`. Addendum 023 kept the number 022 for it.
+From the lead, the Builder of this project, Dec 15, 2026, after the build started. Drafted by the film commands builder on the lead's mail of 11:09 PM MT that day, which gives the rule, its meaning and whom it binds, and on his mails of 11:18 PM MT, 11:21 PM MT and 11:23 PM MT that day, which rule on the places the draft left open. The words of rules 1 and 3 to 6 are the lead's; the rest of the wording is the drafter's, and the lead reads it. It is in force when the lead lands it on `main`. Addendum 023 kept the number 022 for it.
 
 This file is read whole when it arrives. It rewrites no kit file and changes no key of `config/showcase.json`, no test and no check. It orders no mend by itself.
 
@@ -26,11 +26,11 @@ Rule 2. A real command, here, is one of the project's own commands, started by a
 
 Rule 3. The first refusal is the command's own, which declines by its flag or its floor.
 
-Rule 4. The second refusal is the test's own guard: the test does not start the real command at all unless a named switch says it may. The switch, as the lead ruled it on Dec 15, 2026, 11:18 PM MT:
+Rule 4. The second is the test's own guard: the test does not start the real command at all unless a named switch says it may. The switch, as the lead ruled it on Dec 15, 2026, 11:18 PM MT:
 
 - There is one switch for all commands, a name of the environment: `REAL_COMMANDS_START`, given when it is set to `1`. The name is the drafter's, in the pattern of the names the tests read today, and it stands unless the lead rules otherwise.
 - Where the switch is not given, the case starts nothing, is shown as skipped by the test runner's own means, and says in one row which switch starts it.
-- The lines of the phase gates and the rows of the two sets of tests give the switch, so that no case is lost there. A case that a phase gate skips would be a check loosened, and this file allows none. So no standing test takes the guard before the phase gates and the two sets give the switch. How the phase gates and the two sets give the switch is settled by the first mend that needs it, on the lead's order; until then no standing test takes the guard.
+- The lines of the phase gates and the rows of the two sets of tests, the quick set and the slow set (`tests/QUICK-SET.txt` and `tests/SLOW-SET.txt`), give the switch, so that no case is lost there. A case that a phase gate skips would be a check loosened, and this file allows none. So no standing test takes the guard before the phase gates and the two sets give the switch. How the lines of the phase gates and the rows of the two sets give the switch is settled on the lead's order, by the first hand-in that needs it. Until that hand-in no test takes the guard, new or standing. So the first new test that starts a real command comes in that same hand-in or after it, and never before.
 
 Rule 5. That guard stands in the test's first form, before its first run, and is not added after one.
 
@@ -57,6 +57,6 @@ It is told as it happened, and it is no fault laid on anyone.
 
 F1, on what a real command is, and F2, on the switch, were ruled by the lead on Dec 15, 2026, 11:18 PM MT, and stand in rules 2 and 4. One point stays.
 
-- F3. The standing tests that start a real command today. Their list went to the lead with the drafter's hand-in and is not in this file. They are mended at their next change, or sooner on the lead's order (rule 6).
+- F3. The standing tests that start a real command today. Their list went to the lead with the drafter's hand-in and is not in this file. They are mended at their next change, or sooner on the lead's order, and not before rule 4 lets it (rule 6).
 
 Nothing in this file allows a paid call, a film render, a publish, a removal, or a check loosened or removed.
