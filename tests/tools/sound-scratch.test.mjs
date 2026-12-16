@@ -34,7 +34,10 @@ describe('the scratch folders of the sound\'s tests', () => {
     expect(run.status, run.stdout + run.stderr).toBe(0);
     expect(run.stdout).toMatch(/Tests\s+\d+ passed/);
     expect(left(temp)).toEqual([]);
-  });
+    // A limit of time of this case's own: 240000 ms, in place of the 120000 ms that vitest.config.ts gives every test
+    // (the lead's ruling of Dec 15, 2026, 9:25 PM MT, moved knowingly). The case is housekeeping whose time follows
+    // the machine's load, a whole run of the sound's tests; it asks nothing of the product, and no other timed case is moved.
+  }, 240000);
 
   it('are gone after a test that fails, and after one that made its folder before any test ran', () => {
     const temp = join(scratch, 'failing');

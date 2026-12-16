@@ -1,5 +1,5 @@
 # The quick set: the gate beside each group of landings, run whole. One test file a line.
-# Every test file not in tests/SLOW-SET.txt stands here; a file that builds a site or starts a browser stands in the slow list whatever its seconds. It only grows; no file leaves it without the lead's word.
+# Every test file not in tests/SLOW-SET.txt stands here; a file that builds a site or starts a browser, or that reads the built site and builds none, stands in the slow list whatever its seconds. It only grows; no file leaves it without the lead's word.
 src/build/credits.test.ts
 src/build/notices.test.ts
 src/build/page-still.test.ts
@@ -293,7 +293,6 @@ tests/tools/hostcheck-twins.test.mjs
 tests/tools/hostcheck.test.mjs
 tests/tools/judged.test.mjs
 tests/tools/kept-take.test.mjs
-tests/tools/launcher.test.mjs
 tests/tools/lockcheck.test.mjs
 tests/tools/loop.test.mjs
 tests/tools/look.test.mjs
@@ -310,7 +309,6 @@ tests/tools/parts.test.mjs
 tests/tools/record-list.test.mjs
 tests/tools/record.test.mjs
 tests/tools/redraw-core.test.mjs
-tests/tools/render-local.test.mjs
 tests/tools/runner.test.mjs
 tests/tools/secrets-looked-at.test.mjs
 tests/tools/secrets.test.mjs
