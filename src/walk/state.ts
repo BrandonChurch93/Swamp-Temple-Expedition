@@ -906,15 +906,21 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const slots: WorldState['slots'] = {};
   const gripped = { main: inputs.grip.main && !before.walker.grip.main, other: inputs.grip.other && !before.walker.grip.other };
   const letGo = { main: !inputs.grip.main && before.walker.grip.main, other: !inputs.grip.other && before.walker.grip.other };
+  const gripUsed: Partial<Record<HandName, boolean>> = {};
   for (const s of world.systems) {
     const ctx: TickContext = {
-      world, seed: before.seed, tick, inputs, before, walker, gripped, letGo,
+      world, seed: before.seed, tick, inputs, before, walker, gripped, letGo, gripUsed,
       table: () => table,
       stream: streamOf(before.seed, s.name, `tick/${tick}`),
-      act(input: Input, where?: { p?: Vec3; met?: string }): StepResult {
+      act(input, where): StepResult {
         const r = stepTable(world.table, table, input);
-        if (r.ok) table = r.walker;
-        else events.push({ kind: 'refused', system: s.name, what: `${input.verb}${input.thing === undefined ? '' : ` ${input.thing}`}`, why: r.why ?? '' });
+        if (r.ok) {
+          table = r.walker;
+          if (where?.grip === 'both') {
+            if (gripped.main) gripUsed.main = true;
+            if (gripped.other) gripUsed.other = true;
+          } else if (where?.grip && gripped[where.grip]) gripUsed[where.grip] = true;
+        } else events.push({ kind: 'refused', system: s.name, what: `${input.verb}${input.thing === undefined ? '' : ` ${input.thing}`}`, why: r.why ?? '' });
         for (const event of r.events) events.push({ kind: 'table', ...(r.act === undefined ? {} : { act: r.act }), event });
         for (const c of cuesOf(world, r, where?.met, named)) events.push({ kind: 'cue', ...c, ...(where?.p ? { p: where.p } : {}) });
         return r;

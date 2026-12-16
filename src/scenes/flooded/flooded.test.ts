@@ -3,12 +3,15 @@
 // reported once, and the same frame from the same tick. Each test also shows a broken copy of what it guards failing.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { turnOf } from '../../capture/hand-rest.ts';
 import { builtWaterOf, type DrawList, type StandIn } from '../../core/draw.ts';
+import { handsOf } from '../../hands/shapes.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
-import type { Place, WorldState } from '../../walk/contract.ts';
-import { inside, topOf } from '../../walk/geometry.ts';
+import type { Place, TickInputs, Vec3, WorldState } from '../../walk/contract.ts';
+import { inRig, inside, topOf } from '../../walk/geometry.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
+import { gatherSystems } from '../../walk/systems.ts';
 import { placeOf } from '../../walk/step.ts';
 import { areaOf, boundsOf, groundOf, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
@@ -286,6 +289,146 @@ describe('the pull of a ring', () => {
     const swapped = (slot: FloodedSlot, w: typeof world) => reachOf(slot, w).map((r, i, all) => ({ ...r, shape: all[(i + 1) % all.length].shape }));
     expect(rings.length).toBeGreaterThan(1);
     expect(reportFaults(sources, { ...system, step: (slot, tick) => { void swapped; return system.step(slot, tick); } }, UNIT, swapped, () => false)).not.toEqual([]);
+  });
+});
+
+describe('one closing hand, one pull', () => {
+  const site = makeWorld(sources, gatherSystems());
+  const [first, second] = ringsOf(sources, site.table).map((r) => r.part.solid.centre as Vec3);
+  const still = stillInputs(site);
+
+  function aim(s: WorldState, at: Vec3, closed = false): TickInputs {
+    const other = { p: inRig(at, s.walker), q: turnOf(0, -45) };
+    return { ...still, hands: { main: still.hands.main, other }, grip: { main: true, other: closed } };
+  }
+
+  /** From the stair by inputs alone. The stances are those of the controller check, not the performer's. */
+  let ready: WorldState;
+  beforeAll(() => {
+    let s = makeState(site, seed, UNIT);
+    const step = (input: TickInputs) => { s = stepState(site, s, input).state; };
+    const belt = handsOf(s).rides.lantern;
+    step(aim(s, belt, true));
+    step(aim(s, belt));
+    expect(s.walker.table.tools.lantern).toBe('rides');
+    step({ ...still, grip: s.walker.grip, turnDeg: -s.walker.rig.yawDeg });
+    const wade = (axis: 0 | 2, to: number) => {
+      const span = (to - s.walker.feet[axis]) / (sources.config.walk.wadeSpeedMps * site.tickSeconds);
+      const ticks = Math.ceil(Math.abs(span));
+      const move = { right: axis === 0 ? span / ticks : 0, forward: axis === 2 ? -span / ticks : 0, run: false };
+      for (let i = 0; i < ticks; i++) step({ ...still, grip: s.walker.grip, move });
+    };
+    wade(0, 0.385);
+    wade(2, -32.736);
+    const head = { p: [0, 0.60, 0] as Vec3, q: turnOf(-32, 0) };
+    const at: Vec3 = [first[0], first[1], first[2] + 0.11];
+    for (const closed of [false, true, false]) step({ ...aim(s, at, closed), head });
+    expect(s.walker.table.at).toBe('flooded.under1');
+    step({ ...still, grip: s.walker.grip });
+    wade(0, 1.341694);
+    wade(2, -37.612850);
+    step({ ...still, grip: s.walker.grip, turnDeg: -90 });
+    step(aim(s, second));
+    expect(s.walker.table.at).toBe('flooded.catch1');
+    expect(s.walker.table.tools.lantern).toBe('rides');
+    ready = s;
+  });
+
+  it('pulls the second ring at its centre without drawing the lantern, even on a second and third pull out of turn', () => {
+    let s = ready;
+    for (const next of ['flooded.catch2', 'flooded.foot', 'flooded.foot']) {
+      const input = aim(s, second, true);
+      const before = JSON.stringify([s, input]);
+      const { state, events } = stepState(site, s, input);
+      expect(JSON.stringify([s, input])).toBe(before);
+      expect(state.walker.table.at).toBe(next);
+      expect(state.walker.table.tools.lantern).toBe('rides');
+      expect(handsOf(state).hands.other.holds).toBeNull();
+      expect(events.some((e) => e.kind === 'table' && e.event.kind === 'mechanism')).toBe(true);
+      expect(events.some((e) => e.kind === 'table' && e.event.kind === 'tool')).toBe(false);
+      s = state;
+      for (const closed of [true, true, false]) {
+        const held = stepState(site, s, aim(s, second, closed));
+        expect(held.events.some((e) => e.kind === 'table' && (e.event.kind === 'tool' || e.event.kind === 'mechanism'))).toBe(false);
+        s = held.state;
+        expect(s.walker.grip.other).toBe(closed);
+        expect(s.walker.table.tools.lantern).toBe('rides');
+      }
+    }
+    // Once he ducks again the table has no pull of this ring. The very same hand may draw.
+    const head = { ...still.head, p: [0, 0.60, 0] as Vec3 };
+    const ducked = stepState(site, s, { ...aim(s, second), head }).state;
+    expect(ducked.walker.table.at).toBe('flooded.under');
+    const draw = stepState(site, ducked, { ...aim(ducked, second, true), head }).state;
+    expect(draw.walker.table.at).toBe('flooded.under');
+    expect(handsOf(draw).hands.other.holds).toBe('lantern');
+  });
+
+  // The controller check, a centimetre apart across the lantern's reach. Both points are inside the ring.
+  it.each([0.05, 0.06])('pulls at %s m past the centre; clear of the ring the lantern alone answers within reach', (dx) => {
+    const at: Vec3 = [second[0] + dx, second[1] + 0.024, second[2] + 0.10];
+    const onRing = stepState(site, ready, aim(ready, at)).state;
+    const close = aim(onRing, at, true);
+    const { state, events } = stepState(site, onRing, close);
+    expect(state.walker.table.at).toBe('flooded.catch2');
+    expect(state.walker.table.tools.lantern).toBe('rides');
+    expect(events.some((e) => e.kind === 'table' && e.event.kind === 'tool')).toBe(false);
+    // Same closing, but the box of the tick before was clear of the ring.
+    const clear = stepState(site, ready, aim(ready, ready.walker.head.p)).state;
+    const alone = stepState(site, clear, close).state;
+    expect(alone.walker.table.at).toBe('flooded.catch1');
+    expect(alone.walker.table.tools.lantern).toBe(dx === 0.05 ? 'hand' : 'rides');
+  });
+
+  it('leaves the next closing free where the hand was clear of the ring, even with the same grip point on that tick', () => {
+    const pulled = stepState(site, ready, aim(ready, second, true)).state;
+    const clear = stepState(site, pulled, aim(pulled, pulled.walker.head.p)).state;
+    const { state } = stepState(site, clear, aim(clear, second, true));
+    expect(state.walker.table.at).toBe('flooded.catch2');
+    expect(handsOf(state).hands.other.holds).toBe('lantern');
+    expect(stepState(site, state, aim(state, second)).state.walker.table.tools.lantern).toBe('rides');
+  });
+
+  it.each([0, 0.09])('takes both closings for one pull, each hand %s m from the second ring centre', (dz) => {
+    const main = aim(ready, [second[0], second[1], second[2] - dz]).hands.other;
+    const other = aim(ready, [second[0], second[1], second[2] + dz]).hands.other;
+    const open = { ...still, hands: { main, other }, grip: { main: false, other: false } };
+    const shut = { ...open, grip: { main: true, other: true } };
+    const free = stepState(site, ready, open).state;
+    const hands = (s: WorldState) => [handsOf(s).hands.main.holds, handsOf(s).hands.other.holds];
+    expect(free.walker.table.at).toBe('flooded.catch1');
+    expect(free.walker.table.tools.lantern).toBe('rides');
+    expect(hands(free)).toEqual([null, null]);
+    let s = free;
+    const seen = [shut, shut, open].map((input) => {
+      const { state, events } = stepState(site, s, input);
+      s = state;
+      const acts = events.flatMap((e) => e.kind === 'table' && (e.event.kind === 'mechanism' || e.event.kind === 'tool') ? [e.event.kind] : []);
+      return [s.walker.table.at, acts, s.walker.table.tools.lantern, hands(s), s.walker.grip];
+    });
+    expect(seen).toEqual([
+      ['flooded.catch2', ['mechanism'], 'rides', [null, null], shut.grip],
+      ['flooded.catch2', [], 'rides', [null, null], shut.grip],
+      ['flooded.catch2', [], 'rides', [null, null], open.grip],
+    ]);
+    // Both close at the same points, but only the main hand met the ring a tick before.
+    const clear = stepState(site, free, { ...open, hands: { main, other: still.head } }).state;
+    const draw = stepState(site, clear, shut).state;
+    expect(draw.walker.table.at).toBe('flooded.catch2');
+    expect(hands(draw)).toEqual([null, 'lantern']);
+  });
+
+  it('lets the main hand draw on the same tick as the other hand pulls', () => {
+    const main = { ...still.hands.main, p: inRig(handsOf(ready).rides.machete, ready.walker) };
+    const rest = aim(ready, second);
+    const stowed = stepState(site, ready, { ...rest, hands: { ...rest.hands, main }, grip: { main: false, other: false } }).state;
+    expect(stowed.walker.table.tools.machete).toBe('rides');
+    // The room sees the boxes of the tick before the closing: keep the main hand clear until then.
+    const clear = stepState(site, stowed, { ...rest, hands: { ...rest.hands, main: rest.head }, grip: stowed.walker.grip }).state;
+    const { state } = stepState(site, clear, { ...rest, hands: { ...rest.hands, main }, grip: { main: true, other: true } });
+    expect(state.walker.table.at).toBe('flooded.catch2');
+    expect(handsOf(state).hands.main.holds).toBe('machete');
+    expect(handsOf(state).hands.other.holds).toBeNull();
   });
 });
 

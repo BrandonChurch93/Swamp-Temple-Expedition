@@ -102,7 +102,7 @@ export const mechanism: Mechanism<FloodedSlot> = {
  */
 export function reachOf(slot: Pick<FloodedSlot, 'at'>, world: World): Reach[] {
   const margin = reachMarginM(world.sources);
-  return ringsOf(world.sources, world.table).map((r): Reach => ({ id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid, pulledBy(world, slot.at, r.part)), margin), by: 'grip' }));
+  return ringsOf(world.sources, world.table).map((r): Reach => ({ id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid, pulledBy(world, slot.at, r.part)), margin), by: 'grip', usesGrip: true }));
 }
 
 /**
