@@ -1,8 +1,9 @@
 // npm run perform -- [--take <name>] [--seed <n>]: the performer plays a take through the world with no drawing
 // and writes it (kit/03-METHOD.md, The performer): the list of the inputs of every tick (walk-inputs/1) and the
 // take (walk-take/1), into the folder performer.build.takesFolder names, which git ignores.
-//   --take <name>   the take to write: the names are performer.build.landingTake and performer.build.wholeTake;
-//                   the landing take where none is named
+//   --take <name>   the take to write: the names are performer.build.landingTake, performer.build.wholeTake and
+//                   performer.build.stoneTake (the short take of the stone on the boardwalk, from its own preset:
+//                   ./stone.ts); the landing take where none is named
 //   --seed <n>      another seed than the config's
 // `npm run walk -- --inputs <list>` plays the list again and reports its length; `npm run seq -- --blockout --walk <take>` draws the take.
 import { dirname, relative, resolve } from 'node:path';
