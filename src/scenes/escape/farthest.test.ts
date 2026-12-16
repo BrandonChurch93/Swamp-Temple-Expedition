@@ -827,6 +827,14 @@ describe("at a corner of the way's line, on its outer side: one who goes about t
     });
   }
 
+  // Corner 4 is taken 0.5 m wide and not 0.6 m: at 0.6 m a still solid holds him 0.113 m from the point, 0.013 m short of arriving, and he is not set back there (MEASURED Dec 15, 2026; the lead's ruling VD-64).
+  it(`the slow walker at a 64th of his walk who takes corner 4 of the way's line 0.5 m wide, in the room of ${FAR}, is not set back`, () => {
+    const seen = wide(4, 0.5, 1 / 64);
+    console.log(`farthest: corner 4 taken 0.5 m wide at a 64th: ${seen.end} after ${seen.ticks} ticks, his way along stood in ${seen.stoodTicks}`);
+    expect(seen.stoodTicks).toBeGreaterThan(0);
+    expect({ setBacks: seen.setBacks, end: seen.end }).toEqual({ setBacks: 0, end: 'through' });
+  });
+
   it('one who goes back about corner 3, 0.6 m outside it, against the sense of its turn owes the ground he went back, as on a straight, and has paid it when he has walked it again', () => {
     const there = comesOutside(3, 0.6);
     expect(there).not.toBeNull();
