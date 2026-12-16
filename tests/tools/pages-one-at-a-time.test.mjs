@@ -15,7 +15,9 @@
 //
 // And the typed words (the lead's rule (vi) of the same day): no command of the tree that starts the runner types a
 // word that turns the running of files side by side on, or one that sets isolate, the order of groups, the pool,
-// sequence.concurrent or maxConcurrency. A word that a person types is held by no case: the config refuses no run on it.
+// sequence.concurrent or maxConcurrency. A word that a person types is held too: the config refuses a run whose own
+// command holds one, by the cases of the group `a typed command that holds a word of rule (vi) starts no run` below.
+// What that refusal does not read is said in the rows above that group.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { relative, sep } from 'node:path';
@@ -403,5 +405,126 @@ describe('a typed command that holds a word of rule (vi) starts no run', () => {
     expect(got.status, got.said).not.toBe(0);
     expect(got.said).toContain(`The typed command holds ${JSON.stringify(word)}, and no run starts.`);
     expect(got.said).not.toContain(NO_FILES);
+  });
+});
+
+/**
+ * Two test files outside `pageFiles` call the real opener of the machine's Chrome, openLocal of
+ * tools/lib/local-browser.mjs, and through it the one door (the lead's order of Dec 15, 2026, 2:10 PM MT): three
+ * calls, one in tests/tools/launcher.test.mjs and two in tests/tools/render-local.test.mjs. Each hands in a part
+ * `launch` of its own, a stand-in; with that part gone the same call would start the machine's own browser on the
+ * whole world, and no case of those files would say so first. Read here in the text of the two files, each call
+ * found by its own words and by no row number: EVERY call of openLocal there hands a part `launch` in, a further
+ * call as well as the three, and the calls that go on through the door are still there to be read.
+ * And one thing more in tests/tools/launcher.test.mjs (the lead's mail of 2:12:57 PM MT, point 3): that file also
+ * calls the real door, openShowcase, with no launcher at all, and what keeps the build's own browser from starting
+ * there is no handed-in part but the stand-in the file puts in the place of launchBrowser for the whole file, by
+ * vi.mock of tools/lib/browser.mjs. That stand-in still stands, found by its own words.
+ * The limits. The text cannot say what the handed-in part does: only that a part of that name is handed in, at the
+ * call's own level, and is not the word null or undefined. A part handed in by a spread is not seen and reads as
+ * missing. Of the stand-in for launchBrowser the text says only that it is written there, not what it hands back,
+ * nor whether a later row writes the real one over it. The other ways to a browser in the two files (localLauncher
+ * called by itself, openShowcase with a launcher handed in, and runLocal with its part `load`) are not read by this
+ * case, and neither file is run by it.
+ */
+describe('the test files that call the real opener hand in a browser of their own', () => {
+  /**
+   * Every call of `name` in the code rows of `text`: its row, and the text between its two brackets with the words
+   * after two slashes left out (null where no end is found). Brackets inside quotes and inside such words do not count.
+   */
+  function callsOf(text, name) {
+    const calls = [];
+    for (const found of text.matchAll(new RegExp(`(?<![\\w.$])${name.replace(/[.$]/g, '\\$&')}\\(`, 'g'))) {
+      const rowStart = text.lastIndexOf('\n', found.index) + 1;
+      if (/^\s*(?:\/\/|\/\*|\*)/.test(text.slice(rowStart, found.index))) continue;
+      const start = found.index + found[0].length;
+      let depth = 1; let quote = null; let kept = '';
+      for (let at = start; at < text.length && depth > 0; at += 1) {
+        const sign = text[at];
+        if (!quote && sign === '/' && text[at + 1] === '/') { at = text.indexOf('\n', at) < 0 ? text.length : text.indexOf('\n', at) - 1; continue; }
+        if (quote) { if (sign === '\\') { kept += sign; at += 1; } else if (sign === quote) quote = null; } else if (sign === '\'' || sign === '"' || sign === '`') quote = sign; else if (sign === '(') depth += 1; else if (sign === ')') depth -= 1;
+        if (depth > 0) kept += text[at] ?? '';
+      }
+      const given = depth === 0 ? kept : null;
+      // A reading that ran on into a later call has not found where this one ends.
+      calls.push({ row: text.slice(0, found.index).split('\n').length, given: given !== null && given.includes(`${name}(`) ? null : given });
+    }
+    return calls;
+  }
+
+  /** The parts a call hands in at its own level, where it is given one object written out: each name with the text of its value. */
+  function partsOf(given) {
+    const inner = /^\s*\{([\s\S]*)\}\s*$/.exec(given)?.[1];
+    if (inner === undefined) return null;
+    const parts = []; let depth = 0; let quote = null; let from = 0;
+    for (let at = 0; at <= inner.length; at += 1) {
+      const sign = inner[at];
+      if (quote) { if (sign === '\\') at += 1; else if (sign === quote) quote = null; continue; }
+      if (sign === '\'' || sign === '"' || sign === '`') quote = sign; else if ('({['.includes(sign ?? ' ')) depth += 1; else if (')}]'.includes(sign ?? ' ')) depth -= 1;
+      else if ((sign === ',' && depth === 0) || at === inner.length) {
+        const part = /^\s*([\w$]+)\s*(?::([\s\S]*))?$/.exec(inner.slice(from, at));
+        if (part) parts.push({ name: part[1], value: part[2]?.trim() });
+        from = at + 1;
+      }
+    }
+    return parts;
+  }
+
+  /** What stands against the calls of openLocal in one file's text, and how many of them go on through the real door. */
+  function readOf(text, file) {
+    const faults = []; let throughTheDoor = 0;
+    for (const { row, given } of callsOf(text, 'openLocal')) {
+      const parts = given === null ? null : partsOf(given);
+      if (parts === null) { faults.push(`${file} row ${row}: a call of openLocal whose parts this case cannot read`); continue; }
+      const launch = parts.find((part) => part.name === 'launch');
+      if (!launch || /^(?:null|undefined)$/.test(launch.value ?? '')) faults.push(`${file} row ${row}: a call of openLocal hands in no part launch of its own, so it would start the machine's own browser`);
+      if (!parts.some((part) => part.name === 'door')) throughTheDoor += 1;
+    }
+    return { faults, throughTheDoor };
+  }
+
+  /** What stands against a file that calls openShowcase: no stand-in put in the place of launchBrowser of tools/lib/browser.mjs for the whole file. */
+  function standInFaults(text, file) {
+    if (callsOf(text, 'openShowcase').length === 0) return [];
+    const stands = callsOf(text, 'vi.mock').some(({ given }) => given !== null && /^\s*['"][^'"]*tools\/lib\/browser\.mjs['"]\s*,/.test(given) && /(?:^|[{,\s])launchBrowser:\s*(?!(?:null|undefined)\b)\S/.test(given));
+    return stands ? [] : [`${file}: it calls openShowcase, and no stand-in is put in the place of launchBrowser of tools/lib/browser.mjs for the whole file, so a call with no launcher would start the build's own browser`];
+  }
+
+  it('every call of openLocal in tests/tools/launcher.test.mjs and tests/tools/render-local.test.mjs hands its part launch in, and the stand-in for launchBrowser stands', () => {
+    // The reading itself, on rows written here: a part handed in; none; the word null; a part one level down; a spread; a row of words; a call over rows.
+    const sample = (rows) => readOf(rows.join('\n'), 'a sample');
+    expect(sample(['await openLocal({ width: 1, exists: () => true, launch: fake.launch });'])).toEqual({ faults: [], throughTheDoor: 1 });
+    expect(sample(['await openLocal({ width: 1, launch: async () => { throw new Error(\'started (no)\'); }, door });'])).toEqual({ faults: [], throughTheDoor: 0 });
+    for (const row of ['openLocal({ width: 1, exists: () => true });', 'openLocal({ width: 1, launch: null });', 'openLocal({ width: 1, launch: undefined });', 'openLocal({ width: 1, query: { launch: fake.launch } });', 'openLocal({ width: 1, ...parts });']) {
+      expect(sample(['const a = 1;', row]).faults, row).toEqual(['a sample row 2: a call of openLocal hands in no part launch of its own, so it would start the machine\'s own browser']);
+    }
+    // Not one object written out, or no end of the call: said as not readable, never passed.
+    for (const row of ['openLocal(parts);', 'openLocal();', 'openLocal({ width: 1 }, more);']) expect(sample([row]).faults, row).toEqual(['a sample row 1: a call of openLocal whose parts this case cannot read']);
+    expect(sample(['openLocal({ width: 1, launch: fake.launch'])).toEqual({ faults: ['a sample row 1: a call of openLocal whose parts this case cannot read'], throughTheDoor: 0 });
+    expect(sample(['// openLocal({ width: 1 }) is a row of words', ' * so is openLocal({ width: 1 })', 'reopenLocal({ width: 1 }); my.openLocal({ width: 1 });'])).toEqual({ faults: [], throughTheDoor: 0 });
+    expect(sample(['await openLocal({', '  width: 1,', '  // the stand-in\'s own start (no browser', '  launch: fake.launch,', '});', 'await openLocal({', '  width: 1,', '});'])).toEqual({ faults: ['a sample row 6: a call of openLocal hands in no part launch of its own, so it would start the machine\'s own browser'], throughTheDoor: 2 });
+
+    // The two files. The count is of the calls that go on through the real door (no stand-in `door` handed in): the three.
+    for (const [file, atLeast] of [['tests/tools/launcher.test.mjs', 1], ['tests/tools/render-local.test.mjs', 2]]) {
+      const got = readOf(readFileSync(rootPath(...file.split('/')), 'utf8'), file);
+      expect(got.faults).toEqual([]);
+      expect(got.throughTheDoor, `${file}: the calls of openLocal that go through the door are no longer found by their words`).toBeGreaterThanOrEqual(atLeast);
+    }
+
+    // The stand-in for launchBrowser. First the reading on rows written here, then the file that needs it.
+    const mock = ["vi.mock('../../tools/lib/browser.mjs', async (original) => ({", '  ...(await original()), // the helper\'s own parts (and a bracket in words', '  launchBrowser: async (...given) => ({ browser: fake }),', '}));'];
+    const call = 'const session = await openShowcase({ width: 96, ...options });';
+    const noStandIn = ['a sample: it calls openShowcase, and no stand-in is put in the place of launchBrowser of tools/lib/browser.mjs for the whole file, so a call with no launcher would start the build\'s own browser'];
+    expect(standInFaults([...mock, call].join('\n'), 'a sample')).toEqual([]);
+    expect(standInFaults(mock.join('\n'), 'a sample')).toEqual([]);
+    expect(standInFaults(call, 'a sample')).toEqual(noStandIn);
+    expect(standInFaults([mock[0], mock[1], mock[3], call].join('\n'), 'a sample')).toEqual(noStandIn);
+    expect(standInFaults([mock[0], mock[1], '  launchBrowser: undefined,', mock[3], call].join('\n'), 'a sample')).toEqual(noStandIn);
+    expect(standInFaults([mock[0].replace('browser.mjs', 'capture.mjs'), mock[1], mock[2], mock[3], call].join('\n'), 'a sample')).toEqual(noStandIn);
+    expect(standInFaults([...mock.map((row) => `// ${row}`), call].join('\n'), 'a sample')).toEqual(noStandIn);
+    const launcherFile = 'tests/tools/launcher.test.mjs';
+    const launcherText = readFileSync(rootPath(...launcherFile.split('/')), 'utf8');
+    expect(callsOf(launcherText, 'openShowcase').length, `${launcherFile} no longer calls openShowcase by that word`).toBeGreaterThan(0);
+    expect(standInFaults(launcherText, launcherFile)).toEqual([]);
   });
 });
