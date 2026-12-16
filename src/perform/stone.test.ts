@@ -24,6 +24,9 @@ import { buildOf } from './numbers.ts';
 import { names, runPerform, worldOf } from './perform-node.ts';
 import { Missed } from './route.ts';
 import { perform, presetOf, takeNames, type Performed } from './take.ts';
+import type { Quat } from '../walk/contract.ts';
+import { headingOf, turnedBy } from '../walk/geometry.ts';
+import { buildOf as handsBuild } from '../hands/numbers.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const world = worldOf(root);
@@ -438,4 +441,434 @@ describe('the keys of the stone take', () => {
     expect(() => buildOf(withBuild({}))).not.toThrow();
     expect(() => buildOf(withBuild({ stoneSwingBowM: [0, 0.03, 0] }))).not.toThrow();
   });
+});
+
+// The look of the stone take (the lead's mails of Dec 16, 2026: 12:40 PM, 12:47 PM and 12:50 PM MT). The tests above
+// hold the pick-up and the splash; these hold what his head really faces. Nothing here reads the director's marks as
+// proof: every view is a state the walk's own step made of the take's inputs, his look is the head's own turn in
+// that state, the stone and the ring are where that state has them, and his frame is the capture's own
+// (formats.captureFovDegrees is the WIDTH of the view, addendum 005, rule 19; its height follows the shape of
+// formats.preview: 70 wide is 43.0 high at 16:9). The bounds are the frame's edge, the middle half of the frame, the
+// stone's own size, his body's width and the config's own times and limits; no bound is a count of ticks read off a
+// run. Each detector is shown to name a broken copy (a head turned away, held, or whipped round; another heading).
+const DEG = 180 / Math.PI;
+const turnOf = (deg: number): number => ((((deg + 180) % 360) + 360) % 360) - 180;
+const flatApart = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
+const walkOf = (of: World): { bodyWidthM: number } => of.sources.config.walk as unknown as { bodyWidthM: number };
+
+/** What one tick's state shows of his look: his eye, the head's turn in the world, his feet, his body's heading, the stone and the ring. */
+interface View { tick: number; eye: Vec3; q: Quat; feet: Vec3; rigYawDeg: number; is: Stone['is']; at: Vec3 | null; ring: Vec3 | null }
+
+/** The inputs alone, stepped by the walk's own step from the preset's state: the view of every tick. */
+function viewsOf(of: World, preset: string, withSeed: number, inputs: readonly TickInputs[], id: string): View[] {
+  let state = makeState(of, withSeed, preset);
+  const views: View[] = [];
+  for (const x of inputs) {
+    state = stepState(of, state, x).state;
+    const slot = handsOf(state);
+    const stone = slot.stones?.stones.find((s) => s.id === id);
+    if (stone === undefined) throw new Error(`the stone ${id} is not in the state of tick ${state.tick}`);
+    const ring = slot.stones?.rings?.[0]?.at ?? null;
+    const w = state.walker;
+    views.push({
+      tick: state.tick, eye: [w.head.p[0], w.head.p[1], w.head.p[2]], q: [w.head.q[0], w.head.q[1], w.head.q[2], w.head.q[3]], feet: [w.feet[0], w.feet[1], w.feet[2]], rigYawDeg: w.rig.yawDeg,
+      is: stone.is, at: stone.at === null ? null : [stone.at[0], stone.at[1], stone.at[2]], ring: ring === null ? null : [ring[0], ring[1], ring[2]],
+    });
+  }
+  return views;
+}
+
+/** The half frame of the capture, as the tangents of its half width and half height: the width is the config's, the height follows the picture's shape. */
+function frameOf(of: World): { wide: number; high: number } {
+  const formats = (of.sources.config as unknown as { formats: { captureFovDegrees: number; preview: { width: number; height: number } } }).formats;
+  const wide = Math.tan(formats.captureFovDegrees / 2 / DEG);
+  return { wide, high: wide / (formats.preview.width / formats.preview.height) };
+}
+
+/** How far a point stands from the middle of his frame, by the head's own axes, as a share of the half frame: 0 the middle, 1 an edge, over 1 outside (and outside where it lies behind him). */
+function off(of: World, v: View, to: readonly number[]): number {
+  const frame = frameOf(of);
+  const l = turnedBy([to[0] - v.eye[0], to[1] - v.eye[1], to[2] - v.eye[2]], [-v.q[0], -v.q[1], -v.q[2], v.q[3]]);
+  if (!(-l[2] > 0)) return Infinity;
+  return Math.max(Math.abs(l[0] / -l[2]) / frame.wide, Math.abs(l[1] / -l[2]) / frame.high);
+}
+
+/** The same for a whole stone: the furthest corner of the box it stands in (hands.build.stones.acrossM across). */
+function offWhole(of: World, v: View, at: readonly number[]): number {
+  const half = handsBuild(of).stones.acrossM / 2;
+  let most = 0;
+  for (const x of [-half, half]) for (const y of [-half, half]) for (const z of [-half, half]) most = Math.max(most, off(of, v, [at[0] + x, at[1] + y, at[2] + z]));
+  return most;
+}
+
+/** His look in the world: where the head faces, its heading as the rig's yaw counts it, and its tilt above the flat. */
+function lookOf(v: View): { ahead: Vec3; yawDeg: number; pitchDeg: number } {
+  const ahead = turnedBy([0, 0, -1], v.q);
+  return { ahead, yawDeg: headingOf(ahead[0], ahead[2]), pitchDeg: Math.asin(Math.max(-1, Math.min(1, ahead[1]))) * DEG };
+}
+
+/** The middle half of the frame, each way: what he looks at stands within it. */
+const MIDDLE = 0.5;
+/** The grain of a tilt read back from the inputs, in degrees: two grains of performer.build.roundTo, as an angle. */
+const tiltGrainDeg = (roundTo: number): number => (2 / roundTo) * DEG;
+
+/** The glance: the tick the whole stone stands inside his frame from (and stays, to the closing), the tick his feet last moved, and what is wrong with it. */
+function glanceOf(of: World, views: readonly View[], t: { freed: number; closed: number }): { from: number; rest: number; faults: string[] } {
+  const at = (tick: number): View => views[tick - 1];
+  let rest = 1;
+  for (let i = 1; i < t.closed; i++) if (flatApart(views[i].feet, views[i - 1].feet) > 0) rest = views[i].tick;
+  let from = t.closed + 1;
+  for (let k = t.closed; k >= 1; k--) {
+    const v = at(k);
+    if (v.at === null || offWhole(of, v, v.at) > 1) break;
+    from = k;
+  }
+  if (from > t.closed) return { from, rest, faults: [`the stone is not whole inside his frame at the tick his hand closes on it (tick ${t.closed})`] };
+  const faults: string[] = [];
+  if (!(from < rest)) faults.push(`the stone is whole inside his frame from tick ${from}: not before his feet come to rest (tick ${rest})`);
+  else if (!(flatApart(at(from).feet, at(rest).feet) > walkOf(of).bodyWidthM / 2)) faults.push(`the stone is whole inside his frame from tick ${from}, when his feet are within half his body's width of where they rest`);
+  // While he stands over it, before he bends: a margin of its own. The stone's middle keeps one stone's width inside the edge.
+  const across = handsBuild(of).stones.acrossM;
+  for (const v of views.slice(Math.max(rest, from) - 1, t.freed)) {
+    if (v.at === null) continue;
+    const least = 1 - across / apart(v.eye, v.at) / frameOf(of).high;
+    if (off(of, v, v.at) > least) { faults.push(`at tick ${v.tick}, standing over the stone, its middle is ${off(of, v, v.at).toFixed(3)} of the half frame out: less than a stone's width inside the edge (${least.toFixed(3)})`); break; }
+  }
+  // At the closing he looks at what he takes: its middle stands in the middle half of his frame; and it does not leave his frame as the hand closes (the tick after, in his hand, it is whole inside still).
+  const closing = at(t.closed);
+  if (off(of, closing, closing.at as Vec3) > MIDDLE) faults.push(`at the tick his hand closes (tick ${t.closed}) the stone's middle is ${off(of, closing, closing.at as Vec3).toFixed(3)} of the half frame out: not in the middle half`);
+  const taken = at(t.closed + 1);
+  if (taken.at === null || offWhole(of, taken, taken.at) > 1) faults.push(`the stone leaves his frame as his hand closes on it (tick ${t.closed + 1})`);
+  return { from, rest, faults };
+}
+
+/** The real place of the ring: where the state has it once the stone went in. */
+function ringOf(views: readonly View[]): Vec3 | null {
+  return views.find((v) => v.ring !== null)?.ring ?? null;
+}
+
+/** Before the toss: over the time he faces the water, draws back and swings (the config's own three times), the place the ring will really be stands in the middle half of his frame, to the tick the hand opens. */
+function waterFaults(of: World, views: readonly View[], t: { opened: number }, b: { stoneFacedSeconds: number; stoneBackSeconds: number; stoneSwingSeconds: number }): string[] {
+  const ring = ringOf(views);
+  if (ring === null) return ['no ring is in the state: the stone did not go into the water'];
+  const ticks = Math.round((b.stoneFacedSeconds + b.stoneBackSeconds + b.stoneSwingSeconds) / of.tickSeconds);
+  const out = views.slice(t.opened - ticks - 1, t.opened).filter((v) => off(of, v, ring) > MIDDLE);
+  return out.length === 0 ? [] : [`before the hand opens the place of the ring is out of the middle half of his frame at ${out.length} of ${ticks + 1} ticks, first at tick ${out[0].tick} (${off(of, out[0], ring).toFixed(3)} of the half frame)`];
+}
+
+/** The angle in degrees between his look in one view and the way from his eye to a point in another. */
+function gapDeg(look: View, v: View, to: readonly number[]): number {
+  const ahead = lookOf(look).ahead;
+  const d = [to[0] - v.eye[0], to[1] - v.eye[1], to[2] - v.eye[2]];
+  return Math.acos(Math.max(-1, Math.min(1, (ahead[0] * d[0] + ahead[1] * d[1] + ahead[2] * d[2]) / Math.hypot(d[0], d[1], d[2])))) * DEG;
+}
+
+/**
+ * The flight: the tick the stone comes into his frame, and what is wrong with his following it. It comes in within
+ * the first quarter of its flight, stays inside to its last flying tick, stands in the middle half over the second
+ * half of the flight, and the ring's place is inside his frame all the while. And his head turns after it: a head
+ * that stared on at the water as it did when the hand opened would keep the stone in its frame too (he faces
+ * where it goes), so over the middle half of the flight his look is nearer the stone, on the mean, than that
+ * stare would be, by more than the head's idle drift (idleDeg).
+ */
+function followOf(of: World, views: readonly View[], idleDeg: number): { first: number; enters: number; faults: string[] } {
+  const flies = views.filter((v) => v.is === 'flies' && v.at !== null);
+  if (flies.length < 2) return { first: 0, enters: 0, faults: ['the stone does not fly'] };
+  const ring = ringOf(views);
+  if (ring === null) return { first: flies[0].tick, enters: 0, faults: ['no ring is in the state: the stone did not go into the water'] };
+  const seen = (v: View): number => off(of, v, v.at as Vec3);
+  const index = flies.findIndex((v) => seen(v) <= 1);
+  if (index < 0) return { first: flies[0].tick, enters: 0, faults: ['the flying stone never comes into his frame'] };
+  const faults: string[] = [];
+  if (index > Math.floor(flies.length / 4)) faults.push(`the flying stone comes into his frame only at its ${index + 1}. tick of ${flies.length}: after the first quarter of its flight`);
+  const lost = flies.slice(index).filter((v) => seen(v) > 1);
+  if (lost.length > 0) faults.push(`the flying stone leaves his frame again at tick ${lost[0].tick}`);
+  const late = flies.slice(Math.ceil(flies.length / 2)).filter((v) => seen(v) > MIDDLE);
+  if (late.length > 0) faults.push(`over the second half of its flight the stone is out of the middle half of his frame at ${late.length} ticks, first at tick ${late[0].tick} (${seen(late[0]).toFixed(3)})`);
+  const blind = flies.filter((v) => off(of, v, ring) > 1);
+  if (blind.length > 0) faults.push(`while the stone flies the place of the ring is out of his frame at tick ${blind[0].tick}`);
+  const middle = flies.slice(Math.floor(flies.length / 4), Math.ceil((flies.length * 3) / 4));
+  const mean = (look: (v: View) => View): number => middle.reduce((sum, v) => sum + gapDeg(look(v), v, v.at as Vec3), 0) / middle.length;
+  const stare = views[flies[0].tick - 2];
+  const [his, stared] = [mean((v) => v), mean(() => stare)];
+  if (!(stared - his > idleDeg)) faults.push(`his head does not turn after the flying stone: over the middle half of the flight his look is ${his.toFixed(2)} degrees off it on the mean, and a stare held from the tick the hand opened would be ${stared.toFixed(2)}`);
+  return { first: flies[0].tick, enters: flies[index].tick, faults };
+}
+
+/** The watch: from the tick the stone went in, for the whole of performer.build.stoneWatchSeconds, the real ring stands in the middle half of his frame. */
+function watchFaults(of: World, views: readonly View[], t: { landed: number }, watchSeconds: number): string[] {
+  const ring = ringOf(views);
+  if (ring === null) return ['no ring is in the state: the stone did not go into the water'];
+  const ticks = Math.round(watchSeconds / of.tickSeconds);
+  const span = views.slice(t.landed - 1, t.landed + ticks);
+  if (span.length < ticks + 1) return [`the take ends ${ticks + 1 - span.length} ticks before the watch of ${watchSeconds} s is over`];
+  const out = span.filter((v) => off(of, v, ring) > MIDDLE);
+  return out.length === 0 ? [] : [`in the watch the ring is out of the middle half of his frame at ${out.length} of ${ticks + 1} ticks, first at tick ${out[0].tick} (${off(of, out[0], ring).toFixed(3)} of the half frame)`];
+}
+
+/** The heading of the first leg of the unit's path in world/layout.json, as the rig's yaw counts it: the way he walked. */
+function legYawOf(of: World, unit: string): number {
+  const path = of.sources.layout.areas.find((a) => a.unit === unit && a.path.length > 1)?.path ?? [];
+  return headingOf(path[1].p[0] - path[0].p[0], path[1].p[2] - path[0].p[2]);
+}
+
+/**
+ * The return to the way, after the watch: from the tick his eyes set off, his head never turns faster than his body
+ * turns at the most (performer.build.bodyTurnMaxDegPerSecond: no snap), and over the whole breath at the end
+ * (stoneEndSeconds) it faces along the leg and rests as low as his eyes rest on the way as he walks
+ * (walkLookDownDeg), each within the head's own idle drift (idleHeadDeg).
+ */
+function returnFaults(of: World, views: readonly View[], t: { watched: number }, legYawDeg: number, b: { bodyTurnMaxDegPerSecond: number; stoneEndSeconds: number; walkLookDownDeg: number; idleHeadDeg: number }): string[] {
+  const faults: string[] = [];
+  let fastest = 0;
+  let when = 0;
+  for (let i = Math.max(1, t.watched); i < views.length; i++) {
+    const [x, y] = [lookOf(views[i - 1]).ahead, lookOf(views[i]).ahead];
+    const rate = (Math.acos(Math.max(-1, Math.min(1, x[0] * y[0] + x[1] * y[1] + x[2] * y[2]))) * DEG) / of.tickSeconds;
+    if (rate > fastest) { fastest = rate; when = views[i].tick; }
+  }
+  if (fastest > b.bodyTurnMaxDegPerSecond) faults.push(`on his look's way back his head turns ${fastest.toFixed(1)} degrees a second at tick ${when}, over ${b.bodyTurnMaxDegPerSecond}`);
+  const tail = views.slice(-Math.round(b.stoneEndSeconds / of.tickSeconds));
+  const aside = tail.filter((v) => Math.abs(turnOf(lookOf(v).yawDeg - legYawDeg)) > b.idleHeadDeg);
+  if (aside.length > 0) faults.push(`at the end his look is not back on the way: at tick ${aside[0].tick} it faces ${turnOf(lookOf(aside[0]).yawDeg - legYawDeg).toFixed(2)} degrees off the leg (heading ${legYawDeg.toFixed(2)})`);
+  const tilted = tail.filter((v) => Math.abs(lookOf(v).pitchDeg + b.walkLookDownDeg) > b.idleHeadDeg);
+  if (tilted.length > 0) faults.push(`at the end his look is not back on the way: at tick ${tilted[0].tick} it tilts ${lookOf(tilted[0]).pitchDeg.toFixed(2)} degrees, not ${-b.walkLookDownDeg}`);
+  return faults;
+}
+
+/**
+ * The heading of the flight, from the places the stone really flew through, against a heading in degrees. What is
+ * allowed is explained and no more: the stone leaves with the hand's own speed, which the hands measure in the
+ * body's frame over hands.build.stones.speedOverTicks ticks, so a body that still turns in those ticks turns the
+ * flight by as much at the most; and the hand's places are held to performer.build.roundTo, two grains over the
+ * hand's way in those ticks. Every step of the flight and the ring itself lie along the same heading.
+ */
+function headingFaults(of: World, views: readonly View[], t: { opened: number }, yawDeg: number, roundTo: number): string[] {
+  const flies = views.filter((v) => v.is === 'flies' && v.at !== null);
+  const ring = ringOf(views);
+  if (flies.length < 2 || ring === null) return ['the stone does not fly into the water'];
+  const over = handsBuild(of).stones.speedOverTicks;
+  let turned = 0;
+  for (let k = t.opened - over + 1; k <= t.opened; k++) turned += Math.abs(turnOf(views[k - 1].rigYawDeg - views[k - 2].rigYawDeg));
+  const [was, now] = [views[t.opened - over - 1].at, views[t.opened - 1].at];
+  if (was === null || now === null) return ['the stone is not in his hand over the ticks its speed is measured in'];
+  const allowed = turned + (2 / roundTo / flatApart(was, now)) * DEG;
+  const faults: string[] = [];
+  const [a, z] = [flies[0].at as Vec3, flies[flies.length - 1].at as Vec3];
+  const flown = headingOf(z[0] - a[0], z[2] - a[2]);
+  if (!(Math.abs(turnOf(flown - yawDeg)) <= allowed)) faults.push(`the stone flew along ${flown.toFixed(4)} degrees, ${Math.abs(turnOf(flown - yawDeg)).toFixed(4)} off ${yawDeg}: over the ${allowed.toFixed(4)} his body's turn and the grain explain`);
+  const bent = flies.slice(1).map((v, i) => headingOf((v.at as Vec3)[0] - (flies[i].at as Vec3)[0], (v.at as Vec3)[2] - (flies[i].at as Vec3)[2])).filter((h) => !(Math.abs(turnOf(h - yawDeg)) <= allowed));
+  if (bent.length > 0) faults.push(`${bent.length} steps of the flight do not lie along ${yawDeg} degrees`);
+  const toRing = headingOf(ring[0] - a[0], ring[2] - a[2]);
+  if (!(Math.abs(turnOf(toRing - yawDeg)) <= allowed)) faults.push(`the ring lies ${toRing.toFixed(4)} degrees from where the stone left the hand, not along ${yawDeg}`);
+  return faults;
+}
+
+/** His head's tilt against its limits: the config's (headMaxPitchDeg) at every tick, and lower by no more than the glance asked, between his eyes going to the stone and the hand opening. */
+function tiltFaults(views: readonly View[], t: { eyes: number; opened: number }, mostDeg: number, lowerDeg: number, roundTo: number): string[] {
+  const faults: string[] = [];
+  for (const v of views) {
+    const allowed = mostDeg + (v.tick > t.eyes && v.tick < t.opened ? lowerDeg : 0) + tiltGrainDeg(roundTo);
+    if (Math.abs(lookOf(v).pitchDeg) > allowed) { faults.push(`at tick ${v.tick} his head tilts ${lookOf(v).pitchDeg.toFixed(2)} degrees, over ${allowed.toFixed(2)}`); break; }
+  }
+  return faults;
+}
+
+/** A broken copy of the views: the head's turn of some ticks (from, to, both counted in) put to another; all else as it was. */
+function headPut(views: readonly View[], from: number, to: number, q: (v: View) => Quat): View[] {
+  return views.map((v) => (v.tick >= from && v.tick <= to ? { ...v, q: q(v) } : v));
+}
+/** A head turned half round about the upright: he looks behind where he looked. */
+const AWAY = (v: View): Quat => [v.q[2], v.q[3], -v.q[0], -v.q[1]];
+/** A head that faces as it did, tilted no lower than a limit in degrees (the heading kept, no lean). */
+function capped(v: View, limitDeg: number): Quat {
+  const look = lookOf(v);
+  if (look.pitchDeg >= -limitDeg) return v.q;
+  const yaw = Math.atan2(-look.ahead[0], -look.ahead[2]);
+  const [cy, sy, cp, sp] = [Math.cos(yaw / 2), Math.sin(yaw / 2), Math.cos(-limitDeg / DEG / 2), Math.sin(-limitDeg / DEG / 2)];
+  return [cy * sp, sy * cp, -sy * sp, cy * cp];
+}
+
+/** Every detector of the look on one take: empty where the look is as the lead asked. */
+function lookFaults(of: World, take: Performed, views: readonly View[]): Record<string, string[]> {
+  const b = buildOf(of);
+  const s = take.stone as NonNullable<Performed['stone']>;
+  return {
+    glance: glanceOf(of, views, s.ticks).faults,
+    water: waterFaults(of, views, s.ticks, b),
+    follow: followOf(of, views, b.idleHeadDeg).faults,
+    watch: watchFaults(of, views, s.ticks, b.stoneWatchSeconds),
+    back: returnFaults(of, views, s.ticks, legYawOf(of, s.unit), b),
+    heading: headingFaults(of, views, s.ticks, b.stoneTossYawDeg, b.roundTo),
+    tilt: tiltFaults(views, s.ticks, b.headMaxPitchDeg, s.lowerLookDeg, b.roundTo),
+  };
+}
+const CLEAN = { glance: [], water: [], follow: [], watch: [], back: [], heading: [], tilt: [] };
+
+describe('the look of the stone take, from the head\'s own turn in the stepped states', () => {
+  let views: View[];
+
+  beforeAll(() => {
+    views = viewsOf(world, n.stoneTakePreset, seed, run.performer.inputs, told.stone);
+  }, NO_CLOCK);
+
+  it('reads the frame as the capture has it: the config\'s width, the height by the picture\'s shape', () => {
+    const frame = frameOf(world);
+    const formats = (world.sources.config as unknown as { formats: { captureFovDegrees: number; preview: { width: number; height: number } } }).formats;
+    expect(Math.atan(frame.wide) * DEG * 2).toBeCloseTo(formats.captureFovDegrees, 9);
+    expect(frame.wide / frame.high).toBeCloseTo(formats.preview.width / formats.preview.height, 12);
+    expect(frame.high).toBeLessThan(frame.wide);
+    // A point straight ahead of a level head is the middle; one at the edge of the width is 1; one behind him is outside.
+    const level: View = { tick: 1, eye: [0, 0, 0], q: [0, 0, 0, 1], feet: [0, 0, 0], rigYawDeg: 0, is: 'lies', at: null, ring: null };
+    expect(off(world, level, [0, 0, -1])).toBe(0);
+    expect(off(world, level, [frame.wide, 0, -1])).toBeCloseTo(1, 12);
+    expect(off(world, level, [0, -frame.high, -1])).toBeCloseTo(1, 12);
+    expect(off(world, level, [0, 0, 1])).toBe(Infinity);
+    expect(lookOf(level).ahead).toEqual([0, 0, -1]);
+    expect(Math.abs(lookOf(level).yawDeg)).toBe(0);
+    expect(lookOf(level).pitchDeg).toBe(0);
+    // A head turned a quarter to his left faces the heading the rig's yaw counts as 90; tilted down by 30 it reads -30; turned half round it faces behind.
+    const s = Math.SQRT1_2;
+    expect(lookOf({ ...level, q: [0, s, 0, s] }).yawDeg).toBeCloseTo(headingOf(-1, 0), 9);
+    expect(lookOf({ ...level, q: [-Math.sin(15 / DEG), 0, 0, Math.cos(15 / DEG)] }).pitchDeg).toBeCloseTo(-30, 9);
+    expect(lookOf({ ...level, q: AWAY(level) }).ahead[2]).toBeCloseTo(1, 12);
+    expect(lookOf({ ...level, q: capped({ ...level, q: [-Math.sin(15 / DEG), 0, 0, Math.cos(15 / DEG)] }, 20) }).pitchDeg).toBeCloseTo(-20, 9);
+  });
+
+  it('he sees the stone before his feet come to rest and keeps it whole in his frame, standing, bending and closing his hand on it', () => {
+    const glance = glanceOf(world, views, told.ticks);
+    expect(glance.faults).toEqual([]);
+    expect(glance.from).toBeGreaterThan(told.ticks.eyes);
+    expect(glance.from).toBeLessThan(glance.rest);
+    expect(glance.rest).toBeLessThanOrEqual(told.ticks.stood);
+    // At the first tick, with the way ahead in his eyes, the stone is not in his frame: the glance is a turn of his head, not where the take begins.
+    expect(off(world, views[0], told.lay)).toBeGreaterThan(1);
+    // The glance asks his look lower than his head tilts, by what the place and the frame give; with the config's limit alone the stone lay under his frame while he stood over it.
+    expect(told.lowerLookDeg).toBeGreaterThan(0);
+    const standing = views[told.ticks.freed - 1];
+    const down = Math.atan2(standing.eye[1] - told.lay[1], flatApart(standing.eye, told.lay)) * DEG;
+    expect(down - n.headMaxPitchDeg).toBeGreaterThan(Math.atan(frameOf(world).high) * DEG);
+    expect(n.headMaxPitchDeg + told.lowerLookDeg).toBeLessThan(down);
+    // It is taken back: the performer's own lower look is what it was, and his head keeps the config's limit outside the glance.
+    expect(run.performer.lowerLookDeg).toBe(0);
+    expect(tiltFaults(views, told.ticks, n.headMaxPitchDeg, told.lowerLookDeg, n.roundTo)).toEqual([]);
+    expect(Math.min(...views.map((v) => lookOf(v).pitchDeg))).toBeLessThan(-n.headMaxPitchDeg - tiltGrainDeg(n.roundTo));
+  });
+
+  it('he turns to the open water before the hand opens: the place the ring will really be stands in the middle of his frame, and the stone at his side does not', () => {
+    expect(waterFaults(world, views, told.ticks, n)).toEqual([]);
+    // The carried stone is out of his frame at the tick the hand opens: his eyes are on the water, not on his hand.
+    const opening = views[told.ticks.opened - 1];
+    expect(off(world, opening, opening.at as Vec3)).toBeGreaterThan(1);
+    expect(off(world, opening, ringOf(views) as Vec3)).toBeLessThanOrEqual(MIDDLE);
+  });
+
+  it('he follows the flight from where the stone really comes into his frame to the water, and watches the real ring for the whole watch', () => {
+    const follow = followOf(world, views, n.idleHeadDeg);
+    expect(follow.faults).toEqual([]);
+    expect(follow.first).toBe(told.ticks.opened + 1);
+    expect(follow.enters).toBeGreaterThanOrEqual(follow.first);
+    expect(watchFaults(world, views, told.ticks, n.stoneWatchSeconds)).toEqual([]);
+    // The ring in the state is the take's one ring, and the watch is whole before his eyes leave it.
+    expect(ringOf(views)).toEqual(handsOf(run.performer.state).stones?.rings?.[0]?.at.slice(0, 3));
+    expect(told.ticks.watched).toBeGreaterThanOrEqual(told.ticks.landed + Math.round(n.stoneWatchSeconds / world.tickSeconds));
+  });
+
+  it('after the watch his look eases back to the way, along the leg of the layout, with no snap, and he is back before the take ends; then he takes his thing again', () => {
+    const legYawDeg = legYawOf(world, n.stoneTakePreset);
+    expect(returnFaults(world, views, told.ticks, legYawDeg, n)).toEqual([]);
+    // At the tick his eyes set off he still faces the ring, far from the way: the return is a turn, made after the watch.
+    const before = lookOf(views[told.ticks.watched - 1]);
+    expect(Math.abs(turnOf(before.yawDeg - legYawDeg))).toBeGreaterThan(n.headMaxYawDeg);
+    expect(off(world, views[told.ticks.watched - 1], ringOf(views) as Vec3)).toBeLessThanOrEqual(MIDDLE);
+    // The thing he carried is in his hand again after his eyes set off, and at the last tick.
+    expect(told.ticks.carriedAgain as number).toBeGreaterThan(told.ticks.watched);
+    expect(rows[rows.length - 1].mainHolds).toBe(told.carried);
+  });
+
+  it('the stone flies along the heading the config gives, read from the places it flew through', () => {
+    expect(headingFaults(world, views, told.ticks, n.stoneTossYawDeg, n.roundTo)).toEqual([]);
+    // The same flight against another heading is named, a tenth of a degree off already.
+    expect(headingFaults(world, views, told.ticks, n.stoneTossYawDeg + 0.1, n.roundTo)[0]).toContain('the stone flew along');
+    expect(headingFaults(world, views, told.ticks, n.stoneTossYawDeg - 0.1, n.roundTo)).toHaveLength(3);
+  });
+
+  it('the same holds for other seeds and for another heading over open water, each against its own real ring', () => {
+    for (const other of [seed + 1, seed + 2]) {
+      const next = perform(world, n.stoneTake, other);
+      const seen = viewsOf(world, n.stoneTakePreset, other, next.performer.inputs, (next.stone as NonNullable<Performed['stone']>).stone);
+      expect(lookFaults(world, next, seen), `seed ${other}`).toEqual(CLEAN);
+    }
+    const yawDeg = n.stoneTossYawDeg + 15;
+    const turned = withBuild({ stoneTossYawDeg: yawDeg });
+    const next = perform(turned, n.stoneTake);
+    const seen = viewsOf(turned, n.stoneTakePreset, seed, next.performer.inputs, (next.stone as NonNullable<Performed['stone']>).stone);
+    expect(lookFaults(turned, next, seen)).toEqual(CLEAN);
+    // The ring of that take is another place, and its flight is named against the config's heading as it stands.
+    expect(flatApart(ringOf(seen) as Vec3, ringOf(views) as Vec3)).toBeGreaterThan(0.2);
+    expect(headingFaults(world, seen, (next.stone as NonNullable<Performed['stone']>).ticks, n.stoneTossYawDeg, n.roundTo)[0]).toContain('the stone flew along');
+    expect(headingFaults(turned, views, told.ticks, yawDeg, n.roundTo)[0]).toContain('the stone flew along');
+  }, NO_CLOCK);
+
+  it('each detector of the look names a broken copy: a head turned away, a head kept to the config\'s tilt, a head that stays on the ring, a head that whips round', () => {
+    const t = told.ticks;
+    const legYawDeg = legYawOf(world, n.stoneTakePreset);
+    expect(lookFaults(world, run, views)).toEqual(CLEAN);
+    // His head turned away until his hand closes: the stone is never in his frame for the reach.
+    expect(glanceOf(world, headPut(views, 1, t.closed, AWAY), t).faults).toEqual([`the stone is not whole inside his frame at the tick his hand closes on it (tick ${t.closed})`]);
+    // His head turned away only while he walks: he sees the stone once his feet are at rest, and that is named.
+    const rest = glanceOf(world, views, t).rest;
+    const late = glanceOf(world, headPut(views, 1, rest, AWAY), t);
+    expect(late.from).toBe(rest + 1);
+    expect(late.faults).toEqual([`the stone is whole inside his frame from tick ${rest + 1}: not before his feet come to rest (tick ${rest})`]);
+    // His head turned away from the tick after his hand closes: the stone leaves his frame at the contact, and that is named.
+    expect(glanceOf(world, headPut(views, t.closed + 1, t.closed + 1, AWAY), t).faults).toEqual([`the stone leaves his frame as his hand closes on it (tick ${t.closed + 1})`]);
+    // His head kept to the config's tilt through the glance (the take as it was before): the stone is under his frame while he stands over it.
+    const kept = headPut(views, 1, views.length, (v) => capped(v, n.headMaxPitchDeg));
+    expect(tiltFaults(kept, t, n.headMaxPitchDeg, 0, n.roundTo)).toEqual([]);
+    const under = glanceOf(world, kept, t);
+    expect(under.from).toBeGreaterThan(t.freed);
+    expect(under.faults).toHaveLength(1);
+    expect(off(world, kept[t.freed - 1], told.lay)).toBeGreaterThan(1);
+    // His head turned away while he faces the water and swings: the glance before it is still whole.
+    const facing = Math.round((n.stoneFacedSeconds + n.stoneBackSeconds + n.stoneSwingSeconds) / world.tickSeconds);
+    const unfaced = headPut(views, t.opened - facing, t.opened, AWAY);
+    expect(waterFaults(world, unfaced, t, n)).toHaveLength(1);
+    expect(waterFaults(world, unfaced, t, n)[0]).toContain(`before the hand opens the place of the ring is out of the middle half of his frame at ${facing + 1} of ${facing + 1} ticks, first at tick ${t.opened - facing} (`);
+    expect(glanceOf(world, unfaced, t).faults).toEqual([]);
+    // His head turned away while the stone flies.
+    const unfollowed = headPut(views, t.opened + 1, t.landed - 1, AWAY);
+    expect(followOf(world, unfollowed, n.idleHeadDeg).faults[0]).toBe('the flying stone never comes into his frame');
+    expect(waterFaults(world, unfollowed, t, n)).toEqual([]);
+    // His head turned away through the first half of the flight alone: the stone comes into his frame too late.
+    const flying = t.landed - 1 - t.opened;
+    const slow = followOf(world, headPut(views, t.opened + 1, t.opened + Math.ceil(flying / 2), AWAY), n.idleHeadDeg);
+    expect(slow.faults[0]).toContain('after the first quarter of its flight');
+    expect(slow.faults[1]).toContain('the place of the ring is out of his frame');
+    // His head held through the flight as it was when the hand opened: the stone still crosses his frame (he faces where it goes), and the stare is named, alone.
+    const stared = followOf(world, headPut(views, t.opened + 1, t.landed - 1, () => views[t.opened - 1].q), n.idleHeadDeg);
+    expect(stared.faults).toHaveLength(1);
+    expect(stared.faults[0]).toContain('his head does not turn after the flying stone');
+    // His head turned away for the last ticks of the watch: the flight before it is still followed.
+    const unwatched = headPut(views, t.watched - 3, t.watched - 1, AWAY);
+    expect(watchFaults(world, unwatched, t, n.stoneWatchSeconds)[0]).toContain('in the watch the ring is out of the middle half of his frame at 3 of');
+    expect(followOf(world, unwatched, n.idleHeadDeg).faults).toEqual([]);
+    // His head held as it was at the end of the watch (the take as it was before: his eyes never came back to the way).
+    const stays = returnFaults(world, headPut(views, t.watched, views.length, () => views[t.watched - 1].q), t, legYawDeg, n);
+    expect(stays).toHaveLength(2);
+    expect(stays[0]).toContain('his look is not back on the way');
+    expect(stays[0]).toContain('degrees off the leg');
+    expect(stays[1]).toContain('tilts');
+    // His head put at once to where it ends: back on the way, and named for the snap alone.
+    const whipped = returnFaults(world, headPut(views, t.watched + 1, views.length, () => views[views.length - 1].q), t, legYawDeg, n);
+    expect(whipped).toHaveLength(1);
+    expect(whipped[0]).toContain('degrees a second');
+    // The way back judged against the leg's heading the other way round: named.
+    expect(returnFaults(world, views, t, legYawDeg + 180, n)[0]).toContain('degrees off the leg');
+    // The glance's own tilt, read against the config's limit alone, is named: the lower look is real, and it is the glance's.
+    expect(tiltFaults(views, t, n.headMaxPitchDeg, 0, n.roundTo)[0]).toContain('his head tilts');
+    // And the views are of the inputs: the same inputs with his head turned round on his body in the watch give other views, and the watch is named.
+    const turnedRound = viewsOf(world, n.stoneTakePreset, seed, run.performer.inputs.map((x, i) => (i + 1 >= t.watched - 3 && i + 1 < t.watched ? { ...x, head: { p: x.head.p, q: [x.head.q[2], x.head.q[3], -x.head.q[0], -x.head.q[1]] as Quat } } : x)), told.stone);
+    expect(watchFaults(world, turnedRound, t, n.stoneWatchSeconds)[0]).toContain('in the watch the ring is out of the middle half of his frame at 3 of');
+  }, NO_CLOCK);
 });

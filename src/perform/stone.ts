@@ -2,7 +2,7 @@
 // sample: walking, looking and picking something up. Here a loose stone is picked up from the deck and thrown into
 // the water"; addendum 008, rule 15): on the boardwalk the performer walks to the loose stone that lies on the deck
 // beside his way, frees his main hand, bends and picks the stone up, rises, turns to the open water, tosses the
-// stone in under his hand, watches the ring widen, and takes what he carried again. A take of its own
+// stone in under his hand, watches the ring widen, looks back to his way and takes what he carried again. A take of its own
 // (performer.build.stoneTake), from a preset of its own (performer.build.stoneTakePreset); it is no part of the
 // whole take's route and reads nothing of it. Every number is the config's (performer.build, the keys that begin
 // `stone`, and the performer's own); no id of a stone or a thing is written here: the stone is the first of the
@@ -26,8 +26,10 @@ export interface StoneTold {
   hand: HandName; carried: string | null;
   /** Where the stone lay, where his feet stood beside it, and the point on the water his eyes went to before the toss. */
   lay: Vec3; stood: Vec3; lookedTo: Vec3;
-  /** The ticks: his eyes on the stone, his feet still beside it, the hand free, the hand closed on the stone, the hand opened in the swing, the stone in the water, the carried thing in the hand again (null: none), the end. */
-  ticks: { eyes: number; stood: number; freed: number; closed: number; opened: number; landed: number; carriedAgain: number | null; end: number };
+  /** How much lower than his head tilts his look was asked for the glance at the stone, in degrees (the performer's own lowerLookDeg, taken back when his eyes left the stone). */
+  lowerLookDeg: number;
+  /** The ticks: his eyes on the stone, his feet still beside it, the hand free, the hand closed on the stone, the hand opened in the swing, the stone in the water, the ring watched to the end and his eyes setting off back to the way, the carried thing in the hand again (null: none), the end. */
+  ticks: { eyes: number; stood: number; freed: number; closed: number; opened: number; landed: number; watched: number; carriedAgain: number | null; end: number };
 }
 
 const RAD = Math.PI / 180;
@@ -101,6 +103,23 @@ export function stoneClip(p: Performer, preset: string): StoneTold {
   until(() => p.flatTo(lay) <= n.stoneEyesLeadM || !p.walking, 'he did not come near the stone', n.stoneWalkMostSeconds);
   const eyes = p.state.tick;
   p.gaze = lay;
+  // The glance at the stone (the lead's ruling of Dec 16, 2026, 12:50 PM MT). From where he will stand the stone lies
+  // steeper under his eyes than his head tilts (performer.build.headMaxPitchDeg): with his head at the most it tilts
+  // the stone lay under the lower edge of his frame on his way to it and while he stood over it (MEASURED by the
+  // frame's own axes: 31 degrees under the middle of a frame that is 21.5 degrees high from its middle). For the glance
+  // alone his look is asked lower through the performer's own lowerLookDeg, as ./whole.ts asks it over the thing he
+  // reads; the config's key holds for every other look and is not changed. How much is no number of this file's: it
+  // is what the place and the frame give, enough that from where he will stand the stone's middle lies one stone and a
+  // half (hands.build.stones.acrossM: the whole stone, and a stone's width clear under it) inside the lower edge of a
+  // frame formats.captureFovDegrees wide in the shape of formats.preview. It is taken back when his eyes leave the stone.
+  const lookWas = p.lowerLookDeg;
+  const formats = (world.sources.config as unknown as { formats: { captureFovDegrees: number; preview: { width: number; height: number } } }).formats;
+  const halfHighDeg = Math.atan(Math.tan((formats.captureFovDegrees / 2) * RAD) / (formats.preview.width / formats.preview.height)) / RAD;
+  const drop = p.feet[1] + walk.eyeHeightM - p.duckM - lay[1];
+  const beside = Math.hypot(lay[0] - stand[0], lay[2] - stand[1]);
+  const clearDeg = Math.atan2(1.5 * handsBuild(world).stones.acrossM, Math.hypot(drop, beside)) / RAD;
+  const lowerLookDeg = Math.max(0, Math.atan2(drop, beside) / RAD + clearDeg - halfHighDeg - n.headMaxPitchDeg);
+  p.lowerLookDeg = Math.max(lookWas, lowerLookDeg);
   until(() => !p.walking, 'he did not come to the place level with the stone', n.stoneWalkMostSeconds);
   until(() => p.feetStill, 'his feet did not come to rest beside the stone');
   const stoodTick = p.state.tick;
@@ -149,6 +168,7 @@ export function stoneClip(p: Performer, preset: string): StoneTold {
   if (waterY === null) return missed(`no open water lies ${n.stoneLookFarM} m out along ${n.stoneTossYawDeg} degrees, where he would toss the stone`);
   const lookedTo: Vec3 = [far[0], waterY, far[1]];
   p.gaze = lookedTo;
+  p.lowerLookDeg = lookWas;
   p.duckM = upright;
   p.reach(hand, null, { slow: n.stoneRestSlowTimes });
   const eyeY = p.feet[1] + walk.eyeHeightM - upright;
@@ -191,8 +211,29 @@ export function stoneClip(p: Performer, preset: string): StoneTold {
   p.wait(n.stoneWatchSeconds);
 
   // 7. His eyes come back to the way; the hand takes what it carried again, as the route's own taking does it (the
-  // hand closes within hands.build.reachM of the thing's grip, by the share gripWithin01).
-  p.gaze = null;
+  // hand closes within hands.build.reachM of the thing's grip, by the share gripWithin01). The way is the leg of the
+  // layout he walked: once the ring is watched to the end his look is led round from the ring to that leg's heading
+  // and to where his eyes rest on the way as he walks (performer.build.walkLookDownDeg), by a point that eases off,
+  // goes round and eases in (the lead's ruling of Dec 16, 2026, 12:47 PM MT: with no look asked the performer kept
+  // his aim, and his head stayed on the ring to the last tick). At its fastest the point goes round no faster than
+  // his body turns at the most (performer.build.bodyTurnMaxDegPerSecond; an eased sweep is at its fastest one and a
+  // half times its mean), so his head never whips round, and the take does not end before he is back.
+  const watched = p.state.tick;
+  const eye: Vec3 = [p.state.walker.head.p[0], p.state.walker.head.p[1], p.state.walker.head.p[2]];
+  const toRing: Vec3 = [ring.at[0] - eye[0], ring.at[1] - eye[1], ring.at[2] - eye[2]];
+  const yawWas = Math.atan2(-toRing[0], -toRing[2]) / RAD;
+  const pitchWas = Math.atan2(toRing[1], Math.hypot(toRing[0], toRing[2])) / RAD;
+  const yawBy = wrap(Math.atan2(-leg[0], -leg[1]) / RAD - yawWas);
+  const pitchBy = -n.walkLookDownDeg - pitchWas;
+  const sweepSeconds = (1.5 * Math.hypot(yawBy, pitchBy)) / n.bodyTurnMaxDegPerSecond;
+  const swept = (): number => (sweepSeconds > 0 ? Math.min(1, ((p.state.tick - watched) * p.dt) / sweepSeconds) : 1);
+  p.gaze = (): Vec3 => {
+    const u = swept();
+    const eased = u * u * (3 - 2 * u);
+    const [ax, az] = aheadOf(yawWas + yawBy * eased);
+    const pitch = (pitchWas + pitchBy * eased) * RAD;
+    return [eye[0] + ax * Math.cos(pitch) * legM, eye[1] + Math.sin(pitch) * legM, eye[2] + az * Math.cos(pitch) * legM];
+  };
   p.wait(n.stoneEyesFreeSeconds);
   let carriedAgain: number | null = null;
   if (carried !== null) {
@@ -204,6 +245,8 @@ export function stoneClip(p: Performer, preset: string): StoneTold {
     p.reach(hand, null, { slow: n.stoneHoldSlowTimes });
     if (!p.settled(hand)) missed(`the ${hand} hand did not settle with \`${carried}\``);
   }
+  until(() => swept() >= 1, 'his eyes did not come back to the way');
+  until(turnAtRest(), 'his body\'s turn back to the way did not come to rest');
   p.wait(n.stoneEndSeconds);
-  return { stone: id, unit: preset, hand, carried, lay, stood, lookedTo, ticks: { eyes, stood: stoodTick, freed, closed, opened, landed, carriedAgain, end: p.state.tick } };
+  return { stone: id, unit: preset, hand, carried, lay, stood, lookedTo, lowerLookDeg, ticks: { eyes, stood: stoodTick, freed, closed, opened, landed, watched, carriedAgain, end: p.state.tick } };
 }
