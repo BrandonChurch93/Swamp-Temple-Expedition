@@ -276,16 +276,16 @@ export interface TickContext {
   /** True at the one tick a hand closes, and at the one tick it opens. */
   gripped: Record<HandName, boolean>;
   letGo: Record<HandName, boolean>;
+  /** A closing hand whose act has held already cannot take a thing as well in this tick. */
+  readonly gripUsed?: Readonly<Partial<Record<HandName, boolean>>>;
   /** The state of the table now: the acts taken earlier in this tick are in it. */
   table(): Walker;
   /** A stream of this system's own, new for this tick. `part` names a second one under it. */
   stream(part?: string): Stream;
-  /**
-   * Reports an act of the table: a verb and a thing of its rows (a vine cut, the disc fitted, a hit landed).
-   * The table steps at once and says whether the act held from the state it is in. `p` is where it happened;
+  /** Reports an act of the table, which steps at once and says whether it held. `p` is where it happened;
    * `met` is what a thing met, for a row whose cue goes by it (wood, stone, water, mud, reeds).
-   */
-  act(input: Input, where?: { p?: Vec3; met?: string }): StepResult;
+   * `grip` names a hand whose closing this act uses up if the table takes it. */
+  act(input: Input, where?: { p?: Vec3; met?: string; grip?: HandName }): StepResult;
   /** Asks for the set-back of the obstacle the walker is in. `by` says in a word what got the walker. False where the table has no set-back there. */
   setBack(by: string): boolean;
   /** Sets off a cue of the sound list that no row's act carries by itself (a bed, a sound that runs while a hand turns). */
