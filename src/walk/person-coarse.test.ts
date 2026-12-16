@@ -35,9 +35,13 @@ const IDLE_TICKS = 30;
  */
 const AS_HE_WAS = {
   ticks: 41394,
-  inputs: 'a2103fc3ecbb6c3f38319eea358da1734bd8ec721d0ea6935a6db01bc01439bb',
-  calls: '43e1249273814ca987003ca4ce46b88537d6f6ef81fe8909f9fe745c7607b319',
-  stood: 'ccf626c164da21f554ae81b053da2d0fdf054b15f4b14603ac37766250cb2d37',
+  // The three sums below were first taken before the number was there. They were taken afresh at join 34 of train 7
+  // (8b53d72a0), with no number given, after the step of the escape's water changed at join 1 of train 4 (c6b7b0bed,
+  // src/scenes/escape/system.ts) and again before join 33 of train 7 (35551741c). The first three still passed at the
+  // head of train 3 (52e666bce), in run 7 (the lead's ruling HR-28 of Dec 15, 2026).
+  inputs: '6a8b1f175749316481f28a40c66f73125fa810646a1115800cf4b8bc8da3cce1',
+  calls: 'a0606c4da404b774e57f731863942f4bd0be27d862174f9801e672afbab81e60',
+  stood: '6eaa462af7845ba2707ce3f210f9e3c209a04a57080bfc75c5e053b3665989f9',
 } as const;
 
 /** The three sums of the follower's run beside `inputs`. */
