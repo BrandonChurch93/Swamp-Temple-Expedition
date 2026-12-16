@@ -4987,6 +4987,11 @@ part('world.sound', 'the world on the page', () => {
     expect(packs).toMatch(/\/audio\/$/);
     const under = (address) => new URL(address, got.here).pathname.startsWith(packs);
     expect([...got.files, ...got.fetched, ...after].filter(under)).toEqual([]);
+    // Every address of the three lists has the page's own origin: the open page asks no other host. An address
+    // with no host (`data:`, `blob:`) is no ask to another host and is let by.
+    const own = new URL(got.here).origin;
+    const elsewhere = (address) => !['data:', 'blob:'].includes(new URL(address, got.here).protocol) && new URL(address, got.here).origin !== own;
+    expect([...got.files, ...got.fetched, ...after].filter(elsewhere)).toEqual([]);
     // Nothing else is said: no wrong index, no pack that could not be played, no fault of the page. The config's own
     // line that the world is silent (`silent-world`) is no fault; it is the one line let by, as in the tests above, and
     // it is said once at the most.
