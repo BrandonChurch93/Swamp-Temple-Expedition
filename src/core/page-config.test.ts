@@ -38,6 +38,8 @@ const RULED_KEYS: readonly RuledKey[] = [
   { path: 'engine.headsetShadowEveryFrames', date: 'Dec 15, 2026', ruling: 'SS-27, row 5 (b): how often the sun\'s shadow map is drawn in a session; 0: once, and kept' },
   { path: 'engine.headsetMirror', date: 'Dec 15, 2026', ruling: 'SS-26, row 1, and SS-27, row 3: whether the water\'s mirror is drawn in a session (the set D (ii))' },
   { path: 'engine.headsetLighterModels', date: 'Dec 15, 2026', ruling: 'SS-26, row 1, and SS-27, rows 3 and 6: whether the lighter files of a session are drawn; none is baked yet' },
+  { path: 'engine.headsetRoomFarLimitM', date: 'Dec 15, 2026', ruling: 'SS-31, rows 7 and 8: the far limit of the models under the roof in a frame of a session' },
+  { path: 'engine.headsetRoomMirror', date: 'Dec 15, 2026', ruling: 'SS-31, rows 7 and 8: whether the mirror of a room\'s water is drawn in a session' },
 ];
 
 /** The bound of the cut's length as it stood on Dec 5, 2026, in characters: the cut is shorter than it and what the ruled keys add. */

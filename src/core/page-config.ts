@@ -88,6 +88,9 @@ export interface PageConfig {
     headsetShadowEveryFrames: number;
     headsetMirror: number;
     headsetLighterModels: number;
+    /** What a frame of a session spares under the roof (./session-spare-roof.ts): the far limit of the models in a room, whether the mirror of a room's water is drawn. */
+    headsetRoomFarLimitM: number;
+    headsetRoomMirror: number;
     /** How many megabytes of whole frames a page at rest keeps (src/core/sampler.ts, keptFrames). */
     windowKeptFramesMostMb: number;
   };
@@ -208,6 +211,8 @@ export const PAGE_PATHS: Record<string, 'number' | 'string'> = {
   'engine.headsetShadowEveryFrames': 'number',
   'engine.headsetMirror': 'number',
   'engine.headsetLighterModels': 'number',
+  'engine.headsetRoomFarLimitM': 'number',
+  'engine.headsetRoomMirror': 'number',
   'engine.windowKeptFramesMostMb': 'number',
 };
 

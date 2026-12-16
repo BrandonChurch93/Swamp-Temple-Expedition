@@ -18,6 +18,7 @@ import { wordsFont } from './words-font.ts';
 import { SESSION_PASS_FLASH, SessionFlash, type SessionFlashAsk } from './session-flash.ts';
 import { countedBetween, type EyeDrawn, type SessionDrawn } from './session-measure.ts';
 import { SampleSpare, type SessionSpared, type SpareAsk, type SpareModels } from './session-spare.ts';
+import type { RoofValues } from './session-spare-roof.ts';
 import { DISPLAY_GLSL, viewHeightDegrees, type DrawableScene, type FrameRenderer, type GradeNumbers, type SampleContext } from './renderer.ts';
 
 /** The views this drawer can show beside the clean picture. */
@@ -992,9 +993,20 @@ export class StandInWorld implements DrawableScene {
   }
 
   /**
+   * What the frames of a session spare under the roof from here on, where the page hands it
+   * (./session-spare-roof.ts; the lead's ruling SS-31 of Dec 15, 2026, row 7): it reaches a look that draws a
+   * room, in its sample, beside the frame's ask (spareInSession). With null, and until it is told, a room is
+   * drawn as it was.
+   */
+  spareUnderRoof(values: RoofValues | null): void {
+    this.sessionSpare.underRoof(values);
+  }
+
+  /**
    * What the last frame of a session spared (spareInSession): how many models the far limit left out of the eyes,
    * and whether the look drew its kept map. Null where the frame was asked nothing, or no look drew its eyes. A
-   * look that calls for neither in a frame (a room) says none hidden and no map drawn.
+   * look that calls for neither in a frame (a room that was told no savings under the roof) says none hidden and
+   * no map drawn; in a room `hidden` counts what the room's own limit left out (spareUnderRoof).
    */
   get sessionSpared(): SessionSpared | null {
     return this.sessionSpare.said;

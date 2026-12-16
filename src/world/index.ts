@@ -468,6 +468,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         const glow = room ? air.glowOf(room.id, room.bounds, GLOW_BEAMS) : null;
         setGlow(outside.glow, glow ? glow.beams : [], glow ? glow.mist : [0, 0, 1, 0], look.inside.wetGlow01);
         let dry = (): void => undefined;
+        // What a frame of a headset's session spares under the roof (../core/session-spare-roof.ts; the lead's ruling
+        // SS-31 of Dec 15, 2026, row 7; rows of the session builder's, by the lead's word): there only in such a
+        // frame. The models beyond the room's far limit are hidden for the eye's passes, the water's mirror among them.
+        const farBack = ctx.spared?.room?.forEye();
         try {
           // The mirror of risen water takes the room's mist before the sheets read it: the picture's own mist is the
           // sample's last pass, and a mirror without it is black where the picture shows a place by its mist alone.
@@ -486,6 +490,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           }
         } finally {
           dry();
+          farBack?.();
           if (sky) scene.group.remove(sky);
           if (specks) scene.group.remove(specks);
           scene.group.remove(inside.rig);

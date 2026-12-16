@@ -16,6 +16,7 @@
 // (./models.ts, stillMark): a model that is laid, taken away or moved for the first time makes the map be drawn
 // again, since the files of a visitor's page arrive while the session runs.
 import type { Ball, Box } from './moved.ts';
+import type { RoofValues, RoomSpared } from './session-spare-roof.ts';
 
 /** The name under which a thing names its lighter file for a session (`files` of a model, ./draw.ts). */
 export const HEADSET_SET = 'headset';
@@ -163,6 +164,8 @@ export interface SampleSpared {
   forEye(): () => void;
   /** False: the water's mirror is not drawn; the water mirrors the one colour of the fog. */
   mirror: boolean;
+  /** For a room: there only where the drawer was told what a session spares under the roof (./session-spare-roof.ts). */
+  room?: RoomSpared;
 }
 
 /** How far the nearest point of a ball or a box lies from a place, in metres: 0 where the place is inside it. */
@@ -227,6 +230,15 @@ export class SampleSpare<Root extends { visible: boolean }> {
   private due = false;
   private mark: number | null = null;
   private told: SessionSpared | null = null;
+  private roof: RoofValues | null = null;
+
+  /**
+   * What the frames of a session spare under the roof from here on (./session-spare-roof.ts): null, and until it
+   * is told, a room's sample is handed nothing of it and is drawn as before.
+   */
+  underRoof(values: RoofValues | null): void {
+    this.roof = values === null ? null : { ...values };
+  }
 
   /** What the last frame spared: null where it was asked nothing since `forget`. */
   get said(): SessionSpared | null {
@@ -259,6 +271,7 @@ export class SampleSpare<Root extends { visible: boolean }> {
         for (const root of shown) root.visible = true;
       };
     };
+    const roof = this.roof;
     return {
       shadowDue: this.due,
       mirror: ask.mirror,
@@ -272,6 +285,17 @@ export class SampleSpare<Root extends { visible: boolean }> {
         told.hidden = far.length;
         return hide(far);
       },
+      // Under the roof: the room's own limit, asked where a room is drawn, and whether its water's mirror is drawn.
+      ...(roof === null ? {} : {
+        room: {
+          mirror: roof.mirror,
+          forEye: () => {
+            const beyond = models !== null && roof.farLimitM > 0 ? models.beyond(head, roof.farLimitM) : [];
+            told.hidden = beyond.length;
+            return hide(beyond);
+          },
+        },
+      }),
     };
   }
 }

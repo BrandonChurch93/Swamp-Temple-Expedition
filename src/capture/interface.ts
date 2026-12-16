@@ -24,6 +24,7 @@ import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_D
 import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
 import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
+import { ROOF_SET_NAMES, RoofSpare, roofValuesOf, type RoofSet } from '../core/session-spare-roof.ts';
 import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
 import { restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
@@ -226,6 +227,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    * of Dec 15, 2026): the config's four keys as they are in force on this page. Nothing but a frame of a session reads it.
    */
   const spare = new SessionSpare(spareValuesOf(config.engine));
+  /**
+   * What a frame of a headset's session spares under the roof (../core/session-spare-roof.ts; the lead's ruling
+   * SS-31 of Dec 15, 2026, row 7): the config's two keys as they are in force on this page. The drawer is told
+   * them as a session is entered and where the page's function sets them; nothing but a frame of a session reads them.
+   */
+  const roof = new RoofSpare(roofValuesOf(config.engine));
   /** Whether a session stands: given below, where the session is held. */
   let sessionStands: () => boolean = () => false;
   const grey = drawsWorld
@@ -994,6 +1001,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // many models the far limit left out of the eyes and whether it drew the sun's shadow map; those two null before
     // a frame is drawn and where no look draws the eyes. It only reports.
     spared: { ...spare.values, hidden: sessionShown.spared?.hidden ?? null, shadowDrawn: sessionShown.spared?.shadowDrawn ?? null },
+    // What a frame of the session spares under the roof (../core/session-spare-roof.ts): the values in force. In a
+    // room `hidden`, above, counts the models the room's far limit left out of the eyes. It only reports.
+    sparedUnderRoof: { ...roof.values },
     way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
     // The buttons of a session: the side of the main hand as the session entered last was told, how far the eyes are stood over the state's rig, the lift, whether the walk rests, and the line a button laid.
     mainSide: headset!.mainSide, raisedM: raisedOfSession(), lift: headset!.lift, resting: session !== null && pause.held,
@@ -1091,6 +1101,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (!session) {
       // The savings count the session's frames from its first, which draws the sun's shadow map.
       spare.begin();
+      // What the session spares under the roof, as it is in force now: the drawer hands it to a room's sample.
+      grey!.spareUnderRoof(roof.values);
       session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
     }
     return { inSession: true, way: HEADSET_WAY };
@@ -1105,6 +1117,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (to === null || typeof to !== 'object' || Array.isArray(to)) throw new Error('spareHeadset() takes what to set: { farLimitM, shadowEveryFrames, mirror }, each left out where it stays.');
     for (const name of Object.keys(to)) if (!['farLimitM', 'shadowEveryFrames', 'mirror'].includes(name)) throw new Error(`spareHeadset() sets farLimitM, shadowEveryFrames and mirror; "${name}" is none of them.`);
     return { ...spare.set(to) };
+  };
+  /**
+   * Sets the savings of a session under the roof on the open page (../core/session-spare-roof.ts; the lead's
+   * ruling SS-31 of Dec 15, 2026, row 8): the room's far limit, the mirror of a room's water, each where it is
+   * named. Under the guard of enterHeadset. Nothing calls it but a test or a helper: a page it is not called on
+   * holds the config's keys.
+   */
+  const spareHeadsetRoof = (to: RoofSet): Record<string, unknown> => {
+    if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
+    if (to === null || typeof to !== 'object' || Array.isArray(to)) throw new Error('spareUnderRoof() takes what to set: { farLimitM, mirror }, each left out where it stays.');
+    for (const name of Object.keys(to)) if (!(ROOF_SET_NAMES as readonly string[]).includes(name)) throw new Error(`spareUnderRoof() sets farLimitM and mirror; "${name}" is none of them.`);
+    const values = roof.set(to);
+    grey?.spareUnderRoof(values);
+    return { ...values };
   };
   // The start panel: one button that enters, shown only where the browser says it can give such a session, and
   // beside it the one control by which the walker switches smooth turning on (walk.turn.smoothNote). A session is
@@ -1497,6 +1523,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      */
     spareHeadset(to: SpareSet): Record<string, unknown> {
       return spareHeadset(to);
+    },
+
+    /**
+     * Sets what a frame of a session spares under the roof on this page (the lead's ruling SS-31 of Dec 15, 2026,
+     * row 8): of `farLimitM` and `mirror` the ones named, as the keys engine.headsetRoomFarLimitM and
+     * engine.headsetRoomMirror hold them; the rest stays. Answers the values in force. A test's and a helper's:
+     * the page calls it nowhere.
+     */
+    spareUnderRoof(to: RoofSet): Record<string, unknown> {
+      return spareHeadsetRoof(to);
     },
 
     /**
