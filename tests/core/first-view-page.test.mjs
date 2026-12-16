@@ -247,6 +247,135 @@ afterAll(async () => {
 }, TEST_MS);
 
 describe('the first view at a plain address', () => {
+  it('after Begin on a desktop, the hint, pause and keys fit separately; the whole list is reachable by keyboard across resizes', async () => {
+    const { page, said } = await openAt('', { init: [`(${framesHeld})();`], size: { width: 390, height: 844 } });
+    await waitOnPage(page, () => Boolean(window.showcase?.ready));
+    await page.evaluate(() => window.showcase.ready);
+    await framesUntilTheLineGoes(page);
+    await page.keyboard.press('Enter');
+    await frame(page);
+    await frame(page);
+    const lines = listInPanel([...keyLines(), PAUSE_LINE]).join('\n');
+    const geometry = () => page.evaluate(() => {
+      const list = document.getElementById('keys');
+      const box = (id) => document.getElementById(id).getBoundingClientRect().toJSON();
+      const range = document.createRange();
+      range.selectNodeContents(list);
+      const rows = [...range.getClientRects()].filter((r) => r.width > 0);
+      const keys = box('keys');
+      const parts = [...list.children].map((part) => part.getBoundingClientRect().toJSON());
+      return {
+        keys, hint: box('hint'), notice: box('notice'), text: list.textContent, parts,
+        first: rows[0]?.top, last: rows.at(-1)?.bottom, wider: list.scrollWidth > list.clientWidth,
+        pointer: document.elementFromPoint(keys.left + 20, keys.top + 20)?.id,
+      };
+    });
+    const fits = async (width, height, paused) => {
+      const { keys, hint, notice, text, parts, first, last, wider, pointer } = await geometry();
+      expect(text).toBe(lines);
+      expect(parts.length).toBe(2 * (keyLines().length + 1));
+      for (let i = 0; i < parts.length; i += 2) {
+        const [key, words] = parts.slice(i, i + 2);
+        expect(Math.min(key.height, words.height)).toBeGreaterThan(0);
+        if (width <= 390) {
+          expect(words.top).toBeGreaterThanOrEqual(key.bottom);
+          expect(words.left).toBeGreaterThan(key.left);
+          expect(words.width).toBeGreaterThan(keys.width / 2);
+          if (i + 2 < parts.length) expect(parts[i + 2].top).toBeGreaterThanOrEqual(words.bottom);
+        }
+      }
+      expect([wider, pointer]).toEqual([false, 'view']);
+      expect(hint.height).toBeGreaterThan(0);
+      expect(hint.top).toBeGreaterThanOrEqual(notice.bottom);
+      expect(notice.height > 0).toBe(paused);
+      expect(keys.top).toBeGreaterThanOrEqual(hint.bottom);
+      expect(first).toBeGreaterThanOrEqual(keys.top);
+      expect(parts[0].bottom).toBeLessThanOrEqual(keys.bottom);
+      for (const r of [keys, hint, notice]) {
+        expect(Math.min(r.left, r.top, width - r.right, height - r.bottom)).toBeGreaterThanOrEqual(0);
+      }
+      if (width >= 1024) expect(last).toBeLessThanOrEqual(keys.bottom);
+    };
+    await fits(390, 844, false);
+    await page.keyboard.press('p');
+    const held = (await viewNow(page)).tick;
+    // The two half-size viewports exercise the space left at 200% zoom, in both orientations.
+    for (const [width, height] of [[390, 844], [320, 640], [195, 422], [422, 195], [320, 180], [844, 390], [1024, 576], [1280, 720], [844, 390]]) {
+      await page.setViewportSize({ width, height });
+      await fits(width, height, true);
+    }
+    // Begin comes after the keys in the page: the previous stop reaches them without leaving for browser chrome.
+    await page.keyboard.press('Shift+Tab');
+    expect((await viewNow(page)).focus).toBe('keys');
+    await page.keyboard.press('End');
+    await waitOnPage(page, () => {
+      const list = document.getElementById('keys');
+      return list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+    });
+    const end = await geometry();
+    expect(end.last).toBeLessThanOrEqual(end.keys.bottom);
+    await page.keyboard.press('Home');
+    await waitOnPage(page, () => document.getElementById('keys').scrollTop === 0);
+    await frame(page);
+    expect((await viewNow(page)).tick).toBe(held);
+    await page.keyboard.press('p');
+    const feet = () => page.evaluate(() => window.showcase.state().walker.feet);
+    const stood = await feet();
+    await page.keyboard.press('PageDown');
+    await waitOnPage(page, () => document.getElementById('keys').scrollTop > 0);
+    await frame(page);
+    await frame(page);
+    expect(await feet()).toEqual(stood);
+    await page.keyboard.press('h');
+    await frame(page);
+    expect(await page.evaluate(() => ['hint', 'keys', 'notice'].every((id) => document.getElementById(id).hidden))).toBe(true);
+    await page.keyboard.down('w');
+    await frame(page);
+    await page.keyboard.up('w');
+    expect(await feet()).not.toEqual(stood);
+    await page.keyboard.press('h');
+    await frame(page);
+    // As in roundByTab, a stop on the browser's own frame may come before the first control.
+    await page.keyboard.press('Tab');
+    if (!(await viewNow(page)).focus) await page.keyboard.press('Tab');
+    expect((await viewNow(page)).focus).toBe('keys');
+    await page.keyboard.press('Home');
+    await waitOnPage(page, () => document.getElementById('keys').scrollTop === 0);
+    await fits(844, 390, false);
+    expect((await viewNow(page)).tick).toBeGreaterThan(held);
+    expect(told(said)).toEqual([]);
+  }, TEST_MS);
+
+  it('a desktop outside live mode has the same key lines as the device and no visible place left for pause', async () => {
+    const { page } = await openAt('?mode=capture&scene=world&device=desktop', { size: { width: 320, height: 180 } });
+    await waitOnPage(page, () => Boolean(window.showcase?.ready));
+    await page.evaluate(() => window.showcase.ready);
+    expect(await page.evaluate(() => document.getElementById('keys').hidden)).toBe(true);
+    await page.keyboard.press('h');
+    const result = await page.evaluate(() => {
+      const list = document.getElementById('keys');
+      return {
+        text: list.textContent, lines: window.showcase.info().world.device.keys,
+        shown: [...list.children].filter((part) => part.getClientRects().length > 0).length,
+      };
+    });
+    expect(result.lines).toEqual(listInPanel(keyLines()));
+    expect(result.text).toBe(result.lines.join('\n'));
+    expect(result.shown).toBe(2 * keyLines().length);
+  }, TEST_MS);
+
+  it('an older page short of a key pair still receives every line', async () => {
+    const { page, letLoad } = await openAt('', { hold: true });
+    await page.evaluate(() => {
+      const list = document.getElementById('keys');
+      list.lastElementChild.remove();
+      list.lastElementChild.remove();
+    });
+    letLoad();
+    await lineGone(page);
+    expect(await page.evaluate(() => document.getElementById('keys').textContent)).toBe(listInPanel([...keyLines(), PAUSE_LINE]).join('\n'));
+  }, TEST_MS);
+
   it('is there before ready, with its heading, Begin and the small buttons; Begin holds the focus and cannot be pressed; when the loading line goes Begin can be pressed and a live region says so, the focus not moved; no tick runs before the press, the cover goes at the press, and ticks run after it', async () => {
     const { page, said, asked, letLoad } = await openAt('', { init: [`(${framesHeld})();`], hold: true });
     // The page's own script has run and nothing it asked for afterwards has come: the world is not there at all.
