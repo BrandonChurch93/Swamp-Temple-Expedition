@@ -535,6 +535,49 @@ describe('a run over a take', () => {
     await expect(run(pageOf({ sumOf: () => '0'.repeat(64) }), { recordPath: join(folder, 'door-sum.json') })).rejects.toThrow(/The pixels the page hands on after the `texels` draw of frame 0 are not those of that draw/);
   });
 
+  it('removes on the door\'s no the kinds a run went on from, and on a preset that is not built the record a run went on from; kinds of another site stand (TX-26, point 3)', async () => {
+    const path = join(folder, 'gap.json');
+    const pathKinds = join(folder, 'gap.kinds.json');
+    const kindsOf = (page, head = 'a'.repeat(40)) => runTexelsTake({ flags: { texels: true, take: 'whole', kinds: true }, config: small, capture: page.capture, readHead: () => head, readTake: () => take, recordPath: path, kindsPath: pathKinds });
+    await run(pageOf(), { recordPath: path });
+    const record = readFileSync(path);
+    // A whole kinds run keeps its file; a second run of the same site and record goes on from it. A hand at the head
+    // once the take is loaded: the door's no before any frame, and the kinds that run went on from are removed.
+    await kindsOf(pageOf());
+    expect(existsSync(pathKinds)).toBe(true);
+    const atLoad = pageOf({ handAtHead: (index) => index === null });
+    const noLoad = await kindsOf(atLoad).catch((error) => error);
+    expect(noLoad).toBeInstanceOf(HandsAtHead);
+    expect(noLoad.frame).toBe(null);
+    expect(atLoad.drawn).toEqual([]);
+    expect(existsSync(pathKinds)).toBe(false);
+    expect(existsSync(`${pathKinds}.part`)).toBe(false);
+    // The door's other no removes them the same way: a preset the page says is not built.
+    await kindsOf(pageOf());
+    expect(existsSync(pathKinds)).toBe(true);
+    const notBuilt = pageOf({ presetLacks: 'No floor is laid under it.' });
+    await expect(kindsOf(notBuilt)).rejects.toBeInstanceOf(PresetNotBuilt);
+    expect(notBuilt.drawn).toEqual([]);
+    expect(existsSync(pathKinds)).toBe(false);
+    // Kinds of another site are not this run's: the door's no leaves them as they lay.
+    await kindsOf(pageOf());
+    const kinds = readFileSync(pathKinds);
+    const other = 'b'.repeat(40);
+    await expect(kindsOf(pageOf({ commit: other, handAtHead: (index) => index === null }), other)).rejects.toBeInstanceOf(HandsAtHead);
+    expect(readFileSync(pathKinds).equals(kinds)).toBe(true);
+    expect(existsSync(pathKinds)).toBe(true);
+    // An error that is not the door's removes nothing, though the kinds are this run's: a page that loads the take
+    // with another count of frames, behind the door.
+    const short = pageOf();
+    await expect(kindsOf({ capture: { ...short.capture, loadTake: async (session, t) => ({ ...(await short.capture.loadTake(session, t)), frames: 1 }) } })).rejects.toThrow(/The page loaded the take with 1 frames, and the record names 30/);
+    expect(readFileSync(pathKinds).equals(kinds)).toBe(true);
+    // The record the kinds runs read is not theirs, and stands through each of them.
+    expect(readFileSync(path).equals(record)).toBe(true);
+    // The run over the take: a record gone on from is removed where the page says the preset is not built.
+    await expect(run(pageOf({ presetLacks: 'No floor is laid under it.' }), { recordPath: path })).rejects.toBeInstanceOf(PresetNotBuilt);
+    expect(existsSync(path)).toBe(false);
+  });
+
   it('refuses loudly what it cannot read truly', async () => {
     expect(TAKE_FLAGS).toEqual(['texels', 'take', 'tier', 'fresh', 'record', 'kinds']);
     await expect(run(pageOf(), { readTake: () => null })).rejects.toThrow(/There is no take at .*whole\.take\.json\. Make it first: npm run perform -- --take whole/);
