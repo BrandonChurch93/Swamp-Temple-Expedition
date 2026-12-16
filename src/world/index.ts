@@ -255,12 +255,19 @@ function sunOf(layout: unknown): Triple {
 const UNIT_TABLE = /^units\.[^.]+\.build\.models$/;
 
 /**
+ * The table of built models that a unit names a key deeper than `units.<unit>.build.models`: the escape's made
+ * things have theirs under the unit's `stone`. Each such path stands here whole and is read only as that whole
+ * path: no other key is a table for being shaped like it.
+ */
+const DEEPER_UNIT_TABLES: readonly string[] = ['units.escape.build.stone.models'];
+
+/**
  * The tables the units name for their built models: each path of ./config-paths.ts of the kind
- * `units.<unit>.build.models`, read from the config. A unit whose path is not named there is read by the look
- * file's own table name (./maps.ts).
+ * `units.<unit>.build.models`, and each of the whole paths above that the list names, read from the config. A
+ * unit whose path is not named there is read by the look file's own table name (./maps.ts).
  */
 export function unitTablesOf(config: Record<string, unknown>, paths: readonly string[] = configPaths): string[] {
-  return paths.filter((path) => UNIT_TABLE.test(path)).map((path) => {
+  return paths.filter((path) => UNIT_TABLE.test(path) || DEEPER_UNIT_TABLES.includes(path)).map((path) => {
     const table = path.split('.').reduce<unknown>((at, key) => (isRecord(at) ? at[key] : undefined), config);
     if (typeof table !== 'string') throw new Error(`\`${path}\` of the config is no path of a table of models.`);
     return table;

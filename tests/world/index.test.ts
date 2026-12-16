@@ -14,6 +14,7 @@ import { areaAt, areasOf, carriedLightOf, carriedPlaceOf, makeLook, ringMarksOf,
 import { headingOf } from '../../src/walk/geometry.ts';
 import { lampGlowOf } from '../../src/world/air.ts';
 import { lanternTimesAt, readLook } from '../../src/world/look.ts';
+import { Sheets } from '../../src/world/maps.ts';
 import { ALONG_ATTRIBUTE, COAT_ATTRIBUTE, FIELD_ATTRIBUTE, FLOW_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, lampThroughLines, fieldOf, glowUniforms, flowGrainPlace, grainFrom, lichenLift, roomSoftOf, sideLines, sidePlacesOf, softPlacesOf, surfaceMaterial, surfaceNames, thrownUniforms, tintOf, toneOf, tornTintShare, wetRoughness } from '../../src/world/surfaces.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -84,6 +85,48 @@ describe('the look\'s hook', () => {
     for (const table of unitTablesOf(config)) expect(typeof table).toBe('string');
   });
 
+  it('reads the one table a unit names a key deeper, the escape\'s under its stone, by that whole path alone, and says so where the path is not there or names no table', () => {
+    const deeper = 'units.escape.build.stone.models';
+    const made = 'public/models/escape/made/the-table.json';
+    const units = {
+      escape: { build: { models: 'public/models/escape/not-this.json', stone: { models: made, files: { rough: 'public/models/escape/made/rough/a-list.json' }, more: { models: 'public/models/escape/made/more/not-this.json' } } } },
+      'a-unit': { build: { models: 'public/models/a-unit/the-table.json', stone: { models: 'public/models/a-unit/stone/not-this.json' } } },
+    };
+    // The whole path, where the list names it: read as the table it is, in the list's own order beside the others.
+    expect(unitTablesOf({ units }, [deeper])).toEqual([made]);
+    expect(unitTablesOf({ units }, ['seed', deeper, 'units.a-unit.build.models'])).toEqual([made, 'public/models/a-unit/the-table.json']);
+    expect(unitTablesOf({ units }, ['units.a-unit.build.models', 'units.a-unit.area', deeper])).toEqual(['public/models/a-unit/the-table.json', made]);
+    // Not named by the list: not read, though the config holds it.
+    expect(unitTablesOf({ units }, ['seed', 'units.a-unit.build.models'])).toEqual(['public/models/a-unit/the-table.json']);
+    // No other path is read as a table for being like it: another unit's key of the same shape, a key above it, beside it, under it or deeper still, or the path with more before or after it.
+    for (const path of ['units.a-unit.build.stone.models', 'units.escape.build.stone', 'units.escape.build.stone.files', 'units.escape.build.stone.files.rough', 'units.escape.build.stone.more.models', 'units.escape.build.stone.models.more', 'more.units.escape.build.stone.models', 'units.escape.stone.models', 'units.escape.build.stone.model', 'units.escape.build.stoneXmodels']) {
+      expect(unitTablesOf({ units }, [path]), path).toEqual([]);
+    }
+    // A named path the config lacks, at each key of it, is said with the path.
+    for (const lacking of [{}, { units: {} }, { units: { escape: {} } }, { units: { escape: { build: {} } } }, { units: { escape: { build: { stone: {} } } } }, { units: { escape: { build: { stone: 'public/models/escape/made/the-table.json' } } } }]) {
+      expect(() => unitTablesOf(lacking, [deeper]), JSON.stringify(lacking)).toThrow('`units.escape.build.stone.models` of the config is no path of a table of models.');
+    }
+    // A named path that holds no text is said the same way: a number, nothing, a list, a group of keys.
+    for (const wrong of [7, null, true, ['public/models/escape/made/the-table.json'], { rough: made }]) {
+      expect(() => unitTablesOf({ units: { escape: { build: { stone: { models: wrong } } } } }, [deeper]), JSON.stringify(wrong)).toThrow('`units.escape.build.stone.models` of the config is no path of a table of models.');
+    }
+    // A text that names no file is refused where the tables are taken up (./maps.ts): its last part is no plain file name.
+    for (const wrong of ['', 'public/models/escape/made/', 'public/models/escape/made/a table.json']) {
+      const tables = unitTablesOf({ units: { escape: { build: { stone: { models: wrong } } } } }, [deeper]);
+      expect(tables).toEqual([wrong]);
+      expect(() => new Sheets({ table: async () => null, picture: async () => { throw new Error('not read'); } }, look.surfaces.sheets, tables), JSON.stringify(wrong)).toThrow(/no plain file name/);
+    }
+    // The build's own list names the path once, the config holds a text there, and the look reads it.
+    expect(configPaths.filter((path) => path === deeper)).toEqual([deeper]);
+    const stone = (config.units as Record<string, { build: { stone?: { models?: unknown } } }>).escape.build.stone;
+    expect(typeof stone?.models).toBe('string');
+    expect(unitTablesOf(config).filter((table) => table === stone?.models)).toEqual([stone?.models]);
+    // A cut of the config that lacks that one key stops the look, and the path is said.
+    const lacks = JSON.parse(JSON.stringify(config)) as typeof config;
+    delete (lacks.units as Record<string, { build: { stone: { models?: unknown } } }>).escape.build.stone.models;
+    expect(() => makeLook({ ...facts, config: lacks })).toThrow('`units.escape.build.stone.models` of the config is no path of a table of models.');
+  });
+
   it('binds the makers\' sheets by the page it stands on where no loader is handed in, and none where it stands on no page', async () => {
     // A test stands on no page: no loader, and a look that is settled at once.
     expect(sheetsOfThePage()).toBeNull();
@@ -105,7 +148,14 @@ describe('the look\'s hook', () => {
     // The unit's own key names the boardwalk's table, and the look's list of keys holds it.
     const named = configPaths.filter((path) => /^units\.[^.]+\.build\.models$/.test(path));
     expect(named.length).toBeGreaterThan(0);
-    expect(unitTablesOf(config)).toEqual(named.map((path) => path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], config)));
+    const textAt = (path: string) => path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], config);
+    // Beside them the list names one table a key deeper, the escape's under its stone. Without that one path the look reads the keys of the kind above and no other, as before it was named.
+    const deeper = 'units.escape.build.stone.models';
+    expect(unitTablesOf(config, configPaths.filter((path) => path !== deeper))).toEqual(named.map(textAt));
+    // With it: those and that one, each once, in the list's own order, and no other.
+    expect(unitTablesOf(config)).toEqual(configPaths.filter((path) => named.includes(path) || path === deeper).map(textAt));
+    expect(unitTablesOf(config)).toHaveLength(named.length + 1);
+    expect(new Set(unitTablesOf(config)).size).toBe(named.length + 1);
   });
 
   it('hands in the sun as a far light from where the layout has it and the sky as a dome, with the look file\'s numbers', () => {
