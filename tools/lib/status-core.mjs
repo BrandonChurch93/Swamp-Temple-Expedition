@@ -105,14 +105,17 @@ function ledgerRows(text) {
  * a heading that merely holds one of those words (a subtotal, the seconds in total) is not it.
  * Throws where a row cannot be read (it does not have the heading's count of fields, or its running total
  * is no number), so that a ledger with a fault in it is never told as one that holds no call.
+ * The heading is held to that before the rows are counted: a first row that names no running total, or
+ * two, is a fault with no row under it too, and so is a call that stands alone with no heading over it.
  */
 export function ledgerTotal(text) {
   if (!text) return null;
   const [head, ...rows] = ledgerRows(text);
-  if (!head || rows.length === 0) return null;
+  if (!head) return null;
   const named = head.fields.map((h, i) => (/^(running[ _])?total$/i.test(h.trim()) ? i : -1)).filter((i) => i >= 0);
   if (named.length === 0) ledgerFault(head.line, 'the heading names no running total');
   if (named.length > 1) ledgerFault(head.line, `the heading names ${named.length} running totals (${named.map((i) => head.fields[i].trim()).join(', ')})`);
+  if (rows.length === 0) return null;
   const at = named[0];
   const number = (field) => (/^\d+(\.\d+)?$/.test(field.trim()) ? Number(field) : NaN);
   for (const row of rows) {

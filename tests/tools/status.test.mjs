@@ -121,6 +121,26 @@ describe('status: the screenshots', () => {
     expect(existsSync(join(root, second))).toBe(true);
     expect(existsSync(join(root, STATUS_DIR, 'kept-by-hand.txt'))).toBe(true);
   });
+
+  it('reads the ledger once and before all else: one it cannot read leaves what the run before gathered as it lay', () => {
+    const reads = [];
+    const withLedger = (ledger) => runStatus({ flags: {}, config, root, code, time, read: (p) => { reads.push(p); return { 'kit/PROGRESS.md': progress, 'kit/08-BUILD-ORDER.md': buildOrder, 'audio/LEDGER.csv': ledger }[p] ?? null; } });
+    const held = () => Object.fromEntries(readdirSync(join(root, STATUS_DIR)).sort().map((name) => [name, readFileSync(join(root, STATUS_DIR, name)).toString('base64')]));
+    still('a.png', ramp(64, 36, 10), 10);
+    const first = withLedger('time,running total\n"Dec 3, 2026",250\n');
+    expect(reads.filter((p) => p === 'audio/LEDGER.csv')).toEqual(['audio/LEDGER.csv']);
+    expect(first.lines.find((l) => l.startsWith('Renders'))).toContain('250 of');
+    const before = held();
+    expect(Object.keys(before).length).toBe(3);
+    // A newer still waits to be gathered, and the ledger has a fault: the status stops at the ledger.
+    rmSync(join(root, STILLS_DIR), { recursive: true });
+    still('b.png', ramp(64, 36, 99), 10);
+    reads.length = 0;
+    expect(() => withLedger('time,running total\n"Dec 3, 2026",\n')).toThrow('the ledger of the sound cannot be read: line 2');
+    expect(reads).toEqual(['audio/LEDGER.csv']);
+    expect(held()).toEqual(before);
+    expect(existsSync(join(root, first.record.files[0].file))).toBe(true);
+  });
 });
 
 describe('status: the preview video', () => {
@@ -271,6 +291,9 @@ describe('status: the small parts', () => {
       'a heading that only holds the word total': ['time,cue,subtotal,total_seconds,note\nx,A01,40,2,\n', /line 1: the heading names no running total/],
       'a heading of the word running alone': ['time,running\nx,250\n', /line 1: the heading names no running total/],
       'a heading with two running totals': ['time,total,running total,note\nx,40,40,\n', /line 1: the heading names 2 running totals \(total, running total\)/],
+      'a wrong heading with no row under it': ['time,cue,credits charged,note\n', /line 1: the heading names no running total/],
+      'two running totals with no row under them': ['time,total,running total,note\n', /line 1: the heading names 2 running totals \(total, running total\)/],
+      'a call that stands alone, with no heading': [`${good}\n`, /line 1: the heading names no running total/],
     };
     for (const [name, [text, words]] of Object.entries(faulty)) {
       expect(() => ledgerTotal(text), name).toThrow('the ledger of the sound cannot be read');
@@ -280,6 +303,8 @@ describe('status: the small parts', () => {
     const lines = (ledger) => statusLines({ progress, buildOrder, config, time, landed: null, attached: [], counts: { stills: 0, previews: 0 }, ledger, code }).lines;
     expect(() => lines(faulty['a running total left empty'][0])).toThrow('the ledger of the sound cannot be read: line 3');
     expect(() => lines(faulty['a heading with no running total'][0])).toThrow('the ledger of the sound cannot be read: line 1');
+    expect(() => lines(faulty['a wrong heading with no row under it'][0])).toThrow('the ledger of the sound cannot be read: line 1');
+    expect(() => lines(faulty['a call that stands alone, with no heading'][0])).toThrow('the ledger of the sound cannot be read: line 1');
     // What is no fault stays as it was: no ledger, and a ledger of its heading alone.
     expect(lines(null).find((l) => l.startsWith('Renders'))).toContain('there is no ledger of the sound yet');
     expect(lines(`${heading}\n`).find((l) => l.startsWith('Renders'))).toContain('MEASURED: the ledger of the sound holds no call');

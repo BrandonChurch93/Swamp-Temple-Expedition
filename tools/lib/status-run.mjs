@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { basename, join } from 'node:path';
 import { makeRecord, sha256OfFile, writeJson, writeText } from './record.mjs';
 import { pngSize } from './png.mjs';
-import { newest, newestPreview, previewNumber, reducedSize, screenshotName, statusLines } from './status-core.mjs';
+import { ledgerTotal, newest, newestPreview, previewNumber, reducedSize, screenshotName, statusLines } from './status-core.mjs';
 
 export const STATUS_DIR = 'out/status';
 export const STILLS_DIR = 'out/work/stills';
@@ -32,6 +32,10 @@ export function runStatus({ flags, config, root, read, code, time }) {
   const OUT = STATUS_DIR;
   const notes = [];
 
+  // The ledger of the sound is read once, and read through before anything is touched: one that cannot
+  // be read stops the status here, with what the last run gathered still as it lay.
+  const ledger = read('audio/LEDGER.csv');
+  ledgerTotal(ledger);
 
   // What the last run put in out/status/ is taken out, and nothing else in that folder is touched.
   const before = own(`${OUT}/status.json`);
@@ -101,7 +105,7 @@ export function runStatus({ flags, config, root, read, code, time }) {
   const status = statusLines({
     progress, buildOrder: read('kit/08-BUILD-ORDER.md') || '', config, time,
     landed: typeof flags.landed === 'string' ? flags.landed : null,
-    attached: files.map((f) => `${basename(f.file)}${f.standIn ? ` (STAND-IN: the engine's test scene${f.standIn.standsInFor ? `, in place of the view ${f.standIn.standsInFor}, which is not built` : ', not a place of the world'})` : ''}`), counts: { stills: stills.length, previews }, ledger: read('audio/LEDGER.csv'), code,
+    attached: files.map((f) => `${basename(f.file)}${f.standIn ? ` (STAND-IN: the engine's test scene${f.standIn.standsInFor ? `, in place of the view ${f.standIn.standsInFor}, which is not built` : ', not a place of the world'})` : ''}`), counts: { stills: stills.length, previews }, ledger, code,
   });
   writeText(at(`${OUT}/status.txt`), status.lines.join('\n'));
   const shots = files.filter((f) => f.kind === 'screenshot').length;
