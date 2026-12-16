@@ -32,12 +32,29 @@ export interface PerformBuild {
   wayTrunkOffDeg: [number, number]; wayTrunkFarM: [number, number]; wayTrunkTallTimes: number; wayTrunkMostShare01: number; wayTrunkOverEyesM: [number, number];
   wayWaterAheadM: [number, number]; wayWaterAsideM: [number, number]; wayFootingAheadM: [number, number]; wayLookSolidMostShare01: number;
   takesFolder: string; landingTake: string; wholeTake: string;
+  /** The stone take (./stone.ts): its name, the preset it starts from, and every number of its script. */
+  stoneTake: string; stoneTakePreset: string;
+  stoneBreathSeconds: number; stoneSetOffSeconds: number; stoneWalkMostSeconds: number; stoneWaitMostSeconds: number; stoneEyesLeadM: number;
+  stoneTurnStillDegPerSecond: number; stoneTurnStillSeconds: number; stoneStowSlowTimes: number; stoneToolSlowMps: number; stoneStowSeconds: [number, number];
+  stoneReachOverM: number; stoneArmShortM: number; stoneReachSlowTimes: number; stoneHandLeadsSeconds: number; stoneHandNearM: number; stoneHandSlowMps: number;
+  stoneTakeSeconds: [number, number]; stoneLiftSlowTimes: number; stoneLiftedSeconds: number; stoneTossYawDeg: number; stoneLookFarM: number; stoneRestSlowTimes: number;
+  stoneHeadRisenM: number; stoneFacedSeconds: number; stoneSwingMidM: [number, number, number]; stoneDrawBackM: number; stoneDrawBackSlowTimes: number; stoneBackSeconds: number;
+  stoneSwingM: number; stoneSwingSeconds: number; stoneSwingRiseDeg: number; stoneSwingBowM: [number, number, number]; stoneLetGoOverMps: number; stoneWatchSeconds: number;
+  stoneEyesFreeSeconds: number; stoneHoldSeconds: [number, number]; stoneHoldSlowTimes: number; stoneEndSeconds: number;
 }
 
-const TEXTS = ['takesFolder', 'landingTake', 'wholeTake'] as const;
+/** The stone take's numbers that are a length, a time, a speed or a share of a time: each is over 0. */
+const STONE_OVER_0 = [
+  'stoneBreathSeconds', 'stoneSetOffSeconds', 'stoneWalkMostSeconds', 'stoneWaitMostSeconds', 'stoneEyesLeadM', 'stoneTurnStillDegPerSecond', 'stoneTurnStillSeconds',
+  'stoneStowSlowTimes', 'stoneToolSlowMps', 'stoneReachOverM', 'stoneArmShortM', 'stoneReachSlowTimes', 'stoneHandLeadsSeconds', 'stoneHandNearM', 'stoneHandSlowMps',
+  'stoneLiftSlowTimes', 'stoneLiftedSeconds', 'stoneLookFarM', 'stoneRestSlowTimes', 'stoneHeadRisenM', 'stoneFacedSeconds', 'stoneDrawBackM', 'stoneDrawBackSlowTimes',
+  'stoneBackSeconds', 'stoneSwingM', 'stoneSwingSeconds', 'stoneSwingRiseDeg', 'stoneLetGoOverMps', 'stoneWatchSeconds', 'stoneEyesFreeSeconds', 'stoneHoldSlowTimes', 'stoneEndSeconds',
+] as const;
+const TEXTS = ['takesFolder', 'landingTake', 'wholeTake', 'stoneTake', 'stoneTakePreset'] as const;
 const PAIRS = [
   'lookSeconds', 'stepBackStepTimes', 'wayLookFirstSeconds', 'wayLookSeconds', 'wayLookFootingSeconds', 'wayLookGapSeconds', 'wayLookAsidePaceTimes', 'wayLookFootingPaceTimes',
   'wayAfterLookPaceTimes', 'wayTrunkOffDeg', 'wayTrunkFarM', 'wayTrunkOverEyesM', 'wayWaterAheadM', 'wayWaterAsideM', 'wayFootingAheadM',
+  'stoneStowSeconds', 'stoneTakeSeconds', 'stoneHoldSeconds',
 ] as const;
 const LISTS = ['logSlacksM'] as const;
 const NUMBERS = [
@@ -48,9 +65,41 @@ const NUMBERS = [
   'smoothFeetMps2', 'smoothTurnDegPerSecond2', 'smoothHeadDegPerSecond2', 'smoothHandMps2', 'roundTo', 'paceVary01', 'wanderDeg', 'heldSeconds',
   'feelVeerMostDeg', 'brakeWayShare01', 'stepBackMostSteps', 'cutRopeShortOfReachM', 'cutRopeDropM', 'comeSeconds', 'wayOnSeconds', 'headActSeconds', 'bendBelowM', 'glanceCarryLowerM', 'readCarryLowerM', 'carryLowerM', 'curtainStandBackM',
   'curtainHandUnderM', 'curtainEyesLowShare01', 'curtainEyesAsideM', 'curtainPassSmoothTimes', 'wayTrunkTallTimes', 'wayTrunkMostShare01', 'wayLookSolidMostShare01',
+  ...STONE_OVER_0, 'stoneTossYawDeg',
 ] as const;
+/** The stone take's lists of three numbers: a place from his feet, and a bow in the world. */
+const STONE_TRIPLES = ['stoneSwingMidM', 'stoneSwingBowM'] as const;
+/** The stone take's pairs: a shortest and a longest time, in that order. */
+const STONE_PAIRS = ['stoneStowSeconds', 'stoneTakeSeconds', 'stoneHoldSeconds'] as const;
 
 const cache = new WeakMap<object, PerformBuild>();
+
+/**
+ * The stone take's keys beyond their kind (which the lists above hold): the three names of the takes are unlike,
+ * the stone take's is a plain name (letters, digits, - and _: a file is named by it, and no list of it may read as
+ * the whole take's), every length, time, speed and factor is over 0, the rise lies between the level and straight
+ * up, the heading within a turn, each pair has its shortest first, and each triple has three numbers. A fault stops
+ * the build here, by name.
+ */
+function stoneChecked(build: Record<string, unknown>): void {
+  const fault = (key: string, why: string): never => { throw new Error(`The performer: performer.build.${key} ${why}.`); };
+  const name = build.stoneTake as string;
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) fault('stoneTake', `(\`${name}\`) is no plain name of letters, digits, - and _`);
+  if (name === build.landingTake || name === build.wholeTake || build.landingTake === build.wholeTake) fault('stoneTake', `(\`${name}\`), landingTake (\`${String(build.landingTake)}\`) and wholeTake (\`${String(build.wholeTake)}\`) are not three unlike names`);
+  for (const key of STONE_OVER_0) if (!((build[key] as number) > 0)) fault(key, `(${String(build[key])}) is not over 0`);
+  if (!((build.stoneSwingRiseDeg as number) < 90)) fault('stoneSwingRiseDeg', `(${String(build.stoneSwingRiseDeg)}) is not under 90`);
+  if (Math.abs(build.stoneTossYawDeg as number) > 180) fault('stoneTossYawDeg', `(${String(build.stoneTossYawDeg)}) is not from -180 to 180`);
+  if (!((build.stoneArmShortM as number) < (build.armReachM as number))) fault('stoneArmShortM', `(${String(build.stoneArmShortM)}) is not under armReachM`);
+  for (const key of STONE_PAIRS) {
+    const [least, most] = build[key] as [number, number];
+    if (!(least > 0 && most >= least)) fault(key, `(${String(least)}, ${String(most)}) is no shortest over 0 and a longest no shorter`);
+  }
+  for (const key of STONE_TRIPLES) {
+    const three = build[key];
+    if (!Array.isArray(three) || three.length !== 3 || !three.every((x) => typeof x === 'number' && Number.isFinite(x))) fault(key, 'is no list of three numbers');
+  }
+  if (!(build.stoneSwingMidM as number[]).every((x) => x > 0)) fault('stoneSwingMidM', `(${(build.stoneSwingMidM as number[]).join(', ')}) has a number that is not over 0`);
+}
 
 /** performer.build, checked once a config: a key that is missing or is no number of its kind stops the build here, by name. */
 export function buildOf(world: Pick<World, 'sources'>): PerformBuild {
@@ -74,6 +123,7 @@ export function buildOf(world: Pick<World, 'sources'>): PerformBuild {
   if (!Array.isArray(passes) || passes.length === 0 || !passes.every((row: Partial<PassRow> | null) => row !== null && typeof row === 'object' && pairOf(row.from) && pairOf(row.to) && pairOf(row.bow) && typeof row.times === 'number' && row.times > 0)) {
     throw new Error('The performer: performer.build.curtainPasses is no list of passes (from, to and bow: pairs of numbers; times: a number over 0).');
   }
+  stoneChecked(build);
   const out = build as unknown as PerformBuild;
   cache.set(config, out);
   return out;
