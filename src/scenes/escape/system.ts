@@ -15,7 +15,7 @@ import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { areaOf, boundsOf, boxBetween, follow, kept, groundOf, rowsBetween, METHOD, partId, report, routeAreas, slotAt, statesOf, thingActs, thingsNamed, thingsOf, walkShape, walkedInto, type FarArea, type Mechanism, type OwnPart, type Reach, type Seen, type Thing } from '../logrun/blockout.ts';
 import { GRIPPING } from '../logrun/takes.ts';
 import { placesOf as heartPlaces } from '../heart/system.ts';
-import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
+import { aboutCorner, alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
 import { BY_WALKER, KIND, START_UNIT_KEY } from '../logrun/words.ts';
 import { doorState, gapPoint, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
@@ -985,11 +985,17 @@ export const system: System<EscapeSlot> = {
     // The opening this shuts (one who lets go, leans his head forward into a wall and pushes again) is MEASURED shut at
     // one wall alone, the pier beside the stair top (./farthest.test.ts, four lean walkers), and claimed at no other.
     // `alongM`, the place under his head, stays what the slot keeps and where the floor ahead of his eyes is read.
+    // The corner's clause (the lead's ruling VD-56 of Dec 15, 2026; it adds to his own gain and takes nothing from the
+    // rulings above): on a corner's outer side the way along stands for every move, so there, and only there, his own
+    // move about the corner (`aboutM`, `aboutCorner` in ./way.ts) is his gain as the water sums it: in the sense of the
+    // turn a gain, the other way a loss, standing none. The way along itself is as it was for floors, cues, shudder and sinking.
     const [was, now] = [tick.before.walker, tick.walker];
     const [wasX, wasZ] = turned(was.feet[0] - was.rig.p[0], was.feet[2] - was.rig.p[2], tick.inputs.turnDeg);
     const [nowX, nowZ] = [now.feet[0] - now.rig.p[0], now.feet[2] - now.rig.p[2]];
     const pushes = tick.inputs.move.forward !== 0 || tick.inputs.move.right !== 0;
-    const ownM = pushes ? alongOf(wayOut(world.sources), [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)]) : alongOf(wayOut(world.sources), was.feet);
+    const own = [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)];
+    const aboutM = aboutCorner(wayOut(world.sources), was.feet, own);
+    const ownM = pushes ? alongOf(wayOut(world.sources), own) + aboutM : alongOf(wayOut(world.sources), was.feet);
     const room = roomsOf(world)[slot.water];
     // The farthest (the lead's rulings EC-42, EC-43 and EC-45 of Dec 15, 2026). While a room's water stands, his own
     // moves along the way out are summed with their sign (`sumGainM`: in every tick, with a push or without, his feet
@@ -999,7 +1005,8 @@ export const system: System<EscapeSlot> = {
     // ease or is held by the stand after a set-back. It begins anew at none where no room's water stands (before the
     // escape and outside, and behind the round door while the sheet is kept), where the room's water changes, at a
     // set-back (`putBack`) and at rest. The slot holds the number only where it is above none, so that the slot of one
-    // who owes nothing reads as it did before the rule.
+    // who owes nothing reads as it did before the rule. On a corner's outer side his move about the corner is summed
+    // with his move along the way (`aboutM`, the lead's ruling VD-56 of Dec 15, 2026); the bound and the rest stand as written.
     // Known and accepted (the lead's ruling EC-45, point 6), three things. A wall at his back that takes his lean or his
     // step back is a gain with no push: it holds no water in that tick, yet it pays what he owes, so one who paces more
     // than the bound between a wall ahead and a wall behind earns his whole span. The first push at a wall counts whole,
@@ -1010,7 +1017,7 @@ export const system: System<EscapeSlot> = {
     const ownGainM = ownM - slot.alongM;
     const overM = Math.max(0, ownGainM - owedWasM);
     // The water is handed nothing in a tick with no push (`ownGainM` is none there); the sum takes that tick as it takes any other.
-    const sumGainM = alongOf(wayOut(world.sources), [now.feet[0] - (nowX - wasX), now.feet[1], now.feet[2] - (nowZ - wasZ)]) - slot.alongM;
+    const sumGainM = alongOf(wayOut(world.sources), own) + aboutM - slot.alongM;
     const owedM = waterStands ? Math.min(OWED_BOUND_M, Math.max(0, owedWasM - sumGainM)) : 0;
     // The water rises wherever it can get him: in the states of the row's obstacle, and in the state he is put back to, where he may wait (the lead's ruling of Dec 3, 2026, 9:00 AM MT).
     // While the sheet climbs to the room's floor it goes by the ease of its climb and by no walker; from there it
