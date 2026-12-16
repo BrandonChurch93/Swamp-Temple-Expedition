@@ -3633,6 +3633,19 @@ none
 - Dec 15, 2026, 10:05 PM MT: Gate of phase 1 at train 3's head `52e666bce`, by the second test runner for the train runner, one worker typed: exit code 0, 14393 s, ended Dec 15, 3:04 PM MT. Detail: Decisions.
 - Dec 15, 2026, 10:05 PM MT: Landed: train 3 on `main`, `52e666bce`, batches 224 to 232, one plain push, Dec 15, 9:35 PM MT, on the lead's word (TWENTY-FIVE-FT). Detail: Decisions, Push log.
 - Dec 15, 2026, 10:05 PM MT: Host check, once at each landed head, Dec 15: `6f6189d0f`, 9:49 PM MT, and `52e666bce`, 9:50 PM MT: each exit code 0, 42 s, 8 pass, the row xr.live UNKNOWN. Detail: Decisions.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the train runner's machine, Dec 14, 9:56 PM MT: fifteen build folders of green test files under out/work; 6152978432 B freed, 9999708160 B free after.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the train runner, Dec 15, 9:38 AM MT, on the lead's ruling: nineteen build folders under out/work, 10564346824 B; free 67387392 B before, 10677010432 B after.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the escape cues builder's machine, Dec 15, 9:40 AM MT: twelve names, 4330649009 B; free 1942167552 B before, 6290808832 B after. STATED by it.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the session builder's machine, Dec 15: twelve folders, 4687518825 B; free 1461751808 B before, 6169997312 B after. STATED by it.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the flooded floor builder's machine, Dec 15: out/work/test-site, 1079361815 B; free 6880309248 B before, 7964168192 B after. STATED by it.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the vine drift builder's machine, Dec 15, 9:53 AM MT: out/work/test-hands-desk and its dist, 360858984 B each; free 1655799808 B before, 2380513280 B after. STATED.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the heart light builder's machine, Dec 15: 13 names, 4689095385 B; free 1671528448 B before, 6379991040 B after. STATED by it.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the film commands builder's tree, Dec 15, 10:13 AM MT, on the lead's ruling: out/work/seq/test-unit-clip-under-the-floor, holding departure.json, 1727 B; free 8777396224 B before, 8777400320 B after.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the second test runner, Dec 15, 10:51 AM MT, on the lead's word: tree-two and tree-main, by git worktree remove; 5202690048 B freed, 9948622848 B free.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the session builder, Dec 15, about 1:30 PM MT: ignored build folders under out/work of its two trees; free 1802153984 B before, 5431021568 B after. STATED.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the whole round runner, Dec 15, about 1:54 PM MT, on the lead's mail of 1:52 PM: dist of its tree wt-10, 360881059 B, 703 files.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the whole round runner, Dec 15, about 1:57 PM MT, on the lead's mail of 1:56 PM: dist of its tree wt-3r2, 360661693 B, 703 files.
+- Dec 15, 2026, 10:05 PM MT: Removed to make room (addendum 004, rule 10), the whole round runner, Dec 15, about 2:00 PM MT, on the lead's mail: node_modules of its trees wt-3r2 (536210278 B) and wt-10 (536164920 B).
 
 ## From planning (Dec 1, 2026)
 
