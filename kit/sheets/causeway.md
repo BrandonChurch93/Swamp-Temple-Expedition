@@ -681,6 +681,12 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 > - Line 157 has "the walker passes the heads at arm's length on the causeway". By the layout his path passes the near heads' boxes at 2.5 m. On the head platform's wings he comes to arm's length of a head. So the close still is taken off the path.
 
+## Part C · The three rows of the record
+
+`kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part C · The three rows of the record, line 31:
+
+> Rule 6. `causeway.head` keeps the preset `causeway`, tick 0. Its place stands at the flight's left edge, x -1.8, z 21.05. It is the one view whose place moved; rule 7 of addendum 014 is read with it (taken from the record, `kit/PROGRESS.md`, line 691, which rules on that rule). The record that rule 6 of addendum 012 asks for stays its own open step in `kit/PROGRESS.md`, Status, and this addendum settles nothing of it (F2). That place was moved by a ruling made before this addendum and is no pattern: from this addendum on, a view's place moves only by an addendum that names the view.
+
 ## Its area in `world/layout.json`
 
 Copied from `world/layout.json` by the script so that the sheet can be read; the layout stays the source and wins (`kit/02-SUBJECT.md`, The route, line 47).
@@ -831,4 +837,4 @@ Read each from its file; nothing of them is copied here.
 - `kit/10-KICKOFF.md`, The three review stops.
 - `kit/12-SOUND.md`, 8. In the world.
 - `kit/00-README.md`, Vocabulary; `kit/01-BRIEF.md`, The nine moments; `AGENTS.md`, What you are making; Showing the work.
-- `kit/addenda/009-the-layouts-seventh-pass.md`, Part A; Part B. `kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part A; Part B; What it changes. `kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules. `kit/addenda/014-the-layouts-ninth-pass.md`, Part C; What it changes; How the Builder logs this. `kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A. `kit/addenda/README.md`, Addenda.
+- `kit/addenda/009-the-layouts-seventh-pass.md`, Part A; Part B. `kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part A; Part B; What it changes. `kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules. `kit/addenda/014-the-layouts-ninth-pass.md`, Part C; What it changes; How the Builder logs this. `kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A. `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, Part A; Part C; Part F. `kit/addenda/README.md`, Addenda.
