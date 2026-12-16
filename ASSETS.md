@@ -294,6 +294,61 @@ The rows, one for each tool. Each cell is a short form of its block below, where
   - UNKNOWN: the licences of the parts other projects have put inside Chromium build 1255. Only Chromium's own licence file was read. Chromium does not ship.
   - For the manager: the kit's sentence allows MIT, Apache 2.0, BSD and ISC. The tree as pinned also holds CC0-1.0 (one package), MPL-2.0 (a build tool) and fonts under the SIL Open Font License 1.1. Whether those are let in is the manager's ruling; the reader flags them and changes nothing.
 
+### The Python packages of the audiomap environment
+
+- Used for: the Python environment of the beat-sync skill. STATED by `config/showcase.json`, the note of `tools.audiomap.skill`: "Where the beat-sync skill and its Python environment are on the machine, `npm run audiomap` maps with the skill's own script, and that map is the film's (the lead's note 6, Dec 3, 2026)." A tool of the build. These are packages for Python, not for npm: neither `package.json` nor `package-lock.json` names one of them (MEASURED Dec 15, 2026, 10:10 PM MT: each of the 35 names searched by script in the two lists of `package.json` and in the entries of `package-lock.json`: none).
+- In use: UNKNOWN for the build machine: whether the environment is made there was not read for this block. It is not on the machine of this block's writer (MEASURED Dec 15, 2026, 10:10 PM MT: no folder `out/work/audiomap-env`), and no install with pip and no setup of the environment was made for this block, so nothing here was read from a package's own files.
+- Version in this build: 35 packages, each at the version `config/showcase.json` pins under `tools.audiomap.skill.packages`. STATED by the note beside them: "packages: every package of the environment with its pinned version, as installed and listed on Dec 3, 2026." The folder is `out/work/audiomap-env` (`tools.audiomap.skill.envDir`), which git ignores (MEASURED Dec 15, 2026, 10:10 PM MT: `git check-ignore`).
+- Terms: STATED by the config's own note, `tools.audiomap.skill.licencesNote`: each licence is as the package's own metadata named it in the environment, read by code on Dec 3, 2026; the environment is used at build time only and stays out of git and out of the site. The licence files of these packages were not read for this block. The same note ends: "What a wheel bundles beside its own code is not read here."
+- Read: Dec 15, 2026, 10:10 PM MT, `config/showcase.json` as it stands at the commit `35551741c00157db4b47168a13370354bcd38dac`, by script. Nothing was read by HTTP and nothing from the registry of Python packages.
+
+| Package | Version | Licence, as `config/showcase.json` holds it | Ships to the browser |
+| --- | --- | --- | --- |
+| `certifi` | `2026.11.20` | `MPL-2.0` | no |
+| `cffi` | `2.1.1` | `MIT-0` | no |
+| `charset-normalizer` | `3.5.3` | `MIT` | no |
+| `cloudpickle` | `3.1.3` | `BSD-3-Clause` | no |
+| `contourpy` | `1.4.0` | `BSD-3-Clause` | no |
+| `cycler` | `0.12.1` | `BSD License` | no |
+| `decorator` | `5.3.2` | `BSD-2-Clause` | no |
+| `fonttools` | `4.69.1` | `MIT` | no |
+| `idna` | `3.20` | `BSD-3-Clause` | no |
+| `joblib` | `1.6.0` | `BSD-3-Clause` | no |
+| `kiwisolver` | `1.5.1` | `BSD License` | no |
+| `lazy-loader` | `0.6` | `BSD-3-Clause` | no |
+| `librosa` | `1.0.1` | `ISC` | no |
+| `llvmlite` | `0.50.0` | `BSD-2-Clause AND Apache-2.0 WITH LLVM-exception` | no |
+| `matplotlib` | `3.11.2` | `Python Software Foundation License (the package's own licence agreement for matplotlib 1.3.0 and later)` | no |
+| `msgpack` | `1.2.4` | `Apache-2.0` | no |
+| `narwhals` | `2.30.0` | `MIT` | no |
+| `numba` | `0.68.1` | `BSD` | no |
+| `numpy` | `2.5.5` | `BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0` | no |
+| `packaging` | `26.4` | `Apache-2.0 OR BSD-2-Clause` | no |
+| `pillow` | `13.0.0` | `MIT-CMU` | no |
+| `platformdirs` | `4.14.9` | `MIT` | no |
+| `pooch` | `1.9.0` | `BSD-3-Clause` | no |
+| `pycparser` | `3.12` | `BSD-3-Clause` | no |
+| `pyparsing` | `3.3.3` | `MIT` | no |
+| `python-dateutil` | `4.0.0` | `BSD-3-Clause` | no |
+| `requests` | `2.34.2` | `Apache-2.0` | no |
+| `scikit-learn` | `1.9.1` | `BSD-3-Clause` | no |
+| `scipy` | `1.18.1` | `BSD License` | no |
+| `soundfile` | `0.14.0` | `BSD 3-Clause License` | no |
+| `soxr` | `1.2.0` | `LGPL-2.1-or-later` | no |
+| `threadpoolctl` | `3.8.0` | `BSD-3-Clause` | no |
+| `typing_extensions` | `4.16.0` | `PSF-2.0` | no |
+| `tzdata` | `2026.6` | `Apache-2.0` | no |
+| `urllib3` | `2.8.0` | `MIT` | no |
+
+- Notes to the table (all MEASURED Dec 15, 2026, 10:10 PM MT, by script, unless a note says STATED):
+  - The first three cells of a row are the config's own key and values, word for word, in code type: the name and the version from `tools.audiomap.skill.packages`, the licence from `tools.audiomap.skill.licences`. The table has 35 rows, the first list 35 names and the second 35, and no name is in one list and not in the other. The rows stand in the order of the first list.
+  - Ships to the browser: no in every row. STATED by the note quoted under Terms (build time only, out of git and out of the site). Not measured for this block: no build was run for it.
+  - Nine rows hold a licence that is other than one single licence of the four the kit's sentence names (MIT, Apache 2.0, BSD and ISC; the sentence is quoted in the block The code stack, under What the kit allows). They are named here with the licence exactly as the config holds it, and no judgement is added: `certifi` 2026.11.20, `MPL-2.0`; `cffi` 2.1.1, `MIT-0`; `llvmlite` 0.50.0, `BSD-2-Clause AND Apache-2.0 WITH LLVM-exception`; `matplotlib` 3.11.2, `Python Software Foundation License (the package's own licence agreement for matplotlib 1.3.0 and later)`; `numpy` 2.5.5, `BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0`; `packaging` 26.4, `Apache-2.0 OR BSD-2-Clause`; `pillow` 13.0.0, `MIT-CMU`; `soxr` 1.2.0, `LGPL-2.1-or-later`; `typing_extensions` 4.16.0, `PSF-2.0`. The other 26 rows read `MIT`, `ISC`, `Apache-2.0` or one of `BSD`, `BSD License`, `BSD-2-Clause`, `BSD-3-Clause` and `BSD 3-Clause License`. Whether the kit's sentence reaches tools of the build is the lead's ruling, still open.
+- Open:
+  - UNKNOWN: what the licence file of each of the 35 packages says. No such file was read: the environment is not on the writer's machine and none was made. The licences above are STATED by the config and by nothing else.
+  - UNKNOWN: what a wheel of these packages bundles beside its own code, and under which licence. The config's note says it was not read; it was not read here either.
+  - The table of rows at the head of Terms of the tools holds no row for this block: the rows that stand there were left as they are (the lead's word of Dec 15, 2026).
+
 ### Spark
 
 - Used for: drawing splat scenery beside the meshes, only if splat scenery is ever switched on.
