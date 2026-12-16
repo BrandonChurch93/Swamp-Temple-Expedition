@@ -1,5 +1,9 @@
 // The test runner (kit/05-ARCHITECTURE.md, Tests). Tests never wait on wall time.
 import { defineConfig } from 'vitest/config';
+import { refuseTypedWords } from './tools/lib/typed-words.mjs';
+
+// A typed command that holds a word of rule (vi) starts no run: read here once, before any setting is made.
+refuseTypedWords();
 
 /**
  * The test files that open a page of the whole world in a browser, themselves or through a tool they run.

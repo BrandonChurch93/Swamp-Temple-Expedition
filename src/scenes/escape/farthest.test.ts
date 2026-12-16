@@ -332,6 +332,15 @@ describe('what must not move', () => {
       expect(seen.filter((s) => s.setBacks > 0 || s.end !== 'through').map((s) => `${s.row}: ${s.end} after ${s.ticks} ticks`)).toEqual([]);
     });
   }
+  // The slow walker at a thirty-second of his walk, his head rocked fore and aft 0.06 m once in 60 ticks (the lead's
+  // VD-55, point 6, and VD-56, point 4): a case a room. He is the list's own walker: he goes by the points of the
+  // walk's own list, and these cases say nothing of a walker who takes a corner of the way's line wide.
+  for (const [i, room] of way.rooms.entries()) {
+    it(`the list's own slow walker at a thirty-second of his walk, his head rocked fore and aft 0.06 m once in 60 ticks, is not set back on his way through the room of ${room.preset}`, () => {
+      const seen = through(i, 1 / 32, 'fore and aft', 0.06, 60);
+      expect({ setBacks: seen.setBacks, end: seen.end }).toEqual({ setBacks: 0, end: 'through' });
+    });
+  }
 
   // The stair top's own point (./rock-head.test.ts holds "no later"): with a rock that keeps his feet on the top he is set back when the still one is, to the tick.
   it("one who stands at the stair top's own point and rocks his head 0.06 m is set back when the still one is, at the first set-back and at the one after it", () => {
@@ -709,5 +718,162 @@ describe('the variant: what must not move', () => {
       expect(seen.end).toBe('through');
       expect(seen.setBackAt).toEqual(setBackAt);
     }
+  });
+});
+
+// A CORNER'S OUTER SIDE (the lead's rulings VD-56 and VD-57 of Dec 15, 2026). On the outer side of a corner of the
+// way's line the nearest place of the line is the corner itself, so the way along stands for every move there
+// (./way.ts, `alongOf`). A walker who goes about the corner in the sense of its turn goes toward the way out all the
+// same: that move counts as his own gain, the move the other way as a loss, and standing as nothing (./way.ts,
+// `aboutCorner`; ./system.ts, `aboutM`). Held here, at the sharp corners of the room of the far door, which the
+// water's sheet stands over: the slow walker who takes one wide is not set back; one who goes back about a corner
+// owes that ground as on a straight; and, kept as they were before the clause, one who lets go of the stick there is
+// set back, and one who goes back and walks that ground again has no hold of the water in it.
+const FAR = 'setback.escape.farDoor';
+
+/**
+ * A corner of the way's line seen from above, by its count along the line (the line's first point is no corner): its
+ * place, its metres along, the line that halves its turn on the outer side, and the sense of its turn (1 or -1).
+ */
+function cornerAt(k: number): { at: P2; alongM: number; out: P2; sense: number } {
+  const line = wayOut(sources);
+  const [a, v, b] = [line[k - 1], line[k], line[k + 1]];
+  const [li, lo] = [Math.hypot(v[0] - a[0], v[2] - a[2]), Math.hypot(b[0] - v[0], b[2] - v[2])];
+  const [dIn, dOut]: [P2, P2] = [[(v[0] - a[0]) / li, (v[2] - a[2]) / li], [(b[0] - v[0]) / lo, (b[2] - v[2]) / lo]];
+  const cross = dIn[0] * dOut[1] - dIn[1] * dOut[0];
+  if (!(Math.abs(cross) > Math.sin(Math.PI / 3))) throw new Error(`corner ${k} of the way's line turns by less than 60 degrees: no sharp corner`);
+  const o: P2 = [dIn[0] - dOut[0], dIn[1] - dOut[1]];
+  const l = Math.hypot(o[0], o[1]);
+  return { at: [v[0], v[2]], alongM: alongOf(line, v), out: [o[0] / l, o[1] / l], sense: Math.sign(cross) };
+}
+
+/** The points of the room of the far door, the list's own, with the one at corner `k` moved `outM` outward along the line that halves the turn; and which point that is. */
+function widePoints(k: number, outM: number): { pts: P2[]; at: number; preset: string } {
+  const roomAt0 = way.rooms.findIndex((r) => r.preset === FAR);
+  const corner = cornerAt(k);
+  const pts = stretchOf(way.points, way.rooms[roomAt0].atM, way.rooms[roomAt0 + 1].atM);
+  const at = pts.findIndex((p) => gap(p, corner.at) < 0.05);
+  if (at < 0) throw new Error(`the list holds no point at corner ${k} of the way's line`);
+  return { pts: pts.map((p, i): P2 => (i === at ? [corner.at[0] + outM * corner.out[0], corner.at[1] + outM * corner.out[1]] : p)), at, preset: FAR };
+}
+
+/** The slow walker who takes corner `k` wide: through the room at `share` of his speed, his head still, by `widePoints`. He stops at the first set-back. `stoodTicks`: the ticks in which his way along did not grow. */
+function wide(k: number, outM: number, share: number): { setBacks: number; end: string; ticks: number; stoodTicks: number } {
+  const { pts, preset } = widePoints(k, outM);
+  const line = wayOut(sources);
+  let state = makeState(world, seed, preset);
+  let n = 0;
+  let stoodTicks = 0;
+  for (const p of pts) {
+    let best = gap(p, feetOf(state));
+    let since = 0;
+    while (gap(p, feetOf(state)) > 0.1) {
+      n += 1;
+      const was = alongOf(line, state.walker.feet);
+      const step = stepState(world, state, { ...still, move: moveToward(world, state, still, [p[0], p[1]], share, false) });
+      state = step.state;
+      if (step.events.some((e) => e.kind === 'setBack')) return { setBacks: 1, end: 'set back', ticks: n, stoodTicks };
+      if (!(alongOf(line, state.walker.feet) > was)) stoodTicks += 1;
+      const away = gap(p, feetOf(state));
+      if (away < best - 0.01) { best = away; since = 0; } else if ((since += 1) >= 5 * HZ) return { setBacks: 0, end: 'stopped', ticks: n, stoodTicks };
+    }
+  }
+  return { setBacks: 0, end: 'through', ticks: n, stoodTicks };
+}
+
+/** One who comes, at a quarter of his speed and his head still, by `widePoints` to the place `outM` outside corner `k`: the state there, or null where a set-back came first. */
+function comesOutside(k: number, outM: number): WorldState | null {
+  const { pts, at, preset } = widePoints(k, outM);
+  let state = makeState(world, seed, preset);
+  for (const [i, p] of pts.slice(0, at + 1).entries()) {
+    for (let n = 0; gap(p, feetOf(state)) > (i === at ? 0.02 : 0.1); n += 1) {
+      if (n > MOST_TICKS) return null;
+      const step = stepState(world, state, { ...still, move: moveToward(world, state, still, [p[0], p[1]], 0.25, false) });
+      state = step.state;
+      if (step.events.some((e) => e.kind === 'setBack')) return null;
+    }
+  }
+  return state;
+}
+
+/** A leg about corner `k` from `state`: `ticks` pushes at a quarter of his speed across the line from him to the corner, with the sense of the turn (`dir` 1) or against it (-1). */
+function about(k: number, from: WorldState, dir: 1 | -1, ticks: number): { state: WorldState; rose: number; onCorner: number; walkedM: number; setBack: boolean; owedM: number[] } {
+  const corner = cornerAt(k);
+  const line = wayOut(sources);
+  let state = from;
+  const seen = { rose: 0, onCorner: 0, walkedM: 0, setBack: false, owedM: [] as number[] };
+  for (let n = 0; n < ticks && !seen.setBack; n += 1) {
+    const [x, z] = feetOf(state);
+    const far = gap([x, z], corner.at);
+    const u: P2 = [(x - corner.at[0]) / far, (z - corner.at[1]) / far];
+    const step = stepState(world, state, inputsOf(state, [-u[1] * corner.sense * dir, u[0] * corner.sense * dir], 0.25, [0, 0]));
+    if (step.events.some((e) => e.kind === 'setBack')) seen.setBack = true;
+    if (slotIn(step.state).surfaceYM > slotIn(state).surfaceYM) seen.rose += 1;
+    if (alongOf(line, step.state.walker.feet) === corner.alongM && alongOf(line, state.walker.feet) === corner.alongM) seen.onCorner += 1;
+    seen.walkedM += gap(feetOf(step.state), [x, z]);
+    seen.owedM.push(owedIn(step.state) ?? -1);
+    state = step.state;
+  }
+  return { state, ...seen };
+}
+
+describe("at a corner of the way's line, on its outer side: one who goes about the corner in the sense of its turn goes toward the way out", () => {
+  for (const k of [3, 6, 7]) {
+    it(`the slow walker at a 64th of his walk who takes corner ${k} of the way's line 0.6 m wide, in the room of ${FAR}, is not set back`, () => {
+      const seen = wide(k, 0.6, 1 / 64);
+      console.log(`farthest: corner ${k} taken 0.6 m wide at a 64th: ${seen.end} after ${seen.ticks} ticks, his way along stood in ${seen.stoodTicks}`);
+      expect(seen.stoodTicks).toBeGreaterThan(0);
+      expect({ setBacks: seen.setBacks, end: seen.end }).toEqual({ setBacks: 0, end: 'through' });
+    });
+  }
+
+  it('one who goes back about corner 3, 0.6 m outside it, against the sense of its turn owes the ground he went back, as on a straight, and has paid it when he has walked it again', () => {
+    const there = comesOutside(3, 0.6);
+    expect(there).not.toBeNull();
+    const back = about(3, there!, -1, 100);
+    const again = about(3, back.state, 1, 110);
+    console.log(`farthest: back about corner 3 and again: back ${back.walkedM} m in 100 ticks, owed then ${back.owedM[99]} m; again ${again.walkedM} m in 110 ticks, the slot holds no number from tick ${again.owedM.findIndex((m) => m === -1) + 1}`);
+    expect([back.setBack, again.setBack, back.onCorner, again.onCorner]).toEqual([false, false, 100, 110]);
+    // What he owes is the ground he went back: more each tick, under the bound, and by the end the whole of it.
+    expect(back.walkedM).toBeGreaterThan(0.25);
+    expect(back.walkedM).toBeLessThan(BOUND_M);
+    expect(back.owedM.every((m, i) => m > 0 && (i === 0 || m > back.owedM[i - 1]))).toBe(true);
+    expect(back.owedM[99]).toBeCloseTo(back.walkedM, 9);
+    // Walking it again pays it: less each tick, and no number from the tick it is paid, within a tick of the 100.
+    const paid = again.owedM.findIndex((m) => m === -1);
+    expect(paid).toBeGreaterThanOrEqual(99);
+    expect(paid).toBeLessThanOrEqual(100);
+    expect(again.owedM.slice(0, paid).every((m, i) => m > 0 && (i === 0 || m < again.owedM[i - 1]))).toBe(true);
+    expect(again.owedM.slice(paid).every((m) => m === -1)).toBe(true);
+  });
+
+  it('as before the clause: one who comes to the place 0.6 m outside corner 3 and lets go of the stick has no hold of the water: it rises in every tick of his stand, by its standing rise, and sets him back', () => {
+    const there = comesOutside(3, 0.6);
+    expect(there).not.toBeNull();
+    let state = there!;
+    const risePerTick = slotIn(state).riseMps * world.tickSeconds;
+    const most = Math.ceil(cfg.walk.build.escapeWaterHeldBelowEyesM / risePerTick) + 1;
+    let [ticks, rose, setBack] = [0, 0, false];
+    while (!setBack && ticks < most) {
+      ticks += 1;
+      const step = stepState(world, state, still);
+      setBack = step.events.some((e) => e.kind === 'setBack');
+      if (!setBack && Math.abs(slotIn(step.state).surfaceYM - slotIn(state).surfaceYM - risePerTick) < 1e-12) rose += 1;
+      state = step.state;
+    }
+    console.log(`farthest: lets go 0.6 m outside corner 3: set back ${setBack ? `after ${ticks} ticks` : 'not'} of his stand, the water rose in ${rose}; no later than ${most} by its standing rise`);
+    expect(setBack).toBe(true);
+    expect(rose).toBe(ticks - 1);
+  });
+
+  it('as before the clause: one who goes back about corner 3, 0.6 m outside it, and walks that ground again has no hold of the water in it: it rises in every tick of his going back and in every tick but at most the last of his walking it again', () => {
+    const there = comesOutside(3, 0.6);
+    expect(there).not.toBeNull();
+    const back = about(3, there!, -1, 100);
+    const again = about(3, back.state, 1, 100);
+    console.log(`farthest: back about corner 3 and again, the water: rose in ${back.rose} of 100 ticks back and in ${again.rose} of 100 ticks again`);
+    expect([back.setBack, again.setBack, back.onCorner, again.onCorner]).toEqual([false, false, 100, 100]);
+    expect(back.rose).toBe(100);
+    expect(again.rose).toBeGreaterThanOrEqual(99);
   });
 });
