@@ -40,3 +40,15 @@ export function listInPanel(rows: readonly string[], most: number = KEY_LIST_WID
   }
   return out;
 }
+
+/**
+ * Two pieces per row, so the words can stand below the key on a narrow page. Read together the pieces
+ * give exactly the panel's lines, down to the padding, the indents and the breaks between rows.
+ */
+export function keyPairs(rows: readonly string[]): string[] {
+  return rows.flatMap((row, i) => {
+    const line = listInPanel([row]).join('\n');
+    const key = line.split(/ {2,}/, 1)[0];
+    return [key, line.slice(key.length) + (i + 1 < rows.length ? '\n' : '')];
+  });
+}

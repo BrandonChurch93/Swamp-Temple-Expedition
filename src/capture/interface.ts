@@ -30,7 +30,7 @@ import { restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_KEY, PAUSE_LINE } from './pause.ts';
-import { listInPanel } from './key-list.ts';
+import { keyPairs, listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -724,7 +724,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (list) {
       // The pause's key stands in the list where the pause is: on the visitor's own walk (./pause.ts).
       // Laid inside the panel: no line longer than the panel is wide (./key-list.ts).
-      list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\n');
+      const parts = keyPairs([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]);
+      if (list.children.length < parts.length) {
+        // An older page with fewer places for keys must still tell every row.
+        list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\n');
+      } else {
+        Array.from(list.children).forEach((part, i) => { part.textContent = parts[i] ?? ''; });
+      }
       list.hidden = mode !== 'live';
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
