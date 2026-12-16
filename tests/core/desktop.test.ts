@@ -144,6 +144,75 @@ function pageOfTheTest() {
   return { canvas: canvas as unknown as HTMLCanvasElement, doc, asked, send, listening: () => [...heard.entries()].filter(([, list]) => list.length > 0).map(([name]) => name).sort() };
 }
 
+describe('key releases on the page', () => {
+  it('stops walking when W is released before Ctrl', () => {
+    const page = pageOfTheTest();
+    const d = device();
+    attachDesktop(d, page.canvas, { free: true, onList: () => undefined });
+    page.send('keydown', { code: 'KeyW' });
+    expect(d.take().move.forward).toBe(1);
+    page.send('keydown', { code: 'ControlLeft', ctrlKey: true });
+    page.send('keyup', { code: 'KeyW', ctrlKey: true });
+    page.send('keyup', { code: 'ControlLeft' });
+    expect(d.take().move.forward).toBe(0);
+  });
+
+  it.each(['ctrlKey', 'metaKey', 'altKey'])('leaves %s shortcuts to the browser and releases only the key that came up', (modifier) => {
+    const page = pageOfTheTest();
+    const d = new DesktopDevice({ ...numbers, keyTurnDegreesPerTick: 1 });
+    attachDesktop(d, page.canvas, { free: true, onList: () => undefined });
+    let prevented = 0;
+    const key = (event: string, code: string, modified = true) => {
+      page.send(event, { code, [modifier]: modified, preventDefault: () => { prevented += 1; } });
+    };
+    key('keydown', 'KeyW');
+    expect(d.take().move.forward).toBe(0);
+    key('keyup', 'KeyW');
+    expect(d.touched).toBe(false);
+    expect(prevented).toBe(0);
+
+    for (const code of ['KeyW', 'ArrowLeft', 'ShiftLeft', 'KeyC']) key('keydown', code, false);
+    key('keyup', 'KeyZ');
+    key('keydown', 'KeyD');
+    const active = d.take();
+    expect(active.move).toEqual({ forward: 1, right: 0, run: true });
+    expect(active.turnDeg).toBe(1);
+    expect(active.head.p[1]).toBe(numbers.loweredHeadM);
+    key('keyup', 'ArrowLeft');
+    const straight = d.take();
+    expect(straight.turnDeg).toBe(0);
+    expect(straight.move).toEqual(active.move);
+    d.held = true;
+    key('keyup', 'KeyC');
+    key('keyup', 'ShiftLeft');
+    d.held = false;
+    const resumed = d.take();
+    expect(resumed.head.p[1]).toBe(numbers.eyeHeightM);
+    expect(resumed.move).toEqual({ forward: 1, right: 0, run: false });
+    expect(prevented).toBe(4);
+    key('keyup', 'KeyW', false);
+    expect(d.take().move.forward).toBe(0);
+    expect(prevented).toBe(5);
+  });
+
+  it('keeps H separate from the device and clears held keys on blur', () => {
+    const page = pageOfTheTest();
+    const d = device();
+    let lists = 0;
+    attachDesktop(d, page.canvas, { free: true, onList: () => { lists += 1; } });
+    page.send('keydown', { code: 'KeyH' });
+    page.send('keydown', { code: 'KeyH', repeat: true });
+    page.send('keyup', { code: 'KeyH' });
+    expect(lists).toBe(1);
+    expect(d.touched).toBe(false);
+    page.send('keydown', { code: 'KeyW' });
+    page.send('keydown', { code: 'ShiftRight' });
+    page.send('blur');
+    page.send('keyup', { code: 'KeyC', altKey: true });
+    expect(d.take().move).toEqual({ forward: 0, right: 0, run: false });
+  });
+});
+
 describe('the mouse on the page', () => {
   it('is asked of the browser by the first click where the build holds it: that click closes no hand, and the mouse turns the view only once it is held or refused', async () => {
     const page = pageOfTheTest();

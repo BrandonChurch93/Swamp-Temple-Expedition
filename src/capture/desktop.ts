@@ -185,6 +185,11 @@ export class DesktopDevice {
     a.reachM = clamp(a.reachM - Math.sign(deltaY) * this.n.handWheelStepM, this.n.handNearM, this.n.handFarM);
   }
 
+  /** A shortcut can end a plain press, but cannot start the device or release any other key. */
+  letGoOfKey(code: string): void {
+    this.down.delete(code);
+  }
+
   /** The page lost the keyboard: every key counts as let go, so that no key stays held behind the page's back. */
   letGoOfKeys(): void {
     this.down.clear();
@@ -265,7 +270,10 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
       e.preventDefault();
       return;
     }
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      if (!isDown) device.letGoOfKey(e.code);
+      return;
+    }
     if (device.key(e.code, isDown)) e.preventDefault();
   };
   const keyDown = onKey(true);
