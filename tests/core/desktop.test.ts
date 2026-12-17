@@ -144,6 +144,64 @@ function pageOfTheTest() {
   return { canvas: canvas as unknown as HTMLCanvasElement, doc, asked, send, listening: () => [...heard.entries()].filter(([, list]) => list.length > 0).map(([name]) => name).sort() };
 }
 
+describe('a shortcut takes a desktop key', () => {
+  const controls = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    'KeyI', 'KeyK', 'ShiftLeft', 'ShiftRight', 'KeyC', 'KeyE', 'KeyQ'];
+  const modifiers = [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { ctrlKey: true, metaKey: true, altKey: true }];
+  const preventDefault = () => { throw new Error('the browser owns the shortcut'); };
+
+  it.each(controls)('lets go of just %s, even during a pause, as on a plain release', (code) => {
+    for (const flags of modifiers) for (const paused of [false, true]) for (const mode of ['free', 'locked', 'unlocked']) {
+      const page = pageOfTheTest();
+      if (mode === 'locked') page.doc.pointerLockElement = page.canvas;
+      const settings = { ...numbers, keyTurnDegreesPerTick: 1 };
+      const d = new DesktopDevice(settings), plain = new DesktopDevice(settings);
+      attachDesktop(d, page.canvas, { free: mode === 'free', onList: () => undefined });
+      for (const key of [code === 'KeyC' ? 'KeyW' : 'KeyC', code]) {
+        page.send('keydown', { code: key });
+        plain.key(key, true);
+      }
+      d.held = paused;
+      page.send('keyup', { code, ...flags, preventDefault });
+      d.held = false;
+      plain.key(code, false);
+      // An aim key still held would move a hand rather than turn the view.
+      d.mouseMove(10, -5);
+      plain.mouseMove(10, -5);
+      expect(d.take()).toEqual(plain.take());
+      expect(d.take()).toEqual(plain.take());
+    }
+  });
+
+  it('releases hand latches without another action and keeps H for the list', () => {
+    const page = pageOfTheTest(), d = device(), plain = device();
+    let lists = 0, consumed = 0;
+    attachDesktop(d, page.canvas, { free: true, onList: () => { lists++; } });
+    for (const code of ['KeyF', 'KeyG', 'KeyM', 'KeyN']) for (const flags of modifiers) {
+      page.send('keydown', { code });
+      plain.key(code, true);
+      page.send('keyup', { code, ...flags, preventDefault });
+      plain.key(code, false);
+      expect(d.take()).toEqual(plain.take());
+    }
+    for (const name of ['keydown', 'keyup']) {
+      page.send(name, { code: 'KeyH', altKey: true, preventDefault: () => { consumed++; } });
+    }
+    expect([lists, consumed]).toEqual([1, 2]);
+  });
+
+  it('leaves an unused device asleep and the shortcut to the browser', () => {
+    const page = pageOfTheTest(), d = device();
+    attachDesktop(d, page.canvas, { free: true, onList: () => undefined });
+    for (const code of [...controls, 'KeyR', 'KeyF', 'KeyG', 'KeyN', 'KeyM', 'KeyP']) for (const flags of modifiers) {
+      page.send('keydown', { code, ...flags, preventDefault });
+      page.send('keyup', { code, ...flags, preventDefault });
+    }
+    expect(d.touched).toBe(false);
+    expect(d.take()).toEqual(device().take());
+  });
+});
+
 describe('the desktop hand keys', () => {
   it('F and G toggle exactly like the two buttons, once per press, even with a button between presses', () => {
     const keys = device(), mouse = device();
