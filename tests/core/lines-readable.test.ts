@@ -422,3 +422,40 @@ it('wires only the live guide, refreshing after successful entry, either end act
   expect(page).toMatch(/session = await enterSession\([^\n]+\(\) => \{ session = null; sessionLeft\(\); \}, mainSideAsked\(\)\);\s*refreshKeyList\(\);/);
   expect(page).toMatch(/if \(session\) await session\.leave\(\);\s*session = null;\s*refreshKeyList\(\);\s*return \{ inSession: false \};/);
 });
+
+it('gives a notice priority between ticks and returns only the current hint when H allows it', () => {
+  // Both guards need preceding siblings, not adjacent ones. Keep alert and status distinct.
+  expect(html).toMatch(/<pre id="notice" hidden role="alert"><\/pre>\s*<pre id="keys" hidden><\/pre>\s*<div id="keyGuide" hidden><\/div>\s*<div id="hint" hidden role="status"><\/div>/);
+  expect(ruleOf('hint').display).toBeUndefined();
+  expect(html).toMatch(/#hint\[hidden\][^{]*\{ display: none; \}/);
+  const rules = [...html.matchAll(/^\s*([^{}\n]+ ~ #hint:not\(\[hidden\]\)) \{([^{}]+)\}/gm)];
+  expect(rules).toHaveLength(1);
+  expect(rules[0][2].trim()).toBe('display: none;');
+  const selectors = rules[0][1].trim().split(/,\s*/);
+  expect(selectors).toEqual(['#notice:not([hidden]) ~ #hint:not([hidden])', '#keys[hidden] ~ #hint:not([hidden])']);
+
+  // Read the two sibling conditions from the rule. Hold the hint's own flag
+  // fixed while the notice and list change, as when no new tick can arrive.
+  const hidden: Record<string, boolean> = { notice: true, keys: false, hint: false };
+  const shown = () => !hidden.hint && !selectors.some((selector) => {
+    const [, id, condition] = /^#(\w+)(\S+) ~ /.exec(selector)!;
+    return condition === '[hidden]' ? hidden[id] : !hidden[id];
+  });
+  expect(shown()).toBe(true);
+  hidden.notice = false;
+  expect(shown()).toBe(false);
+  hidden.keys = true;
+  expect(shown()).toBe(false);
+  hidden.keys = false;
+  expect(shown()).toBe(false);
+  hidden.notice = true;
+  expect(shown()).toBe(true);
+  hidden.notice = false;
+  hidden.keys = true;
+  hidden.notice = true;
+  expect(shown()).toBe(false);
+  hidden.keys = false;
+  expect(shown()).toBe(true);
+  hidden.hint = true;
+  expect(shown()).toBe(false);
+});
