@@ -492,3 +492,127 @@ describe('aim and rest across a pause', () => {
     });
   }
 });
+
+import { VisitorEnding } from '../../src/capture/interface.ts';
+import { keyTurnPerTick } from '../../src/capture/desktop.ts';
+
+describe('another walk on the same desktop', () => {
+  const rates = readRawConfig(ROOT) as { walk: { turn: { smoothDegreesPerSecond: number } }; clock: { tickHz: number } };
+  const settings = {
+    ...numbers,
+    handRestDownM: config.engine.desktopHandRestDownM,
+    handRestNearM: config.engine.desktopHandRestNearM,
+    keyTurnDegreesPerTick: keyTurnPerTick(rates.walk.turn.smoothDegreesPerSecond, rates.clock.tickHz),
+  };
+  const desk = () => {
+    const d = new DesktopDevice(settings);
+    const page = pageOfTheTest();
+    page.doc.pointerLockElement = page.canvas;
+    const off = attachDesktop(d, page.canvas, { free: false, hold: mouseHeld, onList: () => undefined });
+    const down = (code: string, repeat = false) => page.send('keydown', { code, repeat });
+    const up = (code: string) => page.send('keyup', { code });
+    const move = () => page.send('mousemove', { movementX: 15, movementY: -12 });
+    return { d, page, off, down, up, move };
+  };
+
+  it('only clears for the accepted end key on the flat page', () => {
+    const play = desk();
+    let active: DesktopDevice | null = play.d;
+    const ending = new VisitorEnding(() => active);
+    play.down('KeyG');
+    play.down('KeyW');
+    const walking = play.d.take();
+    expect(ending.again('Enter', false)).toBe(false);
+    expect(ending.again('Space', true)).toBe(false);
+    expect(play.d.take()).toEqual(walking);
+    active = null;
+    expect(ending.again('Enter', true)).toBe(true);
+    expect(play.d.take()).toEqual(walking);
+    active = play.d;
+    expect(ending.again('Enter', true)).toBe(true);
+    expect(play.d.touched).toBe(false);
+    expect(play.d.take()).toEqual(new DesktopDevice(settings).take());
+    play.off();
+  });
+
+  it('still ignores an old repeat after a different fresh press, until the key is pressed anew', () => {
+    const play = desk();
+    const ending = new VisitorEnding(() => play.d);
+    play.down('KeyW');
+    play.down('KeyE');
+    expect(ending.again('Enter', true)).toBe(true);
+    play.down('KeyG');
+    play.down('KeyW', true);
+    play.down('KeyE', true);
+    play.move();
+    const now = play.d.take();
+    expect(now.grip.other).toBe(true);
+    expect(now.move.forward).toBe(0);
+    expect(now.turnDeg).not.toBe(0);
+    play.up('KeyW');
+    play.up('KeyE');
+    play.down('KeyW');
+    play.down('KeyE');
+    play.move();
+    const walking = play.d.take();
+    expect(walking.move.forward).toBe(1);
+    expect(walking.turnDeg).toBe(0);
+    play.off();
+  });
+
+  it('matches a new device twice, down to the first reach, pending turn and keys held across the end', () => {
+    const play = desk();
+    const ending = new VisitorEnding(() => play.d);
+    const held = ['KeyW', 'KeyD', 'ShiftLeft', 'KeyC', 'ArrowLeft', 'KeyI', 'KeyF', 'KeyG', 'KeyQ', 'KeyM'];
+    for (let trip = 0; trip < 2; trip++) {
+      const fresh = desk();
+      play.move();
+      play.down('KeyE');
+      play.move();
+      play.down('KeyM');
+      play.up('KeyM');
+      play.up('KeyE');
+      for (const code of held) play.down(code);
+      play.move();
+      const dirty = play.d.take(), still = fresh.d.take();
+      expect(dirty.grip).toEqual({ main: true, other: true });
+      expect(dirty.hands.main).not.toEqual(still.hands.main);
+      expect(dirty.hands.other).not.toEqual(still.hands.other);
+      expect(dirty.head.q).not.toEqual(still.head.q);
+      expect(dirty.move).toEqual({ forward: 1, right: 1, run: true });
+      play.up('KeyQ');
+      play.move(); // Leave a turn pending, then leave the other hand aimed.
+      play.down('KeyQ');
+      expect(ending.after(true)).not.toBeNull();
+      expect(ending.again('Enter', true)).toBe(true);
+      expect(play.d.touched).toBe(false);
+      expect(play.d.take()).toEqual(still);
+      for (const code of held) play.down(code, true);
+      expect(play.d.take()).toEqual(still);
+      for (const code of held) play.up(code);
+      expect(play.d.touched).toBe(false);
+      for (const side of [play, fresh]) {
+        side.down('KeyM');
+        side.up('KeyM');
+        side.move();
+      }
+      const first = fresh.d.take();
+      expect(first.turnDeg).not.toBe(0);
+      expect(play.d.take()).toEqual(first);
+      for (const side of [play, fresh]) {
+        for (const code of held) side.down(code);
+        side.move();
+      }
+      expect(play.d.take()).toEqual(fresh.d.take());
+      for (const code of held) play.up(code);
+      for (const code of ['KeyF', 'KeyG']) {
+        play.down(code);
+        play.up(code);
+      }
+      fresh.off();
+    }
+    expect(play.page.asked.times).toBe(0);
+    play.off();
+    expect(play.page.listening()).toEqual([]);
+  });
+});

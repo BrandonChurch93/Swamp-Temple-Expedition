@@ -57,6 +57,19 @@ const HEADSET_WAY = "The page's own renderer enters a session through WebXR itse
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
 
+/** Only the flat page's accepted end key starts fresh desktop input, not every new run. */
+export class VisitorEnding extends Ending {
+  constructor(private readonly activeDesktop: () => DesktopDevice | null) {
+    super();
+  }
+
+  override again(code: string, ended: boolean): boolean {
+    if (!super.again(code, ended)) return false;
+    this.activeDesktop()?.restart();
+    return true;
+  }
+}
+
 /** The diagnostic views. The names are fixed by the architecture. */
 export const DIAGNOSTICS = ['standins', 'ids', 'albedo', 'normals', 'depth', 'texels', 'light', 'fires', 'water', 'colliders', 'path', 'messages'] as const;
 
@@ -844,7 +857,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       });
     }
     if (visitorMode) {
-      const ending = new Ending();
+      const ending = new VisitorEnding(() => session === null ? desktop : null);
       const endedNow = (): boolean => !handed.loaded && run !== null && seam!.ended?.(run.state) === true;
       clock.onTick(() => {
         const words = ending.after(endedNow());

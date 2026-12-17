@@ -129,11 +129,32 @@ export class DesktopDevice {
     return { yawDeg: 0, pitchDeg: 0, reachM: this.n.handNearM };
   }
 
+  private restHands(): void {
+    this.aim.main = this.rest();
+    this.aim.other = this.rest();
+    this.rests.main = true;
+    this.rests.other = true;
+  }
+
+  /** Start the next walk on the same page. The page still owns the hold and the mouse. */
+  restart(): void {
+    this.letGoOfKeys();
+    this.turnDeg = 0;
+    this.pitchDeg = 0;
+    this.closed.main = false;
+    this.closed.other = false;
+    this.restHands();
+    this.aimedLast = 'main';
+    this.touched = false;
+  }
+
   /** A key went down or came up. Answers whether the key is one of the desktop's own. */
   key(code: string, isDown: boolean, repeat = false): boolean {
+    // Neither a release nor a repeat left over from the previous walk is a first press.
+    if (!isDown) return this.down.delete(code);
+    if (repeat && !this.down.has(code)) return false;
     // These are presses, not continuous controls. Track the edge even under a hold, but never queue it.
     if (isHandKey(code)) {
-      if (!isDown) return this.down.delete(code);
       if (this.down.has(code)) return true;
       this.down.add(code);
       if (this.held) return false;
@@ -142,24 +163,13 @@ export class DesktopDevice {
       return true;
     }
     const handPose = code in AIM_KEYS || code === REST_KEY;
-    if (handPose) {
-      // A release still ends an aim begun before the pause. A repeat cannot
-      // start a press we never accepted, even once the walk has resumed.
-      if (!isDown) return this.down.delete(code);
-      if (this.held || (repeat && !this.down.has(code))) return false;
-    }
+    if (handPose && this.held) return false;
     const own = code in WALK_KEYS || code === TURN_LEFT_KEY || code === TURN_RIGHT_KEY || code === LOOK_UP_KEY || code === LOOK_DOWN_KEY || RUN_KEYS.includes(code) || code === LOWER_KEY || handPose;
     if (!own) return false;
     this.touched = true;
-    if (isDown) this.down.add(code);
-    else this.down.delete(code);
-    if (isDown && code === REST_KEY) {
-      this.aim.main = this.rest();
-      this.aim.other = this.rest();
-      this.rests.main = true;
-      this.rests.other = true;
-    }
-    if (isDown && code in AIM_KEYS) this.aimedLast = AIM_KEYS[code];
+    this.down.add(code);
+    if (code === REST_KEY) this.restHands();
+    if (code in AIM_KEYS) this.aimedLast = AIM_KEYS[code];
     return true;
   }
 
