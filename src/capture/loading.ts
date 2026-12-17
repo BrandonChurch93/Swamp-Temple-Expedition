@@ -5,7 +5,7 @@
 // frame is made (a frame is read from the canvas, which the line is never part of). This file holds only the
 // words and that rule: it reads no device and no state, so it runs in node as it runs on the page. The drawing
 // side is handed in by the page's start, and read for one thing: whether it has caught up.
-import { FILES_LOADED_WORDS, FILES_NOT_LOADED_WORDS } from '../copy.ts';
+import { DRAWING_FIRST_VIEW_WORDS, FILES_LOADED_WORDS, FILES_NOT_LOADED_WORDS, PREPARING_SCENE_WORDS } from '../copy.ts';
 
 /** The id of the line's element in index.html. */
 export const LOADING_ID = 'loading';
@@ -45,6 +45,13 @@ export function filesLine(counts: FileCounts | null): string {
   if (counts === null || !(counts.files > 0)) return '';
   const loaded = FILES_LOADED_WORDS.replace('{loaded}', String(counts.files - counts.loading - counts.failed)).replace('{files}', String(counts.files));
   return counts.failed > 0 ? `${loaded} ${FILES_NOT_LOADED_WORDS.replace('{failed}', String(counts.failed))}` : loaded;
+}
+
+/** Only the visitor waiting under the loading line needs to know what follows a complete model count. */
+export function loadingFilesLine(counts: FileCounts | null, view: { first: boolean; waiting: boolean; worldCame: boolean }): string {
+  const plain = filesLine(counts);
+  if (!view.first || !view.waiting || !counts || plain === '' || counts.loading !== 0 || counts.failed !== 0) return plain;
+  return `${plain} ${view.worldCame ? DRAWING_FIRST_VIEW_WORDS : PREPARING_SCENE_WORDS}`;
 }
 
 /** Whether the line stays for the address the page was opened at (location.search): the plain address and mode=live alone. */

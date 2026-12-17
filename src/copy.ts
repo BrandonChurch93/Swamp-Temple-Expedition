@@ -28,6 +28,10 @@ export const LOADING_WORDS = 'The swamp is loading: about 165 MB, a minute or mo
 export const FILES_LOADED_WORDS = '{loaded} of {files} model files loaded.';
 export const FILES_NOT_LOADED_WORDS = '{failed} did not load.';
 
+/** After the models load, while the visitor still waits for the first view. */
+export const PREPARING_SCENE_WORDS = 'Preparing the scene.';
+export const DRAWING_FIRST_VIEW_WORDS = 'Drawing the first view.';
+
 /** What the script adds to the loading line where no first view stands (an address of the review menu, mode=live): there the walk starts by itself. */
 export const STARTS_BY_ITSELF_WORDS = 'The walk starts by itself when it is ready.';
 
