@@ -126,6 +126,7 @@ src/walk/play.test.ts
 src/walk/ride.test.ts
 src/walk/rowcues.test.ts
 src/walk/setback.test.ts
+src/walk/shoal.test.ts
 src/walk/start.test.ts
 src/walk/stepback.test.ts
 src/walk/steps.test.ts

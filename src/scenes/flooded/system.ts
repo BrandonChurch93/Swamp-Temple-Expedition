@@ -5,6 +5,7 @@
 // of it, and stay down. A slot made at a state after that pull has them down.
 import type { Ground, Place, Shape, Solid, System, World } from '../../walk/contract.ts';
 import { bottomOf, topOf } from '../../walk/geometry.ts';
+import { nextShoal, type Shoal } from '../../walk/shoal.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { buildWalkTable } from '../../walk/table.ts';
@@ -23,7 +24,14 @@ interface FloodedBuild { doorSinkSeconds: number }
 const buildOf = (sources: WalkSources): FloodedBuild => (sources.config.units as unknown as Record<string, { build: FloodedBuild }>)[UNIT].build;
 
 /** The slot of the flooded room: the state of the table it last saw, whether the last catch has held (the far door sinks), and the share of its way down the door has made. */
-export interface FloodedSlot extends Seen { sunk: boolean; share: number }
+export interface FloodedSlot extends Seen { sunk: boolean; share: number; shoal?: Shoal }
+
+function withShoal(slot: FloodedSlot, shoal?: Shoal): FloodedSlot {
+  if (slot.shoal === shoal) return slot;
+  if (shoal) return { ...slot, shoal };
+  const { shoal: _old, ...quiet } = slot;
+  return quiet;
+}
 
 /** The stop of the layout's path that lies nearest to a thing: its place in the order of the stops (the walk's own rule for the rings). */
 function stopOf(sources: WalkSources, thing: Thing): number {
@@ -188,6 +196,8 @@ export const system: System<FloodedSlot> = {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
     report(tick, reachOf(slot, tick.world), (_reach, row) => { const next = mechanism.on(slot, row, tick.world); slot = { ...next, at: row.to }; });
     slot = follow(mechanism, slot, tick.world, tick.table().at);
+    // A pull or rise can change the table state without leaving the school.
+    slot = withShoal(slot, slot.at.startsWith(`${UNIT}.`) ? nextShoal(tick, slot.shoal) : undefined);
     // The door goes down by the tick, in the seconds the config gives the whole of its way.
     // With the marks of the bursts of grit that fall in the room with the escape's small debris (../escape/grit.ts).
     return gritNext(sunkAtTick(slot.sunk && slot.share < 1 ? { ...slot, share: wholeAt(slot.share + tick.world.tickSeconds / buildOf(tick.world.sources).doorSinkSeconds) } : slot, before, tick), UNIT, tick);
@@ -199,7 +209,7 @@ export const system: System<FloodedSlot> = {
     floors: [],
   }),
   // A walker who is put back finds a door that had started down wholly down. A set-back takes the marks of the grit away.
-  putBack: (slot, back) => { const next = gritOff(follow(mechanism, slot, back.world, back.row.to)); return next.sunk ? { ...next, share: 1 } : next; },
+  putBack: (slot, back) => { const next = withShoal(gritOff(follow(mechanism, slot, back.world, back.row.to))); return next.sunk ? { ...next, share: 1 } : next; },
 };
 
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
