@@ -677,6 +677,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       })
     : null;
   let session: { leave(): Promise<void> } | null = null;
+  let refreshKeyList: () => void = () => undefined;
   sessionStands = () => session !== null;
   /**
    * The side of the walker's main hand, read once when a session is entered (the lead's ruling SS-10 of Dec 14,
@@ -720,7 +721,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\n');
       list.hidden = mode !== 'live';
       const guide = document.getElementById('keyGuide');
-      if (mode === 'live' && guide) guideKeyList(list, guide, canvas!, () => session !== null || o.covered?.() === true);
+      if (mode === 'live' && guide) guideKeyList(list, guide, canvas!, () => session !== null || o.covered?.() === true,
+        (update) => { refreshKeyList = update; });
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
   }
@@ -1088,12 +1090,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       three.xr.enabled = false;
     }
   };
+  // A session can change without a change of size or cover. Keep the end action
+  // already chosen above (even when it does nothing) and refresh once it finishes.
+  const afterSession = sessionLeft;
+  sessionLeft = () => {
+    afterSession();
+    refreshKeyList();
+  };
   const enterHeadset = async (): Promise<Record<string, unknown>> => {
     if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
     if (!session) {
       // The savings count the session's frames from its first, which draws the sun's shadow map.
       spare.begin();
       session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
+      refreshKeyList();
     }
     return { inSession: true, way: HEADSET_WAY };
   };
@@ -1518,6 +1528,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     async leaveHeadset(): Promise<Record<string, unknown>> {
       if (session) await session.leave();
       session = null;
+      refreshKeyList();
       return { inSession: false };
     },
 

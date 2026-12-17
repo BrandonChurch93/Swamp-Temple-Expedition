@@ -304,3 +304,121 @@ describe('the desktop list in a short window', () => {
     expect(key('End')).toEqual([false, 0]);
   });
 });
+
+import { vi } from 'vitest';
+import { guideKeyList } from '../../src/capture/key-list.ts';
+import { WALK_KEYS_WORDS } from '../../src/copy.ts';
+
+/** Drive the installed guide, including its real key listener. Session changes
+ * do not send either observer a notification. */
+function pagingDesk() {
+  const events = {
+    resize: () => {}, change: () => {}, refresh: () => {},
+    key: (_event: KeyboardEvent) => {},
+  };
+  const state = { covered: false, session: false, blurs: 0, listeners: 0 };
+  const attrs = new Map<string, string>();
+  const doc = {
+    body: {}, activeElement: null as unknown, hasFocus: () => true, getElementById: () => null,
+    defaultView: { addEventListener(name: string, run: (event: KeyboardEvent) => void) {
+      expect(name).toBe('keydown');
+      state.listeners++;
+      events.key = run;
+    } },
+  };
+  const list = {
+    ownerDocument: doc, hidden: false, inert: false, tabIndex: -1, textContent: 'one\ntwo',
+    clientHeight: 60, scrollHeight: 150, scrollTop: 0,
+    setAttribute: (key: string, value: string) => attrs.set(key, value),
+    removeAttribute: (key: string) => attrs.delete(key),
+    blur() { state.blurs++; doc.activeElement = doc.body; },
+  };
+  const guide = { id: 'keyGuide', hidden: true, textContent: '' };
+  const canvas = { parentElement: {} };
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(run: (entries: unknown[]) => void) { events.resize = () => run([]); }
+    observe() {}
+  });
+  vi.stubGlobal('MutationObserver', class {
+    constructor(run: () => void) { events.change = run; }
+    observe() {}
+  });
+  try {
+    guideKeyList(list as unknown as HTMLElement, guide as unknown as HTMLElement, canvas as unknown as HTMLElement,
+      () => state.covered || state.session, (update) => { events.refresh = update; });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+  const check = (on: boolean) => {
+    expect([guide.hidden, list.tabIndex, attrs.get('aria-describedby')]).toEqual([!on, on ? 0 : -1, on ? guide.id : undefined]);
+    expect(list.textContent).toBe('one\ntwo');
+    expect(guide.textContent).toBe(PAGE_KEYS_WORDS);
+    expect([attrs.get('role'), attrs.get('aria-label')]).toEqual(['region', WALK_KEYS_WORDS]);
+  };
+  return { events, state, list, doc, check };
+}
+
+it('offers the guide, description and Tab only for a visible, uncovered list with more to read', () => {
+  const { list, events, state, check } = pagingDesk();
+  check(true);
+  list.hidden = true;
+  events.change();
+  check(false);
+  list.hidden = false;
+  list.inert = true;
+  events.change();
+  check(false);
+  list.inert = false;
+  state.covered = true;
+  events.change();
+  check(false);
+  state.covered = false;
+  events.change();
+  check(true);
+  for (const height of [0, 150, 160, 149]) {
+    list.clientHeight = height;
+    events.resize();
+    check(height === 149);
+  }
+  expect(state.blurs).toBe(0);
+});
+
+it('refreshes without a resize on session entry, end and repeated leave, releasing only the focused list', () => {
+  const { list, events, state, doc, check } = pagingDesk();
+  const end = () => {
+    let taken = false;
+    events.key({ key: 'End', target: doc.body, preventDefault() { taken = true; } } as unknown as KeyboardEvent);
+    return [taken, list.scrollTop];
+  };
+  doc.activeElement = list;
+  events.refresh();
+  expect(doc.activeElement).toBe(list);
+  state.session = true;
+  events.refresh();
+  check(false);
+  expect(state.blurs).toBe(1);
+  expect(end()).toEqual([false, 0]);
+  const other = { tagName: 'BUTTON' };
+  doc.activeElement = other;
+  state.session = false;
+  events.refresh();
+  check(true);
+  events.refresh();
+  check(true);
+  expect(end()).toEqual([true, 90]);
+  state.session = true;
+  events.refresh();
+  check(false);
+  expect(doc.activeElement).toBe(other);
+  expect([state.blurs, state.listeners]).toEqual([1, 1]);
+});
+
+it('wires only the live guide, refreshing after successful entry, either end action and explicit leave', () => {
+  expect(page).toContain('let refreshKeyList: () => void = () => undefined;');
+  expect(page).toContain("if (mode === 'live' && guide) guideKeyList(list, guide, canvas!, () => session !== null || o.covered?.() === true,");
+  expect(page).toContain('(update) => { refreshKeyList = update; });');
+  expect(page.indexOf('const afterSession = sessionLeft;')).toBeGreaterThan(page.indexOf('sessionLeft = () => {'));
+  expect(page).toMatch(/const afterSession = sessionLeft;\s*sessionLeft = \(\) => \{\s*afterSession\(\);\s*refreshKeyList\(\);\s*\};\s*const enterHeadset =/);
+  expect(page).toMatch(/session = await enterSession\([^\n]+\(\) => \{ session = null; sessionLeft\(\); \}, mainSideAsked\(\)\);\s*refreshKeyList\(\);/);
+  expect(page).toMatch(/if \(session\) await session\.leave\(\);\s*session = null;\s*refreshKeyList\(\);\s*return \{ inSession: false \};/);
+});

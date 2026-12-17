@@ -75,7 +75,8 @@ export function pageKeyList(e: KeyboardEvent, list: HTMLElement, canvas: HTMLEle
 /** Once for the desktop's lifetime, beside attachDesktop. Observe layout
  * changes, not frames. The guide is a sibling: it cannot cover a line or
  * change the device's list, and revealing it does not resize the scrollport. */
-export function guideKeyList(list: HTMLElement, guide: HTMLElement, canvas: HTMLElement, blocked: () => boolean): void {
+export function guideKeyList(list: HTMLElement, guide: HTMLElement, canvas: HTMLElement, blocked: () => boolean,
+  register?: (update: () => void) => void): void {
   const doc = list.ownerDocument;
   list.setAttribute('role', 'region');
   list.setAttribute('aria-label', WALK_KEYS_WORDS);
@@ -86,6 +87,7 @@ export function guideKeyList(list: HTMLElement, guide: HTMLElement, canvas: HTML
     list.tabIndex = overflow ? 0 : -1;
     if (overflow) list.setAttribute('aria-describedby', guide.id);
     else list.removeAttribute('aria-describedby');
+    if (!overflow && doc.activeElement === list) list.blur();
   };
   const hint = doc.getElementById('hint'), stats = doc.getElementById('stats');
   const sizes = new ResizeObserver((entries) => {
@@ -108,5 +110,6 @@ export function guideKeyList(list: HTMLElement, guide: HTMLElement, canvas: HTML
   changes.observe(list, { attributeFilter: ['hidden', 'inert'] });
   if (canvas.parentElement) changes.observe(canvas.parentElement, { attributeFilter: ['class'] });
   doc.defaultView?.addEventListener('keydown', (e) => pageKeyList(e, list, canvas, blocked));
+  register?.(update);
   update();
 }
