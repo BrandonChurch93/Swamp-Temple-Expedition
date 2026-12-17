@@ -59,6 +59,7 @@ export function between(a: Quat, b: Quat, share: number): Quat {
 
 /** How far a hand is shut, 0 (open) to 1 (shut round a grip): from the thing it holds, as hands.build.gripCurl01 has its kind; a shut hand that holds nothing is shut whole; an open one is open. */
 export function curlOf(world: World, slot: HandsSlot, hand: HandName): number {
+  if (slot.journal?.hand === hand) return 0;
   const curl = buildOf(world).gripCurl01;
   const part = slot.hands[hand];
   if (part.holds !== null) return curl[kindOf(world, part.holds)];
@@ -281,6 +282,12 @@ export function palmUnder(world: World, tool: World['table']['tools'][number], p
 export function skinPose(world: World, slot: HandsSlot, hand: HandName): Pose {
   const n = buildOf(world);
   const part = slot.hands[hand];
+  const grip = slot.journal;
+  if (grip?.hand === hand) {
+    const delta = quatTimes(part.pose.q, grip.back);
+    const middle = plus(part.pose.p, turnedBy(grip.support, delta));
+    return freePose(world, middle, quatTimes(quatTimes(delta, grip.tilt), [0, 0, 1, 0]));
+  }
   const side = sideOfHand(hand);
   const held = part.holds === null ? null : world.table.tools.find((t) => t.id === part.holds);
   const thing = held ? slot.things[held.id] : undefined;

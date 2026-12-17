@@ -26,8 +26,10 @@ export function journalInHand(book: DrawThing, slot: HandsSlot): DrawThing {
   const grip = slot.journal;
   if (!grip || (book.is !== 'model' && book.is !== 'standin')) return book;
   const palm = slot.hands[grip.hand].pose;
-  const q = quatTimes(palm.q, grip.back);
-  const [x, y, z] = turnedBy(grip.offset, q);
+  const delta = quatTimes(palm.q, grip.back);
+  const spread = quatTimes(delta, grip.tilt);
+  const q = book.is === 'model' ? quatTimes(spread, grip.unlay) : spread;
+  const [x, y, z] = turnedBy(grip.offset, delta);
   const [a, b, c] = book.is === 'model' ? turnedBy(grip.centre, q) : [0, 0, 0];
   return { ...book, pose: { p: [palm.p[0] + x - a, palm.p[1] + y - b, palm.p[2] + z - c], q } };
 }

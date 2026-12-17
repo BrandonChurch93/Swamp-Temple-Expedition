@@ -20,7 +20,6 @@ import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
 import { trackedSlot, type Carries, type TrackedHands } from './tracked.ts';
 import { STONE, holdPoint, stoneMarks, stonePartOf } from './stones.ts';
-import { spannerHeld } from './spanner.ts';
 
 const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
   is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
@@ -112,15 +111,6 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
 /** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
 const OFF_THE_WALKER: readonly ToolPlace[] = ['found', 'down'];
 
-/** Presentation poses may move a hand, never decide whether it holds the journal or spanner. */
-function posed(world: World, given: HandsSlot, view: HandsSlot): HandsSlot {
-  if (given.journal) view = { ...view, journal: given.journal };
-  const tool = given.spanner;
-  if (!tool) return view;
-  const spanner = tool.hand === null ? tool : spannerHeld(world, tool.rest, tool.hand, view.hands[tool.hand].pose);
-  return { ...view, spanner };
-}
-
 export const drawing: HandsDrawing = {
   slot: HANDS,
   draw(given, _tick, world, standing) {
@@ -180,14 +170,13 @@ export const drawing: HandsDrawing = {
     return standing ? lightOn(world, standing) : lightOf(world, slot);
   },
   stand(slot, world, standing) {
-    const view = standingSlot(world, slot, standing);
-    return view && posed(world, slot, view);
+    return standingSlot(world, slot, standing);
   },
   heldUp(slot, _tick, world) {
-    return posed(world, slot, heldUpSlot(world, slot));
+    return heldUpSlot(world, slot);
   },
   tracked(slot, _tick, world, hands, by) {
-    return posed(world, slot, trackedSlot(world, slot, hands, by));
+    return trackedSlot(world, slot, hands, by);
   },
   marks(slot, tick, world) {
     return MARK_GIVERS.flatMap((give) => give(slot, tick, world));

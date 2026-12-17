@@ -8,7 +8,8 @@
 // their slot, and report its pick-up and its landing by the table's two rows of the thing `stone`.
 import type { Moving, System, TickContext, Vec3, World } from '../walk/contract.ts';
 import { floorAt } from '../walk/state.ts';
-import { yawOf } from '../walk/geometry.ts';
+import { quatOfYaw, turnedBy, yawOf } from '../walk/geometry.ts';
+import { turnOf } from '../capture/hand-rest.ts';
 import { actsFrom } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { journalGrip } from '../scenes/sideroom/system.ts';
@@ -152,13 +153,18 @@ function journalAt(before: HandsSlot, slot: HandsSlot, tick: TickContext): Hands
   if (!hand || slot.hands[hand].holds !== null) return;
   const page = tick.world.sources.layout.areas.find((a) => a.unit === 'sideroom')?.solids.find((s) => s.name === 'Journal on the raised slab');
   if (!page?.size) return;
-  // Grip the nearer outside edge, pages level at pickup. Store this once, so turning the
-  // palm won't switch sides. Lift the underside to the palm, never below its slab at pickup.
+  // At pickup only, align the spread to the reader. The file has its own yaw baked in.
   const [x, y, z] = page.centre;
-  const [width, thickness, depth] = page.size;
+  const { journal: book, handSizeM } = buildOf(tick.world);
   const { p, q } = tick.walker.hands[hand];
-  const offset: Vec3 = [p[0] < x ? width / 2 : -width / 2, Math.max(thickness / 2, y - p[1]), Math.max(-depth / 2, Math.min(depth / 2, z - p[2]))];
-  return { hand, centre: [x, y, z], offset, back: [-q[0], -q[1], -q[2], q[3]] };
+  const tilt = turnOf(yawOf(tick.walker.head.q), book.tiltDeg);
+  const across = (book.widthM - handSizeM[0]) / 2 - book.marginM;
+  const offset = turnedBy([hand === 'other' ? across : -across, book.belowM + book.supportM, -book.depthM / 2 - book.overhangM], tilt);
+  // A low grip raises the drawn palm and book together just enough to clear the slab.
+  const foot = turnedBy([0, -book.belowM, book.depthM / 2], tilt);
+  const lift = Math.max(0, y - page.size[1] / 2 - (p[1] + offset[1] + foot[1]));
+  return { hand, centre: [x, y, z], offset: [offset[0], offset[1] + lift, offset[2]], back: [-q[0], -q[1], -q[2], q[3]],
+    tilt, unlay: quatOfYaw(-book.yawDeg), support: [0, lift, 0] };
 }
 
 const hands: System<HandsSlot> = {

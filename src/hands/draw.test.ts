@@ -495,3 +495,103 @@ describe('the open journal in the side room', () => {
     expect(books(seam.picture(w.state).things)).toEqual(original);
   });
 });
+
+import { turnOf } from '../capture/hand-rest.ts';
+import { journalInHand } from '../scenes/sideroom/draw.ts';
+import { quatTimes } from '../walk/geometry.ts';
+import { heldUpSlot } from './held-up.ts';
+import { curlOf, skinPose } from './rig.ts';
+import { spannerHeld } from './spanner.ts';
+import { standingSlot } from './standing.ts';
+import { trackedSlot } from './tracked.ts';
+
+describe('support under the open leather cover', () => {
+  const edge: Vec3 = [-5.672113101957652, -0.8093788179992703, -36.77244751603067];
+  const feet: Vec3 = [-5.0763128873546925, -0.8450000000000001, -36.98698409769537];
+  const start = () => {
+    const w = new Walk({ hands: [room, ...systems] });
+    w.state.walker.rig = { p: [...feet], yawDeg: 0 };
+    w.state.walker.feet = [...feet];
+    w.table.at = 'sideroom.cell';
+    w.table.tools[buildOf(w.world).lightThing] = 'rides';
+    return w;
+  };
+  function step(w: Walk, h: HandName, yaw: number, closed: boolean, at = edge) {
+    const input = handInputs(w.world, w.state, { [h]: { at, closed } });
+    input.head.p[1] = 0.6;
+    input.head.q = turnOf(yaw, -27);
+    input.hands[h].q = turnOf(-15, 12);
+    w.state = stepState(w.world, w.state, input).state;
+  }
+  function near(a: Vec3, b: Vec3) {
+    a.forEach((v, i) => expect(v).toBeCloseTo(b[i], 8));
+  }
+  const sum = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const diff = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const model = (w: Walk) => roomDrawing.draw(w.state.slots.sideroom as Parameters<typeof roomDrawing.draw>[0], w.state.tick, w.world)
+    .find((item): item is BuiltModel => item.is === 'model' && item.part === 'sideroom.journal-on-the-raised-slab')!;
+
+  it('sets yaw only at grip, switches sides on re-grip and carries hand and cover through arbitrary tracking', () => {
+    const w = start();
+    for (const h of HAND_NAMES) {
+      const yaw = h === 'main' ? 63 : -48;
+      step(w, h, yaw, true);
+      const grip = w.hands.journal!;
+      expect(grip.hand).toBe(h);
+      const first = turnOf(yaw, 40);
+      near(grip.offset, turnedBy([h === 'main' ? -0.15 : 0.15, 0.048, -0.22], first));
+      step(w, h, yaw + 80, true);
+      expect(w.hands.journal).toEqual(grip);
+      const change: Pose['q'] = [0.5, -0.5, 0.5, 0.5];
+      const live: Pose = { p: [0, 1, -0.5], q: quatTimes(change, turnOf(-15, 12)) };
+      const tracked = trackedSlot(w.world, w.hands, { [h]: live }, w.state.walker);
+      for (const slot of [w.hands, tracked]) {
+        const frame = slot === tracked ? quatTimes(change, first) : first;
+        const book = (journalInHand(model(w), slot) as BuiltModel).pose;
+        const centre = sum(book.p, turnedBy(grip.centre, book.q));
+        const inFile = (v: Vec3) => turnedBy(turnedBy(v, turnOf(82, 0)), book.q);
+        near(inFile([1, 0, 0]), turnedBy([1, 0, 0], frame));
+        near(inFile([0, 0, -1]), turnedBy([0, 0, -1], frame));
+        const hand = skinPose(w.world, slot, h);
+        expect(curlOf(w.world, slot, h)).toBe(0);
+        near(turnedBy([0, -1, 0], hand.q), inFile([0, 1, 0]));
+        near(turnedBy([0, 0, -1], hand.q), inFile([0, 0, -1]));
+        // The open hand reaches 28 mm inside the leather, its supporting face within 2 mm of the underside.
+        const tip = sum(hand.p, turnedBy([0, -0.025, -0.18], hand.q));
+        near(diff(tip, centre), inFile([h === 'main' ? 0.15 : -0.15, -0.023, 0.13]));
+      }
+      step(w, h, yaw, false);
+      expect(w.hands.journal).toBeUndefined();
+    }
+  });
+
+  it('keeps even a low grip clear of the slab without moving the input hand', () => {
+    const w = start();
+    const low: Vec3 = [edge[0], -0.92, edge[2]];
+    step(w, 'other', 25, true, low);
+    const grip = w.hands.journal!;
+    const palm = w.hands.hands.other.pose;
+    near(palm.p, low);
+    expect(grip.support[1]).toBeGreaterThan(0);
+    const bottom = sum(sum(palm.p, grip.offset), turnedBy([0, -0.025, 0.158], grip.tilt));
+    expect(bottom[1]).toBeCloseTo(grip.centre[1] - 0.025, 8);
+  });
+
+  it('preserves both optional props on each direct slot call, moving only a held spanner', () => {
+    const w = start();
+    step(w, 'other', 25, true);
+    const slot = w.hands;
+    expect(slot.journal?.hand).toBe('other');
+    const rest: Vec3 = [...edge];
+    const tracked = { main: inRig(w.state, edge, 60), other: inRig(w.state, feet, -90) };
+    for (const held of [true, false]) {
+      slot.spanner = held ? spannerHeld(w.world, rest, 'main', slot.hands.main.pose) : { hand: null, rest, pose: { p: rest, q: [0, 0, 0, 1] } };
+      const before = JSON.stringify(w.state);
+      for (const view of [heldUpSlot(w.world, slot), standingSlot(w.world, slot, { x: feet[0], z: feet[2] })!, trackedSlot(w.world, slot, tracked, w.state.walker)]) {
+        expect(view.journal).toEqual(slot.journal);
+        expect(view.spanner).toEqual(held ? spannerHeld(w.world, rest, 'main', view.hands.main.pose) : slot.spanner);
+      }
+      expect(JSON.stringify(w.state)).toBe(before);
+    }
+  });
+});

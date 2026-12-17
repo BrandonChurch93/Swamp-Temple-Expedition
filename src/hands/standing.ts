@@ -18,7 +18,7 @@ import { handAtRest } from '../capture/hand-rest.ts';
 import type { Standing } from './light.ts';
 import { HAND_NAMES } from './numbers.ts';
 import { heldPose, ridePoint, ridePose, type Body } from './places.ts';
-import { handsHolding, type HandsSlot } from './slot.ts';
+import { handsHolding, withProps, type HandsSlot } from './slot.ts';
 
 const copy = (pose: Pose | null): Pose | null => (pose ? { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] } : null);
 
@@ -42,5 +42,5 @@ export function standingSlot(world: World, slot: HandsSlot, standing: Standing):
     const pose = thing.place === 'hand' && held.length > 0 ? heldPose(world, tool, held.map((h) => hands[h].pose)) : thing.place === 'rides' ? ridePose(world, tool, body) : copy(thing.pose);
     things[tool.id] = { ...thing, pose };
   }
-  return { hands, things, body, rides, blade: null, light: null, messages: slot.messages, far: slot.far, ...(slot.stones === undefined ? {} : { stones: slot.stones }) };
+  return withProps(world, slot, { hands, things, body, rides, blade: null, light: null, messages: slot.messages, far: slot.far, ...(slot.stones === undefined ? {} : { stones: slot.stones }) });
 }
