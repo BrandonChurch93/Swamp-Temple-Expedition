@@ -13,7 +13,7 @@ import { faultsOf, type DrawList, type FolderDrawing, type Standing } from '../c
 import type { WorldPicture } from '../core/standins.ts';
 import type { Pose, World } from '../walk/contract.ts';
 import type { HandsSlot } from '../hands/shapes.ts';
-import { folioAt } from '../hands/slot.ts';
+import { folioAt, tuckJournal } from '../hands/slot.ts';
 import { journalInHand } from '../scenes/sideroom/draw.ts';
 
 /** What the page's start hands over. `S` is the one state and `I` the inputs of one tick, as src/walk/ has them. */
@@ -206,8 +206,11 @@ export function drawAll(drawings: readonly FolderDrawing[], slots: Record<string
 /** The same things, each folder's list beside the name of its slot, in the order of the drawings. */
 export function drawEach(drawings: readonly FolderDrawing[], slots: Record<string, unknown>, tick: number, world: World, units?: readonly string[]): { slot: string; list: DrawList }[] {
   const out: { slot: string; list: DrawList }[] = [];
+  const effective = slots.hands as HandsSlot | undefined;
+  const folio = effective?.journal && folioAt(effective.journal, tick, world);
+  const slot = effective && folio ? tuckJournal(world, effective, folio.turn01) : effective;
   for (const d of drawings) {
-    const list = d.draw(slots[d.slot], tick, world);
+    const list = d.draw(d.slot === 'hands' ? slot : slots[d.slot], tick, world);
     if (units) {
       const faults = faultsOf(list, units);
       if (faults.length) throw new DrawingRefused(`The drawing of the slot "${d.slot}" hands over a list the drawing contract finds fault in at tick ${tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`, d.slot, tick, partsAtFault(list, faults));
@@ -216,14 +219,13 @@ export function drawEach(drawings: readonly FolderDrawing[], slots: Record<strin
   }
   // The effective slots already include any tracked poses. Transfer, don't copy: a
   // picture omitting carried things must omit the held book with the hands too.
-  const slot = slots.hands as HandsSlot | undefined;
   if (slot?.journal) {
     const room = out.find((d) => d.slot === 'sideroom');
     const hands = out.find((d) => d.slot === 'hands');
     const book = room?.list.find((t) => t.is !== 'words' && t.part === 'sideroom.journal-on-the-raised-slab');
     if (room && hands && book) {
       room.list = room.list.filter((t) => t !== book);
-      hands.list = [...hands.list, journalInHand(book, slot, folioAt(slot.journal, tick, world))];
+      hands.list = [...hands.list, journalInHand(book, slot, folio)];
       if (units) {
         const faults = faultsOf(hands.list, units);
         if (faults.length) throw new DrawingRefused(`The held journal at tick ${tick}: ${faults.join('; ')}`, hands.slot, tick, partsAtFault(hands.list, faults));

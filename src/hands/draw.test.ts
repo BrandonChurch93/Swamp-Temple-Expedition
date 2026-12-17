@@ -847,3 +847,99 @@ describe('the wrist and fingers on the camp spanner', () => {
     }
   });
 });
+
+import { drawEach } from '../capture/world.ts';
+import { folioAt, tuckJournal } from './slot.ts';
+
+describe('the extended journal through the side passage', () => {
+  const first: Pose = {
+    p: [-5.672113101957652, -0.8093788179992703, -36.77244751603067],
+    q: [-0.14768939841159862, 0.688471023996671, 0.14633903367017168, 0.6948239906179663],
+  };
+  const jamb: Pose = { p: [-5.074244378929122, 0.15, -36.3007656767295], q: [0, 0.9869594859181139, 0, 0.16096885772177255] };
+  const passage: Pose = { p: [-4.087415495335323, 0.15, -36.49292634887605], q: [0, 0.8988945314416485, 0, -0.438165061756753] };
+  const take = (hand: HandName) => {
+    const w = new Walk({ hands: [room, ...systems] });
+    const feet: Vec3 = [-5.0763128873546925, -0.8450000000000001, -36.98698409769537];
+    w.state.walker.rig = { p: [...feet], yawDeg: 0 };
+    w.state.walker.feet = [...feet];
+    w.table.at = 'sideroom.cell';
+    w.table.tools[buildOf(w.world).lightThing] = 'rides';
+    const input = handInputs(w.world, w.state, { [hand]: { at: first.p, closed: true } });
+    input.head.p[1] = 0.6;
+    input.head.q = [...first.q];
+    input.hands[hand].q = [...first.q];
+    w.state = stepState(w.world, w.state, input).state;
+    expect(w.hands.journal?.hand).toBe(hand);
+    return w;
+  };
+  for (const hand of HAND_NAMES) it(`moves the ${hand} skin and its book together, clear of stone, without moving the walk`, () => {
+    const w = take(hand), n = buildOf(w.world).journal;
+    const far = hand === 'main' ? 'other' : 'main';
+    const id = 'sideroom.journal-on-the-raised-slab';
+    const walls = sources.layout.areas.find((a) => a.unit === 'sideroom')!.solids
+      .filter((s) => /^(Jamb,|Side passage wall,|Side passage roof$)/.test(s.name));
+    expect(walls).toHaveLength(5);
+    const poses: Pose[] = hand === 'other' ? [jamb, passage] : [{ p: [-4.1, 0.48, -37.18], q: first.q }];
+    for (const pose of poses) for (const share of [1, 0.5]) {
+      const slot = structuredClone(w.hands);
+      slot.hands[hand].pose = structuredClone(pose);
+      const before = structuredClone(slot), grip = slot.journal!;
+      const tick = grip.startTick + Math.ceil((n.readSeconds + share * n.turnSeconds) / w.world.tickSeconds);
+      const leaf = folioAt(grip, tick, w.world);
+      const view = tuckJournal(w.world, slot, leaf.turn01);
+      expect(view).not.toBe(slot);
+      expect(view.hands[far]).toBe(slot.hands[far]);
+      expect(view.journal).toBe(grip);
+      expect(view.hands[hand].pose.q).toEqual(pose.q);
+      expect(view.hands[hand].pose.p[0]).toBe(pose.p[0]);
+      if (hand === 'main') expect(view.hands[hand].pose.p[1]).toBeLessThan(pose.p[1]);
+      if (hand === 'other') expect(view.hands[hand].pose.p[2]).toBeLessThan(pose.p[2]);
+      const sample = () => drawEach([roomDrawing, drawing], { ...w.state.slots, hands: slot }, tick, w.world);
+      const drawn = sample();
+      expect(sample()).toEqual(drawn);
+      expect(drawn[0].list.some((t) => t.is !== 'words' && t.part === id)).toBe(false);
+      const models = drawn[1].list.filter((t): t is BuiltModel => t.is === 'model');
+      const book = models.find((t) => t.part === id)!;
+      expect(book.folio).toEqual(leaf);
+      expect(models.find((t) => t.part === partOf(hand))!.pose).toEqual(skinPose(w.world, view, hand));
+      expect(models.find((t) => t.part === partOf(far))!.pose).toEqual(skinPose(w.world, slot, far));
+      const centre = turnedBy(grip.centre, book.pose.q).map((v, i) => book.pose.p[i] + v);
+      const offset = turnedBy(grip.offset, quatTimes(pose.q, grip.back));
+      centre.forEach((v, i) => expect(v - view.hands[hand].pose.p[i]).toBeCloseTo(offset[i], 10));
+
+      // Reconstruct the corners from the transferred model, not from the corrected palm.
+      const spread = quatTimes(book.pose.q, turnOf(n.yawDeg, 0));
+      const top = 0.073 + n.leafGapM + n.inkLiftM + (share === 1 ? 0 : n.widthM / 2);
+      for (const x of [-n.widthM / 2, n.widthM / 2]) for (const y of [-n.belowM, top]) for (const z of [-n.depthM / 2, n.depthM / 2]) {
+        const at = turnedBy([x, y, z], spread).map((v, i) => centre[i] + v);
+        for (const wall of walls) {
+          const outside = at.map((v, i) => Math.abs(v - wall.centre[i]) - wall.size![i] / 2);
+          expect(Math.max(...outside)).toBeGreaterThanOrEqual(n.leafGapM - 1e-9);
+        }
+      }
+      expect(slot).toEqual(before);
+    }
+  });
+
+  it('leaves reading and close manipulation alone, then ramps to the full carry over one radius', () => {
+    const w = take('other'), slot = structuredClone(w.hands);
+    expect(tuckJournal(w.world, slot, 0)).toBe(slot);
+    slot.hands.other.pose = structuredClone(jamb);
+    const width = w.world.sources.config.walk.bodyWidthM;
+    const at = (distance: number) => {
+      slot.body.feet = [jamb.p[0] - distance, slot.body.feet[1], jamb.p[2]];
+      return tuckJournal(w.world, slot, 1);
+    };
+    expect(at(0)).toBe(slot);
+    expect(at(width / 4)).toBe(slot);
+    const full = at(width * 2).hands.other.pose.p;
+    expect(full[2]).toBeLessThan(jamb.p[2]);
+    for (const share of [0, 0.25, 0.5, 0.75, 1]) {
+      const p = at(width * (1 + share) / 2).hands.other.pose.p;
+      p.forEach((v, i) => expect(v).toBeCloseTo(jamb.p[i] + share * (full[i] - jamb.p[i]), 10));
+    }
+    delete slot.journal;
+    expect(tuckJournal(w.world, slot, 1)).toBe(slot);
+  });
+});

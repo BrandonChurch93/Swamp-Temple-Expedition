@@ -5,7 +5,7 @@
 import type { Pose, Quat, Vec3, World, WalkerPart } from '../walk/contract.ts';
 import type { BuiltModel } from '../core/draw.ts';
 import { floorAt } from '../walk/state.ts';
-import { facing, ownMoveM } from '../walk/geometry.ts';
+import { facing, ownMoveM, quatTimes, turnedBy } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, type Body } from './places.ts';
@@ -70,6 +70,65 @@ export function folioAt(grip: NonNullable<HandsSlot['journal']>, tick: number, w
   const u = Math.max(0, Math.min(1, (elapsed - readSeconds) / turnSeconds));
   const turn01 = u * u * (3 - 2 * u);
   return { centre: [...grip.centre], yawDeg, turn01, bowRad, inkColour: [...inkColour], leafGapM, inkLiftM, doorScale };
+}
+
+/** Draw an extended carry inside the passage. Keep close or overhead manipulation
+ * one-to-one, easing in the common translation from one body radius to two.
+ * The effective palm already includes any frame tracking. Never write the walk. */
+export function tuckJournal(world: World, slot: HandsSlot, turn01: number): HandsSlot {
+  const grip = slot.journal;
+  if (!grip) return slot;
+  const hand = slot.hands[grip.hand], palm = hand.pose;
+  const feet = slot.body.feet, radius = world.sources.config.walk.bodyWidthM / 2;
+  const reach = Math.hypot(palm.p[0] - feet[0], palm.p[2] - feet[2]);
+  if (reach <= radius) return slot;
+  const solids = world.sources.layout.areas.find((area) => area.unit === 'sideroom')?.solids;
+  if (!solids) return slot;
+
+  // Same spread frame as journalInHand, before undoing the file's baked yaw.
+  const delta = quatTimes(palm.q, grip.back), spread = quatTimes(delta, grip.tilt);
+  const offset = turnedBy(grip.offset, delta);
+  const book = buildOf(world).journal;
+  const half = book.widthM / 2, depth = book.depthM / 2;
+  // The high tip in core/folio.ts is 46 mm above centre plus 27 mm of curl.
+  // The bend can add at most bowRad * sin(angle) to the straight leaf's sine.
+  const lift = turn01 === 1 ? 0 : half * Math.min(1, (1 + book.bowRad) * Math.sin(Math.PI * turn01));
+  const top = (46 + 27) / 1000 + book.leafGapM + book.inkLiftM + lift;
+  let minX = Infinity, maxX = -Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  for (const x of [-half, half]) for (const y of [-book.belowM, top]) for (const z of [-depth, depth]) {
+    const corner = turnedBy([x, y, z], spread);
+    minX = Math.min(minX, corner[0]);
+    maxX = Math.max(maxX, corner[0]);
+    maxY = Math.max(maxY, corner[1]);
+    minZ = Math.min(minZ, corner[2]);
+    maxZ = Math.max(maxZ, corner[2]);
+  }
+  const cx = palm.p[0] + offset[0], cy = palm.p[1] + offset[1], cz = palm.p[2] + offset[2];
+  let low = -Infinity, high = Infinity, down = 0;
+  for (const wall of solids) {
+    if (!wall.size || wall.turn_y_deg) continue;
+    const [x, y, z] = wall.centre, [width, height, length] = wall.size;
+    // Let each inward face recede with horizontal separation, rather than
+    // snapping the book back as soon as a corner clears the end of a wall.
+    const give = Math.max(0, x - width / 2 - (cx + maxX), cx + minX - (x + width / 2)) - book.leafGapM;
+    switch (wall.name) {
+      case 'Jamb, left of the camera':
+      case 'Side passage wall, north':
+        high = Math.min(high, z - length / 2 + give - (cz + maxZ));
+        break;
+      case 'Jamb, right of the camera':
+      case 'Side passage wall, south':
+        low = Math.max(low, z + length / 2 - give - (cz + minZ));
+        break;
+      case 'Side passage roof':
+        down = Math.min(down, y - height / 2 + give - (cy + maxY));
+    }
+  }
+  const across = Math.max(low, Math.min(0, high));
+  if (across === 0 && down === 0) return slot;
+  const weight = Math.min(1, (reach - radius) / radius);
+  const p: Vec3 = [palm.p[0], palm.p[1] + weight * down, palm.p[2] + weight * across];
+  return { ...slot, hands: { ...slot.hands, [grip.hand]: { ...hand, pose: { ...palm, p } } } };
 }
 
 /** Standing, held-up and tracked hands all keep the same ownership. The journal already
