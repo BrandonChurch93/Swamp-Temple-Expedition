@@ -2066,6 +2066,12 @@
         "lieNote": "Where each loose stone lies when the world is made: its unit (a unit of the walk's table) and the x and z of its middle in the world, in metres; it rests on the floor under that place. A list, so that a stone of another unit is added by data alone. One stone, on the deck of the boardwalk, as addendum 008, rule 15, has it; the place by the lead's ruling of Dec 14, 2026, 2:25 PM MT. A second stone, as a trial, on a step of the stair down into the flooded room (world/layout.json, area 7, Step down 4), to the right of the performer's way: the place by the lead's note LR-15 of Dec 14, 2026, point 5. An entry may name its `part`: the row of src/hands/parts.json its stone is drawn under, so that each stone the site lays is a part of its own (tests/hands/all-drawn.test.ts: one model of a built part in a list); an entry that names none is drawn under hands.stone. The second stone names hands.stone.flooded.1, a row of its own that draws the first stone's built file: the lead's note LR-31 of Dec 14, 2026, points 3 and 4. The build's starting numbers (addendum 005, rule 23)."
       },
       "stonesNote": "The loose stones the walker can pick up and throw (kit/02-SUBJECT.md, What the walker can do: picks up loose things; src/hands/stones.ts). A stone is no thing of the walk's table and no tool: the hands keep it in their own part of the state. Each number is the build's starting number (addendum 005, rule 23), free to tune.",
+      "oldToolSizeM": [
+        0.2,
+        0.04,
+        0.06
+      ],
+      "oldToolSizeMNote": "The disused iron spanner in the side room: length, thickness and width of its stand-in, in metres. The build's starting number, set in Phase 2 (addendum 005, rule 23).",
       "handSizeM": [
         0.09,
         0.05,

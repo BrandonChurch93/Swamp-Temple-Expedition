@@ -29,6 +29,7 @@ export interface HandsBuild {
   stowReachM: number;
   /** The loose stones (./stones.ts): how far across one is, how fast it gains speed in its fall, the longest it flies, the ticks the hand's own speed is measured over, and where each lies when the world is made. */
   stones: StonesBuild;
+  oldToolSizeM: Vec3;
   handSizeM: Vec3;
   macheteBladeM: Vec3;
   macheteGripM: Vec3;
@@ -73,7 +74,7 @@ export interface HandsBuild {
 }
 
 const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'lanternHoldTurnDeg', 'fingerPartDeg', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds', 'wordsFarAboveEyesM', 'wordsNearLeastM', 'wordsMoveMps'] as const;
-const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
+const SIZES = ['oldToolSizeM', 'handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;
 const MODELS = ['handRight', 'handLeft'] as const;

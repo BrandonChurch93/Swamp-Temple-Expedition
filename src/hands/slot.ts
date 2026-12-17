@@ -10,6 +10,7 @@ import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, type Body } from './places.ts';
 import { wordsOf, type FarWords, type Message } from './messages.ts';
 import { stonesMade, type StonesPart } from './stones.ts';
+import type { Spanner } from './spanner.ts';
 
 export interface HandPart {
   pose: Pose;
@@ -55,6 +56,8 @@ export interface HandsSlot {
    * the same bytes as before the stones were. ./systems.ts lays it into the slot that `settle` gives.
    */
   stones?: StonesPart;
+  /** One of the camp's old tools, not a required thing of the table. */
+  spanner?: Spanner;
 }
 
 const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });

@@ -16,6 +16,7 @@ import { apart, gapToThing, lyingPose } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { handsHolding, settle, type HandsSlot } from './slot.ts';
 import { carried, flown, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
+import { resting, spannerMade, spannerStep } from './spanner.ts';
 
 /** The act of the table that takes a thing from the state the walker is in; null where that state has no taking of it, and then the hands report none. */
 function takeOf(world: World, id: string, at: string): { verb: string; thing?: string } | null {
@@ -135,7 +136,11 @@ function makeRoom(slot: HandsSlot, tick: TickContext): void {
 
 const hands: System<HandsSlot> = {
   name: HANDS,
-  make: (at) => settle(at.world, null, at.walker, at.table, true),
+  make(at) {
+    const slot = settle(at.world, null, at.walker, at.table, true);
+    const spanner = spannerMade(at.world);
+    return spanner ? { ...slot, spanner } : slot;
+  },
   step(before, tick) {
     // Before the time is told: room in the hand a thing comes back to at this tick, where both are full.
     makeRoom(before, tick);
@@ -163,7 +168,9 @@ const hands: System<HandsSlot> = {
       if (tick.letGo[hand] && stones !== undefined) stones = letGo(stones, hand, tick);
     }
     const settled = settle(tick.world, slot, tick.walker, tick.table(), false, true);
-    return withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
+    const next = withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
+    if (before.spanner) next.spanner = spannerStep(before.spanner, next, tick, (h) => thingWithinReach(next, h, tick));
+    return next;
   },
   moving(slot, _tick, world): Moving {
     const shapes: Moving['shapes'] = [];
@@ -176,6 +183,7 @@ const hands: System<HandsSlot> = {
   // A set-back leaves every stone as it is: one in a hand stays in it, and the count of that hand's speed starts anew.
   putBack: (slot, back) => {
     const settled = settle(back.world, slot, back.walker, back.walker.table, true);
+    if (slot.spanner) settled.spanner = resting(slot.spanner.rest);
     return withStones(settled, slot.stones === undefined ? undefined : carried(slot.stones, back.world, back.walker, fullHands(settled), true));
   },
 };

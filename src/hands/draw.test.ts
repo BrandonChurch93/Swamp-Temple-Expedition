@@ -228,3 +228,113 @@ describe('the shapes the other folders meet', () => {
     expect(lightAt(w.hands, w.world)).toEqual((w.hands.things[light.id].pose as Pose).p);
   });
 });
+
+describe('one loose old tool of the camp', () => {
+  // Palm positions from the lead's pre-prop desktop control, Dec 17 (ticks 15137, 15176 and 15247).
+  const low: Vec3 = [-6.441059005749087, -0.8921826845200138, -38.211529410770545];
+  const up: Vec3 = [-6.439780285106988, -0.6778069051167651, -38.350740797017764];
+  const down: Vec3 = [-6.289398736939009, -0.8921826845200138, -38.21013634141364];
+  const area = sources.layout.areas.find((a) => a.unit === 'sideroom')!;
+  const floor = area.solids.find((s) => s.name === 'Cell floor')!;
+  const top = floor.centre[1] + floor.size![1] / 2;
+  const cell = (state = 'sideroom.cell') => {
+    const w = new Walk();
+    // The hands' test path has no room. Give it the real cell floor and put the rig in the cell.
+    w.world.ground.floors.push({ id: floor.name, shape: { kind: 'box', centre: floor.centre as Vec3, size: floor.size as Vec3, turnYDeg: 0 } });
+    const p: Vec3 = [-6.223752638543908, top, -37.91726940127764];
+    w.state.walker.rig = { p, yawDeg: 0 };
+    w.state.walker.feet = [...p];
+    w.table.at = state;
+    return w;
+  };
+  const acts = (w: Walk) => w.events.flatMap((e) => e.kind === 'table' && e.event.kind === 'free' && e.event.id.endsWith(':old tools') ? [e.event.id] : []);
+  const checkDrawing = (w: Walk) => {
+    const drawn = standInsOf(draw(w)).filter((s) => s.part === partOf('spanner'));
+    expect(drawn).toHaveLength(1);
+    expect(drawn[0].pose).toEqual(w.hands.spanner!.pose);
+    expect(drawn[0].shape).toEqual({ kind: 'box', size: buildOf(w.world).oldToolSizeM });
+    expect(drawing.waiting(w.hands, w.state.tick, w.world).includes(partOf('spanner'))).toBe(w.hands.spanner!.hand === null);
+  };
+
+  it('takes once, carries, sets down once, takes again with the other hand and leaves it behind', () => {
+    const w = cell();
+    const initial = w.hands.spanner!;
+    const slab = area.solids.find((s) => s.name === 'Raised slab')!;
+    const edge = (s: typeof slab) => s.centre[2] - s.size![2] / 2;
+    expect(initial.rest).toEqual([floor.centre[0], top + buildOf(w.world).oldToolSizeM[1] / 2, (edge(floor) + edge(slab)) / 2]);
+    checkDrawing(w);
+    w.tick({ other: { at: low, closed: true } });
+    expect(w.hands.spanner!.hand).toBe('other');
+    const first = w.hands.spanner!.pose;
+    checkDrawing(w);
+    w.tick({ other: { at: up }, main: { at: low, closed: true } });
+    expect(w.hands.spanner!.hand).toBe('other');
+    expect(w.hands.spanner!.pose.p[1] - first.p[1]).toBeCloseTo(up[1] - low[1]);
+    checkDrawing(w);
+    w.tick({ other: { at: down, closed: false }, main: { closed: false } }).tick();
+    const dropped = w.hands.spanner!;
+    expect(dropped.hand).toBeNull();
+    expect(dropped.rest).toEqual([down[0], initial.rest[1], down[2]]);
+    expect(dropped.pose.p).toEqual(dropped.rest);
+    expect(acts(w)).toEqual(['free:pick up:old tools', 'free:drop:old tools']);
+    expect(w.table.at).toBe('sideroom.cell');
+    expect(w.hands.messages.some((m) => m.thing === 'old tools')).toBe(false);
+    checkDrawing(w);
+    w.tick({ main: { at: down, closed: true } });
+    expect(w.hands.spanner!.hand).toBe('main');
+    w.scene({ verb: 'walk back' });
+    expect(w.table.at.startsWith('flooded.')).toBe(true);
+    expect(w.hands.spanner).toEqual(dropped);
+    expect(acts(w)).toHaveLength(3);
+    expect(initial.hand).toBeNull();
+    checkDrawing(w);
+  });
+
+  it('requires a fresh reachable grip with no wall between the hand and the tool', () => {
+    const w = cell();
+    const [x, y, z] = low;
+    w.tick({ main: { at: [x, y + buildOf(w.world).reachM, z], closed: true } });
+    w.tick({ main: { at: low } });
+    expect(w.hands.spanner!.hand).toBeNull();
+    w.tick({ main: { closed: false } });
+    w.world.ground.solids.push({ id: 'test wall', shape: { kind: 'box', centre: [x, y, z + 0.14], size: [0.5, 2, 0.01], turnYDeg: 0 } });
+    w.tick({ main: { at: low, closed: true } });
+    expect(acts(w)).toEqual([]);
+    expect(w.hands.spanner!.hand).toBeNull();
+  });
+
+  it('yields to a stone and to a hand occupied by a table thing', () => {
+    const w = cell();
+    w.hands.stones = { stones: [{ id: 'boardwalk.1', unit: 'boardwalk', is: 'lies', at: [...low] }] };
+    w.table.tools.lantern = 'hand';
+    w.hands.things.lantern.lastHand = 'other';
+    w.tick({ main: { at: low, closed: true }, other: { at: low, closed: true } });
+    expect(w.hands.stones!.stones[0].hand).toBe('main');
+    expect(w.hands.hands.other.holds).toBe('lantern');
+    expect(w.hands.spanner!.hand).toBeNull();
+    expect(acts(w)).toEqual([]);
+  });
+
+  it('leaves the journal alone, accepts a later grip and recovers a wet release', () => {
+    const w = cell();
+    const initial = w.hands.spanner!;
+    const journal = area.solids.find((s) => s.name === 'Journal on the raised slab')!;
+    w.tick({ main: { at: journal.centre as Vec3, closed: true } });
+    expect(acts(w)).toEqual([]);
+    w.scene({ verb: 'read', thing: 'journal' });
+    expect(w.table.at).toBe('sideroom.read');
+    w.tick({ other: { at: low, closed: true } });
+    expect(w.hands.spanner!.hand).toBe('other');
+    w.world.ground.waters.push({ id: 'test puddle', shape: { kind: 'box', centre: [down[0], top, down[2]], size: [0.1, 0.1, 0.1], turnYDeg: 0 } });
+    w.tick({ other: { at: down, closed: false } });
+    expect(w.hands.spanner).toEqual(initial);
+    expect(acts(w)).toEqual(['free:pick up:old tools', 'free:drop:old tools']);
+  });
+
+  it('does not invent a tool in a partial layout without its slab', () => {
+    const areas = sources.layout.areas.map((a) => a === area ? { ...a, solids: a.solids.filter((s) => s.name !== 'Raised slab') } : a);
+    const w = new Walk({ sources: { ...sources, layout: { ...sources.layout, areas } } });
+    expect(w.hands.spanner).toBeUndefined();
+    expect(standInsOf(draw(w)).some((s) => s.part === partOf('spanner'))).toBe(false);
+  });
+});
