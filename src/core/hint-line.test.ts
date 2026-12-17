@@ -274,3 +274,71 @@ it('delays the same disc gestures on screen and in a headset, after stowing and 
     expect(next).toBe(prompts.length);
   }
 });
+
+it('guides both policies back for a missed disc, never for a carried or dropped one', () => {
+  const find = 'Find the disc in the shallows.';
+  const wait = HINTS.afterSeconds * tickHz;
+  for (const inHeadset of [false, true]) {
+    const watch = new HintWatch();
+    let { walker } = startWalk(table, seed);
+    let tick = 0;
+    const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, inHeadset);
+    const act = (verb: string, thing?: string) => {
+      const result = step(table, walker, { verb, thing });
+      expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+      walker = result.walker;
+      tick += 1;
+      expect(shown(0)).toBeNull();
+    };
+    const delayed = (at: string, words: string | null) => {
+      expect(walker.at).toBe(at);
+      expect(shown(0)).toBeNull();
+      expect(shown(wait - 1)).toBeNull();
+      expect(shown(wait)).toBe(words);
+      tick += wait;
+    };
+
+    // Leave both tools in hand, walk past the disc and cut both sets of vines.
+    for (const input of outlineOf(table)) {
+      if (walker.at === 'crossing.shallows') break;
+      walker = step(table, walker, input).walker;
+    }
+    expect(walker.at).toBe('crossing.shallows');
+    act('climb');
+    act('walk');
+    act('cut', 'vines');
+    act('walk');
+    act('cut', 'vines');
+    expect(walker.tools.disc).toBe('found');
+    delayed('gate.socket', 'Stow the machete.');
+    act('stow', 'machete');
+    for (const at of ['gate.socket', 'gate.backCauseway', 'gate.backFlight']) {
+      delayed(at, find);
+      act('walk back');
+    }
+    act('hold', 'machete');
+    delayed('gate.backShallows', 'Stow the machete.');
+    act('stow', 'machete');
+    delayed('gate.backShallows', 'Stow the lantern.');
+    act('stow', 'lantern');
+    delayed('gate.backShallows', 'Lift the disc with both hands.');
+    act('take', 'disc');
+    expect(walker.tools.disc).toBe('hand');
+    delayed('gate.backShallows', null);
+    act('climb');
+    delayed('gate.backFlight', null);
+    act('walk');
+    delayed('gate.backCauseway', null);
+    act('walk');
+    delayed('gate.socket', 'Release the disc in the socket.');
+    act('set down', 'disc');
+    expect(walker.tools.disc).toBe('down');
+    delayed('gate.socket', 'Pick up the stone disc.');
+    act('pick up', 'disc');
+    delayed('gate.socket', 'Release the disc in the socket.');
+    act('fit', 'disc');
+    delayed('gate.fitted', 'Turn the disc with both hands.');
+    act('turn', 'disc');
+    expect(walker.at).toBe('gate.open');
+  }
+});

@@ -19,6 +19,8 @@ export interface HintRow {
   states: readonly string[];
   words: string;
   standIn: boolean;
+  /** In these states the thing still lies where it was found. Keep the row's place in the order. */
+  whenFound?: { states: readonly string[]; words: string; standIn: boolean };
   /** Where the sentence is one the config already has: where. */
   wordsFrom?: string;
   /**
@@ -68,9 +70,14 @@ export const HINTS: Hints = data;
  * `afterSeconds`; null before that, null where the state owes no act that has a sentence (a plain walk on, the
  * last state, a state off the rows), and null once every such act of the state is done.
  */
-export function hintLine(hints: Hints, at: string, done: readonly string[], secondsSinceAct: number): string | null {
-  const owed = hints.rows.find((row) => row.states.includes(at) && !done.includes(row.act));
-  return owed !== undefined && secondsSinceAct >= hints.afterSeconds ? owed.words : null;
+export function hintLine(hints: Hints, at: string, done: readonly string[], secondsSinceAct: number, tools?: Readonly<Record<string, string>>): string | null {
+  if (!(secondsSinceAct >= hints.afterSeconds)) return null;
+  for (const row of hints.rows) {
+    if (done.includes(row.act)) continue;
+    if (row.whenFound?.states.includes(at) && row.thing !== null && tools?.[row.thing] === 'found') return row.whenFound.words;
+    if (row.states.includes(at)) return row.words;
+  }
+  return null;
 }
 
 /**
@@ -142,7 +149,7 @@ export class HintWatch {
       this.mark = mark;
       this.sinceTick = tick;
     }
-    return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz);
+    return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz, table.tools);
   }
 
   /**
