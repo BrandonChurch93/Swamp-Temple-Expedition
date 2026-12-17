@@ -1,15 +1,21 @@
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { pointAt } from '../scenes/area.ts';
+import { system as boardwalk } from '../scenes/boardwalk/system.ts';
 import { brushAt, FALL, statesOfTheFall, system, UNIT, type CrossingSlot } from '../scenes/crossing/system.ts';
 import type { System, TickContext, TickInputs, Vec3, WorldState } from './contract.ts';
 import { awayFrom, moveToward } from './drive.ts';
+import { inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, slotOf, stepState, stillInputs } from './state.ts';
 
 const sources = readWalkSources(resolve(__dirname, '../..'));
 const { seed } = sources.config;
-const world = makeWorld(sources, [system]);
+// The boardwalk owns the floor a fall ends on. It precedes the crossing's bed of equal height.
+const brokenEnd: System<null> = {
+  name: boardwalk.name, ground: boardwalk.ground, make: () => null, step: slot => slot,
+};
+const world = makeWorld(sources, [brokenEnd, system]);
 const still = stillInputs(world);
 const slot = (s: WorldState) => slotOf<CrossingSlot>(s, UNIT);
 const sample = (s: WorldState) => brushAt(slot(s), s.tick, world);
@@ -23,7 +29,7 @@ const plain: System<null> = {
     return s;
   },
 };
-const control = makeWorld(sources, [plain]);
+const control = makeWorld(sources, [brokenEnd, plain]);
 const strip = (s: WorldState) => ({ ...s, slots: { ...s.slots, [UNIT]: null } });
 function checked(s: WorldState, input: TickInputs) {
   const saved = JSON.stringify(s);
@@ -165,12 +171,26 @@ describe('two passing signs under the water, no one seen whole', () => {
       const live = checked(s, go(s, 37)).state;
       signs.add(Math.sign(sample(live)!.shadow[0]));
       const drop = placed(live, -.9, 39.2, -.7);
+      expect(drop.walker.table.at).toBe('crossing.water');
+      const [x, , z] = drop.walker.feet;
+      for (const w of [world, control]) {
+        const floor = w.ground.floors.find(f => f.fall && inside(f.shape, x, z));
+        expect(floor?.id).toMatch(/^boardwalk\.fall\//);
+        expect(topOf(floor!.shape)).toBeCloseTo(-2.2, 10);
+      }
       const fallen = checked(drop, still);
+      const backs = fallen.events.filter(e => e.kind === 'setBack');
+      console.log('brush fall', k, 'side', Math.sign(sample(live)!.shadow[0]), drop.walker.feet,
+        drop.walker.table.at, fallen.state.tick, backs, fallen.state.walker.table.at, slot(fallen.state));
+      expect(backs).toHaveLength(1);
+      expect(backs[0]).toMatchObject({ by: FALL, point: [0, -.7, 40.6] });
+      expect(fallen.state.walker.feet).toEqual([0, -.7, 40.6]);
       expect(fallen.events.some(e => e.kind === 'setBack' && e.by === FALL)).toBe(true);
       expect(fallen.state.walker.table.at).toBe('boardwalk.end');
       expect(slot(fallen.state)).toBeNull();
       const retry = { ...s, tick: fallen.state.tick + 180, slots: fallen.state.slots };
       expect(slot(checked(retry, go(retry, 37)).state)?.active?.born).toBe(retry.tick + 1);
+      console.log('brush retry', k, 'birth', retry.tick + 1);
     }
     expect(signs.size).toBe(2);
   });
