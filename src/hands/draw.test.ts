@@ -656,3 +656,63 @@ describe('the camp tool is made only on the cell floor', () => {
     expect(direct(w)).not.toHaveProperty('spanner');
   });
 });
+
+import { bonesAt, bonesOf, sideOfHand } from './rig.ts';
+
+describe('the four supporting fingers under the journal', () => {
+  const bases = ['index_1', 'middle_1', 'ring_1', 'little_1'];
+  const tuned = (w: Walk, degrees: number) => {
+    const config = structuredClone(w.world.sources.config);
+    (config.hands as unknown as { build: ReturnType<typeof buildOf> }).build.journal.supportTurnDeg = degrees;
+    return { ...w.world, sources: { ...w.world.sources, config } };
+  };
+
+  for (const hand of HAND_NAMES) it(`turns only the four bases about parent X on ${hand} until release`, () => {
+    const w = new Walk({ hands: [room, ...systems] });
+    const feet: Vec3 = [-5.0763128873546925, -0.8450000000000001, -36.98698409769537];
+    const edge: Vec3 = [-5.672113101957652, -0.8093788179992703, -36.77244751603067];
+    w.state.walker.rig = { p: [...feet], yawDeg: 0 };
+    w.state.walker.feet = [...feet];
+    w.table.at = 'sideroom.cell';
+    w.table.tools[buildOf(w.world).lightThing] = 'rides';
+    const gripAtEdge = (closed: boolean) => {
+      const input = handInputs(w.world, w.state, { [hand]: { at: edge, closed } });
+      input.head.p[1] = 0.6;
+      w.state = stepState(w.world, w.state, input).state;
+    };
+    gripAtEdge(true);
+    expect(w.hands.journal?.hand).toBe(hand);
+    const far = hand === 'main' ? 'other' : 'main';
+    const open = bonesOf(sideOfHand(hand), 0);
+    const held = bonesAt(w.world, w.hands, hand);
+    const without = { ...w.hands };
+    delete without.journal;
+    expect(bonesAt(w.world, w.hands, far)).toEqual(bonesAt(w.world, without, far));
+    const changed = tuned(w, 16);
+    for (const [world, degrees] of [[w.world, 9], [changed, 16]] as const) {
+      expect(buildOf(world).journal.supportTurnDeg).toBe(degrees);
+      const bones = bonesAt(world, w.hands, hand);
+      expect(curlOf(world, w.hands, hand)).toBe(0);
+      expect(skinPose(world, w.hands, hand)).toEqual(skinPose(w.world, w.hands, hand));
+      expect(bonesAt(world, w.hands, far)).toEqual(bonesAt(w.world, w.hands, far));
+      for (const name of bases) {
+        const expected = quatTimes(turnOf(0, degrees), open[name].q);
+        const norm = Math.hypot(...expected);
+        bones[name].q.forEach((v, i) => expect(v).toBeCloseTo(expected[i] / norm, 10));
+      }
+      for (const name of Object.keys(bones)) {
+        if (!bases.includes(name)) expect(bones[name]).toEqual(held[name]);
+        if (/^thumb_|^(index|middle|ring|little)_[23]$/.test(name)) expect(bones[name]).toEqual(open[name]);
+      }
+    }
+    gripAtEdge(false);
+    expect(w.hands.journal).toBeUndefined();
+    const released = bonesAt(w.world, w.hands, hand);
+    expect(bonesAt(changed, w.hands, hand)).toEqual(released);
+    for (const name of bases) expect(released[name]).toEqual(open[name]);
+  });
+
+  it('rejects a non-finite support turn', () => {
+    expect(() => buildOf(tuned(new Walk(), Number.NaN))).toThrow(/journal/);
+  });
+});

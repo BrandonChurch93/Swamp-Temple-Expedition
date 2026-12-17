@@ -472,6 +472,13 @@ export function bonesAt(world: World, slot: HandsSlot, hand: HandName, pose: Pos
   const side = sideOfHand(hand);
   const arm = SKINS[side].arm;
   const bones = bonesOf(side, curlOf(world, slot, hand), hooksRing(world, slot, hand), buildOf(world).fingerPartDeg);
+  if (slot.journal?.hand === hand) {
+    // Drop the four open fingers just under the leather, about their parent's X axis.
+    const half = buildOf(world).journal.supportTurnDeg * Math.PI / 360;
+    for (const name of ['index_1', 'middle_1', 'ring_1', 'little_1']) {
+      bones[name].q = unit(quatTimes([Math.sin(half), 0, 0, Math.cos(half)], bones[name].q));
+    }
+  }
   const turns = armTurns(world, slot, hand, pose);
   if (turns === null) return bones;
   const last = arm.bones[arm.bones.length - 1];
