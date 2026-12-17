@@ -44,10 +44,11 @@ const end = 1 + 2;
 export function nextShoal(tick: TickContext, flight?: Shoal): Shoal | undefined {
   if (flight && cycles(tick.world, tick.tick, flight) < end) return flight;
   const { x, y, z, surface, left, rear } = place(tick.world);
-  // A school width and one fish length from the resting midline, including
-  // the first ring. Compare each palm with itself, in world metres.
+  // Sense a school width and one fish length beyond the fish bodies. Around
+  // the resting midline allow half the longest fish, just as for stone clearance.
+  const nearM = school.wideM + length + length / 2;
   const near = (p: Vec3) => p[1] < surface &&
-    Math.hypot(Math.max(0, Math.abs(p[0] - x) - half), p[1] - y, p[2] - z) <= school.wideM + length;
+    Math.hypot(Math.max(0, Math.abs(p[0] - x) - half), p[1] - y, p[2] - z) <= nearM;
   for (const hand of ['main', 'other'] as const) {
     const p = tick.walker.hands[hand].p;
     if (!near(p) || near(tick.before.walker.hands[hand].p)) continue;

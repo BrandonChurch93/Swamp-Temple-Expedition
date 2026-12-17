@@ -141,3 +141,48 @@ describe('one school at the first ring', () => {
     }
   });
 });
+
+describe('recorded first-ring reaches in world metres', () => {
+  // Saved palm positions, not a replay. Use the same rig and grip edge as the centre reach above.
+  const arrival: Vec3 = [0.12317790765744452, -1.9000000000000001, -33.073387073892846];
+  const miss: Vec3 = [0.0037139067635410528, -1.87, -32.747801247622306];
+  const grips: [string, Vec3][] = [
+    ['STAIR1', [0.20302690307357682, -1.87, -33.2460837383975]],
+    ['BUTTON1', [0.1974808023066888, -1.87, -33.232218486480015]],
+    ['SMOOTH', [0.20493337521219435, -1.87, -33.30470156681517]],
+  ];
+  for (const hand of ['main', 'other'] as const) for (const [name, point] of grips) {
+    it(`parts once for ${hand} at ${name}, not on arrival or the early miss`, () => {
+      let state = start;
+      for (const p of [arrival, miss]) {
+        state = reach(state, hand, p).state;
+        expect(dist(state.walker.hands[hand].p, p)).toBeLessThan(1e-10);
+        expect(state.walker.table.at).toBe('flooded.under');
+        expect(room(state)).not.toHaveProperty('shoal');
+      }
+      const open = reach(state, hand, point).state;
+      expect(dist(open.walker.hands[hand].p, point)).toBeLessThan(1e-10);
+      expect(open.walker.grip[hand]).toBe(false);
+      expect(open.walker.table.at).toBe('flooded.under');
+      const flight = room(open).shoal!;
+      expect(flight.startTick).toBe(open.tick);
+      state = reach(open, hand, point, true).state;
+      expect(state.walker.grip[hand]).toBe(true);
+      expect(state.walker.table.at).toBe('flooded.under1');
+      expect(heldAt(world, room(state).at)).toEqual([first.part.part]);
+      expect(room(state).shoal).toStrictEqual(flight);
+      for (let age = 2; age <= 3 * cycle + 1; age++) {
+        state = reach(state, hand, point, true).state;
+        expect(state.tick).toBe(open.tick + age);
+        expect(state.walker.table.at).toBe('flooded.under1');
+        if (age < 3 * cycle) expect(room(state).shoal).toStrictEqual(flight);
+        else expect(room(state)).not.toHaveProperty('shoal');
+      }
+      const withdrawn = reach(state, hand, arrival).state;
+      expect(room(withdrawn)).not.toHaveProperty('shoal');
+      const returned = reach(withdrawn, hand, point).state;
+      expect(room(returned).shoal?.startTick).toBe(withdrawn.tick + 1);
+      expect(returned.walker.table.at).toBe('flooded.under1');
+    });
+  }
+});
