@@ -303,3 +303,76 @@ it('keeps the lantern on the wading ledge through catches and a reset, but not i
   outside('heart.chamber');
   expect(walker.tools.lantern).toBe('lost');
 });
+
+it('keeps a dropped light on the crossing bed through both wades, and the disc there on the way back', () => {
+  let { walker } = startWalk(table, cfg.seed);
+  const act = (verb: string, thing?: string, seconds?: number) => {
+    const result = step(table, walker, { verb, thing, seconds });
+    expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+    walker = result.walker;
+  };
+  const outside = (thing: string) => {
+    expect(walker.tools[thing]).toBe('down');
+    expect(withinReach(table, walker, thing)).toBe(false);
+    expect(step(table, walker, { verb: 'pick up', thing }).ok).toBe(false);
+  };
+  for (const input of outlineOf(table)) {
+    if (walker.at === 'crossing.climb') break;
+    if (walker.at === 'landing.dock' && input.verb === 'walk') {
+      act('set down', 'lantern');
+      act('walk');
+      expect(walker.at).toBe('landing.run');
+      outside('lantern');
+      act('walk back');
+      act('pick up', 'lantern');
+    }
+    act(input.verb, input.thing);
+  }
+  const bed = ['crossing.climb', 'crossing.water', 'crossing.shallows'];
+  for (const id of bed) expect(states.find((s) => s.id === id)!.place).toBeUndefined();
+  expect(walker.at).toBe(bed[0]);
+  for (const next of bed.slice(1)) {
+    const from = walker.at;
+    act('set down', 'lantern');
+    expect(messagesShowing(table, walker)).not.toContain('lantern.dropped');
+    act('wait', undefined, table.numbers.dropSeconds);
+    expect(messagesShowing(table, walker)).toContain('lantern.dropped');
+    act('wade');
+    expect(walker.at).toBe(next);
+    expect(walker.lies.lantern).toBe(from);
+    expect(walker.seconds.lantern).toBe(table.numbers.dropSeconds);
+    expect(messagesShowing(table, walker)).toContain('lantern.dropped');
+    act('wait', undefined, table.numbers.returnSeconds);
+    expect(withinReach(table, walker, 'lantern')).toBe(true);
+    act('pick up', 'lantern');
+    expect(walker.tools.lantern).toBe('hand');
+    expect(messagesShowing(table, walker)).not.toContain('lantern.dropped');
+  }
+  act('stow', 'machete');
+  act('stow', 'lantern');
+  act('take', 'disc');
+  act('set down', 'disc');
+  act('climb');
+  outside('disc');
+  act('walk');
+  act('hold', 'machete');
+  act('cut', 'vines');
+  act('walk');
+  act('cut', 'vines');
+  act('stow', 'machete');
+  act('walk back');
+  act('walk back');
+  outside('disc');
+  act('walk back');
+  expect(walker.at).toBe('gate.backShallows');
+  expect(states.find((s) => s.id === walker.at)!.place).toBe('crossing.shallows');
+  expect(walker.lies.disc).toBe('crossing.shallows');
+  act('pick up', 'disc');
+  act('set down', 'disc');
+  expect(walker.lies.disc).toBe('gate.backShallows');
+  act('climb');
+  outside('disc');
+  act('walk back');
+  act('pick up', 'disc');
+  expect(walker.tools.disc).toBe('hand');
+});

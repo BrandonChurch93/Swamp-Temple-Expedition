@@ -68,8 +68,8 @@ export function placeOf(table: WalkTable, state: string): string {
 
 /** A dropped thing can stay on one floor across changes of movement place. */
 function dropPlaceOf(ix: Index, state: string): string {
-  const row = ix.states.get(state);
-  return row?.dropPlace ?? row?.place ?? state;
+  const place = ix.states.get(state)?.place ?? state;
+  return ix.states.get(place)?.dropPlace ?? place;
 }
 
 /** The drop places the walker's own rows lead to from a state. What gets the walker is no way of his. */
