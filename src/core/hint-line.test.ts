@@ -500,3 +500,77 @@ it('offers the optional journal from every ledge and returns to the same catches
     }
   }
 });
+
+it('names only a reachable missing tool at the curtain, in dock order', () => {
+  const at = 'boardwalk.curtain';
+  const rows = HINTS.rows.filter((row) => row.whenMissing);
+  expect(rows.map((row) => row.act)).toEqual(['cut curtain']);
+  const needs = rows[0].whenMissing!;
+  expect(needs.map((need) => need.thing)).toEqual(['machete', 'lantern']);
+  for (const need of needs) {
+    expect(need.standIn).toBe(true);
+    expect(need.dropped).toBe(table.areas.flatMap((area) => area.messages).find((m) => m.id === `${need.thing}.dropped`)!.words);
+    for (const words of [need.found, need.dropped]) {
+      expect(words).toMatch(/^[A-Z][a-z ]+\.$/);
+      expect(words.split(' ').length).toBeLessThanOrEqual(6);
+      expect(words).not.toMatch(/\b(key|keys|press|click|mouse|wheel|button)\b/i);
+    }
+  }
+  const line = (machete: string, lantern: string) => hintLine(HINTS, at, [], 12, { machete, lantern });
+  expect(line('found', 'hand')).toBe('Get the machete from the dock.');
+  expect(line('down', 'down')).toBe('Pick up your machete.');
+  expect(line('lost', 'down')).toBe('Pick up your lantern.');
+  expect(line('lost', 'rides')).toBeNull();
+  expect(line('hand', 'lost')).toBeNull();
+  expect(line('lost', 'lost')).toBeNull();
+  expect(line('done', 'hand')).toBeNull();
+  expect(line('rides', 'rides')).toBe('Cut the vine curtain.');
+  expect(hintLine(HINTS, at, [], 12)).toBe('Cut the vine curtain.');
+  expect(hintLine(HINTS, at, ['cut curtain'], 12, { machete: 'found', lantern: 'found' })).toBeNull();
+});
+
+it('waits anew at the curtain after each recovery, drop and return under both policies', () => {
+  const wait = 12 * tickHz;
+  for (const inHeadset of [false, true]) {
+    const watch = new HintWatch();
+    let { walker } = startWalk(table, seed);
+    let tick = 0;
+    const act = (verb: string, thing?: string, seconds?: number) => {
+      const result = step(table, walker, { verb, thing, seconds });
+      expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+      walker = result.walker;
+      watch.shown({ walker: { table: walker } }, ++tick, tickHz, inHeadset);
+    };
+    const delayed = (words: string | null) => {
+      expect(walker.at).toBe('boardwalk.curtain');
+      const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, inHeadset);
+      expect(shown(0)).toBeNull();
+      expect(shown(wait - 1)).toBeNull();
+      expect(shown(wait)).toBe(words);
+      tick += wait;
+    };
+    act('step off');
+    act('walk');
+    act('walk');
+    delayed('Get the machete from the dock.');
+    for (const thing of ['machete', 'lantern']) {
+      act('walk back');
+      act('walk back');
+      act('take', thing);
+      act('walk');
+      act('walk');
+      delayed(thing === 'machete' ? 'Get the lantern from the dock.' : 'Cut the vine curtain.');
+    }
+    act('set down', 'lantern');
+    delayed('Pick up your lantern.');
+    act('pick up', 'lantern');
+    delayed('Cut the vine curtain.');
+    act('lose', 'lantern');
+    delayed(null);
+    act('wait', undefined, table.numbers.returnSeconds);
+    expect(walker.tools.lantern).toBe('rides');
+    delayed('Cut the vine curtain.');
+    tick = 0;
+    delayed('Cut the vine curtain.');
+  }
+});

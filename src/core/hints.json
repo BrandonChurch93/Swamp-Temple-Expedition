@@ -5,7 +5,11 @@
   "rows": [
     {"act": "take machete", "verb": "take", "thing": "machete", "states": ["landing.dock"], "words": "Take the machete.", "standIn": true, "wordsFrom": "config/showcase.json messages.items[0].take"},
     {"act": "take lantern", "verb": "take", "thing": "lantern", "states": ["landing.dock"], "words": "Take the lantern.", "standIn": true, "wordsFrom": "config/showcase.json messages.items[1].take"},
-    {"act": "cut curtain", "verb": "cut", "thing": "curtain", "states": ["boardwalk.curtain"], "words": "Cut the vine curtain.", "standIn": true},
+    {"act": "cut curtain", "verb": "cut", "thing": "curtain", "states": ["boardwalk.curtain"], "words": "Cut the vine curtain.", "standIn": true,
+      "whenMissing": [
+        {"thing": "machete", "found": "Get the machete from the dock.", "dropped": "Pick up your machete.", "droppedFrom": "config/showcase.json messages.items[0].dropped", "standIn": true},
+        {"thing": "lantern", "found": "Get the lantern from the dock.", "dropped": "Pick up your lantern.", "droppedFrom": "config/showcase.json messages.items[1].dropped", "standIn": true}
+      ]},
     {"act": "climb down", "verb": "climb down", "thing": null, "states": ["boardwalk.end"], "words": "Climb down into the water.", "standIn": true},
     {"act": "stow machete", "verb": "stow", "thing": "machete", "states": ["crossing.shallows", "causeway.open", "gate.socket", "gate.backShallows", "heart.freed"], "words": "Stow the machete.", "standIn": true},
     {"act": "stow lantern", "verb": "stow", "thing": "lantern", "states": ["crossing.shallows", "gate.backShallows", "flooded.foot"], "words": "Stow the lantern.", "standIn": true},

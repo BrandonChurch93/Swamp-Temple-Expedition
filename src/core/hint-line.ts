@@ -23,6 +23,8 @@ export interface HintRow {
   whenFound?: { states: readonly string[]; words: string; standIn: boolean };
   /** Before an act that needs a free hand, when both one-handed tools are held. */
   whenHandsFull?: { tools: readonly string[]; words: string; standIn: boolean };
+  /** Things the walker must carry first, in the order to fetch them. */
+  whenMissing?: readonly { thing: string; found: string; dropped: string; droppedFrom: string; standIn: boolean }[];
   /** One group per shared place of the table; the words locate a thing out of hand's reach. */
   whenDown?: readonly { states: readonly string[]; words: string; standIn: boolean }[];
   /** Where the sentence is one the config already has: where. */
@@ -88,6 +90,18 @@ export function hintLine(hints: Hints, at: string, done: readonly string[], seco
     }
     if (row.whenFound?.states.includes(at) && row.thing !== null && tools?.[row.thing] === 'found') return row.whenFound.words;
     if (row.states.includes(at)) {
+      if (tools && row.whenMissing) {
+        let missing = false;
+        for (const need of row.whenMissing) {
+          const place = tools[need.thing];
+          if (place === 'hand' || place === 'rides') continue;
+          if (place === 'found') return need.found;
+          if (place === 'down') return need.dropped;
+          // A lost thing comes back by itself. Another might still be fetched.
+          missing = true;
+        }
+        if (missing) return null;
+      }
       const full = row.whenHandsFull;
       return full && full.tools.every((tool) => tools?.[tool] === 'hand') ? full.words : row.words;
     }
