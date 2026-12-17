@@ -574,3 +574,64 @@ it('waits anew at the curtain after each recovery, drop and return under both po
     delayed('Cut the vine curtain.');
   }
 });
+
+describe('a free palm for the journal', () => {
+  const row = HINTS.rows.find((r) => r.act === 'read journal')!;
+  const full = row.whenHandsFull!;
+  const cells = ['Foot', 'Catch1', 'Catch2', 'Catch3', ''].map((suffix) => 'sideroom.cell' + suffix);
+  for (const headset of [false, true]) for (const hand of ['main', 'other'] as const) {
+    it(`counts the ${hand} palm and the opposite loose prop without restarting the wait (headset: ${headset})`, () => {
+      const other = hand === 'main' ? 'other' : 'main';
+      const wait = HINTS.afterSeconds * tickHz;
+      for (const at of cells) for (const tool of full.tools) {
+        const watch = new HintWatch();
+        const walker = { table: { at, tools: { [tool]: 'hand' } } };
+        const hands = { [hand]: { holds: tool }, [other]: { holds: null, closed: true } };
+        const show = (tick: number, loose: object) => {
+          const state = { walker, slots: { hands: { hands, ...loose } } };
+          const before = structuredClone(state);
+          const words = watch.shown(state, tick, tickHz, headset);
+          expect(state).toEqual(before);
+          return words;
+        };
+        const spanner = { spanner: { hand: other } };
+        const stone = { stones: { stones: [{ is: 'held', hand: other }] } };
+        expect(show(0, {})).toBeNull();
+        expect(show(wait - 1, spanner)).toBeNull();
+        expect(show(wait, spanner)).toBe(full.words);
+        expect(show(wait + 1, { spanner: { hand: null } })).toBe(row.words);
+        expect(show(wait + 2, spanner)).toBe(full.words);
+        expect(show(wait + 3, stone)).toBe(full.words);
+        expect(show(wait + 4, {})).toBe(row.words);
+        expect(show(wait + 5, stone)).toBe(full.words);
+        expect(show(wait + 6, { spanner: { hand }, stones: { stones: [{ is: 'held', hand }] } })).toBe(row.words);
+        for (const is of ['lies', 'flies', 'gone']) {
+          expect(show(wait + 7, { stones: { stones: [{ is, hand: other }] } })).toBe(row.words);
+        }
+      }
+    });
+  }
+
+  it('counts two distinct loose holds and ignores incomplete or duplicate assignments', () => {
+    for (const at of cells) for (const headset of [false, true]) {
+      const watch = new HintWatch(), walker = { table: { at, tools: {} } };
+      const wait = HINTS.afterSeconds * tickHz;
+      expect(watch.shown({ walker }, 0, tickHz, headset)).toBeNull();
+      const show = (hands?: unknown) => watch.shown({ walker, slots: { hands } }, wait, tickHz, headset);
+      expect(show()).toBe(row.words);
+      expect(show({ hands: { main: { closed: true }, other: { closed: true } }, stones: {} })).toBe(row.words);
+      const main = { is: 'held', hand: 'main' }, other = { is: 'held', hand: 'other' };
+      expect(show({ stones: { stones: [main, main, { is: 'held' }] } })).toBe(row.words);
+      expect(show({ stones: { stones: [main, other] } })).toBe(full.words);
+      expect(show({ spanner: { hand: 'main' }, stones: { stones: [other] } })).toBe(full.words);
+      expect(show({ spanner: { hand: 'other' }, stones: { stones: [main] } })).toBe(full.words);
+      expect(show({ hands: { main: { holds: full.tools[0] }, other: { holds: full.tools[1] } } })).toBe(full.words);
+      expect(watch.shown({ walker }, wait, tickHz, headset)).toBe(row.words);
+      const tools = Object.fromEntries(full.tools.map((tool) => [tool, 'hand']));
+      const tableOnly = { walker: { table: { at, tools } } };
+      expect(watch.shown(tableOnly, wait + 1, tickHz, headset)).toBeNull();
+      expect(watch.shown(tableOnly, 2 * wait + 1, tickHz, headset)).toBe(full.words);
+      expect(hintLine(HINTS, at, [], HINTS.afterSeconds, tools)).toBe(full.words);
+    }
+  });
+});

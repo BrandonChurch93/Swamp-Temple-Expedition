@@ -8,6 +8,7 @@
 // changes what it is given, so both run in node as they run on the page (../capture/interface.ts reads the
 // state after a tick and writes the sentence into the page's element).
 import data from './hints.json';
+import type { HandsSlot } from '../hands/slot.ts';
 
 /** A row of ./hints.json: an act of the walk's outline, the states it is done in, and its sentence. */
 export interface HintRow {
@@ -21,7 +22,7 @@ export interface HintRow {
   standIn: boolean;
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
   whenFound?: { states: readonly string[]; words: string; standIn: boolean };
-  /** Before an act that needs a free hand, when both one-handed tools are held. */
+  /** Before an act that needs a free hand, when both palms are occupied. */
   whenHandsFull?: { tools: readonly string[]; words: string; standIn: boolean };
   /** Things the walker must carry first, in the order to fetch them. */
   whenMissing?: readonly { thing: string; found: string; dropped: string; droppedFrom: string; standIn: boolean }[];
@@ -77,6 +78,24 @@ export const HINTS: Hints = data;
  * last state, a state off the rows), and null once every such act of the state is done.
  */
 export function hintLine(hints: Hints, at: string, done: readonly string[], secondsSinceAct: number, tools?: Readonly<Record<string, string>>, lies?: Readonly<Record<string, string>>): string | null {
+  return lineFor(undefined, hints, at, done, secondsSinceAct, tools, lies);
+}
+
+/** Loose things have no table place. Count palms, not objects or closed grips.
+ * Read this at display time only: letting go of a prop does not restart the wait. */
+function bothOccupied(state: unknown): boolean {
+  const slot = (state as { slots?: { hands?: HandsSlot } } | null)?.slots?.hands;
+  if (!slot) return false;
+  const stones = slot.stones?.stones;
+  const occupied = (hand: 'main' | 'other') => {
+    const holds = slot.hands?.[hand]?.holds;
+    return (typeof holds === 'string' && holds.length > 0) || slot.spanner?.hand === hand ||
+      (Array.isArray(stones) && stones.some((stone) => stone?.is === 'held' && stone.hand === hand));
+  };
+  return occupied('main') && occupied('other');
+}
+
+function lineFor(state: unknown, hints: Hints, at: string, done: readonly string[], secondsSinceAct: number, tools?: Readonly<Record<string, string>>, lies?: Readonly<Record<string, string>>): string | null {
   if (!(secondsSinceAct >= hints.afterSeconds)) return null;
   for (const row of hints.rows) {
     if (done.includes(row.act)) continue;
@@ -103,7 +122,7 @@ export function hintLine(hints: Hints, at: string, done: readonly string[], seco
         if (missing) return null;
       }
       const full = row.whenHandsFull;
-      return full && full.tools.every((tool) => tools?.[tool] === 'hand') ? full.words : row.words;
+      return full && (full.tools.every((tool) => tools?.[tool] === 'hand') || bothOccupied(state)) ? full.words : row.words;
     }
   }
   return null;
@@ -178,7 +197,7 @@ export class HintWatch {
       this.mark = mark;
       this.sinceTick = tick;
     }
-    return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz, table.tools, table.lies);
+    return lineFor(state, this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz, table.tools, table.lies);
   }
 
   /**
