@@ -737,3 +737,63 @@ describe('the four supporting fingers under the journal', () => {
     expect(() => buildOf(tuned(new Walk(), Number.NaN))).toThrow(/journal/);
   });
 });
+
+describe('the page belongs to this hold alone', () => {
+  for (const hand of HAND_NAMES) it(`samples the same book forwards and backwards on ${hand}, even after a prior reading`, () => {
+    const w = new Walk({ hands: [room, ...systems] });
+    const feet: Vec3 = [-5.0763128873546925, -0.8450000000000001, -36.98698409769537];
+    const edge: Vec3 = [-5.672113101957652, -0.8093788179992703, -36.77244751603067];
+    w.state.walker.rig = { p: [...feet], yawDeg: 0 };
+    w.state.walker.feet = [...feet];
+    w.table.at = 'sideroom.cell';
+    w.table.tools[buildOf(w.world).lightThing] = 'rides';
+    const step = (closed: boolean) => {
+      const input = handInputs(w.world, w.state, { [hand]: { at: edge, closed } });
+      input.head.p[1] = 0.6;
+      w.state = stepState(w.world, w.state, input).state;
+    };
+    const seam = walkSeam(w.world, [roomDrawing, drawing], { roundSides: 24, handsSlots: [HANDS] });
+    const sample = (tick: number) => {
+      const list = seam.picture({ ...w.state, tick }).things.filter((v): v is BuiltModel => v.is === 'model' && v.part === 'sideroom.journal-on-the-raised-slab');
+      expect(list).toHaveLength(1);
+      return list[0];
+    };
+    step(false);
+    const idle = sample(w.state.tick);
+    expect(idle).not.toHaveProperty('folio');
+    const { readSeconds, turnSeconds } = buildOf(w.world).journal;
+    for (let hold = 0; hold < 2; hold++) {
+      step(true);
+      const first = w.state.tick, grip = w.hands.journal!;
+      expect(grip.startTick).toBe(first);
+      expect(grip.hand).toBe(hand);
+      const at = (share: number) => first + Math.round((readSeconds + turnSeconds * share) / w.world.tickSeconds);
+      const start = sample(first), end = sample(at(2));
+      expect(start.folio?.turn01).toBe(0);
+      expect(end.folio?.turn01).toBe(1);
+      expect(sample(at(100))).toEqual(end);
+      expect(sample(at(0.5)).folio?.turn01).toBeCloseTo(0.5, 1);
+      expect(sample(at(0.25)).folio?.turn01).toBeLessThan(0.25);
+      expect(sample(first)).toEqual(start);
+      expect(start.pose).toEqual(end.pose);
+      expect(start.standIn).toBe(idle.standIn);
+      expect(start.file).toBe(idle.file);
+      step(true);
+      expect(w.hands.journal).toEqual(grip);
+      step(false);
+      expect(w.hands.journal).toBeUndefined();
+      expect(sample(w.state.tick)).toEqual(idle);
+      step(false);
+    }
+  });
+
+  it('rejects bad timing, bends or ink before a hand can take the book', () => {
+    const w = new Walk();
+    for (const bad of [{ readSeconds: -1 }, { turnSeconds: 0 }, { turnSeconds: NaN }, { bowRad: 1 }, { inkColour: [0, 0] },
+      { inkColour: [1, 0, -1] }, { doorScale: 1 }, { leafGapM: 0 }, { inkLiftM: 1 }]) {
+      const config = structuredClone(w.world.sources.config);
+      Object.assign((config.hands as unknown as { build: ReturnType<typeof buildOf> }).build.journal, bad);
+      expect(() => buildOf({ sources: { ...w.world.sources, config } })).toThrow(/journal/);
+    }
+  });
+});

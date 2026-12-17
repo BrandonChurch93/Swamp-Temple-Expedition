@@ -1,7 +1,7 @@
 // The side room (area 7a): every thing world/layout.json names for it, at its size and place. A thing that the
 // bake's table holds a made file for, handed in by this folder's parts.json, is drawn as that file (./made.ts);
 // every other thing is a grey stand-in.
-import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
+import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
 import type { HandsSlot } from '../../hands/shapes.ts';
 import { quatTimes, turnedBy } from '../../walk/geometry.ts';
 import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';
@@ -22,7 +22,7 @@ export const drawing: FolderDrawing<GoneSlot | undefined> = {
 };
 
 /** Repose the original part. The model was authored in world coordinates; the grey box is local. */
-export function journalInHand(book: DrawThing, slot: HandsSlot): DrawThing {
+export function journalInHand(book: DrawThing, slot: HandsSlot, folio?: BuiltModel['folio']): DrawThing {
   const grip = slot.journal;
   if (!grip || (book.is !== 'model' && book.is !== 'standin')) return book;
   const palm = slot.hands[grip.hand].pose;
@@ -31,5 +31,7 @@ export function journalInHand(book: DrawThing, slot: HandsSlot): DrawThing {
   const q = book.is === 'model' ? quatTimes(spread, grip.unlay) : spread;
   const [x, y, z] = turnedBy(grip.offset, delta);
   const [a, b, c] = book.is === 'model' ? turnedBy(grip.centre, q) : [0, 0, 0];
-  return { ...book, pose: { p: [palm.p[0] + x - a, palm.p[1] + y - b, palm.p[2] + z - c], q } };
+  const p: typeof palm.p = [palm.p[0] + x - a, palm.p[1] + y - b, palm.p[2] + z - c];
+  if (!folio || book.is !== 'model') return { ...book, pose: { p, q } };
+  return { ...book, pose: { p, q }, folio };
 }

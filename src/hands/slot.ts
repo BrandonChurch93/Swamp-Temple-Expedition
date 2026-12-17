@@ -3,6 +3,7 @@
 // and what it holds, where each thing is, the swing of the blade, the light held up, and every pick-up message
 // with its place, its words and whether it shows.
 import type { Pose, Quat, Vec3, World, WalkerPart } from '../walk/contract.ts';
+import type { BuiltModel } from '../core/draw.ts';
 import { floorAt } from '../walk/state.ts';
 import { facing, ownMoveM } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
@@ -59,7 +60,16 @@ export interface HandsSlot {
   /** One of the camp's old tools, not a required thing of the table. */
   spanner?: Spanner;
   /** The page and palm in their first world frame. Later poses apply only the change from that first grip. */
-  journal?: { hand: HandName; centre: Vec3; offset: Vec3; back: Quat; tilt: Quat; unlay: Quat; support: Vec3 };
+  journal?: { hand: HandName; startTick: number; centre: Vec3; offset: Vec3; back: Quat; tilt: Quat; unlay: Quat; support: Vec3 };
+}
+
+/** Pure sampling: even drawing out of order never advances a grip or changes its pickup tick. */
+export function folioAt(grip: NonNullable<HandsSlot['journal']>, tick: number, world: World): NonNullable<BuiltModel['folio']> {
+  const { readSeconds, turnSeconds, yawDeg, bowRad, inkColour, leafGapM, inkLiftM, doorScale } = buildOf(world).journal;
+  const elapsed = (tick - grip.startTick) * world.tickSeconds;
+  const u = Math.max(0, Math.min(1, (elapsed - readSeconds) / turnSeconds));
+  const turn01 = u * u * (3 - 2 * u);
+  return { centre: [...grip.centre], yawDeg, turn01, bowRad, inkColour: [...inkColour], leafGapM, inkLiftM, doorScale };
 }
 
 /** Standing, held-up and tracked hands all keep the same ownership. The journal already

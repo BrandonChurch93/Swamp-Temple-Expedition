@@ -13,6 +13,7 @@ import { faultsOf, type DrawList, type FolderDrawing, type Standing } from '../c
 import type { WorldPicture } from '../core/standins.ts';
 import type { Pose, World } from '../walk/contract.ts';
 import type { HandsSlot } from '../hands/shapes.ts';
+import { folioAt } from '../hands/slot.ts';
 import { journalInHand } from '../scenes/sideroom/draw.ts';
 
 /** What the page's start hands over. `S` is the one state and `I` the inputs of one tick, as src/walk/ has them. */
@@ -222,7 +223,11 @@ export function drawEach(drawings: readonly FolderDrawing[], slots: Record<strin
     const book = room?.list.find((t) => t.is !== 'words' && t.part === 'sideroom.journal-on-the-raised-slab');
     if (room && hands && book) {
       room.list = room.list.filter((t) => t !== book);
-      hands.list = [...hands.list, journalInHand(book, slot)];
+      hands.list = [...hands.list, journalInHand(book, slot, folioAt(slot.journal, tick, world))];
+      if (units) {
+        const faults = faultsOf(hands.list, units);
+        if (faults.length) throw new DrawingRefused(`The held journal at tick ${tick}: ${faults.join('; ')}`, hands.slot, tick, partsAtFault(hands.list, faults));
+      }
     }
   }
   return out;

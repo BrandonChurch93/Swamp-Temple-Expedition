@@ -271,3 +271,19 @@ describe('a source of particles in the drawing contract', () => {
     }
   });
 });
+
+it('accepts a finite leaf on the whole journal only, including both ends of travel', () => {
+  const book: import('./draw.ts').BuiltModel = {
+    is: 'model', part: 'sideroom.journal-on-the-raised-slab', unit: 'sideroom', standIn: false,
+    file: 'public/models/sideroom/journal-on-the-raised-slab.glb', pose: { p: [0, 0, 0], q: NO_TURN },
+  };
+  const folio: NonNullable<typeof book.folio> = { centre: [-5.91, -0.82, -36.93], yawDeg: 82, turn01: 0, bowRad: 0.32,
+    inkColour: [0.05, 0.03, 0.01], leafGapM: 0.0016, inkLiftM: 0.0004, doorScale: 0.04 };
+  for (const turn01 of [0, 0.5, 1]) expect(faultsOf([{ ...book, folio: { ...folio, turn01 } }], units)).toEqual([]);
+  for (const wrong of [{ part: 'sideroom.other' }, { node: 'paper' }, { piece: 'again' }, { bones: {} }, { folio: null },
+    ...[{ centre: [0, 0] }, { centre: [NaN, 0, 0] }, { yawDeg: Infinity }, { turn01: -0.1 }, { turn01: 1.1 }, { turn01: NaN },
+      { bowRad: 0 }, { bowRad: 1 }, { inkColour: [1, 2, 3] }, { inkColour: null }, { leafGapM: 0.0003 }, { inkLiftM: NaN },
+      { doorScale: 1 }].map((change) => ({ folio: { ...folio, ...change } }))]) {
+    expect(faultsOf([{ ...book, folio, ...wrong } as never], units).join(' ')).toMatch(/folio/);
+  }
+});

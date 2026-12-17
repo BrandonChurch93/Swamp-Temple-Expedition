@@ -163,7 +163,7 @@ function journalAt(before: HandsSlot, slot: HandsSlot, tick: TickContext): Hands
   // A low grip raises the drawn palm and book together just enough to clear the slab.
   const foot = turnedBy([0, -book.belowM, book.depthM / 2], tilt);
   const lift = Math.max(0, y - page.size[1] / 2 - (p[1] + offset[1] + foot[1]));
-  return { hand, centre: [x, y, z], offset: [offset[0], offset[1] + lift, offset[2]], back: [-q[0], -q[1], -q[2], q[3]],
+  return { hand, startTick: tick.tick, centre: [x, y, z], offset: [offset[0], offset[1] + lift, offset[2]], back: [-q[0], -q[1], -q[2], q[3]],
     tilt, unlay: quatOfYaw(-book.yawDeg), support: [0, lift, 0] };
 }
 

@@ -29,7 +29,12 @@ export interface HandsBuild {
   stowReachM: number;
   /** The loose stones (./stones.ts): how far across one is, how fast it gains speed in its fall, the longest it flies, the ticks the hand's own speed is measured over, and where each lies when the world is made. */
   stones: StonesBuild;
-  journal: { widthM: number; depthM: number; belowM: number; yawDeg: number; tiltDeg: number; marginM: number; supportM: number; supportTurnDeg: number; overhangM: number };
+  journal: {
+    widthM: number; depthM: number; belowM: number; yawDeg: number; tiltDeg: number; marginM: number;
+    supportM: number; supportTurnDeg: number; overhangM: number;
+    readSeconds: number; turnSeconds: number; bowRad: number; inkColour: Vec3;
+    leafGapM: number; inkLiftM: number; doorScale: number;
+  };
   oldToolSizeM: Vec3;
   handSizeM: Vec3;
   macheteBladeM: Vec3;
@@ -100,7 +105,10 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
   const journal = from.journal as Partial<HandsBuild['journal']> | undefined;
   if (!journal || !number(journal.yawDeg) || !number(journal.tiltDeg) || !number(journal.supportTurnDeg) ||
-    ![journal.widthM, journal.depthM, journal.belowM, journal.marginM, journal.supportM, journal.overhangM].every((v) => number(v) && v! > 0)) wrong.push('journal');
+    !Array.isArray(journal.inkColour) || journal.inkColour.length !== 3 || !journal.inkColour.every((v) => number(v) && v >= 0 && v <= 1) ||
+    ![journal.widthM, journal.depthM, journal.belowM, journal.marginM, journal.supportM, journal.overhangM,
+      journal.readSeconds, journal.turnSeconds, journal.bowRad, journal.leafGapM, journal.inkLiftM, journal.doorScale].every((v) => number(v) && v! > 0) ||
+    journal.bowRad! >= 1 || journal.inkLiftM! >= journal.leafGapM! || journal.doorScale! * 1327 >= 54) wrong.push('journal');
   for (const key of NUMBERS) if (!(number(from[key]) && (from[key] as number) > 0)) wrong.push(key);
   for (const key of SIZES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every((v) => number(v) && (v as number) > 0))) wrong.push(key);
   for (const key of PLACES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every(number))) wrong.push(key);
