@@ -106,3 +106,48 @@ describe('the walk\'s start under the cover', () => {
     expect(asked).toBe(3);
   });
 });
+
+import { keepLoadingFrame } from '../../src/capture/loading.ts';
+
+describe('the flat display while the start is covered', () => {
+  const frame = { mode: 'live', drawsWorld: true, covered: true, pending: true, buffersNew: false, tick: 0 };
+
+  it('keeps only the pending live world at tick zero, never a new or restored buffer', () => {
+    expect(keepLoadingFrame(frame)).toBe(true);
+    for (const change of [{ mode: 'autopilot' }, { mode: 'probe' }, { mode: 'capture' }, { drawsWorld: false },
+      { buffersNew: true }, { tick: 1 }, { pending: false }, { covered: false }]) {
+      expect(keepLoadingFrame({ ...frame, ...change })).toBe(false);
+    }
+  });
+
+  it('loads successive units without another draw, then draws under cover and on the first uncovered frame', async () => {
+    const { ModelsDrawer, MODEL_ENDING, PUBLIC_DIR } = await import('../../src/core/models.ts');
+    const requests: string[] = [];
+    const drawer = new ModelsDrawer('http://site.test/', async (address) => {
+      requests.push(address);
+      return new TextEncoder().encode('{"asset":{"version":"2.0"},"scenes":[{"nodes":[]}],"scene":0}').buffer;
+    }, null, null, () => null);
+    const list = ['near', 'far'].map((unit, i) => ({
+      is: 'model' as const, unit, part: unit, standIn: false as const, file: `${PUBLIC_DIR}/models/${unit}/a${MODEL_ENDING}`,
+      pose: { p: [0, 0, -1 - i] as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number] },
+    }));
+    drawer.show(list, undefined, [0, 0, 0]);
+    expect(requests).toHaveLength(1);
+    let covered = true;
+    const hold = new StartHold(() => covered);
+    const ready = drawer.settled();
+    for (let i = 0; i < 3; i++) {
+      expect(hold.frame()).toBe(true);
+      expect(keepLoadingFrame({ ...frame, covered: hold.held })).toBe(true);
+    }
+    await ready;
+    expect(requests).toHaveLength(2);
+    expect(drawer.fileCounts()).toEqual({ files: 2, loading: 0, failed: 0 });
+    expect(hold.frame()).toBe(true);
+    expect(keepLoadingFrame({ ...frame, covered: hold.held, pending: false })).toBe(false);
+    covered = false;
+    expect(hold.frame()).toBe(true);
+    expect(keepLoadingFrame({ ...frame, covered: hold.held })).toBe(false);
+    expect(hold.frame()).toBe(false);
+  });
+});

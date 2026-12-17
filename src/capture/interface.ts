@@ -33,7 +33,7 @@ import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
-import { StartHold, type FileCounts } from './loading.ts';
+import { StartHold, keepLoadingFrame, type FileCounts } from './loading.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -1737,6 +1737,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let pictureLost = false;
   let backsSeen = renderer!.givenBacks;
   const startHold = new StartHold(o.covered);
+  let startPending = true;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
@@ -1763,8 +1764,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     shownTimer.passed(elapsed);
     // The walk holds its start while the page covers the scene (the loading line stands; ./loading.ts, StartHold):
     // nothing happens to a walker who sees nothing. No tick runs and the device hears no mouse, as under a pause
-    // (./pause.ts); the frames are drawn as before, at the tick the walk stands at, so that the line can go by a
-    // frame drawn through. Let go, the device hears again unless a pause holds the clock meanwhile.
+    // (./pause.ts). Let go, the device hears again unless a pause holds the clock meanwhile.
     const waits = startHold.frame();
     if (waits && desktop) desktop.held = startHold.held || !clock.followsRealTime;
     // The page's own frame follows in its one line, as it stood. While the walk waits the time handed to it is
@@ -1772,6 +1772,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (waits) elapsed = 0;
     const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
+      // The models and sheets settle without another draw. Use the cover just polled, not waits alone:
+      // the first uncovered frame still waits. Once settled, draw even under cover for firstFrameAfter.
+      if (waits && keepLoadingFrame({ mode, drawsWorld, covered: startHold.held, pending: startPending, buffersNew, tick: tickNow() })) return;
       try {
         drawAt(secondsNow(), { kind: mode }, visitorMode);
       } catch (e) {
@@ -1789,5 +1792,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     }
   });
   // Ready once the built models that stand at the start are loaded, and the take that was handed in, where one was.
-  showcase.ready = modelsSettled().then(() => (takeAsked === null ? undefined : playHanded(takeAsked))).then(() => showcase.info());
+  const initialModels = modelsSettled();
+  if (mode === 'live' && drawsWorld) {
+    // Observe both outcomes without replacing the promise that passes failures on to the page.
+    const settled = () => { startPending = false; };
+    void initialModels.then(settled, settled);
+  }
+  showcase.ready = initialModels.then(() => (takeAsked === null ? undefined : playHanded(takeAsked))).then(() => showcase.info());
 }

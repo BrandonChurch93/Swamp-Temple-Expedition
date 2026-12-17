@@ -17,8 +17,8 @@ export const LOADING_ID = 'loading';
  * page of f4be589b9: whole rows of the canvas pale behind the line in its first frames). So the canvas's box in
  * index.html carries this class from the first paint, and the style there lays the page's ground over the whole box
  * for it; the page's start takes the class away in the same breath as it hides the line (../main.ts, `loaded`),
- * so the two stand and go together. The canvas under the cover is as it was: it is drawn, read and asked as
- * before, and the cover takes no click. The page's own words (the list of the keys, a tell, a fault's notice)
+ * so the two stand and go together. The cover takes no click and never blocks a requested draw or read.
+ * The page's own words (the list of the keys, a tell, a fault's notice)
  * lie over the box and are not covered.
  */
 export const STAGE_ID = 'stage';
@@ -108,6 +108,11 @@ export class StartHold {
     if (was) this.holds = this.covered?.() === true;
     return was;
   }
+}
+
+/** Only for the flat display loop, after its initial draw. A new buffer always needs its own first picture. */
+export function keepLoadingFrame(frame: { mode: string; drawsWorld: boolean; covered: boolean; pending: boolean; buffersNew: boolean; tick: number }): boolean {
+  return frame.mode === 'live' && frame.drawsWorld && frame.covered && frame.pending && !frame.buffersNew && frame.tick === 0;
 }
 
 /** The part of the page's drawing side (its WebGL2 context) that a mark reads; `isSync` where it has it, as every browser's context has. */
