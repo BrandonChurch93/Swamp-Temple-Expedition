@@ -137,6 +137,7 @@ src/walk/stop.test.ts
 src/walk/takes.test.ts
 src/walk/timing.test.ts
 src/walk/unread.test.ts
+src/walk/vault.test.ts
 src/walk/wading.test.ts
 src/walk/waiting.test.ts
 src/walk/wet.test.ts
