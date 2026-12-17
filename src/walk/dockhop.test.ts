@@ -20,14 +20,30 @@ const platform = shapeOf(thingOf(sources, UNIT, 'platform'));
 const water = world.ground.waters[0].shape;
 const obstacles = areaOf(sources, UNIT).solids.filter(s => s.kind === 'pillar' || s.name === thingOf(sources, UNIT, 'boat').name).map(shapeOf);
 
+// Launch at 12 plus 19 ticks in flight puts the second foot on the water at 31, not below it.
+function expectLastContact(pair: LandingSlot['frogs']) {
+  expect(pair?.age).toBe(31);
+  expect(pair!.feet).toHaveLength(2);
+  expect(pair!.feet[0]).toBeNull();
+  const last = pair!.feet[1]!;
+  expect(last).toHaveLength(3);
+  expect(last[0]).toBeCloseTo(2.2, 12);
+  expect(last[1]).toBe(-1.2);
+  expect(last[1]).toBe(topOf(water));
+  expect(last[2]).toBeCloseTo(63.6, 12);
+}
+
 describe('the frogs at the landing', () => {
   it('waits for the second launch, clears the lip, touches the surface once per frog and ends', () => {
     // Pins for the present layout and walk: 19 ticks in flight, 12 between launches.
-    const track = Array.from({ length: 32 }, (_, age) => frogsAt(sources, age));
+    const track = Array.from({ length: 34 }, (_, age) => frogsAt(sources, age));
     const bytes = JSON.stringify(track);
     expect(JSON.stringify(track.map((_, i) => frogsAt(sources, i)))).toBe(bytes);
-    expect(track[31]).toBeUndefined();
-    for (let age = 0; age <= 30; age++) {
+    for (const age of [-12, -1]) expect(frogsAt(sources, age)).toBeUndefined();
+    expectLastContact(track[31]);
+    expect(track[32]).toBeUndefined();
+    expect(track[33]).toBeUndefined();
+    for (let age = 0; age <= 31; age++) {
       const hop = track[age]!;
       expect(hop.age).toBe(age);
       for (const i of [0, 1]) {
@@ -79,12 +95,20 @@ describe('the frogs at the landing', () => {
       }
       state = next.state;
       other = ref.state;
-      if (start === undefined || n - start > 30) expect(state).toStrictEqual(other);
+      const { frogs, ...plainSlot } = slot(state);
+      expect({ ...state, slots: { ...state.slots, [UNIT]: plainSlot } }).toStrictEqual(other);
+      if (start === undefined || n - start > 31) expect(state).toStrictEqual(other);
       else {
+        expect(frogs?.age).toBe(n - start);
+        if (n - start === 19) expect(frogs!.feet[0]![1]).toBe(topOf(water));
+        if (n - start === 31) expectLastContact(frogs);
         expect(slot(state)).toStrictEqual({ ...slot(other), frogs: frogsAt(sources, n - start) });
         expect(system.moving!(slot(state), state.tick, world)).toStrictEqual(system.moving!(slot(other), other.tick, control));
       }
-      if (start !== undefined && n - start === 32) return;
+      if (start !== undefined && (n - start === 32 || n - start === 33)) {
+        expect(slot(state)).not.toHaveProperty('frogs');
+        if (n - start === 33) return;
+      }
     }
     throw new Error('never completed the step off and both jumps');
   });
