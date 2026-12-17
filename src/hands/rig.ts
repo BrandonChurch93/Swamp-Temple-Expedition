@@ -500,6 +500,88 @@ export function bonesAt(world: World, slot: HandsSlot, hand: HandName, pose: Pos
   return bones;
 }
 
+/** Change one component of a straight arm and scale the other two together.
+ * Never stretch the arm or invent a sideways direction for an axial aim. */
+function reaim(d: Vec3, axis: 1 | 2, wanted: number, span: number, weight: number): Vec3 {
+  const across = Math.hypot(d[0], d[axis === 1 ? 2 : 1]);
+  if (across < 1e-9 || weight <= 0 || !Number.isFinite(wanted)) return d;
+  const target = Math.max(-span, Math.min(span, wanted));
+  const value = d[axis] + weight * (target - d[axis]);
+  if (value === d[axis]) return d;
+  const scale = Math.sqrt(Math.max(0, span * span - value * value)) / across;
+  return [d[0] * scale, axis === 1 ? value : d[1] * scale, axis === 2 ? value : d[2] * scale];
+}
+
+/** Only the extended journal arm braces against stone. Pitch about the supporting
+ * edge, then supply a private aim to the usual arm solver, retaining its bend. */
+function braceJournal(world: World, slot: HandsSlot, hand: HandName, raw: Pose): { pose: Pose; armTo?: Vec3 } {
+  const palm = slot.hands[hand].pose.p, feet = slot.body.feet;
+  const radius = world.sources.config.walk.bodyWidthM / 2;
+  const reach = Math.hypot(palm[0] - feet[0], palm[2] - feet[2]);
+  if (reach <= radius) return { pose: raw };
+  const solids = world.sources.layout.areas.find((area) => area.unit === 'sideroom')?.solids;
+  const slab = solids?.find((s) => s.name === 'Raised slab');
+  if (!solids || !slab?.size || slab.turn_y_deg) return { pose: raw };
+  const { journal, handSizeM } = buildOf(world);
+  const pad = journal.armRadiusM, span = SKINS[sideOfHand(hand)].arm.lengthM;
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
+  const ease = clamp((reach - radius) / radius);
+  const sep = (centre: number, size: number, a: number, b = a) =>
+    Math.max(0, centre - size / 2 - Math.max(a, b), Math.min(a, b) - centre - size / 2);
+  const [sx, sy, sz] = slab.centre, [width, height, depth] = slab.size;
+  const top = sy + height / 2;
+  const gap = (p: Vec3, end = p) => Math.max(sep(sx, width, p[0], end[0]), sep(sz, depth, p[2], end[2]));
+  // Fade out beyond the arm's reach rather than projecting remote poses into the room.
+  const near = (distance: number) => clamp((span + pad - distance) / pad);
+  const slabWeight = ease * near(Math.max(gap(raw.p), sep(sy, height, raw.p[1])));
+  const deficit = top + pad - raw.p[1] - gap(raw.p);
+  const pitch = slabWeight * clamp(deficit / (pad + journal.supportM));
+  let pose = raw;
+  if (pitch > 0) {
+    const pivot: Vec3 = [0, -journal.supportM, -handSizeM[2] / 2 - journal.overhangM];
+    const half = pitch * journal.wristPitchDeg * Math.PI / 360;
+    const q = quatTimes(raw.q, [Math.sin(half), 0, 0, Math.cos(half)]);
+    const press = journal.pressM * clamp(2 * pitch);
+    const edge = plus(raw.p, turnedBy(less(pivot, [0, press, 0]), raw.q));
+    pose = { p: less(edge, turnedBy(pivot, q)), q };
+  }
+
+  const p = pose.p, direction = toUnit(less(elbowOf(world, slot, hand), p));
+  if (!direction) return { pose };
+  const straight: Vec3 = [direction[0] * span, direction[1] * span, direction[2] * span];
+  let d = straight;
+  const end = plus(p, d);
+  const above = top + pad - Math.max(0, gap(p, end) - pad);
+  if (end[1] < above) d = reaim(d, 1, above - p[1], span, slabWeight);
+
+  // Changing Z can enlarge the X projection. Test the entire sweep up to zero Z.
+  const xy = Math.hypot(d[0], d[1]);
+  const sweptX = xy > 1e-9 ? p[0] + span * d[0] / xy : p[0];
+  let low = -Infinity, high = Infinity, nearest = Infinity;
+  for (const wall of solids) {
+    if (!wall.size || wall.turn_y_deg) continue;
+    const north = wall.name === 'Jamb, left of the camera' || wall.name === 'Side passage wall, north';
+    if (!north && wall.name !== 'Jamb, right of the camera' && wall.name !== 'Side passage wall, south') continue;
+    const [x, y, z] = wall.centre, [w, h, l] = wall.size;
+    const give = Math.max(0, sep(x, w, p[0], sweptX) - pad);
+    nearest = Math.min(nearest, Math.max(sep(x, w, p[0]), sep(y, h, p[1]), sep(z, l, p[2])));
+    if (north) high = Math.min(high, z - l / 2 - pad + give);
+    else low = Math.max(low, z + l / 2 + pad - give);
+  }
+  const z = p[2] + d[2];
+  if (low <= high && (z < low || z > high)) {
+    d = reaim(d, 2, Math.max(low, Math.min(high, z)) - p[2], span, ease * near(nearest));
+  }
+  return d === straight ? { pose } : { pose, armTo: plus(p, d) };
+}
+
+function presentedHand(world: World, slot: HandsSlot, hand: HandName) {
+  const raw = skinPose(world, slot, hand);
+  const { pose, armTo } = slot.journal?.hand === hand ? braceJournal(world, slot, hand, raw) : { pose: raw };
+  const view = armTo ? { ...slot, hands: { ...slot.hands, [hand]: { ...slot.hands[hand], armTo } } } : slot;
+  return { pose, bones: bonesAt(world, view, hand, pose) };
+}
+
 /**
  * Where the far end of a hand's arm stands at this tick, in the world: the points of the skin round the end and
  * its middle last, as the file's maker wrote them (./skin.json, `arm`), carried by the bones of the arm as this
@@ -508,8 +590,7 @@ export function bonesAt(world: World, slot: HandsSlot, hand: HandName, pose: Pos
  */
 export function armEnd(world: World, slot: HandsSlot, hand: HandName): Vec3[] {
   const arm = SKINS[sideOfHand(hand)].arm;
-  const pose = skinPose(world, slot, hand);
-  const bones = bonesAt(world, slot, hand, pose);
+  const { pose, bones } = presentedHand(world, slot, hand);
   const chain = arm.upper !== undefined && arm.elbow !== undefined ? [...arm.bones, arm.upper] : arm.bones;
   // The turn of the arm's far part from where it lies at rest, read back from the bones themselves.
   const turn = quatTimes(chained(chain, (name) => bones[name].q), back(chained(chain, (name) => arm.rest[name] as unknown as Quat)));
@@ -524,6 +605,5 @@ export function armEnd(world: World, slot: HandsSlot, hand: HandName): Vec3[] {
 
 /** A hand as a thing to draw: its skin's file at the wrist's pose, every bone set from the state. */
 export function handModel(world: World, slot: HandsSlot, hand: HandName, part: string): BuiltModel {
-  const pose = skinPose(world, slot, hand);
-  return { is: 'model', part, unit: HANDS, standIn: false, file: handFile(world, hand), files: handFiles(world, hand), pose, bones: bonesAt(world, slot, hand, pose) };
+  return { is: 'model', part, unit: HANDS, standIn: false, file: handFile(world, hand), files: handFiles(world, hand), ...presentedHand(world, slot, hand) };
 }

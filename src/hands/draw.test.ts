@@ -943,3 +943,88 @@ describe('the extended journal through the side passage', () => {
     expect(tuckJournal(w.world, slot, 1)).toBe(slot);
   });
 });
+
+import { armEnd, handModel } from './rig.ts';
+import journalSkin from './skin.json';
+
+describe('bracing the journal arm', () => {
+  // Read the far cap back through the displayed joints, including the elbow.
+  function drawnCap(model: BuiltModel, hand: HandName): Vec3 {
+    const arm = journalSkin.hands[sideOfHand(hand)].arm;
+    const rest: Record<string, number[]> = arm.rest;
+    const rotation = (chain: string[]) => {
+      const product = (at: (name: string) => Pose['q']) =>
+        chain.reduce<Pose['q']>((q, name) => quatTimes(q, at(name)), [0, 0, 0, 1]);
+      const [x, y, z, w] = product((name) => rest[name] as Pose['q']);
+      return quatTimes(product((name) => model.bones![name].q), [-x, -y, -z, w]);
+    };
+    const fore = turnedBy(arm.elbow as Vec3, rotation(arm.bones));
+    const last = arm.end[arm.end.length - 1];
+    const upper = turnedBy(last.map((v, i) => v - arm.elbow[i]) as Vec3, rotation([...arm.bones, arm.upper]));
+    const delta = turnedBy(fore.map((v, i) => v + upper[i]) as Vec3, model.pose.q);
+    return model.pose.p.map((v, i) => v + delta[i]) as Vec3;
+  }
+
+  for (const hand of HAND_NAMES) it(`supports the ${hand} wrist over the slab and keeps the arm inside the passage`, () => {
+    const w = new Walk({ hands: [room, ...systems] });
+    const feet: Vec3 = [-5.0763128873546925, -0.845, -36.98698409769537];
+    const read: Pose = {
+      p: [-5.672113101957652, -0.8093788179992703, -36.77244751603067],
+      q: [-0.14768939841159862, 0.688471023996671, 0.14633903367017168, 0.6948239906179663],
+    };
+    const exit: Pose = {
+      p: [-4.428764449499665, 0.15, -36.75986954371101],
+      q: [0, 0.8988945314416485, 0, -0.438165061756753],
+    };
+    w.state.walker.rig = { p: [...feet], yawDeg: 0 };
+    w.state.walker.feet = [...feet];
+    w.table.at = 'sideroom.cell';
+    w.table.tools[buildOf(w.world).lightThing] = 'rides';
+    const input = handInputs(w.world, w.state, { [hand]: { at: read.p, closed: true } });
+    input.head.p = [0, 0.6, 0];
+    input.head.q = [...read.q];
+    input.hands[hand].q = [...read.q];
+    w.state = stepState(w.world, w.state, input).state;
+    expect(w.hands.journal?.hand).toBe(hand);
+    const solids = sources.layout.areas.find((a) => a.unit === 'sideroom')!.solids;
+    const slab = solids.find((s) => s.name === 'Raised slab')!;
+    const south = solids.find((s) => s.name === 'Side passage wall, south')!;
+    const top = slab.centre[1] + slab.size![1] / 2;
+    const limit = south.centre[2] + south.size![2] / 2;
+    const plain = (slot: typeof w.hands, h: HandName) => {
+      const model = handModel(w.world, slot, h, partOf(h));
+      expect(model.pose).toEqual(skinPose(w.world, slot, h));
+      expect(model.bones).toEqual(bonesAt(w.world, slot, h));
+    };
+    for (const palm of [read, exit]) {
+      const slot = structuredClone(w.hands);
+      const y = palm === read ? feet[1] + 0.6 : 0.45;
+      slot.body = bodyOf({ feet, head: { p: [feet[0], y, feet[2]], q: palm.q } });
+      slot.hands[hand].pose = structuredClone(palm);
+      const view = tuckJournal(w.world, slot, palm === read ? 0 : 1);
+      const before = structuredClone(view);
+      const raw = skinPose(w.world, view, hand);
+      const model = handModel(w.world, view, hand, partOf(hand));
+      const cap = drawnCap(model, hand), points = armEnd(w.world, view, hand);
+      cap.forEach((v, i) => expect(v).toBeCloseTo(points[points.length - 1][i], 10));
+      if (palm === read) {
+        expect(model.pose.p[1]).toBeGreaterThan(raw.p[1]);
+        expect(model.pose.p[1]).toBeGreaterThan(top);
+        expect(cap[1]).toBeGreaterThan(top);
+      } else {
+        expect(model.pose).toEqual(raw);
+        expect(cap[2]).toBeGreaterThan(limit);
+        expect(model.pose.p[2]).toBeGreaterThan(limit);
+      }
+      plain(view, hand === 'main' ? 'other' : 'main');
+      expect(view).toEqual(before);
+      const close = structuredClone(view);
+      close.body.feet = [palm.p[0], feet[1], view.hands[hand].pose.p[2]];
+      plain(close, hand);
+      const remote = structuredClone(view);
+      remote.body.feet[0] += 10;
+      remote.hands[hand].pose.p[0] += 10;
+      plain(remote, hand);
+    }
+  });
+});

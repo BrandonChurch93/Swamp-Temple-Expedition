@@ -2097,6 +2097,12 @@
         "doorScaleNote": "Starting scale of the gate drawing relative to the real door and socket, 1:25, fitting below the existing writing (005, rule 23).",
         "supportTurnDeg": 9,
         "supportTurnDegNote": "Starting turn in degrees about the parent X axis at the base of each of the four open fingers, to keep them just under the leather while supporting the journal (005, rule 23).",
+        "armRadiusM": 0.06,
+        "armRadiusMNote": "Starting padded radius in metres of the supporting arm where it passes the raised slab, jambs and passage walls (005, rule 23).",
+        "wristPitchDeg": 36,
+        "wristPitchDegNote": "Starting maximum pitch in degrees around the supporting edge of the journal to lift the wrist clear of the slab (005, rule 23).",
+        "pressM": 0.002,
+        "pressMNote": "Starting travel in metres into the underside of the journal at the supporting edge, reached at half the maximum pitch (005, rule 23).",
         "overhangM": 0.062,
         "overhangMNote": "Starting distance in metres from the middle of the palm to the lower edge along the page, leaving fingertips under the cover (005, rule 23)."
       },
