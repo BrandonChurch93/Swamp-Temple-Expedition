@@ -232,3 +232,45 @@ describe('the page\'s line of the next owed act', () => {
     expect(proveOutline(copy((rows) => rows, 0)).faults.join('\n')).toContain('at once the rule gives a sentence');
   });
 });
+
+it('delays the same disc gestures on screen and in a headset, after stowing and picking up in order', () => {
+  const prompts = [
+    ['crossing.shallows', 'stow machete', 'Stow the machete.'],
+    ['crossing.shallows', 'stow lantern', 'Stow the lantern.'],
+    ['crossing.shallows', 'take disc', 'Lift the disc with both hands.'],
+    ['causeway.open', 'stow machete', 'Stow the machete.'],
+    ['causeway.open', 'pick up disc', 'Pick up the stone disc.'],
+    ['gate.socket', 'stow machete', 'Stow the machete.'],
+    ['gate.socket', 'pick up disc', 'Pick up the stone disc.'],
+    ['gate.socket', 'fit disc', 'Release the disc in the socket.'],
+    ['gate.fitted', 'turn disc', 'Turn the disc with both hands.'],
+  ] as const;
+  const wait = HINTS.afterSeconds * tickHz;
+  for (const inHeadset of [false, true]) {
+    const watch = new HintWatch();
+    let { walker } = startWalk(table, seed);
+    let tick = 0;
+    let next = 0;
+    const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, inHeadset);
+    for (const input of outlineOf(table)) {
+      const [at, act, words] = prompts[next];
+      const checking = walker.at === at && nameOf(input) === act;
+      if (checking) {
+        expect(shown(0), act).toBeNull();
+        expect(shown(wait - 1), act).toBeNull();
+        expect(shown(wait), act).toBe(words);
+        tick += wait;
+      }
+      const result = step(table, walker, input);
+      expect(result.ok, nameOf(input)).toBe(true);
+      walker = result.walker;
+      tick += 1;
+      if (checking) {
+        expect(shown(0), act).toBeNull();
+        next += 1;
+        if (next === prompts.length) break;
+      }
+    }
+    expect(next).toBe(prompts.length);
+  }
+});
