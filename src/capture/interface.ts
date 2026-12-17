@@ -29,7 +29,7 @@ import { restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_KEY, PAUSE_LINE } from './pause.ts';
-import { listInPanel } from './key-list.ts';
+import { guideKeyList, listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -719,6 +719,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // Laid inside the panel: no line longer than the panel is wide (./key-list.ts).
       list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\n');
       list.hidden = mode !== 'live';
+      const guide = document.getElementById('keyGuide');
+      if (mode === 'live' && guide) guideKeyList(list, guide, canvas!, () => session !== null || o.covered?.() === true);
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
   }

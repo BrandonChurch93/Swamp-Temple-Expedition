@@ -4,6 +4,8 @@
 // the words of its own row. The panel's letters are all one width (index.html, `#keys`: a monospace face, as
 // wide as KEY_LIST_WIDTH of them), so a line of at most that many characters ends inside the panel.
 
+import { PAGE_KEYS_WORDS, WALK_KEYS_WORDS } from '../copy.ts';
+
 /** The most characters of one line of the list; index.html's `#keys` is as many letters wide. */
 export const KEY_LIST_WIDTH = 96;
 
@@ -39,4 +41,72 @@ export function listInPanel(rows: readonly string[], most: number = KEY_LIST_WID
     if (!empty) put();
   }
   return out;
+}
+
+/** Keep some of the last lines in view on the next page. A short final page
+ * stops at the foot, rather than hiding the last row under a guide. */
+function listScroll(key: string, at: number, height: number, full: number): number | null {
+  if (height <= 0 || full <= height) return null;
+  const end = full - height;
+  switch (key) {
+    case 'Home': return 0;
+    case 'End': return end;
+    case 'PageUp': return Math.max(0, at - height * 0.75);
+    case 'PageDown': return Math.min(end, at + height * 0.75);
+    default: return null;
+  }
+}
+
+/** The walk can keep focus. Do not take a key from another control or from
+ * the view over the walk. A held paging key may repeat. */
+export function pageKeyList(e: KeyboardEvent, list: HTMLElement, canvas: HTMLElement, blocked: () => boolean): void {
+  if (!['PageUp', 'PageDown', 'Home', 'End'].includes(e.key) || e.defaultPrevented ||
+      e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+  const doc = list.ownerDocument;
+  if (list.hidden || list.inert || blocked() || !doc.hasFocus()) return;
+  if (e.target !== list && e.target !== canvas && e.target !== doc.body && e.target !== doc.documentElement) return;
+  if ((e.target as HTMLElement).isContentEditable) return;
+  const next = listScroll(e.key, list.scrollTop, list.clientHeight, list.scrollHeight);
+  if (next === null) return;
+  e.preventDefault();
+  list.scrollTop = next;
+}
+
+/** Once for the desktop's lifetime, beside attachDesktop. Observe layout
+ * changes, not frames. The guide is a sibling: it cannot cover a line or
+ * change the device's list, and revealing it does not resize the scrollport. */
+export function guideKeyList(list: HTMLElement, guide: HTMLElement, canvas: HTMLElement, blocked: () => boolean): void {
+  const doc = list.ownerDocument;
+  list.setAttribute('role', 'region');
+  list.setAttribute('aria-label', WALK_KEYS_WORDS);
+  guide.textContent = PAGE_KEYS_WORDS;
+  const update = () => {
+    const overflow = !list.hidden && !list.inert && !blocked() && list.clientHeight > 0 && list.scrollHeight > list.clientHeight;
+    guide.hidden = !overflow;
+    list.tabIndex = overflow ? 0 : -1;
+    if (overflow) list.setAttribute('aria-describedby', guide.id);
+    else list.removeAttribute('aria-describedby');
+  };
+  const hint = doc.getElementById('hint'), stats = doc.getElementById('stats');
+  const sizes = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.target === list) continue;
+      const height = Math.ceil(entry.borderBoxSize[0].blockSize);
+      // A longer tell can wrap beyond the usual allowance. Its top is 24px; allow another 8px below.
+      // Change the observed list's size outside this delivery of size changes.
+      doc.defaultView?.requestAnimationFrame(() => {
+        if (entry.target === hint) list.style.setProperty('--tell-space', `${height + 32}px`);
+        if (entry.target === stats) doc.body.style.setProperty('--stats-space', `${height}px`);
+      });
+    }
+    update();
+  });
+  sizes.observe(list);
+  if (hint) sizes.observe(hint, { box: 'border-box' });
+  if (stats) sizes.observe(stats, { box: 'border-box' });
+  const changes = new MutationObserver(update);
+  changes.observe(list, { attributeFilter: ['hidden', 'inert'] });
+  if (canvas.parentElement) changes.observe(canvas.parentElement, { attributeFilter: ['class'] });
+  doc.defaultView?.addEventListener('keydown', (e) => pageKeyList(e, list, canvas, blocked));
+  update();
 }

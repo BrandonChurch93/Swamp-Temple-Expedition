@@ -35,6 +35,10 @@ export const DRAWING_FIRST_VIEW_WORDS = 'Drawing the first view.';
 /** What the script adds to the loading line where no first view stands (an address of the review menu, mode=live): there the walk starts by itself. */
 export const STARTS_BY_ITSELF_WORDS = 'The walk starts by itself when it is ready.';
 
+/** The list during a walk, and its guide when it needs more than one page. */
+export const WALK_KEYS_WORDS = 'Walking controls';
+export const PAGE_KEYS_WORDS = 'H hides. Page Up/Down scroll. Home/End jump.';
+
 /** The one main button of the first view (kit/02-SUBJECT.md, The page; the planner's call, Dec 1, 2026). */
 export const BEGIN_WORDS = 'Begin the expedition';
 

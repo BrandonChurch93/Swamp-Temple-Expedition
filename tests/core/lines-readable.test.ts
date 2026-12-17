@@ -225,3 +225,82 @@ describe('what the page tells of the desktop\'s keys is the list as its panel la
     expect(at).toBe(told.length);
   });
 });
+
+import { pageKeyList } from '../../src/capture/key-list.ts';
+import { PAGE_KEYS_WORDS } from '../../src/copy.ts';
+
+describe('the desktop list in a short window', () => {
+  it('reserves the tell, the foot for the guide and a narrow offered panel, without cutting the wide list', () => {
+    const list = ruleOf('keys'), guide = ruleOf('keyGuide'), panel = ruleOf('startPanel');
+    expect(list['max-height']).toBe('calc(100% - max(var(--keys-head), var(--tell-space, 0px)) - var(--keys-foot) - 44px)');
+    expect(list['overflow-y']).toBe('auto');
+    expect(html).toContain('--keys-foot: max(var(--keys-lift), var(--stats-space, 0px))');
+    expect(list['margin-bottom']).toBe('var(--keys-foot)');
+    expect(guide.bottom).toBe('var(--keys-foot)');
+    expect(guide.font).toContain('/24px ');
+    expect(list.font).toMatch(/^12px\/1\.5 /);
+    for (const part of [list, guide]) expect(part['pointer-events']).toBe('none');
+    const normal = /body \{ --keys-head: (\d+)px; --keys-lift: 0px;/.exec(html)!;
+    const phone = /@media \(max-width: (\d+)px\) \{\s*body \{ --keys-head: (\d+)px;/.exec(html)!;
+    const offered = /@media \(max-width: (\d+)px\) \{\s*body:has\(#startPanel:not\(\[hidden\]\)\) \{ --keys-lift: (\d+)px;/.exec(html)!;
+    const foot = parseFloat(list.bottom) + 2 * parseFloat(list.padding);
+    expect(foot).toBe(44);
+    for (const [w, h, tellBottom] of [[560, 320, 84.8], [640, 360, 84.8], [390, 844, 107.2], [1280, 720, 84.8]]) {
+      const head = w <= Number(phone[1]) ? Number(phone[2]) : Number(normal[1]);
+      const lift = w <= Number(offered[1]) ? Number(offered[2]) : 0;
+      expect(head).toBeGreaterThan(tellBottom);
+      expect(h - head - lift - foot).toBeGreaterThanOrEqual(3 * 18);
+      if (w === 1280) {
+        expect(lift).toBe(0);
+        expect(h - head - foot).toBeGreaterThanOrEqual(22 * 18);
+      } else expect(lift).toBeGreaterThan(parseFloat(panel.bottom) + parseFloat(panel.height));
+    }
+    expect(html).toContain('<pre id="keys" hidden></pre>\n    <div id="keyGuide" hidden></div>');
+    expect(html).toContain('#keys:focus-visible');
+    expect(PAGE_KEYS_WORDS).toMatch(/H .*Page Up\/Down.*Home\/End/);
+    expect(page).toContain("if (mode === 'live' && guide) guideKeyList(");
+  });
+
+  it('pages with overlap from play or from the list, but never claims a key from a field, cover or fitting list', () => {
+    const body = { isContentEditable: false }, canvas = {} as HTMLElement;
+    let focused = true, blocked = false;
+    const list = {
+      ownerDocument: { body, hasFocus: () => focused }, hidden: false, inert: false,
+      scrollTop: 0, clientHeight: 100, scrollHeight: 264,
+    } as unknown as HTMLElement;
+    const key = (name: string, extra: object = {}) => {
+      let claimed = false;
+      const event = { key: name, target: body, preventDefault: () => { claimed = true; }, ...extra };
+      pageKeyList(event as unknown as KeyboardEvent, list, canvas, () => blocked);
+      return [claimed, list.scrollTop];
+    };
+    expect(key('PageDown')).toEqual([true, 75]);
+    expect(key('PageDown', { target: canvas, repeat: true })).toEqual([true, 150]);
+    expect(key('PageDown', { target: list })).toEqual([true, 164]);
+    expect(key('PageUp')).toEqual([true, 89]);
+    expect(key('End')).toEqual([true, 164]);
+    expect(key('Home')).toEqual([true, 0]);
+    expect(key('h')).toEqual([false, 0]);
+    for (const extra of [{ target: { tagName: 'INPUT' } }, { target: { tagName: 'BUTTON' } }, { isComposing: true },
+      { keyCode: 229 }, { defaultPrevented: true }, { ctrlKey: true }, { altKey: true }, { metaKey: true }, { shiftKey: true }]) {
+      expect(key('End', extra)).toEqual([false, 0]);
+    }
+    body.isContentEditable = true;
+    expect(key('End')).toEqual([false, 0]);
+    body.isContentEditable = false;
+    focused = false;
+    expect(key('End')).toEqual([false, 0]);
+    focused = true;
+    blocked = true;
+    expect(key('End')).toEqual([false, 0]);
+    blocked = false;
+    list.inert = true;
+    expect(key('End')).toEqual([false, 0]);
+    list.inert = false;
+    list.hidden = true;
+    expect(key('End')).toEqual([false, 0]);
+    list.hidden = false;
+    Object.assign(list, { clientHeight: list.scrollHeight });
+    expect(key('End')).toEqual([false, 0]);
+  });
+});
