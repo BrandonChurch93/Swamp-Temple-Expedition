@@ -98,6 +98,7 @@ src/scenes/sideroom/sideroom.test.ts
 src/testscene/pieces.test.ts
 src/walk/actsteps.test.ts
 src/walk/border.test.ts
+src/walk/brush.test.ts
 src/walk/carried.test.ts
 src/walk/clock.test.ts
 src/walk/config-paths.test.ts
