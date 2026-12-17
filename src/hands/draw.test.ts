@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf, standInsOf, type BuiltModel, type DrawThing, type Words } from '../core/draw.ts';
-import type { Pose, Vec3 } from '../walk/contract.ts';
+import type { BoxShape, Floor, Pose, System, Vec3 } from '../walk/contract.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { drawing, partOf } from './draw.ts';
@@ -14,6 +14,7 @@ import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { bodyOf, gripPoint, kindOf, ridePoint } from './places.ts';
 import { bladeShape, handShapes, handsOf, holding, lanternInHandShape, lanternShape, lightAt, swingShape, swingSpeedMps } from './shapes.ts';
 import { systems } from './systems.ts';
+import { settle } from './slot.ts';
 import { ROOT, Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
 
 const units = Object.keys(sources.config.units);
@@ -39,9 +40,25 @@ class Kept extends Walk {
   }
 }
 
+// Only the fixtures needing the camp tool supplement the test path, before the world makes its slots.
+function cellFloor(from: WalkSources): { id: string; shape: BoxShape } {
+  const floor = from.layout.areas.find((a) => a.unit === 'sideroom')!.solids.find((s) => s.name === 'Cell floor')!;
+  return { id: floor.name, shape: { kind: 'box', centre: floor.centre as Vec3, size: floor.size as Vec3, turnYDeg: floor.turn_y_deg ?? 0 } };
+}
+
+function withFloor(floorOf: (from: WalkSources) => Floor = cellFloor): System[] {
+  const ground: System = {
+    name: 'test cell floor',
+    ground: (from) => ({ floors: [floorOf(from)], solids: [], waters: [], places: [] }),
+    make: () => ({}),
+    step: (slot) => slot,
+  };
+  return [ground, ...systems];
+}
+
 /** The walk of these tests: off the boat, both things taken, a swing, the light held up, one put away, one let down until its words show, and picked up. */
 function walked(from?: WalkSources): Kept {
-  const w = new Kept(from ? { sources: from } : {});
+  const w = new Kept({ hands: withFloor(), sources: from ?? sources });
   const [first, second] = carried(w);
   w.to(first.foundIn);
   grip(w, 'main', first.id);
@@ -238,9 +255,7 @@ describe('one loose old tool of the camp', () => {
   const floor = area.solids.find((s) => s.name === 'Cell floor')!;
   const top = floor.centre[1] + floor.size![1] / 2;
   const cell = (state = 'sideroom.cell') => {
-    const w = new Walk();
-    // The hands' test path has no room. Give it the real cell floor and put the rig in the cell.
-    w.world.ground.floors.push({ id: floor.name, shape: { kind: 'box', centre: floor.centre as Vec3, size: floor.size as Vec3, turnYDeg: 0 } });
+    const w = new Walk({ hands: withFloor() });
     const p: Vec3 = [-6.223752638543908, top, -37.91726940127764];
     w.state.walker.rig = { p, yawDeg: 0 };
     w.state.walker.feet = [...p];
@@ -593,5 +608,51 @@ describe('support under the open leather cover', () => {
       }
       expect(JSON.stringify(w.state)).toBe(before);
     }
+  });
+});
+
+describe('the camp tool is made only on the cell floor', () => {
+  const direct = (w: Walk) => settle(w.world, null, w.state.walker, w.table, true);
+  const { id, shape } = cellFloor(sources);
+  const [x, y, z] = shape.centre;
+  const [length, height, depth] = shape.size;
+
+  it('lays it at make and direct settle with either the exact floor or the full room', () => {
+    for (const hands of [withFloor(), [room, ...systems]]) {
+      const w = new Walk({ hands });
+      expect(w.hands.spanner?.hand).toBeNull();
+      expect(direct(w).spanner).toEqual(w.hands.spanner);
+    }
+  });
+
+  it('omits the field at make and direct settle on a path alone or with a substitute surface', () => {
+    const cases: Record<string, Floor | undefined> = {
+      missing: undefined,
+      path: { id: 'nearby path', shape: { ...shape, size: [length, height, depth / 3] } },
+      misnamed: { id: 'another room', shape },
+      round: { id, shape: { kind: 'round', centre: shape.centre, radiusM: length, heightM: height } },
+      malformed: { id, shape: { ...shape, size: [length, height, Number.NaN] } },
+      small: { id, shape: { ...shape, size: [length / 2, height, depth] } },
+      elsewhere: { id, shape: { ...shape, centre: [x + 0.1, y, z] } },
+      top: { id, shape: { ...shape, centre: [x, y + 0.1, z] } },
+      turned: { id, shape: { ...shape, turnYDeg: 90 } },
+    };
+    for (const [label, floor] of Object.entries(cases)) {
+      const w = new Walk({ hands: floor ? withFloor(() => floor) : systems });
+      expect(w.hands, label).not.toHaveProperty('spanner');
+      expect(direct(w), label).not.toHaveProperty('spanner');
+    }
+  });
+
+  it('rejects even the matching floor if the rest would project beyond its edge', () => {
+    const areas = sources.layout.areas.map((area) => area.unit !== 'sideroom' ? area : {
+      ...area, solids: area.solids.map((s) => s.name !== 'Raised slab' ? s : {
+        // The strip midpoint is 10 mm inside the edge, less than half the tool's width.
+        ...s, centre: [s.centre[0], s.centre[1], z + depth * 1.5 - 0.02 + s.size![2] / 2],
+      }),
+    });
+    const w = new Walk({ hands: withFloor(), sources: { ...sources, layout: { ...sources.layout, areas } } });
+    expect(w.hands).not.toHaveProperty('spanner');
+    expect(direct(w)).not.toHaveProperty('spanner');
   });
 });

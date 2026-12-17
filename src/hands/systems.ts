@@ -18,7 +18,7 @@ import { apart, gapToThing, lyingPose } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { handsHolding, settle, type HandsSlot } from './slot.ts';
 import { carried, flown, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
-import { resting, spannerMade, spannerStep } from './spanner.ts';
+import { resting, spannerStep } from './spanner.ts';
 
 /** The act of the table that takes a thing from the state the walker is in; null where that state has no taking of it, and then the hands report none. */
 function takeOf(world: World, id: string, at: string): { verb: string; thing?: string } | null {
@@ -170,9 +170,7 @@ function journalAt(before: HandsSlot, slot: HandsSlot, tick: TickContext): Hands
 const hands: System<HandsSlot> = {
   name: HANDS,
   make(at) {
-    const slot = settle(at.world, null, at.walker, at.table, true);
-    const spanner = spannerMade(at.world);
-    return spanner ? { ...slot, spanner } : slot;
+    return settle(at.world, null, at.walker, at.table, true);
   },
   step(before, tick) {
     // Before the time is told: room in the hand a thing comes back to at this tick, where both are full.

@@ -33,8 +33,7 @@ function strip(world: World) {
   const half = (floor.size[0] - size[0]) / 2 - reachM;
   const inset = reachM + size[2] / 2;
   if (half <= 0 || low + inset >= high - inset) return null;
-  const floorRadius = Math.min(floor.size[0], floor.size[2]) / 2;
-  return { x, z: (low + high) / 2, y, half, low: low + inset, high: high - inset, centreY: y + size[1] / 2, floorRadius, floorZ: floor.centre[2] };
+  return { x, z: (low + high) / 2, y, half, low: low + inset, high: high - inset, centreY: y + size[1] / 2, floor };
 }
 
 export function resting(rest: Vec3): Spanner {
@@ -45,9 +44,18 @@ export function spannerMade(world: World): Spanner | undefined {
   if (!row(world, 'pick up') || !row(world, 'drop')) return undefined;
   const cell = strip(world);
   if (!cell) return undefined;
-  // A partial world may have only a path across the cell, or no cell ground at all.
-  if (!world.ground.floors.some(({ shape }) => Math.abs(topOf(shape) - cell.y) <= Number.EPSILON &&
-    gapTo(shape, cell.x, cell.floorZ) <= cell.floorRadius)) return undefined;
+  // A path through the cell is not its floor. Match the static box the room hands in,
+  // and require that same surface to support all four corners of the resting tool.
+  const { floor, x, z } = cell;
+  if (floor.moves || floor.shape !== 'box' || !floor.size) return undefined;
+  const same = (actual: Vec3, expected: number[]) => Array.isArray(actual) && actual.length === 3 &&
+    expected.length === 3 && [0, 1, 2].every((i) => Number.isFinite(actual[i]) && actual[i] === expected[i]);
+  const [length, , width] = buildOf(world).oldToolSizeM;
+  const size = floor.size;
+  if (!world.ground.floors.some(({ id, shape }) => id === floor.name && shape?.kind === 'box' &&
+    same(shape.centre, floor.centre) && same(shape.size, size) && shape.size.every((v) => v > 0) &&
+    shape.turnYDeg === (floor.turn_y_deg ?? 0) && topOf(shape) === cell.y &&
+    [x - length / 2, x + length / 2].every((cx) => [z - width / 2, z + width / 2].every((cz) => inside(shape, cx, cz))))) return undefined;
   return resting([cell.x, cell.centreY, cell.z]);
 }
 
