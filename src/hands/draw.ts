@@ -139,7 +139,7 @@ export const drawing: HandsDrawing = {
       } else list.push(box(part, sizeOf(world, tool), thing.pose));
     }
 
-    if (slot.spanner) list.push(box(partOf('spanner'), buildOf(world).oldToolSizeM, slot.spanner.pose));
+    if (slot.spanner) list.push(plainModel(world, 'spanner', partOf('spanner'), slot.spanner.pose));
 
     // The loose stones: each the built file of the stone (hands.build.toolModels, `stone`; ./parts.json,
     // `hands.stone`; a script made its body, ./model.json, tools.stone), where its grey box stood. The file's origin

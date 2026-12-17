@@ -6332,6 +6332,70 @@
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet)."
       },
+      "spanner-iron": {
+        "note": "Disused iron spanner. Colour, metal and roughness follow the supplied spanner-iron material; keep its vertex colours and add no sheet or relief.",
+        "colour": [
+          0.22,
+          0.19,
+          0.16
+        ],
+        "colourNote": "The build's starting numbers for spanner-iron (addendum 005, rule 23).",
+        "darkColour": [
+          0.22,
+          0.19,
+          0.16
+        ],
+        "darkColourNote": "The build's starting numbers for spanner-iron (addendum 005, rule 23).",
+        "roughness01": 0.72,
+        "roughness01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "grainM": [
+          0.2,
+          0.06
+        ],
+        "grainMNote": "The build's starting numbers for spanner-iron (addendum 005, rule 23).",
+        "furrow01": 0,
+        "furrow01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "reliefM": 0,
+        "reliefMNote": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "seamM": 0,
+        "seamMNote": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "moss01": 0,
+        "moss01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "metal01": 0.34,
+        "metal01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "glow": 0,
+        "glowNote": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting numbers for spanner-iron (addendum 005, rule 23).",
+        "through01": 0,
+        "through01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "carried01": 1,
+        "carried01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "mossMaskTimes": 1,
+        "mossMaskTimesNote": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "rim01": 0,
+        "rim01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "clear01": 0,
+        "clear01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number for spanner-iron (addendum 005, rule 23).",
+        "secondTint": [
+          1,
+          1,
+          1
+        ],
+        "secondTintNote": "The build's starting numbers for spanner-iron (addendum 005, rule 23)."
+      },
       "loose-stone": {
         "note": "Loose stone: the small stone that lies loose in the world, which a free hand picks up, carries and throws (the hands' table, `stone`; public/models/hands/stone.glb). A row of its own by the lead's ruling LR-17 of Dec 14, 2026, point 1, because the stone is carried: no surface of the standing world serves it, since with carried01 0 what the look lays by place stays with the world while the stone moves. Its numbers are those of `ripple-ring-carved-stone` row for row, but carried01 1. First values no eye has judged. Since the join of the grit line the escape's grit, the small grains that fall as scenery in the rooms of the escape (src/scenes/escape/grit.ts), is also drawn in this row's tone, as a first pass that no eye has judged for the grit, so whoever tunes this row for the stone moves the grit with it.",
         "colour": [

@@ -115,7 +115,7 @@ describe('the drawing of the hands', () => {
     expect(filed.length).toBeGreaterThan(0);
     expect(filed.length).toBeLessThanOrEqual(plain.length);
     const hooks = [partOf('beltHook'), partOf('postHook'), ...filed];
-    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things, ...hooks, 'hands.stone', 'hands.stone.flooded.1'].sort());
+    expect([...models].sort()).toEqual([...HAND_NAMES.map((hand) => partOf(hand)), ...things, ...hooks, 'hands.spanner', 'hands.stone', 'hands.stone.flooded.1'].sort());
     for (const part of models) expect(standIns.has(part), part).toBe(false);
     const whole = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, 'model.json'), 'utf8')) as { branch: string; commit: string; scripts: string[]; tools: { branch: string; commit: string; more: { branch: string; commit: string } } };
     // The hands and the things are takes of their own on the one bake branch: each row names the commit of its own.
@@ -126,7 +126,7 @@ describe('the drawing of the hands', () => {
         // A built row names the script that made it, as the record beside the file has it (addendum 005, rule 56).
         expect(row.state).toBe('built');
         expect(row.madeOf.by).toBe(partsOf.scriptMade);
-        const record = row.id === 'hands.stone' || row.id === 'hands.stone.flooded.1' ? (whole.tools as unknown as { stone: { branch: string; commit: string } }).stone : hooks.includes(row.id) ? whole.tools.more : things.includes(row.id) ? whole.tools : whole;
+        const record = row.id === 'hands.spanner' ? (whole.tools as unknown as { spanner: { branch: string; commit: string } }).spanner : row.id === 'hands.stone' || row.id === 'hands.stone.flooded.1' ? (whole.tools as unknown as { stone: { branch: string; commit: string } }).stone : hooks.includes(row.id) ? whole.tools.more : things.includes(row.id) ? whole.tools : whole;
         expect(row.madeOf.script?.branch).toBe(record.branch);
         expect(row.madeOf.script?.commit).toBe(record.commit);
         expect(whole.scripts).toContain(row.madeOf.script?.path);
@@ -264,10 +264,30 @@ describe('one loose old tool of the camp', () => {
   };
   const acts = (w: Walk) => w.events.flatMap((e) => e.kind === 'table' && e.event.kind === 'free' && e.event.id.endsWith(':old tools') ? [e.event.id] : []);
   const checkDrawing = (w: Walk) => {
-    const drawn = standInsOf(draw(w)).filter((s) => s.part === partOf('spanner'));
+    const list = draw(w);
+    const drawn = list.filter((s): s is BuiltModel => s.is === 'model' && s.part === partOf('spanner'));
     expect(drawn).toHaveLength(1);
+    expect(standInsOf(list).some((s) => s.part === partOf('spanner'))).toBe(false);
+    expect(drawn[0].standIn).toBe(false);
+    expect(drawn[0].file).toBe('public/models/hands/spanner.glb');
+    expect(drawn[0].file).toBe(`public/${buildOf(w.world).toolModels.spanner}`);
     expect(drawn[0].pose).toEqual(w.hands.spanner!.pose);
-    expect(drawn[0].shape).toEqual({ kind: 'box', size: buildOf(w.world).oldToolSizeM });
+    // Measure the positions, not the declared accessor bounds. The model has a single untransformed node.
+    const bytes = readFileSync(resolve(ROOT, drawn[0].file));
+    const end = 20 + bytes.readUInt32LE(12);
+    const glb = JSON.parse(bytes.toString('utf8', 20, end));
+    expect(glb.nodes).toEqual([{ mesh: 0, name: 'spanner' }]);
+    expect(glb.meshes).toHaveLength(1);
+    expect(glb.meshes[0].primitives).toHaveLength(1);
+    const positions = glb.accessors[glb.meshes[0].primitives[0].attributes.POSITION];
+    expect(positions).toMatchObject({ type: 'VEC3', componentType: 5126 });
+    const view = glb.bufferViews[positions.bufferView];
+    const first = end + 8 + (view.byteOffset ?? 0) + (positions.byteOffset ?? 0);
+    buildOf(w.world).oldToolSizeM.forEach((size, axis) => {
+      const values = Array.from({ length: positions.count }, (_, i) => bytes.readFloatLE(first + i * (view.byteStride ?? 12) + axis * 4));
+      expect(Math.min(...values)).toBe(Math.fround(-size / 2));
+      expect(Math.max(...values)).toBe(Math.fround(size / 2));
+    });
     expect(drawing.waiting(w.hands, w.state.tick, w.world).includes(partOf('spanner'))).toBe(w.hands.spanner!.hand === null);
   };
 
@@ -351,6 +371,7 @@ describe('one loose old tool of the camp', () => {
     const w = new Walk({ sources: { ...sources, layout: { ...sources.layout, areas } } });
     expect(w.hands.spanner).toBeUndefined();
     expect(standInsOf(draw(w)).some((s) => s.part === partOf('spanner'))).toBe(false);
+    expect(draw(w).some((s) => s.is === 'model' && s.part === partOf('spanner'))).toBe(false);
   });
 });
 

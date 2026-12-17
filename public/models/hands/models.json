@@ -110,6 +110,18 @@
    ],
    "triangles": 392,
    "bytes": 21876
+  },
+  {
+   "thing": "spanner",
+   "file": "spanner.glb",
+   "nodes": [
+    "spanner"
+   ],
+   "materials": [
+    "spanner-iron"
+   ],
+   "triangles": 1248,
+   "bytes": 181216
   }
  ],
  "maps": {
