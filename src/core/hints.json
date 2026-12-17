@@ -13,7 +13,13 @@
     {"act": "set down disc", "verb": "set down", "thing": "disc", "states": ["causeway.vines", "gate.vines"], "words": "Set down the stone disc.", "standIn": true},
     {"act": "hold machete", "verb": "hold", "thing": "machete", "states": ["causeway.vines", "gate.vines", "logrun.sill"], "words": "Hold the machete.", "standIn": true},
     {"act": "cut vines", "verb": "cut", "thing": "vines", "states": ["causeway.vines", "gate.vines"], "words": "Cut the vines.", "standIn": true},
-    {"act": "pick up disc", "verb": "pick up", "thing": "disc", "states": ["causeway.open", "gate.socket"], "words": "Pick up the stone disc.", "standIn": true, "wordsFrom": "config/showcase.json messages.neededLater[0].dropped"},
+    {"act": "pick up disc", "verb": "pick up", "thing": "disc", "states": ["causeway.open", "gate.socket"], "words": "Pick up the stone disc.", "standIn": true, "wordsFrom": "config/showcase.json messages.neededLater[0].dropped",
+      "whenDown": [
+        {"states": ["crossing.shallows", "gate.backShallows"], "words": "The disc lies in the shallows.", "standIn": true},
+        {"states": ["causeway.flight", "gate.backFlight"], "words": "The disc lies on the steps.", "standIn": true},
+        {"states": ["causeway.vines", "causeway.open", "gate.backCauseway"], "words": "The disc lies on the causeway.", "standIn": true},
+        {"states": ["gate.vines", "gate.socket"], "words": "The disc lies at the gate.", "standIn": true}
+      ]},
     {"act": "fit disc", "verb": "fit", "thing": "disc", "states": ["gate.socket"], "words": "Release the disc in the socket.", "standIn": true,
       "whenFound": {"states": ["gate.socket", "gate.backCauseway", "gate.backFlight"], "words": "Find the disc in the shallows.", "standIn": true}},
     {"act": "turn disc", "verb": "turn", "thing": "disc", "states": ["gate.fitted"], "words": "Turn the disc with both hands.", "standIn": true},

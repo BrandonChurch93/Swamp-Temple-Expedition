@@ -21,6 +21,8 @@ export interface HintRow {
   standIn: boolean;
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
   whenFound?: { states: readonly string[]; words: string; standIn: boolean };
+  /** One group per shared place of the table; the words locate a thing out of hand's reach. */
+  whenDown?: readonly { states: readonly string[]; words: string; standIn: boolean }[];
   /** Where the sentence is one the config already has: where. */
   wordsFrom?: string;
   /**
@@ -70,10 +72,18 @@ export const HINTS: Hints = data;
  * `afterSeconds`; null before that, null where the state owes no act that has a sentence (a plain walk on, the
  * last state, a state off the rows), and null once every such act of the state is done.
  */
-export function hintLine(hints: Hints, at: string, done: readonly string[], secondsSinceAct: number, tools?: Readonly<Record<string, string>>): string | null {
+export function hintLine(hints: Hints, at: string, done: readonly string[], secondsSinceAct: number, tools?: Readonly<Record<string, string>>, lies?: Readonly<Record<string, string>>): string | null {
   if (!(secondsSinceAct >= hints.afterSeconds)) return null;
   for (const row of hints.rows) {
     if (done.includes(row.act)) continue;
+    if (row.whenDown && row.thing !== null && tools?.[row.thing] === 'down' && row.whenDown.some((place) => place.states.includes(at))) {
+      const droppedAt = lies?.[row.thing];
+      const where = row.whenDown.find((place) => place.states.includes(droppedAt ?? ''));
+      // There is no walk back until the second cut. Name the place without telling him to turn back.
+      if (!where?.states.includes(at)) return where?.words ?? null;
+      const stow = hints.rows.find((r) => r.verb === 'stow' && r.thing !== null && tools[r.thing] === 'hand');
+      return stow?.words ?? row.words;
+    }
     if (row.whenFound?.states.includes(at) && row.thing !== null && tools?.[row.thing] === 'found') return row.whenFound.words;
     if (row.states.includes(at)) return row.words;
   }
@@ -100,10 +110,10 @@ export function doneByTools(hints: Hints, at: string, tools: Readonly<Record<str
 }
 
 /** What the watcher reads of a state: the table's part of the walker (src/walk/types.ts, Walker), or null where a state has none. */
-function tableOf(state: unknown): { at: string; tools: Record<string, string>; hits?: unknown; fight?: unknown } | null {
-  const table = (state as { walker?: { table?: { at?: unknown; tools?: unknown; hits?: unknown; fight?: unknown } } } | null)?.walker?.table;
+function tableOf(state: unknown): { at: string; tools: Record<string, string>; lies?: Record<string, string>; hits?: unknown; fight?: unknown } | null {
+  const table = (state as { walker?: { table?: { at?: unknown; tools?: unknown; lies?: Record<string, string>; hits?: unknown; fight?: unknown } } } | null)?.walker?.table;
   if (!table || typeof table.at !== 'string' || typeof table.tools !== 'object' || table.tools === null) return null;
-  return { at: table.at, tools: table.tools as Record<string, string>, hits: table.hits, fight: table.fight };
+  return { at: table.at, tools: table.tools as Record<string, string>, lies: table.lies, hits: table.hits, fight: table.fight };
 }
 
 /**
@@ -149,7 +159,7 @@ export class HintWatch {
       this.mark = mark;
       this.sinceTick = tick;
     }
-    return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz, table.tools);
+    return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz, table.tools, table.lies);
   }
 
   /**

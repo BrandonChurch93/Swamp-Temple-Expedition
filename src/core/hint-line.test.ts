@@ -342,3 +342,97 @@ it('guides both policies back for a missed disc, never for a carried or dropped 
     expect(walker.at).toBe('gate.open');
   }
 });
+
+it('locates a dropped disc and waits for both hands at its shared place under either policy', () => {
+  const drops = [
+    ['crossing.shallows', 'gate.backShallows', 'The disc lies in the shallows.'],
+    ['causeway.flight', 'gate.backFlight', 'The disc lies on the steps.'],
+    ['causeway.vines', 'gate.backCauseway', 'The disc lies on the causeway.'],
+    ['gate.vines', 'gate.socket', 'The disc lies at the gate.'],
+  ];
+  const pick = 'Pick up the stone disc.';
+  const wait = HINTS.afterSeconds * tickHz;
+  for (const inHeadset of [false, true]) for (const [drop, returnAt, location] of drops) {
+    const watch = new HintWatch();
+    let { walker } = startWalk(table, seed);
+    let tick = 0;
+    const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, inHeadset);
+    const act = (verb: string, thing?: string) => {
+      const result = step(table, walker, { verb, thing });
+      expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+      walker = result.walker;
+      tick += 1;
+      expect(shown(0)).toBeNull();
+    };
+    const delayed = (words: string | null) => {
+      expect(shown(wait - 1)).toBeNull();
+      expect(shown(wait), `${drop} from ${walker.at}`).toBe(words);
+      tick += wait;
+    };
+    for (const input of outlineOf(table)) {
+      act(input.verb, input.thing);
+      if (walker.tools.disc === 'hand') break;
+    }
+    expect(walker.at).toBe('crossing.shallows');
+    const leave = () => {
+      if (walker.at !== drop) return;
+      act('set down', 'disc');
+      expect(walker.lies.disc).toBe(drop);
+    };
+    leave();
+    delayed(drop === walker.at ? pick : null);
+    act('climb');
+    leave();
+    delayed(drop === walker.at ? pick : walker.tools.disc === 'down' ? location : null);
+    act('walk');
+    for (const opening of ['causeway.open', 'gate.socket']) {
+      leave();
+      if (walker.tools.disc === 'hand') act('set down', 'disc');
+      delayed('Hold the machete.');
+      act('hold', 'machete');
+      delayed('Cut the vines.');
+      act('cut', 'vines');
+      expect(walker.at).toBe(opening);
+      delayed('Stow the machete.');
+      act('stow', 'machete');
+      if (opening === 'causeway.open') {
+        delayed(walker.lies.disc === 'causeway.vines' ? pick : location);
+        if (drop === 'gate.vines') act('pick up', 'disc');
+        act('walk');
+      }
+    }
+    expect(walker.lies.disc).toBe(drop);
+    delayed(returnAt === walker.at ? pick : location);
+    act('hold', 'lantern');
+    delayed(returnAt === walker.at ? 'Stow the lantern.' : location);
+    if (returnAt === 'gate.socket') {
+      act('walk back');
+      delayed(location);
+      act('walk');
+    } else {
+      for (const at of ['gate.backCauseway', 'gate.backFlight', 'gate.backShallows']) {
+        act('walk back');
+        expect(walker.at).toBe(at);
+        if (at === returnAt) break;
+        delayed(location);
+      }
+    }
+    expect(walker.at).toBe(returnAt);
+    act('hold', 'machete');
+    delayed('Stow the machete.');
+    act('stow', 'machete');
+    delayed('Stow the lantern.');
+    act('stow', 'lantern');
+    delayed(pick);
+    act('pick up', 'disc');
+    expect(walker.tools.disc).toBe('hand');
+    for (const at of ['gate.backShallows', 'gate.backFlight', 'gate.backCauseway']) {
+      if (walker.at !== at) continue;
+      delayed(null);
+      act(at === 'gate.backShallows' ? 'climb' : 'walk');
+    }
+    expect(walker.at).toBe('gate.socket');
+    delayed('Release the disc in the socket.');
+    act('fit', 'disc');
+  }
+});
