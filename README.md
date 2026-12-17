@@ -64,11 +64,11 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
 | C, held | Lowers the head, so that it can go under the water. |
-| Left mouse button | Closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go. |
-| Right mouse button | The same for the other hand. |
+| Left mouse button | Or F: close the main hand to grab or use an object. Press again to let go. |
+| Right mouse button | Or G: close or open the other hand. |
 | E, held, and the mouse | Aims the main hand: the mouse moves the hand and not the view. |
 | Q, held, and the mouse | Aims the other hand. |
-| Mouse wheel | Reaches the hand that was aimed last farther out or draws it nearer. |
+| Mouse wheel | Adjust the reach of the last hand you aimed. Press N for nearer or M for farther. |
 | R | Brings both hands back to where they rest. |
 | H | Shows or hides the list. |
 

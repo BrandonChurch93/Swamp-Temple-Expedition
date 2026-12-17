@@ -144,6 +144,130 @@ function pageOfTheTest() {
   return { canvas: canvas as unknown as HTMLCanvasElement, doc, asked, send, listening: () => [...heard.entries()].filter(([, list]) => list.length > 0).map(([name]) => name).sort() };
 }
 
+describe('the desktop hand keys', () => {
+  it('F and G toggle exactly like the two buttons, once per press, even with a button between presses', () => {
+    const keys = device(), mouse = device();
+    for (const [code, button] of [['KeyF', 0], ['KeyG', 2], ['KeyF', 0], ['KeyG', 2]] as const) {
+      expect(keys.key(code, true)).toBe(true);
+      mouse.press(button);
+      expect(keys.take()).toEqual(mouse.take());
+      keys.key(code, true);
+      keys.key(code, false);
+      expect(keys.take()).toEqual(mouse.take());
+      keys.press(2);
+      mouse.press(2);
+    }
+    expect(keys.touched).toBe(true);
+    expect(keys.take().grip).toEqual({ main: false, other: false });
+  });
+
+  it('M reaches farther and N nearer by one wheel step, on the last hand aimed, with both stops', () => {
+    const keys = device(), mouse = device();
+    const step = (code: string, delta: number) => {
+      keys.key(code, true);
+      keys.key(code, true);
+      keys.key(code, false);
+      mouse.wheel(delta);
+      expect(keys.take()).toEqual(mouse.take());
+    };
+    step('KeyM', -100);
+    const extended = keys.take().hands.main;
+    expect(-extended.p[2]).toBeCloseTo(numbers.handNearM + numbers.handWheelStepM, 12);
+    for (const d of [keys, mouse]) {
+      d.key('KeyQ', true);
+      d.key('KeyQ', false);
+    }
+    const steps = Math.ceil((numbers.handFarM - numbers.handNearM) / numbers.handWheelStepM) + 2;
+    for (let i = 0; i < steps; i++) step('KeyM', -1);
+    expect(-keys.take().hands.other.p[2]).toBeCloseTo(numbers.handFarM, 12);
+    for (let i = 0; i < steps; i++) step('KeyN', 1);
+    expect(-keys.take().hands.other.p[2]).toBeCloseTo(numbers.handNearM, 12);
+    expect(keys.take().hands.main).toEqual(extended);
+    for (const d of [keys, mouse]) {
+      d.key('KeyE', true);
+      d.mouseMove(20, -30);
+      d.key('KeyE', false);
+    }
+    step('KeyN', 1);
+    expect(-keys.take().hands.other.p[2]).toBeCloseTo(numbers.handNearM, 12);
+    expect(keys.take().hands.main).not.toEqual(extended);
+  });
+
+  it('uses the physical code with Shift and movement, ignores repeats, and lets go on blur or modified release', () => {
+    const page = pageOfTheTest(), d = device();
+    const off = attachDesktop(d, page.canvas, { free: true, onList: () => undefined });
+    page.send('keydown', { code: 'ShiftLeft' });
+    page.send('keydown', { code: 'KeyW' });
+    let prevented = 0;
+    const press = { code: 'KeyF', key: 'x', shiftKey: true, preventDefault: () => { prevented++; } };
+    page.send('keydown', press);
+    expect(prevented).toBe(1);
+    expect(d.take().move).toEqual({ forward: 1, right: 0, run: true });
+    page.send('keydown', { ...press, repeat: true });
+    page.send('keyup', { code: 'KeyF', ctrlKey: true });
+    expect(d.take().grip.main).toBe(true);
+    page.send('keydown', press);
+    expect(d.take().grip.main).toBe(false);
+    page.send('blur');
+    page.send('keydown', { ...press, repeat: true });
+    expect(d.take().grip.main).toBe(false);
+    expect(d.take().move).toEqual({ forward: 0, right: 0, run: false });
+    page.send('keydown', press);
+    page.send('keydown', { code: 'KeyG' });
+    page.send('mousedown', { button: 0 });
+    expect(d.take().grip).toEqual({ main: false, other: true });
+    page.send('keydown', { code: 'KeyM' });
+    page.send('wheel', { deltaY: -1 });
+    page.send('keydown', { code: 'KeyN' });
+    expect(-d.take().hands.main.p[2]).toBeCloseTo(numbers.handNearM + numbers.handWheelStepM, 12);
+    off();
+    expect(page.listening()).toEqual([]);
+  });
+
+  it('leaves shortcuts, composition, text input and an unfocused page alone', () => {
+    const page = pageOfTheTest(), d = device();
+    attachDesktop(d, page.canvas, { free: true, onList: () => undefined });
+    const preventDefault = () => { throw new Error('the browser owns this press'); };
+    for (const code of ['KeyF', 'KeyG', 'KeyM', 'KeyN']) {
+      for (const extra of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { isComposing: true },
+        { keyCode: 229 }, { defaultPrevented: true }, { target: { isContentEditable: true } },
+        { target: { matches: (selector: string) => selector.includes('textarea') } }]) {
+        page.send('keydown', { code, preventDefault, ...extra });
+        page.send('keyup', { code, preventDefault });
+      }
+    }
+    Object.assign(page.doc, { hasFocus: () => false });
+    page.send('keydown', { code: 'KeyG', preventDefault });
+    expect(d.touched).toBe(false);
+    expect(d.take()).toEqual(device().take());
+  });
+
+  it('stores no action under the loading cover or a pause, including repeats after release of the hold', () => {
+    const page = pageOfTheTest(), d = device();
+    let covered = true;
+    Object.assign(page.doc, { getElementById: (id: string) => id === 'stage' ? { classList: { contains: (name: string) => covered && name === 'covered' } } : null });
+    attachDesktop(d, page.canvas, { free: false, onList: () => undefined });
+    const codes = ['KeyF', 'KeyG', 'KeyM', 'KeyN'];
+    for (const code of codes) page.send('keydown', { code });
+    covered = false;
+    expect(d.touched).toBe(false);
+    d.held = true;
+    for (const code of codes) page.send('keydown', { code });
+    d.held = false;
+    for (const code of codes) {
+      page.send('keydown', { code, repeat: true });
+      page.send('keyup', { code });
+    }
+    expect(d.touched).toBe(false);
+    expect(d.take()).toEqual(device().take());
+    page.send('keydown', { code: 'KeyG' });
+    page.send('keydown', { code: 'KeyM' });
+    expect(d.take().grip.other).toBe(true);
+    expect(-d.take().hands.main.p[2]).toBeCloseTo(numbers.handNearM + numbers.handWheelStepM, 12);
+    expect(page.asked.times).toBe(0);
+  });
+});
+
 describe('the mouse on the page', () => {
   it('is asked of the browser by the first click where the build holds it: that click closes no hand, and the mouse turns the view only once it is held or refused', async () => {
     const page = pageOfTheTest();
