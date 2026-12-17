@@ -33,7 +33,7 @@ import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
-import { StartHold, keepLoadingFrame, type FileCounts } from './loading.ts';
+import { StartHold, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -1737,6 +1737,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let pictureLost = false;
   let backsSeen = renderer!.givenBacks;
   const startHold = new StartHold(o.covered);
+  const prepareLoading = loadingProgress(() => grey!.modelFiles(), () => grey!.prepareModels());
   let startPending = true;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
@@ -1774,8 +1775,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (ran > 0 || clock.followsRealTime) {
       // The models and sheets settle without another draw. Use the cover just polled, not waits alone:
       // the first uncovered frame still waits. Once settled, draw even under cover for firstFrameAfter.
-      if (waits && keepLoadingFrame({ mode, drawsWorld, covered: startHold.held, pending: startPending, buffersNew, tick: tickNow() })) return;
+      let drawing = false;
       try {
+        if (waits && startHold.held && startPending && mode === 'live' && drawsWorld) {
+          const tick = tickNow();
+          const keeping = keepLoadingFrame({ mode, drawsWorld, covered: startHold.held, pending: startPending, buffersNew, tick });
+          // A resize or restore also prepares the arrivals, in drawAt itself. Remember them but don't lay twice.
+          if (keeping || (buffersNew && tick === 0)) prepareLoading(keeping);
+          if (keeping) return;
+        }
+        drawing = true;
         drawAt(secondsNow(), { kind: mode }, visitorMode);
       } catch (e) {
         // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
@@ -1783,6 +1792,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         stop();
         stoppedBy = faultOf(e, tickNow());
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
+        if (!drawing) return;
       }
       countShown();
       const sinceShown = shownTimer.shown();

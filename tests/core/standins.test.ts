@@ -878,3 +878,56 @@ describe('the drawer of stand-ins and the sources of particles', () => {
     expect(world.takeMoved()).toEqual([]);
   });
 });
+
+import { vi } from 'vitest';
+import { WordsDrawer, wordsNumbers, type WordsKeys } from '../../src/core/words.ts';
+
+describe('preparing only the models of the covered picture', () => {
+  it('uses the latest models in list order, lights and eyes, leaving words and the look to full shows', async () => {
+    const calls: Parameters<ModelsDrawer['show']>[] = [];
+    const order: string[] = [];
+    const models = {
+      group: new Group(),
+      show: (...args: Parameters<ModelsDrawer['show']>) => { calls.push(args); order.push('models'); },
+      settled: async () => { order.push('models settled'); },
+    } as unknown as ModelsDrawer;
+    const look = {
+      setPicture: () => { order.push('look'); },
+      settled: async () => { order.push('look settled'); },
+    } as unknown as LookHook;
+    const settings = readRawConfig(ROOT) as { engine: WordsKeys; clock: { tickHz: number } };
+    const world = new StandInWorld({ ...numbers, words: wordsNumbers(settings.engine, settings.clock.tickHz) }, models, look);
+    const urn: BuiltModel = { is: 'model', unit, part: 'small.urn', standIn: false, file: 'public/models/small/urn.glb', pose: { p: [1, 0, 0], q: NO_TURN } };
+    const idol: BuiltModel = { ...urn, part: 'small.idol', standIn: true, file: 'public/models/small/idol.glb' };
+    const latest: WorldPicture = {
+      things: [urn, ...picture(1).things.filter((t) => t.is !== 'model'), idol],
+      eyes: { p: [2, 1, 3], q: NO_TURN },
+      lights: { sun: { kind: 'far', to: [0, 1, 0], colour: [1, 1, 1], strength: 1 } },
+    };
+    const words = vi.spyOn(WordsDrawer.prototype, 'show').mockImplementation(() => { order.push('words'); });
+    try {
+      world.show(picture(0));
+      world.show(latest);
+      world.prepareModels();
+      expect(order).toEqual(['models', 'words', 'look', 'models', 'words', 'look', 'models']);
+      expect(words.mock.calls[1][0].length).toBeGreaterThan(0);
+      for (const [list, lights, eyes] of calls.slice(1)) {
+        expect(list).toHaveLength(2);
+        expect(list[0]).toBe(urn);
+        expect(list[1]).toBe(idol);
+        expect(lights).toBe(latest.lights);
+        expect(eyes).toBe(latest.eyes.p);
+      }
+      await world.settled();
+      expect(order.slice(7)).toEqual(['models settled', 'models', 'words', 'look', 'look settled']);
+    } finally {
+      words.mockRestore();
+    }
+  });
+
+  it('is harmless without a model drawer', () => {
+    const world = new StandInWorld(numbers);
+    world.show(picture(0));
+    expect(() => world.prepareModels()).not.toThrow();
+  });
+});

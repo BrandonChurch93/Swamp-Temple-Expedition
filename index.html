@@ -46,6 +46,43 @@
       #notice.overFirstView { z-index: 1; }
       .firstPanel { box-sizing: border-box; flex: 1 1 auto; max-height: 100%; margin: 0; padding: 12px 16px; overflow: auto; border: 1px solid #9a947f; background: #2a2820; color: #d8d2c0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
       #firstNotices { flex: none; box-sizing: border-box; min-height: 44px; padding: 10px 16px; border: 1px solid #9a947f; border-top: 0; background: #2a2820; color: #d8d2c0; }
+      #firstPanels:has(.firstPanel:not([hidden])) #firstNotices { min-height: 48px; }
+      /* Extra entry choices can push the title up. Scroll below the messages, even with both panels shut. */
+      @media (max-height: 600px) {
+        #firstView:has(:where(#firstSession, #firstWhy):not([hidden])) {
+          top: calc(12vh + 82px); padding-top: 14px;
+        }
+      }
+      @media (max-width: 559px) {
+        #firstView:has(:where(#firstSession, #firstWhy):not([hidden])) {
+          top: calc(12vh + 128px); padding-top: 6px;
+        }
+      }
+      /* Two lines plus padding, borders and the gap below the panel. Credits also needs its link. */
+      @media (min-width: 560px) and (min-height: 441px) {
+        #firstView:has(.firstPanel:not([hidden])) { grid-template-rows: minmax(78px, 1fr) auto; }
+        #firstView:has(#firstNotices:not([hidden])) { grid-template-rows: minmax(126px, 1fr) auto; }
+      }
+      /* Start the open view's scroll area below the fixed messages. Keep room for two rows and the notices. */
+      @media (max-width: 559px), (max-height: 440px) {
+        #firstView:has(.firstPanel:not([hidden])) { top: calc(12vh + 128px); padding-block: 6px; grid-template-rows: minmax(120px, 1fr) auto; }
+        #firstPanels:has(.firstPanel:not([hidden])) { padding-bottom: 6px; }
+        #firstPanels .firstPanel:not([hidden]) { padding-block: 4px; }
+        #firstView:has(.firstPanel:not([hidden])) #firstBlock { gap: 6px; }
+        #firstView:has(.firstPanel:not([hidden])) #firstSay { margin-top: 0; }
+      }
+      @media (min-width: 560px) and (max-height: 440px) {
+        /* One row of title and status, then the buttons. The status keeps its place before readiness. */
+        #firstView:has(.firstPanel:not([hidden])) { top: calc(12vh + 82px); padding-block: 5px 0; grid-template-rows: minmax(104px, 1fr) auto; }
+        #firstView:has(.firstPanel:not([hidden])) #firstBlock { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: center; gap: 0; }
+        #firstView:has(.firstPanel:not([hidden])) #firstName { grid-area: 1 / 1; padding: 0 4px; font-size: 22px; }
+        #firstView:has(.firstPanel:not([hidden])) #firstControls:not([hidden]) { display: contents; }
+        #firstView:has(.firstPanel:not([hidden])) #firstSay { grid-area: 1 / 2; }
+        #firstView:has(.firstPanel:not([hidden])) #begin { grid-area: 2 / 1; }
+        #firstView:has(.firstPanel:not([hidden])) #firstSmall { grid-area: 2 / 2; }
+        #firstView:has(.firstPanel:not([hidden])) #firstSession { grid-column: 1 / -1; }
+        #firstView:has(.firstPanel:not([hidden])) #firstControls button { margin-block: 5px; padding-block: 6px; }
+      }
     </style>
   </head>
   <body>
