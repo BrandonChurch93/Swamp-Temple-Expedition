@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { Stream } from '../core/random.ts';
 import { follow, slotAt } from '../scenes/logrun/blockout.ts';
 import { withHandAt } from '../scenes/logrun/checks.ts';
 import { goneSystem, takesOf } from '../scenes/logrun/takes.ts';
@@ -114,7 +115,7 @@ describe('first disturbance of the vault', () => {
       expect(made).not.toHaveProperty('vault');
       expect(batsAt(made, hit.tick, world, walk.eyeHeightM)).toEqual([]);
       kept = follow(mechanism, kept, world, at);
-      if (at === 'roots.rears') kept = system.putBack!(kept, { world, seed, tick: hit.tick, before: hit, walker: hit.walker, row: back.row });
+      if (at === 'roots.rears') kept = system.putBack!(kept, { world, seed, tick: hit.tick, before: hit, walker: hit.walker, row: back.row, stream: (part) => new Stream(seed, UNIT + '/back/' + hit.tick + (part === undefined ? '' : '/' + part)) });
       expect(kept.vault).toEqual({ born: hit.tick, seed });
       expect(batsAt(kept, hit.tick + 177, world, walk.eyeHeightM)).toEqual([]);
     }
