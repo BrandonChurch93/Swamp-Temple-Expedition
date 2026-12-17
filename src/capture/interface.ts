@@ -1737,7 +1737,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let pictureLost = false;
   let backsSeen = renderer!.givenBacks;
   const startHold = new StartHold(o.covered);
-  const prepareLoading = loadingProgress(() => grey!.modelFiles(), showWorld);
+  const prepareLoading = loadingProgress(() => grey!.modelFiles(), () => grey!.prepareModels());
   let startPending = true;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.

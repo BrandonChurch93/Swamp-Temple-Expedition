@@ -580,6 +580,12 @@ export class StandInWorld implements DrawableScene {
     mesh.quaternion.set(pose.q[0], pose.q[1], pose.q[2], pose.q[3]);
   }
 
+  /** Lay just the current picture's models so new arrivals can start their sheets under the loading cover. */
+  prepareModels(): void {
+    const picture = this.picture;
+    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
+  }
+
   /** Hands the drawer what stands at a tick. What it has built under a part and piece is kept and only moved. */
   show(picture: WorldPicture): void {
     this.picture = picture;
@@ -629,7 +635,7 @@ export class StandInWorld implements DrawableScene {
     const light = JSON.stringify(picture.lights ?? null);
     if (light !== this.lightOf) this.untold = true;
     this.lightOf = light;
-    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
+    this.prepareModels();
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
