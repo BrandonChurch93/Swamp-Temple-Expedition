@@ -14,7 +14,7 @@ import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
 import type { World } from '../walk/contract.ts';
 import type { ToolPlace, ToolRow } from '../walk/types.ts';
-import { handsHolding, type HandsSlot } from './slot.ts';
+import { folioAt, handsHolding, tuckJournal, type HandsSlot } from './slot.ts';
 import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
@@ -166,8 +166,10 @@ export const drawing: HandsDrawing = {
     }
     return list;
   },
-  light(slot, _tick, world, standing) {
-    return standing ? lightOn(world, standing) : lightOf(world, slot);
+  light(slot, tick, world, standing) {
+    if (standing) return lightOn(world, standing);
+    const leaf = slot.journal && folioAt(slot.journal, tick, world);
+    return lightOf(world, leaf ? tuckJournal(world, slot, leaf.turn01) : slot);
   },
   stand(slot, world, standing) {
     return standingSlot(world, slot, standing);

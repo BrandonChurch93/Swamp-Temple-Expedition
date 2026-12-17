@@ -1028,3 +1028,122 @@ describe('bracing the journal arm', () => {
     }
   });
 });
+
+import { lightModel } from './built.ts';
+import { flameInFile, lightOf, lightOn } from './light.ts';
+import { heldPose } from './places.ts';
+
+describe('a journal and a lit lantern over the reading slab', () => {
+  const scene = () => {
+    const w = new Walk({ hands: [room, ...systems] });
+    const n = buildOf(w.world), id = n.lightThing;
+    const feet: Vec3 = [-5.0763128873546925, -0.845, -36.98698409769537];
+    const q: Pose['q'] = [-0.14768939841159862, 0.688471023996671, 0.14633903367017168, 0.6948239906179663];
+    w.state.walker.rig = { p: [...feet], yawDeg: 0 };
+    w.state.walker.feet = [...feet];
+    w.table.at = 'sideroom.cell';
+    w.table.tools[id] = 'rides';
+    // Take the right-hand grip on the page, then supply both effective palms.
+    const input = handInputs(w.world, w.state, { main: { at: [-5.672113, -0.809379, -36.772448], closed: true } });
+    input.head.p = [0, 0.6, 0];
+    input.head.q = [...q];
+    input.hands.main.q = [...q];
+    w.state = stepState(w.world, w.state, input).state;
+    const slot = structuredClone(w.hands);
+    expect(slot.journal?.hand).toBe('main');
+    slot.body = bodyOf({ feet, head: { p: [feet[0], feet[1] + 0.6, feet[2]], q } });
+    slot.hands.main.pose = { p: [-5.759422, -0.850052, -37.189767], q: [...q] };
+    slot.hands.other = { holds: id, closed: true, pose: { p: [-5.672113, -0.809379, -36.772448], q: [...q] } };
+    const pose = heldPose(w.world, toolOf(w, id), [slot.hands.other.pose]);
+    slot.things[id] = { ...slot.things[id], place: 'hand', pose };
+    slot.light = { hand: 'other', at: [...pose.p], up: false };
+    return { w, slot, n, id, tick: slot.journal!.startTick };
+  };
+
+  it('clears the stone, drawing both grips and the flame from one translation of each hand', () => {
+    const { w, slot, n, id, tick } = scene();
+    const before = structuredClone(slot);
+    const view = tuckJournal(w.world, slot, 0);
+    const solids = sources.layout.areas.find((a) => a.unit === 'sideroom')!.solids;
+    const slab = solids.find((s) => s.name === 'Raised slab')!;
+    const jamb = solids.find((s) => s.name === 'Jamb, right of the camera')!;
+    const top = slab.centre[1] + slab.size![1] / 2;
+    const right = view.hands.main.pose, left = view.hands.other.pose;
+    expect(right.p[1] - top).toBeCloseTo(n.journal.armRadiusM - n.handSizeM[1] / 2, 10);
+    expect(right.p[2] - jamb.centre[2] - jamb.size![2] / 2).toBeCloseTo(n.journal.armRadiusM + n.journal.marginM, 10);
+    const lamp = view.things[id].pose!;
+    expect(lamp.p[1] - n.lanternBodyM[1] / 2 - top).toBeCloseTo(n.journal.marginM, 10);
+    expect(view.light!.at).toEqual(lamp.p);
+    expect(lamp.q).toEqual(slot.things[id].pose!.q);
+    const list = drawEach([roomDrawing, drawing], { ...w.state.slots, hands: slot }, tick, w.world)[1].list;
+    const model = (part: string) => list.find((t): t is BuiltModel => t.is === 'model' && t.part === part)!;
+    for (const h of HAND_NAMES) {
+      expect(model(partOf(h))).toEqual(handModel(w.world, view, h, partOf(h)));
+      expect(model(partOf(h)).pose.p[1]).toBeGreaterThan(top);
+      expect(view.hands[h].pose.q).toEqual(slot.hands[h].pose.q);
+    }
+    const book = model('sideroom.journal-on-the-raised-slab');
+    const centreZ = book.pose.p[2] + turnedBy(slot.journal!.centre, book.pose.q)[2];
+    expect(left.p[2] - centreZ).toBeCloseTo(n.journal.widthM / 2 + n.lanternBodyM[2] / 2 +
+      n.journal.armRadiusM / 2 + n.journal.marginM, 9);
+    const file = model(partOf(id));
+    expect(file).toEqual(lightModel(w.world, partOf(id), lamp));
+    const flame = drawing.light(slot, tick, w.world)!;
+    expect(flame).toEqual(lightOf(w.world, view));
+    expect(flame).not.toEqual(lightOf(w.world, slot));
+    turnedBy(flameInFile(), file.pose.q).forEach((v, i) => expect(file.pose.p[i] + v).toBeCloseTo(flame[i], 10));
+    expect(slot).toEqual(before);
+  });
+
+  it('preserves tracked offsets and the independent close hand, standing and uncarried cases', () => {
+    const { w, slot, id, tick } = scene();
+    const stand = { x: slot.body.feet[0], z: slot.body.feet[2] };
+    expect(drawing.light(slot, tick, w.world, stand)).toEqual(lightOn(w.world, stand));
+    slot.things[id].pose!.p[2] += 0.01;
+    slot.light!.at[1] -= 0.01;
+    const view = tuckJournal(w.world, slot, 0);
+    view.hands.other.pose.p.forEach((v, i) => {
+      const shift = v - slot.hands.other.pose.p[i];
+      expect(view.things[id].pose!.p[i] - slot.things[id].pose!.p[i]).toBeCloseTo(shift, 10);
+      expect(view.light!.at[i] - slot.light!.at[i]).toBeCloseTo(shift, 10);
+    });
+    for (const place of ['rides', 'found', 'down'] as const) {
+      const free = structuredClone(slot);
+      free.hands.other.holds = null;
+      free.things[id].place = place;
+      free.light = null;
+      expect(tuckJournal(w.world, free, 0)).toBe(free);
+      expect(drawing.light(free, tick, w.world)).toEqual(lightOf(w.world, free));
+    }
+    const close = structuredClone(slot);
+    close.body.feet = [...close.hands.main.pose.p];
+    expect(tuckJournal(w.world, close, 0)).toBe(close);
+    const nearby = structuredClone(slot);
+    nearby.hands.other.pose.p = [...nearby.body.feet];
+    const near = tuckJournal(w.world, nearby, 0);
+    expect(near.hands.other).toBe(nearby.hands.other);
+    expect(near.things).toBe(nearby.things);
+    const radius = w.world.sources.config.walk.bodyWidthM / 2;
+    const [x, , z] = slot.body.feet;
+    const y = slot.hands.other.pose.p[1];
+    for (const share of [0.25, 0.5, 0.75, 1]) {
+      nearby.hands.other.pose.p = [x - radius * (1 + share), y, z];
+      const eased = tuckJournal(w.world, nearby, 0);
+      expect(eased.hands.other.pose.p[1] - y).toBeCloseTo(share * (view.hands.other.pose.p[1] - y), 10);
+    }
+    nearby.hands.other.pose.p = [x - 10, y, z];
+    expect(tuckJournal(w.world, nearby, 0).hands.other).toBe(nearby.hands.other);
+    const away = structuredClone(slot);
+    away.body.feet[0] -= 10;
+    for (const h of HAND_NAMES) away.hands[h].pose.p[0] -= 10;
+    expect(tuckJournal(w.world, away, 0)).toBe(away);
+    const passage = structuredClone(slot);
+    passage.hands.main.pose = { p: [-4.1, 0.48, -37.18], q: [...slot.hands.main.pose.q] };
+    const carry = tuckJournal(w.world, passage, 1);
+    expect(carry.hands.main.pose.p[1]).toBeLessThan(passage.hands.main.pose.p[1]);
+    expect(carry.hands.other).toBe(passage.hands.other);
+    expect(carry.things).toBe(passage.things);
+    delete slot.journal;
+    expect(tuckJournal(w.world, slot, 0)).toBe(slot);
+  });
+});
