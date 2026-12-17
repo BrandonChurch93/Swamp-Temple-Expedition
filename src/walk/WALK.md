@@ -547,7 +547,7 @@ States:
 - `escape.forecourt`: through the gap, the door shut behind, on the forecourt (in the room of `gate`).
 - `escape.flight`: down the causeway, which holds, at the boat (in the room of `causeway`).
 - `escape.boat`: in the boat as it is carried off (in the room of `crossing`; a thing let go here cannot be reached).
-- `escape.away`: the last look back done: the crown of the tree above the water, the idol in the hand (in the room of `crossing`).
+- `escape.away`: the last look back done: the crown of the tree above the water, the idol in the hand (in the room of `crossing`; a thing let go here cannot be reached).
 
 What the walker does to move on:
 

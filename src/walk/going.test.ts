@@ -7,7 +7,7 @@ import type { Ground, Shape, System, TickEvent, TickInputs, Vec3, WorldState } f
 import { awayFrom, moveToward } from './drive.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, presetPlace, setBackPresets, stepState, stillInputs } from './state.ts';
-import { actsFrom, startWalk, step } from './step.ts';
+import { actsFrom, messagesShowing, startWalk, step, withinReach } from './step.ts';
 import { allActs, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
 import { spot, testGround, wayFloor } from './testworld.ts';
 import type { SetBackRow } from './types.ts';
@@ -206,4 +206,48 @@ it('keeps the lantern in the side room through reading, a changed catch and a re
   act('turn aside');
   act('pick up', 'lantern');
   expect(walker.tools.lantern).toBe('hand');
+});
+
+it('returns a released idol silently on the boat, including just after the last look back', () => {
+  const { dropSeconds, returnSeconds } = table.numbers;
+  let { walker } = startWalk(table, cfg.seed);
+  const act = (verb: string, thing?: string, seconds?: number) => {
+    const result = step(table, walker, { verb, thing, seconds });
+    expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+    walker = result.walker;
+    return result.events;
+  };
+  for (const input of outlineOf(table)) {
+    if (walker.at === 'escape.flight') break;
+    act(input.verb, input.thing);
+  }
+  expect(walker.at).toBe('escape.flight');
+  act('set down', 'idol');
+  expect(withinReach(table, walker, 'idol')).toBe(true);
+  act('wait', undefined, dropSeconds);
+  expect(messagesShowing(table, walker)).toContain('idol.dropped');
+  act('pick up', 'idol');
+  act('board', 'boat');
+
+  const release = (at: string) => {
+    expect(walker.at).toBe(at);
+    expect(act('set down', 'idol')).toEqual([{ kind: 'tool', tool: 'idol', place: 'lost', how: 'lost' }]);
+    expect(withinReach(table, walker, 'idol')).toBe(false);
+    expect(step(table, walker, { verb: 'pick up', thing: 'idol' }).ok).toBe(false);
+    expect(messagesShowing(table, walker)).toEqual([]);
+    expect(act('wait', undefined, dropSeconds)).toEqual([]);
+    expect(messagesShowing(table, walker)).toEqual([]);
+    expect(act('wait', undefined, returnSeconds - dropSeconds - 1 / hz)).toEqual([]);
+    expect(walker.tools.idol).toBe('lost');
+    expect(act('wait', undefined, 1 / hz)).toEqual([{ kind: 'tool', tool: 'idol', place: 'hand', how: 'came back' }]);
+    expect(walker.tools.idol).toBe('hand');
+    expect(messagesShowing(table, walker)).toEqual([]);
+    expect(walker.at).toBe(at);
+  };
+  release('escape.boat');
+  act('look back');
+  release('escape.away');
+  expect(act('wait', undefined, returnSeconds)).toEqual([]);
+  release('escape.away');
+  expect(walker.at).toBe(table.last);
 });
