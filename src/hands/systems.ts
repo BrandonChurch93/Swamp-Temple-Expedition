@@ -12,7 +12,7 @@ import { quatOfYaw, turnedBy, yawOf } from '../walk/geometry.ts';
 import { turnOf } from '../capture/hand-rest.ts';
 import { actsFrom } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
-import { journalGrip } from '../scenes/sideroom/system.ts';
+import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, gapToThing, lyingPose } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
@@ -149,7 +149,9 @@ function journalAt(before: HandsSlot, slot: HandsSlot, tick: TickContext): Hands
     else if (tick.walker.grip[h] && slot.hands[h].holds === null) return old;
     return;
   }
-  const hand = journalGrip(tick);
+  // Ask the installed room: importing it at runtime would cycle back to the scene blockout.
+  const room: (System & { journalGrip?: typeof journalGrip }) | undefined = tick.world.systems.find((s) => s.name === 'sideroom');
+  const hand = room?.journalGrip?.(tick);
   if (!hand || slot.hands[hand].holds !== null) return;
   const page = tick.world.sources.layout.areas.find((a) => a.unit === 'sideroom')?.solids.find((s) => s.name === 'Journal on the raised slab');
   if (!page?.size) return;

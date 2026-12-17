@@ -17,7 +17,7 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
 
 export type SideRoomSlot = GoneSlot;
 export const mechanism = goneMechanism(UNIT);
-export const system = goneSystem(UNIT, placesOf);
+export const system = { ...goneSystem(UNIT, placesOf), journalGrip };
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */
 export const reach = goneReach(UNIT);
 
