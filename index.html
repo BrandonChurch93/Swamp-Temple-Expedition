@@ -47,14 +47,14 @@
       .firstPanel { box-sizing: border-box; flex: 1 1 auto; max-height: 100%; margin: 0; padding: 12px 16px; overflow: auto; border: 1px solid #9a947f; background: #2a2820; color: #d8d2c0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
       #firstNotices { flex: none; box-sizing: border-box; min-height: 44px; padding: 10px 16px; border: 1px solid #9a947f; border-top: 0; background: #2a2820; color: #d8d2c0; }
       #firstPanels:has(.firstPanel:not([hidden])) #firstNotices { min-height: 48px; }
-      /* Extra entry choices can push the title up. Scroll below the messages, even with both panels shut. */
+      /* A session offer or an extra status beside the usual sentence needs room below the fixed messages. */
       @media (max-height: 600px) {
-        #firstView:has(:where(#firstSession, #firstWhy):not([hidden])) {
+        #firstView:has(:where(#firstSession, #firstBlock > [role="status"]:not(#firstSentence)):not([hidden])) {
           top: calc(12vh + 82px); padding-top: 14px;
         }
       }
       @media (max-width: 559px) {
-        #firstView:has(:where(#firstSession, #firstWhy):not([hidden])) {
+        #firstView:has(:where(#firstSession, #firstBlock > [role="status"]:not(#firstSentence)):not([hidden])) {
           top: calc(12vh + 128px); padding-top: 6px;
         }
       }
