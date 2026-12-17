@@ -379,3 +379,116 @@ describe('the mouse on the page', () => {
     for (const words of [mouseFree.words, mouseHeld.words]) expect(words).not.toMatch(/game|level|player/i);
   });
 });
+
+describe('aim and rest across a pause', () => {
+  const desk = () => {
+    const d = new DesktopDevice({ ...numbers, handRestDownM: config.engine.desktopHandRestDownM,
+      handRestNearM: config.engine.desktopHandRestNearM });
+    const { canvas, send } = pageOfTheTest();
+    attachDesktop(d, canvas, { free: true, onList: () => undefined });
+    const tap = (code: string) => {
+      send('keydown', { code });
+      send('keyup', { code });
+    };
+    const move = () => send('mousemove', { movementX: 18, movementY: -11 });
+    const reach = (code: string) => {
+      send('keydown', { code });
+      move();
+      tap('KeyM');
+      send('keyup', { code });
+    };
+    return { d, send, tap, move, reach };
+  };
+
+  it('does not wake an unused device on a paused tap, a repeat across resume or its release', () => {
+    for (const code of ['KeyR', 'KeyE', 'KeyQ']) {
+      const { d, send, tap } = desk();
+      d.held = true;
+      tap(code);
+      send('keydown', { code });
+      d.held = false;
+      send('keydown', { code, repeat: true });
+      send('keyup', { code });
+      expect(d.touched, code).toBe(false);
+      expect(d.take()).toEqual(desk().d.take());
+      tap(code);
+      expect(d.touched, code).toBe(true);
+    }
+  });
+
+  for (const [aim, opposite, hand, other] of [
+    ['KeyE', 'KeyQ', 'main', 'other'], ['KeyQ', 'KeyE', 'other', 'main'],
+  ] as const) {
+    it('keeps both reaches and the last aim on ' + hand + ' until a fresh press', () => {
+      const play = desk(), control = desk();
+      const rest = play.d.take();
+      for (const side of [play, control]) {
+        side.reach(opposite);
+        side.reach(aim);
+      }
+      const before = control.d.take();
+      expect(before.hands.main).not.toEqual(rest.hands.main);
+      expect(before.hands.other).not.toEqual(rest.hands.other);
+      expect(play.d.take()).toEqual(before);
+      play.d.held = true;
+      play.tap('KeyR');
+      play.tap(opposite);
+      play.d.held = false;
+      expect(play.d.take()).toEqual(before);
+      play.tap('KeyM');
+      control.tap('KeyM');
+      const farther = control.d.take();
+      expect(farther.hands[hand]).not.toEqual(before.hands[hand]);
+      expect(farther.hands[other]).toEqual(before.hands[other]);
+      expect(play.d.take()).toEqual(farther);
+
+      play.d.held = true;
+      for (const code of ['KeyR', opposite]) play.send('keydown', { code });
+      play.d.held = false;
+      for (const code of ['KeyR', opposite]) play.send('keydown', { code, repeat: true });
+      play.move();
+      control.move();
+      const resumed = play.d.take();
+      expect(resumed).toEqual(control.d.take());
+      expect(resumed.turnDeg).not.toBe(0);
+      for (const code of ['KeyR', opposite]) play.send('keyup', { code });
+      play.reach(opposite);
+      control.reach(opposite);
+      const fresh = play.d.take();
+      expect(fresh).toEqual(control.d.take());
+      expect(fresh.hands[other]).not.toEqual(resumed.hands[other]);
+      expect(fresh.hands[hand]).toEqual(resumed.hands[hand]);
+      play.tap('KeyR');
+      control.tap('KeyR');
+      expect(play.d.take()).toEqual(control.d.take());
+      const resting = desk();
+      resting.move();
+      expect(play.d.take().hands).toEqual(resting.d.take().hands);
+    });
+
+    it('keeps a held ' + aim + ' and follows movement, release, shortcut and blur during pause', () => {
+      for (const release of ['none', 'plain', 'modified', 'blur']) {
+        const play = desk(), control = desk();
+        for (const side of [play, control]) side.send('keydown', { code: aim });
+        play.d.held = true;
+        play.tap(opposite);
+        play.send('keydown', { code: 'KeyW' });
+        if (release === 'blur') play.send('blur');
+        else if (release !== 'none') play.send('keyup', { code: aim, ctrlKey: release === 'modified' });
+        play.d.held = false;
+        if (release !== 'none') control.send('keyup', { code: aim });
+        if (release !== 'blur') control.send('keydown', { code: 'KeyW' });
+        play.move();
+        control.move();
+        const after = play.d.take();
+        expect(after, release).toEqual(control.d.take());
+        expect(after.move.forward).toBe(release === 'blur' ? 0 : 1);
+        expect(after.turnDeg === 0).toBe(release === 'none');
+        play.d.held = true;
+        play.send('keyup', { code: 'KeyW' });
+        play.d.held = false;
+        expect(play.d.take().move.forward).toBe(0);
+      }
+    });
+  }
+});

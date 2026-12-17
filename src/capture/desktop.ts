@@ -130,7 +130,7 @@ export class DesktopDevice {
   }
 
   /** A key went down or came up. Answers whether the key is one of the desktop's own. */
-  key(code: string, isDown: boolean): boolean {
+  key(code: string, isDown: boolean, repeat = false): boolean {
     // These are presses, not continuous controls. Track the edge even under a hold, but never queue it.
     if (isHandKey(code)) {
       if (!isDown) return this.down.delete(code);
@@ -141,7 +141,14 @@ export class DesktopDevice {
       this.wheel(code === 'KeyN' ? 1 : -1);
       return true;
     }
-    const own = code in WALK_KEYS || code === TURN_LEFT_KEY || code === TURN_RIGHT_KEY || code === LOOK_UP_KEY || code === LOOK_DOWN_KEY || RUN_KEYS.includes(code) || code === LOWER_KEY || code in AIM_KEYS || code === REST_KEY;
+    const handPose = code in AIM_KEYS || code === REST_KEY;
+    if (handPose) {
+      // A release still ends an aim begun before the pause. A repeat cannot
+      // start a press we never accepted, even once the walk has resumed.
+      if (!isDown) return this.down.delete(code);
+      if (this.held || (repeat && !this.down.has(code))) return false;
+    }
+    const own = code in WALK_KEYS || code === TURN_LEFT_KEY || code === TURN_RIGHT_KEY || code === LOOK_UP_KEY || code === LOOK_DOWN_KEY || RUN_KEYS.includes(code) || code === LOWER_KEY || handPose;
     if (!own) return false;
     this.touched = true;
     if (isDown) this.down.add(code);
@@ -298,7 +305,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
       if (!isDown) device.letGoOfKey(e.code);
       return;
     }
-    if (device.key(e.code, isDown)) e.preventDefault();
+    if (device.key(e.code, isDown, e.repeat)) e.preventDefault();
   };
   const keyDown = onKey(true);
   const keyUp = onKey(false);
