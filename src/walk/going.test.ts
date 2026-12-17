@@ -454,3 +454,87 @@ describe('a close grip across an open, flat border', () => {
     expect(tick(true).tools.lantern).toBe('lost');
   });
 });
+
+it('keeps the original lie and words until the flood starts or the boat leaves', () => {
+  const { dropSeconds, returnSeconds } = table.numbers;
+  for (const [from, thing, action, to, gone, back] of [
+    ['heart.chamber', 'lantern', 'walk', 'heart.altar', 'escape.altar', 'rides'],
+    ['escape.forecourt', 'idol', 'run', 'escape.flight', 'escape.boat', 'hand'],
+  ]) {
+    let { walker } = startWalk(table, cfg.seed);
+    const act = (verb: string, item?: string, seconds?: number) => {
+      const result = step(table, walker, { verb, thing: item, seconds });
+      expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+      walker = result.walker;
+    };
+    for (const input of outlineOf(table)) {
+      if (walker.at === from) break;
+      act(input.verb, input.thing);
+    }
+    expect(walker.at).toBe(from);
+    if (thing === 'lantern') act('hold', thing);
+    act('set down', thing);
+    act('wait', undefined, dropSeconds);
+    const words = `${thing}.dropped`;
+    expect(messagesShowing(table, walker)).toContain(words);
+    act(action);
+    expect(walker.at).toBe(to);
+    expect(states.find((s) => s.id === to)!.place).toBeUndefined();
+    const accessible = () => {
+      expect(walker.lies[thing]).toBe(from);
+      expect(walker.seconds[thing]).toBe(dropSeconds);
+      expect(messagesShowing(table, walker)).toContain(words);
+      // Check both choices from this state: pick it up, or leave it behind.
+      const pickup = step(table, walker, { verb: 'pick up', thing });
+      expect(pickup.ok).toBe(true);
+      expect(pickup.walker.tools[thing]).toBe('hand');
+      expect(messagesShowing(table, pickup.walker)).not.toContain(words);
+    };
+    accessible();
+    act('wait', undefined, returnSeconds);
+    accessible();
+    if (thing === 'lantern') {
+      act('cut', 'roots');
+      expect(walker.at).toBe('heart.freed');
+      accessible();
+      act('stow', 'machete');
+      act('take', 'idol');
+    } else act('board', 'boat');
+    expect(walker.at).toBe(gone);
+    expect(walker.lies[thing]).toBeUndefined();
+    expect(walker.seconds[thing]).toBe(0);
+    expect(messagesShowing(table, walker)).not.toContain(words);
+    expect(step(table, walker, { verb: 'pick up', thing }).ok).toBe(false);
+    act('wait', undefined, returnSeconds - 1 / hz);
+    expect(walker.tools[thing]).toBe('lost');
+    act('wait', undefined, 1 / hz);
+    expect(walker.tools[thing]).toBe(back);
+    expect(messagesShowing(table, walker)).not.toContain(words);
+  }
+});
+
+it('still requires a close hand on the chamber floor after stepping to the altar', () => {
+  const base = presetPlace(sources, 'heart');
+  const ground = testGround(base, rise);
+  const stride = cfg.walk.walkSpeedMps / hz;
+  const [x, z] = spot(base, stride, 0);
+  ground.places.push({ state: 'heart.altar', shape: { kind: 'box', centre: [x, base.p[1], z], size: [1, 1, stride], turnYDeg: base.yawDeg } });
+  const floor: System = { name: 'test chamber', ground: () => ground, make: () => null, step: (slot) => slot };
+  const w = makeWorld(sources, [floor, ...hands]);
+  let s = makeState(w, cfg.seed, 'heart');
+  const tick = (closed: boolean, height: number, forward = 0) => {
+    const inputs = stillInputs(w);
+    inputs.hands.main.p = [0, height, -0.65];
+    inputs.grip.main = closed;
+    inputs.move.forward = forward;
+    s = stepState(w, s, inputs).state;
+    return s.walker.table;
+  };
+  tick(true, 0.15);
+  expect(tick(false, 0.15).lies.machete).toBe('heart.chamber');
+  expect(tick(false, 0.15, 1).at).toBe('heart.altar');
+  expect(tick(true, 1).tools.machete).toBe('down');
+  tick(false, 0.15, -1);
+  expect(s.walker.table.at).toBe('heart.altar');
+  expect(tick(true, 0.15).tools.machete).toBe('hand');
+});
