@@ -109,6 +109,7 @@ src/walk/deck.test.ts
 src/walk/dockhop.test.ts
 src/walk/enters.test.ts
 src/walk/fight.test.ts
+src/walk/fireflies.test.ts
 src/walk/free.test.ts
 src/walk/geometry.test.ts
 src/walk/going.test.ts

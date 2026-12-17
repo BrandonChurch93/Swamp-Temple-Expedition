@@ -14,9 +14,10 @@
 // carries him in (src/walk/state.ts, rideIn). So the boat's floor is a floor that moves (src/walk/contract.ts,
 // Moving) and no floor of the ground. In a walk made further along the way, or behind a set-back, the boat lies
 // at its rest from the first tick. The scene keeps the table state, whether the walk began with the glide,
-// and briefly the feet of the frogs jumping off the lip. It imports no drawing.
+// the first walk onto the run, and briefly the feet of the frogs jumping off the lip. It imports no drawing.
 import type { Floor, GroundKind, System, Vec3, World } from '../../walk/contract.ts';
 import { dockHop, type DockHop } from '../../walk/dockhop.ts';
+import { fireflies, type GlowStart } from '../../walk/fireflies.ts';
 import { setBackPresets } from '../../walk/state.ts';
 import { topOf, turned } from '../../walk/geometry.ts';
 import { beginsWalk } from '../../walk/timing.ts';
@@ -37,7 +38,12 @@ export const STUFF: { boat: GroundKind; dock: GroundKind } = { boat: 'deck', doc
 
 export interface LandingBuild extends UnitBuild { boatFloorPoint: number; boatWayM: number; glideInS: number }
 
-export interface LandingSlot { at: string; glides: boolean; frogs?: DockHop }
+export interface LandingSlot { at: string; glides: boolean; frogs?: DockHop; fireflies?: GlowStart }
+
+export function firefliesAt(slot: LandingSlot, tick: number, world: World) {
+  if (!slot.fireflies || !boatHere(slot, world)) return [];
+  return fireflies(UNIT, thingOf(world.sources, UNIT, 'run').centre, slot.fireflies, tick, world.tickSeconds);
+}
 
 export function frogsAt(sources: WalkSources, age: number): DockHop | undefined {
   const area = areaOf(sources, UNIT);
@@ -151,7 +157,13 @@ export const system: System<LandingSlot> = {
   make: (at) => ({ at: at.table.at, glides: at.table.at === at.world.table.first && !setBackPresets(at.world).some((back) => back.name === at.preset) }),
   step: (before, tick) => {
     const at = tick.table().at;
-    const slot = before.at === at ? before : { ...before, at };
+    let slot = before.at === at ? before : { ...before, at };
+    // A going is already in the moved walker before systems step. Do not infer one
+    // from a preset or a table fold alone, nor restart on the walk back to the dock.
+    if (!before.fireflies && before.at === 'landing.dock' && tick.before.walker.table.at === before.at
+      && at === 'landing.run' && tick.walker.table.at === at) {
+      slot = { ...slot, fireflies: { born: tick.tick, seed: tick.seed } };
+    }
     // The cues of the table's start (the bow against the dock) are set off in the tick that brings the bow to the
     // dock: the last tick of the glide, and with no glide the one tick that begins the walk (src/walk/timing.ts).
     const sources = tick.world.sources;
