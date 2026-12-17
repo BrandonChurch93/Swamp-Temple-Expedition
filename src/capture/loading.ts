@@ -115,6 +115,29 @@ export function keepLoadingFrame(frame: { mode: string; drawsWorld: boolean; cov
   return frame.mode === 'live' && frame.drawsWorld && frame.covered && frame.pending && !frame.buffersNew && frame.tick === 0;
 }
 
+/**
+ * The covered start has a fixed list. Lay it again once per batch of newly loaded models so their sheets
+ * can start while other models load. A real draw already lays it, and settlement lays the last batch even
+ * if the display never calls back. Once only sheets remain, stop scanning the list.
+ */
+export function loadingProgress(read: () => FileCounts | null, prepare: () => void): (keeping: boolean) => void {
+  let prepared = 0;
+  let finished = false;
+  return (keeping) => {
+    if (finished) return;
+    const counts = read();
+    if (!counts || counts.files === 0) return;
+    if (counts.loading === 0) {
+      finished = true;
+      return;
+    }
+    const loaded = counts.files - counts.loading - counts.failed;
+    if (loaded <= prepared) return;
+    prepared = loaded;
+    if (keeping) prepare();
+  };
+}
+
 /** The part of the page's drawing side (its WebGL2 context) that a mark reads; `isSync` where it has it, as every browser's context has. */
 export type DrawingSide = Pick<WebGL2RenderingContext, 'SYNC_GPU_COMMANDS_COMPLETE' | 'SYNC_STATUS' | 'SIGNALED' | 'fenceSync' | 'getSyncParameter' | 'deleteSync' | 'flush' | 'isContextLost'> & Partial<Pick<WebGL2RenderingContext, 'isSync'>>;
 

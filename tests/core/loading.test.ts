@@ -151,3 +151,53 @@ describe('the flat display while the start is covered', () => {
     expect(hold.frame()).toBe(false);
   });
 });
+
+import { loadingProgress, type FileCounts } from '../../src/capture/loading.ts';
+
+describe('preparing sheets under a kept loading frame', () => {
+  it('does no work on unknown, empty, unchanged or failed files and batches successes between callbacks', () => {
+    let counts: FileCounts | null = null;
+    let prepared = 0;
+    const follow = loadingProgress(() => counts, () => { prepared++; });
+    follow(true);
+    counts = { files: 0, loading: 0, failed: 0 };
+    follow(true);
+    counts = { files: 8, loading: 8, failed: 0 };
+    follow(true);
+    counts = { files: 8, loading: 7, failed: 1 };
+    follow(true);
+    expect(prepared).toBe(0);
+    counts = { files: 8, loading: 4, failed: 1 };
+    follow(true);
+    follow(true);
+    counts = { files: 8, loading: 3, failed: 2 };
+    follow(true);
+    expect(prepared).toBe(1);
+    counts = { files: 8, loading: 1, failed: 2 };
+    follow(true);
+    expect(prepared).toBe(2);
+  });
+
+  it('does not prepare again after a real draw, and leaves the last wave to settlement', () => {
+    let loading = 3, reads = 0, prepared = 0;
+    const follow = loadingProgress(() => { reads++; return { files: 4, loading, failed: 0 }; }, () => { prepared++; });
+    follow(false);
+    follow(true);
+    expect(prepared).toBe(0);
+    loading = 2;
+    follow(true);
+    expect(prepared).toBe(1);
+    loading = 0;
+    follow(true);
+    follow(true);
+    expect(reads).toBe(4);
+    expect(prepared).toBe(1);
+  });
+
+  it('needs no preparation if the display missed every intermediate wave', () => {
+    let prepared = 0;
+    const follow = loadingProgress(() => ({ files: 3, loading: 0, failed: 1 }), () => { prepared++; });
+    follow(true);
+    expect(prepared).toBe(0);
+  });
+});
