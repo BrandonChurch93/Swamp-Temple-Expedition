@@ -106,6 +106,71 @@ describe('the page\'s line of the next owed act', () => {
     expect(proof.behind).toEqual(['walk in roots.murals: "Light the murals."']);
   });
 
+  it('gives the wall clue only after twelve seconds at the third catch, until a correct or wrong pull', () => {
+    const clue = 'Follow the wall to ring four.';
+    const wait = 12 * tickHz;
+    for (const session of [false, true]) for (const [ring, next] of [['ring 4', 'flooded.open'], ['ring 2', 'flooded.foot']] as const) {
+      const watch = new HintWatch();
+      let { walker } = startWalk(table, seed);
+      let tick = 0;
+      const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, session);
+      for (const input of outlineOf(table)) {
+        if (walker.at === 'flooded.catch3') break;
+        expect(shown(0)).not.toBe(clue);
+        expect(shown(wait)).not.toBe(clue);
+        walker = step(table, walker, input).walker;
+        tick += wait + 1;
+      }
+      expect(walker.at).toBe('flooded.catch3');
+      expect(shown(0)).toBeNull();
+      expect(shown(wait - 1)).toBeNull();
+      expect(shown(wait)).toBe(clue);
+      walker = step(table, walker, { verb: 'pull', thing: ring }).walker;
+      tick += wait + 1;
+      expect(walker.at).toBe(next);
+      expect(shown(0)).toBeNull();
+      expect(shown(wait)).not.toBe(clue);
+    }
+  });
+
+  it('puts stowing first and points back to the stairs after a second pull of ring three', () => {
+    const wait = 12 * tickHz;
+    for (const session of [false, true]) {
+      const watch = new HintWatch();
+      let { walker } = startWalk(table, seed);
+      let tick = 0;
+      const delayed = (at: string, words: string) => {
+        expect(walker.at).toBe(at);
+        const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, session);
+        expect(shown(0)).toBeNull();
+        expect(shown(wait - 1)).toBeNull();
+        expect(shown(wait)).toBe(words);
+        tick += wait + 1;
+      };
+      for (const input of outlineOf(table)) {
+        if (walker.at === 'flooded.foot') break;
+        walker = step(table, walker, input).walker;
+      }
+      delayed('flooded.foot', 'Stow the lantern.');
+      walker = step(table, walker, { verb: 'stow', thing: 'lantern' }).walker;
+      delayed('flooded.foot', 'Duck underwater by the stairs.');
+      walker = step(table, walker, { verb: 'duck' }).walker;
+      delayed('flooded.under', 'Pull the ring by the stairs.');
+      walker = step(table, walker, { verb: 'pull', thing: 'ring 1' }).walker;
+      delayed('flooded.under1', 'Lift your head.');
+      walker = step(table, walker, { verb: 'rise' }).walker;
+      walker = step(table, walker, { verb: 'pull', thing: 'ring 2' }).walker;
+      walker = step(table, walker, { verb: 'pull', thing: 'ring 3' }).walker;
+      delayed('flooded.catch3', 'Follow the wall to ring four.');
+      walker = step(table, walker, { verb: 'pull', thing: 'ring 3' }).walker;
+      delayed('flooded.foot', 'Duck underwater by the stairs.');
+      walker = step(table, walker, { verb: 'duck' }).walker;
+      delayed('flooded.under', 'Pull the ring by the stairs.');
+      walker = step(table, walker, { verb: 'pull', thing: 'ring 1' }).walker;
+      delayed('flooded.under1', 'Lift your head.');
+    }
+  });
+
   it('none in the last state, and none in a state no row names', () => {
     expect(hintLine(HINTS, table.last, [], HINTS.afterSeconds * 1000)).toBe(null);
     const named = new Set(HINTS.rows.flatMap((r) => r.states));

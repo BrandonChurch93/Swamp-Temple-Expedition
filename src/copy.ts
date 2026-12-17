@@ -86,6 +86,9 @@ export const HEADSET_LINES = [
   'The left stick walks: pushed away from the walker is forward.',
   'The right stick turns the walker: by one snap at a push, or smoothly with Smooth turning switched on.',
   "A controller's squeeze closes the hand that holds it, and so does a bare hand's pinch.",
+  'Hold the lower face button on the right controller to duck. Release it to rise.',
+  'Press the upper button on the right controller to switch between snap and smooth turning.',
+  'Press the upper button on the left controller to pause. Press it again to resume.',
 ];
 
 /** The one button of the old start panel (index.html, `#enter`): it enters a session in a headset. */
