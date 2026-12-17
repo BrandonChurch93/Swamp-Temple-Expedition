@@ -338,3 +338,160 @@ describe('one loose old tool of the camp', () => {
     expect(standInsOf(draw(w)).some((s) => s.part === partOf('spanner'))).toBe(false);
   });
 });
+
+import { walkSeam } from '../capture/walked.ts';
+import { Stream } from '../core/random.ts';
+import { drawing as roomDrawing } from '../scenes/sideroom/draw.ts';
+import { greyOf } from '../scenes/sideroom/made.ts';
+import { system as room } from '../scenes/sideroom/system.ts';
+import { turnedBy } from '../walk/geometry.ts';
+import { stepState } from '../walk/state.ts';
+import { allActs } from '../walk/table.ts';
+import { handInputs, inRig } from './testing.ts';
+
+describe('the open journal in the side room', () => {
+  // Desktop sample supplied Dec 17, with the other palm at the edge of the page.
+  const edge: Vec3 = [-5.672113101957652, -0.8093788179992703, -36.77244751603067];
+  const feet: Vec3 = [-5.0763128873546925, -0.8450000000000001, -36.98698409769537];
+  const away: Vec3 = [feet[0], feet[1] + 1, feet[2]];
+  const id = 'sideroom.journal-on-the-raised-slab';
+  const books = (list: readonly DrawThing[]) => list.filter((t) => t.is !== 'words' && t.part === id);
+  const closes = (w: Walk) => w.events.filter((e) => e.kind === 'table' && e.event.kind === 'free' && e.event.id === 'free:close:journal');
+  const reads = (w: Walk) => w.events.filter((e) => e.kind === 'table' && e.event.kind === 'moved' && e.event.to.startsWith('sideroom.read'));
+  // This point is under the low passage roof. Give every tick the desktop's lowered head.
+  class Crouched extends Walk {
+    override tick(ask: Parameters<Walk['tick']>[0] = {}): this {
+      const input = handInputs(this.world, this.state, ask);
+      input.head.p[1] = 0.6;
+      const result = stepState(this.world, this.state, input);
+      this.state = result.state;
+      this.events.push(...result.events);
+      return this;
+    }
+  }
+  const cell = (at = 'sideroom.cell') => {
+    const w = new Crouched({ hands: [room, ...systems] });
+    w.state.walker.rig = { p: [...feet], yawDeg: 0 };
+    w.state.walker.feet = [...feet];
+    w.table.at = at;
+    w.table.tools[buildOf(w.world).lightThing] = 'rides';
+    return w;
+  };
+
+  it('uses the free palm at the slab, closes on owner release only and re-grips without another read', () => {
+    const w = cell();
+    w.table.tools[buildOf(w.world).bladeThing] = 'hand';
+    w.tick({ main: { at: edge }, other: { at: edge } });
+    expect(w.hands.hands.main.holds).not.toBeNull();
+    w.tick({ main: { at: edge, closed: true }, other: { at: edge, closed: true } });
+    expect(w.table.at).toBe('sideroom.read');
+    expect(w.hands.journal?.hand).toBe('other');
+    expect(w.hands.hands.other.holds).toBeNull();
+    expect(w.hands.messages.some((m) => m.thing === 'journal')).toBe(false);
+    w.tick({ main: { closed: false }, other: { at: away } });
+    expect(closes(w)).toHaveLength(0);
+    expect(w.hands.journal?.hand).toBe('other');
+    w.tick({ other: { closed: false } }).tick();
+    expect(w.hands.journal).toBeUndefined();
+    expect(closes(w)).toHaveLength(1);
+    w.tick({ other: { at: edge, closed: true } });
+    expect(w.hands.journal?.hand).toBe('other');
+    w.tick({ other: { closed: false } }).tick();
+    expect(closes(w)).toHaveLength(2);
+    expect(reads(w)).toHaveLength(1);
+    expect(w.events.some((e) => e.kind === 'refused')).toBe(false);
+  });
+
+  it('refuses stale contact, a held grip dragged onto the book and occupied palms', () => {
+    const w = cell();
+    w.tick({ main: { at: edge } }).tick({ main: { at: away, closed: true } }).tick({ main: { at: edge } });
+    expect(w.table.at).toBe('sideroom.cell');
+    w.tick({ main: { at: away, closed: false } });
+    w.hands.stones = { stones: [{ id: 'boardwalk.1', unit: 'boardwalk', is: 'held', at: [...edge], hand: 'main', trail: [] }] };
+    w.hands.spanner = { hand: 'other', rest: [...away], pose: inRig(w.state, edge) };
+    w.tick({ main: { at: edge, closed: true }, other: { at: edge, closed: true } });
+    expect(w.hands.journal).toBeUndefined();
+    expect(reads(w)).toHaveLength(0);
+    expect(w.table.at).toBe('sideroom.cell');
+  });
+
+  it('reserves one palm on a tie, not a stone or second journal on that palm', () => {
+    const w = cell();
+    w.hands.stones = { stones: [{ id: 'boardwalk.1', unit: 'boardwalk', is: 'lies', at: [...edge] }] };
+    w.tick({ main: { at: edge, closed: true }, other: { at: edge, closed: true } });
+    expect(w.hands.journal?.hand).toBe('main');
+    expect(w.hands.stones!.stones[0].hand).not.toBe('main');
+    expect(reads(w)).toHaveLength(1);
+  });
+
+  it('resets the grip at a set-back and leaves a hands-only world alone', () => {
+    const w = cell().tick({ other: { at: edge, closed: true } });
+    expect(w.hands.journal?.hand).toBe('other');
+    const { seed, tick, walker } = w.state;
+    const reset = systems.find((s) => s.name === HANDS)!.putBack!(w.hands, {
+      world: w.world, before: w.state, seed, tick, walker,
+      row: w.world.table.areas.flatMap((a) => a.setBacks)[0], stream: () => new Stream(seed, 'reset'),
+    });
+    expect(reset).not.toHaveProperty('journal');
+    const partial = new Walk();
+    partial.table.at = 'sideroom.read';
+    partial.tick({ main: { at: edge, closed: true } });
+    expect(partial.hands.journal).toBeUndefined();
+  });
+
+  it('preserves every way back, including without reading, and silently leaves a held journal', () => {
+    const ways = allActs(cell().world.table).filter((a) => a.verb === 'turn aside' && a.to.startsWith('sideroom.cell'));
+    expect(ways).toHaveLength(5);
+    for (const way of ways) {
+      const w = cell(way.to);
+      expect(cell(way.to).scene({ verb: 'walk back' }).table.at).toBe(way.from);
+      w.tick({ other: { at: edge, closed: true } });
+      expect(w.hands.journal?.hand).toBe('other');
+      w.scene({ verb: 'walk back' });
+      expect(w.table.at).toBe(way.from);
+      expect(w.hands.journal).toBeUndefined();
+      expect(closes(w)).toHaveLength(0);
+    }
+  });
+
+  it('moves one existing part with tick and tracked poses, omits it with the hands and restores it exactly', () => {
+    const w = cell();
+    w.tick({ other: { at: edge } });
+    const roomOnly = () => roomDrawing.draw(w.state.slots.sideroom as Parameters<typeof roomDrawing.draw>[0], w.state.tick, w.world);
+    const options = { roundSides: 24, handsSlots: [HANDS] };
+    const seam = walkSeam(w.world, [roomDrawing, drawing], options);
+    const original = books(roomOnly());
+    expect(original).toHaveLength(1);
+    expect(books(seam.picture(w.state, { hands: true }).things)).toEqual(original);
+    w.tick({ other: { closed: true } });
+    const grip = w.hands.journal!;
+    const centre = (list: readonly DrawThing[]) => {
+      const found = books(list);
+      expect(found).toHaveLength(1);
+      const book = found[0] as BuiltModel;
+      expect(book.is).toBe('model');
+      const delta = turnedBy(grip.centre, book.pose.q);
+      return book.pose.p.map((v, i) => v + delta[i]);
+    };
+    const lifted = centre(seam.picture(w.state).things);
+    expect(lifted[1]).toBeGreaterThanOrEqual(grip.centre[1]);
+    w.tick({ other: { at: away } });
+    const held = centre(seam.picture(w.state).things);
+    held.forEach((v, i) => expect(v - lifted[i]).toBeCloseTo(away[i] - edge[i]));
+    const tracked = { other: inRig(w.state, away, 90) };
+    const before = JSON.stringify(w.state);
+    const rotated = centre(seam.picture(w.state, { tracked }).things);
+    const turn = turnedBy(grip.offset, tracked.other.q);
+    rotated.forEach((v, i) => expect(v).toBeCloseTo(away[i] + turn[i]));
+    const grey = walkSeam(w.world, [{ slot: room.name, draw: () => greyOf(w.world.sources, roomOnly()) }, drawing], options);
+    const box = standInsOf(grey.picture(w.state, { tracked }).things).find((t) => t.part === id)!;
+    box.pose.p.forEach((v, i) => expect(v).toBeCloseTo(rotated[i]));
+    const omitted = seam.picture(w.state, { hands: true });
+    expect(books(omitted.things)).toEqual([]);
+    expect(omitted.handsLeftOut?.parts).toContain(id);
+    expect(JSON.stringify(w.state)).toBe(before);
+    expect(books(roomOnly())).toEqual(original);
+    w.tick({ other: { closed: false } });
+    expect(books(seam.picture(w.state).things)).toEqual(original);
+  });
+});

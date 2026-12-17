@@ -2,6 +2,8 @@
 // bake's table holds a made file for, handed in by this folder's parts.json, is drawn as that file (./made.ts);
 // every other thing is a grey stand-in.
 import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
+import type { HandsSlot } from '../../hands/shapes.ts';
+import { quatTimes, turnedBy } from '../../walk/geometry.ts';
 import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';
 import { withMade } from './made.ts';
 import { UNIT } from './system.ts';
@@ -18,3 +20,14 @@ export const drawing: FolderDrawing<GoneSlot | undefined> = {
   slot: grey.slot,
   draw: (part, tick, world) => withMade(world.sources, grey.draw(part, tick, world)).map(sheetOf),
 };
+
+/** Repose the original part. The model was authored in world coordinates; the grey box is local. */
+export function journalInHand(book: DrawThing, slot: HandsSlot): DrawThing {
+  const grip = slot.journal;
+  if (!grip || (book.is !== 'model' && book.is !== 'standin')) return book;
+  const palm = slot.hands[grip.hand].pose;
+  const q = quatTimes(palm.q, grip.back);
+  const [x, y, z] = turnedBy(grip.offset, q);
+  const [a, b, c] = book.is === 'model' ? turnedBy(grip.centre, q) : [0, 0, 0];
+  return { ...book, pose: { p: [palm.p[0] + x - a, palm.p[1] + y - b, palm.p[2] + z - c], q } };
+}

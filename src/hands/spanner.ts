@@ -78,7 +78,7 @@ export function spannerHeld(world: World, rest: Vec3, hand: HandName, palm: Pose
 /** Last claimant, after both hands have finished taking table things and stones. */
 export function spannerStep(old: Spanner, slot: HandsSlot, tick: TickContext, nearTool: (hand: HandName) => boolean): Spanner {
   const { world, walker } = tick;
-  const free = (h: HandName) => slot.hands[h].holds === null && !stoneIn(slot.stones, h);
+  const free = (h: HandName) => slot.hands[h].holds === null && !stoneIn(slot.stones, h) && slot.journal?.hand !== h;
   const allowed = (verb: string) => {
     const states = row(world, verb)?.holds;
     return states === 'every state' || states?.includes(tick.table().at);

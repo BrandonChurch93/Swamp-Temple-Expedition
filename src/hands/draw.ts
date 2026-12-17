@@ -112,8 +112,9 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
 /** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
 const OFF_THE_WALKER: readonly ToolPlace[] = ['found', 'down'];
 
-/** Presentation poses may move a hand, never decide whether it holds the spanner. */
+/** Presentation poses may move a hand, never decide whether it holds the journal or spanner. */
 function posed(world: World, given: HandsSlot, view: HandsSlot): HandsSlot {
+  if (given.journal) view = { ...view, journal: given.journal };
   const tool = given.spanner;
   if (!tool) return view;
   const spanner = tool.hand === null ? tool : spannerHeld(world, tool.rest, tool.hand, view.hands[tool.hand].pose);

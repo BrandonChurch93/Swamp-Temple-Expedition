@@ -2,7 +2,7 @@
 // changed in place. It holds all that the drawing and the other folders read of the hands: where each hand is
 // and what it holds, where each thing is, the swing of the blade, the light held up, and every pick-up message
 // with its place, its words and whether it shows.
-import type { Pose, Vec3, World, WalkerPart } from '../walk/contract.ts';
+import type { Pose, Quat, Vec3, World, WalkerPart } from '../walk/contract.ts';
 import { floorAt } from '../walk/state.ts';
 import { facing, ownMoveM } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
@@ -58,6 +58,8 @@ export interface HandsSlot {
   stones?: StonesPart;
   /** One of the camp's old tools, not a required thing of the table. */
   spanner?: Spanner;
+  /** Only while held: the page centre at rest, the offset from the gripping palm, and the inverse of its first turn. */
+  journal?: { hand: HandName; centre: Vec3; offset: Vec3; back: Quat };
 }
 
 const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });

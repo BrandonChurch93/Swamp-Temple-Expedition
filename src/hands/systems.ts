@@ -11,6 +11,7 @@ import { floorAt } from '../walk/state.ts';
 import { yawOf } from '../walk/geometry.ts';
 import { actsFrom } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
+import { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, gapToThing, lyingPose } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
@@ -38,7 +39,7 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<st
     const gap = gapToThing(world, tool, pose, at);
     if (gap > n.reachM) continue;
     // A thing for both hands wants both closed on it, and both empty.
-    if (tool.hands > 1 && !HAND_NAMES.every((h) => tick.walker.grip[h] && slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM)) continue;
+    if (tool.hands > 1 && (slot.journal || !HAND_NAMES.every((h) => tick.walker.grip[h] && slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM))) continue;
     near.push({ tool, gap });
   }
   near.sort((a, b) => a.gap - b.gap);
@@ -134,6 +135,32 @@ function makeRoom(slot: HandsSlot, tick: TickContext): void {
   }
 }
 
+/** The table has already heard the room's read. Only its matching read states allow holding or closing.
+ * Leaving drops this field silently, as does putBack's fresh slot. At rest the room owns the book. */
+function journalAt(before: HandsSlot, slot: HandsSlot, tick: TickContext): HandsSlot['journal'] {
+  const old = before.journal;
+  if (!old && !tick.gripped.main && !tick.gripped.other) return;
+  const states = tick.world.table.free.find((r) => r.thing === 'journal' && r.verb === 'close')?.holds;
+  if (!states || (states !== 'every state' && !states.includes(tick.table().at))) return;
+  if (old) {
+    const h = old.hand;
+    if (tick.letGo[h]) tick.act({ verb: 'close', thing: 'journal' }, { p: tick.walker.hands[h].p });
+    else if (tick.walker.grip[h] && slot.hands[h].holds === null) return old;
+    return;
+  }
+  const hand = journalGrip(tick);
+  if (!hand || slot.hands[hand].holds !== null) return;
+  const page = tick.world.sources.layout.areas.find((a) => a.unit === 'sideroom')?.solids.find((s) => s.name === 'Journal on the raised slab');
+  if (!page?.size) return;
+  // Grip the nearer outside edge, pages level at pickup. Store this once, so turning the
+  // palm won't switch sides. Lift the underside to the palm, never below its slab at pickup.
+  const [x, y, z] = page.centre;
+  const [width, thickness, depth] = page.size;
+  const { p, q } = tick.walker.hands[hand];
+  const offset: Vec3 = [p[0] < x ? width / 2 : -width / 2, Math.max(thickness / 2, y - p[1]), Math.max(-depth / 2, Math.min(depth / 2, z - p[2]))];
+  return { hand, centre: [x, y, z], offset, back: [-q[0], -q[1], -q[2], q[3]] };
+}
+
 const hands: System<HandsSlot> = {
   name: HANDS,
   make(at) {
@@ -149,10 +176,13 @@ const hands: System<HandsSlot> = {
     tick.act({ verb: 'wait', seconds: tick.world.tickSeconds });
     // What the table did since the tick before (a scene's act on a thing, a thing that came back) comes first.
     let slot = settle(tick.world, before, tick.walker, tick.table(), false, false, tick.before.walker);
+    const journal = journalAt(before, slot, tick);
+    if (journal) slot.journal = journal;
     // The stones in the air fly first, each by this one tick; one that is let go below flies from the next tick.
     let stones = before.stones === undefined ? undefined : flown(before.stones, tick);
     const asked = new Set<string>();
     for (const hand of HAND_NAMES) {
+      if (journal?.hand === hand) continue;
       const held = slot.hands[hand].holds;
       if (tick.gripped[hand]) {
         // A hand that closes on what it already holds has gripped it: from now it lets go as any hand does.
@@ -169,6 +199,7 @@ const hands: System<HandsSlot> = {
     }
     const settled = settle(tick.world, slot, tick.walker, tick.table(), false, true);
     const next = withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
+    if (journal) next.journal = journal;
     if (before.spanner) next.spanner = spannerStep(before.spanner, next, tick, (h) => thingWithinReach(next, h, tick));
     return next;
   },

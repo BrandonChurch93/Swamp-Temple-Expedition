@@ -12,6 +12,8 @@ import type { ViewCameras } from '../core/view-camera.ts';
 import { faultsOf, type DrawList, type FolderDrawing, type Standing } from '../core/draw.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import type { Pose, World } from '../walk/contract.ts';
+import type { HandsSlot } from '../hands/shapes.ts';
+import { journalInHand } from '../scenes/sideroom/draw.ts';
 
 /** What the page's start hands over. `S` is the one state and `I` the inputs of one tick, as src/walk/ has them. */
 export interface WorldSeam<S = unknown, I = unknown> {
@@ -202,7 +204,7 @@ export function drawAll(drawings: readonly FolderDrawing[], slots: Record<string
 
 /** The same things, each folder's list beside the name of its slot, in the order of the drawings. */
 export function drawEach(drawings: readonly FolderDrawing[], slots: Record<string, unknown>, tick: number, world: World, units?: readonly string[]): { slot: string; list: DrawList }[] {
-  const out = [];
+  const out: { slot: string; list: DrawList }[] = [];
   for (const d of drawings) {
     const list = d.draw(slots[d.slot], tick, world);
     if (units) {
@@ -210,6 +212,18 @@ export function drawEach(drawings: readonly FolderDrawing[], slots: Record<strin
       if (faults.length) throw new DrawingRefused(`The drawing of the slot "${d.slot}" hands over a list the drawing contract finds fault in at tick ${tick}:\n${faults.map((f) => `- ${f}`).join('\n')}`, d.slot, tick, partsAtFault(list, faults));
     }
     out.push({ slot: d.slot, list });
+  }
+  // The effective slots already include any tracked poses. Transfer, don't copy: a
+  // picture omitting carried things must omit the held book with the hands too.
+  const slot = slots.hands as HandsSlot | undefined;
+  if (slot?.journal) {
+    const room = out.find((d) => d.slot === 'sideroom');
+    const hands = out.find((d) => d.slot === 'hands');
+    const book = room?.list.find((t) => t.is !== 'words' && t.part === 'sideroom.journal-on-the-raised-slab');
+    if (room && hands && book) {
+      room.list = room.list.filter((t) => t !== book);
+      hands.list = [...hands.list, journalInHand(book, slot)];
+    }
   }
   return out;
 }

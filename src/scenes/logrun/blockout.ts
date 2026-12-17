@@ -3,7 +3,7 @@
 // builder of the near half. Everything here is read from world/layout.json, the config and the walk's table:
 // a thing's size and place are the layout's, a part's id is made from the unit and the layout's name for it.
 // A stand-in is grey and plain (kit/03-METHOD.md): nothing here says how a thing looks.
-import { HANDS as HANDS_UNIT, handShape, handsOf, handsWith, lanternShape, swingShape, type HandsSlot } from '../../hands/shapes.ts';
+import { HANDS as HANDS_UNIT, handShape, handsOf, handsWith, journalPalm, lanternShape, swingShape, type HandsSlot } from '../../hands/shapes.ts';
 import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
 import type { Ceiling, Floor, Ground, GroundKind, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
 import { bottomOf, gapOrDepth, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
@@ -657,6 +657,14 @@ export interface Reach {
 
 const HANDS: readonly HandName[] = ['main', 'other'];
 
+/** One winner even if both close together. The room reports read; the hands use this same choice to carry it. */
+export function journalHand(tick: TickContext, shape: Shape): HandName | undefined {
+  return HANDS.find((hand) => {
+    const palm = journalPalm(tick, hand);
+    return palm !== null && meets(palm, shape);
+  });
+}
+
 /**
  * The hands that hold a tool at this tick. The one place that reads what the hands grip. In a world without the
  * hands' system (a unit's own tests) a tool in a hand is in the hand the config gives it, or in either where it gives both.
@@ -738,6 +746,9 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
           met.push(reach.id);
           if (!was.includes(reach.id)) where = [shape.centre[0], shape.centre[1], shape.centre[2]];
         }
+      } else if (reach.verb === 'read' && reach.thing === 'journal') {
+        const hand = journalHand(tick, reach.shape);
+        if (hand) where = tick.walker.hands[hand].p;
       } else {
         for (const hand of HANDS) {
           if (tick.gripped[hand] && meets(handShape(slot, tick.world, hand), reach.shape)) { where = tick.walker.hands[hand].p; break; }
