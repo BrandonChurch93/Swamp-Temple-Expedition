@@ -47,6 +47,22 @@
       .firstPanel { box-sizing: border-box; flex: 1 1 auto; max-height: 100%; margin: 0; padding: 12px 16px; overflow: auto; border: 1px solid #9a947f; background: #2a2820; color: #d8d2c0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
       #firstNotices { flex: none; box-sizing: border-box; min-height: 44px; padding: 10px 16px; border: 1px solid #9a947f; border-top: 0; background: #2a2820; color: #d8d2c0; }
       #firstPanels:has(.firstPanel:not([hidden])) #firstNotices { min-height: 48px; }
+      /* Extra entry choices can push the title up. Scroll below the messages, even with both panels shut. */
+      @media (max-height: 600px) {
+        #firstView:has(:where(#firstSession, #firstWhy):not([hidden])) {
+          top: calc(12vh + 82px); padding-top: 14px;
+        }
+      }
+      @media (max-width: 559px) {
+        #firstView:has(:where(#firstSession, #firstWhy):not([hidden])) {
+          top: calc(12vh + 128px); padding-top: 6px;
+        }
+      }
+      /* Two lines plus padding, borders and the gap below the panel. Credits also needs its link. */
+      @media (min-width: 560px) and (min-height: 441px) {
+        #firstView:has(.firstPanel:not([hidden])) { grid-template-rows: minmax(78px, 1fr) auto; }
+        #firstView:has(#firstNotices:not([hidden])) { grid-template-rows: minmax(126px, 1fr) auto; }
+      }
       /* Start the open view's scroll area below the fixed messages. Keep room for two rows and the notices. */
       @media (max-width: 559px), (max-height: 440px) {
         #firstView:has(.firstPanel:not([hidden])) { top: calc(12vh + 128px); padding-block: 6px; grid-template-rows: minmax(120px, 1fr) auto; }
