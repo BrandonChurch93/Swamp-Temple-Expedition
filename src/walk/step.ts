@@ -66,7 +66,13 @@ export function placeOf(table: WalkTable, state: string): string {
   return indexOf(table).states.get(state)?.place ?? state;
 }
 
-/** The places the walker's own rows lead to from a state. What gets the walker is no way of his. */
+/** A dropped thing can stay on one floor across changes of movement place. */
+function dropPlaceOf(ix: Index, state: string): string {
+  const row = ix.states.get(state);
+  return row?.dropPlace ?? row?.place ?? state;
+}
+
+/** The drop places the walker's own rows lead to from a state. What gets the walker is no way of his. */
 function reachOf(ix: Index, state: string): Set<string> {
   let places = ix.reach.get(state);
   if (places) return places;
@@ -75,7 +81,7 @@ function reachOf(ix: Index, state: string): Set<string> {
   const queue = [state];
   while (queue.length > 0) {
     const s = queue.pop()!;
-    places.add(ix.states.get(s)?.place ?? s);
+    places.add(dropPlaceOf(ix, s));
     for (const r of ix.actsFrom.get(s) ?? []) {
       if (r.by !== 'walker') continue;
       for (const to of [r.to, ...(r.toWhenDown === undefined ? [] : [r.toWhenDown])]) if (!seen.has(to)) { seen.add(to); queue.push(to); }
@@ -87,7 +93,8 @@ function reachOf(ix: Index, state: string): Set<string> {
 
 /** True where a thing that is down lies within reach of the walker's hand: in the place where he stands. */
 export function withinReach(table: WalkTable, w: Walker, tool: string): boolean {
-  return w.tools[tool] === 'down' && placeOf(table, w.lies[tool] ?? '') === placeOf(table, w.at);
+  const ix = indexOf(table);
+  return w.tools[tool] === 'down' && dropPlaceOf(ix, w.lies[tool] ?? '') === dropPlaceOf(ix, w.at);
 }
 
 function putDown(w: Walker, tool: string): void {
@@ -106,7 +113,7 @@ function outOfReach(table: WalkTable, ix: Index, w: Walker, events: WalkEvent[])
   const places = reachOf(ix, w.at);
   for (const t of table.tools) {
     if (w.tools[t.id] !== 'down') continue;
-    if (here?.noReach !== true && places.has(placeOf(table, w.lies[t.id] ?? ''))) continue;
+    if (here?.noReach !== true && places.has(dropPlaceOf(ix, w.lies[t.id] ?? ''))) continue;
     w.tools[t.id] = 'lost';
     w.seconds[t.id] = 0;
     delete w.lies[t.id];

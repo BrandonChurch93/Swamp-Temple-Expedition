@@ -251,3 +251,55 @@ it('returns a released idol silently on the boat, including just after the last 
   release('escape.away');
   expect(walker.at).toBe(table.last);
 });
+
+it('keeps the lantern on the wading ledge through catches and a reset, but not in either adjoining room', () => {
+  let { walker } = startWalk(table, cfg.seed);
+  const act = (verb: string, thing?: string) => {
+    const result = step(table, walker, { verb, thing });
+    expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+    walker = result.walker;
+  };
+  const liftAndLeave = (at: string) => {
+    expect(walker.at).toBe(at);
+    expect(withinReach(table, walker, 'lantern')).toBe(true);
+    act('pick up', 'lantern');
+    expect(walker.tools.lantern).toBe('hand');
+    act('set down', 'lantern');
+  };
+  const outside = (at: string) => {
+    expect(walker.at).toBe(at);
+    expect(withinReach(table, walker, 'lantern')).toBe(false);
+    expect(step(table, walker, { verb: 'pick up', thing: 'lantern' }).ok).toBe(false);
+  };
+  for (const input of outlineOf(table)) {
+    if (walker.at === 'flooded.foot') break;
+    act(input.verb, input.thing);
+  }
+  act('duck');
+  act('set down', 'lantern');
+  liftAndLeave('flooded.under');
+  act('pull', 'ring 1');
+  expect(withinReach(table, walker, 'lantern')).toBe(true);
+  act('rise');
+  liftAndLeave('flooded.catch1');
+  act('pull', 'ring 2');
+  liftAndLeave('flooded.catch2');
+  act('turn aside');
+  outside('sideroom.cellCatch2');
+  expect(walker.tools.lantern).toBe('down');
+  act('walk back');
+  expect(walker.at).toBe('flooded.catch2');
+  act('pull', 'ring 3');
+  liftAndLeave('flooded.catch3');
+  act('pull', 'ring 2');
+  liftAndLeave('flooded.foot');
+  act('duck');
+  act('pull', 'ring 1');
+  act('rise');
+  for (const ring of ['ring 2', 'ring 3', 'ring 4']) act('pull', ring);
+  expect(walker.lies.lantern).toBe('flooded.foot');
+  liftAndLeave('flooded.open');
+  act('walk');
+  outside('heart.chamber');
+  expect(walker.tools.lantern).toBe('lost');
+});
