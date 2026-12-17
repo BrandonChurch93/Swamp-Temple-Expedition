@@ -21,6 +21,8 @@ export interface HintRow {
   standIn: boolean;
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
   whenFound?: { states: readonly string[]; words: string; standIn: boolean };
+  /** Before an act that needs a free hand, when both one-handed tools are held. */
+  whenHandsFull?: { tools: readonly string[]; words: string; standIn: boolean };
   /** One group per shared place of the table; the words locate a thing out of hand's reach. */
   whenDown?: readonly { states: readonly string[]; words: string; standIn: boolean }[];
   /** Where the sentence is one the config already has: where. */
@@ -85,7 +87,10 @@ export function hintLine(hints: Hints, at: string, done: readonly string[], seco
       return stow?.words ?? row.words;
     }
     if (row.whenFound?.states.includes(at) && row.thing !== null && tools?.[row.thing] === 'found') return row.whenFound.words;
-    if (row.states.includes(at)) return row.words;
+    if (row.states.includes(at)) {
+      const full = row.whenHandsFull;
+      return full && full.tools.every((tool) => tools?.[tool] === 'hand') ? full.words : row.words;
+    }
   }
   return null;
 }

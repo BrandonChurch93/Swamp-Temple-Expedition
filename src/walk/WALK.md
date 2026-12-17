@@ -450,15 +450,15 @@ Open points:
 States:
 
 - `sideroom.cellFoot`: up the steps, out of the water, in the cell, come from `flooded.foot`.
-- `sideroom.readFoot`: the journal read to its last page, come from `flooded.foot`.
-- `sideroom.cellCatch1`: up the steps, out of the water, in the cell, come from `flooded.catch1`.
-- `sideroom.readCatch1`: the journal read to its last page, come from `flooded.catch1`.
-- `sideroom.cellCatch2`: up the steps, out of the water, in the cell, come from `flooded.catch2`.
-- `sideroom.readCatch2`: the journal read to its last page, come from `flooded.catch2`.
-- `sideroom.cellCatch3`: up the steps, out of the water, in the cell, come from `flooded.catch3`.
-- `sideroom.readCatch3`: the journal read to its last page, come from `flooded.catch3`.
-- `sideroom.cell`: up the steps, out of the water, in the cell (made by a preset, it stands at stop 1 of the area's path in `world/layout.json`, counted from 0).
-- `sideroom.read`: the journal read to its last page.
+- `sideroom.readFoot`: the journal read to its last page, come from `flooded.foot` (the same place as `sideroom.cellFoot`).
+- `sideroom.cellCatch1`: up the steps, out of the water, in the cell, come from `flooded.catch1` (the same place as `sideroom.cellFoot`).
+- `sideroom.readCatch1`: the journal read to its last page, come from `flooded.catch1` (the same place as `sideroom.cellFoot`).
+- `sideroom.cellCatch2`: up the steps, out of the water, in the cell, come from `flooded.catch2` (the same place as `sideroom.cellFoot`).
+- `sideroom.readCatch2`: the journal read to its last page, come from `flooded.catch2` (the same place as `sideroom.cellFoot`).
+- `sideroom.cellCatch3`: up the steps, out of the water, in the cell, come from `flooded.catch3` (the same place as `sideroom.cellFoot`).
+- `sideroom.readCatch3`: the journal read to its last page, come from `flooded.catch3` (the same place as `sideroom.cellFoot`).
+- `sideroom.cell`: up the steps, out of the water, in the cell (the same place as `sideroom.cellFoot`; made by a preset, it stands at stop 1 of the area's path in `world/layout.json`, counted from 0).
+- `sideroom.read`: the journal read to its last page (the same place as `sideroom.cellFoot`).
 
 What the walker does to move on:
 

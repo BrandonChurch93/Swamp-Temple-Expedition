@@ -436,3 +436,67 @@ it('locates a dropped disc and waits for both hands at its shared place under ei
     act('fit', 'disc');
   }
 });
+
+it('offers the optional journal from every ledge and returns to the same catches under both policies', () => {
+  const visits = [
+    ['flooded.foot', 'Foot', 'Duck underwater by the stairs.'],
+    ['flooded.catch1', 'Catch1', 'Pull the second ring.'],
+    ['flooded.catch2', 'Catch2', 'Pull the third ring.'],
+    ['flooded.catch3', 'Catch3', 'Follow the wall to ring four.'],
+    ['flooded.open', '', null],
+  ] as const;
+  const wait = HINTS.afterSeconds * tickHz;
+  for (const inHeadset of [false, true]) {
+    const watch = new HintWatch();
+    let { walker } = startWalk(table, seed);
+    let tick = 0;
+    const act = (verb: string, thing?: string) => {
+      const result = step(table, walker, { verb, thing });
+      expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+      walker = result.walker;
+      tick += 1;
+    };
+    const delayed = (at: string, words: string | null) => {
+      expect(walker.at).toBe(at);
+      const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, inHeadset);
+      expect(shown(0)).toBeNull();
+      expect(shown(wait - 1)).toBeNull();
+      expect(shown(wait)).toBe(words);
+      tick += wait;
+    };
+    for (const input of outlineOf(table)) {
+      if (walker.at === 'flooded.foot') break;
+      act(input.verb, input.thing);
+    }
+    for (const [i, [ledge, suffix, next]] of visits.entries()) {
+      const cell = 'sideroom.cell' + suffix;
+      expect(walker.at).toBe(ledge);
+      act('turn aside');
+      delayed(cell, 'Free a hand to read.');
+      act('stow', 'machete');
+      delayed(cell, 'Read the journal.');
+      act('walk back');
+      expect(walker.at).toBe(ledge);
+
+      act('hold', 'machete');
+      act('turn aside');
+      delayed(cell, 'Free a hand to read.');
+      act('set down', 'lantern');
+      delayed(cell, 'Read the journal.');
+      act('read', 'journal');
+      delayed('sideroom.read' + suffix, null);
+      act('close', 'journal');
+      act('pick up', 'lantern');
+      delayed('sideroom.read' + suffix, null);
+      act('stow', 'lantern');
+      act('walk back');
+      delayed(ledge, next);
+      if (ledge === 'flooded.open') break;
+
+      if (i === 0) act('duck');
+      act('pull', `ring ${i + 1}`);
+      if (i === 0) act('rise');
+      act('hold', 'lantern');
+    }
+  }
+});
