@@ -30,7 +30,7 @@
     {"act": "rise", "verb": "rise", "thing": null, "states": ["flooded.under1"], "words": "Lift your head.", "standIn": true},
     {"act": "pull ring 2", "verb": "pull", "thing": "ring 2", "states": ["flooded.catch1"], "words": "Pull the second ring.", "standIn": true},
     {"act": "pull ring 3", "verb": "pull", "thing": "ring 3", "states": ["flooded.catch2"], "words": "Pull the third ring.", "standIn": true},
-    {"act": "pull ring 4", "verb": "pull", "thing": "ring 4", "states": ["flooded.catch3"], "words": "Pull the fourth ring.", "standIn": true},
+    {"act": "pull ring 4", "verb": "pull", "thing": "ring 4", "states": ["flooded.catch3"], "words": "Follow the wall to ring four.", "standIn": true},
     {"act": "read journal", "verb": "read", "thing": "journal", "states": ["sideroom.cell"], "words": "Read the journal.", "standIn": true},
     {"act": "take idol", "verb": "take", "thing": "idol", "states": ["heart.freed"], "words": "Take the jade idol.", "standIn": true},
     {"act": "squeeze through gap", "verb": "squeeze through", "thing": "gap", "states": ["escape.logrun"], "words": "Squeeze through the gap.", "standIn": true},

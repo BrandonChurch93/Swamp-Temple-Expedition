@@ -106,6 +106,33 @@ describe('the page\'s line of the next owed act', () => {
     expect(proof.behind).toEqual(['walk in roots.murals: "Light the murals."']);
   });
 
+  it('gives the wall clue only after twelve seconds at the third catch, until a correct or wrong pull', () => {
+    const clue = 'Follow the wall to ring four.';
+    const wait = 12 * tickHz;
+    for (const session of [false, true]) for (const [ring, next] of [['ring 4', 'flooded.open'], ['ring 2', 'flooded.foot']] as const) {
+      const watch = new HintWatch();
+      let { walker } = startWalk(table, seed);
+      let tick = 0;
+      const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, session);
+      for (const input of outlineOf(table)) {
+        if (walker.at === 'flooded.catch3') break;
+        expect(shown(0)).not.toBe(clue);
+        expect(shown(wait)).not.toBe(clue);
+        walker = step(table, walker, input).walker;
+        tick += wait + 1;
+      }
+      expect(walker.at).toBe('flooded.catch3');
+      expect(shown(0)).toBeNull();
+      expect(shown(wait - 1)).toBeNull();
+      expect(shown(wait)).toBe(clue);
+      walker = step(table, walker, { verb: 'pull', thing: ring }).walker;
+      tick += wait + 1;
+      expect(walker.at).toBe(next);
+      expect(shown(0)).toBeNull();
+      expect(shown(wait)).not.toBe(clue);
+    }
+  });
+
   it('none in the last state, and none in a state no row names', () => {
     expect(hintLine(HINTS, table.last, [], HINTS.afterSeconds * 1000)).toBe(null);
     const named = new Set(HINTS.rows.flatMap((r) => r.states));
