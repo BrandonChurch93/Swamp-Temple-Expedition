@@ -8,7 +8,7 @@ import type {
 import { handActsIn, handRingsOf, ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { LayoutSolid, WalkSources } from './sources.ts';
-import { actsFrom, play, startWalk, step as stepTable } from './step.ts';
+import { actsFrom, pickUpAtGrip, play, startWalk, step as stepTable } from './step.ts';
 import { floorUnder, headOf, headUnder, isStepCue, stepFalls, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
@@ -912,7 +912,9 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       table: () => table,
       stream: streamOf(before.seed, s.name, `tick/${tick}`),
       act(input: Input, where?: { p?: Vec3; met?: string }): StepResult {
-        const r = stepTable(world.table, table, input);
+        const r = input.verb === 'pick up' && input.thing && where?.p && !deck
+          ? pickUpAtGrip(input.thing, { system: s, tick: ctx, palm: where.p, floors, stops, holes, waters })
+          : stepTable(world.table, table, input);
         if (r.ok) table = r.walker;
         else events.push({ kind: 'refused', system: s.name, what: `${input.verb}${input.thing === undefined ? '' : ` ${input.thing}`}`, why: r.why ?? '' });
         for (const event of r.events) events.push({ kind: 'table', ...(r.act === undefined ? {} : { act: r.act }), event });

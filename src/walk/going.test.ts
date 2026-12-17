@@ -3,6 +3,7 @@
 // point is that of the room furthest toward the way out that the walker has come into (kit/05-ARCHITECTURE.md, The state).
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
+import { systems as hands } from '../hands/systems.ts';
 import type { Ground, Shape, System, TickEvent, TickInputs, Vec3, WorldState } from './contract.ts';
 import { awayFrom, moveToward } from './drive.ts';
 import { readWalkSources } from './sources-node.ts';
@@ -375,4 +376,81 @@ it('keeps a dropped light on the crossing bed through both wades, and the disc t
   act('walk back');
   act('pick up', 'disc');
   expect(walker.tools.disc).toBe('hand');
+});
+
+describe('a close grip across an open, flat border', () => {
+  // The real hands at the boardwalk and roots presets. The test floor puts one tick
+  // between places; only the feet change places, only the hands report pickups.
+  function trial(kind: 'open' | 'gap' | 'wall' | 'high' | 'low' | 'lost' | 'murals' | 'uncut') {
+    const hall = kind === 'murals' || kind === 'uncut';
+    const preset = hall ? 'roots' : 'boardwalk';
+    const base = presetPlace(sources, preset);
+    const stride = cfg.walk.walkSpeedMps / hz;
+    const strip = (from: number, to: number, top = 0, height = 1): Shape => {
+      const [x, z] = spot(base, (from + to) / 2, 0);
+      return { kind: 'box', centre: [x, base.p[1] + top - height / 2, z], size: [2, height, to - from], turnYDeg: base.yawDeg };
+    };
+    const route = hall ? ['roots.curtains', 'roots.thin'] : ['boardwalk.curtain', 'landing.run', 'landing.dock'];
+    const ground: Ground = {
+      floors: [{ id: 'near', shape: strip(-1, 0.4) }],
+      solids: kind === 'wall' ? [{ id: 'wall', shape: strip(0.39, 0.41, 2, 2) }] : [],
+      waters: [],
+      places: route.map((state, i) => ({ state, shape: strip((i - 0.4) * stride, (i + 0.4) * stride) })),
+    };
+    if (kind !== 'lost') ground.floors.push({ id: 'far', shape: strip(kind === 'gap' ? 0.401 : 0.4, 2, kind === 'high' ? 0.05 : kind === 'low' ? -0.05 : 0) });
+    const scene: System = {
+      name: 'test border', ground: () => ground, make: () => null,
+      step(slot, tick) {
+        if (kind === 'murals' && tick.tick === 1) tick.act({ verb: 'cut', thing: 'roots' });
+        return slot;
+      },
+    };
+    const w = makeWorld(sources, [scene, ...hands]);
+    let s = makeState(w, cfg.seed, preset);
+    const tick = (closed: boolean, forward = 0, height = 0.45) => {
+      const inputs = stillInputs(w);
+      inputs.hands.other.p = [0, height, -0.65];
+      inputs.grip.other = closed;
+      inputs.move.forward = forward;
+      const r = stepState(w, s, inputs);
+      s = r.state;
+      return s.walker.table;
+    };
+    const cross = (from: string, to: string, forward: number) => {
+      expect(tick(false).lies.lantern).toBe(from);
+      const there = tick(false, forward);
+      expect(there.at).toBe(to);
+      expect(there.tools.lantern).toBe('down');
+      expect(there.lies.lantern).toBe(from);
+      expect(step(w.table, there, { verb: 'pick up', thing: 'lantern' }).ok).toBe(false);
+      expect(tick(true, 0, 1).tools.lantern).toBe('down');
+      tick(false);
+      return tick(true).tools.lantern;
+    };
+    expect(tick(true).tools.lantern).toBe('hand');
+    return { tick, cross };
+  }
+
+  it('takes the lantern both ways on the planks, never by a table command or a distant grip', () => {
+    const { cross } = trial('open');
+    expect(cross('boardwalk.curtain', 'landing.run', 1)).toBe('hand');
+    expect(cross('landing.run', 'landing.dock', 1)).toBe('hand');
+    expect(cross('landing.dock', 'landing.run', -1)).toBe('hand');
+    expect(cross('landing.run', 'boardwalk.curtain', -1)).toBe('hand');
+  });
+
+  it('accepts only the uncovered murals, not their movement alias', () => {
+    expect(trial('murals').cross('roots.murals', 'roots.thin', 1)).toBe('hand');
+    expect(trial('uncut').cross('roots.curtains', 'roots.thin', 1)).toBe('down');
+  });
+
+  it('does not reach across a gap, through a wall, up or down a step, or recover a lost item', () => {
+    for (const kind of ['gap', 'wall', 'high', 'low'] as const) {
+      expect(trial(kind).cross('boardwalk.curtain', 'landing.run', 1), kind).toBe('down');
+    }
+    const { tick } = trial('lost');
+    expect(tick(false).tools.lantern).toBe('lost');
+    expect(tick(false, 1).at).toBe('landing.run');
+    expect(tick(true).tools.lantern).toBe('lost');
+  });
 });

@@ -2,6 +2,7 @@
 // Pure and fixed: no clock, no draw of the language's own. The one drawn number, the hits a creature takes in a fight,
 // comes from the seed (creatures.note). Time passes only by the input `wait`, in the seconds it names.
 import { hash01, hashText } from '../core/random.ts';
+import { acrossFloor, type FloorGrip } from './floor-grip.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, MessageRow, SetBackRow, StateRow, StepResult, ToolPlace, ToolRow, WalkEvent, WalkTable, Walker } from './types.ts';
 
 /** The inputs of the hands, good in every state. Every other verb is a row of the table. */
@@ -200,7 +201,13 @@ function refuse(walker: Walker, why: string, events: WalkEvent[] = []): StepResu
   return { ok: false, walker, why, events };
 }
 
-function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepResult {
+/** The same hand transaction as step, for a physical grip across a certified floor join. */
+export function pickUpAtGrip(thing: string, grip: FloorGrip): StepResult {
+  const table = grip.tick.world.table;
+  return hand(table, indexOf(table), grip.tick.table(), { verb: 'pick up', thing }, grip);
+}
+
+function hand(table: WalkTable, ix: Index, walker: Walker, input: Input, grip?: FloorGrip): StepResult {
   const n = table.numbers;
   const events: WalkEvent[] = [];
   // The walker handed in is never changed: it is copied once the input is known to be one he can do, and not before.
@@ -247,8 +254,8 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input): StepRe
       events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: lost ? 'lost' : 'set down' });
     } else if (input.verb === 'pick up') {
       if (place !== 'down') return refuse(walker, 'it does not lie within reach');
-      // A thing lies where it was set down, and is picked up only there.
-      if (!withinReach(table, walker, t.id)) return refuse(walker, `it lies in \`${walker.lies[t.id]}\`, not here`);
+      // A table input alone can pick up only in the drop place.
+      if (!withinReach(table, walker, t.id) && !(grip && acrossFloor(grip, t))) return refuse(walker, `it lies in \`${walker.lies[t.id]}\`, not here`);
       if (handsFull(table, walker) + t.hands > table.numbers.hands) return refuse(walker, 'the hands are full');
       w = copyOf(walker);
       w.tools[t.id] = 'hand';
