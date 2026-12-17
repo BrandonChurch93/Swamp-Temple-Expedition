@@ -797,3 +797,53 @@ describe('the page belongs to this hold alone', () => {
     }
   });
 });
+
+describe('the wrist and fingers on the camp spanner', () => {
+  for (const hand of HAND_NAMES) it(`fits only the ${hand} skin to the turning iron until release`, () => {
+    const w = new Walk();
+    const slot = structuredClone(w.hands);
+    delete slot.spanner;
+    const sample = (h: HandName) => ({
+      pose: skinPose(w.world, slot, h), curl: curlOf(w.world, slot, h), bones: bonesAt(w.world, slot, h),
+    });
+    const far = hand === 'main' ? 'other' : 'main';
+    const free = sample(hand), off = sample(far);
+    const n = buildOf(w.world);
+    const wrist = n.spannerGrip[hand];
+    expect(Math.sign(wrist.p[0])).toBe(hand === 'main' ? 1 : -1);
+    const fingers = bonesOf(sideOfHand(hand), 0.74, false, n.fingerPartDeg);
+    const poses: Pose[] = [
+      { p: [-0.33, 1.28, -0.41], q: turnOf(37, -26) },
+      { p: [0.19, 0.95, -0.26], q: turnOf(-71, 18) },
+    ];
+    for (const pose of poses) {
+      slot.spanner = { hand, rest: [-1, 0, 2], pose };
+      const before = structuredClone(slot);
+      const held = sample(hand);
+      const [x, y, z, s] = pose.q;
+      const offset: Vec3 = [held.pose.p[0] - pose.p[0], held.pose.p[1] - pose.p[1], held.pose.p[2] - pose.p[2]];
+      turnedBy(offset, [-x, -y, -z, s]).forEach((v, i) => expect(v).toBeCloseTo(wrist.p[i], 12));
+      quatTimes([-x, -y, -z, s], held.pose.q).forEach((v, i) => expect(v).toBeCloseTo(wrist.q[i], 12));
+      expect(held.curl).toBe(0.74);
+      for (const name of Object.keys(fingers)) {
+        if (/^(thumb|index|middle|ring|little)_/.test(name)) expect(held.bones[name]).toEqual(fingers[name]);
+      }
+      expect(sample(far)).toEqual(off);
+      expect(sample(hand)).toEqual(held);
+      expect(slot).toEqual(before);
+      slot.spanner.hand = null;
+      expect(sample(hand)).toEqual(free);
+      expect(sample(far)).toEqual(off);
+    }
+  });
+
+  it('rejects invalid curl, positions and non-unit wrist turns', () => {
+    const w = new Walk();
+    for (const bad of [{ curl01: 1.01 }, { curl01: -0.01 }, { other: { p: [0, NaN, 0], q: [0, 0, 0, 1] } },
+      { main: { p: [0, 0, 0], q: [0, 0, 1, 1] } }]) {
+      const config = structuredClone(w.world.sources.config);
+      Object.assign((config.hands as unknown as { build: ReturnType<typeof buildOf> }).build.spannerGrip, bad);
+      expect(() => buildOf({ sources: { ...w.world.sources, config } })).toThrow(/spannerGrip/);
+    }
+  });
+});

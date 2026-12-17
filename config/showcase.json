@@ -2107,6 +2107,23 @@
         0.06
       ],
       "oldToolSizeMNote": "The disused iron spanner in the side room: length, thickness and width of its box, in metres. The build's starting number, set in Phase 2 (addendum 005, rule 23).",
+      "spannerGrip": {
+        "curl01": 0.74,
+        "curl01Note": "Starting finger curl for either hand on the spanner, from open (0) to closed (1), with the usual finger spacing (005, rule 23).",
+        "other": {
+          "p": [-0.018872330860230813, -0.005163118515202137, 0.07755978412203238],
+          "pNote": "Starting left wrist position in metres in the spanner file's frame (005, rule 23).",
+          "q": [0.28794178800827275, -0.09981017235053052, -0.03593377368466664, 0.9517542855814916],
+          "qNote": "Starting left wrist turn in the spanner file's frame, unit quaternion xyzw (005, rule 23)."
+        },
+        "main": {
+          "p": [0.0024377756557291824, -0.0059973003389701745, 0.07740963985548013],
+          "pNote": "Starting right wrist position in metres in the spanner file's frame (005, rule 23).",
+          "q": [0.3002715284698574, 0.11333058449509903, 0.0239615424775386, 0.9467940812502326],
+          "qNote": "Starting right wrist turn in the spanner file's frame, unit quaternion xyzw (005, rule 23)."
+        }
+      },
+      "spannerGripNote": "Measured starting fits for the two hand skins on the camp spanner. Drawing only: the spanner stays at its slot pose (005, rule 23).",
       "handSizeM": [
         0.09,
         0.05,

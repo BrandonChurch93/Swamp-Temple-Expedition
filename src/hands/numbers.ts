@@ -1,7 +1,7 @@
 // The numbers of the hands, read from config/showcase.json (hands.build) by code: no number of the hands is
 // written here. Each of them is the build's starting number (addendum 005, rule 23).
 import { PUBLIC_DIR } from '../core/public-dir.ts';
-import type { Vec3, World } from '../walk/contract.ts';
+import type { Pose, Vec3, World } from '../walk/contract.ts';
 
 /** The unit of this folder, a key of `units` in the config, and the name of its slot in the one state. */
 export const HANDS = 'hands';
@@ -36,6 +36,7 @@ export interface HandsBuild {
     leafGapM: number; inkLiftM: number; doorScale: number;
   };
   oldToolSizeM: Vec3;
+  spannerGrip: { curl01: number } & Record<HandName, Pose>;
   handSizeM: Vec3;
   macheteBladeM: Vec3;
   macheteGripM: Vec3;
@@ -103,6 +104,12 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   if (from === null || typeof from !== 'object') throw new Error('The hands: config/showcase.json holds no `hands.build`.');
   const wrong: string[] = [];
   const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+  const spanner = from.spannerGrip as HandsBuild['spannerGrip'] | undefined;
+  if (!spanner || !number(spanner.curl01) || spanner.curl01 < 0 || spanner.curl01 > 1 || !HAND_NAMES.every((hand) => {
+    const wrist = spanner[hand];
+    return wrist && Array.isArray(wrist.p) && wrist.p.length === 3 && wrist.p.every(number) &&
+      Array.isArray(wrist.q) && wrist.q.length === 4 && wrist.q.every(number) && Math.abs(Math.hypot(...wrist.q) - 1) <= 1e-6;
+  })) wrong.push('spannerGrip');
   const journal = from.journal as Partial<HandsBuild['journal']> | undefined;
   if (!journal || !number(journal.yawDeg) || !number(journal.tiltDeg) || !number(journal.supportTurnDeg) ||
     !Array.isArray(journal.inkColour) || journal.inkColour.length !== 3 || !journal.inkColour.every((v) => number(v) && v >= 0 && v <= 1) ||
