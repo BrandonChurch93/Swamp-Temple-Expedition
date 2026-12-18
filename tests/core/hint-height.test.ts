@@ -78,3 +78,17 @@ describe('where the page reads the head (src/capture/interface.ts, read as text)
     for (const key of ['headsetLineLowestM', 'headsetLineHighestM', 'headsetLineDropM']) expect(page.match(new RegExp(key, 'g'))?.length, key).toBe(1);
   });
 });
+
+it('drops both copies of the hint on a display change even when no tick runs', () => {
+  const page = read('src/capture/interface.ts');
+  const start = page.indexOf('clearVisitHint = () => {');
+  expect(start).toBeGreaterThan(0);
+  const reset = page.slice(start, page.indexOf('};', start));
+  for (const name of ['sessionHint', 'sessionHintAt', 'sessionHintHeightM']) expect(reset).toContain(name + ' = null;');
+  expect(reset).toContain('hintLine.clear();');
+  expect(reset).toContain('if (hint) writeDesktopHint(hint, null);');
+  expect(reset).not.toMatch(/\b(?:clock|watch)\b/);
+  const change = page.slice(page.indexOf('sessionFrame, mainSideAsked, active => {'), page.indexOf('const afterSession = sessionLeft;'));
+  expect(change).toMatch(/clearVisitHint\(\);\s*session = active \? true : null;/);
+  expect(page).toContain('const onPage = session === null && hint !== null');
+});

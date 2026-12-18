@@ -492,6 +492,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let buttonsOfFrame: () => void = () => undefined;
   let saysOfFrame: () => void = () => undefined;
   let sessionLeft: () => void = () => undefined;
+  /** Drop only the words and placement from the previous display, not the wait for the next act. */
+  let clearVisitHint: () => void = () => undefined;
   /** How many ticks of the dark of a start-again made in a session are still to come (engine.headsetAgainDarkSeconds); none at every other time. */
   let againDarkLeft = 0;
   /**
@@ -914,8 +916,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       const watch = new HintWatch(undefined, config.messages.readDistanceM);
       // Where the session's line is laid (the lead's ruling SS-12 of Dec 14, 2026, point 5): before the head, by the end's line's own rule and its two keys.
       const hintLine = new EndingLine({ awayDegrees: config.engine.headsetEndingAwayDegrees, awayTicks: ticksOfSeconds(config.engine.headsetEndingAwaySeconds, config.clock.tickHz) });
+      clearVisitHint = () => {
+        sessionHint = null;
+        sessionHintAt = null;
+        sessionHintHeightM = null;
+        hintLine.clear();
+        if (hint) writeDesktopHint(hint, null);
+      };
       clock.onTick(() => {
-        const onPage = hint !== null && document.getElementById('keys')?.hidden === false;
+        const onPage = session === null && hint !== null && document.getElementById('keys')?.hidden === false;
         const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, session !== null ? headset : null);
         const before = sessionHint;
         sessionHint = session !== null ? words : null;
@@ -1239,6 +1248,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     spare.begin();
     return enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, frame, ended, side);
   }, sessionFrame, mainSideAsked, active => {
+    // The first frame on the other display may draw before the next tick.
+    clearVisitHint();
     session = active ? true : null;
     if (!active) return sessionLeft();
     if (!handed.loaded && run?.inputCount === 0) reachCue?.entered();
