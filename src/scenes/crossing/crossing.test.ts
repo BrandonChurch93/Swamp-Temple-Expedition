@@ -4,20 +4,111 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { builtWaterOf, standInsOf, type BuiltModel } from '../../core/draw.ts';
+import { walkSeam } from '../../capture/walked.ts';
+import { gatherDrawings, gatherHandsSlots } from '../../capture/world.ts';
+import { builtWaterOf, markFaultsOf, standInsOf, type BuiltModel } from '../../core/draw.ts';
+import { awayFrom, moveToward, REACHED_M } from '../../walk/drive.ts';
+import { WALKER_PART } from '../../walk/marks.ts';
+import { gatherSystems } from '../../walk/systems.ts';
 import { allSetBacks } from '../../walk/table.ts';
 import { partOf, pointAt, thingOf } from '../area.ts';
 import { reachAt } from '../reach.ts';
 import { ownParts, stillStandIns } from '../standins.ts';
-import { makeState, stillInputs } from '../../walk/state.ts';
+import { makeState, makeWorld, slotOf, stillInputs } from '../../walk/state.ts';
 import { actsIn, drawn, farFrom, foundIn, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
-import { UNIT, statesOfTheFall } from './system.ts';
+import { drawing } from './draw.ts';
+import { brushAt, UNIT, statesOfTheFall, type CrossingSlot } from './system.ts';
 
 const disc = thingOf(sources, UNIT, 'disc');
 const part = partOf(UNIT, disc.name);
 const setBack = allSetBacks(world.table).find((row) => row.obstacle.some((s) => s.startsWith(`${UNIT}.`)))!;
 const before = pointAt(sources, UNIT, -1);
+
+describe('the two lines of ripples by the legs', () => {
+  it('passes on the crossing sheet alongside the moving walker, rising and fading without leaving a ring', () => {
+    const whole = makeWorld(sources, gatherSystems());
+    const roundSides = (sources.config as unknown as { engine: { standInRoundSidesCount: number } }).engine.standInRoundSidesCount;
+    const seam = walkSeam(whole, gatherDrawings(), { roundSides, handsSlots: gatherHandsSlots() });
+    const sheet = stillStandIns(sources, UNIT).find(t => t.shape.kind === 'water')!;
+    const water = sources.layout.areas.find(a => a.unit === UNIT)!.solids.find(s => s.kind === 'water')!;
+    const surface = water.centre[1] + water.size![1] / 2;
+    const still = stillInputs(whole);
+    let state = makeState(whole, SEED, UNIT);
+    const marks = (s: CrossingSlot, n: number) => drawing.marks!(s, n, whole);
+    const lanes: number[] = [];
+    const signs: number[] = [];
+    expect(marks(slotOf<CrossingSlot>(state, UNIT), state.tick)).toEqual([]);
+    for (const stop of [1, 2]) {
+      const [x, , z] = pointAt(sources, UNIT, stop);
+      const goal: [number, number] = [x, z];
+      for (let i = 0; i < 700 && awayFrom(state, goal) > REACHED_M; i++) {
+        state = tick(state, { ...still, move: moveToward(whole, state, still, goal) }, [], whole);
+        const slot = slotOf<CrossingSlot>(state, UNIT);
+        if (!slot?.active || slot.active.born !== state.tick) continue;
+        const { active } = slot;
+        const saved = JSON.stringify(slot);
+        const first = brushAt(slot, state.tick, whole)!;
+        const depth = first.ripple[1] - first.shadow[1];
+        lanes.push(first.lane);
+        expect(marks(slot, state.tick - 1)).toEqual([]);
+        expect(marks(slot, state.tick)).toEqual([]);
+        let n = state.tick + 1;
+        const strengths: number[] = [];
+        for (; brushAt(slot, n + 1, whole); n++) {
+          const sample = brushAt(slot, n, whole)!;
+          const prev = brushAt(slot, n - 1, whole)!;
+          const list = marks(slot, n);
+          expect(markFaultsOf(list, n, [UNIT])).toEqual([]);
+          expect(list).toHaveLength(1);
+          const [m] = list;
+          expect([m.part, m.unit, m.bornTick]).toEqual([sheet.part, UNIT, n]);
+          expect(m.at).toEqual(sample.ripple);
+          expect(m.at[1]).toBe(surface);
+          const dx = m.at[0] - prev.ripple[0], dz = m.at[2] - prev.ripple[2];
+          expect(m.headingDeg).toBeCloseTo(Math.atan2(-dx, -dz) * 180 / Math.PI, 10);
+          expect(m.speedMps).toBeCloseTo(Math.hypot(dx, dz) * sources.config.clock.tickHz, 10);
+          expect(m.strength).toBeCloseTo((sample.shadow[1] - first.shadow[1]) / depth, 10);
+          expect(m.strength).toBeGreaterThan(0);
+          strengths.push(m.strength);
+        }
+        expect(brushAt(slot, n, whole)).toBeDefined();
+        expect(marks(slot, n)).toEqual([]);
+        expect(marks(slot, n + 1)).toEqual([]);
+        const mid = (n + state.tick) / 2;
+        const peak = marks(slot, mid);
+        expect(peak[0].strength).toBe(Math.max(...strengths));
+        expect(peak[0].strength).toBeGreaterThan(strengths[0]);
+        expect(strengths.at(-1)).toBeCloseTo(strengths[0], 10);
+        signs.push(Math.sign(peak[0].headingDeg!));
+        expect(marks(JSON.parse(saved), mid)).toEqual(peak);
+        expect(JSON.stringify(slot)).toBe(saved);
+
+        // The next real moving tick gathers both the leg wake and this first ripple.
+        const next = tick(state, { ...still, move: moveToward(whole, state, still, goal) }, [], whole);
+        const list = seam.picture(next).waterMarks ?? [];
+        expect(list.filter(m => m.part === sheet.part)).toEqual(marks(slot, next.tick));
+        expect(list.some(m => m.part === WALKER_PART && (m.speedMps ?? 0) > 0)).toBe(true);
+        expect(marks({ ...slot, spent: 0 }, mid)).toEqual([]);
+        for (const bad of [{ x: water.centre[0] + water.size![0] }, { z: NaN }, { side: 0 },
+          { surface: water.centre[1] }, { born: active.born + 0.5 }]) {
+          expect(marks({ ...slot, active: { ...active, ...bad } }, mid)).toEqual([]);
+        }
+      }
+    }
+    expect(lanes).toEqual([1, 2]);
+    expect(signs[0] * signs[1]).toBe(-1);
+  });
+
+  it('is quiet without a pass, including a still start and a preset already in the water', () => {
+    const start = makeState(world, SEED, UNIT);
+    const waiting = tick(start, stillInputs(world));
+    const later = stateIn(UNIT, 'crossing.water');
+    for (const s of [waiting, later]) expect(drawing.marks!(slotOf<CrossingSlot>(s, UNIT), s.tick, world)).toEqual([]);
+    expect(drawing.marks!(null, waiting.tick, world)).toEqual([]);
+    expect(drawing.marks!({ spent: 3 }, waiting.tick, world)).toEqual([]);
+  });
+});
 
 describe('the crossing', () => {
   it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id, and beside them only the built way of steps', () => {
