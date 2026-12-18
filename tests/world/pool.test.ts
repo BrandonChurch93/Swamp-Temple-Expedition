@@ -1301,4 +1301,55 @@ describe('built room water beyond the highest pool', () => {
     up();
     expect(sheet.visible).toBe(true);
   });
+
+  it('builds the pool from an unrepresented stand-in, not from a rejected drawer or a missing built sheet', () => {
+    const s = sheetAt('declared pool', mid[0], room.waterY, mid[2]);
+    const owner = areaAt(areas, overWater)!;
+    const choose = new SecondarySheets(look, sides, areas);
+    const group = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+    const pick = (...things: unknown[]) => choose.assemble(pictureOf(things, overWater), group, camera,
+      owner, 1, b => areaAt(areas, b.pose.p), () => null);
+    const declared = pick(s);
+    expect(declared.pool?.waterY).toBe(room.waterY);
+    expect(declared.primary.triangles).toEqual(standInTriangles(pictureOf([s], overWater), sides).water);
+    expect(declared.primary.hide.size).toBe(0);
+    expect(declared.rows).toEqual([]);
+    expect(pick(s, s).pool).toBeNull();
+    const built = builtWaterOf(s);
+    const lost = pick(built);
+    expect(lost.pool).toBeNull();
+    expect(lost.rows[0]).toMatchObject({ by: 'fallback', submitted: false, matteSubmitted: false });
+    expect(pick(s, low).pool).toBeNull();
+    const raw = flat(built);
+    raw.userData = { unit, part: s.part, piece: null, standIn: true };
+    group.add(raw);
+    raw.visible = false;
+    expect(pick(s).pool).toBeNull();
+    raw.visible = true;
+    expect(pick(s).primary.hide.has(raw)).toBe(true);
+    const nest = new THREE.Group();
+    group.add(nest);
+    nest.add(raw);
+    expect(pick(s).pool).toBeNull();
+    group.remove(nest);
+    expect(pick(s).pool?.waterY).toBe(room.waterY);
+  });
+
+  it('keeps the carried point light through mirror and main, restoring sun and prior darkness even on error', () => {
+    const f = fixture(overWater, [anchor]);
+    const sun = f.group.children.find(o => o instanceof THREE.DirectionalLight)!;
+    const lamp = new THREE.PointLight(), off = new THREE.AmbientLight();
+    off.visible = false;
+    f.group.add(lamp, off);
+    const states: boolean[][] = [];
+    f.controls.inspect = () => { states.push([sun.visible, lamp.visible, off.visible]); };
+    f.controls.fail = 'main';
+    expect(() => f.run(0)).toThrow('main');
+    expect([sun.visible, lamp.visible, off.visible]).toEqual([true, true, false]);
+    f.controls.fail = '';
+    f.run(1);
+    expect(states).toEqual(Array(4).fill([false, true, false]));
+    expect([sun.visible, lamp.visible, off.visible]).toEqual([true, true, false]);
+  });
 });

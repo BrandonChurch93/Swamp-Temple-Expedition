@@ -1,7 +1,7 @@
 // Secondary room sheets keep their own geometry. They neither select a pool nor own a mirror.
 // The standard material keeps the room and carried lights; only its fragment normal moves.
 import * as THREE from 'three';
-import type { BuiltWater, PlanPoint, WaterSheet } from '../core/draw.ts';
+import { builtWaterOf, type BuiltWater, type PlanPoint, type WaterSheet } from '../core/draw.ts';
 import { trianglesOf, type WorldPicture } from '../core/standins.ts';
 import type { LookNumbers } from './look.ts';
 import { roomSheetsOf, wetRoomOf, type WetRoom } from './pool.ts';
@@ -321,16 +321,29 @@ export class SecondarySheets {
   assemble(picture: WorldPicture, group: THREE.Object3D, camera: THREE.Camera, room: Owner, time: number,
            owner: (s: BuiltWater) => Owner | null, issue: (s: BuiltWater) => string | null): Assembly {
     const sides = this.sides, near = this.look.water.mirrorKeepUnderM;
-    const rows: Row[] = picture.things.filter(isSheet).map(s => {
+    const sheets = picture.things.filter(isSheet);
+    // In a stand-in picture the outline can be the only representation of the
+    // water. The look then makes the surface itself; there is no mesh to hide.
+    // A drawer anywhere under this part (even hidden or nested) rules that out.
+    // Never let a missing stand-in choose a mirror for built sheets.
+    const standInsOnly = sheets.length > 0 && sheets.every(s => s.is === 'standin');
+    const present = new Set<string>();
+    if (standInsOnly) group.traverse(o => {
+      if (typeof o.userData.part === 'string') present.add(o.userData.part);
+    });
+    const rows: Row[] = sheets.map(s => {
       const flat = s.is === 'water' ? flatOf(s, sides) : null;
       const valid = s.is === 'standin' || !!flat;
       const single = { ...picture, things: [s] };
       const world = valid ? standInTriangles(single, sides).water : new Float32Array();
       const ambiguous = duplicate(picture, s);
       const mesh = ambiguous ? null : direct(group, camera, s);
+      const fromOutline = standInsOnly && s.is === 'standin' && s.standIn === true && group.visible &&
+        !ambiguous && !present.has(s.part) && typeof s.unit === 'string' && !!s.unit.trim() &&
+        flatOf(builtWaterOf(s), sides) !== null;
       const reason = s.is === 'water' ? issue(s) : null;
       const why = !valid ? 'invalid horizontal water geometry' : reason ? reason : ambiguous ? 'ambiguous sheet key' :
-        !mesh ? 'no unique visible direct drawer' : s.is === 'water' &&
+        !mesh ? (fromOutline ? '' : 'no unique visible direct drawer') : s.is === 'water' &&
         (!matches(mesh, s, flat!) || !world.length || !world.every(Number.isFinite) || plan(world).some(t => !areaOfTriangle(t)))
         ? 'drawer geometry or pose does not match the sheet' : '';
       return { s, mesh, valid, world, why, top: false,
@@ -340,7 +353,7 @@ export class SecondarySheets {
     // and an absent drawer cannot promote a lower level to a new mirror.
     const bad = new Set(rows.filter(r => !r.valid).map(r => r.s));
     const safe = bad.size ? { ...picture, things: picture.things.filter(t => !isSheet(t) || !bad.has(t)) } : picture;
-    const eligible = new Set<WorldPicture['things'][number]>(rows.filter(r => !r.why && r.mesh).map(r => r.s));
+    const eligible = new Set<WorldPicture['things'][number]>(rows.filter(r => !r.why).map(r => r.s));
     const pool = wetRoomOf(safe, sides, room, near, eligible);
     const veto = new Set(rows.filter(r => r.why).map(r => r.s.part));
     const parts = pool ? roomSheetsOf(safe, sides, pool, near).parts.filter(part => !veto.has(part)) : [];
@@ -356,7 +369,7 @@ export class SecondarySheets {
     // Primary first; within a path the picture's stable order owns common area.
     for (const r of [...rows.filter(x => x.top), ...rows.filter(x => !x.top)]) {
       const { s, mesh, draw, world } = r;
-      if (r.why || !mesh) continue;
+      if (r.why || (!mesh && (!r.top || s.is !== 'standin'))) continue;
       if (!r.top) {
         if (s.is === 'standin') { draw.why = 'plain stand-in'; continue; }
         if (!boundedSheet(s, owner(s), this.areas) || !this.supported || !Number.isFinite(time)) {
@@ -371,9 +384,11 @@ export class SecondarySheets {
       draw.by = !data.length ? 'covered' : r.top ? 'primary' : 'secondary';
       draw.why = !data.length ? 'covered by earlier geometry at this height; consult the sample phase' :
         r.top ? 'room mirror or underwater lid' : 'lit moving sheet at its own level';
-      if (r.top) primary.hide.add(mesh);
-      else replace.add(mesh);
-      matte.delete(mesh);
+      if (mesh) {
+        if (r.top) primary.hide.add(mesh);
+        else replace.add(mesh);
+        matte.delete(mesh);
+      }
     }
     primary.triangles = new Float32Array(high);
     // Foam/risen logic only sees admitted primary water. Neither a rejected

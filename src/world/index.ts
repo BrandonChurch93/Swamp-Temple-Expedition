@@ -491,7 +491,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
               }
             }
             group.traverse(o => {
-              if ((o as THREE.Light).isLight && o.visible && !(o as THREE.PointLight).isPointLight) o.visible = false;
+              // Hide the drawer's sun and sky, never the walker's own point light.
+              if ((o as THREE.Light).isLight === true && o.visible && (o as THREE.PointLight).isPointLight !== true) {
+                o.visible = false;
+              }
             });
             defer(() => inside.showAlone(null));
             defer(() => roomWater.showLantern(true));
