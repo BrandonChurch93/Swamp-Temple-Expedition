@@ -277,7 +277,7 @@ const NO_CALL = { 'tools/lib/gate-seven.mjs': ['    for (const m of words.matchA
 /** The gate's command, from which the last case walks the imports. */
 const GATE = 'tools/gate.mjs';
 /** The one row of tools/gate.mjs that starts a command: the runner itself, which every call above goes through. */
-const RUNNER = "    const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });";
+const RUNNER = "    const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0', REAL_COMMANDS_START: cmd === 'npx' && args[0] === 'vitest' && args[1] === 'run' ? '1' : undefined } });";
 /** tools/lib/record.mjs: the one row that starts a command, and the row that opens the function it stands in. */
 const RECORD = 'tools/lib/record.mjs';
 const RECORD_START = "    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();";
@@ -902,6 +902,8 @@ describe('what the gate\'s command loads beside the three libraries (the lead\'s
     one(gateFaults(`${gate}\nspawnSync('git', ['push']);\n`), /names spawnSync or child_process in 2 row\(s\)/);
     expect(gateFaults(gate.replace("import { spawnSync } from 'node:child_process';", "import { spawnSync, execSync } from 'node:child_process';"))).toEqual(['tools/gate.mjs takes from child_process something other than spawnSync alone, in braces']);
     expect(gateFaults(gate.replace(RUNNER, RUNNER.replace('spawnSync(cmd, args,', "spawnSync('sh', ['-c', cmd],"))).length).toBe(1);
+    expect(gateFaults(gate.replace(RUNNER, RUNNER.replace("args[1] === 'run'", "args[1] === 'watch'")))).toHaveLength(1);
+    expect(gateFaults(gate.replace(RUNNER, RUNNER.replace('REAL_COMMANDS_START:', 'WRONG_SWITCH:')))).toHaveLength(1);
     // The walk over the real files with one of them changed: each change is named, and by the file's name.
     const other = [...files.keys()].find((name) => name !== GATE && name !== RECORD && !LIBS.includes(name));
     const withMore = (name, more) => loadedBy(GATE, (file) => (file === name ? `${real(file)}\n${more}\n` : real(file)));

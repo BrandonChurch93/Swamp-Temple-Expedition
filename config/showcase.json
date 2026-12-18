@@ -3567,6 +3567,10 @@
       "siteCopiesNote": "A starting value of the lead's ruling GC-3 of Dec 14, 2026. The folders of the tree that are kept copies of a built site: the machine that publishes holds one under out/. npm run hostcheck (tools/hostcheck.mjs), in its line site.ignored, lets a file of dist/ through whose twin lies inside one of these folders at the same path within that copy as the file's own path within dist/; a twin at any other path fails as before.",
       "note": "The build's starting number (Dec 3, 2026) for npm run hostcheck (tools/hostcheck.mjs): how long its browser waits at an address for the world to answer before the line on the headset feature (host.xrCheck) reads UNKNOWN."
     },
+    "lockcheck": {
+      "replayUnpackedMaxMb": 64,
+      "note": "The build's starting number (Dec 16, 2026; addendum 005, rule 23, by the lead's ruling GC-REPLAY-2 of Dec 16, 2026, 11:42 AM MT) for npm run lockcheck (tools/lockcheck.mjs): the most the one packed file it reads inside, the take takes/whole.take.json.gz, may unpack to, in MB of 1,048,576 bytes, a whole number above zero (64 MB is 67,108,864 bytes). A take that unpacks to more is refused and unpacked no further; where this key holds no such number the take is not read and the folder is refused. The reason for 64: about three times the whole walk's take of Dec 15, 2026 (20,579,355 bytes), so that the take may grow, and a small file that unpacks to very much more cannot fill the machine's memory. The file's packed bytes stay under budgets.site and repo.hostedFileMaxMb as every file's do. The lead may tune it with a logged reason."
+    },
     "judged": {
       "file": "out/work/judged/JUDGED.md",
       "progress": "kit/PROGRESS.md",

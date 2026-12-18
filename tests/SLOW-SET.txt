@@ -2,6 +2,7 @@
 # A file stands here only with measured seconds; it runs beside a landing when its builder names it for the changed code, and with the whole suite on each packet's head.
 # Seconds: perform's whole run on c7cea4436 (Dec 10, 2026), and for files newer than that run the deputy's single runs in the lead's clone.
 # Every test file stands in this list or in tests/QUICK-SET.txt; a file in neither fails the gate beside a landing. No file leaves either list without the lead's word.
+# Every invocation of this set or any of its files must explicitly set REAL_COMMANDS_START=1.
 tests/core/page.test.mjs 1181 s
 src/perform/whole.test.ts 603 s
 tests/tools/determinism.test.mjs 487 s

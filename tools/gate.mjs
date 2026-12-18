@@ -37,7 +37,7 @@ const ctx = {
   codeHashes: () => { try { return readCodeHashes(); } catch { return null; } },
   bytes: (path, n) => { try { const fd = openSync(rootPath(path), 'r'); const head = Buffer.alloc(n); const got = readSync(fd, head, 0, n, 0); closeSync(fd); return head.subarray(0, got); } catch { return null; } },
   run: (cmd, args) => {
-    const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
+    const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0', REAL_COMMANDS_START: cmd === 'npx' && args[0] === 'vitest' && args[1] === 'run' ? '1' : undefined } });
     return { code: got.status === null ? 1 : got.status, out: `${got.stdout || ''}${got.stderr || ''}` };
   },
   list: walk,

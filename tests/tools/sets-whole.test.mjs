@@ -206,6 +206,11 @@ describe('the two lists of test files on this tree', () => {
     expect(rowsOf(QUICK, quickText).rows.map((r) => r.path)).toContain('tests/tools/sets-whole.test.mjs');
   });
 
+  it('requires real command tests to run in both sets, including individual files', () => {
+    const instruction = '# Every invocation of this set or any of its files must explicitly set REAL_COMMANDS_START=1.';
+    for (const text of [quickText, slowText]) expect(text.split('\n').filter((row) => row === instruction)).toHaveLength(1);
+  });
+
   it('every test file stands in exactly one of the two; no row stands twice; no row names a file that is not there', () => {
     const faults = setsFaults({ files, quickText, slowText, takes, exists: existsHere, strays });
     expect(faults, `${faults.length} fault(s) between the ${files.length} test files and the two lists:\n${faults.join('\n')}\n`).toEqual([]);

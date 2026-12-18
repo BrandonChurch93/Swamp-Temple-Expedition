@@ -1,5 +1,6 @@
 # The quick set: the gate beside each group of landings, run whole. One test file a line.
 # Every test file not in tests/SLOW-SET.txt stands here; a file that builds a site or starts a browser, or that reads the built site and builds none, stands in the slow list whatever its seconds. It only grows; no file leaves it without the lead's word.
+# Every invocation of this set or any of its files must explicitly set REAL_COMMANDS_START=1.
 src/build/credits.test.ts
 src/build/notices.test.ts
 src/build/page-still.test.ts
