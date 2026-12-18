@@ -213,6 +213,7 @@ function plan(flat: Float32Array): Triangle[] {
 }
 
 function areaOfTriangle(t: Triangle): number { return Math.abs(side(...t)); }
+function snapPoint([x, z]: PlanPoint): PlanPoint { return [Math.fround(x), Math.fround(z)]; }
 
 function unique(world: Float32Array, prior: Map<number, Triangle[]>): number[] {
   const y = world[1];
@@ -230,7 +231,7 @@ function unique(world: Float32Array, prior: Map<number, Triangle[]>): number[] {
       pieces = pieces.flatMap(piece => minus(piece, mask));
     }
     for (const piece of pieces) {
-      const snapped = piece.map(([x, z]) => [Math.fround(x), Math.fround(z)]) as Triangle;
+      const snapped: Triangle = [snapPoint(piece[0]), snapPoint(piece[1]), snapPoint(piece[2])];
       if (areaOfTriangle(snapped)) for (const [x, z] of snapped) result.push(x, y, z);
     }
   }
