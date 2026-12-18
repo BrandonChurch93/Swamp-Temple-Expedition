@@ -86,6 +86,15 @@ export function turnedBy(v: Vec3, q: Quat): Vec3 {
   return [x + qw * tx + (qy * tz - qz * ty), y + qw * ty + (qz * tx - qx * tz), z + qw * tz + (qx * ty - qy * tx)];
 }
 
+/** Movement and its inverse use the same floor axes. Keep the projected direction as a vector:
+ * a trip through atan2 and back can change its last bits between replay engines. */
+export function moveBasis(q: Quat, rigYawDeg: number): { forward: [number, number]; right: [number, number] } {
+  const [x, , z] = turnedBy([0, 0, -1], q);
+  const h = Math.hypot(x, z);
+  const forward = h < 1e-9 ? facing(rigYawDeg) : turned(x / h, z / h, rigYawDeg);
+  return { forward, right: [-forward[1], forward[0]] };
+}
+
 /** The heading a pose faces, from its quaternion: where its -z points, seen from above. Straight up or down gives 0. */
 export function yawOf(q: Quat): number {
   const f = turnedBy([0, 0, -1], q);

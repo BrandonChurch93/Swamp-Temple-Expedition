@@ -8,7 +8,7 @@ import type {
 } from './contract.ts';
 import { handActsIn, handRingsOf, ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
 import { lampAt, lampStep, LAMP_SLOT } from './lampstep.ts';
-import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
+import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, moveBasis, quatOfYaw, quatTimes, topOf, turned } from './geometry.ts';
 import type { LayoutSolid, WalkSources } from './sources.ts';
 import { actsFrom, pickUpAtGrip, play, startWalk, step as stepTable } from './step.ts';
 import { floorUnder, headOf, headUnder, isStepCue, stepFalls, stepOf } from './steps.ts';
@@ -876,9 +876,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     gait = wet ? 'wade' : inputs.move.run ? 'run' : 'walk';
     // The wading speed comes in with the depth at his feet (./timing.ts): water that comes up over a floor slows him little by little.
     const speed = speedInWaterMps(world, inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps, before.walker.depthM);
-    const yaw = yawDeg + yawOf(inputs.head.q);
-    const [fx, fz] = facing(yaw);
-    const [rx, rz] = turned(1, 0, yaw);
+    const { forward: [fx, fz], right: [rx, rz] } = moveBasis(inputs.head.q, yawDeg);
     const d = (share * speed * world.tickSeconds) / length;
     dx += (fx * inputs.move.forward + rx * inputs.move.right) * d;
     dz += (fz * inputs.move.forward + rz * inputs.move.right) * d;

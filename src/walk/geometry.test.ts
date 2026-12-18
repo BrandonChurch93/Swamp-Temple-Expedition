@@ -5,8 +5,50 @@
 // outside. The numbers of the shapes and the points are the test's own; nothing of the layout is in it.
 // The broken copy: a form that takes every box as not turned is caught on the turned ones and on no other.
 import { describe, expect, it } from 'vitest';
-import type { Shape } from './contract.ts';
-import { gapOrDepth, gapTo, inside, turned } from './geometry.ts';
+import type { Quat, Shape, World, WorldState } from './contract.ts';
+import { moveToward } from './drive.ts';
+import { facing, gapOrDepth, gapTo, inside, moveBasis, turned, turnedBy } from './geometry.ts';
+
+describe('movement on the floor', () => {
+  // The tilted head and the rig after its turn at tick 4196. The oracle never passes through an angle.
+  const q: Quat = [-0.05936626737670808, -0.0362365217106089, -0.0021564542442336463, 0.9975760174027672];
+  const yaw = 3.479176700680997;
+  const [x, , z] = turnedBy([0, 0, -1], q);
+  const h = Math.hypot(x, z);
+  const [fx, fz] = turned(x / h, z / h, yaw);
+
+  it('projects before turning the rig, to the last bit, with right perpendicular to forward', () => {
+    const { forward, right } = moveBasis(q, yaw);
+    expect(forward).toEqual([fx, fz]);
+    expect(right).toEqual([-fz, fx]);
+    expect(forward[0] * right[0] + forward[1] * right[1]).toBe(0);
+    expect(forward[0]).toBeGreaterThan(0);
+    expect(forward[1]).toBeLessThan(0);
+    expect(right[0]).toBeGreaterThan(0);
+  });
+
+  it('keeps an exact sideways direction free of any residual forward component', () => {
+    const { forward, right } = moveBasis([0.5, 0.5, 0.5, 0.5], 0);
+    expect(forward).toEqual([-1, 0]);
+    expect(right[1]).toBe(-1);
+  });
+
+  it('uses the rig alone when looking straight up or straight down', () => {
+    const [a, b] = facing(-37);
+    for (const sign of [-1, 1]) {
+      expect(moveBasis([sign * Math.SQRT1_2, 0, 0, Math.SQRT1_2], -37)).toEqual({ forward: [a, b], right: [-b, a] });
+    }
+  });
+
+  it('drives toward each world axis with the inverse of the projected basis', () => {
+    // Dry ground at the origin, with targets farther than a single tick.
+    const world = { tickSeconds: 0.1, sources: { config: { walk: { walkSpeedMps: 1, build: { wadeFullDepthM: 1 } } } } } as World;
+    const state = { walker: { feet: [0, 0, 0], depthM: 0, rig: { yawDeg: yaw } } } as WorldState;
+    const head = { p: [0, 1, 0] as [number, number, number], q };
+    expect(moveToward(world, state, { head }, [1, 0])).toEqual({ forward: fx, right: -fz, run: false });
+    expect(moveToward(world, state, { head }, [0, 1])).toEqual({ forward: fz, right: fx, run: false });
+  });
+});
 
 /** The plain form: the point laid into the box's frame by `turned`. */
 const plain = {
