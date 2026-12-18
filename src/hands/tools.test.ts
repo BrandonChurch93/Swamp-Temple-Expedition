@@ -487,6 +487,45 @@ describe('a thing that comes back by itself (kit/03-METHOD.md, Words in the worl
     expect(w.state.tick - let_).toBe(back);
   };
 
+  // The scenes' stand-in puts the last place under the walker only after his hands are ready.
+  const atLastPlace = () => {
+    const w = new Walk({ preset: 'escape' });
+    const { id, hand, second } = inHand(w);
+    const last = w.world.table.last;
+    const way = allActs(w.world.table).find((a) => a.to === last && a.needs?.inHand?.includes(id))!;
+    w.to(way.from);
+    w.tick({ [hand]: { closed: true }, [second]: { closed: true } });
+    expect(w.hands.things[id].loose).toBe(false);
+    const width = sources.config.walk.bodyWidthM;
+    w.world.ground.places.push({ state: last, shape: { kind: 'round', centre: w.state.walker.feet, radiusM: width, heightM: width } });
+    return { w, id, hand, second, last, from: way.from };
+  };
+
+  it('waits at the last place if the hand lets go on the very tick the way needs the thing in hand', () => {
+    const { w, id, hand, last, from } = atLastPlace();
+    w.tick({ [hand]: { closed: false } });
+    expect(w.table.tools[id]).toBe('lost');
+    expect(handsWith(w.hands, id)).toEqual([]);
+    expect(w.table.at).toBe(from);
+    untilBack(w, w.state.tick);
+    expect(w.table.at).toBe(from);
+    expect(w.table.tools[id]).toBe('hand');
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    w.tick();
+    expect(w.table.at).toBe(last);
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+  });
+
+  it('goes on the very tick the other hand opens, and still lets go after the last place', () => {
+    const { w, id, hand, second, last } = atLastPlace();
+    w.tick({ [second]: { closed: false } });
+    expect(w.table.at).toBe(last);
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    w.tick({ [hand]: { closed: false } });
+    expect(w.table.at).toBe(last);
+    expect(w.table.tools[id]).toBe('lost');
+  });
+
   it('is back on the ground in front of the walker, within reach, where its returnsTo says so: the stone disc let go over no floor has no place and no words, lies before his feet after messages.returnSeconds, and both hands take it there', () => {
     const disc = toolOf(new Walk(), Object.entries(sources.config.hands.items).find(([, item]) => (item as { hand: string }).hand === 'both')?.[0] as string);
     expect(disc.returnPlace).toBe('down');

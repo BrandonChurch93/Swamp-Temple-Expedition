@@ -2,6 +2,7 @@
 // stepped one tick from the inputs of that tick. No drawing, no clock of the wall, no unseeded chance.
 import { handAtRest, HAND_REST_PATHS, type HandRestKeys } from '../capture/hand-rest.ts';
 import { Stream } from '../core/random.ts';
+import type { HandsSlot } from '../hands/slot.ts';
 import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
@@ -143,6 +144,17 @@ function goingOf(world: World, table: Walker, feet: Vec3, stoodAt: Vec3 | undefi
     return act;
   }
   return null;
+}
+
+/** A going runs before the hands. Do not count a thing its holder is letting go of on this same tick. */
+function letsGoOfNeed(act: ActRow, before: WorldState, letGo: TickContext['letGo']): boolean {
+  const needed = act.needs?.inHand;
+  if (!needed || (!letGo.main && !letGo.other)) return false;
+  const slot = before.slots.hands as HandsSlot | undefined;
+  return (['main', 'other'] as const).some((hand) => {
+    const held = slot?.hands?.[hand]?.holds;
+    return letGo[hand] && held != null && needed.includes(held) && slot?.things?.[held]?.loose === false;
+  });
 }
 
 /** The fixed part of the walk: the table, the systems and their ground, from the loaded sources. */
@@ -886,10 +898,11 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const named = underFoot?.ground !== undefined;
   const rig: WalkerPart['rig'] = { p: [to[0] - hx, y, to[1] - hz], yawDeg };
   let table = before.walker.table;
+  const letGo = { main: !inputs.grip.main && before.walker.grip.main, other: !inputs.grip.other && before.walker.grip.other };
   // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
   const going = goingOf(world, table, [to[0], y, to[1]], before.walker.stoodAt, { eyesYM: y + inputs.head.p[1], waterYM: waterAt(waters, to[0], to[1]) });
   let walkedIn = false;
-  if (going) {
+  if (going && !letsGoOfNeed(going, before, letGo)) {
     const r = stepTable(world.table, table, { verb: going.verb });
     if (r.ok) {
       table = r.walker;
@@ -907,7 +920,6 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   let asked: { system: string; by: string } | null = null;
   const slots: WorldState['slots'] = {};
   const gripped = { main: inputs.grip.main && !before.walker.grip.main, other: inputs.grip.other && !before.walker.grip.other };
-  const letGo = { main: !inputs.grip.main && before.walker.grip.main, other: !inputs.grip.other && before.walker.grip.other };
   for (const s of world.systems) {
     const ctx: TickContext = {
       world, seed: before.seed, tick, inputs, before, walker, gripped, letGo,
