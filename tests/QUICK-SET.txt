@@ -136,6 +136,7 @@ src/walk/stepback.test.ts
 src/walk/steps.test.ts
 src/walk/still.test.ts
 src/walk/stop.test.ts
+src/walk/swarm.test.ts
 src/walk/takes.test.ts
 src/walk/timing.test.ts
 src/walk/unread.test.ts
