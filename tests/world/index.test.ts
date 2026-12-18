@@ -75,13 +75,23 @@ describe('the look\'s hook', () => {
 
   it('reads the table of a unit\'s models from the unit\'s own key where its list names that key, and from no key it does not name', () => {
     const units = { 'a-unit': { build: { models: 'public/models/a-unit/the-table.json' } }, 'another-unit': { build: { models: 'public/models/another-unit/its-table.json' } } };
-    // Only the paths of the kind `units.<unit>.build.models` that the list names are read.
+    // A direct key is read only when the list names it.
     expect(unitTablesOf({ units }, ['seed', 'units.a-unit.build.models', 'units.a-unit.area'])).toEqual(['public/models/a-unit/the-table.json']);
     expect(unitTablesOf({ units }, ['seed'])).toEqual([]);
     // A named key the config lacks is said, with its path.
     expect(() => unitTablesOf({ units: {} }, ['units.a-unit.build.models'])).toThrow(/units\.a-unit\.build\.models/);
     // With the build's own list: every such path it names is a text in the config.
     for (const table of unitTablesOf(config)) expect(typeof table).toBe('string');
+  });
+
+  it('keeps the escape stone table in the order named, between two direct tables', () => {
+    const units = {
+      a: { build: { models: 'a.json' } },
+      escape: { build: { stone: { models: 'stone.json' } } },
+      b: { build: { models: 'b.json' } },
+    };
+    const keys = ['units.b.build.models', 'units.escape.build.stone.models', 'units.a.build.models'];
+    expect(unitTablesOf({ units }, keys)).toEqual(['b.json', 'stone.json', 'a.json']);
   });
 
   it('binds the makers\' sheets by the page it stands on where no loader is handed in, and none where it stands on no page', async () => {
@@ -102,10 +112,15 @@ describe('the look\'s hook', () => {
     }
     const source = readFileSync(resolve(root, 'src/world/index.ts'), 'utf8');
     expect(source.match(/export function makeLook\(facts: LookFactsIn, sheetLoader: SheetLoader \| null = sheetsOfThePage\(\)\): LookOut \{/g)).toHaveLength(1);
-    // The unit's own key names the boardwalk's table, and the look's list of keys holds it.
+    // Check direct tables on their own, then the full declaration in page order.
     const named = configPaths.filter((path) => /^units\.[^.]+\.build\.models$/.test(path));
     expect(named.length).toBeGreaterThan(0);
-    expect(unitTablesOf(config)).toEqual(named.map((path) => path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], config)));
+    expect(named).toContain('units.boardwalk.build.models');
+    const tableAt = (path: string) => path.split('.').reduce<unknown>((at, key) => (at as Record<string, unknown>)[key], config);
+    expect(unitTablesOf(config, named)).toEqual(named.map(tableAt));
+    const tables = configPaths.filter((path) => path.endsWith('.models'));
+    expect(tables.filter((path) => !named.includes(path))).toEqual(['units.escape.build.stone.models']);
+    expect(unitTablesOf(config)).toEqual(tables.map(tableAt));
   });
 
   it('hands in the sun as a far light from where the layout has it and the sky as a dome, with the look file\'s numbers', () => {
