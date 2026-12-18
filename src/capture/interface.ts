@@ -911,7 +911,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // page's own line is not seen there. The flat page's line is asked and written as before, and only where it was.
     const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
     if (hint || (headset && mode === 'live')) {
-      const watch = new HintWatch();
+      const watch = new HintWatch(undefined, config.messages.readDistanceM);
       // Where the session's line is laid (the lead's ruling SS-12 of Dec 14, 2026, point 5): before the head, by the end's line's own rule and its two keys.
       const hintLine = new EndingLine({ awayDegrees: config.engine.headsetEndingAwayDegrees, awayTicks: ticksOfSeconds(config.engine.headsetEndingAwaySeconds, config.clock.tickHz) });
       clock.onTick(() => {

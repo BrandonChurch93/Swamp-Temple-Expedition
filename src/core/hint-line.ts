@@ -74,7 +74,7 @@ export interface Hints {
   rows: readonly HintRow[];
   tells?: readonly TellRow[];
   toolRecovery?: Partial<Record<'machete' | 'lantern', {
-    rides: string; down: string; missedDesktop?: string; missedController?: string; missedHand?: string; standIn: boolean;
+    rides: string; down: string; missedDesktop?: string; missedController?: string; missedHand?: string; approach?: string; standIn: boolean;
   }>>;
 }
 
@@ -239,8 +239,18 @@ function missedPickup(slot: HandsSlot | undefined, tool: string): HandName | fal
   return hand;
 }
 
+/** Only the distance on the ground matters, but an incomplete pose proves nothing. */
+function beyondPickup(feet: unknown, palm: unknown, drop: unknown, distance?: number): boolean {
+  if (distance === undefined || !Number.isFinite(distance) || distance <= 0) return false;
+  const point = (p: unknown): p is [number, number, number] => Array.isArray(p) && p.length === 3 &&
+    Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+  return point(feet) && point(palm) && point(drop) &&
+    Math.hypot(feet[0] - drop[0], feet[2] - drop[2]) > distance &&
+    Math.hypot(palm[0] - drop[0], palm[2] - drop[2]) > distance;
+}
+
 /** Undefined keeps the owed row. Silence and recovery are not a telling of that row. */
-function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, reader?: PickupReader | null): string | null | undefined {
+function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, reader?: PickupReader | null, readDistanceM?: number): string | null | undefined {
   const { at, tools } = table;
   const curtain = at === 'boardwalk.curtain';
   const early = at === 'causeway.vines' || at === 'gate.vines' ? 'cut vines' : at === 'logrun.sill' ? 'cut rope' : undefined;
@@ -270,12 +280,18 @@ function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
   const fallback = curtain ? undefined : words;
   const where = table.lies?.[tool];
   if (place !== 'down' || (where !== undefined && where !== at) || (inHeadset && !reader)) return fallback;
-  const hand = missedPickup((state as { slots?: { hands?: HandsSlot } }).slots?.hands, tool);
+  const view = state as { walker?: { feet?: unknown }; slots?: { hands?: HandsSlot } };
+  const slot = view.slots?.hands;
+  const hand = missedPickup(slot, tool);
   if (!hand) return fallback;
   const kind = inHeadset ? reader?.pickupKind(hand) : undefined;
   const missed = !inHeadset ? recovery?.missedDesktop
     : kind === 'controller' ? recovery?.missedController : kind === 'hand' ? recovery?.missedHand : undefined;
-  return typeof missed === 'string' && missed.trim() ? missed : fallback;
+  if (typeof missed !== 'string' || !missed.trim()) return fallback;
+  const approach = recovery?.approach;
+  if (typeof approach === 'string' && approach.trim() &&
+    beyondPickup(view.walker?.feet, slot?.hands?.[hand]?.pose?.p, slot?.things?.[tool]?.pose?.p, readDistanceM)) return approach;
+  return missed;
 }
 
 /** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.
@@ -302,7 +318,7 @@ export class HintWatch {
   private readonly toldAt = new Map<string, number>();
   private shownTick = 0;
 
-  constructor(private readonly hints: Hints = HINTS) {}
+  constructor(private readonly hints: Hints = HINTS, private readonly readDistanceM?: number) {}
 
   /** After a tick: the sentence to show, or null. `tick` is the state's tick, and `tickHz` the ticks of a second. */
   after(state: unknown, tick: number, tickHz: number): string | null {
@@ -336,7 +352,7 @@ export class HintWatch {
     // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
     if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
     if (owed !== null && table) {
-      const recovery = toolWords(this.hints, state, table, owed, inHeadset, reader);
+      const recovery = toolWords(this.hints, state, table, owed, inHeadset, reader, this.readDistanceM);
       if (recovery !== undefined) return tellLine(this.hints, state, inHeadset) ?? recovery;
     }
     const once = owed === null || at === undefined ? undefined : this.hints.rows.find((row) => row.once === true && row.words === owed && row.states.includes(at));

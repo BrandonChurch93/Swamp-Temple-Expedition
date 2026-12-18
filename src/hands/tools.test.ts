@@ -694,3 +694,43 @@ describe('a thing let go over the deep pool (config messages.unreachable)', () =
     expect(v.w.table.tools[v.tool.id]).toBe('down');
   });
 });
+
+import { shutSolid, shutWay, wordsMade } from './messages.ts';
+
+describe('a dropped tool at the shut way: the sight line belongs to this view', () => {
+  for (const shape of ['box', 'cylinder']) {
+    it('moves the words before a ' + shape + ' and restores the exact clear placement', () => {
+      const w = new Walk(), way = shutWay(w.world)!, curtain = shutSolid(w.world);
+      const id = way.wants[0], distance = w.world.table.numbers.readDistanceM;
+      const table = structuredClone(w.table);
+      table.at = way.from;
+      for (const tool of way.wants) table.tools[tool] = 'rides';
+      table.tools[id] = 'down';
+      // Keep the posts for the take messages. Without a curtain the table alone marks the shut way.
+      const blocker = { name: 'pillar', kind: 'wall', moves: false, shape, turn_y_deg: 35,
+        centre: [1000, 1, -distance / 2], size: [0.4, 3, 0.3] };
+      const layout = sources.layout;
+      const areas = layout.areas.map(a => ({ ...a, solids: a.solids.filter(s => s !== curtain) }));
+      areas[0].solids.push(blocker);
+      const world = { ...w.world, sources: { ...sources, layout: { ...layout, areas } } };
+      const line = (x: number, z: number) => {
+        const pose: Pose = { p: [x, 0, z], q: [0, 0, 0, 1] };
+        const things = { ...w.hands.things, [id]: { ...w.hands.things[id], place: table.tools[id], pose } };
+        const result = wordsMade(world, table, things, [x, 1, 0], [], {});
+        return result.messages.find(m => m.id === id + '.dropped.shutWay')!;
+      };
+      const clear = line(1020, -4);
+      expect(clear.showing).toBe(true);
+      expect(clear.at).toEqual([1020, 1, -distance]);
+      const blocked = line(1000, -4);
+      expect(blocked.at![2]).toBeGreaterThan(-distance / 2);
+      expect(blocked.at![2]).toBeLessThan(0);
+      expect(line(1000, 4).at).toEqual([1000, 1, distance]);
+      expect(line(1020, -4)).toEqual(clear);
+      expect(line(1000, -4)).toEqual(blocked);
+      blocker.centre[0] = 1020;
+      expect(line(1000, -4).at).toEqual([1000, 1, -distance]);
+      expect(line(1020, -4).at![2]).toBe(blocked.at![2]);
+    });
+  }
+});

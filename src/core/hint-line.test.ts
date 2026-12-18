@@ -1338,3 +1338,84 @@ describe('a dropped tool before the early cuts, on display only', () => {
     expect(delayed(curtain, tools, { ...HINTS, toolRecovery: undefined })).toBe(need.dropped);
   });
 });
+
+describe('distance after a missed pickup changes only the displayed advice', () => {
+  const drop = (tool: 'machete' | 'lantern', hand: 'main' | 'other') => {
+    const at = tool === 'machete' ? 'causeway.vines' : 'boardwalk.curtain';
+    const tools = { disc: 'down', machete: 'rides', lantern: 'hand', [tool]: 'down' };
+    const palm = { closed: true, holds: null as string | null, pose: { p: [1, 1, 1] as unknown } };
+    const thing = { place: 'down', lastHand: hand, pose: { p: [3, 0, 3] as unknown } };
+    const walker = { feet: [0, 0, 3] as unknown, table: { at, tools, lies: { [tool]: at } } };
+    return { walker, slots: { hands: { hands: { [hand]: palm }, things: { [tool]: thing } } } };
+  };
+  for (const tool of ['machete', 'lantern'] as const) for (const hand of ['main', 'other'] as const) {
+    it(tool + ' in the ' + hand + ' hand: waits, approaches and returns to each grip without another delay', () => {
+      const state = drop(tool, hand), original = structuredClone(state);
+      const watch = new HintWatch(undefined, 2), wait = HINTS.afterSeconds * tickHz;
+      const raw = tool === 'machete' ? 'Cut the vines.' : 'Pick up your lantern.';
+      const words = HINTS.toolRecovery![tool]!;
+      const approach = 'Open your hand. Move closer to the ' + tool + '.';
+      const reader = (kind: 'controller' | 'hand') => ({ pickupKind: (side: string) => side === hand ? kind : undefined });
+      expect(watch.shown(state, 0, tickHz)).toBeNull();
+      expect(watch.shown(state, wait - 1, tickHz)).toBeNull();
+      expect(watch.after(state, wait, tickHz)).toBe(raw);
+      expect(watch.shown(state, wait, tickHz)).toBe(approach);
+      expect(watch.shown(state, wait + 1, tickHz, true, reader('controller'))).toBe(approach);
+      expect(watch.shown(state, wait + 2, tickHz, true, reader('hand'))).toBe(approach);
+      expect(state).toEqual(original);
+      const palm = state.slots.hands.hands[hand];
+      palm.closed = false;
+      expect(watch.shown(state, wait + 3, tickHz)).toBe(words.down);
+      palm.closed = true;
+      expect(watch.shown(state, wait + 4, tickHz)).toBe(approach);
+      palm.pose.p = [3, 100, 1];
+      expect(watch.shown(state, wait + 5, tickHz)).toBe(words.missedDesktop);
+      palm.pose.p = [3, 100, 2];
+      expect(watch.shown(state, wait + 6, tickHz, true, reader('hand'))).toBe(words.missedHand);
+      palm.pose.p = [3, 0, 0];
+      state.walker.feet = [5, -100, 3];
+      expect(watch.shown(state, wait + 7, tickHz, true, reader('controller'))).toBe(words.missedController);
+      state.walker.feet = [3, 100, 3];
+      expect(watch.shown(state, wait + 8, tickHz)).toBe(words.missedDesktop);
+      expect(watch.after(state, wait + 9, tickHz)).toBe(raw);
+    });
+  }
+
+  const words = HINTS.toolRecovery!.machete!;
+  const show = (state: unknown, limit?: number, hints = HINTS) => {
+    const watch = new HintWatch(hints, limit);
+    watch.shown(state, 0, tickHz);
+    return watch.shown(state, HINTS.afterSeconds * tickHz, tickHz);
+  };
+  it('requires all three finite coordinates of all three positions, and a positive finite cutoff', () => {
+    const state = drop('machete', 'main');
+    for (const limit of [undefined, 0, -1, NaN, Infinity]) expect(show(state, limit)).toBe(words.missedDesktop);
+    for (const invalid of [null, undefined, [], [8, 8], [8, 8, 8, 8], [8, NaN, 8], [Infinity, 0, 8],
+      [8, 0, '8'], [8, , 8], { 0: 8, 1: 0, 2: 8, length: 3 }]) {
+      const a = structuredClone(state), b = structuredClone(state), c = structuredClone(state);
+      a.walker.feet = invalid;
+      b.slots.hands.hands.main.pose.p = invalid;
+      c.slots.hands.things.machete.pose.p = invalid;
+      for (const bad of [a, b, c]) expect(show(bad, 2)).toBe(words.missedDesktop);
+    }
+  });
+
+  it('does not supply a new grip, location, device or sentence and never overrides a tell', () => {
+    const state = drop('machete', 'main'), at = state.walker.table.at;
+    const watch = new HintWatch(undefined, 2), wait = tickHz * HINTS.afterSeconds;
+    watch.shown(state, 0, tickHz);
+    expect(watch.shown(state, wait, tickHz, true)).toBe(words.down);
+    expect(watch.shown(state, wait + 1, tickHz, true, { pickupKind: () => undefined })).toBe(words.down);
+    const custom = (changes: Partial<typeof words>) => ({ ...HINTS, toolRecovery: { machete: { ...words, ...changes } } });
+    for (const blank of [' ', undefined]) {
+      expect(show(state, 2, custom({ approach: blank }))).toBe(words.missedDesktop);
+      expect(show(state, 2, custom({ missedDesktop: blank }))).toBe(words.down);
+    }
+    expect(show(state, 2, { ...HINTS, tells: [{ tell: 'first', states: [at], words: 'First.', standIn: true }] })).toBe('First.');
+    state.slots.hands.hands.main.holds = 'disc';
+    expect(show(state, 2)).toBe(words.down);
+    state.slots.hands.hands.main.holds = null;
+    state.walker.table.lies.machete = 'landing.dock';
+    expect(show(state, 2)).toBe(words.down);
+  });
+});
