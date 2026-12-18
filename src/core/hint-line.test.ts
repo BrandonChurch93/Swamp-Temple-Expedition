@@ -1044,3 +1044,79 @@ describe('recovering the disc gestures', () => {
     });
   }
 });
+
+describe('the tool for the next cut or the murals, on display only', () => {
+  const places = [
+    ['roots.curtains', 'machete', 'Cut the roots.'],
+    ['heart.altar', 'machete', 'Cut the roots.'],
+    ['roots.thin', 'machete', 'Cut the thin roots.'],
+    ['roots.webs', 'machete', 'Cut the webs.'],
+    ['roots.murals', 'lantern', 'Light the murals.'],
+  ] as const;
+  const state = (at: string, tools: Record<string, unknown>, lit?: unknown) => ({
+    walker: { table: { at, tools } }, slots: { roots: { lit } },
+  });
+  for (const headset of [false, true]) {
+    for (const [at, tool, normal] of places) {
+      it(at + ' waits for the right tool without changing the raw rule, headset: ' + headset, () => {
+        const wait = 12 * tickHz;
+        const draw = tool === 'machete' ? 'Draw the machete from your hip.' : 'Take the lantern from your belt.';
+        const pick = tool === 'machete' ? 'Pick up your machete.' : 'Pick up your lantern.';
+        const watch = new HintWatch();
+        let tick = 0;
+        for (const [place, words] of [['rides', draw], ['down', pick], ['lost', null], ['rides', draw], ['hand', normal]] as const) {
+          const tools = { [tool]: place };
+          const current = state(at, tools);
+          const before = structuredClone(current);
+          expect(watch.shown(current, tick, tickHz, headset)).toBeNull();
+          expect(watch.shown(current, tick + wait - 1, tickHz, headset)).toBeNull();
+          expect(watch.shown(current, tick + wait, tickHz, headset)).toBe(words);
+          expect(watch.after(current, tick + wait, tickHz)).toBe(normal);
+          expect(hintLine(HINTS, at, [], 12, tools)).toBe(normal);
+          expect(watch.shown(current, tick + 2 * wait, tickHz, headset)).toBe(place === 'hand' && tool === 'lantern' ? null : words);
+          expect(current).toEqual(before);
+          tick += 2 * wait + 1;
+        }
+        for (const tools of [{}, { [tool]: null }, { [tool]: 1 }, { [tool]: 'unknown' }]) {
+          const fresh = new HintWatch();
+          const current = state(at, tools, 'true');
+          fresh.shown(current, 0, tickHz, headset);
+          expect(fresh.shown(current, wait, tickHz, headset)).toBe(normal);
+        }
+      });
+    }
+
+    it('a lit mural needs neither the lamp nor more light, even mid-sentence, headset: ' + headset, () => {
+      const wait = 12 * tickHz;
+      for (const [lantern, words] of [['hand', 'Light the murals.'], ['rides', 'Take the lantern from your belt.'], ['down', 'Pick up your lantern.']]) {
+        const watch = new HintWatch();
+        const show = (lit: boolean, t: number) => watch.shown(state('roots.murals', { lantern }, lit), t, tickHz, headset);
+        expect(show(true, 0)).toBeNull();
+        expect(show(true, wait)).toBeNull();
+        expect(show(false, 3 * wait)).toBe(words);
+        expect(show(true, 3 * wait + 1)).toBeNull();
+        expect(show(true, 4 * wait)).toBeNull();
+      }
+    });
+
+    it('respects the supplied row, recovery and tell, headset: ' + headset, () => {
+      const at = 'roots.webs';
+      const row = { ...HINTS.rows.find(r => r.act === 'cut webs')!, words: 'Your cut.' };
+      const delayed = (hints: Hints) => {
+        const watch = new HintWatch(hints);
+        const current = state(at, { machete: 'rides' });
+        watch.shown(current, 0, tickHz, headset);
+        return watch.shown(current, hints.afterSeconds * tickHz, tickHz, headset);
+      };
+      expect(delayed({ rows: [row], afterSeconds: 3 })).toBe('Your cut.');
+      expect(delayed({ ...HINTS, rows: [] })).toBeNull();
+      expect(delayed({ ...HINTS, rows: [{ ...row, act: 'wait', verb: 'wait', thing: null }, row] })).toBe('Your cut.');
+      expect(delayed({ ...HINTS, rows: [row], toolRecovery: { machete: { rides: 'Draw your blade.', down: 'Retrieve it.', standIn: true } } })).toBe('Draw your blade.');
+      expect(delayed({ ...HINTS, tells: [{ tell: 'first', states: [at], words: 'First.', standIn: true }] })).toBe('First.');
+      const watch = new HintWatch();
+      const board = state('boardwalk.curtain', { machete: 'rides', lantern: 'rides' });
+      watch.shown(board, 0, tickHz, headset);
+      expect(watch.shown(board, 12 * tickHz, tickHz, headset)).toBe('Cut the vine curtain.');
+    });
+  }
+});

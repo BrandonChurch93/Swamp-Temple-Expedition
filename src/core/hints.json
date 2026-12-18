@@ -2,6 +2,10 @@
   "what": "The page's line of the next owed act (src/core/hint-line.ts): one sentence for each distinct act of the walk's outline that a person does with his hands or his blade. Every row and the number of seconds are STAND-INS for the manager's look in the quality round (the deputy's note n3812 of Dec 10, 2026, 6:16 PM MT). Not the world's words: those are in config/showcase.json, messages. A row with wordsFrom repeats a sentence the config already has.",
   "afterSeconds": 12,
   "afterSecondsStandIn": true,
+  "toolRecovery": {
+    "machete": {"rides": "Draw the machete from your hip.", "down": "Pick up your machete.", "standIn": true},
+    "lantern": {"rides": "Take the lantern from your belt.", "down": "Pick up your lantern.", "standIn": true}
+  },
   "rows": [
     {"act": "take machete", "verb": "take", "thing": "machete", "states": ["landing.dock"], "words": "Take the machete.", "standIn": true, "wordsFrom": "config/showcase.json messages.items[0].take"},
     {"act": "take lantern", "verb": "take", "thing": "lantern", "states": ["landing.dock"], "words": "Take the lantern.", "standIn": true, "wordsFrom": "config/showcase.json messages.items[1].take"},

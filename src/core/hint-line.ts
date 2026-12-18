@@ -72,6 +72,7 @@ export interface Hints {
   afterSeconds: number;
   rows: readonly HintRow[];
   tells?: readonly TellRow[];
+  toolRecovery?: Partial<Record<'machete' | 'lantern', { rides: string; down: string; standIn: boolean }>>;
 }
 
 export const HINTS: Hints = data;
@@ -210,6 +211,25 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
     gate.turning === false && gate.handsDeg === null ? words : owed;
 }
 
+/** Undefined keeps the owed row. Silence and recovery are not a telling of that row. */
+function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string): string | null | undefined {
+  const { at, tools } = table;
+  const act = at === 'roots.murals' ? 'light murals'
+    : at === 'roots.curtains' || at === 'heart.altar' ? 'cut roots'
+    : at === 'roots.thin' ? 'cut thin roots' : at === 'roots.webs' ? 'cut webs' : undefined;
+  if (!act) return undefined;
+  const row = hints.rows.find(r => r.states.includes(at) && r.words === owed);
+  if (row?.act !== act || row.verb + ' ' + row.thing !== act) return undefined;
+  const lighting = act === 'light murals';
+  if (lighting && (state as { slots?: { roots?: { lit?: unknown } } }).slots?.roots?.lit === true) return null;
+  const tool = lighting ? 'lantern' : 'machete';
+  const place = tools[tool];
+  if (place === 'lost') return null;
+  if (place !== 'rides' && place !== 'down') return undefined;
+  const words = hints.toolRecovery?.[tool]?.[place];
+  return typeof words === 'string' && words.trim() ? words : undefined;
+}
+
 /** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.
  * Read the world head, already turned by the rig. The Z component of its rotated forward vector
  * (0, 0, -1) is 2(x² + y²) - 1 for a unit quaternion. Sideways and vertical are not away. */
@@ -267,6 +287,10 @@ export class HintWatch {
     // The table has left the row's state: its telling is forgotten, so one who walks out and in again is told once more
     // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
     if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
+    if (owed !== null && table) {
+      const recovery = toolWords(this.hints, state, table, owed);
+      if (recovery !== undefined) return tellLine(this.hints, state, inHeadset) ?? recovery;
+    }
     const once = owed === null || at === undefined ? undefined : this.hints.rows.find((row) => row.once === true && row.words === owed && row.states.includes(at));
     if (once !== undefined) {
       const began = this.toldAt.get(once.act);
