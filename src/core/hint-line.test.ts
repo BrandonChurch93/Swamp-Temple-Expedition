@@ -819,3 +819,57 @@ describe('the look back on the outgoing boat, at display time only', () => {
     });
   }
 });
+
+describe('a free palm for the flooded rings', () => {
+  const full = { machete: 'hand', lantern: 'hand' };
+  const stowed = { ...full, lantern: 'rides' };
+  const rings = [
+    ['flooded.under', 'Stand and free a hand.', 'Pull the ring by the stairs.'],
+    ['flooded.catch1', 'Free a hand for the ring.', 'Pull the ring at the waterline.'],
+    ['flooded.catch2', 'Free a hand for the ring.', 'Pull the upper right ring.'],
+    ['flooded.catch3', 'Free a hand for the ring.', 'Follow the wall to ring four.'],
+  ] as const;
+
+  for (const headset of [false, true]) {
+    for (const [index, [at, prompt, location]] of rings.entries()) {
+      it(`waits again after stowing at ${at} (headset: ${headset})`, () => {
+        const watch = new HintWatch();
+        const wait = HINTS.afterSeconds * tickHz;
+        const show = (tick: number, tools: typeof full, hands?: object) =>
+          watch.shown({ walker: { table: { at, tools } }, slots: { hands } }, tick, tickHz, headset);
+        expect(show(0, full)).toBeNull();
+        expect(show(wait - 1, full)).toBeNull();
+        expect(show(wait, full)).toBe(prompt);
+        expect(hintLine(HINTS, at, [`pull ring ${index + 1}`], HINTS.afterSeconds, full)).toBeNull();
+
+        const freed = wait + 1;
+        expect(show(freed, stowed)).toBeNull();
+        expect(show(freed + wait - 1, stowed)).toBeNull();
+        expect(show(freed + wait, stowed)).toBe(location);
+
+        const hands = { main: { holds: 'machete' }, other: { holds: null, closed: true } };
+        const next = freed + wait + 1;
+        expect(show(next, stowed, { hands })).toBe(location);
+        expect(show(next + 1, stowed, { hands, spanner: { hand: 'other' } })).toBe(prompt);
+        expect(show(next + 2, stowed, { hands, stones: { stones: [{ is: 'held', hand: 'other' }] } })).toBe(prompt);
+        expect(show(next + 3, stowed, { hands })).toBe(location);
+      });
+    }
+
+    it(`leaves stow, duck, rise and the open door alone (headset: ${headset})`, () => {
+      const wait = HINTS.afterSeconds * tickHz;
+      for (const [at, tools, words] of [
+        ['flooded.foot', full, 'Stow the lantern.'],
+        ['flooded.foot', stowed, 'Duck underwater by the stairs.'],
+        ['flooded.under1', full, 'Lift your head.'],
+        ['flooded.open', full, null],
+      ] as const) {
+        const state = { walker: { table: { at, tools } } };
+        const watch = new HintWatch();
+        expect(watch.shown(state, 0, tickHz, headset)).toBeNull();
+        expect(watch.shown(state, wait - 1, tickHz, headset)).toBeNull();
+        expect(watch.shown(state, wait, tickHz, headset)).toBe(words);
+      }
+    });
+  }
+});
