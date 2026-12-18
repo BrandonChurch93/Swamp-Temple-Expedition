@@ -468,3 +468,28 @@ it('gives a notice priority between ticks and returns only the current hint when
   hidden.hint = true;
   expect(shown()).toBe(false);
 });
+
+describe('choosing a hand and adjusting reach', () => {
+  const rows = keyLines();
+  const wheel = rows.find(row => row.startsWith('Mouse wheel '))!;
+  const words = wheel.slice('Mouse wheel'.length).trim();
+
+  it('keeps hand selection and reach direction on two separate lines of the key list', () => {
+    const lines = listInPanel([wheel]);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatch(/^Mouse wheel +adjusts reach\. Tap E for the main hand or Q for the other\.$/);
+    expect(lines[1].trim()).toBe('Tap M to reach farther or N to pull the hand nearer');
+    const indent = wheel.indexOf(words);
+    for (const line of lines) expect(line.slice(indent).length).toBeLessThanOrEqual(60);
+    expect(rows).toHaveLength(13);
+    expect(listInPanel(rows)).toHaveLength(21);
+  });
+
+  it('matches the guide and explains which hand the wheel moves and why to tap again', () => {
+    const guide = readFileSync(resolve(ROOT, 'README.md'), 'utf8');
+    expect(guide).toContain(`| Mouse wheel | ${words[0].toUpperCase()}${words.slice(1)}. |`);
+    expect(guide).toContain('The mouse wheel adjusts the reach of the last hand you aimed.');
+    expect(guide).toContain('tap E or Q and release it.');
+    expect(guide).toContain('Tap M or N once per step. Holding either key does not repeat the movement.');
+  });
+});

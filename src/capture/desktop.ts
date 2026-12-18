@@ -54,7 +54,7 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'Right mouse button', does: 'or G: close or open the other hand' },
   { with: 'E, held, and the mouse', does: 'aims the main hand: the mouse moves the hand and not the view (a swing of the machete)' },
   { with: 'Q, held, and the mouse', does: 'aims the other hand (the lantern held up)' },
-  { with: 'Mouse wheel', does: 'adjust the reach of the last hand you aimed. Press N for nearer or M for farther' },
+  { with: 'Mouse wheel', does: 'adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer' },
   { with: 'R', does: 'resets hands. Stand, look fully down. G: stow/take lantern' },
   { with: 'H', does: 'shows or hides this list' },
 ];

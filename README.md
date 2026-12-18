@@ -68,9 +68,11 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | Right mouse button | Or G: close or open the other hand. |
 | E, held, and the mouse | Aims the main hand: the mouse moves the hand and not the view. |
 | Q, held, and the mouse | Aims the other hand. |
-| Mouse wheel | Adjust the reach of the last hand you aimed. Press N for nearer or M for farther. |
+| Mouse wheel | Adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer. |
 | R | Resets hands. Stand, look fully down. G: stow/take lantern. |
 | H | Shows or hides the list. |
+
+The mouse wheel adjusts the reach of the last hand you aimed. For keyboard control, tap E or Q and release it. Tap M or N once per step. Holding either key does not repeat the movement.
 
 To free a hand, release C, E and Q so you stand up and stop aiming. Tap R to reset both hand positions, then hold K until you are looking all the way down. R does not open your hands or swap what they hold.
 
