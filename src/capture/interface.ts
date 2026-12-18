@@ -24,7 +24,7 @@ import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_D
 import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
 import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
-import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
+import { AGAIN_DARK_COLOUR, clearSessionEnding, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
 import { ReachCue, restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
@@ -987,9 +987,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           if (againDarkLeft > 0) againDarkLeft -= 1;
           const stands = session !== null && endedNow() ? standingOf(run!.state) : null;
           if (stands === null) {
-            held.after(false, false);
-            line.clear();
-            sessionEnding = null;
+            sessionEnding = clearSessionEnding(held, line);
             return;
           }
           if (liftRestedNow) line.clear();
@@ -1081,6 +1079,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           liveHands?.left();
           turnLine.clear();
           saysNone();
+          sessionEnding = clearSessionEnding(held, line);
           if (pause.held && pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);
         };
       }

@@ -113,3 +113,10 @@ export class SessionEnding {
     return { words: null, again: true };
   }
 }
+
+/** A new visit can begin before the next tick. No hold or line crosses that boundary. */
+export function clearSessionEnding(held: SessionEnding, line: { clear(): void }): null {
+  held.after(false, false);
+  line.clear();
+  return null;
+}
