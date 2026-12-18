@@ -110,6 +110,12 @@ export interface Tracked {
   hands: Partial<Record<Side, TrackedHand>>;
 }
 
+// A squeeze can still be sampled when the grip pose cannot. Keep that evidence off the
+// public frame: an unlocated controller is not a tracked hand. Ambiguous sides count as none.
+interface Squeeze { source: InputSourceLike; gripSpace: unknown; floor: unknown; value: number }
+type Squeezes = Partial<Record<Side, Squeeze | null>>;
+const squeezesOf = new WeakMap<Tracked, Squeezes>();
+
 /** The side of each hand of the walk, for a main hand on that side: the whole map of the device follows it. */
 export const sidesFor = (main: Side): Record<HandName, Side> => ({ main, other: main === 'right' ? 'left' : 'right' });
 
@@ -125,6 +131,8 @@ export interface Presses {
 export class HeadsetDevice {
   private n: HeadsetNumbers;
   private tracked: Tracked | null = null;
+  private squeezes?: Squeezes;
+  private held: Partial<Record<Side, { squeeze: Squeeze; pose: Pose }>> = {};
   /** How far each controller's trigger was pulled at the newest frame, by its side (readTriggers); none before the first. */
   private triggers: Partial<Record<Side, number>> = {};
   /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
@@ -177,6 +185,8 @@ export class HeadsetDevice {
    * and a button that is down at the session's first frame presses nothing until it was let go.
    */
   enter(mainSide: Side = MAIN_HAND_SIDE): void {
+    this.held = {};
+    this.squeezes = undefined;
     this.sideOf = sidesFor(mainSide);
     this.loweredM = 0;
     this.liftNone();
@@ -204,6 +214,8 @@ export class HeadsetDevice {
    * lowers it to now that no lift stands. The side of the main hand, the turn and the buttons stay as they are.
    */
   again(): void {
+    this.held = {};
+    this.squeezes = undefined;
     this.liftNone();
     const lower = this.n.lower;
     const t = this.tracked;
@@ -243,6 +255,14 @@ export class HeadsetDevice {
 
   read(tracked: Tracked): void {
     this.tracked = tracked;
+    this.squeezes = squeezesOf.get(tracked);
+    // A release or a change of source between ticks ends the grip even if it comes back closed.
+    for (const side of ['left', 'right'] as const) {
+      const was = this.held[side]?.squeeze;
+      const now = this.squeezes?.[side];
+      if (was && (!now || now.source !== was.source || now.gripSpace !== was.gripSpace ||
+        now.floor !== was.floor || !(now.value >= this.n.gripClosed01))) delete this.held[side];
+    }
     this.touched = true;
     this.frames += 1;
     // The buttons that are pressed once are read at every frame, not at a tick: a walk that rests makes no tick.
@@ -259,6 +279,16 @@ export class HeadsetDevice {
     const pressed = down === true && this.upperWas[side] === false;
     this.upperWas[side] = down;
     return pressed;
+  }
+
+  // Only a tick with a located controller can establish or move the grip. Keep its floor
+  // pose, not a pose already adjusted by the lift or lowering of an earlier tick.
+  private gripPose(side: Side, hand: TrackedHand | undefined): Pose | undefined {
+    const squeeze = this.squeezes?.[side];
+    if (hand?.kind === 'controller' && squeeze && squeeze.value >= this.n.gripClosed01 && hand.closed01 >= this.n.gripClosed01) {
+      this.held[side] = { squeeze, pose: hand.pose };
+    }
+    return hand?.pose ?? this.held[side]?.pose;
   }
 
   /** A pose as the device lays it: lower by what the button has lowered the head, and as it is where that is nothing. */
@@ -325,6 +355,8 @@ export class HeadsetDevice {
     if (!t) return still;
     const hand = (name: HandName): TrackedHand | undefined => t.hands[this.sideOf[name]];
     const [main, other] = [hand('main'), hand('other')];
+    const mainPose = this.gripPose(this.sideOf.main, main);
+    const otherPose = this.gripPose(this.sideOf.other, other);
     // The lift: over the first ticks the walk runs the greatest height of the head is read; at the last of them
     // the lift's size is made, and from the next tick on it comes, a tick's share a tick, and then stands.
     const lift = this.n.lift;
@@ -384,8 +416,11 @@ export class HeadsetDevice {
     }
     return {
       head: this.laid(t.head),
-      hands: { main: main ? this.laid(main.pose) : still.hands.main, other: other ? this.laid(other.pose) : still.hands.other },
-      grip: { main: (main?.closed01 ?? 0) >= this.n.gripClosed01, other: (other?.closed01 ?? 0) >= this.n.gripClosed01 },
+      hands: { main: mainPose ? this.laid(mainPose) : still.hands.main, other: otherPose ? this.laid(otherPose) : still.hands.other },
+      grip: {
+        main: (main?.closed01 ?? 0) >= this.n.gripClosed01 || (!main && mainPose !== undefined),
+        other: (other?.closed01 ?? 0) >= this.n.gripClosed01 || (!other && otherPose !== undefined),
+      },
       move,
       turnDeg,
     };
@@ -433,21 +468,28 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
   const viewer = frame.getViewerPose(space);
   if (!viewer) return null;
   const hands: Partial<Record<Side, TrackedHand>> = {};
+  const squeezes: Squeezes = {};
   for (const source of frame.session.inputSources) {
-    if (source.handedness !== 'left' && source.handedness !== 'right') continue;
-    const at = source.gripSpace ? frame.getPose(source.gripSpace, space) : null;
-    if (!at) continue;
+    const { handedness, gripSpace } = source;
+    if (handedness !== 'left' && handedness !== 'right') continue;
+    const at = gripSpace ? frame.getPose(gripSpace, space) : null;
     const bare = Boolean(source.hand);
     const pad = source[PAD_OF_SOURCE] ?? null;
-    hands[source.handedness] = {
+    const value = pad?.buttons[bare ? 0 : 1]?.value;
+    squeezes[handedness] = !(handedness in squeezes) && !bare && gripSpace && value !== undefined && Number.isFinite(value)
+      ? { source, gripSpace, floor: space, value } : null;
+    if (!at) continue;
+    hands[handedness] = {
       pose: poseOf(at.transform),
       kind: bare ? 'hand' : 'controller',
-      closed01: pad ? (pad.buttons[bare ? 0 : 1]?.value ?? 0) : 0,
+      closed01: value ?? 0,
       stick: pad && !bare && pad.axes.length >= 4 ? [pad.axes[2], pad.axes[3]] : null,
       ...faceOf(pad && !bare ? pad.buttons : null),
     };
   }
-  return { head: poseOf(viewer.transform), hands };
+  const tracked = { head: poseOf(viewer.transform), hands };
+  squeezesOf.set(tracked, squeezes);
+  return tracked;
 }
 
 /**

@@ -876,3 +876,162 @@ describe('controller gaps are neither button releases nor centered sticks', () =
     });
   }
 });
+
+describe('a live squeeze without a grip pose', () => {
+  // Keep the same source objects across frames. The pad can still be read without a located pose.
+  const rig = (main: Side, numbers = plain('snap')) => {
+    const device = new HeadsetDevice(numbers);
+    device.enter(main);
+    const f = webFrame({ left: [1], right: [1] });
+    const sources = Array.from(f.session.inputSources);
+    const source = (side: Side) => sources.find(s => s.handedness === side)!;
+    const button = (side: Side, i: number) => source(side)[PAD_OF_SOURCE]!.buttons[i];
+    const missing = new Set<unknown>();
+    const locate = f.getPose;
+    f.getPose = (space, base) => missing.has(space) ? null : locate(space, base);
+    const sample = () => readTracked(f, 'floor')!;
+    const take = () => tick(device, sample());
+    return { device, f, sources, source, button, missing, sample, take };
+  };
+
+  for (const main of ['left', 'right'] as const) {
+    const other = sidesFor(main).other;
+    it(`keeps both grips but no sticks, button edges or visible hands, main ${main}`, () => {
+      const { device, source, button, missing, sample, take } = rig(main);
+      for (const side of [main, other]) {
+        const pad = source(side)[PAD_OF_SOURCE]!;
+        source(side)[PAD_OF_SOURCE] = { ...pad, axes: [0, 0, 1, -1] };
+      }
+      const first = take();
+      expect(first.grip).toEqual({ main: true, other: true });
+      expect(first.turnDeg).toBe(-plain().snapDegrees);
+      expect(first.move.forward).toBe(1);
+      missing.add(main);
+      button(main, 5).pressed = true;
+      const one = take();
+      expect(one.hands).toEqual(first.hands);
+      expect(one.grip).toEqual(first.grip);
+      expect(one.move).toEqual(first.move);
+      expect(one.turnDeg).toBe(0);
+      expect(device.hands()).toEqual({ other: first.hands.other });
+      missing.add(other);
+      button(other, 5).pressed = true;
+      const gap = sample();
+      expect(gap).toStrictEqual({ head: first.head, hands: {} });
+      expect(Reflect.ownKeys(gap)).toEqual(['head', 'hands']);
+      device.read(gap);
+      for (const input of [device.take(STILL), device.take(STILL), take()]) {
+        expect(input).toEqual({ ...first, move: STILL.move, turnDeg: 0 });
+        expect(device.hands()).toEqual({});
+      }
+      missing.clear();
+      const back = take();
+      expect(back.turnDeg).toBe(0);
+      expect(back.move).toEqual(first.move);
+      expect(device.presses()).toEqual({ rest: 0, turn: 0 });
+      expect(device.turn).toBe('snap');
+    });
+
+    it(`requires a located tick, not a read, and remembers only its pose, main ${main}`, () => {
+      const { device, f, sample, missing, take, button } = rig(main);
+      device.read(sample());
+      missing.add(main);
+      expect(take().grip.main).toBe(false);
+      missing.clear();
+      const first = take();
+      const locate = f.getPose;
+      f.getPose = (space, base) => {
+        const pose = locate(space, base);
+        if (pose && space === main) pose.transform.position.x += 1;
+        return pose;
+      };
+      device.read(sample());
+      missing.add(main);
+      expect(take().hands.main).toEqual(first.hands.main);
+      missing.clear();
+      const moved = take();
+      expect(moved.hands.main).not.toEqual(first.hands.main);
+      missing.add(main);
+      expect(take().hands.main).toEqual(moved.hands.main);
+      button(main, 1).value = 0;
+      expect(take().grip).toEqual({ main: false, other: true });
+      button(main, 1).value = 1;
+      expect(take().grip.main).toBe(false);
+      missing.clear();
+      expect(take().grip.main).toBe(true);
+      device.read({ head: first.head, hands: {} });
+      expect(device.take(STILL).grip).toEqual(STILL.grip);
+      missing.add(main);
+      expect(take().grip.main).toBe(false);
+    });
+
+    for (const loss of ['release', 'removed', 'replacement', 'space', 'bare', 'pad', 'side'] as const) {
+      it(`forgets a ${loss} between ticks even if the original returns squeezed, main ${main}`, () => {
+        const { device, f, sources, source, button, missing, sample, take } = rig(main);
+        expect(take().grip.main).toBe(true);
+        missing.add(main);
+        const s = source(main);
+        const saved = { ...s };
+        if (loss === 'release') button(main, 1).value = 0;
+        if (loss === 'removed') f.session.inputSources = [source(other)];
+        if (loss === 'replacement') f.session.inputSources = [{ ...s }, source(other)];
+        if (loss === 'space') { s.gripSpace = {}; missing.add(s.gripSpace); }
+        if (loss === 'bare') s.hand = {};
+        if (loss === 'pad') s[PAD_OF_SOURCE] = null;
+        if (loss === 'side') s.handedness = 'none';
+        device.read(sample());
+        f.session.inputSources = sources;
+        Object.assign(s, saved);
+        delete s.hand;
+        button(main, 1).value = 1;
+        const next = take();
+        expect(next.grip).toEqual({ main: false, other: true });
+        expect(next.hands.main).toEqual(STILL.hands.main);
+      });
+    }
+
+    it(`uses the configured threshold and clears both grips on enter and again, main ${main}`, () => {
+      const n = { ...plain(), gripClosed01: 0.8 };
+      const { device, button, missing, take } = rig(main, n);
+      for (const reset of [() => device.enter(main), () => device.again()]) {
+        missing.clear();
+        expect(take().grip.main).toBe(true);
+        missing.add(main);
+        missing.add(other);
+        button(main, 1).value = n.gripClosed01;
+        expect(take().grip.main).toBe(true);
+        button(main, 1).value = n.gripClosed01 - 0.1;
+        expect(take().grip).toEqual({ main: false, other: true });
+        button(main, 1).value = 1;
+        expect(take().grip.main).toBe(false);
+        reset();
+        expect(device.take(STILL).grip).toEqual(STILL.grip);
+        expect(take().grip).toEqual(STILL.grip);
+      }
+    });
+
+    it(`lays the missing ${other} grip at the current lift and lowering, without drift`, () => {
+      const { device, f, missing, button, take } = rig(main, whole());
+      const low = EYES - LIFT.marginM - 0.2;
+      f.getViewerPose = () => ({ transform: { position: { x: 0, y: low, z: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } });
+      for (let i = 1; i < LIFT_TICKS; i++) take();
+      const raw = take().hands.other;
+      missing.add(other);
+      for (let i = 0; i < 3; i++) {
+        const held = take();
+        expect(device.raisedM).toBeGreaterThan(0);
+        expect(held.hands.other.p[1]).toBeCloseTo(raw.p[1] + device.raisedM, 9);
+      }
+      missing.clear();
+      device.again();
+      f.getViewerPose = webFrame({}).getViewerPose;
+      button(main, 4).pressed = true;
+      const down = take();
+      missing.add(other);
+      const lower = take();
+      expect(lower.hands.other.p[1]).toBeCloseTo(down.hands.other.p[1] - SHARE, 9);
+      expect(lower.grip.other).toBe(true);
+      expect(device.hands()?.other).toBeUndefined();
+    });
+  }
+});
