@@ -3,8 +3,8 @@
 // one its unit names in the config (`units.<unit>.build.models`). The look file names no table of its own any
 // more. A folder for which no unit names one gets no sheets at all, and a named table that does not lie there
 // answers 404, which the browser writes to the console of the page: both are faults this test names.
-import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync, statSync } from 'node:fs';
+import { dirname, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
@@ -23,6 +23,42 @@ const models = resolve(root, dirname(dirname(unitTables[0])));
 const site = dirname(models);
 
 describe('the tables beside the built models', () => {
+  it('resolves every built model, including smaller sets, to the nearest declared table on disk', () => {
+    const sheets = new Sheets({ table: async () => null, picture: async () => { throw new Error('not read'); } }, look.surfaces.sheets, unitTables);
+    const tables = new Map(unitTables.map((table) => [posix.dirname(table), table]));
+    const found = new Set<string>();
+    function visit(dir: string): void {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = resolve(dir, entry.name);
+        if (entry.isDirectory()) visit(path);
+        if (!entry.isFile() || !entry.name.endsWith('.glb')) continue;
+        const file = relative(root, path).split(sep).join('/');
+        const folder = posix.dirname(file);
+        found.add(folder);
+        let nearest = folder;
+        while (!tables.has(nearest) && nearest !== '.') nearest = posix.dirname(nearest);
+        const name = sheets.tableNameOf(file);
+        const base = sheets.tableFolderOf(file);
+        if (!name || !base) throw new Error(`No unit table for ${file}`);
+        const resolved = `public/${base}${name}`;
+        expect(resolved, file).toBe(tables.get(nearest));
+        expect(statSync(resolve(root, resolved)).isFile(), resolved).toBe(true);
+      }
+    }
+    visit(models);
+    expect(found.has('public/models/escape/made')).toBe(true);
+    expect(found.has('public/models/escape/made/rough')).toBe(true);
+  });
+
+  it('requires the escape stone table and does not admit other nested model keys', () => {
+    const key = 'units.escape.build.stone.models';
+    expect(unitTablesOf({}, ['units.gate.build.stone.models', 'units.escape.build.other.models'])).toEqual([]);
+    for (const stone of [{}, { models: 42 }]) {
+      const broken = { units: { escape: { build: { stone } } } };
+      expect(() => unitTablesOf(broken, [key])).toThrow(`\`${key}\` of the config is no path of a table of models.`);
+    }
+  });
+
   it('are named by a unit and stand in every folder that holds a built model: the look asks for the one its unit names beside each model it dresses', () => {
     const sheets = new Sheets({ table: async () => null, picture: async () => { throw new Error('not read'); } }, look.surfaces.sheets, unitTables);
     const folders = readdirSync(models, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
