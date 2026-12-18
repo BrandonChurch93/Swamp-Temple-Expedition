@@ -4,7 +4,7 @@ import { handAtRest, HAND_REST_PATHS, type HandRestKeys } from '../capture/hand-
 import { Stream } from '../core/random.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import type {
-  Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
+  BoxShape, Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
 import { handActsIn, handRingsOf, ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
 import { lampAt, lampStep, LAMP_SLOT } from './lampstep.ts';
@@ -177,6 +177,7 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
     // The layout's ceilings, where a unit hands them in: the list stands only where one does, so a world without
     // one is the same bytes as it was.
     if (g.ceilings) (ground.ceilings ??= []).push(...g.ceilings);
+    if (g.soleObstacles) (ground.soleObstacles ??= []).push(...g.soleObstacles);
   }
   const hz = sources.config.clock.tickHz;
   if (!(hz > 0)) throw new Error('The walk: clock.tickHz is no rate.');
@@ -266,7 +267,7 @@ interface Body { halfM: number; riseM: number; headM: number }
  * stops him like a wall. One that lies more than a step below him is stood on only where it is marked as a
  * fall. Null where he cannot go.
  */
-export function standAt(floors: readonly Floor[], x: number, z: number, fromY: number, body: Pick<Body, 'riseM' | 'headM'>, holes: readonly Shape[] = []): number | null {
+export function standAt(floors: readonly Floor[], x: number, z: number, fromY: number, body: Pick<Body, 'riseM' | 'headM'>, holes: readonly Shape[] = [], soles: readonly BoxShape[] = []): number | null {
   // A box of the plan in which nothing is a floor of the walk (noFloorBoxes, below).
   for (const h of holes) if (inside(h, x, z)) return null;
   let best: Floor | null = null;
@@ -277,11 +278,33 @@ export function standAt(floors: readonly Floor[], x: number, z: number, fromY: n
       if (bottomOf(f.shape) < fromY + body.headM) return null;
       continue;
     }
+    if (soles.some((s) => atSole(s, y, body.riseM) && inside(s, x, z))) continue;
     if (best === null || y > topOf(best.shape)) best = f;
   }
   if (best === null) return null;
   const y = topOf(best.shape);
   return y < fromY - body.riseM - EPS_M && !best.fall ? null : y;
+}
+
+/** A seam one step down cannot give standing room under the stone either. A bed far below still can. */
+function atSole(s: BoxShape, y: number, riseM: number): boolean {
+  return y >= bottomOf(s) - riseM - EPS_M && y <= topOf(s) + EPS_M;
+}
+
+/** Even a single step in the room can cross a low stone. Intersect the closed intervals of the move
+ * inside its two spans, without a body's margin. A walker already inside may step clear. */
+function crosses(s: BoxShape, from: readonly [number, number], dx: number, dz: number): boolean {
+  if (inside(s, from[0], from[1])) return false;
+  let enter = 0, leave = 1;
+  function span(start: number, delta: number, centre: number, width: number): boolean {
+    if (delta === 0) return Math.abs(start - centre) <= width / 2;
+    const a = (centre - width / 2 - start) / delta;
+    const b = (centre + width / 2 - start) / delta;
+    enter = Math.max(enter, Math.min(a, b));
+    leave = Math.min(leave, Math.max(a, b));
+    return enter <= leave;
+  }
+  return span(from[0], dx, s.centre[0], s.size[0]) && span(from[1], dz, s.centre[2], s.size[2]);
 }
 
 /**
@@ -331,11 +354,12 @@ function alongLed(shape: Shape, lead: readonly [number, number], from: readonly 
  * wall and along an edge. Null where no part of it is free. `leads`: the stops that name where they lead (`alongLed`);
  * they are asked before the rest, so that where two stop a move the slide is laid along the one that leads.
  */
-function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = [], leads: ReadonlyMap<Shape, readonly [number, number]> = new Map()): { to: [number, number]; y: number } | null {
+function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = [], leads: ReadonlyMap<Shape, readonly [number, number]> = new Map(), soles: readonly BoxShape[] = []): { to: [number, number]; y: number } | null {
   const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
     const to: [number, number] = [from[0] + mx, from[1] + mz];
-    const y = standAt(floors, to[0], to[1], y0, body, holes);
+    const y = standAt(floors, to[0], to[1], y0, body, holes, soles);
     if (y === null) return { stop: null, to: null };
+    for (const s of soles) if (atSole(s, y, body.riseM) && crosses(s, from, mx, mz)) return { stop: s, to: null };
     const stop = stopOf([...leads.keys()], from, to, y, body) ?? stopOf(stops, from, to, y, body);
     return stop ? { stop, to: null } : { to, y, stop: null };
   };
@@ -886,9 +910,10 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const stops = [...world.ground.solids.map((x) => x.shape), ...was.flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => x.shape))];
   const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1] };
   const leads = new Map(was.flatMap((m) => m.moving.shapes.flatMap((x) => (x.solid && x.leadsTo ? [[x.shape, x.leadsTo] as const] : []))));
-  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes, leads);
+  const soles = deck ? undefined : world.ground.soleObstacles;
+  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes, leads, soles);
   const to = went?.to ?? from;
-  const y = went?.y ?? standAt(floors, from[0], from[1], y0, body, holes) ?? y0;
+  const y = went?.y ?? standAt(floors, from[0], from[1], y0, body, holes, soles) ?? y0;
   // The ground his own moving covered in this tick, and the floor it ended on: his steps are counted from them (./steps.ts).
   const coveredM = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const underFoot = floorUnder(floors, to[0], to[1], y, EPS_M);

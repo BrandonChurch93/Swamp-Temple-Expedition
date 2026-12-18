@@ -1,12 +1,12 @@
 // The causeway for the walk (src/walk/HANDING-IN.md): its floors, solids, waters and places from
 // world/layout.json, and the thick vines that close the way until they are cut
 // (src/walk/WALK.md, area 3). It imports no drawing.
-import type { GroundKind, System, Vec3, World } from '../../walk/contract.ts';
-import { inside, topOf } from '../../walk/geometry.ts';
+import type { BoxShape, Ground, GroundKind, System, Vec3, World } from '../../walk/contract.ts';
+import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
 import { ringKeepTicks } from '../../walk/marks.ts';
 import { slide, slideTicks } from '../../walk/slide.ts';
 import type { WalkSources } from '../../walk/sources.ts';
-import { areaOf, buildOf, groundOf, shapeOf, solidOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, groundOf, partOf, roleOf, shapeOf, solidOf, type UnitBuild } from '../area.ts';
 import { makeCut, movingCut, reachCut, stepCut, type CutSlot } from '../cut.ts';
 import { named } from '../named.ts';
 import type { ReachOf } from '../reach.ts';
@@ -54,9 +54,40 @@ function keepNose(slot: CausewaySlot, tick: number, world: World, reset = false)
   return rest;
 }
 
+/** Keep the paving and all its joins whole. The two stones already in solids also stop the feet. */
+function paving(sources: WalkSources): Ground {
+  const ground = named(groundOf(sources, UNIT), () => STUFF);
+  const area = areaOf(sources, UNIT);
+  function box(name: string, kind: 'wall' | 'floor'): BoxShape {
+    const role = kind === 'wall' ? 'solids' : 'floors';
+    const rows = area.solids.filter((s) => s.name === name);
+    const raw = rows[0];
+    const parts = ground[role].filter((p) => p.id === partOf(UNIT, name));
+    const shape = parts[0]?.shape;
+    if (rows.length !== 1 || raw.kind !== kind || roleOf(sources, UNIT, kind) !== role || raw.moves !== false ||
+        raw.shape !== 'box' || raw.turn_y_deg !== 0 || !Array.isArray(raw.centre) || !Array.isArray(raw.size) ||
+        parts.length !== 1 || shape?.kind !== 'box' || !shape.centre.every(Number.isFinite) ||
+        !shape.size.every((m) => Number.isFinite(m) && m > 0)) {
+      throw new Error(`The causeway needs one still upright box for "${name}".`);
+    }
+    return shape;
+  }
+  const deck = box('Causeway deck (paved way)', 'floor');
+  const left = box('Kerb, left', 'wall'), right = box('Kerb, right', 'wall');
+  const edge = (s: BoxShape, sign: number) => s.centre[0] + sign * s.size[0] / 2;
+  const margin = (s: BoxShape, sign: number) =>
+    edge(s, sign) === edge(deck, sign) && s.centre[2] === deck.centre[2] && s.size[2] === deck.size[2] &&
+    bottomOf(s) === topOf(deck) && topOf(s) > topOf(deck) && s.size[1] <= sources.config.walk.build.stepRiseM;
+  if (deck.size[2] <= deck.size[0] || !margin(left, -1) || !margin(right, 1) ||
+      edge(left, 1) >= deck.centre[0] || edge(right, -1) <= deck.centre[0]) {
+    throw new Error('The causeway needs low kerbs flush along opposite margins of the paving with room between.');
+  }
+  return { ...ground, soleObstacles: [left, right] };
+}
+
 export const system: System<CausewaySlot> = {
   name: UNIT,
-  ground: (sources) => named(groundOf(sources, UNIT), () => STUFF),
+  ground: paving,
   make: (at) => ({ vines: makeCut(at, UNIT) }),
   step: (slot, tick) => {
     // The going of the feet is already in the table. Read it before a cut can advance the table again.

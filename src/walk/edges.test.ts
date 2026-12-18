@@ -13,13 +13,13 @@
 // No number of the layout or the config is written down here.
 import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
-import type { World, WorldState } from './contract.ts';
-import { REACHED_M } from './drive.ts';
+import type { BoxShape, World, WorldState } from './contract.ts';
+import { moveToward, REACHED_M } from './drive.ts';
 import { edgeFloors, edgeLists, type EdgeList } from './edges.ts';
 import { bedsOff, freeFigures } from './free.ts';
 import { bottomOf, inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
-import { makeState, makeWorld, stepState } from './state.ts';
+import { floorAt, makeState, makeWorld, standAt, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
 import { SLOW_TEST_MS } from './testworld.ts';
 
@@ -155,12 +155,8 @@ describe('the lists off the edges of the dry ways', () => {
     }
   });
 
-  // WAITING for a ruling of the manager's (the lead's note of Dec 4, 2026, 12:30 AM MT, point 2; the finding mailed
-  // to the lead at 12:34 AM MT). MEASURED that day: on the paved way he ends each list with his feet inside a
-  // kerb, a solid of the ground whose top is a step's rise over his floor and no more; the step stops him only at
-  // a solid higher than a step (./state.ts), and what holds him is the floor's edge. This test says what is
-  // wanted and is marked as failing: it goes red the day it holds, and the mark leaves then.
-  it.fails('WAITING for the ruling on the kerbs: at the end of a list his feet stand inside no solid of the ground', () => {
+  // Even the low kerbs of the paved way, though only a step high, stop the feet.
+  it('at the end of a list his feet stand inside no solid of the ground', () => {
     const inSolid: string[] = [];
     for (const list of lists) {
       const [x, y, z] = onSite(list).end.walker.feet;
@@ -178,4 +174,122 @@ describe('the lists off the edges of the dry ways', () => {
       expect(p.off.length > 0 || p.setBack !== null, list.name).toBe(true);
     }
   });
+});
+
+describe('the two margins of the paved way', () => {
+  const ground = world.ground;
+  const walk = sources.config.walk;
+  const stride = walk.walkSpeedMps * world.tickSeconds;
+  const height = { riseM: walk.build.stepRiseM, headM: walk.eyeHeightM };
+  function box(id: string): BoxShape {
+    const shape = [...ground.floors, ...ground.solids].find((p) => p.id === `causeway.${id}`)?.shape;
+    if (shape?.kind !== 'box') throw new Error(id);
+    return shape;
+  }
+  const deck = box('causeway-deck-paved-way'), tread = box('flight-step-1');
+  const [middle, , along] = deck.centre;
+  const level = topOf(deck), gate = along - deck.size[2] / 2, end = along + deck.size[2] / 2;
+  const support = (x: number, z: number) => standAt(ground.floors, x, z, level, height, [], ground.soleObstacles);
+
+  // Start a short move on dry paving, with the same table and systems as a press on this deck.
+  function here(x: number, z: number, y = level): WorldState {
+    const state = structuredClone(onSite(sides.find((l) => l.floor.shape === deck)!).before);
+    const w = state.walker;
+    for (const pose of [w.head, w.hands.main, w.hands.other]) {
+      pose.p = [pose.p[0] + x - w.feet[0], pose.p[1] + y - w.feet[1], pose.p[2] + z - w.feet[2]];
+    }
+    w.feet = [x, y, z];
+    w.rig = { p: [x, y, z], yawDeg: 0 };
+    return state;
+  }
+
+  function move(state: WorldState, x: number, z: number, physical = false): WorldState {
+    const input = stillInputs(world);
+    if (physical) input.head.p = [x - state.walker.rig.p[0], input.head.p[1], z - state.walker.rig.p[2]];
+    else input.move = moveToward(world, state, input, [x, z]);
+    const result = stepState(world, state, input);
+    expect(result.events.some((e) => e.kind === 'setBack')).toBe(false);
+    return result.state;
+  }
+
+  for (const [side, sign] of [['left', -1], ['right', 1]] as const) {
+    const wall = box(`kerb-${side}`), wing = box(`head-platform-${side}-wing`);
+    const inner = wall.centre[0] - sign * wall.size[0] / 2, outer = wall.centre[0] + sign * wall.size[0] / 2;
+    const beyond = (outer + tread.centre[0] + sign * tread.size[0] / 2) / 2;
+    const wingZ = wing.centre[2], near = inner - sign * stride / 2;
+
+    it(`${side}: the stone excludes even the gate, wing and lower step seams, not adjacent paving`, () => {
+      expect(ground.soleObstacles?.filter((s) => s === wall)).toHaveLength(1);
+      for (const x of [inner, wall.centre[0], outer]) {
+        for (const z of [gate, gate + stride, wingZ, end - stride, end]) {
+          expect(floorAt(ground, x, z)).toBe(level);
+          expect(support(x, z)).toBeNull();
+        }
+        expect(support(x, gate - stride)).toBe(level);
+        expect(support(x, end + stride)).toBeCloseTo(topOf(tread), 9);
+      }
+      expect(support(outer + sign * stride, wingZ)).toBe(level);
+      expect(support(outer - sign * stride, wingZ)).toBeNull();
+      expect(support(near, along)).toBe(level);
+      const approach = here(wall.centre[0], gate - stride / 2);
+      expect(move(approach, wall.centre[0], along).walker.feet).toEqual(approach.walker.feet);
+      const lower = here(wall.centre[0], end, topOf(tread));
+      expect(stepState(world, lower, stillInputs(world)).state.walker.feet).toEqual(lower.walker.feet);
+    });
+
+    it(`${side}: a push stops, slides along the stone and can withdraw`, () => {
+      const start = here(near, wingZ);
+      expect(move(start, outer, wingZ).walker.feet).toEqual(start.walker.feet);
+      const slide = move(start, inner + sign * stride / 2, wingZ + stride);
+      expect(slide.walker.feet[0]).toBeCloseTo(near, 9);
+      expect(slide.walker.feet[2]).toBeGreaterThan(wingZ);
+      expect(sign * (move(slide, middle, wingZ).walker.feet[0] - near)).toBeLessThan(0);
+      const outside = outer + sign * stride / 2;
+      expect(move(here(outside, wingZ), middle, wingZ).walker.feet[0]).toBeCloseTo(outside, 9);
+      expect(move(here(inner, wingZ), middle, wingZ).walker.feet[0]).toBeCloseTo(inner - sign * stride, 9);
+    });
+
+    it(`${side}: neither one long room step nor its oblique projection passes through to a wing or the forecourt`, () => {
+      for (const [x, to] of [[middle, beyond], [beyond, middle]]) {
+        const start = here(x, wingZ);
+        expect(move(start, to, wingZ, true).walker.feet).toEqual(start.walker.feet);
+        const slide = move(start, to, wingZ + body, true);
+        expect(slide.walker.feet[0]).toBeCloseTo(x, 9);
+        expect(slide.walker.feet[2]).toBeCloseTo(wingZ + body, 9);
+      }
+      expect(support(beyond, gate - body)).toBe(level);
+      expect(move(here(middle, along), beyond, gate - body, true).walker.feet[0]).toBeCloseTo(middle, 9);
+      expect(move(here(beyond, gate - body), middle, along, true).walker.feet[2]).toBeLessThan(gate);
+    });
+
+    it(`${side}: walks round the end on the first tread to the wing and back`, () => {
+      let state = here(middle, wingZ);
+      const across = end + (body / 2 + tread.size[2]) / 2;
+      for (const [x, z] of [[middle, across], [beyond, across], [beyond, wingZ], [beyond, across], [middle, across], [middle, wingZ]]) {
+        const ticks = Math.ceil(Math.hypot(x - state.walker.feet[0], z - state.walker.feet[2]) / stride);
+        for (let i = 0; i < ticks; i++) {
+          state = move(state, x, z);
+          expect(inside(wall, state.walker.feet[0], state.walker.feet[2])).toBe(false);
+        }
+        expect(state.walker.feet[0]).toBeCloseTo(x, 9);
+        expect(state.walker.feet[2]).toBeCloseTo(z, 9);
+        expect(state.walker.feet[1]).toBeCloseTo(z === across ? topOf(tread) : level, 9);
+      }
+    });
+
+    it(`${side}: refuses a missing, repeated, malformed or misplaced kerb or deck`, () => {
+      const system = world.systems.find((s) => s.name === 'causeway')!;
+      const area = sources.layout.areas.find((a) => a.unit === system.name)!;
+      for (const name of [`Kerb, ${side}`, 'Causeway deck (paved way)']) {
+        const row = area.solids.find((s) => s.name === name)!;
+        const rest = area.solids.filter((s) => s !== row);
+        for (const replacement of [[], [row, row], [{ ...row, moves: true }], [{ ...row, kind: 'platform' }],
+          [{ ...row, shape: 'cylinder' }], [{ ...row, turn_y_deg: sign }], [{ ...row, size: [0, ...row.size!.slice(1)] }],
+          ...[NaN, row.centre[0] + body].map((x) => [{ ...row, centre: [x, ...row.centre.slice(1)] }])]) {
+          const areas = sources.layout.areas.map((a) => a === area ? { ...a, solids: [...rest, ...replacement] } : a);
+          expect(() => system.ground!({ ...sources, layout: { ...sources.layout, areas } })).toThrow();
+        }
+      }
+    });
+  }
 });

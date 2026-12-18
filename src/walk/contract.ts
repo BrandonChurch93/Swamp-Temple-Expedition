@@ -128,6 +128,8 @@ export interface Ground {
    * nobody (the lead's ruling of Dec 9, 2026, 12:23 AM MT, point 5b).
    */
   ceilings?: Ceiling[];
+  /** Still, axis-aligned solids too low to stop the body whose closed footprint excludes the sole alone. */
+  soleObstacles?: BoxShape[];
 }
 
 /** A thing that moves, as it stands at one tick: a swinging log with its spikes, the rolling door, a piece that falls. */
