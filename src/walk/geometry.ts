@@ -86,12 +86,40 @@ export function turnedBy(v: Vec3, q: Quat): Vec3 {
   return [x + qw * tx + (qy * tz - qz * ty), y + qw * ty + (qz * tx - qx * tz), z + qw * tz + (qx * ty - qy * tx)];
 }
 
+/** A last-bit change in walking direction can survive thousands of ticks. The native cosine
+ * differed on the same turn in the browser and in the recorded walk. Split off quarter turns,
+ * keeping the whole remainder, and use the same arithmetic on both sides. On [-pi/4, pi/4]
+ * the sine through degree 19 and cosine through 18 each omit less than 1e-19 before rounding. */
+function strideTurn(x: number, z: number, deg: number): [number, number] {
+  const phase = deg % 360;
+  const quarters = Math.floor((phase + 45) / 90);
+  const r = (phase - 90 * quarters) * RAD;
+  const u = r * r;
+  // Nested Taylor series. Take the linear and constant terms last.
+  let odd = 1;
+  let even = 1;
+  for (let n = 18; n >= 4; n -= 2) {
+    odd = 1 - (u * odd) / (n * (n + 1));
+    even = 1 - (u * even) / (n * (n - 1));
+  }
+  const sin = r - (r * u * odd) / 6;
+  const cos = 1 - (u * even) / 2;
+  let c = cos;
+  let s = sin;
+  switch ((quarters + 4) % 4) {
+    case 1: c = -sin; s = cos; break;
+    case 2: c = -cos; s = -sin; break;
+    case 3: c = sin; s = -cos; break;
+  }
+  return [x * c + z * s, -x * s + z * c];
+}
+
 /** Movement and its inverse use the same floor axes. Keep the projected direction as a vector:
  * a trip through atan2 and back can change its last bits between replay engines. */
 export function moveBasis(q: Quat, rigYawDeg: number): { forward: [number, number]; right: [number, number] } {
   const [x, , z] = turnedBy([0, 0, -1], q);
   const h = Math.hypot(x, z);
-  const forward = h < 1e-9 ? facing(rigYawDeg) : turned(x / h, z / h, rigYawDeg);
+  const forward = h < 1e-9 ? strideTurn(0, -1, rigYawDeg) : strideTurn(x / h, z / h, rigYawDeg);
   return { forward, right: [-forward[1], forward[0]] };
 }
 

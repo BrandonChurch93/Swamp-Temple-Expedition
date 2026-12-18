@@ -27,6 +27,36 @@ describe('movement on the floor', () => {
     expect(right[0]).toBeGreaterThan(0);
   });
 
+  it('keeps the tilted steps at 3413 and 3417 identical in the recorded and browser walks', () => {
+    const at3413: Quat = [-0.059808793269575965, -0.08487415739431274, -0.005103874027313973, 0.994581940377039];
+    expect(moveBasis(at3413, 26.14669670068099)).toEqual({
+      forward: [-0.28219891396067187, -0.959355915684798],
+      right: [0.959355915684798, -0.28219891396067187],
+    });
+    const at3417: Quat = [-0.059456595412001725, -0.08410390785490077, -0.005027333362012692, 0.9946688754881271];
+    expect(moveBasis(at3417, 26.03015670068099)).toEqual({
+      forward: [-0.28173691652377597, -0.9594916934855013],
+      right: [0.9594916934855013, -0.28173691652377597],
+    });
+  });
+
+  it('keeps the small turn in each quadrant and after full turns in either direction', () => {
+    const level: Quat = [0, 0, 0, 1];
+    const up: Quat = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
+    const s = 0.19509032201612825;
+    const c = 0.9807852804032304;
+    for (const head of [level, up]) {
+      for (const turn of [-720, 0, 1080]) {
+        expect(moveBasis(head, turn + 11.25).forward).toEqual([-s, -c]);
+        expect(moveBasis(head, turn + 101.25).forward).toEqual([-c, s]);
+        expect(moveBasis(head, turn + 191.25).forward).toEqual([s, c]);
+        expect(moveBasis(head, turn + 281.25).forward).toEqual([c, -s]);
+      }
+    }
+    expect(moveBasis(level, 45).forward).toEqual([-0.7071067811865476, -0.7071067811865475]);
+    expect(moveBasis(level, -1e-10).forward).toEqual([1.7453292519943296e-12, -1]);
+  });
+
   it('keeps an exact sideways direction free of any residual forward component', () => {
     const { forward, right } = moveBasis([0.5, 0.5, 0.5, 0.5], 0);
     expect(forward).toEqual([-1, 0]);
