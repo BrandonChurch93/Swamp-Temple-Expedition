@@ -190,6 +190,7 @@ tests/core/papers.test.ts
 tests/core/pause.test.ts
 tests/core/record-list.test.ts
 tests/core/refused-press.test.ts
+tests/core/river-cues.test.ts
 tests/core/session-measure.test.ts
 tests/core/session-rig.test.ts
 tests/core/session-spare.test.ts
