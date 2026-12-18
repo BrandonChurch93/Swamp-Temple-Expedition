@@ -35,7 +35,7 @@ import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
 import { StartHold, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
-import { shownFrameText, shownFrameTimer } from './frame-times.ts';
+import { graphicsFrame, shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
@@ -1020,12 +1020,37 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** How many of an eye's most frequent colours headsetEyes() names. No setting: what a test reads. */
   const EYE_COLOURS = 12;
   const eyesAsked: ((eyes: Record<string, unknown>) => void)[] = [];
+  // The flat page and the session share one canvas. Its return count also catches a loss between frames.
+  let graphics = { session: false, lost: false, givenBacks: visitorMode ? renderer!.givenBacks : 0 };
+  const pictureTime = (inSession: boolean, elapsed: number): number | null => {
+    const current = { session: inSession, lost: renderer!.lost, givenBacks: renderer!.givenBacks };
+    const frame = graphicsFrame(graphics, current, elapsed);
+    graphics = current;
+    if (frame.countLoss) {
+      shown.lost += 1;
+      if (current.lost) {
+        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
+        if (o.tell) o.tell(words);
+        else note(words);
+      }
+    }
+    if (frame.restore) {
+      renderer!.givenBack();
+      buffersNew = true;
+      // The old shadow map went with the context. The next flat draw still owes its graphics check.
+      if (inSession) spare.begin();
+      o.tell?.(null);
+    }
+    return frame.elapsed;
+  };
   /** One frame of the session, after the device was read: the ticks of real time, then the picture, each eye. */
   const sessionFrame = (elapsedSeconds: number): void => {
-    // The time since the frame of the session before this one; the first of a session has none and hands in 0.
-    sessionTimes.add(elapsedSeconds);
+    const seconds = visitorMode ? pictureTime(true, elapsedSeconds) : elapsedSeconds;
+    if (seconds !== null) sessionTimes.add(elapsedSeconds);
     // The buttons that are pressed once are read first: a press that holds the walk holds it before this frame's ticks.
     buttonsOfFrame();
+    if (seconds === null) return;
+    elapsedSeconds = seconds;
     // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
     if (visitorMode) clock.follow(elapsedSeconds);
     saysOfFrame();
@@ -1117,6 +1142,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       spare.begin();
       session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
       refreshKeyList();
+      // Even a session without a tracked frame can suspend the flat display loop.
+      if (visitorMode) graphics.session = true;
     }
     return { inSession: true, way: HEADSET_WAY };
   };
@@ -1755,39 +1782,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   window.addEventListener('resize', afterRest(() => void fillWindow(), config.engine.windowResizeRestMs));
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
   const shownTimer = shownFrameTimer();
-  // The graphics context can be taken from a page for a while (a driver that starts anew, a tab laid aside on a
-  // phone or a headset). Until it is given back no call draws anything and none says so. The world then waits
-  // at its tick, so that nothing happens to a walker who sees nothing, and the page tells him. When the context
-  // is back, three.js makes its buffers anew by itself; what was gathered is forgotten, the first frame is checked
-  // as in new buffers, and the ticks go on from where they stood (`info().shown.lost` counts the times).
-  let pictureLost = false;
-  let backsSeen = renderer!.givenBacks;
   const startHold = new StartHold(o.covered);
   const prepareLoading = loadingProgress(() => grey!.modelFiles(), () => grey!.prepareModels());
   let startPending = true;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
-    if (renderer!.lost) {
-      if (!pictureLost) {
-        pictureLost = true;
-        shown.lost += 1;
-        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
-        if (o.tell) o.tell(words);
-        else note(words);
-      }
-      return;
-    }
-    // A context taken and given back between two frames (a tab laid aside draws none) was never met lost here:
-    // the canvas's own count says it, and it is one loss like any other, without the words.
-    if (pictureLost || renderer!.givenBacks !== backsSeen) {
-      if (!pictureLost) shown.lost += 1;
-      pictureLost = false;
-      backsSeen = renderer!.givenBacks;
-      renderer!.givenBack();
-      buffersNew = true;
-      o.tell?.(null);
-    }
+    const seconds = pictureTime(false, elapsed);
+    if (seconds === null) return;
     shownTimer.passed(elapsed);
     // The walk holds its start while the page covers the scene (the loading line stands; ./loading.ts, StartHold):
     // nothing happens to a walker who sees nothing. No tick runs and the device hears no mouse, as under a pause
@@ -1796,7 +1798,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (waits && desktop) desktop.held = startHold.held || !clock.followsRealTime;
     // The page's own frame follows in its one line, as it stood. While the walk waits the time handed to it is
     // nought: the clock then runs no tick and carries nothing over (../core/clock.ts, follow).
-    if (waits) elapsed = 0;
+    elapsed = waits ? 0 : seconds;
     const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
       // The models and sheets settle without another draw. Use the cover just polled, not waits alone:

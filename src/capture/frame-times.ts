@@ -59,3 +59,18 @@ export function shownFrameText(times: ShownTimes): string {
   if (!real(times.seconds) || !real(times.meanSeconds)) return 'no time from one shown frame to the next yet';
   return `${milliseconds(times.seconds)} ms from one shown frame to the next (mean of ${times.count} so far: ${milliseconds(times.meanSeconds)} ms, ${aSecond(times.meanSeconds)} shown a second)`;
 }
+
+/** The last display callback that owned the picture, and the canvas's own count of returns. */
+interface GraphicsSample {
+  session: boolean;
+  lost: boolean;
+  givenBacks: number;
+}
+
+/** Null skips the frame. Zero still draws, without stepping through a loss or time already handled in a session. */
+export function graphicsFrame(previous: GraphicsSample, current: GraphicsSample, seconds: number) {
+  const restore = !current.lost && (previous.lost || current.givenBacks !== previous.givenBacks);
+  const countLoss = !previous.lost && (current.lost || restore);
+  const backOnPage = previous.session && !current.session;
+  return { countLoss, restore, elapsed: current.lost ? null : restore || backOnPage ? 0 : seconds };
+}
