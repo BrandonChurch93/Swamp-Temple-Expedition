@@ -7,6 +7,8 @@
 // layout's. The machete and the lantern are the hands' things in every state of the table (the lead's ruling 5,
 // Dec 3, 2026, 4:00 AM MT): src/hands/ draws them where they are found, and this folder draws neither.
 import { builtWaterOf, type DrawThing, type FolderDrawing, type StandIn, type WaterMark } from '../../core/draw.ts';
+import type { World } from '../../walk/contract.ts';
+import { ringKeepTicks } from '../../walk/marks.ts';
 import { headingOf, topOf } from '../../walk/geometry.ts';
 // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
 // `models.test.ts` holds this line to the path the config names (`units.landing.build.models`).
@@ -23,28 +25,40 @@ import { UNIT, boatAway, boatHere, bowPoint, glideTicks, type LandingSlot } from
 // on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
 const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
 
+// The interval starting at this tick: already moving at zero, no wake on the first tick at rest.
+function boatMarks(slot: LandingSlot, tick: number, world: World): readonly WaterMark[] {
+  const { sources, tickSeconds } = world;
+  if (!slot.glides || tick >= glideTicks(sources) || !boatHere(slot, world)) return [];
+  const away = boatAway(slot, tick, sources);
+  const next = boatAway(slot, tick + 1, sources);
+  const dx = next[0] - away[0], dz = next[2] - away[2];
+  const speedMps = Math.hypot(dx, dz) / tickSeconds;
+  if (!(speedMps > 0)) return [];
+  const start = boatAway(slot, 0, sources);
+  const first = boatAway(slot, 1, sources);
+  const initialMps = Math.hypot(first[0] - start[0], first[2] - start[2]) / tickSeconds;
+  const water = areaOf(sources, UNIT).solids.find(s => s.kind === 'water');
+  if (!water) throw new Error('The landing needs water at the bow.');
+  const bow = bowPoint(sources);
+  return [{
+    unit: UNIT, part: partOf(UNIT, thingOf(sources, UNIT, 'boat').name), bornTick: tick,
+    at: [bow[0] + away[0], topOf(shapeOf(water)), bow[2] + away[2]],
+    headingDeg: headingOf(dx, dz), speedMps, strength: speedMps / initialMps,
+  }];
+}
+
 export const drawing: FolderDrawing<LandingSlot> = {
   slot: UNIT,
-  // The interval starting at this tick: already moving at zero, no wake on the first tick at rest.
   marks(slot, tick, world): readonly WaterMark[] {
-    const { sources, tickSeconds } = world;
-    if (!slot.glides || tick >= glideTicks(sources) || !boatHere(slot, world)) return [];
-    const away = boatAway(slot, tick, sources);
-    const next = boatAway(slot, tick + 1, sources);
-    const dx = next[0] - away[0], dz = next[2] - away[2];
-    const speedMps = Math.hypot(dx, dz) / tickSeconds;
-    if (!(speedMps > 0)) return [];
-    const start = boatAway(slot, 0, sources);
-    const first = boatAway(slot, 1, sources);
-    const initialMps = Math.hypot(first[0] - start[0], first[2] - start[2]) / tickSeconds;
-    const water = areaOf(sources, UNIT).solids.find(s => s.kind === 'water');
-    if (!water) throw new Error('The landing needs water at the bow.');
-    const bow = bowPoint(sources);
-    return [{
-      unit: UNIT, part: partOf(UNIT, thingOf(sources, UNIT, 'boat').name), bornTick: tick,
-      at: [bow[0] + away[0], topOf(shapeOf(water)), bow[2] + away[2]],
-      headingDeg: headingOf(dx, dz), speedMps, strength: speedMps / initialMps,
-    }];
+    if (!slot) return [];
+    const prior = boatMarks(slot, tick, world);
+    if (!slot.frogHits?.length) return prior;
+    const water = areaOf(world.sources, UNIT).solids.find(s => s.kind === 'water');
+    if (!water) return prior;
+    const part = partOf(UNIT, water.name);
+    const keep = ringKeepTicks(world);
+    const feet = slot.frogHits.filter(h => tick >= h.bornTick && tick - h.bornTick <= keep);
+    return [...prior, ...feet.map(({ at, bornTick }): WaterMark => ({ unit: UNIT, part, at: [...at], bornTick, strength: 1 }))];
   },
   draw: (slot, tick, world): DrawThing[] => {
     const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);

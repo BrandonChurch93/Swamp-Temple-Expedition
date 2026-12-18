@@ -19,7 +19,8 @@ import type { Floor, GroundKind, System, Vec3, World } from '../../walk/contract
 import { dockHop, type DockHop } from '../../walk/dockhop.ts';
 import { fireflies, type GlowStart } from '../../walk/fireflies.ts';
 import { setBackPresets } from '../../walk/state.ts';
-import { topOf, turned } from '../../walk/geometry.ts';
+import { inside, topOf, turned } from '../../walk/geometry.ts';
+import { ringKeepTicks } from '../../walk/marks.ts';
 import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { areaOf, buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
@@ -38,7 +39,22 @@ export const STUFF: { boat: GroundKind; dock: GroundKind } = { boat: 'deck', doc
 
 export interface LandingBuild extends UnitBuild { boatFloorPoint: number; boatWayM: number; glideInS: number }
 
-export interface LandingSlot { at: string; glides: boolean; frogs?: DockHop; fireflies?: GlowStart }
+export interface LandingSlot {
+  at: string;
+  glides: boolean;
+  frogs?: DockHop;
+  fireflies?: GlowStart;
+  frogHits?: { bornTick: number; at: Vec3 }[];
+}
+
+function keepFeet(slot: LandingSlot, tick: number, world: World, reset = false): LandingSlot {
+  if (!slot.frogHits) return slot;
+  const keep = ringKeepTicks(world);
+  const live = slot.frogHits.filter(h => tick - h.bornTick <= keep && (!reset || h.bornTick !== tick));
+  if (live.length === slot.frogHits.length) return slot;
+  const { frogHits, ...rest } = slot;
+  return live.length ? { ...rest, frogHits: live } : rest;
+}
 
 export function firefliesAt(slot: LandingSlot, tick: number, world: World) {
   if (!slot.fireflies || !boatHere(slot, world)) return [];
@@ -157,7 +173,8 @@ export const system: System<LandingSlot> = {
   make: (at) => ({ at: at.table.at, glides: at.table.at === at.world.table.first && !setBackPresets(at.world).some((back) => back.name === at.preset) }),
   step: (before, tick) => {
     const at = tick.table().at;
-    let slot = before.at === at ? before : { ...before, at };
+    let slot = keepFeet(before, tick.tick, tick.world);
+    if (slot.at !== at) slot = { ...slot, at };
     // A going is already in the moved walker before systems step. Do not infer one
     // from a preset or a table fold alone, nor restart on the walk back to the dock.
     if (!before.fireflies && before.at === 'landing.dock' && tick.before.walker.table.at === before.at
@@ -175,9 +192,17 @@ export const system: System<LandingSlot> = {
       && (!before.glides || tick.before.tick >= glideTicks(sources));
     if (!off && !before.frogs) return slot;
     const frogs = frogsAt(sources, off ? 0 : before.frogs!.age + 1);
+    // As for L03, each foot meets the surface for one tick and then is absent.
+    if (frogs && frogs.age > 0 && frogs.age < tick.tick) {
+      const sheet = shapeOf(areaOf(sources, UNIT).solids.find(s => s.kind === 'water')!);
+      for (const foot of frogs.feet) {
+        if (!foot || foot[1] !== topOf(sheet) || !inside(sheet, foot[0], foot[2])) continue;
+        slot = { ...slot, frogHits: [...(slot.frogHits ?? []), { bornTick: tick.tick, at: [...foot] }] };
+      }
+    }
     return frogs ? { ...slot, frogs } : clearFrogs(slot);
   },
-  putBack: clearFrogs,
+  putBack: (slot, back) => clearFrogs(keepFeet(slot, back.tick, back.world, true)),
   // The one flat boat's floor, where it is at this tick; none from the moment the escape's folder has the boat.
   // While it rides in it is kept to the middle of the boat (ridingFloor); at its rest it is the hull's.
   moving: (slot, tick, world) => {

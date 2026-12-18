@@ -27,7 +27,7 @@ import { ringKeepTicks } from '../../walk/marks.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
 import { adriftAt, afloatPose, letIn, middleAt } from '../afloat-pose.ts';
-import { areaOf, buildOf, shapeOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, partOf, shapeOf, type UnitBuild } from '../area.ts';
 import { builtModels, fallingModels, PIECES, type ModelTable, type NodeRow } from '../boardwalk/models.ts';
 import { poseOfNode } from '../boardwalk/moves.ts';
 import { cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
@@ -112,34 +112,43 @@ export function vinesAt(vines: CutSlot, world: World, tick: number): BuiltModel[
 // on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
 const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
 
+function vineMarks({ vines }: CausewaySlot, tick: number, world: World): readonly WaterMark[] {
+  // Presets can start with the pieces down. Only a completed sequence of swings dates a fall.
+  const { passes } = vines;
+  if (!vines.cut || !passes?.length || vines.swings !== cutBuildOf(world.sources, UNIT).swings || passes.length !== vines.swings) return [];
+  const duration = fallTicks(world, UNIT);
+  if (vines.fallenTicks !== duration) return [];
+  let last = -1;
+  for (const pass of passes) {
+    // Between counted swings the hand must slow or leave the vines for at least one tick.
+    if (!Number.isSafeInteger(pass.tick) || pass.tick <= last + 1 || !Number.isFinite(pass.across)) return [];
+    last = pass.tick;
+  }
+  const bornTick = last + duration;
+  if (tick < bornTick || tick - bornTick > ringKeepTicks(world)) return [];
+
+  // Read the built lengths at impact, not where they have drifted since. The ring stays on its sheet.
+  const { lengths } = afloatOf(world.sources);
+  const sheets = areaOf(world.sources, UNIT).solids.filter(s => s.kind === 'water').map(shapeOf);
+  return vinesAt(vines, world, bornTick).flatMap((model): WaterMark[] => {
+    if (!model.node || !Object.hasOwn(lengths, model.node)) return [];
+    const row = nodeOf(model);
+    if (!row) return [];
+    const [x, , z] = middleAt(poseOfNode(row, 1), lengths[model.node].middle, model.pose);
+    const sheet = sheets.find(s => inside(s, x, z));
+    return sheet ? [{ part: model.part, unit: UNIT, at: [x, topOf(sheet), z], bornTick, strength: 1 }] : [];
+  });
+}
+
 export const drawing: FolderDrawing<CausewaySlot> = {
   slot: UNIT,
-  marks({ vines }, tick, world): readonly WaterMark[] {
-    // Presets can start with the pieces down. Only a completed sequence of swings dates a fall.
-    const { passes } = vines;
-    if (!vines.cut || !passes?.length || vines.swings !== cutBuildOf(world.sources, UNIT).swings || passes.length !== vines.swings) return [];
-    const duration = fallTicks(world, UNIT);
-    if (vines.fallenTicks !== duration) return [];
-    let last = -1;
-    for (const pass of passes) {
-      // Between counted swings the hand must slow or leave the vines for at least one tick.
-      if (!Number.isSafeInteger(pass.tick) || pass.tick <= last + 1 || !Number.isFinite(pass.across)) return [];
-      last = pass.tick;
-    }
-    const bornTick = last + duration;
-    if (tick < bornTick || tick - bornTick > ringKeepTicks(world)) return [];
-
-    // Read the built lengths at impact, not where they have drifted since. The ring stays on its sheet.
-    const { lengths } = afloatOf(world.sources);
-    const sheets = areaOf(world.sources, UNIT).solids.filter(s => s.kind === 'water').map(shapeOf);
-    return vinesAt(vines, world, bornTick).flatMap((model): WaterMark[] => {
-      if (!model.node || !Object.hasOwn(lengths, model.node)) return [];
-      const row = nodeOf(model);
-      if (!row) return [];
-      const [x, , z] = middleAt(poseOfNode(row, 1), lengths[model.node].middle, model.pose);
-      const sheet = sheets.find(s => inside(s, x, z));
-      return sheet ? [{ part: model.part, unit: UNIT, at: [x, topOf(sheet), z], bornTick, strength: 1 }] : [];
-    });
+  marks(slot, tick, world): readonly WaterMark[] {
+    if (!slot) return [];
+    const prior = vineMarks(slot, tick, world);
+    const hit = slot.snakeHit;
+    if (!hit || tick < hit.bornTick || tick - hit.bornTick > ringKeepTicks(world)) return prior;
+    const part = partOf(UNIT, 'Swamp water, causeway left');
+    return [...prior, { part, unit: UNIT, at: [...hit.at], bornTick: hit.bornTick, strength: 1 }];
   },
   draw: (slot, tick, world): DrawThing[] => {
     const heads = builtHeads(world.sources);

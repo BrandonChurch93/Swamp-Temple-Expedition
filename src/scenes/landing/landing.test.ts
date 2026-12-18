@@ -6,6 +6,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { markFaultsOf } from '../../core/draw.ts';
+import type { System, TickContext } from '../../walk/contract.ts';
+import { moveToward } from '../../walk/drive.ts';
+import { makeWorld, stepState } from '../../walk/state.ts';
+import { pointAt } from '../area.ts';
+import { drawing } from './draw.ts';
 import { standInsOf, type BuiltModel } from '../../core/draw.ts';
 import { ownParts, standInOf, stillStandIns } from '../standins.ts';
 import { buildOf, grown, partOf, shapeOf, thingOf, within } from '../area.ts';
@@ -36,6 +42,49 @@ const stoodStill = (ticks: number, events: TickEvent[] = [], preset: string = UN
 const GLIDE = glideTicks(sources);
 
 describe('the landing', () => {
+  it('keeps each landed foot on its sheet after the jump and drops only a reset tick’s splash', () => {
+    let ctx!: TickContext;
+    const tap: System<LandingSlot> = { ...system, step(s, t) { ctx = t; return system.step(s, t); } };
+    const w = makeWorld(sources, [tap]);
+    const still = stillInputs(w);
+    const [x, , z] = pointAt(sources, UNIT, 1);
+    let state = makeState(w, SEED, UNIT);
+    const hits: NonNullable<LandingSlot['frogHits']> = [
+      { bornTick: 768, at: [2.2, -1.2, 64] }, { bornTick: 780, at: [2.2, -1.2, 63.6] },
+    ];
+    const check = (s: LandingSlot, n: number) => {
+      const saved = structuredClone(s);
+      const live = hits.filter(h => n >= h.bornTick && n <= h.bornTick + 1080);
+      if (!live.length) expect(s).not.toHaveProperty('frogHits');
+      else expect(s.frogHits).toStrictEqual(live);
+      const marks = drawing.marks!(s, n, w);
+      expect(marks).toStrictEqual(live.map(h => ({ ...h, unit: UNIT, part: 'landing.swamp-water-landing', strength: 1 })));
+      expect(markFaultsOf(marks, n, [UNIT])).toStrictEqual([]);
+      expect(s).toStrictEqual(saved);
+    };
+    expect(makeState(w, SEED, 'boardwalk').slots[UNIT]).not.toHaveProperty('frogHits');
+    while (state.tick < 782) {
+      const input = state.tick < glideTicks(sources) ? still : { ...still, move: moveToward(w, state, still, [x, z]) };
+      state = stepState(w, state, input).state;
+      const s = state.slots[UNIT] as LandingSlot;
+      if (state.tick >= glideTicks(sources)) check(s, state.tick);
+      if (state.tick === 768 || state.tick === 780) {
+        const reset = system.putBack!(s, { ...ctx, row: setBackPresets(w)[0].row });
+        expect(reset).not.toHaveProperty('frogs');
+        check(reset, state.tick - 1);
+      }
+      if (state.tick === 780) expect(s.frogs!.feet[0]).toBeNull();
+    }
+    let slot = state.slots[UNIT] as LandingSlot;
+    expect(slot).not.toHaveProperty('frogs');
+    slot = system.putBack!(slot, { ...ctx, row: setBackPresets(w)[0].row });
+    for (const n of [783, 1848, 1849, 1860, 1861]) {
+      slot = system.step(slot, { ...ctx, tick: n, table: () => ({ ...state.walker.table, at: 'landing.run' }) });
+      expect(slot.at).toBe('landing.run');
+      check(slot, n);
+    }
+  });
+
   it('draws every thing of its area of the layout at its size and place, as a stand-in under its part id or as its built file, once the boat has come in', () => {
     // Once the boat has come in, and in a walk made further along the way, from its first tick.
     for (const state of [stoodStill(GLIDE), stateIn(UNIT, lastStateOf(UNIT))]) {

@@ -6,6 +6,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import type { System, TickContext } from '../../walk/contract.ts';
+import { moveToward } from '../../walk/drive.ts';
+import { setBackPresets, stepState } from '../../walk/state.ts';
+import { pointAt } from '../area.ts';
+import { system } from './system.ts';
 import { walkSeam } from '../../capture/walked.ts';
 import { gatherDrawings, gatherHandsSlots } from '../../capture/world.ts';
 import { builtWaterOf, markFaultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
@@ -91,6 +96,56 @@ describe('the cut lengths meeting the water', () => {
   const keep = Math.round(sources.config.walk.ringKeepSeconds * hz);
   const slot = (s: ReturnType<typeof stateIn>) => s.slots[UNIT] as CausewaySlot;
   const cut = () => swing(stateIn(UNIT, tableBefore(row.id)), UNIT, bladeHand(UNIT), build.swings);
+
+  it('keeps the nose contact through a cut and exit, not a preset, early exit or reset at impact', () => {
+    let ctx!: TickContext;
+    const tap: System<CausewaySlot> = { ...system, step(s, t) { ctx = t; return system.step(s, t); } };
+    const w = makeWorld(sources, [tap]);
+    const still = stillInputs(w);
+    const [x, , z] = pointAt(sources, UNIT, 2);
+    let state = makeState(w, SEED, UNIT);
+    const hit = { bornTick: 137, at: [-6.1, -1.2, 18.6 - 1.8 / 2 + 0.7 / 4] };
+    const mark = { ...hit, unit: UNIT, part: 'causeway.swamp-water-causeway-left', strength: 1 };
+    const check = (s: CausewaySlot, n: number, wet: boolean) => {
+      const saved = structuredClone(s);
+      if (wet) expect(s.snakeHit).toStrictEqual(hit);
+      else expect(s).not.toHaveProperty('snakeHit');
+      const marks = drawing.marks!(s, n, w);
+      expect(marks).toStrictEqual(wet ? [mark] : []);
+      expect(markFaultsOf(marks, n, [UNIT])).toStrictEqual([]);
+      expect(s).toStrictEqual(saved);
+    };
+    const change = (s: CausewaySlot, at: string, n: number) =>
+      system.step(s, { ...ctx, tick: n, table: () => ({ ...state.walker.table, at }) });
+    check(slot(makeState(w, SEED, 'gate')), 0, false);
+    state = stepState(w, state, still).state;
+    check(slot(state), 1, false);
+    while (state.tick < 144) {
+      state = stepState(w, state, { ...still, move: moveToward(w, state, still, [x, z]) }).state;
+      check(slot(state), state.tick, state.tick >= 137);
+      if (state.tick === 136) check(change(slot(state), 'gate.vines', 137), 137, false);
+      if (state.tick === 137) {
+        const reset = system.putBack!(slot(state), { ...ctx, row: setBackPresets(w)[0].row });
+        expect(reset).not.toHaveProperty('snakeBorn');
+        check(reset, 137, false);
+      }
+    }
+    expect(slot(state)).not.toHaveProperty('snakeBorn');
+    const reset = system.putBack!(slot(state), { ...ctx, row: setBackPresets(w)[0].row });
+    const open = change(reset, 'causeway.open', 145);
+    expect(open.vines.cut).toBe(true);
+    check(open, 145, true);
+    const gone = change(open, 'gate.vines', 137 + keep);
+    check(gone, 137 + keep, true);
+    check(change(gone, 'gate.vines', 138 + keep), 138 + keep, false);
+    const fallen = slot(cut());
+    let down = fallen;
+    for (let n = 0; n < duration; n++) down = change(down, 'causeway.open', 145 + n);
+    const at = 145 + duration;
+    const vines = drawing.marks!(down, at, w);
+    expect(vines.length).toBeGreaterThan(0);
+    expect(drawing.marks!({ ...down, snakeHit: reset.snakeHit }, at, w)).toStrictEqual([...vines, mark]);
+  });
 
   it('leaves one stationary ring per floating node at impact, not at its later drifting position', () => {
     let state = cut();

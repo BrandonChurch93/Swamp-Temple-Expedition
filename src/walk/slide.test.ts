@@ -108,16 +108,21 @@ describe('one snake on the near left head', () => {
         expect(state.walker.table.at).toBe('causeway.flight');
         expect(next.state.walker.table.at).toBe('causeway.vines');
         expect(stepState(world, state, input)).toStrictEqual(next);
-        born = next.state.tick;
+        born = n + 1;
+        expect(next.state.tick).toBe(born);
       }
       state = next.state;
       other = ref.state;
-      const { snakeBorn, ...rest } = slot(state);
-      expect({ ...state, slots: { ...state.slots, [UNIT]: rest } }).toStrictEqual(other);
+      const { snakeBorn } = slot(state);
+      const expected = { ...slot(other) };
+      if (born !== undefined && other.tick <= born + 60) expected.snakeBorn = born;
+      if (born !== undefined && other.tick >= born + 55 && other.tick <= born + 55 + 1080) {
+        expected.snakeHit = { bornTick: born + 55, at: [-6.1, -1.2, 18.6 - 1.8 / 2 + 0.7 / 4] };
+      }
+      expect(state).toStrictEqual({ ...other, slots: { ...other.slots, [UNIT]: expected } });
       expect(system.moving!(slot(state), state.tick, world)).toStrictEqual(plain.moving!(slot(other), other.tick, control));
       expect(reach(slot(state), world)).toStrictEqual(reach(slot(other), control));
-      if (born === undefined || state.tick - born > 60) expect(state).toStrictEqual(other);
-      else {
+      if (born !== undefined && state.tick - born <= 60) {
         expect(snakeBorn).toBe(born);
         const body = snakeAt(sources, state.tick - snakeBorn!)!;
         expect(body.every(p => Math.abs(p[0] - state.walker.feet[0]) > sources.config.walk.bodyWidthM)).toBe(true);

@@ -95,16 +95,26 @@ describe('the frogs at the landing', () => {
       }
       state = next.state;
       other = ref.state;
-      const { frogs, ...plainSlot } = slot(state);
-      expect({ ...state, slots: { ...state.slots, [UNIT]: plainSlot } }).toStrictEqual(other);
-      if (start === undefined || n - start > 31) expect(state).toStrictEqual(other);
-      else {
+      const { frogs } = slot(state);
+      const expected = { ...slot(other) };
+      if (start !== undefined) {
+        const off = glideTicks(sources) + 1 + start;
+        const hits: NonNullable<LandingSlot['frogHits']> = [
+          { bornTick: off + 19, at: [2.2, -1.2, 64] },
+          { bornTick: off + 31, at: [2.2, -1.2, 63.6] },
+        ];
+        const live = hits.filter(h => h.bornTick <= other.tick && other.tick <= h.bornTick + 1080);
+        if (live.length) expected.frogHits = live;
+      }
+      if (start !== undefined && n - start <= 31) {
         expect(frogs?.age).toBe(n - start);
         if (n - start === 19) expect(frogs!.feet[0]![1]).toBe(topOf(water));
         if (n - start === 31) expectLastContact(frogs);
-        expect(slot(state)).toStrictEqual({ ...slot(other), frogs: frogsAt(sources, n - start) });
+        expected.frogs = frogsAt(sources, n - start);
+        expect(slot(state)).toStrictEqual(expected);
         expect(system.moving!(slot(state), state.tick, world)).toStrictEqual(system.moving!(slot(other), other.tick, control));
       }
+      expect(state).toStrictEqual({ ...other, slots: { ...other.slots, [UNIT]: expected } });
       if (start !== undefined && (n - start === 32 || n - start === 33)) {
         expect(slot(state)).not.toHaveProperty('frogs');
         if (n - start === 33) return;
