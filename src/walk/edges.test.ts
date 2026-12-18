@@ -293,3 +293,152 @@ describe('the two margins of the paved way', () => {
     });
   }
 });
+
+describe('walking back from the wings of the head platform', () => {
+  const stride = sources.config.walk.walkSpeedMps * world.tickSeconds;
+  function box(id: string): BoxShape {
+    const shape = [...world.ground.floors, ...world.ground.solids].find((p) => p.id === `causeway.${id}`)?.shape;
+    if (shape?.kind !== 'box') throw new Error(id);
+    return shape;
+  }
+  const deck = box('causeway-deck-paved-way'), tread = box('flight-step-1');
+  const end = deck.centre[2] + deck.size[2] / 2;
+  const middle = deck.centre[0];
+
+  function start(x: number, z: number): WorldState {
+    const state = structuredClone(onSite(sides.find((l) => l.floor.shape === deck)!).before);
+    const w = state.walker;
+    const y = topOf(z > end ? tread : deck);
+    for (const pose of [w.head, w.hands.main, w.hands.other]) {
+      pose.p = [pose.p[0] + x - w.feet[0], pose.p[1] + y - w.feet[1], pose.p[2] + z - w.feet[2]];
+    }
+    w.feet = [x, y, z];
+    w.rig = { p: [x, y, z], yawDeg: 0 };
+    return state;
+  }
+
+  for (const [side, sign] of [['left', -1], ['right', 1]] as const) {
+    const wall = box(`kerb-${side}`), wing = box(`head-platform-${side}-wing`);
+    const outer = wall.centre[0] + sign * wall.size[0] / 2;
+    const inner = wall.centre[0] - sign * wall.size[0] / 2;
+    const x = outer + sign * stride / 2, z = wing.centre[2], corner = end + body / 4;
+
+    function step(state: WorldState, input: ReturnType<typeof stillInputs>): WorldState {
+      const result = stepState(world, state, input);
+      const [a, , b] = result.state.walker.feet;
+      expect(result.events.some((e) => e.kind === 'setBack')).toBe(false);
+      expect(inside(wall, a, b)).toBe(false);
+      expect(Math.hypot(a - state.walker.feet[0], b - state.walker.feet[2])).toBeLessThanOrEqual(stride + REACHED_M);
+      return result.state;
+    }
+
+    it(`${side}: aiming back at the way goes round the stone on the first tread`, () => {
+      let state = start(x, z);
+      let crossed = false;
+      const limit = Math.ceil(2 * (wing.size[2] + deck.size[0]) / stride);
+      for (let i = 0; i < limit; i++) {
+        const input = stillInputs(world);
+        input.move = moveToward(world, state, input, [middle, z]);
+        state = step(state, input);
+        const [a, y, b] = state.walker.feet;
+        if (sign * (a - outer) <= 0 && sign * (a - inner) >= 0) {
+          expect(b).toBeGreaterThan(end);
+          expect(inside(tread, a, b)).toBe(true);
+          expect(y).toBeCloseTo(topOf(tread), 9);
+          crossed = true;
+        }
+        if (Math.hypot(a - middle, b - z) <= REACHED_M) break;
+      }
+      expect(crossed).toBe(true);
+      expect(state.walker.feet[0]).toBeCloseTo(middle, 8);
+      expect(state.walker.feet[2]).toBeCloseTo(z, 8);
+      expect(state.walker.feet[1]).toBe(topOf(deck));
+    });
+
+    it(`${side}: the outside corner leads only until the inward projection clears it`, () => {
+      const push = stillInputs(world);
+      push.move.right = -sign;
+      const led = step(start(x, corner), push);
+      expect(led.walker.feet[0]).toBe(x);
+      expect(led.walker.feet[2]).toBeCloseTo(corner + stride, 9);
+      const clear = end + (body / 2 + tread.size[2]) / 2;
+      const across = step(start(x, clear), push);
+      expect(across.walker.feet[0]).toBeCloseTo(x - sign * stride, 9);
+      expect(across.walker.feet[2]).toBe(clear);
+      push.move.right = sign;
+      const within = start(inner - sign * stride / 2, corner);
+      expect(step(within, push).walker.feet).toEqual(within.walker.feet);
+    });
+
+    it(`${side}: no pull at rest, on release, along the side or on a physical or mixed step`, () => {
+      for (const b of [z, corner]) {
+        const here = start(x, b);
+        expect(step(here, stillInputs(world)).walker.feet).toEqual(here.walker.feet);
+        const away = stillInputs(world);
+        away.move.right = sign;
+        expect(step(here, away).walker.feet).toEqual([x + sign * stride, here.walker.feet[1], b]);
+        const along = stillInputs(world);
+        along.move.forward = -1;
+        expect(step(here, along).walker.feet).toEqual([x, here.walker.feet[1], b + stride]);
+        const room = stillInputs(world);
+        room.head.p[0] = -sign * stride;
+        expect(step(here, room).walker.feet).toEqual(here.walker.feet);
+        room.move.right = -sign;
+        expect(step(here, room).walker.feet).toEqual(here.walker.feet);
+        const paused = start(x, b);
+        paused.walker.flashTicks = 1;
+        const push = stillInputs(world);
+        push.move.right = -sign;
+        expect(step(paused, push).walker.feet).toEqual(paused.walker.feet);
+      }
+    });
+
+    it(`${side}: refuses a detached wing or a tread that misses the paving`, () => {
+      const system = world.systems.find((s) => s.name === 'causeway')!;
+      const area = sources.layout.areas.find((a) => a.unit === system.name)!;
+      for (const name of [`Head platform, ${side} wing`, 'Flight step 1']) {
+        const solids = area.solids.map((s) => s.name === name
+          ? { ...s, centre: [s.centre[0], s.centre[1], s.centre[2] + body] } : s);
+        const areas = sources.layout.areas.map((a) => a === area ? { ...a, solids } : a);
+        expect(() => system.ground!({ ...sources, layout: { ...sources.layout, areas } })).toThrow();
+      }
+    });
+
+    it(`${side}: a stationary room offset still lets an inward push turn along the wing`, () => {
+      const offset = sign * body / 4;
+      for (const yawDeg of [0, 45]) {
+        const here = start(x, z);
+        const angle = yawDeg * Math.PI / 180;
+        here.walker.rig = { yawDeg, p: [x - offset * Math.cos(angle), topOf(deck), z + offset * Math.sin(angle)] };
+        const input = stillInputs(world);
+        input.head.p[0] = offset;
+        input.move = moveToward(world, here, input, [middle, z]);
+        const led = step(here, input);
+        expect(led.walker.feet[0]).toBe(x);
+        expect(led.walker.feet[2]).toBeCloseTo(z + stride, 9);
+      }
+    });
+
+    it(`${side}: even a tiny physical step mixed with the push keeps the ordinary collision`, () => {
+      const here = start(x, z);
+      const offset = sign * body / 4;
+      here.walker.rig.p[0] -= offset;
+      const input = stillInputs(world);
+      input.head.p[0] = offset - sign * stride * 1e-9;
+      input.move.right = -sign;
+      expect(step(here, input).walker.feet).toEqual(here.walker.feet);
+    });
+
+    it(`${side}: turning a stationary offset cannot reverse a parallel push at the corner`, () => {
+      const offset = sign * body / 4;
+      const here = start(outer + offset, corner);
+      here.walker.rig.p[2] -= offset;
+      const input = stillInputs(world);
+      input.head.p[2] = offset;
+      // A quarter turn carries any subtraction error into x. Right now points straight down -z.
+      input.turnDeg = 90;
+      input.move.right = 1;
+      expect(step(here, input).walker.feet).toEqual(here.walker.feet);
+    });
+  }
+});

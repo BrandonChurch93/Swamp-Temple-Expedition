@@ -58,7 +58,7 @@ function keepNose(slot: CausewaySlot, tick: number, world: World, reset = false)
 function paving(sources: WalkSources): Ground {
   const ground = named(groundOf(sources, UNIT), () => STUFF);
   const area = areaOf(sources, UNIT);
-  function box(name: string, kind: 'wall' | 'floor'): BoxShape {
+  function box(name: string, kind: 'wall' | 'floor' | 'platform' | 'step'): BoxShape {
     const role = kind === 'wall' ? 'solids' : 'floors';
     const rows = area.solids.filter((s) => s.name === name);
     const raw = rows[0];
@@ -82,7 +82,24 @@ function paving(sources: WalkSources): Ground {
       edge(left, 1) >= deck.centre[0] || edge(right, -1) <= deck.centre[0]) {
     throw new Error('The causeway needs low kerbs flush along opposite margins of the paving with room between.');
   }
-  return { ...ground, soleObstacles: [left, right] };
+  const tread = box('Flight step 1', 'step');
+  const end = deck.centre[2] + deck.size[2] / 2;
+  const drop = topOf(deck) - topOf(tread);
+  const radius = sources.config.walk.bodyWidthM / 2;
+  if (tread.centre[0] !== deck.centre[0] || Math.abs(tread.centre[2] - tread.size[2] / 2 - end) > 1e-9 ||
+      drop <= 0 || drop > sources.config.walk.build.stepRiseM || tread.size[2] <= radius) {
+    throw new Error('The top step must meet the end of the paving and leave room to pass the kerbs.');
+  }
+  function outside(stone: BoxShape, side: string, sign: number) {
+    const wing = box(`Head platform, ${side} wing`, 'platform');
+    if (topOf(wing) !== topOf(deck) || Math.abs(edge(wing, -sign) - edge(stone, sign)) > 1e-9 ||
+        wing.centre[2] + wing.size[2] / 2 !== end || wing.size[2] >= stone.size[2] ||
+        sign * (edge(tread, sign) - edge(stone, sign)) <= radius) {
+      throw new Error(`The ${side} wing must meet the outside of its kerb and the top step.`);
+    }
+    return { stone, wing, tread };
+  }
+  return { ...ground, soleObstacles: [left, right], wingReturns: [outside(left, 'left', -1), outside(right, 'right', 1)] };
 }
 
 export const system: System<CausewaySlot> = {

@@ -178,6 +178,7 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
     // one is the same bytes as it was.
     if (g.ceilings) (ground.ceilings ??= []).push(...g.ceilings);
     if (g.soleObstacles) (ground.soleObstacles ??= []).push(...g.soleObstacles);
+    if (g.wingReturns) (ground.wingReturns ??= []).push(...g.wingReturns);
   }
   const hz = sources.config.clock.tickHz;
   if (!(hz > 0)) throw new Error('The walk: clock.tickHz is no rate.');
@@ -354,7 +355,7 @@ function alongLed(shape: Shape, lead: readonly [number, number], from: readonly 
  * wall and along an edge. Null where no part of it is free. `leads`: the stops that name where they lead (`alongLed`);
  * they are asked before the rest, so that where two stop a move the slide is laid along the one that leads.
  */
-function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = [], leads: ReadonlyMap<Shape, readonly [number, number]> = new Map(), soles: readonly BoxShape[] = []): { to: [number, number]; y: number } | null {
+function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = [], leads: ReadonlyMap<Shape, readonly [number, number]> = new Map(), soles: readonly BoxShape[] = [], returns?: Ground['wingReturns']): { to: [number, number]; y: number } | null {
   const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
     const to: [number, number] = [from[0] + mx, from[1] + mz];
     const y = standAt(floors, to[0], to[1], y0, body, holes, soles);
@@ -365,6 +366,21 @@ function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly
   };
   const whole = tryMove(dx, dz);
   if (whole.to) return { to: whole.to, y: whole.y };
+  // A push into the outside face walks along it to the flight. On the lower tread the same
+  // corner stops the body, not just the sole. Give way as soon as the ordinary x slide is free.
+  if (returns && dx !== 0) for (const { stone, wing, tread } of returns) {
+    const side = Math.sign(wing.centre[0] - stone.centre[0]);
+    if (side * dx >= 0 || side * (from[0] - stone.centre[0]) <= stone.size[0] / 2 ||
+        !soles.includes(stone) || (whole.stop && whole.stop !== stone)) continue;
+    if (whole.stop !== stone && !crosses(stone, from, dx, dz)) continue;
+    const under = floorUnder(floors, from[0], from[1], y0, EPS_M)?.shape;
+    if (under !== wing && !(under === tread && tryMove(dx, 0).stop === stone)) continue;
+    const slide = tryMove(0, Math.hypot(dx, dz));
+    if (slide.to) {
+      const next = floorUnder(floors, slide.to[0], slide.to[1], slide.y, EPS_M)?.shape;
+      if (next === wing || next === tread) return { to: slide.to, y: slide.y };
+    }
+  }
   const parts: [number, number][] = [];
   const lead = whole.stop ? leads.get(whole.stop) : undefined;
   if (whole.stop) parts.push(...(lead ? alongLed(whole.stop, lead, from, dx, dz) : along(whole.stop, from, dx, dz)));
@@ -895,6 +911,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const stands = before.walker.flashTicks > 0 || before.walker.stands !== undefined;
   const share = stands ? 0 : Math.min(1, length);
   let gait: WalkerPart['gait'] = 'still';
+  let pushX = 0;
   if (share > 0) {
     const wet = before.walker.waterYM !== null;
     gait = wet ? 'wade' : inputs.move.run ? 'run' : 'walk';
@@ -902,7 +919,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     const speed = speedInWaterMps(world, inputs.move.run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps, before.walker.depthM);
     const { forward: [fx, fz], right: [rx, rz] } = moveBasis(inputs.head.q, yawDeg);
     const d = (share * speed * world.tickSeconds) / length;
-    dx += (fx * inputs.move.forward + rx * inputs.move.right) * d;
+    pushX = (fx * inputs.move.forward + rx * inputs.move.right) * d;
+    dx += pushX;
     dz += (fz * inputs.move.forward + rz * inputs.move.right) * d;
   }
   // Walls and solid things stop the body; he cannot leave the floors; a rise or a drop over walk.build.stepRiseM
@@ -911,7 +929,14 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1] };
   const leads = new Map(was.flatMap((m) => m.moving.shapes.flatMap((x) => (x.solid && x.leadsTo ? [[x.shape, x.leadsTo] as const] : []))));
   const soles = deck ? undefined : world.ground.soleObstacles;
-  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes, leads, soles);
+  // A room step, even mixed with a push, keeps its own direction.
+  // Room roundoff: subtracting the rig from the feet and turning can lose a few bits of a
+  // stationary offset. Only the push itself, larger than that error, can turn a parallel step inward.
+  const roomRoundoff = 4 * Number.EPSILON * Math.max(Math.abs(from[0]), Math.abs(from[1]),
+    Math.abs(before.walker.rig.p[0]), Math.abs(before.walker.rig.p[2]), Math.abs(hx), Math.abs(hz));
+  const returns = !deck && share > 0 && Math.abs(pushX) > roomRoundoff &&
+    Math.abs(hx - wasX) <= roomRoundoff && Math.abs(hz - wasZ) <= roomRoundoff ? world.ground.wingReturns : undefined;
+  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes, leads, soles, returns);
   const to = went?.to ?? from;
   const y = went?.y ?? standAt(floors, from[0], from[1], y0, body, holes, soles) ?? y0;
   // The ground his own moving covered in this tick, and the floor it ended on: his steps are counted from them (./steps.ts).

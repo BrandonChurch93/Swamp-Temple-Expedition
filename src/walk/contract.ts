@@ -130,6 +130,9 @@ export interface Ground {
   ceilings?: Ceiling[];
   /** Still, axis-aligned solids too low to stop the body whose closed footprint excludes the sole alone. */
   soleObstacles?: BoxShape[];
+  /** Outside a low stone along z, a wing ends at a tread wide enough to walk round the stone.
+   * These are the shapes already in solids and floors, not extra ground. */
+  wingReturns?: { stone: BoxShape; wing: BoxShape; tread: BoxShape }[];
 }
 
 /** A thing that moves, as it stands at one tick: a swinging log with its spikes, the rolling door, a piece that falls. */
