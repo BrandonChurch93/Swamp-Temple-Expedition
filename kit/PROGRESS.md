@@ -32,6 +32,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: batches: batch271 is on `main` (train 7 landed Dec 16, 2026, and with it trains 4, 5 and 6; the numbers 216 and 217 stand on no commit of `main`).
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 - Open step: Dec 18, 2026, 11:46 AM MT. Batch 272 and the refreshed register are on main. The local walk reached escape.away. Its strict check is red; the private update is unconfirmed. See Decisions and Open items.
+- Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -310,6 +311,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 8:57 PM MT, for the lead's next status (files in `out/work/share/s3221/`): the alligator and the hands, each beside its pictures, drawn from main as it stands (two pairs); the fourteen pairs of the quality check lie in `out/work/share/qc72/`.
 - Dec 18, 2026, 11:42 AM MT: Swamp Temple Expedition - Latest Picture 1 (landing, tick 720) and Latest Picture 2 (side room, tick 28620). Local browser, 556b1741d, 320x180, unmarked. Working views, not judged stills.
 - Dec 18, 2026: Preview 06 - Whole Experience remains the newest finished preview. Earlier silent cut, not a recording of batch 272.
+- Dec 18, 2026, 2:49 PM MT: Swamp Temple Expedition - Latest Picture 1 (Landing, tick 720) and Latest Picture 2 (Side Room, tick 28620). Local browser, edbf1877b, 320x180, unmarked. Earlier silent Preview 06 remains the latest finished video.
 
 ## Clock
 
@@ -1209,6 +1211,14 @@ none
 - Dec 18, 2026, 11:44 AM MT: hostcheck, no build, exit 0. MEASURED size in MiB: total 352.839 of 400, largest 8.734 of 10, first load by files 6.560 of 25. Local tracking permission allowed. Hosted UNKNOWN: 403 bot wall.
 - Dec 18, 2026, 11:46:13 to 11:46:14 AM MT. One private update attempt for 556b1741d, by the tester on the lead's express order, validation on. STATED: exception without a receipt. Exact text unavailable after local filtering. Cause UNKNOWN. No retry.
 - The lead recorded the fault. Separate uncached signed-out looks before and after: "This artifact is private". That proves refusal, not the hosted version. Dec 12 remains the last confirmed update. No hosted pass under addendum 001 A9.
+- Dec 18, 2026, 2:47 PM MT. Packed walk: edbf1877b6a18f5b01484fbf470da6f5c3320c32 tree aa7a51167972e18be43e859249db66329a39a3aa. MEASURED: 401 quick and 95 slow files, including all 18 walk and perform files. 6763 ordinary passes, four expected failures and two skips.
+- K checks the packed walk and guards starts of real commands. The same cue positions now play in both checks. The page reads the Escape model table; 784 notices about that table are gone.
+- MEASURED locally, Dec 18, 2:08:36 to 2:37 PM MT. Stepped Chromium, 41394 ticks through 11 areas, 96 actions, 60 state entries, all 911 events exact. The walker reached escape.away without a reset. Not a hosted or headset run.
+- The strict local check still failed. In 784 scheduled draws, 1740 water notices remained. The Escape torrents used a stand-in in 128 draws. These counts do not tell us which surfaces were visible.
+- Dec 18, 2:49 PM MT: one private update attempt refused. The host requires the original working folder. The silent pack stayed unchanged, 716 files, 369979435 bytes. Signed-out access was refused before and after. Hosted revision UNKNOWN. No retry.
+- Local causeway work only. On 274a342b2, two of 208 approaches stuck outside a kerb, from ticks 7800 and 8400. Keep the full route, the original recovery checks and the held result. No move of main to that version.
+- The same local copy failed two quick checks: a name in the new footing tests and old line references in the guide to the walk. Keep both checks. Change the name and the references.
+- Dec 18, 3:02 PM MT, 559595a3b: the unchanged recovery check held no one. Of 208 approaches, 36 stayed on the way, 160 came back and 12 were set back. All 30 footing tests passed. Combined checks still owed.
 
 ## Calls by the manager
 
@@ -1399,6 +1409,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Ring 1's faults of the performer's whole take stand.
 - The open rows of Dec 14, 2026 (the lead's mails of 4:27 PM to 7:20 PM MT) lie whole under Decisions made by the Builder, by their clocks; they are not said again here (addendum 007, rule 28).
 - Dec 18: keep the exact replay and omitted-look failures open. Resolve the packed check on main. No confirmed private update for batch 272. The Phase 2 gate of record still waits. No real headset result.
+- Dec 18: prove the causeway return without steering physical movement. Resolve water notices, temporary torrents and private update. The hosted check and a real headset run remain open.
 
 ## Review items not done
 
@@ -1440,6 +1451,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | landing_integrator | Dec 18 | agent/train-9 | Landed batch 272; separate records work only on the lead's word. |
 | landing_whole_runner | Dec 18 | detached | Independent records reach check returned; at rest. |
 | working_copy_tester | Dec 18 | 556b1741d | Local walk and one private attempt returned; no further upload. |
+| landing_integrator | Dec 18 | agent/packed-walk-cover | Packed walk landed. Separate local records, name and references on the lead's word. |
+| working_copy_tester | Dec 18 | edbf1877b | Local walk returned. Private update refused. |
+| clear_tracking_runner | Dec 18 | agent/causeway-return-660 | Local return passed the focused checks; no join on that alone. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1527,6 +1541,7 @@ none
 - Dec 15, 2026, 10:06 PM MT: `5d9415068` to `main`, forward only, taken at the first try: the one records write over trains 2 and 3, two commits, `14c330bde` and `5d9415068`, one file, kit/PROGRESS.md. One plain push by the lead's helper on the lead's word (TWENTY-FIVE-FY, points 1 and 2). Main's head read from GitHub before (`52e666bce`, 10:06:26 PM MT) and after (`5d9415068`, 10:06:28 PM MT).
 - Dec 16, 2026, 4:21 PM MT: `25ef5b5a5` to `main`, forward only, taken at the first try: train 7 with trains 4, 5 and 6 in it, batches 233 to 271 and the register's commit `4735e74d2`, 186 commits. One plain push by the lead's helper on the lead's word (TWENTY-FIVE-HJ), after the gate of phase 1 at that head on the train runner's machine. Main's head read from GitHub before (`5d9415068`, 4:21:44 PM MT) and after (`25ef5b5a5`, 4:21:46 PM MT).
 - Dec 18, 2026, 11:04:29 to 11:04:31 AM MT: main forward from 9cf75521a to 556b1741d, 107 commits, 125 paths. One push on the lead's order. GitHub head verified after. No Vercel mark.
+- Dec 18, 2026, 2:47:39 to 2:47:41 PM MT: main forward from bb5f5465f to edbf1877b, seven commits. One push on the lead's word, head and tree verified. No Vercel mark.
 
 ## Session log
 
@@ -3716,6 +3731,7 @@ none
 - Dec 16, 2026, 5:08 PM MT: No update of the private working copy was confirmed: one call, Dec 16, 4:25 PM MT, answered with an error; no second call. Last confirmed update: Dec 12. Detail: Decisions.
 - Dec 16, 2026, 5:08 PM MT: Addendum 023 logged as its Part E asks: in force since Dec 15, 2026, 10:37 PM MT; on `main` with batch 270, `21b096dc5`. Detail: Decisions.
 - Dec 18, 2026, 11:46 AM MT. The lead checked the landed head, the silent folder, the local browser route and its two strict failures. The private update was not confirmed. Details under Decisions. Clock and paid sound stay stopped.
+- Dec 18, 2026, 3:00 PM MT. The packed walk landed and all 911 events matched locally. The private update was refused. The causeway return is under test. Clock and paid sound remain stopped.
 
 ## From planning (Dec 1, 2026)
 

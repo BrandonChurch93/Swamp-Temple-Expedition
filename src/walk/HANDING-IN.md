@@ -8,11 +8,11 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
 1. **One file.** `src/<folder>/systems.ts` exports `systems: readonly System[]` and nothing else is looked for:
    `contract.ts` 26 to 37 (`WHAT ANOTHER FOLDER WRITES`). The walk gathers scenes, then hands, then creatures, and
    steps them in that order. The file runs under `npm run walk` with no page: it imports no three.js and no drawing.
-2. **A system.** `contract.ts` 309 to 322 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
+2. **A system.** `contract.ts` 314 to 327 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
    `make` and `step` are pure; chance comes from `stream()` only: `contract.ts` 39 to 46 (`THE RULES OF A SYSTEM`).
-3. **A slot.** `contract.ts` 237 to 238 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
+3. **A slot.** `contract.ts` 242 to 243 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
    yours, declared beside your system, plain data. Others read it with `slotOf<YourSlot>(state, name)` of `state.ts`.
-4. **The colliders.** `contract.ts` 120 to 131 (`Ground`), from `ground(sources)`, once, in metres, in the layout's frame:
+4. **The colliders.** `contract.ts` 120 to 136 (`Ground`), from `ground(sources)`, once, in metres, in the layout's frame:
    - `floors`: `contract.ts` 87 to 102 (`Floor`). The top of a shape is a floor. The walker cannot go where no floor
      is. He takes a rise or a drop up to `walk.build.stepRiseM`; a drop beyond it only onto a floor marked `fall`. One marked `notIn` is no floor in the states of the units it names. `ground` names what the floor is made of, one of `'deck'`, `'planks'`, `'creaking plank'`, `'mud'`, `'stone'`, `'litter'`: the walk gives one step cue for every `walk.stepLengthM` he covers on it, of the row that kind picks (`steps.ts`). A floor that names none has no step cue; `steps.test.ts` lists every such floor. Water he wades in needs no kind. An act of the table gives its step cue only where the floor under him names no kind (`actsteps.test.ts`).
    - `solids`: `contract.ts` 103 to 104 (`Solid`). They stop his body, round and `walk.bodyWidthM` across.
@@ -31,21 +31,21 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
      `sideroom.cell` (one shape, five places). Heart: `heart.chamber`, `heart.altar`.
    - escape: `escape.heart`, `escape.flooded`, `escape.roots`, `escape.logrun`, `escape.flight`, `escape.away`.
      The doors and the stair top of the escape need no place: the walk reads the line through their set-back points.
-6. **What moves.** `contract.ts` 151 to 161 (`Moving`), from `moving(slot, tick, world)`, at every tick:
-   - `shapes`: `contract.ts` 133 to 149 (`MovingShape`). `solid` stops the body. `touch` sets the walker back when
+6. **What moves.** `contract.ts` 156 to 166 (`Moving`), from `moving(slot, tick, world)`, at every tick:
+   - `shapes`: `contract.ts` 138 to 154 (`MovingShape`). `solid` stops the body. `touch` sets the walker back when
      the shape meets his body; the walk finds that from the shapes at every tick, so hand in the true shape.
    - `waters`: water that rises. It gets the walker at the tick its surface closes over his eyes.
    - `floors`: the two boats and nothing else. A walker who stands on one is carried by as much as it moved. One under a preset's place, or at the start of its ride (`rideIn`, `state.ts`), is where he is made; `make` then runs once more, with him on it. One that comes in along a `line_in` of his state's unit is his one floor till it lies at the line's end: its edge is shut on every side, and he steps off at its rest.
 
 ## What a system does at a tick
 
-7. `contract.ts` 264 to 293 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
+7. `contract.ts` 269 to 298 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
    fitted, a hit landed); the table steps at once and the result says whether it held. `setBack(by)` asks for the
    set-back of the obstacle he is in. `cue(id, p)` sets off a cue no row carries, and the cues of a row marked `cuesLater` (`types.ts`) when its change happens: a mechanism's row, or a creature's beat (the spider's stand-off, whose cue the spider gives from its body as each stand-off begins; the row keeps the cue's id for it), and those of a mechanism's row marked `cuesAtEvents`, each at an event of the system's own, as often as it happens (what falls in the escape). `table()` is the table's state now.
-8. `contract.ts` 250 to 262 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
-9. `contract.ts` 295 to 306 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash where 2 s have passed since the last flash began (walk.build.flashApartSeconds; sooner it lays none, and he is put back all the same)
+8. `contract.ts` 255 to 267 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
+9. `contract.ts` 300 to 311 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash where 2 s have passed since the last flash began (walk.build.flashApartSeconds; sooner it lays none, and he is put back all the same)
    and steps the table. Your `putBack` returns your slot with your part of that obstacle put back, as the kit says.
-10. `contract.ts` 324 to 335 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
+10. `contract.ts` 329 to 340 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
 
 ## Who reports an act
 

@@ -188,11 +188,11 @@ describe('the two margins of the paved way', () => {
   }
   const deck = box('causeway-deck-paved-way'), tread = box('flight-step-1');
   const [middle, , along] = deck.centre;
-  const level = topOf(deck), gate = along - deck.size[2] / 2, end = along + deck.size[2] / 2;
-  const support = (x: number, z: number) => standAt(ground.floors, x, z, level, height, [], ground.soleObstacles);
+  const deckTop = topOf(deck), gate = along - deck.size[2] / 2, end = along + deck.size[2] / 2;
+  const support = (x: number, z: number) => standAt(ground.floors, x, z, deckTop, height, [], ground.soleObstacles);
 
   // Start a short move on dry paving, with the same table and systems as a press on this deck.
-  function here(x: number, z: number, y = level): WorldState {
+  function here(x: number, z: number, y = deckTop): WorldState {
     const state = structuredClone(onSite(sides.find((l) => l.floor.shape === deck)!).before);
     const w = state.walker;
     for (const pose of [w.head, w.hands.main, w.hands.other]) {
@@ -222,15 +222,15 @@ describe('the two margins of the paved way', () => {
       expect(ground.soleObstacles?.filter((s) => s === wall)).toHaveLength(1);
       for (const x of [inner, wall.centre[0], outer]) {
         for (const z of [gate, gate + stride, wingZ, end - stride, end]) {
-          expect(floorAt(ground, x, z)).toBe(level);
+          expect(floorAt(ground, x, z)).toBe(deckTop);
           expect(support(x, z)).toBeNull();
         }
-        expect(support(x, gate - stride)).toBe(level);
+        expect(support(x, gate - stride)).toBe(deckTop);
         expect(support(x, end + stride)).toBeCloseTo(topOf(tread), 9);
       }
-      expect(support(outer + sign * stride, wingZ)).toBe(level);
+      expect(support(outer + sign * stride, wingZ)).toBe(deckTop);
       expect(support(outer - sign * stride, wingZ)).toBeNull();
-      expect(support(near, along)).toBe(level);
+      expect(support(near, along)).toBe(deckTop);
       const approach = here(wall.centre[0], gate - stride / 2);
       expect(move(approach, wall.centre[0], along).walker.feet).toEqual(approach.walker.feet);
       const lower = here(wall.centre[0], end, topOf(tread));
@@ -257,7 +257,7 @@ describe('the two margins of the paved way', () => {
         expect(slide.walker.feet[0]).toBeCloseTo(x, 9);
         expect(slide.walker.feet[2]).toBeCloseTo(wingZ + body, 9);
       }
-      expect(support(beyond, gate - body)).toBe(level);
+      expect(support(beyond, gate - body)).toBe(deckTop);
       expect(move(here(middle, along), beyond, gate - body, true).walker.feet[0]).toBeCloseTo(middle, 9);
       expect(move(here(beyond, gate - body), middle, along, true).walker.feet[2]).toBeLessThan(gate);
     });
@@ -273,7 +273,7 @@ describe('the two margins of the paved way', () => {
         }
         expect(state.walker.feet[0]).toBeCloseTo(x, 9);
         expect(state.walker.feet[2]).toBeCloseTo(z, 9);
-        expect(state.walker.feet[1]).toBeCloseTo(z === across ? topOf(tread) : level, 9);
+        expect(state.walker.feet[1]).toBeCloseTo(z === across ? topOf(tread) : deckTop, 9);
       }
     });
 
