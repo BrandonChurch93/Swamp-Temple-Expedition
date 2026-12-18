@@ -194,6 +194,15 @@ describe('what the page tells of the desktop\'s keys is the list as its panel la
   const rows = keyLines();
   const told = listInPanel(rows);
 
+  it('shows how to stow and retrieve the lantern on one R line and in the desktop guide', () => {
+    const row = rows.find(line => line.startsWith('R '))!;
+    expect(told).toContain(row);
+    const words = row.slice(1).trim().toLowerCase();
+    expect(words).toMatch(/reset.*hands.*stand.*fully down.*\bg\b.*stow.*take.*lantern/);
+    const guide = readFileSync(resolve(ROOT, 'README.md'), 'utf8').toLowerCase();
+    expect(guide).toContain(`| r | ${words}. |`);
+  });
+
   it('the page tells the laid lines, by the same laying as the list it shows', () => {
     expect(page).toMatch(/\{ name: 'desktop', used: desktop\.touched, keys: listInPanel\(keyLines\(\)\) \}/);
     // The rows as they come are told nowhere on that line any more.
