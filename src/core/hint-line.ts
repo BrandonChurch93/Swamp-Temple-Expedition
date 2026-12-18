@@ -242,28 +242,40 @@ function missedPickup(slot: HandsSlot | undefined, tool: string): HandName | fal
 /** Undefined keeps the owed row. Silence and recovery are not a telling of that row. */
 function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, reader?: PickupReader | null): string | null | undefined {
   const { at, tools } = table;
-  const act = at === 'roots.murals' ? 'light murals'
+  const curtain = at === 'boardwalk.curtain';
+  const early = at === 'causeway.vines' || at === 'gate.vines' ? 'cut vines' : at === 'logrun.sill' ? 'cut rope' : undefined;
+  const act = curtain ? 'cut curtain' : early ? early : at === 'roots.murals' ? 'light murals'
     : at === 'roots.curtains' || at === 'heart.altar' ? 'cut roots'
     : at === 'roots.thin' ? 'cut thin roots' : at === 'roots.webs' ? 'cut webs' : undefined;
   if (!act) return undefined;
-  const row = hints.rows.find(r => r.states.includes(at) && r.words === owed);
+  const row = hints.rows.find(r => r.states.includes(at) && (curtain || r.words === owed));
   if (row?.act !== act || row.verb + ' ' + row.thing !== act) return undefined;
   const lighting = act === 'light murals';
   if (lighting && (state as { slots?: { roots?: { lit?: unknown } } }).slots?.roots?.lit === true) return null;
-  const tool = lighting ? 'lantern' : 'machete';
+  let tool: 'lantern' | 'machete' = lighting ? 'lantern' : 'machete';
+  if (curtain) {
+    // Follow the first reachable need in dock order, not whichever palm missed.
+    const need = row.whenMissing?.find(n => tools[n.thing] === 'found' || tools[n.thing] === 'down');
+    if (!need || (need.thing !== 'machete' && need.thing !== 'lantern') ||
+      tools[need.thing] !== 'down' || need.dropped !== owed || hints.toolRecovery?.[need.thing]?.down !== owed) return undefined;
+    tool = need.thing;
+  }
   const place = tools[tool];
   if (place === 'lost') return null;
+  if (early && place !== 'down') return undefined;
   if (place !== 'rides' && place !== 'down') return undefined;
   const recovery = hints.toolRecovery?.[tool];
   const words = recovery?.[place];
   if (typeof words !== 'string' || !words.trim()) return undefined;
-  if (place !== 'down' || (inHeadset && !reader)) return words;
+  const fallback = curtain ? undefined : words;
+  const where = table.lies?.[tool];
+  if (place !== 'down' || (where !== undefined && where !== at) || (inHeadset && !reader)) return fallback;
   const hand = missedPickup((state as { slots?: { hands?: HandsSlot } }).slots?.hands, tool);
-  if (!hand) return words;
+  if (!hand) return fallback;
   const kind = inHeadset ? reader?.pickupKind(hand) : undefined;
   const missed = !inHeadset ? recovery?.missedDesktop
     : kind === 'controller' ? recovery?.missedController : kind === 'hand' ? recovery?.missedHand : undefined;
-  return typeof missed === 'string' && missed.trim() ? missed : words;
+  return typeof missed === 'string' && missed.trim() ? missed : fallback;
 }
 
 /** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.

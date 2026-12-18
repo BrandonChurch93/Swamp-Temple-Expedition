@@ -1256,3 +1256,85 @@ describe('a missed pickup in a headset session', () => {
     expect(show({ ...HINTS, tells: [{ tell: 'first', states: [at], words: 'First.', standIn: true }] })).toBe('First.');
   });
 });
+
+describe('a dropped tool before the early cuts, on display only', () => {
+  const curtain = 'boardwalk.curtain';
+  const cuts = [
+    ['causeway.vines', 'machete', 'Cut the vines.'],
+    ['gate.vines', 'machete', 'Cut the vines.'],
+    ['logrun.sill', 'machete', 'Cut the rope.'],
+    [curtain, 'machete', 'Pick up your machete.'],
+    [curtain, 'lantern', 'Pick up your lantern.'],
+  ] as const;
+  const tools = { disc: 'down', machete: 'down', lantern: 'hand' };
+  const palm = (tool: string, hand: string, closed = true) => ({
+    things: { [tool]: { place: 'down', lastHand: hand } }, hands: { [hand]: { holds: null, closed } },
+  });
+  const delayed = (at: string, places: Record<string, string>, hints = HINTS, hands = palm('machete', 'main')) => {
+    const watch = new HintWatch(hints);
+    const state = { walker: { table: { at, tools: places } }, slots: { hands } };
+    watch.shown(state, 0, tickHz);
+    return watch.shown(state, hints.afterSeconds * tickHz, tickHz);
+  };
+
+  for (const [at, tool, raw] of cuts) for (const hand of ['main', 'other'] as const) {
+    it(at + ' waits for the row and reads the current ' + hand + ' grip for the ' + tool, () => {
+      const watch = new HintWatch(), wait = HINTS.afterSeconds * tickHz;
+      const places = tool === 'lantern' ? { ...tools, machete: 'rides', lantern: 'down' } : tools;
+      const state = (closed: boolean, where = at as string) => ({
+        walker: { table: { at, tools: places, lies: { [tool]: where } } }, slots: { hands: palm(tool, hand, closed) },
+      });
+      const current = state(true), before = structuredClone(current);
+      const recovery = HINTS.toolRecovery![tool]!;
+      const grip = (kind: 'hand' | 'controller') => ({ pickupKind: (name: string) => name === hand ? kind : undefined });
+      expect(watch.shown(current, 0, tickHz)).toBeNull();
+      expect(watch.shown(current, wait - 1, tickHz, true, grip('controller'))).toBeNull();
+      expect(watch.shown(current, wait, tickHz)).toBe(recovery.missedDesktop);
+      expect(watch.after(current, wait, tickHz)).toBe(raw);
+      expect(hintLine(HINTS, at, doneByTools(HINTS, at, places), HINTS.afterSeconds, places)).toBe(raw);
+      expect(watch.shown(current, wait + 1, tickHz, true)).toBe(recovery.down);
+      expect(watch.shown(current, wait + 2, tickHz, true, grip('controller'))).toBe(recovery.missedController);
+      expect(watch.shown(state(false), wait + 3, tickHz, true, grip('hand'))).toBe(recovery.down);
+      expect(watch.shown(current, wait + 4, tickHz, true, grip('hand'))).toBe(recovery.missedHand);
+      expect(watch.shown(state(true, 'landing.dock'), wait + 5, tickHz)).toBe(recovery.down);
+      expect(watch.shown(state(true, 'landing.dock'), wait + 6, tickHz, true, grip('controller'))).toBe(recovery.down);
+      expect(watch.shown(state(false), wait + 7, tickHz)).toBe(recovery.down);
+      expect(watch.shown(current, wait + 8, tickHz)).toBe(recovery.missedDesktop);
+      expect(current).toEqual(before);
+    });
+  }
+
+  for (const at of ['causeway.vines', 'gate.vines', 'logrun.sill']) {
+    it(at + ' leaves earlier acts and tells first and needs the exact cut', () => {
+      const row = HINTS.rows.find(r => r.states.includes(at) && r.verb === 'cut')!;
+      const show = (hints: Hints) => delayed(at, tools, hints);
+      expect(delayed(at, { ...tools, machete: 'lost' })).toBeNull();
+      expect(delayed(at, { ...tools, machete: 'rides' })).toBe('Hold the machete.');
+      expect(delayed(at, { ...tools, machete: 'hand', lantern: 'down' })).toBe(row.words);
+      expect(delayed(at, tools, HINTS, palm('lantern', 'main'))).toBe('Pick up your machete.');
+      if (at === 'logrun.sill') expect(delayed(at, { ...tools, lantern: 'rides' })).toBe('Hold the lantern.');
+      else expect(delayed(at, { ...tools, disc: 'hand' })).toBe('Set down the stone disc.');
+      expect(show({ ...HINTS, tells: [{ tell: 'first', states: [at], words: 'First.', standIn: true }] })).toBe('First.');
+      expect(show({ ...HINTS, rows: [] })).toBeNull();
+      expect(show({ ...HINTS, toolRecovery: undefined })).toBe(row.words);
+      for (const wrong of [{ act: 'wait' }, { verb: 'lift' }, { thing: 'roots' }]) {
+        expect(show({ ...HINTS, rows: [{ ...row, ...wrong }, row] })).toBe(row.words);
+      }
+    });
+  }
+
+  it('uses only the selected curtain drop, never another missing tool or a custom sentence', () => {
+    const row = HINTS.rows.find(r => r.act === 'cut curtain')!;
+    const both = { machete: 'down', lantern: 'down' };
+    const lamp = palm('lantern', 'other');
+    expect(delayed(curtain, both, HINTS, lamp)).toBe('Pick up your machete.');
+    expect(delayed(curtain, { ...both, machete: 'found' }, HINTS, lamp)).toBe('Get the machete from the dock.');
+    expect(delayed(curtain, { ...both, machete: 'lost' }, HINTS, lamp)).toBe(HINTS.toolRecovery!.lantern!.missedDesktop);
+    expect(delayed(curtain, { machete: 'rides', lantern: 'rides' })).toBe(row.words);
+    expect(delayed(curtain, tools, { ...HINTS, rows: [{ ...row, whenMissing: undefined }] })).toBe(row.words);
+    const need = row.whenMissing![0];
+    expect(delayed(curtain, tools, { ...HINTS, rows: [{ ...row, whenMissing: [{ ...need, dropped: 'Fetch it.' }] }] })).toBe('Fetch it.');
+    expect(delayed(curtain, tools, { ...HINTS, rows: [{ ...row, act: 'wait' }, row] })).toBe(need.dropped);
+    expect(delayed(curtain, tools, { ...HINTS, toolRecovery: undefined })).toBe(need.dropped);
+  });
+});
