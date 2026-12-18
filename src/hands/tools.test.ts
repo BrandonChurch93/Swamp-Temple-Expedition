@@ -18,7 +18,7 @@ import { before, hookName, readFrom } from './sight.ts';
 import { handsWith, holding } from './shapes.ts';
 import { settle, type HandsSlot } from './slot.ts';
 import { systems } from './systems.ts';
-import { Walk, sources, spied, ticksUntil } from './testing.ts';
+import { Walk, sources, spied, ticksUntil, wayTo } from './testing.ts';
 
 const PLACES: readonly ToolPlace[] = ['found', 'hand', 'rides', 'down', 'lost', 'done'];
 const units = Object.keys(sources.config.units);
@@ -493,7 +493,13 @@ describe('a thing that comes back by itself (kit/03-METHOD.md, Words in the worl
     const { id, hand, second } = inHand(w);
     const last = w.world.table.last;
     const way = allActs(w.world.table).find((a) => a.to === last && a.needs?.inHand?.includes(id))!;
-    w.to(way.from);
+    // These feet stay at the preset. Give the approach to the stand-in in one tick, so no turn back over
+    // a doorway is inferred from the unmoving feet between acts. The last going itself is the walk's.
+    const approach = wayTo(w.world, w.table.at, way.from);
+    w.scene(...approach);
+    expect(w.told.said).toHaveLength(approach.length);
+    for (const result of w.told.said) expect(result.ok).toBe(true);
+    expect(w.table.at).toBe(way.from);
     w.tick({ [hand]: { closed: true }, [second]: { closed: true } });
     expect(w.hands.things[id].loose).toBe(false);
     const width = sources.config.walk.bodyWidthM;
