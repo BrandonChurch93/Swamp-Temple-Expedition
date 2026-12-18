@@ -1419,3 +1419,59 @@ describe('distance after a missed pickup changes only the displayed advice', () 
     expect(show(state, 2)).toBe(words.down);
   });
 });
+
+describe('the still logs on the way out', () => {
+  const at = 'escape.logrun';
+  const tools = { idol: 'hand' };
+  const logrun = { at, dead: true };
+  const gate = { closing: 'follows', closedShare: 0 };
+  const state = (slots: unknown, where = at) => ({ walker: { table: { at: where, tools } }, slots });
+  const gap = 'Squeeze through the gap.';
+  const logs = 'Walk beside the logs.';
+  const row = HINTS.rows.find(r => r.act === 'squeeze through gap')!;
+
+  for (const headset of [false, true]) {
+    it('shows the way around the logs until the last gap without a second wait, headset ' + headset, () => {
+      const watch = new HintWatch();
+      const wait = HINTS.afterSeconds * tickHz;
+      const show = (tick: number, closedShare: number, where = at) =>
+        watch.shown(state({ logrun, gate: { ...gate, closedShare } }, where), tick, tickHz, headset);
+      expect(row.beforeGap).toEqual({ words: logs, standIn: true });
+      expect(logs.split(' ').length).toBeLessThanOrEqual(6);
+      expect(show(0, 0)).toBeNull();
+      expect(show(wait - 1, 0)).toBeNull();
+      expect(show(wait, 0)).toBe(logs);
+      expect(show(wait + 1, 0.43)).toBe(logs);
+      expect(show(wait + 2, 1 - Number.EPSILON)).toBe(logs);
+      expect(watch.after(state({ logrun, gate }), wait + 2, tickHz)).toBe(gap);
+      expect(show(wait + 3, 1)).toBe(gap);
+      expect(show(wait + 4, 1, 'escape.forecourt')).toBeNull();
+      expect(show(wait + 5, 0)).toBeNull();
+      expect(show(2 * wait + 5, 0)).toBe(logs);
+    });
+
+    it('keeps the owed line without a matching log run and door, headset ' + headset, () => {
+      const show = (slots: unknown, hints: Hints = HINTS) => {
+        const watch = new HintWatch(hints);
+        const s = state(slots);
+        watch.shown(s, 0, tickHz, headset);
+        return watch.shown(s, HINTS.afterSeconds * tickHz, tickHz, headset);
+      };
+      expect(show(undefined)).toBe(gap);
+      expect(show({ gate })).toBe(gap);
+      expect(show({ logrun })).toBe(gap);
+      expect(show({ logrun: { ...logrun, at: 'logrun.sill' }, gate })).toBe(gap);
+      expect(show({ logrun: { ...logrun, dead: false }, gate })).toBe(gap);
+      expect(show({ logrun, gate: { ...gate, closing: 'slams' } })).toBe(gap);
+      for (const closedShare of [undefined, null, '0', -1, NaN, Infinity, 1.1]) {
+        expect(show({ logrun, gate: { ...gate, closedShare } })).toBe(gap);
+      }
+      const slots = { logrun, gate };
+      const copy = (words: string) => ({ ...HINTS, rows: [{ ...row, beforeGap: { words, standIn: true } }] });
+      expect(show(slots, { ...HINTS, rows: [{ ...row, beforeGap: undefined }] })).toBe(gap);
+      expect(show(slots, copy(' '))).toBe(gap);
+      expect(show(slots, copy('Step aside.'))).toBe('Step aside.');
+      expect(show(slots, { ...HINTS, tells: [{ tell: 'first', states: [at], words: 'First.', standIn: true }] })).toBe('First.');
+    });
+  }
+});

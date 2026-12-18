@@ -11,6 +11,7 @@ import data from './hints.json';
 import type { HandsSlot } from '../hands/slot.ts';
 import type { HandName } from '../walk/contract.ts';
 import type { GateSlot } from '../scenes/gate/system.ts';
+import type { LogRunSlot } from '../scenes/logrun/system.ts';
 
 /** A row of ./hints.json: an act of the walk's outline, the states it is done in, and its sentence. */
 export interface HintRow {
@@ -24,6 +25,8 @@ export interface HintRow {
   standIn: boolean;
   /** Display only, in place of an already owed disc gesture. */
   recovery?: { words: string; standIn: boolean };
+  /** Show the way past the still logs before the door reaches its last gap. */
+  beforeGap?: { words: string; standIn: boolean };
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
   whenFound?: { states: readonly string[]; words: string; standIn: boolean };
   /** Keep the tool in hand instead of stowing it if another thing has not yet been taken. */
@@ -373,6 +376,18 @@ export class HintWatch {
       }
     }
     if (owed !== null && table) owed = discWords(this.hints, state, table, owed);
+    if (at === 'escape.logrun' && owed !== null) {
+      // The door follows the walk, never the clock. At its last gap it stays there even if the walker backs up.
+      const slots = (state as { slots?: { logrun?: LogRunSlot; gate?: GateSlot } }).slots;
+      const gate = slots?.gate;
+      if (slots?.logrun?.at === at && slots.logrun.dead === true && gate?.closing === 'follows' &&
+          Number.isFinite(gate.closedShare) && gate.closedShare >= 0 && gate.closedShare < 1) {
+        const row = this.hints.rows.find(r => r.act === 'squeeze through gap' && r.verb === 'squeeze through' &&
+          r.thing === 'gap' && r.states.includes(at) && r.words === owed);
+        const words = row?.beforeGap?.words;
+        if (typeof words === 'string' && words.trim()) owed = words;
+      }
+    }
     return tellLine(this.hints, state, inHeadset) ?? owed;
   }
 }

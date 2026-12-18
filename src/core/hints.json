@@ -56,7 +56,8 @@
     {"act": "read journal", "verb": "read", "thing": "journal", "states": ["sideroom.cellFoot", "sideroom.cellCatch1", "sideroom.cellCatch2", "sideroom.cellCatch3", "sideroom.cell"], "words": "Read the journal.", "standIn": true,
       "whenHandsFull": {"tools": ["machete", "lantern"], "words": "Free a hand to read.", "standIn": true}},
     {"act": "take idol", "verb": "take", "thing": "idol", "states": ["heart.freed"], "words": "Take the jade idol.", "standIn": true},
-    {"act": "squeeze through gap", "verb": "squeeze through", "thing": "gap", "states": ["escape.logrun"], "words": "Squeeze through the gap.", "standIn": true},
+    {"act": "squeeze through gap", "verb": "squeeze through", "thing": "gap", "states": ["escape.logrun"], "words": "Squeeze through the gap.", "standIn": true,
+      "beforeGap": {"words": "Walk beside the logs.", "standIn": true}},
     {"act": "board boat", "verb": "board", "thing": "boat", "states": ["escape.flight"], "words": "Board the boat.", "standIn": true},
     {"act": "look back", "verb": "look back", "thing": null, "states": ["escape.boat"], "words": "Look back at the temple.", "standIn": true}
   ],
