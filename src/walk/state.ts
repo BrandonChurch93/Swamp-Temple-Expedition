@@ -6,6 +6,7 @@ import type {
   Floor, Ground, HandName, MakeContext, Moving, Pose, PutBackContext, Shape, Stepped, System, TickContext, TickEvent, TickInputs, Vec3, WalkerPart, World, WorldState,
 } from './contract.ts';
 import { handActsIn, handRingsOf, ringBorn, ringsOf, walkerOnWater, WALKER_SLOT, type WalkerWater } from './marks.ts';
+import { lampAt, lampStep, LAMP_SLOT } from './lampstep.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, yawOf } from './geometry.ts';
 import type { LayoutSolid, WalkSources } from './sources.ts';
 import { actsFrom, pickUpAtGrip, play, startWalk, step as stepTable } from './step.ts';
@@ -152,6 +153,7 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
     names.add(s.name);
   }
   if (names.has(WALKER_SLOT)) throw new Error(`The walk: a system is named \`${WALKER_SLOT}\`, which is the walk's own slot (./marks.ts).`);
+  if (names.has(LAMP_SLOT)) throw new Error(`The walk: a system is named \`${LAMP_SLOT}\`, which is the walk's own slot (./lampstep.ts).`);
   const ground: Ground = { floors: [], solids: [], waters: [], places: [] };
   for (const s of systems) {
     const g = s.ground?.(sources);
@@ -1055,6 +1057,17 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     if (mark || rings.length > 0 || handRings.length > 0) {
       const water: WalkerWater = { ...(mark ? { mark } : {}), ...(rings.length > 0 ? { rings } : {}), ...(handRings.length > 0 ? { handRings } : {}) };
       state = { ...state, slots: { ...state.slots, [WALKER_SLOT]: water } };
+    }
+  }
+  // 8. The final hands and room decide the swarm. A08 is a continuous bed, not a tick event.
+  if (state.slots.hands || before.slots[LAMP_SLOT]) {
+    const lamp = lampStep(world, before, state, ix.states.get(state.walker.table.at), events.some(e => e.kind === 'setBack'));
+    if (lamp) {
+      state = { ...state, slots: { ...state.slots, [LAMP_SLOT]: lamp } };
+      if (lamp.lastTap === tick) {
+        const touch = lampAt(world, state)?.insects.find(p => p.tapping);
+        if (touch) events.push({ kind: 'cue', cue: 'L09', from: LAMP_SLOT, p: [...touch.point] });
+      }
     }
   }
   return { state, events };
