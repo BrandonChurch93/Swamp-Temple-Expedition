@@ -322,14 +322,12 @@ export class SecondarySheets {
            owner: (s: BuiltWater) => Owner | null, issue: (s: BuiltWater) => string | null): Assembly {
     const sides = this.sides, near = this.look.water.mirrorKeepUnderM;
     const sheets = picture.things.filter(isSheet);
-    // In a stand-in picture the outline can be the only representation of the
-    // water. The look then makes the surface itself; there is no mesh to hide.
-    // A drawer anywhere under this part (even hidden or nested) rules that out.
-    // Never let a missing stand-in choose a mirror for built sheets.
-    const standInsOnly = sheets.length > 0 && sheets.every(s => s.is === 'standin');
-    const present = new Set<string>();
-    if (standInsOnly) group.traverse(o => {
-      if (typeof o.userData.part === 'string') present.add(o.userData.part);
+    // A bare scene can carry an outline instead of a drawer. If any mesh
+    // or part already exists, a missing key might be stale or mislabeled.
+    // Never synthesize that sheet over live geometry, even at a second height.
+    let bare = group.visible && sheets.length > 0 && sheets.every(s => s.is === 'standin');
+    if (bare) group.traverse(o => {
+      if ((o as THREE.Mesh).isMesh === true || o.userData.part !== undefined) bare = false;
     });
     const rows: Row[] = sheets.map(s => {
       const flat = s.is === 'water' ? flatOf(s, sides) : null;
@@ -338,9 +336,8 @@ export class SecondarySheets {
       const world = valid ? standInTriangles(single, sides).water : new Float32Array();
       const ambiguous = duplicate(picture, s);
       const mesh = ambiguous ? null : direct(group, camera, s);
-      const fromOutline = standInsOnly && s.is === 'standin' && s.standIn === true && group.visible &&
-        !ambiguous && !present.has(s.part) && typeof s.unit === 'string' && !!s.unit.trim() &&
-        flatOf(builtWaterOf(s), sides) !== null;
+      const fromOutline = bare && s.is === 'standin' && s.standIn === true && !ambiguous &&
+        typeof s.unit === 'string' && !!s.unit.trim() && flatOf(builtWaterOf(s), sides) !== null;
       const reason = s.is === 'water' ? issue(s) : null;
       const why = !valid ? 'invalid horizontal water geometry' : reason ? reason : ambiguous ? 'ambiguous sheet key' :
         !mesh ? (fromOutline ? '' : 'no unique visible direct drawer') : s.is === 'water' &&

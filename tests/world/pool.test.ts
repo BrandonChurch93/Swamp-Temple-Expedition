@@ -1336,6 +1336,31 @@ describe('built room water beyond the highest pool', () => {
     expect(pick(s).pool?.waterY).toBe(room.waterY);
   });
 
+  it('does not make a second mirror over an orphan or a missing high stand-in above live water', () => {
+    const s = sheetAt('pool', mid[0], room.waterY, mid[2]);
+    const more = sheetAt('raised', mid[0], room.waterY + 2 * w.mirrorKeepUnderM, mid[2]);
+    const group = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+    const choose = new SecondarySheets(look, sides, areas);
+    const pick = (things: unknown[]) => choose.assemble(pictureOf(things, overWater), group, camera,
+      areaAt(areas, overWater)!, 1, b => areaAt(areas, b.pose.p), () => null);
+    group.add(new THREE.PointLight());
+    expect(pick([s]).pool?.waterY).toBe(room.waterY);
+    const raw = flat(builtWaterOf(s));
+    group.add(raw);
+    raw.userData = { unit, part: 'orphan', piece: null, standIn: true };
+    expect(pick([s]).pool).toBeNull();
+    delete raw.userData.part;
+    expect(pick([s]).primary.triangles.length).toBe(0);
+    raw.userData.part = s.part;
+    expect(pick([s]).primary.hide.has(raw)).toBe(true);
+    const missing = pick([s, more]);
+    expect(missing.pool).toBeNull();
+    expect(missing.primary.hide.size).toBe(0);
+    expect(raw.visible).toBe(true);
+    expect(pick([s]).pool?.waterY).toBe(room.waterY);
+  });
+
   it('keeps the carried point light through mirror and main, restoring sun and prior darkness even on error', () => {
     const f = fixture(overWater, [anchor]);
     const sun = f.group.children.find(o => o instanceof THREE.DirectionalLight)!;
