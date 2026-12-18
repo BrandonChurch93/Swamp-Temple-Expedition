@@ -8,10 +8,15 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf, type BuiltModel, type DrawThing } from '../../core/draw.ts';
-import { makeState, stillInputs } from '../../walk/state.ts';
+import { START_PRESET } from '../../capture/presets.ts';
+import { walkSeam } from '../../capture/walked.ts';
+import { gatherDrawings, gatherHandsSlots } from '../../capture/world.ts';
+import { markFaultsOf, standInsOf, type BuiltModel, type DrawThing } from '../../core/draw.ts';
+import { makeState, makeWorld, stillInputs } from '../../walk/state.ts';
+import { gatherSystems } from '../../walk/systems.ts';
 import type { WorldState } from '../../walk/contract.ts';
-import { drawn, lastStateOf, ROOT, SEED, sources, stateIn, tick, world } from '../../../tests/scenes/checks.ts';
+import { drawn, lastStateOf, ROOT, SEED, sources, stateIn, tick, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { drawing } from './draw.ts';
 import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
 import { stillStandIns } from '../standins.ts';
@@ -32,6 +37,86 @@ const lying = (JSON.parse(readFileSync(resolve(ROOT, tablePath), 'utf8')) as Mod
 
 /** The middle of the boat's floor at a state, as the walk has it: where the boat is. */
 const floorMiddle = (state: WorldState): number[] => system.moving!(state.slots[UNIT] as LandingSlot, state.tick, world).floors[0].shape.centre;
+
+describe('the incoming boat on the water', () => {
+  const ticks = glideTicks(sources);
+  const slot = (state: WorldState) => state.slots[UNIT] as LandingSlot;
+  const marks = (part: LandingSlot, n: number) => drawing.marks!(part, n, world);
+
+  it('parts the water at the leading end for each moving interval, from the start to the last nudge', () => {
+    const water = sources.layout.areas.find(a => a.unit === UNIT)!.solids.find(s => s.kind === 'water')!;
+    const y = water.centre[1] + water.size![1] / 2;
+    const [from, to] = boat.line_in!;
+    const dx = to[0] - from[0], dz = to[2] - from[2];
+    const distance = Math.hypot(dx, dz);
+    expect(distance).toBeGreaterThan(0);
+    expect(boat.turn_y_deg ?? 0).toBe(0);
+    expect(boat.size![2]).toBeGreaterThan(boat.size![0]);
+    expect(dx).toBe(0);
+    expect(dz).toBeLessThan(0);
+    let state = makeState(world, SEED, START_PRESET);
+    let previous = Infinity;
+    for (let n = 0; n < ticks; n++) {
+      const list = marks(slot(state), state.tick);
+      expect(markFaultsOf(list, n, [UNIT])).toEqual([]);
+      expect(list).toHaveLength(1);
+      const [m] = list;
+      expect([m.part, m.unit, m.bornTick]).toEqual([boatId, UNIT, n]);
+      const u = n / ticks;
+      const travel = distance * (2 * u - u * u) + boat.size![2] / 2;
+      expect(m.at[0]).toBeCloseTo(from[0] + dx / distance * travel, 10);
+      expect(m.at[1]).toBe(y);
+      expect(m.at[2]).toBeCloseTo(from[2] + dz / distance * travel, 10);
+      expect(m.headingDeg).toBeCloseTo(0, 10);
+      // Even braking: each interval covers an odd number of equal shares, down to one.
+      const shares = 2 * (ticks - n) - 1;
+      expect(m.speedMps).toBeCloseTo(distance * shares * sources.config.clock.tickHz / (ticks * ticks), 10);
+      expect(m.strength).toBeCloseTo(shares / (2 * ticks - 1), 10);
+      expect(m.strength).toBeGreaterThan(0);
+      expect(m.strength).toBeLessThan(previous);
+      previous = m.strength;
+      state = tick(state, stillInputs(world));
+    }
+    expect(state.tick).toBe(ticks);
+    expect(marks(slot(state), state.tick)).toEqual([]);
+    expect(marks(slot(state), state.tick + 1)).toEqual([]);
+  });
+
+  it('samples without history or writes, and leaves no ring on later starts or without a boat', () => {
+    const start = slot(makeState(world, SEED, UNIT));
+    const saved = JSON.stringify(start);
+    const first = JSON.stringify(marks(start, 0));
+    const last = JSON.stringify(marks(start, ticks - 1));
+    expect(marks(start, ticks)).toEqual([]);
+    expect(JSON.stringify(marks(start, ticks - 1))).toBe(last);
+    expect(JSON.stringify(marks(start, 0))).toBe(first);
+    expect(JSON.stringify(start)).toBe(saved);
+    const later = wayStates().filter(at => at !== world.table.first);
+    for (const here of [true, false]) {
+      const at = later.find(at => boatHere({ at, glides: false }, world) === here)!;
+      expect(at).toBeDefined();
+      const part = slot(stateIn(UNIT, at));
+      expect(part.glides).toBe(false);
+      expect(marks(part, 0)).toEqual([]);
+      if (!here) expect(marks({ ...part, glides: true }, 0)).toEqual([]);
+    }
+  });
+
+  it('adds the bow beside the crossing animal without replacing any gathered mark', () => {
+    const whole = makeWorld(sources, gatherSystems());
+    const folders = gatherDrawings();
+    const roundSides = (sources.config as unknown as { engine: { standInRoundSidesCount: number } }).engine.standInRoundSidesCount;
+    const seam = walkSeam(whole, folders, { roundSides, handsSlots: gatherHandsSlots() });
+    let state = makeState(whole, SEED, START_PRESET);
+    for (let n = 0; n < 10; n++) state = tick(state, stillInputs(whole), [], whole);
+    const others = folders.filter(d => d.slot !== UNIT).flatMap(d => d.marks?.(state.slots[d.slot], state.tick, whole) ?? []);
+    expect(others.some(m => m.part.startsWith('alligator.') && (m.speedMps ?? 0) > 0)).toBe(true);
+    const list = seam.picture(state).waterMarks ?? [];
+    expect(list.filter(m => m.part !== boatId)).toEqual(others);
+    expect(list.filter(m => m.part === boatId)).toEqual(marks(slot(state), state.tick));
+    expect(list).toHaveLength(others.length + 1);
+  });
+});
 
 /** The least and the most of the file's points on each axis, in the frame of the layout, the file drawn at a pose. */
 const boundsOf = (model: BuiltModel): { min: number[]; max: number[] } => {

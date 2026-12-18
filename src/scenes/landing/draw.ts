@@ -6,16 +6,17 @@
 // no stand-in, and nothing of the walk's footing changes: the floors and the solids the walk reads stay the
 // layout's. The machete and the lantern are the hands' things in every state of the table (the lead's ruling 5,
 // Dec 3, 2026, 4:00 AM MT): src/hands/ draws them where they are found, and this folder draws neither.
-import { builtWaterOf, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+import { builtWaterOf, type DrawThing, type FolderDrawing, type StandIn, type WaterMark } from '../../core/draw.ts';
+import { headingOf, topOf } from '../../walk/geometry.ts';
 // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
 // `models.test.ts` holds this line to the path the config names (`units.landing.build.models`).
 import table from '../../../public/models/boardwalk/landing.models.json';
-import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, partOf, shapeOf, thingOf, type UnitBuild } from '../area.ts';
 import { builtModels, type ModelTable } from '../boardwalk/models.ts';
 import { madeOf } from '../escape/made.ts';
 import { boatOf as waitingBoatOf } from '../escape/system.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
-import { UNIT, boatAway, boatHere, type LandingSlot } from './system.ts';
+import { UNIT, boatAway, boatHere, bowPoint, glideTicks, type LandingSlot } from './system.ts';
 
 // A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
 // place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
@@ -24,6 +25,27 @@ const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? b
 
 export const drawing: FolderDrawing<LandingSlot> = {
   slot: UNIT,
+  // The interval starting at this tick: already moving at zero, no wake on the first tick at rest.
+  marks(slot, tick, world): readonly WaterMark[] {
+    const { sources, tickSeconds } = world;
+    if (!slot.glides || tick >= glideTicks(sources) || !boatHere(slot, world)) return [];
+    const away = boatAway(slot, tick, sources);
+    const next = boatAway(slot, tick + 1, sources);
+    const dx = next[0] - away[0], dz = next[2] - away[2];
+    const speedMps = Math.hypot(dx, dz) / tickSeconds;
+    if (!(speedMps > 0)) return [];
+    const start = boatAway(slot, 0, sources);
+    const first = boatAway(slot, 1, sources);
+    const initialMps = Math.hypot(first[0] - start[0], first[2] - start[2]) / tickSeconds;
+    const water = areaOf(sources, UNIT).solids.find(s => s.kind === 'water');
+    if (!water) throw new Error('The landing needs water at the bow.');
+    const bow = bowPoint(sources);
+    return [{
+      unit: UNIT, part: partOf(UNIT, thingOf(sources, UNIT, 'boat').name), bornTick: tick,
+      at: [bow[0] + away[0], topOf(shapeOf(water)), bow[2] + away[2]],
+      headingDeg: headingOf(dx, dz), speedMps, strength: speedMps / initialMps,
+    }];
+  },
   draw: (slot, tick, world): DrawThing[] => {
     const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
     const built = new Set(models.map((model) => model.part));
