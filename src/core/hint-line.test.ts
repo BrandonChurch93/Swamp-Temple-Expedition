@@ -963,7 +963,6 @@ describe('keeping the machete between the two vine cuts', () => {
 });
 
 describe('recovering the disc gestures', () => {
-  const wait = HINTS.afterSeconds * tickHz;
   const fist = { closed: true, holds: null };
   const empty = { hands: { main: fist, other: fist }, spanner: { hand: null }, stones: { stones: [{ is: 'lies' }] } };
   const released = { disc: 'fitted', turnedDeg: -12, turning: false, handsDeg: null };
@@ -976,6 +975,8 @@ describe('recovering the disc gestures', () => {
   for (const headset of [false, true]) {
     for (const at of ['crossing.shallows', 'gate.backShallows']) {
       it(`needs two closed empty hands in ${at} (headset: ${headset})`, () => {
+        const wait = HINTS.afterSeconds * tickHz;
+        expect(Number.isFinite(wait)).toBe(true);
         const watch = new HintWatch();
         const state = (hands: unknown, places = tools) => ({ walker: { table: { at, tools: places } }, slots: { hands } });
         const show = (hands: unknown, tick = wait) => watch.shown(state(hands), tick, tickHz, headset);
@@ -1006,6 +1007,8 @@ describe('recovering the disc gestures', () => {
     }
 
     it(`only helps after releasing a partial turn (headset: ${headset})`, () => {
+      const wait = HINTS.afterSeconds * tickHz;
+      expect(Number.isFinite(wait)).toBe(true);
       const watch = new HintWatch();
       const state = (gate: unknown, at = 'gate.fitted') => ({ walker: { table: { at, tools: { ...tools, disc: 'done' } } }, slots: { gate } });
       const show = (gate: unknown, tick = wait) => watch.shown(state(gate), tick, tickHz, headset);
@@ -1023,6 +1026,8 @@ describe('recovering the disc gestures', () => {
     });
 
     it(`honours supplied rows and tell priority (headset: ${headset})`, () => {
+      const wait = HINTS.afterSeconds * tickHz;
+      expect(Number.isFinite(wait)).toBe(true);
       for (const [act, at, words] of [['take disc', 'crossing.shallows', lift], ['turn disc', 'gate.fitted', turn]]) {
         const row = HINTS.rows.find(r => r.act === act)!;
         const state = { walker: { table: { at, tools: { ...tools, disc: act === 'take disc' ? 'found' : 'done' } } },
