@@ -801,3 +801,78 @@ describe('the session loop while the viewer pose is missing', () => {
     }
   });
 });
+
+describe('controller gaps are neither button releases nor centered sticks', () => {
+  for (const main of ['left', 'right'] as const) {
+    for (const side of ['left', 'right'] as const) {
+      for (const gap of ['missing', 'bare'] as const) {
+        it(`requires an observed release on the ${side} after a ${gap} frame, main ${main}, without ticks`, () => {
+          const d = new HeadsetDevice(plain('snap'));
+          d.enter(main);
+          const peer = side === 'left' ? 'right' : 'left';
+          const sample = (button: 'up' | 'down' | 'gap', peerDown = false) => {
+            const f = webFrame({ [side]: button === 'down' ? [5] : [], [peer]: peerDown ? [5] : [] });
+            if (button === 'gap') {
+              const sources = Array.from(f.session.inputSources);
+              f.session.inputSources = gap === 'missing'
+                ? sources.filter(s => s.handedness !== side)
+                : sources.map(s => s.handedness === side ? { ...s, hand: {} } : s);
+            }
+            d.read(readTracked(f, 'floor')!);
+          };
+          const none = { rest: 0, turn: 0 };
+          const one = (which: Side) => which === main ? { rest: 0, turn: 1 } : { rest: 1, turn: 0 };
+          sample('gap');
+          sample('down');
+          expect(d.presses()).toEqual(none);
+          sample('up');
+          sample('down');
+          expect(d.presses()).toEqual(one(side));
+          sample('gap', true);
+          sample('gap', true);
+          expect(d.presses()).toEqual(one(peer));
+          sample('down');
+          sample('down');
+          expect(d.presses()).toEqual(none);
+          // Even a previously observed up is no longer current after a gap.
+          sample('up');
+          sample('gap');
+          sample('down');
+          expect(d.presses()).toEqual(none);
+          sample('up');
+          sample('down');
+          expect(d.presses()).toEqual(one(side));
+          expect(d.turn).toBe(side === main ? 'snap' : 'smooth');
+        });
+      }
+    }
+
+    it(`re-arms a spent snap only with a sampled center on the ${main} controller`, () => {
+      const n = plain('snap');
+      const d = new HeadsetDevice(n);
+      d.enter(main);
+      const turn = (hand?: TrackedHand) => {
+        const t = frame(EYES, {}, main);
+        if (hand) t.hands[main] = hand;
+        else delete t.hands[main];
+        return tick(d, t).turnDeg;
+      };
+      const stick = (x: number) => controller(MAIN_AT, undefined, [x, 0]);
+      expect(turn(stick(1))).toBe(-n.snapDegrees);
+      expect(turn()).toBe(0);
+      expect(turn(stick(1))).toBe(0);
+      expect(turn({ ...stick(0), stick: null })).toBe(0);
+      expect(turn(stick(-1))).toBe(0);
+      expect(turn({ pose: MAIN_AT, kind: 'hand', closed01: 0, stick: null })).toBe(0);
+      expect(turn(stick(1))).toBe(0);
+      expect(turn(stick(-1))).toBe(0);
+      expect(turn(stick(n.stickDeadZone01 / 2))).toBe(0);
+      expect(turn(stick(-1))).toBe(n.snapDegrees);
+      expect(turn(stick(-1))).toBe(0);
+      d.setTurn('snap');
+      expect(turn(stick(1))).toBe(-n.snapDegrees);
+      d.enter(main);
+      expect(turn(stick(1))).toBe(-n.snapDegrees);
+    });
+  }
+});

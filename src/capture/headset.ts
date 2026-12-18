@@ -146,8 +146,8 @@ export class HeadsetDevice {
   private liftForHeadM = Number.NEGATIVE_INFINITY;
   private liftHigherTicks = 0;
   private liftHigherLowestM = Number.POSITIVE_INFINITY;
-  /** The upper face button of each hand at the frame before, by the walk's names; null until a frame of this session was read. */
-  private upperWas: Record<HandName, boolean> | null = null;
+  /** The upper face button of each hand on the previous frame; unknown without a controller on that side. */
+  private upperWas: Partial<Record<Side, boolean>> = {};
   private pressed: Presses = { rest: 0, turn: 0 };
   /** True once a frame of a session was read: from then on the device makes the ticks. */
   touched = false;
@@ -180,7 +180,7 @@ export class HeadsetDevice {
     this.sideOf = sidesFor(mainSide);
     this.loweredM = 0;
     this.liftNone();
-    this.upperWas = null;
+    this.upperWas = {};
     this.pressed = { rest: 0, turn: 0 };
     this.snapArmed = true;
   }
@@ -246,15 +246,19 @@ export class HeadsetDevice {
     this.touched = true;
     this.frames += 1;
     // The buttons that are pressed once are read at every frame, not at a tick: a walk that rests makes no tick.
-    const upper: Record<HandName, boolean> = { main: tracked.hands[this.sideOf.main]?.face?.upper === true, other: tracked.hands[this.sideOf.other]?.face?.upper === true };
-    if (this.upperWas !== null) {
-      if (upper.main && !this.upperWas.main) {
-        this.setTurn(TURNS[(TURNS.indexOf(this.n.turn as (typeof TURNS)[number]) + 1) % TURNS.length]);
-        this.pressed.turn += 1;
-      }
-      if (upper.other && !this.upperWas.other) this.pressed.rest += 1;
+    if (this.upperPressed(tracked, this.sideOf.main)) {
+      this.setTurn(TURNS[(TURNS.indexOf(this.n.turn as (typeof TURNS)[number]) + 1) % TURNS.length]);
+      this.pressed.turn += 1;
     }
-    this.upperWas = upper;
+    if (this.upperPressed(tracked, this.sideOf.other)) this.pressed.rest += 1;
+  }
+
+  private upperPressed(tracked: Tracked, side: Side): boolean {
+    const hand = tracked.hands[side];
+    const down = hand?.kind === 'controller' ? hand.face?.upper === true : undefined;
+    const pressed = down === true && this.upperWas[side] === false;
+    this.upperWas[side] = down;
+    return pressed;
   }
 
   /** A pose as the device lays it: lower by what the button has lowered the head, and as it is where that is nothing. */
@@ -370,7 +374,7 @@ export class HeadsetDevice {
     let turnDeg = 0;
     const x = main?.stick ? main.stick[0] : 0;
     if (this.n.turn === TURNS[0]) {
-      if (Math.abs(x) < this.n.stickDeadZone01) this.snapArmed = true;
+      if (main?.kind === 'controller' && main.stick && Math.abs(x) < this.n.stickDeadZone01) this.snapArmed = true;
       else if (this.snapArmed && Math.abs(x) >= this.n.snapStick01) {
         turnDeg = 0 - Math.sign(x) * this.n.snapDegrees;
         this.snapArmed = false;
