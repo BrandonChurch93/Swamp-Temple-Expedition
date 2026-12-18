@@ -1402,3 +1402,113 @@ describe('the returning headset wearer waits for the view to settle', () => {
 import { ReachCue } from '../../src/capture/session-controls.ts';
 import { SESSION_SETTLE_WORDS } from '../../src/capture/ending.ts';
 import { headsetDoor } from '../../src/capture/interface.ts';
+
+import { SessionEnding, SESSION_HOLDING_WORDS } from '../../src/capture/ending.ts';
+
+describe('a restart needs both triggers without a break between ticks', () => {
+  const length = ticksOfSeconds(config.engine.headsetAgainHoldSeconds, HZ);
+  const threshold = plain().gripClosed01;
+  const down = { left: threshold, right: threshold };
+  const tickEnd = (device: HeadsetDevice, held: SessionEnding) => {
+    if (device.takeTriggerBreak()) held.after(true, false);
+    return held.after(true, device.bothTriggersDown());
+  };
+  const almost = (device: HeadsetDevice, held: SessionEnding) => {
+    expect(length).toBe(120);
+    for (let i = 1; i < length; i++) {
+      expect(tickEnd(device, held)).toEqual({ words: SESSION_HOLDING_WORDS, again: false });
+    }
+  };
+  const finish = (device: HeadsetDevice, held: SessionEnding) => {
+    almost(device, held);
+    expect(tickEnd(device, held)).toEqual({ words: null, again: true });
+  };
+
+  for (const side of ['left', 'right'] as const) {
+    it('counts the repress tick as tick one after a brief release on the ' + side, () => {
+      const device = new HeadsetDevice(plain());
+      const held = new SessionEnding(length);
+      device.pull(down);
+      almost(device, held);
+      device.pull({ ...down, [side]: threshold - 0.001 });
+      expect(device.bothTriggersDown()).toBe(false);
+      device.pull(down);
+      device.pull(down);
+      expect(device.bothTriggersDown()).toBe(true);
+      finish(device, held);
+    });
+  }
+
+  it('an absent source also breaks the pair; even several breaks are consumed just once', () => {
+    const device = new HeadsetDevice(plain());
+    const both = webFrame({ left: [0], right: [0] });
+    const one = { inputSources: Array.from(both.session.inputSources).slice(0, 1) };
+    device.pull(readTriggers({ session: one }));
+    expect(device.bothTriggersDown()).toBe(false);
+    device.pull(readTriggers(both));
+    expect(device.bothTriggersDown()).toBe(true);
+    expect(device.takeTriggerBreak()).toBe(true);
+    expect(device.takeTriggerBreak()).toBe(false);
+    device.pull({});
+    device.pull({ right: 1 });
+    device.pull(down);
+    expect(device.takeTriggerBreak()).toBe(true);
+    expect(device.takeTriggerBreak()).toBe(false);
+  });
+
+  it('starts a session without a pending break and counts an uninterrupted hold exactly', () => {
+    const device = new HeadsetDevice(plain());
+    device.pull({});
+    device.enter();
+    expect(device.takeTriggerBreak()).toBe(false);
+    const held = new SessionEnding(length);
+    for (let t = 1; t <= length; t++) {
+      device.pull(down);
+      expect(tickEnd(device, held).again).toBe(t === length);
+    }
+  });
+
+  it('a lost viewer breaks the hold without reading hands, sampling triggers or advancing time', async () => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    const session = { addEventListener() {}, async end() {} };
+    const manager: SessionManagerLike & { loop: ((ms: number, f: FrameLike) => void) | null } = {
+      enabled: true, loop: null, setReferenceSpaceType() {}, async setSession() {},
+      getReferenceSpace: () => 'floor', setAnimationLoop(each) { this.loop = each; },
+    };
+    const device = new HeadsetDevice(plain());
+    const held = new SessionEnding(length);
+    const times: number[] = [];
+    const pressed = webFrame({ left: [0], right: [0] });
+    const absent: FrameLike = {
+      getViewerPose: () => null,
+      getPose(): never { throw new Error('Hand read during tracking loss'); },
+      get session(): never { throw new Error('Input read during tracking loss'); },
+    };
+    try {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { xr: { requestSession: async () => session } } });
+      const entered = await enterSession(device, manager, seconds => times.push(seconds), () => {});
+      const send = manager.loop!;
+      send(0, pressed);
+      almost(device, held);
+      send(5, absent);
+      send(2005, absent);
+      expect(times).toEqual([0]);
+      expect(device.frames).toBe(1);
+      expect(device.bothTriggersDown()).toBe(true);
+      send(2010, pressed);
+      expect(times).toEqual([0, 0]);
+      expect(device.bothTriggersDown()).toBe(true);
+      finish(device, held);
+      await entered.leave();
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'navigator', before);
+      else delete (globalThis as { navigator?: unknown }).navigator;
+    }
+  });
+
+  it('only the ending tick consumes a break, just before counting the newest sample', () => {
+    const page = read('src/capture/interface.ts');
+    expect(page.match(/\.takeTriggerBreak\(\)/g)).toHaveLength(1);
+    expect(page).toMatch(/if \(stands === null\) \{\s*sessionEnding = clearSessionEnding\(held, line\);\s*return;\s*\}\s*if \(liftRestedNow\) line\.clear\(\);\s*if \(headset\.takeTriggerBreak\(\)\) held\.after\(true, false\);\s*const told = held\.after\(true, headset\.bothTriggersDown\(\)\);/);
+  });
+});

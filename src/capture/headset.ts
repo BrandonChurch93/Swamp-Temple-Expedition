@@ -135,6 +135,8 @@ export class HeadsetDevice {
   private held: Partial<Record<Side, { squeeze: Squeeze; pose: Pose }>> = {};
   /** How far each controller's trigger was pulled at the newest frame, by its side (readTriggers); none before the first. */
   private triggers: Partial<Record<Side, number>> = {};
+  /** A release or tracking gap must survive a new pull before the next ending tick. */
+  private triggerBreak = false;
   /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
   private snapArmed = true;
   /** Which side each hand of the walk is on: read once, when a session is entered (`enter`); the constant's before that. */
@@ -185,6 +187,7 @@ export class HeadsetDevice {
    * and a button that is down at the session's first frame presses nothing until it was let go.
    */
   enter(mainSide: Side = MAIN_HAND_SIDE): void {
+    this.triggerBreak = false;
     this.held = {};
     this.squeezes = undefined;
     this.sideOf = sidesFor(mainSide);
@@ -331,6 +334,17 @@ export class HeadsetDevice {
    */
   pull(triggers: Partial<Record<Side, number>>): void {
     this.triggers = { ...triggers };
+    if (!this.pairDown()) this.breakTriggerHold();
+  }
+
+  breakTriggerHold(): void {
+    this.triggerBreak = true;
+  }
+
+  takeTriggerBreak(): boolean {
+    const broken = this.triggerBreak;
+    this.triggerBreak = false;
+    return broken;
   }
 
   /**
@@ -338,6 +352,10 @@ export class HeadsetDevice {
    * as closed (engine.headsetGripClosed01), or further. One alone is not both; a bare hand has no trigger.
    */
   bothTriggersDown(): boolean {
+    return this.pairDown();
+  }
+
+  private pairDown(): boolean {
     return (['left', 'right'] as const).every((side) => (this.triggers[side] ?? 0) >= this.n.gripClosed01);
   }
 
@@ -598,6 +616,7 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
       if (!started || stopped) return;
       const tracked = readTracked(frame, manager.getReferenceSpace());
       if (tracked === null) {
+        device.breakTriggerHold();
         last = null;
         return;
       }

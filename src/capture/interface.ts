@@ -991,6 +991,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             return;
           }
           if (liftRestedNow) line.clear();
+          if (headset.takeTriggerBreak()) held.after(true, false);
           const told = held.after(true, headset.bothTriggersDown());
           if (told.again) {
             preset = START_PRESET;
