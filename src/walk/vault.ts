@@ -51,6 +51,23 @@ function out(holes: Holes, s: number, far: boolean): Vec3[] {
   return path;
 }
 
+// One global clock through turnbacks and setbacks. Leave at least a second of quiet
+// at each edge of every twelve-second window. No scan back to the birth tick.
+function crossing(vault: Vault, age: number, hz: number) {
+  const elapsed = age - 3 * hz;
+  const window = Math.floor(elapsed / (12 * hz));
+  const onset = hz + Math.floor(hash01(vault.seed, lane, window, 1) * (9 * hz + 1));
+  return { window, t: elapsed % (12 * hz) - onset };
+}
+
+/** A candidate only: the actual flight still has to clear the walker in this room. */
+export function flightOnset(vault: Vault, tick: number, tickSeconds: number): 0 | 8 | undefined {
+  const age = tick - vault.born;
+  if (age === 0) return 0;
+  const hz = Math.round(1 / tickSeconds);
+  if (age >= 3 * hz && crossing(vault, age, hz).t === 0) return 8;
+}
+
 /** Point 23 of 02: eight departures, then a single crossing now and then. Times on the
  * departure sheet are at 60 Hz; round absolute keys once at the world's tick rate. */
 export function flightAt(vault: Vault, tick: number, tickSeconds: number, room: string | undefined,
@@ -76,12 +93,7 @@ export function flightAt(vault: Vault, tick: number, tickSeconds: number, room: 
     return bats;
   }
   if (room !== 'roots' && room !== 'logrun') return [];
-  // One global clock through turnbacks and setbacks. Leave at least a second of quiet
-  // at each edge of every twelve-second window. No scan back to the birth tick.
-  const elapsed = age - 3 * hz;
-  const window = Math.floor(elapsed / (12 * hz));
-  const onset = hz + Math.floor(hash01(vault.seed, lane, window, 1) * (9 * hz + 1));
-  const t = elapsed % (12 * hz) - onset;
+  const { window, t } = crossing(vault, age, hz);
   if (t < 0 || t >= hz) return [];
   const a = from(holes.near), b = from(holes.logs);
   const path = room === 'roots'

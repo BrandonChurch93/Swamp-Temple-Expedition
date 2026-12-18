@@ -12,6 +12,8 @@ import { enterPresets, floorAt, makeState, makeWorld, movingOf, setBackPresets, 
 import { allActs, allStates } from '../walk/table.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { flashStrength } from './flash.ts';
+import { batsAt, system as roots } from '../scenes/roots/system.ts';
+import { wildCues } from './wild-cues.ts';
 import { START_PRESET } from './presets.ts';
 import { drawEach, DrawingRefused, gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
 
@@ -148,6 +150,7 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     enters: enters.map(({ name, row }) => ({ name, what: `the world started in the state ${row.id} of the table: ${row.what}` })),
     make: (seed, preset) => makeState(world, seed, preset),
     step: (state, inputs) => stepState(world, state, inputs),
+    ...(world.systems.includes(roots) ? { visitorEvents: wildCues(world, batsAt) } : {}),
     still: () => stillInputs(world),
     read(written) {
       const at = `The input at tick ${String(written.tick)}`;

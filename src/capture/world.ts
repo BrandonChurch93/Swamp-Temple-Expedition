@@ -43,6 +43,8 @@ export interface WorldSeam<S = unknown, I = unknown> {
   make(seed: number, preset: string): S;
   /** One tick: the state after it and what happened in it. It never changes the state it was given. */
   step(state: S, inputs: I): { state: S; events: readonly unknown[] };
+  /** Visitor only: project one final tick, including a tick with no recorded events. */
+  visitorEvents?(state: S, raw: readonly unknown[]): readonly unknown[];
   /** The inputs of a tick in which nothing is asked for: the walker stands and keeps his head and hands where they are. */
   still(state: S): I;
   /** An input of a list, as it was written down, read as the inputs of a tick. Throws, in words, on one that is none. */

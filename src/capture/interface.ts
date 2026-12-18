@@ -47,6 +47,7 @@ import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
 import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
 import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type PictureLeave, type WorldSeam, type WrittenInput } from './world.ts';
+import { visitorTicks } from './wild-cues.ts';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
@@ -843,11 +844,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // What happened in the tick just made goes to the page, for its sound (./cue-sound.ts): read from the run, after
     // the tick, and nothing is written.
     if (visitorMode && o.happened) {
-      clock.onTick(() => {
-        if (run === null) return;
-        const events = run.eventsAt(run.tick);
-        if (events.length) o.happened!(events);
-      });
+      const tell = visitorTicks(events => o.happened!(events));
+      clock.onTick(() => tell(run));
     }
     // A set-back made in the tick: a session that keeps the sun's shadow map draws it anew in its next frame
     // (../core/session-spare.ts). Read from the run, after the tick; nothing is written.
