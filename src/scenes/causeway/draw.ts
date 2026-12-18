@@ -20,14 +20,17 @@
 // bob a little there by the tick and the seed (../afloat-pose.ts; kit/FAULTS.md, causeway-2; the lead's rulings
 // VD-1 and VD-3 of Dec 14, 2026); every other node stands at the table's rest, number for number. No solid is
 // added and the slot is as it was: the drift is drawn only.
-import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type Pose, type StandIn } from '../../core/draw.ts';
+import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type Pose, type StandIn, type WaterMark } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
+import { inside, topOf } from '../../walk/geometry.ts';
+import { ringKeepTicks } from '../../walk/marks.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
 import { adriftAt, afloatPose, letIn, middleAt } from '../afloat-pose.ts';
-import { buildOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, shapeOf, type UnitBuild } from '../area.ts';
 import { builtModels, fallingModels, PIECES, type ModelTable, type NodeRow } from '../boardwalk/models.ts';
-import { fallTicks, type CutSlot } from '../cut.ts';
+import { poseOfNode } from '../boardwalk/moves.ts';
+import { cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
 import { builtHeads } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
@@ -111,6 +114,33 @@ const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? b
 
 export const drawing: FolderDrawing<CausewaySlot> = {
   slot: UNIT,
+  marks({ vines }, tick, world): readonly WaterMark[] {
+    // Presets can start with the pieces down. Only a completed sequence of swings dates a fall.
+    const { passes } = vines;
+    if (!vines.cut || !passes?.length || vines.swings !== cutBuildOf(world.sources, UNIT).swings || passes.length !== vines.swings) return [];
+    const duration = fallTicks(world, UNIT);
+    if (vines.fallenTicks !== duration) return [];
+    let last = -1;
+    for (const pass of passes) {
+      // Between counted swings the hand must slow or leave the vines for at least one tick.
+      if (!Number.isSafeInteger(pass.tick) || pass.tick <= last + 1 || !Number.isFinite(pass.across)) return [];
+      last = pass.tick;
+    }
+    const bornTick = last + duration;
+    if (tick < bornTick || tick - bornTick > ringKeepTicks(world)) return [];
+
+    // Read the built lengths at impact, not where they have drifted since. The ring stays on its sheet.
+    const { lengths } = afloatOf(world.sources);
+    const sheets = areaOf(world.sources, UNIT).solids.filter(s => s.kind === 'water').map(shapeOf);
+    return vinesAt(vines, world, bornTick).flatMap((model): WaterMark[] => {
+      if (!model.node || !Object.hasOwn(lengths, model.node)) return [];
+      const row = nodeOf(model);
+      if (!row) return [];
+      const [x, , z] = middleAt(poseOfNode(row, 1), lengths[model.node].middle, model.pose);
+      const sheet = sheets.find(s => inside(s, x, z));
+      return sheet ? [{ part: model.part, unit: UNIT, at: [x, topOf(sheet), z], bornTick, strength: 1 }] : [];
+    });
+  },
   draw: (slot, tick, world): DrawThing[] => {
     const heads = builtHeads(world.sources);
     const vines = vinesAt(slot.vines, world, tick);
