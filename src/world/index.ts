@@ -251,12 +251,12 @@ function sunOf(layout: unknown): Triple {
   return sun.direction_to_sun;
 }
 
-/** A path of ./config-paths.ts that names the table of a unit's built models: `units.<unit>.build.models`. */
-const UNIT_TABLE = /^units\.[^.]+\.build\.models$/;
+/** Only the escape names its unit table under build.stone instead of directly under build. */
+const UNIT_TABLE = /^units\.(?:[^.]+\.build|escape\.build\.stone)\.models$/;
 
 /**
- * The tables the units name for their built models: each path of ./config-paths.ts of the kind
- * `units.<unit>.build.models`, read from the config. A unit whose path is not named there is read by the look
+ * The tables the units name for their built models: each unit table path of ./config-paths.ts,
+ * read from the config. A unit whose path is not named there is read by the look
  * file's own table name (./maps.ts).
  */
 export function unitTablesOf(config: Record<string, unknown>, paths: readonly string[] = configPaths): string[] {
