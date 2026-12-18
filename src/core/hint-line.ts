@@ -9,6 +9,7 @@
 // state after a tick and writes the sentence into the page's element).
 import data from './hints.json';
 import type { HandsSlot } from '../hands/slot.ts';
+import type { GateSlot } from '../scenes/gate/system.ts';
 
 /** A row of ./hints.json: an act of the walk's outline, the states it is done in, and its sentence. */
 export interface HintRow {
@@ -20,6 +21,8 @@ export interface HintRow {
   states: readonly string[];
   words: string;
   standIn: boolean;
+  /** Display only, in place of an already owed disc gesture. */
+  recovery?: { words: string; standIn: boolean };
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
   whenFound?: { states: readonly string[]; words: string; standIn: boolean };
   /** Keep the tool in hand instead of stowing it if another thing has not yet been taken. */
@@ -179,6 +182,34 @@ export function tellLine(hints: Hints, state: unknown, inHeadset = false): strin
   return row?.words ?? null;
 }
 
+/** A closed grip alone tells us nothing about what the palm carries. */
+function missedDisc(slot: HandsSlot | undefined, tools: Record<string, string>): boolean {
+  if (!slot || tools.disc !== 'found' || Object.values(tools).includes('hand')) return false;
+  const { main, other } = slot.hands ?? {};
+  if (main?.closed !== true || main.holds !== null || other?.closed !== true || other.holds !== null) return false;
+  if (slot.journal !== undefined || (slot.spanner !== undefined && slot.spanner?.hand !== null)) return false;
+  const stones = slot.stones?.stones;
+  return slot.stones === undefined || (Array.isArray(stones) &&
+    stones.every(stone => stone?.is === 'lies' || stone?.is === 'flies' || stone?.is === 'gone'));
+}
+
+/** Use the current grip, not a remembered attempt: releasing or closing again need not change the table. */
+function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string): string {
+  const { at, tools } = table;
+  const turning = at === 'gate.fitted';
+  if (!turning && at !== 'crossing.shallows' && at !== 'gate.backShallows') return owed;
+  const verb = turning ? 'turn' : 'take';
+  const row = hints.rows.find(r => r.act === verb + ' disc' && r.verb === verb && r.thing === 'disc' &&
+    r.states.includes(at) && r.words === owed);
+  const words = row?.recovery?.words;
+  if (typeof words !== 'string' || !words.trim()) return owed;
+  const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
+  if (!turning) return missedDisc(slots?.hands, tools) ? words : owed;
+  const gate = slots?.gate;
+  return gate?.disc === 'fitted' && Number.isFinite(gate.turnedDeg) && gate.turnedDeg !== 0 &&
+    gate.turning === false && gate.handsDeg === null ? words : owed;
+}
+
 /** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.
  * Read the world head, already turned by the rig. The Z component of its rotated forward vector
  * (0, 0, -1) is 2(x² + y²) - 1 for a unit quaternion. Sideways and vertical are not away. */
@@ -231,7 +262,8 @@ export class HintWatch {
     this.shownTick = tick;
     // A sentence said once (the lead's ruling of Dec 10, 2026, 10:51 PM MT): one telling, as long as the wait
     // before it (`afterSeconds`), from the tick it first shows; after that not again, however long he stands.
-    const at = tableOf(state)?.at;
+    const table = tableOf(state);
+    const at = table?.at;
     // The table has left the row's state: its telling is forgotten, so one who walks out and in again is told once more
     // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
     if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
@@ -252,6 +284,7 @@ export class HintWatch {
         if (look) owed = m >= 3.25 && m < 7.8 && facesAway(ride.walker?.head?.q) ? look.words : null;
       }
     }
+    if (owed !== null && table) owed = discWords(this.hints, state, table, owed);
     return tellLine(this.hints, state, inHeadset) ?? owed;
   }
 }

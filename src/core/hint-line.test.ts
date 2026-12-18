@@ -961,3 +961,81 @@ describe('keeping the machete between the two vine cuts', () => {
     expect(hintLine(custom, at, [], 12, { ...held, token: 'found' })).toBe(keep.words);
   });
 });
+
+describe('recovering the disc gestures', () => {
+  const wait = HINTS.afterSeconds * tickHz;
+  const fist = { closed: true, holds: null };
+  const empty = { hands: { main: fist, other: fist }, spanner: { hand: null }, stones: { stones: [{ is: 'lies' }] } };
+  const released = { disc: 'fitted', turnedDeg: -12, turning: false, handsDeg: null };
+  const tools = { machete: 'rides', lantern: 'rides', disc: 'found' };
+  const lift = 'Lift the disc with both hands.';
+  const turn = 'Turn the disc with both hands.';
+  const closer = 'Move closer and grip again.';
+  const again = 'Regrip and turn the same way.';
+
+  for (const headset of [false, true]) {
+    for (const at of ['crossing.shallows', 'gate.backShallows']) {
+      it(`needs two closed empty hands in ${at} (headset: ${headset})`, () => {
+        const watch = new HintWatch();
+        const state = (hands: unknown, places = tools) => ({ walker: { table: { at, tools: places } }, slots: { hands } });
+        const show = (hands: unknown, tick = wait) => watch.shown(state(hands), tick, tickHz, headset);
+        expect(show(empty, 0)).toBeNull();
+        expect(show(empty, wait - 1)).toBeNull();
+        expect(show(empty)).toBe(closer);
+        expect(watch.after(state(empty), wait, tickHz)).toBe(lift);
+        for (const hand of ['main', 'other']) {
+          for (const palm of [undefined, { closed: true }, { holds: null }, { ...fist, closed: false }, { ...fist, holds: 'disc' }]) {
+            expect(show({ hands: { ...empty.hands, [hand]: palm } })).toBe(lift);
+          }
+          for (const prop of [{ spanner: { hand } }, { journal: { hand } }, { stones: { stones: [{ is: 'held', hand }] } }]) {
+            expect(show({ ...empty, ...prop })).toBe(lift);
+          }
+        }
+        for (const missing of [undefined, {}, { ...empty, stones: {} }, { ...empty, spanner: {} }]) expect(show(missing)).toBe(lift);
+        expect(show(empty, wait + 1)).toBe(closer);
+        const busy = state(empty, { ...tools, lantern: 'hand' });
+        expect(watch.shown(busy, wait + 2, tickHz, headset)).toBeNull();
+        expect(watch.shown(busy, 2 * wait + 2, tickHz, headset)).toBe('Stow the lantern.');
+        const taken = state(empty, { ...tools, disc: 'hand' });
+        expect(watch.shown(taken, 3 * wait, tickHz, headset)).toBeNull();
+        expect(watch.shown(taken, 4 * wait, tickHz, headset)).not.toBe(closer);
+        const occupied = state(empty, { ...tools, ...{ rope: 'hand' } });
+        expect(watch.shown(occupied, 5 * wait, tickHz, headset)).toBeNull();
+        expect(watch.shown(occupied, 6 * wait, tickHz, headset)).toBe(lift);
+      });
+    }
+
+    it(`only helps after releasing a partial turn (headset: ${headset})`, () => {
+      const watch = new HintWatch();
+      const state = (gate: unknown, at = 'gate.fitted') => ({ walker: { table: { at, tools: { ...tools, disc: 'done' } } }, slots: { gate } });
+      const show = (gate: unknown, tick = wait) => watch.shown(state(gate), tick, tickHz, headset);
+      expect(show(released, 0)).toBeNull();
+      expect(show(released, wait - 1)).toBeNull();
+      expect(show(released)).toBe(again);
+      expect(watch.after(state(released), wait, tickHz)).toBe(turn);
+      for (const gate of [undefined, {}, ...[0, NaN, Infinity, '12', undefined].map(turnedDeg => ({ ...released, turnedDeg })),
+        ...[{ disc: 'home' }, { disc: 'none' }, { handsDeg: 0 }, { handsDeg: undefined }, { turning: true }, { turning: undefined }]
+          .map(change => ({ ...released, ...change }))]) expect(show(gate)).toBe(turn);
+      expect(show({ ...released, turnedDeg: 12 }, wait + 1)).toBe(again);
+      expect(show({ ...released, handsDeg: 5 }, wait + 2)).toBe(turn);
+      expect(watch.shown(state(released, 'gate.open'), 2 * wait, tickHz, headset)).toBeNull();
+      expect(watch.shown(state(released, 'gate.open'), 3 * wait, tickHz, headset)).not.toBe(again);
+    });
+
+    it(`honours supplied rows and tell priority (headset: ${headset})`, () => {
+      for (const [act, at, words] of [['take disc', 'crossing.shallows', lift], ['turn disc', 'gate.fitted', turn]]) {
+        const row = HINTS.rows.find(r => r.act === act)!;
+        const state = { walker: { table: { at, tools: { ...tools, disc: act === 'take disc' ? 'found' : 'done' } } },
+          slots: { hands: empty, gate: released } };
+        const delayed = (hints: Hints) => {
+          const watch = new HintWatch(hints);
+          watch.shown(state, 0, tickHz, headset);
+          return watch.shown(state, wait, tickHz, headset);
+        };
+        expect(delayed({ ...HINTS, rows: [{ ...row, recovery: undefined }] })).toBe(words);
+        expect(delayed({ ...HINTS, rows: [] })).toBeNull();
+        expect(delayed({ ...HINTS, tells: [{ tell: 'first', states: [at], words: 'First.', standIn: true }] })).toBe('First.');
+      }
+    });
+  }
+});
