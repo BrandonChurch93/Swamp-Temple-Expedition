@@ -359,13 +359,20 @@ function lowestOf(world: World): number {
 /**
  * The unit of a ring on a water: the unit the water's id begins with. Where sheets of several units lie over one
  * another at the place (the swamp's water of two neighbouring units), the unit of the state the table stands in if
- * it is one of them, else the first of them in the ground's order. A water whose id names no unit: the table's.
+ * it is one of them, else the first of them in the ground's order. Without a prefix, a layout water's exact
+ * name can still tell its unit. Where it tells none or more than one, keep the table's unit.
  */
 function unitOfWaters(world: World, waters: readonly Water[], at: string): string {
   const units = unitsOf(world);
   const own = waters.flatMap((w) => units.filter((u) => w.id.startsWith(`${u}.`)));
   const stands = world.table.areas.flatMap((a) => a.states).find((s) => s.id === at)?.unit;
-  return (stands !== undefined && own.includes(stands) ? stands : own[0]) ?? stands ?? units[0];
+  if (own.length) return stands !== undefined && own.includes(stands) ? stands : own[0];
+  const named = new Set<string>();
+  for (const area of world.sources.layout.areas) {
+    if (!units.includes(area.unit)) continue;
+    if (area.solids?.some((s) => s.kind === 'water' && waters.some((w) => w.id === s.name))) named.add(area.unit);
+  }
+  return named.size === 1 ? [...named][0] : stands ?? units[0];
 }
 
 /**

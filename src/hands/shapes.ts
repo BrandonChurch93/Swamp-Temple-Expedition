@@ -3,11 +3,12 @@
 // A scene or a creature imports from this file and from no other file of src/hands/. Every function takes the
 // hands' slot of the one state: `handsOf(state)` for a state, `handsOf(tick.before)` inside a system's step
 // (the scenes step before the hands, so that is the hands as the walker last saw them).
-import type { Shape, Vec3, World, WorldState } from '../walk/contract.ts';
+import type { Shape, TickContext, Vec3, World, WorldState } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
 import { slotOf } from '../walk/state.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import type { HandsSlot } from './slot.ts';
+import { stoneIn } from './stones.ts';
 
 export { HANDS, HAND_NAMES, type HandName } from './numbers.ts';
 export type { HandsSlot } from './slot.ts';
@@ -16,12 +17,19 @@ export type { HandsSlot } from './slot.ts';
 export const handsOf = (state: WorldState): HandsSlot => slotOf<HandsSlot>(state, HANDS);
 
 /** The shape of a hand: the box of its stand-in, turned to the hand's heading. */
-export function handShape(slot: HandsSlot, world: World, hand: HandName): Shape {
+export function handShape(slot: HandsSlot, world: World, hand: HandName, pose = slot.hands[hand].pose): Shape {
   const size = buildOf(world).handSizeM;
-  const pose = slot.hands[hand].pose;
   // The box of the walk turns about y alone: the hand's longest side stands for all three, so that the shape holds the hand however it is turned.
   const side = Math.max(size[0], size[1], size[2]);
   return { kind: 'box', centre: [pose.p[0], pose.p[1], pose.p[2]], size: [side, side, side], turnYDeg: yawOf(pose.q) };
+}
+
+/** Occupancy is last tick's; contact must be at the palm closing now, not where it was. */
+export function journalPalm(tick: TickContext, hand: HandName): Shape | null {
+  const slot = handsOf(tick.before);
+  if (!tick.gripped[hand] || slot.journal || slot.hands[hand].holds !== null ||
+      slot.spanner?.hand === hand || stoneIn(slot.stones, hand)) return null;
+  return handShape(slot, tick.world, hand, tick.walker.hands[hand]);
 }
 
 /** The shapes of the two hands. */

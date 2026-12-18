@@ -194,6 +194,8 @@ describe('the line of the next owed act in a session of the headset emulator', (
 
       // The session left: the line is handed to the drawer no more.
       expect(await page.evaluate(() => window.showcase.leaveHeadset())).toEqual({ inSession: false });
+      expect(await hintDrawn(), 'no headset hint reaches the flat page before its first tick').toEqual([]);
+      expect((await state()).tick, 'leaving and reading the page ran no tick').toBe(s.tick);
       await step(1);
       await page.evaluate(() => window.frame());
       expect(await hintDrawn(), 'after the session').toEqual([]);

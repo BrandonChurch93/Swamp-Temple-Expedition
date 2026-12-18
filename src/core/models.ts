@@ -27,6 +27,7 @@ import { beyondLimit } from './session-spare.ts';
 import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
 import { rank, unrank } from './draw-order.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
+import { bindFolio, sameFolio } from './folio.ts';
 
 export { PUBLIC_DIR };
 /** The ending of a model's file: binary glTF (kit/06-ASSETS.md, Sizes and formats). */
@@ -98,6 +99,7 @@ interface Loaded {
 }
 
 interface Placed {
+  folio?: ReturnType<typeof bindFolio>;
   file: string;
   thing: BuiltModel;
   root: THREE.Object3D;
@@ -299,6 +301,7 @@ export class ModelsDrawer {
   private tell(placed: Placed): void {
     const { pose, bones } = placed.thing;
     const at: number[] = [pose.p[0], pose.p[1], pose.p[2], pose.q[0], pose.q[1], pose.q[2], pose.q[3]];
+    if (placed.thing.folio) at.push(placed.thing.folio.turn01);
     let names = '';
     for (const [name, set] of Object.entries(bones ?? {})) {
       names += `${name}${set.p ? '+' : ''}\u0000`;
@@ -362,6 +365,7 @@ export class ModelsDrawer {
     if (was.stood !== null) this.still += 1;
     this.moved.gone(was.stood);
     for (const shape of was.shapes) unrank(shape);
+    was.folio?.dispose();
     was.flat.dispose();
     this.placed.delete(key);
   }
@@ -386,7 +390,7 @@ export class ModelsDrawer {
       // Asked for here, or, a unit at a time, after the list is laid (`askNearest`): until then it is not there.
       const file = inWaves ? this.files.get(drawn) : this.load(drawn);
       let placed = this.placed.get(key);
-      if (placed && (placed.file !== drawn || placed.thing.node !== thing.node)) {
+      if (placed && (placed.file !== drawn || placed.thing.node !== thing.node || !sameFolio(placed.thing.folio, thing.folio))) {
         this.drop(key);
         placed = undefined;
       }
@@ -411,6 +415,16 @@ export class ModelsDrawer {
             continue;
           }
         }
+        // Borrow the dressed paper before collecting shapes for ranking, flat draws and bounds.
+        let folio: Placed['folio'];
+        if (thing.folio) {
+          try {
+            folio = bindFolio(root, thing.folio);
+          } catch (e) {
+            this.without.set(key, { file: drawn, why: String((e as Error)?.message ?? e) });
+            continue;
+          }
+        }
         const own = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
         const bones: Placed['bones'] = new Map();
         const shapes: THREE.Object3D[] = [];
@@ -421,13 +435,14 @@ export class ModelsDrawer {
           if ((o as THREE.SkinnedMesh).isSkinnedMesh) o.frustumCulled = false;
           if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
         });
-        placed = { file: drawn, thing, root, own, shapes, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones, stood: null, reach: null, movedAt: null, moves: false, round: null };
+        placed = { file: drawn, thing, root, own, shapes, folio, flat: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), bones, stood: null, reach: null, movedAt: null, moves: false, round: null };
         this.placed.set(key, placed);
         this.group.add(root);
       }
       if (placed) {
         placed.thing = thing;
         ModelsDrawer.place(placed.root, thing.pose);
+        if (thing.folio) placed.folio?.turn(thing.folio.turn01);
         const lacking = ModelsDrawer.bend(placed, thing);
         if (lacking !== null) {
           this.without.set(key, { file: drawn, why: lacking });

@@ -194,6 +194,15 @@ describe('what the page tells of the desktop\'s keys is the list as its panel la
   const rows = keyLines();
   const told = listInPanel(rows);
 
+  it('shows how to stow and retrieve the lantern on one R line and in the desktop guide', () => {
+    const row = rows.find(line => line.startsWith('R '))!;
+    expect(told).toContain(row);
+    const words = row.slice(1).trim().toLowerCase();
+    expect(words).toMatch(/reset.*hands.*stand.*fully down.*\bg\b.*stow.*take.*lantern/);
+    const guide = readFileSync(resolve(ROOT, 'README.md'), 'utf8').toLowerCase();
+    expect(guide).toContain(`| r | ${words}. |`);
+  });
+
   it('the page tells the laid lines, by the same laying as the list it shows', () => {
     expect(page).toMatch(/\{ name: 'desktop', used: desktop\.touched, keys: listInPanel\(keyLines\(\)\) \}/);
     // The rows as they come are told nowhere on that line any more.
@@ -223,5 +232,325 @@ describe('what the page tells of the desktop\'s keys is the list as its panel la
       if (row.length <= KEY_LIST_WIDTH) expect(got).toEqual([row]);
     }
     expect(at).toBe(told.length);
+  });
+});
+
+import { pageKeyList } from '../../src/capture/key-list.ts';
+import { PAGE_KEYS_WORDS } from '../../src/copy.ts';
+
+describe('the desktop list in a short window', () => {
+  it('reserves the tell, the foot for the guide and a narrow offered panel, without cutting the wide list', () => {
+    const list = ruleOf('keys'), guide = ruleOf('keyGuide'), panel = ruleOf('startPanel');
+    expect(list['max-height']).toBe('calc(100% - max(var(--keys-head), var(--tell-space, 0px)) - var(--keys-foot) - 44px)');
+    expect(list['overflow-y']).toBe('auto');
+    expect(html).toContain('--keys-foot: max(var(--keys-lift), var(--stats-space, 0px))');
+    expect(list['margin-bottom']).toBe('var(--keys-foot)');
+    expect(guide.bottom).toBe('var(--keys-foot)');
+    expect(guide.font).toContain('/24px ');
+    expect(list.font).toMatch(/^12px\/1\.5 /);
+    for (const part of [list, guide]) expect(part['pointer-events']).toBe('none');
+    const normal = /body \{ --keys-head: (\d+)px; --keys-lift: 0px;/.exec(html)!;
+    const phone = /@media \(max-width: (\d+)px\) \{\s*body \{ --keys-head: (\d+)px;/.exec(html)!;
+    const offered = /@media \(max-width: (\d+)px\) \{\s*body:has\(#startPanel:not\(\[hidden\]\)\) \{ --keys-lift: (\d+)px;/.exec(html)!;
+    const foot = parseFloat(list.bottom) + 2 * parseFloat(list.padding);
+    expect(foot).toBe(44);
+    for (const [w, h, tellBottom] of [[560, 320, 84.8], [640, 360, 84.8], [390, 844, 107.2], [1280, 720, 84.8]]) {
+      const head = w <= Number(phone[1]) ? Number(phone[2]) : Number(normal[1]);
+      const lift = w <= Number(offered[1]) ? Number(offered[2]) : 0;
+      expect(head).toBeGreaterThan(tellBottom);
+      expect(h - head - lift - foot).toBeGreaterThanOrEqual(3 * 18);
+      if (w === 1280) {
+        expect(lift).toBe(0);
+        expect(h - head - foot).toBeGreaterThanOrEqual(22 * 18);
+      } else expect(lift).toBeGreaterThan(parseFloat(panel.bottom) + parseFloat(panel.height));
+    }
+    expect(html).toContain('<pre id="keys" hidden></pre>\n    <div id="keyGuide" hidden></div>');
+    expect(html).toContain('#keys:focus-visible');
+    expect(PAGE_KEYS_WORDS).toMatch(/H .*Page Up\/Down.*Home\/End/);
+    expect(page).toContain("if (mode === 'live' && guide) guideKeyList(");
+  });
+
+  it('pages with overlap from play or from the list, but never claims a key from a field, cover or fitting list', () => {
+    const body = { isContentEditable: false }, canvas = {} as HTMLElement;
+    let focused = true, blocked = false;
+    const list = {
+      ownerDocument: { body, hasFocus: () => focused }, hidden: false, inert: false,
+      scrollTop: 0, clientHeight: 100, scrollHeight: 264,
+    } as unknown as HTMLElement;
+    const key = (name: string, extra: object = {}) => {
+      let claimed = false;
+      const event = { key: name, target: body, preventDefault: () => { claimed = true; }, ...extra };
+      pageKeyList(event as unknown as KeyboardEvent, list, canvas, () => blocked);
+      return [claimed, list.scrollTop];
+    };
+    expect(key('PageDown')).toEqual([true, 75]);
+    expect(key('PageDown', { target: canvas, repeat: true })).toEqual([true, 150]);
+    expect(key('PageDown', { target: list })).toEqual([true, 164]);
+    expect(key('PageUp')).toEqual([true, 89]);
+    expect(key('End')).toEqual([true, 164]);
+    expect(key('Home')).toEqual([true, 0]);
+    expect(key('h')).toEqual([false, 0]);
+    for (const extra of [{ target: { tagName: 'INPUT' } }, { target: { tagName: 'BUTTON' } }, { isComposing: true },
+      { keyCode: 229 }, { defaultPrevented: true }, { ctrlKey: true }, { altKey: true }, { metaKey: true }, { shiftKey: true }]) {
+      expect(key('End', extra)).toEqual([false, 0]);
+    }
+    body.isContentEditable = true;
+    expect(key('End')).toEqual([false, 0]);
+    body.isContentEditable = false;
+    focused = false;
+    expect(key('End')).toEqual([false, 0]);
+    focused = true;
+    blocked = true;
+    expect(key('End')).toEqual([false, 0]);
+    blocked = false;
+    list.inert = true;
+    expect(key('End')).toEqual([false, 0]);
+    list.inert = false;
+    list.hidden = true;
+    expect(key('End')).toEqual([false, 0]);
+    list.hidden = false;
+    Object.assign(list, { clientHeight: list.scrollHeight });
+    expect(key('End')).toEqual([false, 0]);
+  });
+});
+
+import { vi } from 'vitest';
+import { guideKeyList } from '../../src/capture/key-list.ts';
+import { WALK_KEYS_WORDS } from '../../src/copy.ts';
+
+/** Drive the installed guide, including its real key listener. Session changes
+ * do not send either observer a notification. */
+function pagingDesk() {
+  const events = {
+    resize: () => {}, change: () => {}, refresh: () => {},
+    key: (_event: KeyboardEvent) => {},
+  };
+  const state = { covered: false, session: false, blurs: 0, listeners: 0 };
+  const attrs = new Map<string, string>();
+  const doc = {
+    body: {}, activeElement: null as unknown, hasFocus: () => true, getElementById: () => null,
+    defaultView: { addEventListener(name: string, run: (event: KeyboardEvent) => void) {
+      expect(name).toBe('keydown');
+      state.listeners++;
+      events.key = run;
+    } },
+  };
+  const list = {
+    ownerDocument: doc, hidden: false, inert: false, tabIndex: -1, textContent: 'one\ntwo',
+    clientHeight: 60, scrollHeight: 150, scrollTop: 0,
+    setAttribute: (key: string, value: string) => attrs.set(key, value),
+    removeAttribute: (key: string) => attrs.delete(key),
+    blur() { state.blurs++; doc.activeElement = doc.body; },
+  };
+  const guide = { id: 'keyGuide', hidden: true, textContent: '' };
+  const canvas = { parentElement: {} };
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(run: (entries: unknown[]) => void) { events.resize = () => run([]); }
+    observe() {}
+  });
+  vi.stubGlobal('MutationObserver', class {
+    constructor(run: () => void) { events.change = run; }
+    observe() {}
+  });
+  try {
+    guideKeyList(list as unknown as HTMLElement, guide as unknown as HTMLElement, canvas as unknown as HTMLElement,
+      () => state.covered || state.session, (update) => { events.refresh = update; });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+  const check = (on: boolean) => {
+    expect([guide.hidden, list.tabIndex, attrs.get('aria-describedby')]).toEqual([!on, on ? 0 : -1, on ? guide.id : undefined]);
+    expect(list.textContent).toBe('one\ntwo');
+    expect(guide.textContent).toBe(PAGE_KEYS_WORDS);
+    expect([attrs.get('role'), attrs.get('aria-label')]).toEqual(['region', WALK_KEYS_WORDS]);
+  };
+  return { events, state, list, doc, check };
+}
+
+it('offers the guide, description and Tab only for a visible, uncovered list with more to read', () => {
+  const { list, events, state, check } = pagingDesk();
+  check(true);
+  list.hidden = true;
+  events.change();
+  check(false);
+  list.hidden = false;
+  list.inert = true;
+  events.change();
+  check(false);
+  list.inert = false;
+  state.covered = true;
+  events.change();
+  check(false);
+  state.covered = false;
+  events.change();
+  check(true);
+  for (const height of [0, 150, 160, 149]) {
+    list.clientHeight = height;
+    events.resize();
+    check(height === 149);
+  }
+  expect(state.blurs).toBe(0);
+});
+
+it('refreshes without a resize on session entry, end and repeated leave, releasing only the focused list', () => {
+  const { list, events, state, doc, check } = pagingDesk();
+  const end = () => {
+    let taken = false;
+    events.key({ key: 'End', target: doc.body, preventDefault() { taken = true; } } as unknown as KeyboardEvent);
+    return [taken, list.scrollTop];
+  };
+  doc.activeElement = list;
+  events.refresh();
+  expect(doc.activeElement).toBe(list);
+  state.session = true;
+  events.refresh();
+  check(false);
+  expect(state.blurs).toBe(1);
+  expect(end()).toEqual([false, 0]);
+  const other = { tagName: 'BUTTON' };
+  doc.activeElement = other;
+  state.session = false;
+  events.refresh();
+  check(true);
+  events.refresh();
+  check(true);
+  expect(end()).toEqual([true, 90]);
+  state.session = true;
+  events.refresh();
+  check(false);
+  expect(doc.activeElement).toBe(other);
+  expect([state.blurs, state.listeners]).toEqual([1, 1]);
+});
+
+it('wires only the live guide, refreshing after successful entry, either end action and explicit leave', () => {
+  expect(page).toContain('let refreshKeyList: () => void = () => undefined;');
+  expect(page).toContain("if (mode === 'live' && guide) guideKeyList(list, guide, canvas!, () => session !== null || o.covered?.() === true,");
+  expect(page).toContain('(update) => { refreshKeyList = update; });');
+  expect(page.indexOf('const afterSession = sessionLeft;')).toBeGreaterThan(page.indexOf('sessionLeft = () => {'));
+  expect(page).toMatch(/const afterSession = sessionLeft;\s*sessionLeft = \(\) => \{\s*afterSession\(\);\s*refreshKeyList\(\);\s*\};\s*const enterHeadset =/);
+  expect(page).toMatch(/session = await enterSession\([^\n]+\(\) => \{ session = null; sessionLeft\(\); \}, mainSideAsked\(\)\);\s*refreshKeyList\(\);/);
+  expect(page).toMatch(/if \(session\) await session\.leave\(\);\s*session = null;\s*refreshKeyList\(\);\s*return \{ inSession: false \};/);
+});
+
+it('gives a notice priority between ticks and returns only the current hint when H allows it', () => {
+  // Both guards need preceding siblings, not adjacent ones. Keep alert and status distinct.
+  expect(html).toMatch(/<pre id="notice" hidden role="alert"><\/pre>\s*<pre id="keys" hidden><\/pre>\s*<div id="keyGuide" hidden><\/div>\s*<div id="hint" hidden role="status"><\/div>/);
+  expect(ruleOf('hint').display).toBeUndefined();
+  expect(html).toMatch(/#hint\[hidden\][^{]*\{ display: none; \}/);
+  const rules = [...html.matchAll(/^\s*([^{}\n]+ ~ #hint:not\(\[hidden\]\)) \{([^{}]+)\}/gm)];
+  expect(rules).toHaveLength(1);
+  expect(rules[0][2].trim()).toBe('display: none;');
+  const selectors = rules[0][1].trim().split(/,\s*/);
+  expect(selectors).toEqual(['#notice:not([hidden]) ~ #hint:not([hidden])', '#keys[hidden] ~ #hint:not([hidden])']);
+
+  // Read the two sibling conditions from the rule. Hold the hint's own flag
+  // fixed while the notice and list change, as when no new tick can arrive.
+  const hidden: Record<string, boolean> = { notice: true, keys: false, hint: false };
+  const shown = () => !hidden.hint && !selectors.some((selector) => {
+    const [, id, condition] = /^#(\w+)(\S+) ~ /.exec(selector)!;
+    return condition === '[hidden]' ? hidden[id] : !hidden[id];
+  });
+  expect(shown()).toBe(true);
+  hidden.notice = false;
+  expect(shown()).toBe(false);
+  hidden.keys = true;
+  expect(shown()).toBe(false);
+  hidden.keys = false;
+  expect(shown()).toBe(false);
+  hidden.notice = true;
+  expect(shown()).toBe(true);
+  hidden.notice = false;
+  hidden.keys = true;
+  hidden.notice = true;
+  expect(shown()).toBe(false);
+  hidden.keys = false;
+  expect(shown()).toBe(true);
+  hidden.hint = true;
+  expect(shown()).toBe(false);
+});
+
+describe('choosing a hand and adjusting reach', () => {
+  const rows = keyLines();
+  const wheel = rows.find(row => row.startsWith('Mouse wheel '))!;
+  const words = wheel.slice('Mouse wheel'.length).trim();
+
+  it('keeps hand selection and reach direction on two separate lines of the key list', () => {
+    const lines = listInPanel([wheel]);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatch(/^Mouse wheel +adjusts reach\. Tap E for the main hand or Q for the other\.$/);
+    expect(lines[1].trim()).toBe('Tap M to reach farther or N to pull the hand nearer');
+    const indent = wheel.indexOf(words);
+    for (const line of lines) expect(line.slice(indent).length).toBeLessThanOrEqual(60);
+    expect(rows).toHaveLength(13);
+    expect(listInPanel(rows)).toHaveLength(21);
+  });
+
+  it('matches the guide and explains which hand the wheel moves and why to tap again', () => {
+    const guide = readFileSync(resolve(ROOT, 'README.md'), 'utf8');
+    expect(guide).toContain(`| Mouse wheel | ${words[0].toUpperCase()}${words.slice(1)}. |`);
+    expect(guide).toContain('The mouse wheel adjusts the reach of the last hand you aimed.');
+    expect(guide).toContain('tap E or Q and release it.');
+    expect(guide).toContain('Tap M or N once per step. Holding either key does not repeat the movement.');
+  });
+});
+
+import { writeDesktopHint } from '../../src/capture/key-list.ts';
+
+describe('writing the desktop hint between ticks', () => {
+  function fixture() {
+    let text = '', hidden = true;
+    const writes: string[] = [];
+    const hint = {
+      get textContent() { return text; },
+      set textContent(value: string) { writes.push('text'); text = value; },
+      get hidden() { return hidden; },
+      set hidden(value: boolean) { writes.push('hidden'); hidden = value; },
+    };
+    const tick = (line: string | null, ...expected: string[]) => {
+      writes.length = 0;
+      writeDesktopHint(hint, line);
+      expect(writes).toEqual(expected);
+      expect(hint.textContent).toBe(line ?? '');
+      expect(hint.hidden).toBe(line === null);
+    };
+    return { hint, tick };
+  }
+
+  it('changes text before visibility and leaves a steady sentence or gap untouched', () => {
+    const { tick } = fixture();
+    tick(null);
+    tick('Take the lantern.', 'text', 'hidden');
+    tick('Take the lantern.');
+    tick('Cut the vines.', 'text');
+    tick(null, 'text', 'hidden');
+    tick(null);
+    tick('Cut the vines.', 'text', 'hidden');
+  });
+
+  it('repairs just the property changed elsewhere, even when the requested line has not changed', () => {
+    const { hint, tick } = fixture();
+    const line = 'Take the lantern.';
+    tick(line, 'text', 'hidden');
+    hint.textContent = 'Other words.';
+    tick(line, 'text');
+    hint.hidden = true;
+    tick(line, 'hidden');
+    tick(null, 'text', 'hidden');
+    hint.textContent = line;
+    tick(null, 'text');
+    hint.hidden = false;
+    tick(null, 'hidden');
+  });
+
+  it('hides only for null, not for an empty sentence', () => {
+    const { tick } = fixture();
+    tick('', 'hidden');
+    tick('');
+    tick(null, 'hidden');
+  });
+
+  it('passes the page-gated line to the writer without a second assignment', () => {
+    expect(page).toMatch(/if \(hint\) \{\s*const line = onPage \? words : null;\s*writeDesktopHint\(hint, line\);\s*\}/);
+    expect(page).not.toMatch(/\bhint\.(textContent|hidden)\s*=(?!=)/);
   });
 });

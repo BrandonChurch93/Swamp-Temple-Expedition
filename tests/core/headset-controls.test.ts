@@ -708,3 +708,862 @@ describe('where the page reads the buttons (src/capture/interface.ts, read as te
     expect(page).toContain('if (pause.held && pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);');
   });
 });
+
+import { enterSession, type SessionManagerLike } from '../../src/capture/headset.ts';
+
+describe('the session loop while the viewer pose is missing', () => {
+  it('skips untracked frames and starts elapsed time afresh without requiring controllers', async () => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    let finish: () => void;
+    const session = {
+      addEventListener(_kind: 'end', listener: () => void) { finish = listener; },
+      async end() { finish(); },
+    };
+    const manager: SessionManagerLike & { loop: ((ms: number, f: FrameLike) => void) | null } = {
+      enabled: true, loop: null,
+      setReferenceSpaceType() {},
+      async setSession(value) { expect(value).toBe(session); },
+      getReferenceSpace: () => 'floor',
+      setAnimationLoop(each) { this.loop = each; },
+    };
+    class CountingDevice extends HeadsetDevice {
+      pulls = 0;
+      override pull(values: Partial<Record<Side, number>>): void {
+        this.pulls++;
+        super.pull(values);
+      }
+    }
+    const device = new CountingDevice(plain('smooth'));
+    const held = webFrame({ left: [0], right: [0] });
+    const moving: FrameLike = {
+      ...held,
+      session: { inputSources: Array.from(held.session.inputSources, source => ({
+        ...source,
+        [PAD_OF_SOURCE]: {
+          buttons: source[PAD_OF_SOURCE]!.buttons,
+          axes: source.handedness === MAIN_HAND_SIDE ? [0, 0, 1, 0] : [0, 0, 0, -1],
+        },
+      })) },
+    };
+    const absent: FrameLike = {
+      getViewerPose: () => null,
+      getPose() { throw new Error('A hand was read without a viewer.'); },
+      get session(): never { throw new Error('Inputs were read without a viewer.'); },
+    };
+    const elapsed: number[] = [];
+    const ticks: TickInputs[] = [];
+    let ended = 0;
+    try {
+      Object.defineProperty(globalThis, 'navigator', {
+        configurable: true, value: { xr: { requestSession: async () => session } },
+      });
+      const entered = await enterSession(device, manager, seconds => {
+        elapsed.push(seconds);
+        for (let i = 0; i < Math.round(seconds * HZ); i++) ticks.push(device.take(STILL));
+      }, () => { ended++; });
+      const send = manager.loop!;
+      send(0, absent);
+      send(100, absent);
+      expect([device.frames, device.pulls, elapsed.length]).toEqual([0, 0, 0]);
+      send(200, moving);
+      send(300, moving);
+      expect(elapsed).toEqual([0, 0.1]);
+      expect(device.bothTriggersDown()).toBe(true);
+      expect(ticks[0].move.forward).toBeGreaterThan(0);
+      expect(ticks[0].turnDeg).toBeLessThan(0);
+      const count = ticks.length;
+      send(400, absent);
+      send(1300, absent);
+      expect([device.frames, device.pulls, elapsed.length]).toEqual([2, 2, 2]);
+      expect(ticks).toHaveLength(count);
+      expect(device.bothTriggersDown()).toBe(true);
+
+      const headOnly = { ...held, session: { inputSources: [] } };
+      send(1400, headOnly);
+      expect(elapsed).toEqual([0, 0.1, 0]);
+      expect(ticks).toHaveLength(count);
+      expect(device.bothTriggersDown()).toBe(false);
+      send(1500, headOnly);
+      expect(ticks).toHaveLength(count * 2);
+      expect(ticks[count].move.forward).toBe(0);
+      expect(ticks[count].turnDeg).toBe(0);
+      send(1550, held);
+      expect(elapsed).toEqual([0, 0.1, 0, 0.1, 0.05]);
+      expect(device.bothTriggersDown()).toBe(true);
+      await entered.leave();
+      expect(manager.loop).toBeNull();
+      expect(device.bothTriggersDown()).toBe(false);
+      send(1600, moving);
+      expect([ended, device.frames, device.pulls, elapsed.length]).toEqual([1, 5, 6, 5]);
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'navigator', before);
+      else delete (globalThis as { navigator?: unknown }).navigator;
+    }
+  });
+});
+
+describe('controller gaps are neither button releases nor centered sticks', () => {
+  for (const main of ['left', 'right'] as const) {
+    for (const side of ['left', 'right'] as const) {
+      for (const gap of ['missing', 'bare'] as const) {
+        it(`requires an observed release on the ${side} after a ${gap} frame, main ${main}, without ticks`, () => {
+          const d = new HeadsetDevice(plain('snap'));
+          d.enter(main);
+          const peer = side === 'left' ? 'right' : 'left';
+          const sample = (button: 'up' | 'down' | 'gap', peerDown = false) => {
+            const f = webFrame({ [side]: button === 'down' ? [5] : [], [peer]: peerDown ? [5] : [] });
+            if (button === 'gap') {
+              const sources = Array.from(f.session.inputSources);
+              f.session.inputSources = gap === 'missing'
+                ? sources.filter(s => s.handedness !== side)
+                : sources.map(s => s.handedness === side ? { ...s, hand: {} } : s);
+            }
+            d.read(readTracked(f, 'floor')!);
+          };
+          const none = { rest: 0, turn: 0 };
+          const one = (which: Side) => which === main ? { rest: 0, turn: 1 } : { rest: 1, turn: 0 };
+          sample('gap');
+          sample('down');
+          expect(d.presses()).toEqual(none);
+          sample('up');
+          sample('down');
+          expect(d.presses()).toEqual(one(side));
+          sample('gap', true);
+          sample('gap', true);
+          expect(d.presses()).toEqual(one(peer));
+          sample('down');
+          sample('down');
+          expect(d.presses()).toEqual(none);
+          // Even a previously observed up is no longer current after a gap.
+          sample('up');
+          sample('gap');
+          sample('down');
+          expect(d.presses()).toEqual(none);
+          sample('up');
+          sample('down');
+          expect(d.presses()).toEqual(one(side));
+          expect(d.turn).toBe(side === main ? 'snap' : 'smooth');
+        });
+      }
+    }
+
+    it(`re-arms a spent snap only with a sampled center on the ${main} controller`, () => {
+      const n = plain('snap');
+      const d = new HeadsetDevice(n);
+      d.enter(main);
+      const turn = (hand?: TrackedHand) => {
+        const t = frame(EYES, {}, main);
+        if (hand) t.hands[main] = hand;
+        else delete t.hands[main];
+        return tick(d, t).turnDeg;
+      };
+      const stick = (x: number) => controller(MAIN_AT, undefined, [x, 0]);
+      expect(turn(stick(1))).toBe(-n.snapDegrees);
+      expect(turn()).toBe(0);
+      expect(turn(stick(1))).toBe(0);
+      expect(turn({ ...stick(0), stick: null })).toBe(0);
+      expect(turn(stick(-1))).toBe(0);
+      expect(turn({ pose: MAIN_AT, kind: 'hand', closed01: 0, stick: null })).toBe(0);
+      expect(turn(stick(1))).toBe(0);
+      expect(turn(stick(-1))).toBe(0);
+      expect(turn(stick(n.stickDeadZone01 / 2))).toBe(0);
+      expect(turn(stick(-1))).toBe(n.snapDegrees);
+      expect(turn(stick(-1))).toBe(0);
+      d.setTurn('snap');
+      expect(turn(stick(1))).toBe(-n.snapDegrees);
+      d.enter(main);
+      expect(turn(stick(1))).toBe(-n.snapDegrees);
+    });
+  }
+});
+
+describe('a live squeeze without a grip pose', () => {
+  // Keep the same source objects across frames. The pad can still be read without a located pose.
+  const rig = (main: Side, numbers = plain('snap')) => {
+    const device = new HeadsetDevice(numbers);
+    device.enter(main);
+    const f = webFrame({ left: [1], right: [1] });
+    const sources = Array.from(f.session.inputSources);
+    const source = (side: Side) => sources.find(s => s.handedness === side)!;
+    const button = (side: Side, i: number) => source(side)[PAD_OF_SOURCE]!.buttons[i];
+    const missing = new Set<unknown>();
+    const locate = f.getPose;
+    f.getPose = (space, base) => missing.has(space) ? null : locate(space, base);
+    const sample = () => readTracked(f, 'floor')!;
+    const take = () => tick(device, sample());
+    return { device, f, sources, source, button, missing, sample, take };
+  };
+
+  for (const main of ['left', 'right'] as const) {
+    const other = sidesFor(main).other;
+    it(`keeps both grips but no sticks, button edges or visible hands, main ${main}`, () => {
+      const { device, source, button, missing, sample, take } = rig(main);
+      for (const side of [main, other]) {
+        const pad = source(side)[PAD_OF_SOURCE]!;
+        source(side)[PAD_OF_SOURCE] = { ...pad, axes: [0, 0, 1, -1] };
+      }
+      const first = take();
+      expect(first.grip).toEqual({ main: true, other: true });
+      expect(first.turnDeg).toBe(-plain().snapDegrees);
+      expect(first.move.forward).toBe(1);
+      missing.add(main);
+      button(main, 5).pressed = true;
+      const one = take();
+      expect(one.hands).toEqual(first.hands);
+      expect(one.grip).toEqual(first.grip);
+      expect(one.move).toEqual(first.move);
+      expect(one.turnDeg).toBe(0);
+      expect(device.hands()).toEqual({ other: first.hands.other });
+      missing.add(other);
+      button(other, 5).pressed = true;
+      const gap = sample();
+      expect(gap).toStrictEqual({ head: first.head, hands: {} });
+      expect(Reflect.ownKeys(gap)).toEqual(['head', 'hands']);
+      device.read(gap);
+      for (const input of [device.take(STILL), device.take(STILL), take()]) {
+        expect(input).toEqual({ ...first, move: STILL.move, turnDeg: 0 });
+        expect(device.hands()).toEqual({});
+      }
+      missing.clear();
+      const back = take();
+      expect(back.turnDeg).toBe(0);
+      expect(back.move).toEqual(first.move);
+      expect(device.presses()).toEqual({ rest: 0, turn: 0 });
+      expect(device.turn).toBe('snap');
+    });
+
+    it(`requires a located tick, not a read, and remembers only its pose, main ${main}`, () => {
+      const { device, f, sample, missing, take, button } = rig(main);
+      device.read(sample());
+      missing.add(main);
+      expect(take().grip.main).toBe(false);
+      missing.clear();
+      const first = take();
+      const locate = f.getPose;
+      f.getPose = (space, base) => {
+        const pose = locate(space, base);
+        if (pose && space === main) pose.transform.position.x += 1;
+        return pose;
+      };
+      device.read(sample());
+      missing.add(main);
+      expect(take().hands.main).toEqual(first.hands.main);
+      missing.clear();
+      const moved = take();
+      expect(moved.hands.main).not.toEqual(first.hands.main);
+      missing.add(main);
+      expect(take().hands.main).toEqual(moved.hands.main);
+      button(main, 1).value = 0;
+      expect(take().grip).toEqual({ main: false, other: true });
+      button(main, 1).value = 1;
+      expect(take().grip.main).toBe(false);
+      missing.clear();
+      expect(take().grip.main).toBe(true);
+      device.read({ head: first.head, hands: {} });
+      expect(device.take(STILL).grip).toEqual(STILL.grip);
+      missing.add(main);
+      expect(take().grip.main).toBe(false);
+    });
+
+    for (const loss of ['release', 'removed', 'replacement', 'space', 'bare', 'pad', 'side'] as const) {
+      it(`forgets a ${loss} between ticks even if the original returns squeezed, main ${main}`, () => {
+        const { device, f, sources, source, button, missing, sample, take } = rig(main);
+        expect(take().grip.main).toBe(true);
+        missing.add(main);
+        const s = source(main);
+        const saved = { ...s };
+        if (loss === 'release') button(main, 1).value = 0;
+        if (loss === 'removed') f.session.inputSources = [source(other)];
+        if (loss === 'replacement') f.session.inputSources = [{ ...s }, source(other)];
+        if (loss === 'space') { s.gripSpace = {}; missing.add(s.gripSpace); }
+        if (loss === 'bare') s.hand = {};
+        if (loss === 'pad') s[PAD_OF_SOURCE] = null;
+        if (loss === 'side') s.handedness = 'none';
+        device.read(sample());
+        f.session.inputSources = sources;
+        Object.assign(s, saved);
+        delete s.hand;
+        button(main, 1).value = 1;
+        const next = take();
+        expect(next.grip).toEqual({ main: false, other: true });
+        expect(next.hands.main).toEqual(STILL.hands.main);
+      });
+    }
+
+    it(`uses the configured threshold and clears both grips on enter and again, main ${main}`, () => {
+      const n = { ...plain(), gripClosed01: 0.8 };
+      const { device, button, missing, take } = rig(main, n);
+      for (const reset of [() => device.enter(main), () => device.again()]) {
+        missing.clear();
+        expect(take().grip.main).toBe(true);
+        missing.add(main);
+        missing.add(other);
+        button(main, 1).value = n.gripClosed01;
+        expect(take().grip.main).toBe(true);
+        button(main, 1).value = n.gripClosed01 - 0.1;
+        expect(take().grip).toEqual({ main: false, other: true });
+        button(main, 1).value = 1;
+        expect(take().grip.main).toBe(false);
+        reset();
+        expect(device.take(STILL).grip).toEqual(STILL.grip);
+        expect(take().grip).toEqual(STILL.grip);
+      }
+    });
+
+    it(`lays the missing ${other} grip at the current lift and lowering, without drift`, () => {
+      const { device, f, missing, button, take } = rig(main, whole());
+      const low = EYES - LIFT.marginM - 0.2;
+      f.getViewerPose = () => ({ transform: { position: { x: 0, y: low, z: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } });
+      for (let i = 1; i < LIFT_TICKS; i++) take();
+      const raw = take().hands.other;
+      missing.add(other);
+      for (let i = 0; i < 3; i++) {
+        const held = take();
+        expect(device.raisedM).toBeGreaterThan(0);
+        expect(held.hands.other.p[1]).toBeCloseTo(raw.p[1] + device.raisedM, 9);
+      }
+      missing.clear();
+      device.again();
+      f.getViewerPose = webFrame({}).getViewerPose;
+      button(main, 4).pressed = true;
+      const down = take();
+      missing.add(other);
+      const lower = take();
+      expect(lower.hands.other.p[1]).toBeCloseTo(down.hands.other.p[1] - SHARE, 9);
+      expect(lower.grip.other).toBe(true);
+      expect(device.hands()?.other).toBeUndefined();
+    });
+  }
+});
+
+describe('session entry and teardown', () => {
+  type Loop = Parameters<SessionManagerLike['setAnimationLoop']>[0];
+  const makeSession = () => ({
+    finish: () => {},
+    ends: 0,
+    addEventListener(_kind: 'end', listener: () => void) { this.finish = listener; },
+    async end() { this.ends++; this.finish(); },
+  });
+  const held = webFrame({ left: [0], right: [0] });
+  const fixture = () => {
+    const device = new HeadsetDevice(plain());
+    const times: number[] = [];
+    const state = { session: makeSession(), ended: 0, bindings: 0, clears: 0, loop: null as Loop };
+    const manager: SessionManagerLike = {
+      enabled: true,
+      setReferenceSpaceType() {},
+      async setSession() { state.bindings++; },
+      getReferenceSpace: () => 'floor',
+      setAnimationLoop(loop) { state.loop = loop; if (!loop) state.clears++; },
+    };
+    const enter = (side: Side) => enterSession(device, manager, seconds => times.push(seconds), () => { state.ended++; }, side);
+    return { device, times, state, manager, enter };
+  };
+  const withXR = async (requestSession: (() => Promise<ReturnType<typeof makeSession>>) | undefined, run: () => Promise<void>) => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    try {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { xr: requestSession && { requestSession } } });
+      await run();
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'navigator', before);
+      else delete (globalThis as { navigator?: unknown }).navigator;
+    }
+  };
+
+  it('does not touch the device or renderer without XR or when the request is denied', async () => {
+    const { device, state, enter } = fixture();
+    const denial = new Error('denied');
+    device.enter('right');
+    device.pull({ left: 1, right: 1 });
+    await withXR(undefined, async () => {
+      await expect(enter('left')).rejects.toThrow('no WebXR');
+    });
+    await withXR(async () => { throw denial; }, async () => {
+      await expect(enter('left')).rejects.toBe(denial);
+    });
+    expect([device.mainSide, device.bothTriggersDown(), state.bindings, state.clears, state.ended]).toEqual(['right', true, 0, 0, 0]);
+  });
+
+  for (const side of ['left', 'right'] as const) {
+    for (const where of ['floor', 'binding', 'loop'] as const) {
+      it(`rejects an end during ${where}, main ${side}, without a page exit or stale frame`, async () => {
+        const { device, state, manager, enter, times } = fixture();
+        const session = state.session;
+        device.pull({ left: 1, right: 1 });
+        let resume!: () => void;
+        const pending = new Promise<void>(resolve => { resume = resolve; });
+        const saved: NonNullable<Loop>[] = [];
+        manager.setReferenceSpaceType = () => { if (where === 'floor') session.finish(); };
+        manager.setSession = async () => {
+          state.bindings++;
+          if (where === 'binding') await pending;
+        };
+        manager.setAnimationLoop = loop => {
+          state.loop = loop;
+          if (loop) {
+            saved.push(loop);
+            if (where === 'loop') session.finish();
+            loop(100, held);
+          }
+        };
+        await withXR(async () => session, async () => {
+          const entry = enter(side);
+          await Promise.resolve();
+          if (where === 'binding') session.finish();
+          resume();
+          await expect(entry).rejects.toThrow();
+          session.finish();
+          for (const callback of saved) callback(200, held);
+          expect(state.bindings).toBe(where === 'floor' ? 0 : 1);
+          expect(saved).toHaveLength(where === 'loop' ? 1 : 0);
+          expect([state.loop, session.ends, state.ended, device.frames, device.bothTriggersDown(), times]).toEqual([null, 0, 0, 0, false, []]);
+        });
+      });
+    }
+  }
+
+  for (const where of ['listener', 'floor', 'binding', 'loop'] as const) {
+    it(`preserves the ${where} error through cleanup and isolates a later entry`, async () => {
+      const { device, state, manager, enter, times } = fixture();
+      const old = state.session;
+      const original = new Error(where);
+      const secondary = new Error('cleanup');
+      const saved: NonNullable<Loop>[] = [];
+      const install = manager.setAnimationLoop;
+      device.pull({ left: 1, right: 1 });
+      if (where === 'listener') old.addEventListener = () => { throw original; };
+      if (where === 'floor') manager.setReferenceSpaceType = () => { throw original; };
+      if (where === 'binding') manager.setSession = async () => { throw original; };
+      if (where === 'loop') manager.setAnimationLoop = loop => {
+        install(loop);
+        if (!loop) throw secondary;
+        saved.push(loop);
+        throw original;
+      };
+      old.end = () => {
+        old.ends++;
+        if (where === 'floor') throw secondary;
+        return Promise.reject(secondary);
+      };
+      await withXR(async () => state.session, async () => {
+        await expect(enter('left')).rejects.toBe(original);
+        expect(old.ends).toBe(1);
+        expect([state.loop, state.ended, device.bothTriggersDown()]).toEqual([null, 0, false]);
+        if (where === 'loop') expect(state.clears).toBe(1);
+        state.session = makeSession();
+        manager.setReferenceSpaceType = () => {};
+        manager.setSession = async () => {};
+        manager.setAnimationLoop = install;
+        const current = await enter('right');
+        const live = state.loop!;
+        live(500, held);
+        old.finish();
+        old.finish();
+        for (const callback of saved) callback(600, held);
+        expect(state.loop).toBe(live);
+        expect([device.mainSide, device.frames, device.bothTriggersDown(), state.ended]).toEqual(['right', 1, true, 0]);
+        live(750, held);
+        expect(times).toEqual([0, 0.25]);
+        const clears = state.clears;
+        await current.leave();
+        state.session.finish();
+        await current.leave();
+        live(1000, held);
+        expect([state.loop, state.session.ends, state.clears, state.ended]).toEqual([null, 1, clears + 1, 1]);
+        expect([device.frames, device.bothTriggersDown(), times]).toEqual([2, false, [0, 0.25]]);
+      });
+    });
+  }
+});
+
+describe('the last frame of a headset session', () => {
+  const held = webFrame({ left: [0], right: [0] });
+  const released = webFrame({});
+  const visit = () => {
+    let finish!: () => void;
+    let fail!: (error: Error) => void;
+    const pending = new Promise<void>((resolve, reject) => { finish = resolve; fail = reject; });
+    return {
+      event: () => {}, finish, fail, ends: 0,
+      addEventListener(_kind: 'end', listener: () => void) { this.event = listener; },
+      end() { this.ends++; return pending; },
+    };
+  };
+  type Loop = Parameters<SessionManagerLike['setAnimationLoop']>[0];
+  const rig = () => {
+    const device = new HeadsetDevice(plain());
+    const state = { loop: null as Loop, clears: 0, ended: 0, times: [] as number[] };
+    const manager: SessionManagerLike = {
+      enabled: true, setReferenceSpaceType() {}, async setSession() {}, getReferenceSpace: () => 'floor',
+      setAnimationLoop(loop) { state.loop = loop; if (!loop) state.clears++; },
+    };
+    const enter = async (session: ReturnType<typeof visit>, side: Side) => {
+      const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+      try {
+        const xr = { requestSession: async () => session };
+        Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { xr } });
+        return await enterSession(device, manager, elapsed => state.times.push(elapsed), () => { state.ended++; }, side);
+      } finally {
+        if (before) Object.defineProperty(globalThis, 'navigator', before);
+        else delete (globalThis as { navigator?: unknown }).navigator;
+      }
+    };
+    return { state, device, enter };
+  };
+
+  for (const side of ['left', 'right'] as const) {
+    for (const first of ['promise', 'event'] as const) {
+      it(`stops on the ${first} first, without touching the replacement, main ${side}`, async () => {
+        const { state, device, enter } = rig();
+        const old = visit();
+        const session = await enter(old, side);
+        const stale = state.loop!;
+        stale(500, held);
+        expect(device.bothTriggersDown()).toBe(true);
+        const leaving = session.leave();
+        expect(session.leave()).toBe(leaving);
+        expect(old.ends).toBe(1);
+        expect(state.loop).toBe(stale);
+        if (first === 'promise') {
+          old.finish();
+          await leaving;
+        } else old.event();
+        stale(750, held);
+        expect([state.loop, state.clears, state.ended, device.frames, device.bothTriggersDown(), state.times])
+          .toEqual([null, 1, 1, 1, false, [0]]);
+
+        const next = visit();
+        const other = side === 'left' ? 'right' : 'left';
+        const current = await enter(next, other);
+        const live = state.loop!;
+        live(1000, held);
+        old.event();
+        old.event();
+        old.finish();
+        await leaving;
+        await session.leave();
+        stale(1100, released);
+        expect(state.loop).toBe(live);
+        expect([old.ends, state.clears, state.ended, device.frames, device.mainSide, device.bothTriggersDown()])
+          .toEqual([1, 1, 1, 2, other, true]);
+        live(1250, held);
+        expect(state.times).toEqual([0, 0, 0.25]);
+        next.event();
+        await current.leave();
+        expect([next.ends, state.loop, state.clears, state.ended, device.bothTriggersDown()]).toEqual([0, null, 2, 2, false]);
+      });
+    }
+
+    for (const how of ['throw', 'reject'] as const) {
+      it(`shares a failed leave (${how}) and accepts a fresh leave without an event, main ${side}`, async () => {
+        const { state, device, enter } = rig();
+        const old = visit();
+        const fault = new Error('Cannot end yet.');
+        if (how === 'throw') old.end = () => { old.ends++; throw fault; };
+        const session = await enter(old, side);
+        const live = state.loop!;
+        live(0, held);
+        const failed = session.leave();
+        expect(session.leave()).toBe(failed);
+        if (how === 'reject') old.fail(fault);
+        await expect(failed).rejects.toBe(fault);
+        expect(state.loop).toBe(live);
+        expect([old.ends, state.ended, state.clears, device.bothTriggersDown()]).toEqual([1, 0, 0, true]);
+        live(250, held);
+        expect(state.times).toEqual([0, 0.25]);
+        old.end = async () => { old.ends++; };
+        await session.leave();
+        await session.leave();
+        live(500, held);
+        expect([old.ends, state.loop, state.ended, state.clears, device.frames, device.bothTriggersDown()])
+          .toEqual([2, null, 1, 1, 2, false]);
+      });
+    }
+  }
+});
+
+describe('the returning headset wearer waits for the view to settle', () => {
+  const words = 'Let your view settle before reaching.';
+  const low = 1.25;
+  const returning = () => {
+    const cue = new ReachCue(EYES, LIFT.marginM);
+    cue.entered();
+    cue.clear();
+    cue.entered();
+    return cue;
+  };
+  const observe = (cue: ReachCue, d: HeadsetDevice) => {
+    cue.tracked(d.head()?.p[1], d.lift);
+    return cue.shown(d.lift);
+  };
+
+  it('counts actual visits, not requests, and gives the next wearer a fresh read', async () => {
+    const cue = new ReachCue(EYES, LIFT.marginM);
+    const d = new HeadsetDevice(whole());
+    let refused = true;
+    const door = headsetDoor(async (_frame, ended, side) => {
+      if (refused) throw new Error('refused');
+      d.enter(side);
+      return { leave: async () => ended() };
+    }, () => {}, () => MAIN_HAND_SIDE, active => active ? cue.entered() : cue.clear());
+    await expect(door.enter()).rejects.toThrow('refused');
+    refused = false;
+    await door.enter();
+    await door.enter();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBeNull();
+    for (let i = 0; i < LIFT_TICKS + HZ; i++) tick(d, frame(low));
+    expect(d.lift.rests).toBe(true);
+    expect(d.lift.nowM).toBeGreaterThan(0);
+    await door.leave();
+    await door.enter();
+    expect(d.lift).toEqual({ toM: null, nowM: 0, rests: false });
+    expect(cue.shown(d.lift)).toBeNull();
+    d.read(frame(EYES));
+    expect(observe(cue, d)).toBeNull();
+    await door.leave();
+    await door.enter();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBe(words);
+    await door.leave();
+    expect(observe(cue, d)).toBeNull();
+  });
+
+  for (const side of ['left', 'right'] as const) {
+    it(`shows from the first low frame to actual rest, never on the way down, main ${side}`, () => {
+      const cue = returning();
+      const d = new HeadsetDevice(whole());
+      d.enter(side);
+      d.read(frame(low, {}, side));
+      expect(observe(cue, d)).toBe(words);
+      expect(d.lift.toM).toBeNull();
+      let above = false;
+      for (let i = 0; i < LIFT_TICKS + HZ && !d.lift.rests; i++) {
+        tick(d, frame(low, { [side]: { lower: true } }, side));
+        const lift = d.lift;
+        if (d.head()!.p[1] >= EYES - LIFT.marginM && !lift.rests) above = true;
+        expect(observe(cue, d)).toBe(lift.rests ? null : words);
+        expect(d.lift).toEqual(lift);
+      }
+      expect(above).toBe(true);
+      expect(d.lift.rests).toBe(true);
+      expect(d.lift.nowM).toBeCloseTo(EYES - low, 10);
+      for (let i = 0; i <= BACK_TICKS; i++) tick(d, frame(EYES, {}, side));
+      expect(d.lift.toM).toBe(0);
+      expect(d.lift.nowM).toBeGreaterThan(0);
+      expect(observe(cue, d)).toBeNull();
+    });
+  }
+
+  it('retires on a high reading even between ticks or under another line, and on start-again', () => {
+    const cue = returning();
+    const d = new HeadsetDevice(whole());
+    expect(observe(cue, d)).toBeNull();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBe(words);
+    d.read(frame(EYES - LIFT.marginM));
+    cue.tracked(d.head()!.p[1], d.lift);
+    d.read(frame(low));
+    expect(observe(cue, d)).toBeNull();
+    cue.entered();
+    expect(observe(cue, d)).toBe(words);
+    cue.clear();
+    d.again();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBeNull();
+    const margin = new ReachCue(EYES, EYES - low);
+    margin.entered();
+    margin.entered();
+    expect(observe(margin, d)).toBeNull();
+  });
+
+  it('uses the existing world words and the live manual visit only, below rest and turn', () => {
+    expect(SESSION_SETTLE_WORDS).toBe(words);
+    expect(sessionSaysOf('settle', words, 'walk.start', [1, 2, 3], 0.05)).toEqual({
+      is: 'words', id: 'settle', unit: 'walk', text: words, at: [1, 2, 3], letterHeightM: 0.05, why: SESSION_SAYS.settle.why,
+    });
+    const page = read('src/capture/interface.ts');
+    expect(page).toContain("mode === 'live' && headset ? new ReachCue(config.walk.eyeHeightM, config.engine.headsetLiftMarginM) : null");
+    expect(page).toMatch(/if \(!active\) return sessionLeft\(\);\s*if \(!handed\.loaded && run\?\.inputCount === 0\) reachCue\?\.entered\(\);/);
+    expect(page).toMatch(/walkMadeAnew = \(\) => \{\s*reachCue\?\.clear\(\);/);
+    expect(page).toMatch(/sessionLeft = \(\) => \{\s*reachCue\?\.clear\(\);/);
+    expect(page).toContain('reachCue.tracked(headset.head()?.p[1], headset.lift)');
+    const choice = page.slice(page.indexOf('const saysWhat ='), page.indexOf('// After a tick: the turn'));
+    let last = -1;
+    for (const part of ['session === null', 'handed.loaded', 'reachCue?.shown', 'pause.held', 'turnLine.shown', 'run.inputCount === 0', '!endedNow()', "kind: 'settle'"]) {
+      const here = choice.indexOf(part);
+      expect(here, part).toBeGreaterThan(last);
+      last = here;
+    }
+    expect(page).toContain('const said = ended ?? says ?? (hinted && sessionHintAt ? { ...hinted, at: sessionHintAt } : hinted);');
+  });
+});
+
+import { ReachCue } from '../../src/capture/session-controls.ts';
+import { SESSION_SETTLE_WORDS } from '../../src/capture/ending.ts';
+import { headsetDoor } from '../../src/capture/interface.ts';
+
+import { SessionEnding, SESSION_HOLDING_WORDS } from '../../src/capture/ending.ts';
+
+describe('a restart needs both triggers without a break between ticks', () => {
+  const length = ticksOfSeconds(config.engine.headsetAgainHoldSeconds, HZ);
+  const threshold = plain().gripClosed01;
+  const down = { left: threshold, right: threshold };
+  const tickEnd = (device: HeadsetDevice, held: SessionEnding) => {
+    if (device.takeTriggerBreak()) held.after(true, false);
+    return held.after(true, device.bothTriggersDown());
+  };
+  const almost = (device: HeadsetDevice, held: SessionEnding) => {
+    expect(length).toBe(120);
+    for (let i = 1; i < length; i++) {
+      expect(tickEnd(device, held)).toEqual({ words: SESSION_HOLDING_WORDS, again: false });
+    }
+  };
+  const finish = (device: HeadsetDevice, held: SessionEnding) => {
+    almost(device, held);
+    expect(tickEnd(device, held)).toEqual({ words: null, again: true });
+  };
+
+  for (const side of ['left', 'right'] as const) {
+    it('counts the repress tick as tick one after a brief release on the ' + side, () => {
+      const device = new HeadsetDevice(plain());
+      const held = new SessionEnding(length);
+      device.pull(down);
+      almost(device, held);
+      device.pull({ ...down, [side]: threshold - 0.001 });
+      expect(device.bothTriggersDown()).toBe(false);
+      device.pull(down);
+      device.pull(down);
+      expect(device.bothTriggersDown()).toBe(true);
+      finish(device, held);
+    });
+  }
+
+  it('an absent source also breaks the pair; even several breaks are consumed just once', () => {
+    const device = new HeadsetDevice(plain());
+    const both = webFrame({ left: [0], right: [0] });
+    const one = { inputSources: Array.from(both.session.inputSources).slice(0, 1) };
+    device.pull(readTriggers({ session: one }));
+    expect(device.bothTriggersDown()).toBe(false);
+    device.pull(readTriggers(both));
+    expect(device.bothTriggersDown()).toBe(true);
+    expect(device.takeTriggerBreak()).toBe(true);
+    expect(device.takeTriggerBreak()).toBe(false);
+    device.pull({});
+    device.pull({ right: 1 });
+    device.pull(down);
+    expect(device.takeTriggerBreak()).toBe(true);
+    expect(device.takeTriggerBreak()).toBe(false);
+  });
+
+  it('starts a session without a pending break and counts an uninterrupted hold exactly', () => {
+    const device = new HeadsetDevice(plain());
+    device.pull({});
+    device.enter();
+    expect(device.takeTriggerBreak()).toBe(false);
+    const held = new SessionEnding(length);
+    for (let t = 1; t <= length; t++) {
+      device.pull(down);
+      expect(tickEnd(device, held).again).toBe(t === length);
+    }
+  });
+
+  it('a lost viewer breaks the hold without reading hands, sampling triggers or advancing time', async () => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    const session = { addEventListener() {}, async end() {} };
+    const manager: SessionManagerLike & { loop: ((ms: number, f: FrameLike) => void) | null } = {
+      enabled: true, loop: null, setReferenceSpaceType() {}, async setSession() {},
+      getReferenceSpace: () => 'floor', setAnimationLoop(each) { this.loop = each; },
+    };
+    const device = new HeadsetDevice(plain());
+    const held = new SessionEnding(length);
+    const times: number[] = [];
+    const pressed = webFrame({ left: [0], right: [0] });
+    const absent: FrameLike = {
+      getViewerPose: () => null,
+      getPose(): never { throw new Error('Hand read during tracking loss'); },
+      get session(): never { throw new Error('Input read during tracking loss'); },
+    };
+    try {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { xr: { requestSession: async () => session } } });
+      const entered = await enterSession(device, manager, seconds => times.push(seconds), () => {});
+      const send = manager.loop!;
+      send(0, pressed);
+      almost(device, held);
+      send(5, absent);
+      send(2005, absent);
+      expect(times).toEqual([0]);
+      expect(device.frames).toBe(1);
+      expect(device.bothTriggersDown()).toBe(true);
+      send(2010, pressed);
+      expect(times).toEqual([0, 0]);
+      expect(device.bothTriggersDown()).toBe(true);
+      finish(device, held);
+      await entered.leave();
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'navigator', before);
+      else delete (globalThis as { navigator?: unknown }).navigator;
+    }
+  });
+
+  it('only the ending tick consumes a break, just before counting the newest sample', () => {
+    const page = read('src/capture/interface.ts');
+    expect(page.match(/\.takeTriggerBreak\(\)/g)).toHaveLength(1);
+    expect(page).toMatch(/if \(stands === null\) \{\s*sessionEnding = clearSessionEnding\(held, line\);\s*return;\s*\}\s*if \(liftRestedNow\) line\.clear\(\);\s*if \(headset\.takeTriggerBreak\(\)\) held\.after\(true, false\);\s*const told = held\.after\(true, headset\.bothTriggersDown\(\)\);/);
+  });
+});
+
+describe('what the pickup line can read of a grip', () => {
+  for (const main of ['left', 'right'] as const) {
+    it('reads both current kinds with main on the ' + main + ', never inferring from buttons or sticks', () => {
+      const n = { ...plain(), gripClosed01: 0.8 };
+      const d = new HeadsetDevice(n);
+      d.enter(main);
+      expect(d.pickupKind('main')).toBeUndefined();
+      const other = main === 'left' ? 'right' : 'left';
+      const sample = frame(EYES, {}, main);
+      sample.hands[main] = { pose: MAIN_AT, kind: 'controller', closed01: n.gripClosed01, stick: null };
+      sample.hands[other] = { ...controller(OTHER_AT, { lower: true }, [1, 0], 1), kind: 'hand' };
+      const before = structuredClone(sample);
+      d.read(sample);
+      expect(d.pickupKind('main')).toBe('controller');
+      expect(d.pickupKind('other')).toBe('hand');
+      expect(sample).toEqual(before);
+      expect(d.frames).toBe(1);
+      d.read({ head: sample.head, hands: { [main]: sample.hands[other], [other]: sample.hands[main] } });
+      expect(d.pickupKind('main')).toBe('hand');
+      expect(d.pickupKind('other')).toBe('controller');
+      for (const value of [0.799, 0, NaN, Infinity]) {
+        d.read({ head: sample.head, hands: { [main]: controller(MAIN_AT, {}, [0, 0], value) } });
+        expect(d.pickupKind('main')).toBeUndefined();
+        expect(d.pickupKind('other')).toBeUndefined();
+      }
+      d.read(sample);
+      expect(d.pickupKind('main')).toBe('controller');
+      d.enter(other);
+      expect(d.pickupKind('main')).toBeUndefined();
+      expect(d.pickupKind('other')).toBeUndefined();
+    });
+  }
+
+  it('does not offer squeeze on an unlocated grip even while the tick keeps holding it', () => {
+    const d = new HeadsetDevice(plain()), floor = {};
+    d.enter('right');
+    const web = webFrame({ right: [1] });
+    expect(tick(d, readTracked(web, floor)!).grip.main).toBe(true);
+    expect(d.pickupKind('main')).toBe('controller');
+    const missing = readTracked({ ...web, getPose: () => null }, floor)!;
+    expect(tick(d, missing).grip.main).toBe(true);
+    expect(d.pickupKind('main')).toBeUndefined();
+    expect(tick(d, readTracked(web, floor)!).grip.main).toBe(true);
+    expect(d.pickupKind('main')).toBe('controller');
+    expect(tick(d, readTracked(webFrame({}), floor)!).grip.main).toBe(false);
+    expect(d.pickupKind('main')).toBeUndefined();
+  });
+
+  it('passes the device to the existing live hint only in session', () => {
+    const page = read('src/capture/interface.ts');
+    expect(page).toContain("if (hint || (headset && mode === 'live'))");
+    expect(page).toContain('watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, session !== null ? headset : null)');
+  });
+});

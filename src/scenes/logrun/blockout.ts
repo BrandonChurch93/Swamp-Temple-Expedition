@@ -3,7 +3,7 @@
 // builder of the near half. Everything here is read from world/layout.json, the config and the walk's table:
 // a thing's size and place are the layout's, a part's id is made from the unit and the layout's name for it.
 // A stand-in is grey and plain (kit/03-METHOD.md): nothing here says how a thing looks.
-import { HANDS as HANDS_UNIT, handShape, handsOf, handsWith, lanternShape, swingShape, type HandsSlot } from '../../hands/shapes.ts';
+import { HANDS as HANDS_UNIT, handShape, handsOf, handsWith, journalPalm, lanternShape, swingShape, type HandsSlot } from '../../hands/shapes.ts';
 import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
 import type { Ceiling, Floor, Ground, GroundKind, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
 import { bottomOf, gapOrDepth, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
@@ -653,9 +653,19 @@ export interface Reach {
   shape: Shape;
   /** `tool`: the hand that holds the row's tool comes into the shape. `grip`: a hand closes inside it. `feet`: the walker steps into it. */
   by: 'tool' | 'grip' | 'feet';
+  /** Flooded rings take the palm's pose on the closing tick. */
+  currentGrip?: true;
 }
 
 const HANDS: readonly HandName[] = ['main', 'other'];
+
+/** One winner even if both close together. The room reports read; the hands use this same choice to carry it. */
+export function journalHand(tick: TickContext, shape: Shape): HandName | undefined {
+  return HANDS.find((hand) => {
+    const palm = journalPalm(tick, hand);
+    return palm !== null && meets(palm, shape);
+  });
+}
 
 /**
  * The hands that hold a tool at this tick. The one place that reads what the hands grip. In a world without the
@@ -710,23 +720,51 @@ function toolShape(slot: HandsSlot, world: World, tool: string): Shape | null {
   return handShape(slot, world, hands[0]);
 }
 
+/** Choose by contact alone, before the table moves. An unavailable or refused ring gets no second choice. */
+function gripTarget(tick: TickContext, reaches: readonly Reach[], hand: HandName): Reach | undefined {
+  const pose = tick.walker.hands[hand];
+  const palm = HANDS_UNIT in tick.before.slots ? handShape(handsOf(tick.before), tick.world, hand, pose) : null;
+  let best: Reach | undefined;
+  let distance = Infinity;
+  for (const reach of reaches) {
+    if (reach.by !== 'grip' || !reach.currentGrip) continue;
+    if (palm ? !meets(palm, reach.shape) : !holds(reach.shape, pose.p)) continue;
+    const [x, y, z] = reach.shape.centre;
+    const d = Math.hypot(x - pose.p[0], y - pose.p[1], z - pose.p[2]);
+    // A rig round trip can put an exact midpoint a few ulps to one side.
+    if (!best || d < distance - 1e-12 || (Math.abs(d - distance) <= 1e-12 && reach.id < best.id)) {
+      best = reach;
+      distance = d;
+    }
+  }
+  return best;
+}
+
 /**
  * Reports each act of the table that the walker does on a reach shape at this tick, once. Where the hands' own
  * system stands in the world the reach is judged by the hands' shapes as the walker last saw them (the scenes
  * step before the hands): the swing of the blade or the light held up meets the shape, or a hand closes whose box
- * meets it. In a world without the hands (a unit's own tests) it is judged by the hand's point: the tool's hand
+ * meets it. Exception: a flooded ring uses that same box at the current grip pose, not its path to the ring.
+ * In a world without the hands (a unit's own tests) it is judged by the hand's point: the tool's hand
  * comes into the shape, or a hand closes inside it. The feet step into a shape of theirs either way.
  * `done` is told each act that held. `was` is what the last tick's call gave back: the shapes a tool met then, so
  * that an act whose row leaves the table where it stands is reported once, as the tool comes to its shape.
  */
-export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow) => void = () => undefined, was: readonly string[] = []): string[] {
+export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow, hand?: HandName) => void = () => undefined, was: readonly string[] = []): string[] {
   const met: string[] = [];
+  const choosing = (tick.gripped.main || tick.gripped.other) && reaches.some(r => r.by === 'grip' && r.currentGrip);
+  const main = choosing && tick.gripped.main ? gripTarget(tick, reaches, 'main') : undefined;
+  const other = choosing && tick.gripped.other ? gripTarget(tick, reaches, 'other') : undefined;
   const rowsById = kept(tick.world.table, 'rows by id', () => new Map(allActs(tick.world.table).map((r) => [r.id, r])));
   for (const reach of reaches) {
     const row = actsFrom(tick.world.table, tick.table().at).find((r) => actsOn(r, reach.verb, reach.thing));
     if (!row) continue;
     let where: Vec3 | null = null;
-    if (reach.by === 'feet') {
+    let matched: HandName | undefined;
+    if (reach.by === 'grip' && reach.currentGrip) {
+      matched = reach === main ? 'main' : reach === other ? 'other' : undefined;
+      if (matched) where = tick.walker.hands[matched].p;
+    } else if (reach.by === 'feet') {
       const [now, was] = [tick.walker.feet, tick.before.walker.feet];
       if (inside(reach.shape, now[0], now[2]) && !inside(reach.shape, was[0], was[2])) where = now;
     } else if (HANDS_UNIT in tick.before.slots) {
@@ -738,9 +776,13 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
           met.push(reach.id);
           if (!was.includes(reach.id)) where = [shape.centre[0], shape.centre[1], shape.centre[2]];
         }
+      } else if (reach.verb === 'read' && reach.thing === 'journal') {
+        const hand = journalHand(tick, reach.shape);
+        if (hand) where = tick.walker.hands[hand].p;
       } else {
         for (const hand of HANDS) {
-          if (tick.gripped[hand] && meets(handShape(slot, tick.world, hand), reach.shape)) { where = tick.walker.hands[hand].p; break; }
+          if (!tick.gripped[hand]) continue;
+          if (meets(handShape(slot, tick.world, hand), reach.shape)) { matched = hand; where = tick.walker.hands[hand].p; break; }
         }
       }
     } else {
@@ -749,13 +791,13 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
       for (const hand of hands) {
         const now = tick.walker.hands[hand].p;
         const entered = reach.by === 'tool' ? !holds(reach.shape, tick.before.walker.hands[hand].p) : tick.gripped[hand];
-        if (holds(reach.shape, now) && entered) { where = now; break; }
+        if (holds(reach.shape, now) && entered) { if (reach.by === 'grip') matched = hand; where = now; break; }
       }
     }
     if (!where) continue;
     const result = tick.act({ verb: reach.verb, thing: reach.thing }, { p: where });
     const taken = result.ok && result.act !== undefined ? rowsById.get(result.act) : undefined;
-    if (taken) done(reach, taken);
+    if (taken) done(reach, taken, matched);
   }
   return met;
 }

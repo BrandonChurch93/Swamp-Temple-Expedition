@@ -44,6 +44,8 @@ export interface StateRow {
   room?: string;
   /** The state whose place in the world this one shares: the same spot, later in the walk. A thing set down in one is within reach in the other. */
   place?: string;
+  /** Where things put down belong when distinct movement places share one floor. */
+  dropPlace?: string;
   /**
    * The stop of the layout's path of its unit at which a state made by a preset of the unit stands, counted from 0,
    * where that is not the path's first point: the stop at which the row's words hold (the lead's call of Dec 3,

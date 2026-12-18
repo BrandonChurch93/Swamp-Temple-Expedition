@@ -187,6 +187,11 @@ export interface Words {
  */
 export interface BuiltModel {
   is: 'model';
+  /** A right leaf on the one whole held journal. Centre and yaw are in the authored file, not the palm. */
+  folio?: {
+    centre: Vec3; yawDeg: number; turn01: number; bowRad: number; inkColour: Vec3;
+    leafGapM: number; inkLiftM: number; doorScale: number;
+  };
   part: string;
   unit: string;
   /**
@@ -638,6 +643,15 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
     }
     if (thing.is === 'model' && thing.node !== undefined && !named(thing.node)) say('its node has an empty name');
     if (thing.is === 'model' && thing.node !== undefined && thing.bones !== undefined) say('it names a node and bones: a thing names one of the two');
+    if (thing.is === 'model' && thing.folio !== undefined) {
+      const f = thing.folio;
+      if (thing.part !== 'sideroom.journal-on-the-raised-slab' || thing.unit !== 'sideroom' ||
+        thing.node !== undefined || thing.bones !== undefined || thing.piece !== undefined ||
+        !f || !three(f.centre) || !Number.isFinite(f.yawDeg) || !Number.isFinite(f.turn01) || f.turn01 < 0 || f.turn01 > 1 ||
+        !positive(f.bowRad) || f.bowRad >= 1 || !three(f.inkColour) || f.inkColour.some((v) => v < 0 || v > 1) ||
+        !positive(f.inkLiftM) || !positive(f.leafGapM) || f.inkLiftM >= f.leafGapM ||
+        !positive(f.doorScale) || f.doorScale * 1327 >= 54) say('its folio is not a valid turn of the whole journal');
+    }
     const key = `${thing.part}\u0000${thing.piece ?? ''}`;
     if (seen.has(key)) say(`the part and piece "${thing.part}"${thing.piece ? ` / "${thing.piece}"` : ''} stand twice in the list`);
     seen.add(key);

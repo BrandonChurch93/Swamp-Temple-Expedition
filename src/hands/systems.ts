@@ -8,14 +8,17 @@
 // their slot, and report its pick-up and its landing by the table's two rows of the thing `stone`.
 import type { Moving, System, TickContext, Vec3, World } from '../walk/contract.ts';
 import { floorAt } from '../walk/state.ts';
-import { yawOf } from '../walk/geometry.ts';
+import { quatOfYaw, turnedBy, yawOf } from '../walk/geometry.ts';
+import { turnOf } from '../capture/hand-rest.ts';
 import { actsFrom } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
+import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, gapToThing, lyingPose } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { handsHolding, settle, type HandsSlot } from './slot.ts';
 import { carried, flown, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
+import { resting, spannerStep } from './spanner.ts';
 
 /** The act of the table that takes a thing from the state the walker is in; null where that state has no taking of it, and then the hands report none. */
 function takeOf(world: World, id: string, at: string): { verb: string; thing?: string } | null {
@@ -37,7 +40,7 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<st
     const gap = gapToThing(world, tool, pose, at);
     if (gap > n.reachM) continue;
     // A thing for both hands wants both closed on it, and both empty.
-    if (tool.hands > 1 && !HAND_NAMES.every((h) => tick.walker.grip[h] && slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM)) continue;
+    if (tool.hands > 1 && (slot.journal || !HAND_NAMES.every((h) => tick.walker.grip[h] && slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM))) continue;
     near.push({ tool, gap });
   }
   near.sort((a, b) => a.gap - b.gap);
@@ -133,9 +136,44 @@ function makeRoom(slot: HandsSlot, tick: TickContext): void {
   }
 }
 
+/** The table has already heard the room's read. Only its matching read states allow holding or closing.
+ * Leaving drops this field silently, as does putBack's fresh slot. At rest the room owns the book. */
+function journalAt(before: HandsSlot, slot: HandsSlot, tick: TickContext): HandsSlot['journal'] {
+  const old = before.journal;
+  if (!old && !tick.gripped.main && !tick.gripped.other) return;
+  const states = tick.world.table.free.find((r) => r.thing === 'journal' && r.verb === 'close')?.holds;
+  if (!states || (states !== 'every state' && !states.includes(tick.table().at))) return;
+  if (old) {
+    const h = old.hand;
+    if (tick.letGo[h]) tick.act({ verb: 'close', thing: 'journal' }, { p: tick.walker.hands[h].p });
+    else if (tick.walker.grip[h] && slot.hands[h].holds === null) return old;
+    return;
+  }
+  // Ask the installed room: importing it at runtime would cycle back to the scene blockout.
+  const room: (System & { journalGrip?: typeof journalGrip }) | undefined = tick.world.systems.find((s) => s.name === 'sideroom');
+  const hand = room?.journalGrip?.(tick);
+  if (!hand || slot.hands[hand].holds !== null) return;
+  const page = tick.world.sources.layout.areas.find((a) => a.unit === 'sideroom')?.solids.find((s) => s.name === 'Journal on the raised slab');
+  if (!page?.size) return;
+  // At pickup only, align the spread to the reader. The file has its own yaw baked in.
+  const [x, y, z] = page.centre;
+  const { journal: book, handSizeM } = buildOf(tick.world);
+  const { p, q } = tick.walker.hands[hand];
+  const tilt = turnOf(yawOf(tick.walker.head.q), book.tiltDeg);
+  const across = (book.widthM - handSizeM[0]) / 2 - book.marginM;
+  const offset = turnedBy([hand === 'other' ? across : -across, book.belowM + book.supportM, -book.depthM / 2 - book.overhangM], tilt);
+  // A low grip raises the drawn palm and book together just enough to clear the slab.
+  const foot = turnedBy([0, -book.belowM, book.depthM / 2], tilt);
+  const lift = Math.max(0, y - page.size[1] / 2 - (p[1] + offset[1] + foot[1]));
+  return { hand, startTick: tick.tick, centre: [x, y, z], offset: [offset[0], offset[1] + lift, offset[2]], back: [-q[0], -q[1], -q[2], q[3]],
+    tilt, unlay: quatOfYaw(-book.yawDeg), support: [0, lift, 0] };
+}
+
 const hands: System<HandsSlot> = {
   name: HANDS,
-  make: (at) => settle(at.world, null, at.walker, at.table, true),
+  make(at) {
+    return settle(at.world, null, at.walker, at.table, true);
+  },
   step(before, tick) {
     // Before the time is told: room in the hand a thing comes back to at this tick, where both are full.
     makeRoom(before, tick);
@@ -144,10 +182,13 @@ const hands: System<HandsSlot> = {
     tick.act({ verb: 'wait', seconds: tick.world.tickSeconds });
     // What the table did since the tick before (a scene's act on a thing, a thing that came back) comes first.
     let slot = settle(tick.world, before, tick.walker, tick.table(), false, false, tick.before.walker);
+    const journal = journalAt(before, slot, tick);
+    if (journal) slot.journal = journal;
     // The stones in the air fly first, each by this one tick; one that is let go below flies from the next tick.
     let stones = before.stones === undefined ? undefined : flown(before.stones, tick);
     const asked = new Set<string>();
     for (const hand of HAND_NAMES) {
+      if (journal?.hand === hand) continue;
       const held = slot.hands[hand].holds;
       if (tick.gripped[hand]) {
         // A hand that closes on what it already holds has gripped it: from now it lets go as any hand does.
@@ -163,7 +204,10 @@ const hands: System<HandsSlot> = {
       if (tick.letGo[hand] && stones !== undefined) stones = letGo(stones, hand, tick);
     }
     const settled = settle(tick.world, slot, tick.walker, tick.table(), false, true);
-    return withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
+    const next = withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
+    if (journal) next.journal = journal;
+    if (before.spanner) next.spanner = spannerStep(before.spanner, next, tick, (h) => thingWithinReach(next, h, tick));
+    return next;
   },
   moving(slot, _tick, world): Moving {
     const shapes: Moving['shapes'] = [];
@@ -176,6 +220,7 @@ const hands: System<HandsSlot> = {
   // A set-back leaves every stone as it is: one in a hand stays in it, and the count of that hand's speed starts anew.
   putBack: (slot, back) => {
     const settled = settle(back.world, slot, back.walker, back.walker.table, true);
+    if (slot.spanner) settled.spanner = resting(slot.spanner.rest);
     return withStones(settled, slot.stones === undefined ? undefined : carried(slot.stones, back.world, back.walker, fullHands(settled), true));
   },
 };

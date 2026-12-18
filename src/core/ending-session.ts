@@ -186,12 +186,13 @@ export function endingWordsOf(text: string | null, at: string | null, place: Vec
 /**
  * The lines of a session's buttons (the lead's rulings SS-10 and SS-12 of Dec 14, 2026): the line of a rest, which
  * stands while the walk is held, and the line that names the way of turning, which stands for a time after it was
- * changed. Each is one more line of words in the world, laid before the head as the end's line is. The ids are
+ * changed. The returning wearer's lift cue follows both. Each is laid before the head as the end's line is. The ids are
  * theirs among the words the drawer draws: no message of the config has them.
  */
 export const SESSION_SAYS = {
   rest: { id: 'rest', why: 'the walk is held still, said in a session' },
   turn: { id: 'turn', why: 'the way of turning was changed, said in a session' },
+  settle: { id: 'settle', why: 'the returning wearer is waiting for the view to settle' },
 } as const;
 export type SessionSaysKind = keyof typeof SESSION_SAYS;
 

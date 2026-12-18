@@ -2,7 +2,10 @@
 // roots across the hall and the webs at the far end stand in the way until their act of the table is taken, and are
 // gone from then on: what was cut stays cut, through a set-back and in the escape. The murals are lit and stand.
 // The spider and the acts on it are the creatures' folder's (the lead's ruling of Dec 3, 2026, 2:43 AM MT).
-import type { Place, System } from '../../walk/contract.ts';
+import type { Place, System, World } from '../../walk/contract.ts';
+import { allStates } from '../../walk/table.ts';
+import { flightAt, type Vault } from '../../walk/vault.ts';
+import { solidOf, areaOf as layoutArea } from '../area.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import type { WalkTable } from '../../walk/types.ts';
@@ -53,7 +56,21 @@ export const placesOf = (sources: WalkSources, table: WalkTable): Place[] => wit
  * nothing away, so nothing but this mark tells the hall of it; with it the hall's drawing hands the order of the
  * rings as a line of words (./draw.ts). Absent until the lantern meets the murals; kept from then on.
  */
-export type RootsSlot = GoneSlot & { lit?: true };
+export type RootsSlot = GoneSlot & { lit?: true; vault?: Vault };
+
+/** Numeric centres only. The table names the actual room even on a return or in the escape.
+ * Supply the walker's world eye level at this tick, not a height relative to the sinking room. */
+export function batsAt(slot: RootsSlot, tick: number, world: World, eyesYM: number) {
+  if (!slot.vault) return [];
+  const row = allStates(world.table).find(r => r.id === slot.at);
+  const hall = layoutArea(world.sources, UNIT);
+  return flightAt(slot.vault, tick, world.tickSeconds, row?.room ?? row?.unit,
+    slot.sink?.downM ?? 0, eyesYM + world.sources.config.walk.bodyWidthM / 2, {
+      near: solidOf(hall, 'Near hole in the roof').centre,
+      far: solidOf(hall, 'Hole in the roof above the webs').centre,
+      logs: solidOf(layoutArea(world.sources, 'logrun'), 'Hole in the roof').centre,
+    });
+}
 
 const cuts = goneMechanism(UNIT);
 /** The hall's mechanism: the cuts as every such folder has them, and the mark at the row that lights the murals. */
@@ -76,7 +93,17 @@ export const system: System<RootsSlot> = {
   make: (at) => sunkAtMake(slotAt(mechanism, at.world, at.seed, at.table.at), at),
   step(before, tick) {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
-    const met = report(tick, takeReaches(slot, tick.world, UNIT), (_reach, row) => { slot = { ...mechanism.on(slot, row, tick.world), at: row.to }; }, before.met);
+    // The ruled line (02, Creatures) precedes the far face of the thick roots. Going may
+    // already have changed the table this tick. Only report sees an actual successful cut:
+    // mechanism.on is also called for every row replayed to make a later preset.
+    const crossed = tick.before.walker.table.at === 'roots.curtains'
+      && tick.before.walker.feet[2] > -17 && tick.walker.feet[2] <= -17;
+    let cut = false;
+    const met = report(tick, takeReaches(slot, tick.world, UNIT), (_reach, row) => {
+      if (row.id === 'roots.curtains:cut:roots') cut = true;
+      slot = { ...mechanism.on(slot, row, tick.world), at: row.to };
+    }, before.met);
+    if (!slot.vault && (crossed || cut)) slot = { ...slot, vault: { born: tick.tick, seed: tick.seed } };
     // With the mark of the escape's shudder while the hall's named things rattle (../escape/shudder.ts).
     // And with the marks of the bursts of grit that fall in the hall (../escape/grit.ts).
     return gritNext(rattleNext(sunkAtTick(withMet(follow(mechanism, slot, tick.world, tick.table().at), met), before, tick), before, UNIT, tick), UNIT, tick);

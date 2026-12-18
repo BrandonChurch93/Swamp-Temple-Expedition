@@ -110,6 +110,12 @@ export interface Tracked {
   hands: Partial<Record<Side, TrackedHand>>;
 }
 
+// A squeeze can still be sampled when the grip pose cannot. Keep that evidence off the
+// public frame: an unlocated controller is not a tracked hand. Ambiguous sides count as none.
+interface Squeeze { source: InputSourceLike; gripSpace: unknown; floor: unknown; value: number }
+type Squeezes = Partial<Record<Side, Squeeze | null>>;
+const squeezesOf = new WeakMap<Tracked, Squeezes>();
+
 /** The side of each hand of the walk, for a main hand on that side: the whole map of the device follows it. */
 export const sidesFor = (main: Side): Record<HandName, Side> => ({ main, other: main === 'right' ? 'left' : 'right' });
 
@@ -125,8 +131,13 @@ export interface Presses {
 export class HeadsetDevice {
   private n: HeadsetNumbers;
   private tracked: Tracked | null = null;
+  private framesAtEntry = 0;
+  private squeezes?: Squeezes;
+  private held: Partial<Record<Side, { squeeze: Squeeze; pose: Pose }>> = {};
   /** How far each controller's trigger was pulled at the newest frame, by its side (readTriggers); none before the first. */
   private triggers: Partial<Record<Side, number>> = {};
+  /** A release or tracking gap must survive a new pull before the next ending tick. */
+  private triggerBreak = false;
   /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
   private snapArmed = true;
   /** Which side each hand of the walk is on: read once, when a session is entered (`enter`); the constant's before that. */
@@ -146,8 +157,8 @@ export class HeadsetDevice {
   private liftForHeadM = Number.NEGATIVE_INFINITY;
   private liftHigherTicks = 0;
   private liftHigherLowestM = Number.POSITIVE_INFINITY;
-  /** The upper face button of each hand at the frame before, by the walk's names; null until a frame of this session was read. */
-  private upperWas: Record<HandName, boolean> | null = null;
+  /** The upper face button of each hand on the previous frame; unknown without a controller on that side. */
+  private upperWas: Partial<Record<Side, boolean>> = {};
   private pressed: Presses = { rest: 0, turn: 0 };
   /** True once a frame of a session was read: from then on the device makes the ticks. */
   touched = false;
@@ -177,10 +188,14 @@ export class HeadsetDevice {
    * and a button that is down at the session's first frame presses nothing until it was let go.
    */
   enter(mainSide: Side = MAIN_HAND_SIDE): void {
+    this.framesAtEntry = this.frames;
+    this.triggerBreak = false;
+    this.held = {};
+    this.squeezes = undefined;
     this.sideOf = sidesFor(mainSide);
     this.loweredM = 0;
     this.liftNone();
-    this.upperWas = null;
+    this.upperWas = {};
     this.pressed = { rest: 0, turn: 0 };
     this.snapArmed = true;
   }
@@ -204,6 +219,8 @@ export class HeadsetDevice {
    * lowers it to now that no lift stands. The side of the main hand, the turn and the buttons stay as they are.
    */
   again(): void {
+    this.held = {};
+    this.squeezes = undefined;
     this.liftNone();
     const lower = this.n.lower;
     const t = this.tracked;
@@ -241,20 +258,50 @@ export class HeadsetDevice {
     return out;
   }
 
+  /** For the pickup line only: a grip kept through loss of its pose is not a located hand. */
+  pickupKind(name: HandName): TrackedHand['kind'] | undefined {
+    if (this.frames === this.framesAtEntry) return undefined;
+    const hand = this.tracked?.hands[this.sideOf[name]];
+    if (!hand?.pose || !Number.isFinite(hand.closed01) || !(hand.closed01 >= this.n.gripClosed01)) return undefined;
+    return hand.kind === 'controller' || hand.kind === 'hand' ? hand.kind : undefined;
+  }
+
   read(tracked: Tracked): void {
     this.tracked = tracked;
+    this.squeezes = squeezesOf.get(tracked);
+    // A release or a change of source between ticks ends the grip even if it comes back closed.
+    for (const side of ['left', 'right'] as const) {
+      const was = this.held[side]?.squeeze;
+      const now = this.squeezes?.[side];
+      if (was && (!now || now.source !== was.source || now.gripSpace !== was.gripSpace ||
+        now.floor !== was.floor || !(now.value >= this.n.gripClosed01))) delete this.held[side];
+    }
     this.touched = true;
     this.frames += 1;
     // The buttons that are pressed once are read at every frame, not at a tick: a walk that rests makes no tick.
-    const upper: Record<HandName, boolean> = { main: tracked.hands[this.sideOf.main]?.face?.upper === true, other: tracked.hands[this.sideOf.other]?.face?.upper === true };
-    if (this.upperWas !== null) {
-      if (upper.main && !this.upperWas.main) {
-        this.setTurn(TURNS[(TURNS.indexOf(this.n.turn as (typeof TURNS)[number]) + 1) % TURNS.length]);
-        this.pressed.turn += 1;
-      }
-      if (upper.other && !this.upperWas.other) this.pressed.rest += 1;
+    if (this.upperPressed(tracked, this.sideOf.main)) {
+      this.setTurn(TURNS[(TURNS.indexOf(this.n.turn as (typeof TURNS)[number]) + 1) % TURNS.length]);
+      this.pressed.turn += 1;
     }
-    this.upperWas = upper;
+    if (this.upperPressed(tracked, this.sideOf.other)) this.pressed.rest += 1;
+  }
+
+  private upperPressed(tracked: Tracked, side: Side): boolean {
+    const hand = tracked.hands[side];
+    const down = hand?.kind === 'controller' ? hand.face?.upper === true : undefined;
+    const pressed = down === true && this.upperWas[side] === false;
+    this.upperWas[side] = down;
+    return pressed;
+  }
+
+  // Only a tick with a located controller can establish or move the grip. Keep its floor
+  // pose, not a pose already adjusted by the lift or lowering of an earlier tick.
+  private gripPose(side: Side, hand: TrackedHand | undefined): Pose | undefined {
+    const squeeze = this.squeezes?.[side];
+    if (hand?.kind === 'controller' && squeeze && squeeze.value >= this.n.gripClosed01 && hand.closed01 >= this.n.gripClosed01) {
+      this.held[side] = { squeeze, pose: hand.pose };
+    }
+    return hand?.pose ?? this.held[side]?.pose;
   }
 
   /** A pose as the device lays it: lower by what the button has lowered the head, and as it is where that is nothing. */
@@ -297,6 +344,17 @@ export class HeadsetDevice {
    */
   pull(triggers: Partial<Record<Side, number>>): void {
     this.triggers = { ...triggers };
+    if (!this.pairDown()) this.breakTriggerHold();
+  }
+
+  breakTriggerHold(): void {
+    this.triggerBreak = true;
+  }
+
+  takeTriggerBreak(): boolean {
+    const broken = this.triggerBreak;
+    this.triggerBreak = false;
+    return broken;
   }
 
   /**
@@ -304,6 +362,10 @@ export class HeadsetDevice {
    * as closed (engine.headsetGripClosed01), or further. One alone is not both; a bare hand has no trigger.
    */
   bothTriggersDown(): boolean {
+    return this.pairDown();
+  }
+
+  private pairDown(): boolean {
     return (['left', 'right'] as const).every((side) => (this.triggers[side] ?? 0) >= this.n.gripClosed01);
   }
 
@@ -321,6 +383,8 @@ export class HeadsetDevice {
     if (!t) return still;
     const hand = (name: HandName): TrackedHand | undefined => t.hands[this.sideOf[name]];
     const [main, other] = [hand('main'), hand('other')];
+    const mainPose = this.gripPose(this.sideOf.main, main);
+    const otherPose = this.gripPose(this.sideOf.other, other);
     // The lift: over the first ticks the walk runs the greatest height of the head is read; at the last of them
     // the lift's size is made, and from the next tick on it comes, a tick's share a tick, and then stands.
     const lift = this.n.lift;
@@ -370,7 +434,7 @@ export class HeadsetDevice {
     let turnDeg = 0;
     const x = main?.stick ? main.stick[0] : 0;
     if (this.n.turn === TURNS[0]) {
-      if (Math.abs(x) < this.n.stickDeadZone01) this.snapArmed = true;
+      if (main?.kind === 'controller' && main.stick && Math.abs(x) < this.n.stickDeadZone01) this.snapArmed = true;
       else if (this.snapArmed && Math.abs(x) >= this.n.snapStick01) {
         turnDeg = 0 - Math.sign(x) * this.n.snapDegrees;
         this.snapArmed = false;
@@ -380,8 +444,11 @@ export class HeadsetDevice {
     }
     return {
       head: this.laid(t.head),
-      hands: { main: main ? this.laid(main.pose) : still.hands.main, other: other ? this.laid(other.pose) : still.hands.other },
-      grip: { main: (main?.closed01 ?? 0) >= this.n.gripClosed01, other: (other?.closed01 ?? 0) >= this.n.gripClosed01 },
+      hands: { main: mainPose ? this.laid(mainPose) : still.hands.main, other: otherPose ? this.laid(otherPose) : still.hands.other },
+      grip: {
+        main: (main?.closed01 ?? 0) >= this.n.gripClosed01 || (!main && mainPose !== undefined),
+        other: (other?.closed01 ?? 0) >= this.n.gripClosed01 || (!other && otherPose !== undefined),
+      },
       move,
       turnDeg,
     };
@@ -429,21 +496,28 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
   const viewer = frame.getViewerPose(space);
   if (!viewer) return null;
   const hands: Partial<Record<Side, TrackedHand>> = {};
+  const squeezes: Squeezes = {};
   for (const source of frame.session.inputSources) {
-    if (source.handedness !== 'left' && source.handedness !== 'right') continue;
-    const at = source.gripSpace ? frame.getPose(source.gripSpace, space) : null;
-    if (!at) continue;
+    const { handedness, gripSpace } = source;
+    if (handedness !== 'left' && handedness !== 'right') continue;
+    const at = gripSpace ? frame.getPose(gripSpace, space) : null;
     const bare = Boolean(source.hand);
     const pad = source[PAD_OF_SOURCE] ?? null;
-    hands[source.handedness] = {
+    const value = pad?.buttons[bare ? 0 : 1]?.value;
+    squeezes[handedness] = !(handedness in squeezes) && !bare && gripSpace && value !== undefined && Number.isFinite(value)
+      ? { source, gripSpace, floor: space, value } : null;
+    if (!at) continue;
+    hands[handedness] = {
       pose: poseOf(at.transform),
       kind: bare ? 'hand' : 'controller',
-      closed01: pad ? (pad.buttons[bare ? 0 : 1]?.value ?? 0) : 0,
+      closed01: value ?? 0,
       stick: pad && !bare && pad.axes.length >= 4 ? [pad.axes[2], pad.axes[3]] : null,
       ...faceOf(pad && !bare ? pad.buttons : null),
     };
   }
-  return { head: poseOf(viewer.transform), hands };
+  const tracked = { head: poseOf(viewer.transform), hands };
+  squeezesOf.set(tracked, squeezes);
+  return tracked;
 }
 
 /**
@@ -507,9 +581,9 @@ export async function sessionOffered(allowed: boolean | null = null): Promise<bo
 }
 
 /**
- * Enters an immersive session with the page's own renderer, through three's session manager, and reads every
- * frame of it into the device. `each` is called inside every frame of the session, after the device was read,
- * with the frame's own time and the time since the frame before it: there the page steps and draws.
+ * Enters an immersive session with the page's own renderer, through three's session manager. Only frames with
+ * a viewer pose read the device and call `each`, even if a hand is missing. The elapsed seconds passed to
+ * `each` are zero on the first such frame and on the first frame back after losing the viewer pose.
  * `mainSide` is the side of the walker's main hand, read once, here: the constant of ./hand-side.ts where no
  * control has given another. Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
  */
@@ -517,27 +591,81 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
   const xr = xrOfBrowser();
   if (!xr) throw new Error('This browser has no WebXR (navigator.xr): no session can be entered.');
   const session = await xr.requestSession(SESSION_MODE, { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
-  // The side of the main hand is read here, once, for the whole session.
-  device.enter(mainSide);
-  manager.setReferenceSpaceType(FLOOR_SPACE);
-  await manager.setSession(session);
-  let on = true;
-  let last: number | null = null;
-  session.addEventListener('end', () => {
-    on = false;
-    manager.setAnimationLoop(null);
-    // No session, no trigger held: a hold does not reach over into the next session.
-    device.pull({});
-    ended();
-  });
-  manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
-    if (!on) return;
-    const tracked = readTracked(frame, manager.getReferenceSpace());
-    if (tracked) device.read(tracked);
-    device.pull(readTriggers(frame));
-    const elapsed = last === null ? 0 : (timeMs - last) / 1000;
-    last = timeMs;
-    each(elapsed);
-  });
-  return { leave: () => (on ? session.end() : Promise.resolve()) };
+  let stopped = false;
+  let started = false;
+  let installingLoop = false;
+  let interrupt!: () => void;
+  const interrupted = new Promise<void>(resolve => { interrupt = resolve; });
+  const check = () => {
+    if (stopped) throw new Error('The session ended before entry.');
+  };
+  // Either the event or a successful end() can arrive first. Disarm old frames before calling out.
+  const finish = () => {
+    if (stopped) return;
+    stopped = true;
+    // Until entry succeeds, the caller has no session to leave. Wake a pending bind instead.
+    if (!started) return interrupt();
+    try {
+      manager.setAnimationLoop(null);
+    } finally {
+      try { device.pull({}); } finally { ended(); }
+    }
+  };
+  try {
+    session.addEventListener('end', finish);
+    check();
+    // The side of the main hand is read here, once, for the whole session.
+    device.enter(mainSide);
+    manager.setReferenceSpaceType(FLOOR_SPACE);
+    check();
+    await Promise.race([manager.setSession(session), interrupted]);
+    check();
+    let last: number | null = null;
+    installingLoop = true;
+    manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
+      if (!started || stopped) return;
+      const tracked = readTracked(frame, manager.getReferenceSpace());
+      if (tracked === null) {
+        device.breakTriggerHold();
+        last = null;
+        return;
+      }
+      device.read(tracked);
+      device.pull(readTriggers(frame));
+      const elapsed = last === null ? 0 : (timeMs - last) / 1000;
+      last = timeMs;
+      each(elapsed);
+    });
+    check();
+    started = true;
+    let leaving: Promise<void> | null = null;
+    const end = async () => {
+      await session.end();
+      finish();
+    };
+    return {
+      leave() {
+        if (stopped) return Promise.resolve();
+        if (leaving) return leaving;
+        // Share the attempt even if end() calls back synchronously. A refusal alone leaves the loop live.
+        let ask!: () => void;
+        leaving = new Promise<void>(resolve => { ask = () => resolve(end()); })
+          .finally(() => { leaving = null; });
+        ask();
+        return leaving;
+      },
+    };
+  } catch (error) {
+    // Disarm this listener before cleanup: even a delayed end must not clear a later session.
+    const needsEnd = !stopped;
+    stopped = true;
+    if (installingLoop) {
+      try { manager.setAnimationLoop(null); } catch { /* Keep the entry error. */ }
+    }
+    try { device.pull({}); } catch { /* Still release the session. */ }
+    if (needsEnd) {
+      try { void session.end().catch(() => {}); } catch { /* Keep the entry error. */ }
+    }
+    throw error;
+  }
 }

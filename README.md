@@ -63,14 +63,20 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | Left and Right arrows, held | Turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot. |
 | I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
-| C, held | Lowers the head, so that it can go under the water. |
-| Left mouse button | Closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go. |
-| Right mouse button | The same for the other hand. |
+| C, held | Crouch to go underwater. Look down a bit for dropped tools. |
+| Left mouse button | Or F: close the main hand to grab or use an object. Press again to let go. |
+| Right mouse button | Or G: close or open the other hand. |
 | E, held, and the mouse | Aims the main hand: the mouse moves the hand and not the view. |
 | Q, held, and the mouse | Aims the other hand. |
-| Mouse wheel | Reaches the hand that was aimed last farther out or draws it nearer. |
-| R | Brings both hands back to where they rest. |
+| Mouse wheel | Adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer. |
+| R | Resets hands. Stand, look fully down. G: stow/take lantern. |
 | H | Shows or hides the list. |
+
+The mouse wheel adjusts the reach of the last hand you aimed. For keyboard control, tap E or Q and release it. Tap M or N once per step. Holding either key does not repeat the movement.
+
+To free a hand, release C, E and Q so you stand up and stop aiming. Tap R to reset both hand positions, then hold K until you are looking all the way down. R does not open your hands or swap what they hold.
+
+With the lantern in your other hand (left), press G or right-click to open that hand at the belt hook. Press G or right-click again there to take the lantern back. For the machete in your main hand (right), use F or left-click at the sheath instead. Letting go away from the belt can set the tool down.
 
 ## The review menu
 

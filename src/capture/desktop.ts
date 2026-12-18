@@ -10,6 +10,7 @@
 import type { HandName, Pose, TickInputs, Vec3 } from '../walk/contract.ts';
 import { handHeld, handResting, turnOf, type HandRestKeys, type HandRestingKeys } from './hand-rest.ts';
 import { mouseHold, type MouseHold } from './mouse-held.ts';
+import { COVERED, STAGE_ID } from './loading.ts';
 
 /** The numbers of the desktop, from `walk` and `engine` in config/showcase.json. */
 export interface DesktopNumbers {
@@ -48,13 +49,13 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'Left and Right arrows, held', does: 'turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot' },
   { with: 'I and K, held', does: 'tilt the head up and down, as the mouse does, between the same stops' },
   { with: 'Shift, held', does: 'run' },
-  { with: 'C, held', does: 'lowers the head, so that it can go under the water' },
-  { with: 'Left mouse button', does: 'closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go' },
-  { with: 'Right mouse button', does: 'the same for the other hand' },
+  { with: 'C, held', does: 'crouch to go underwater. Look down a bit for dropped tools' },
+  { with: 'Left mouse button', does: 'or F: close the main hand to grab or use an object. Press again to let go' },
+  { with: 'Right mouse button', does: 'or G: close or open the other hand' },
   { with: 'E, held, and the mouse', does: 'aims the main hand: the mouse moves the hand and not the view (a swing of the machete)' },
   { with: 'Q, held, and the mouse', does: 'aims the other hand (the lantern held up)' },
-  { with: 'Mouse wheel', does: 'reaches the hand that was aimed last farther out or draws it nearer' },
-  { with: 'R', does: 'brings both hands back to where they rest' },
+  { with: 'Mouse wheel', does: 'adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer' },
+  { with: 'R', does: 'resets hands. Stand, look fully down. G: stow/take lantern' },
   { with: 'H', does: 'shows or hides this list' },
 ];
 
@@ -75,9 +76,24 @@ export const keyTurnPerTick = (degreesPerSecond: number, tickHz: number): number
 const RUN_KEYS = ['ShiftLeft', 'ShiftRight'];
 const LOWER_KEY = 'KeyC';
 const AIM_KEYS: Record<string, HandName> = { KeyE: 'main', KeyQ: 'other' };
+const isHandKey = (code: string) => code === 'KeyF' || code === 'KeyG' || code === 'KeyN' || code === 'KeyM';
 const REST_KEY = 'KeyR';
 /** The key that shows or hides the list of keys on the page. It never reaches the state. */
 export const LIST_KEY = 'KeyH';
+
+const PAGE_CONTROLS = 'input, textarea, select, [role="textbox"], button, a[href], [role="button"], [role="link"], [contenteditable]:not([contenteditable="false"])';
+
+/** Whether the walk may take this event, before any listener acts on it or cancels its default. */
+export function desktopKeyAllowed(e: KeyboardEvent, doc: Document): boolean {
+  if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.key === 'Process' || doc.hasFocus?.() === false) return false;
+  if (e.ctrlKey || e.metaKey || (e.altKey && e.code !== LIST_KEY)) return false;
+  if (e.repeat && (e.code === 'KeyP' || e.code === 'Enter')) return false;
+  const target = e.target as HTMLElement | null;
+  if (target?.isContentEditable || target?.parentElement?.isContentEditable ||
+      target?.matches?.(PAGE_CONTROLS) || target?.closest?.(PAGE_CONTROLS)) return false;
+  return !doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);
+}
+
 /** The mouse buttons, by MouseEvent.button: the left one is the main hand, the right one the other. */
 const BUTTON_HANDS: Record<number, HandName> = { 0: 'main', 2: 'other' };
 
@@ -127,20 +143,56 @@ export class DesktopDevice {
     return { yawDeg: 0, pitchDeg: 0, reachM: this.n.handNearM };
   }
 
+  private restHands(): void {
+    this.aim.main = this.rest();
+    this.aim.other = this.rest();
+    this.rests.main = true;
+    this.rests.other = true;
+  }
+
+  /** Start the next walk on the same page. The page still owns the hold and the mouse. */
+  restart(): void {
+    this.letGoOfKeys();
+    this.turnDeg = 0;
+    this.pitchDeg = 0;
+    this.closed.main = false;
+    this.closed.other = false;
+    this.restHands();
+    this.aimedLast = 'main';
+    this.touched = false;
+  }
+
+  /** Discard presses gathered behind the session. The next toggle starts from the grip the walk saw. */
+  returnFromSession(grip?: TickInputs['grip']): void {
+    this.restart();
+    if (grip) {
+      this.closed.main = grip.main;
+      this.closed.other = grip.other;
+    }
+  }
+
   /** A key went down or came up. Answers whether the key is one of the desktop's own. */
-  key(code: string, isDown: boolean): boolean {
-    const own = code in WALK_KEYS || code === TURN_LEFT_KEY || code === TURN_RIGHT_KEY || code === LOOK_UP_KEY || code === LOOK_DOWN_KEY || RUN_KEYS.includes(code) || code === LOWER_KEY || code in AIM_KEYS || code === REST_KEY;
+  key(code: string, isDown: boolean, repeat = false): boolean {
+    // Neither a release nor a repeat left over from the previous walk is a first press.
+    if (!isDown) return this.down.delete(code);
+    if (repeat && !this.down.has(code)) return false;
+    // These are presses, not continuous controls. Track the edge even under a hold, but never queue it.
+    if (isHandKey(code)) {
+      if (this.down.has(code)) return true;
+      this.down.add(code);
+      if (this.held) return false;
+      if (code === 'KeyF' || code === 'KeyG') return this.press(code === 'KeyF' ? 0 : 2);
+      this.wheel(code === 'KeyN' ? 1 : -1);
+      return true;
+    }
+    const handPose = code in AIM_KEYS || code === REST_KEY;
+    if (handPose && this.held) return false;
+    const own = code in WALK_KEYS || code === TURN_LEFT_KEY || code === TURN_RIGHT_KEY || code === LOOK_UP_KEY || code === LOOK_DOWN_KEY || RUN_KEYS.includes(code) || code === LOWER_KEY || handPose;
     if (!own) return false;
     this.touched = true;
-    if (isDown) this.down.add(code);
-    else this.down.delete(code);
-    if (isDown && code === REST_KEY) {
-      this.aim.main = this.rest();
-      this.aim.other = this.rest();
-      this.rests.main = true;
-      this.rests.other = true;
-    }
-    if (isDown && code in AIM_KEYS) this.aimedLast = AIM_KEYS[code];
+    this.down.add(code);
+    if (code === REST_KEY) this.restHands();
+    if (code in AIM_KEYS) this.aimedLast = AIM_KEYS[code];
     return true;
   }
 
@@ -183,6 +235,11 @@ export class DesktopDevice {
     const a = this.aim[this.aimedLast];
     this.rests[this.aimedLast] = false;
     a.reachM = clamp(a.reachM - Math.sign(deltaY) * this.n.handWheelStepM, this.n.handNearM, this.n.handFarM);
+  }
+
+  /** A shortcut took the key. Forget its press without counting the shortcut as use of the device. */
+  letGoOfKey(code: string): void {
+    this.down.delete(code);
   }
 
   /** The page lost the keyboard: every key counts as let go, so that no key stays held behind the page's back. */
@@ -260,13 +317,32 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   let free = options.free || !hold.holds;
   const held = () => hold.isHeld(canvas);
   const onKey = (isDown: boolean) => (e: KeyboardEvent) => {
+    if (!desktopKeyAllowed(e, doc)) {
+      if (!isDown) device.letGoOfKey(e.code);
+      return;
+    }
+    if (isHandKey(e.code)) {
+      // Always release the latch, even if a shortcut or a text field took the key after the press.
+      if (!isDown) {
+        device.key(e.code, false);
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      if (e.repeat || e.defaultPrevented || e.isComposing || e.keyCode === 229 || doc.hasFocus?.() === false ||
+          target?.isContentEditable || target?.matches?.('input, textarea, select, [role="textbox"]')) return;
+      // The cover can already be up before the first display frame sets the device's loading hold.
+      if (doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED)) return;
+    }
     if (e.code === LIST_KEY) {
       if (isDown && !e.repeat) options.onList();
       e.preventDefault();
       return;
     }
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (device.key(e.code, isDown)) e.preventDefault();
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      if (!isDown) device.letGoOfKey(e.code);
+      return;
+    }
+    if (device.key(e.code, isDown, e.repeat)) e.preventDefault();
   };
   const keyDown = onKey(true);
   const keyUp = onKey(false);
@@ -277,15 +353,19 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   const root = doc.documentElement as HTMLElement | null | undefined;
   let away = false;
   const left = () => { away = true; };
+  // The stage can be covered before the first frame sets the device's loading hold.
+  const mouseBlocked = (e: MouseEvent) => e.defaultPrevented || doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);
   const move = (e: MouseEvent) => {
     if (away) {
       away = false;
       return;
     }
+    if (mouseBlocked(e) || doc.hasFocus?.() === false) return;
     if (held() || free) device.mouseMove(e.movementX, e.movementY);
   };
   const refused = () => { free = true; };
   const press = (e: MouseEvent) => {
+    if (mouseBlocked(e)) return;
     // A press on the picture gives the page the keyboard. A page inside a frame has it only once the frame has
     // the focus, which the browser gives by the default of a press: so where the document has no focus the press
     // takes it, its default is left alone, and it closes no hand. A document that has the focus, or cannot say,
@@ -301,6 +381,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     if (device.press(e.button)) e.preventDefault();
   };
   const wheel = (e: WheelEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || mouseBlocked(e) || doc.hasFocus?.() === false) return;
     if (held() || free) {
       device.wheel(e.deltaY);
       e.preventDefault();

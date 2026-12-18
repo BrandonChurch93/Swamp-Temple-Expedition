@@ -55,7 +55,7 @@ import { handHeld, lookOf, turnOf, type HandRestKeys } from '../capture/hand-res
 import { HAND_NAMES, buildOf } from './numbers.ts';
 import { bladeEnds, heldPose, kindOf, onBody } from './places.ts';
 import { skinPose } from './rig.ts';
-import { handsHolding, type HandsSlot } from './slot.ts';
+import { handsHolding, withProps, type HandsSlot } from './slot.ts';
 
 /** The keys of `engine` that the held-up hands are placed by, as paths from the top of the config (./config-paths.ts names the same). */
 export const HELD_UP_PATHS = ['engine.desktopHandSideM', 'engine.desktopHandDownM', 'engine.desktopHandFarM', 'engine.desktopHandNearM'] as const;
@@ -179,5 +179,5 @@ export function heldUpSlot(world: World, slot: HandsSlot): HandsSlot {
     lie();
     lie();
   }
-  return up;
+  return withProps(world, slot, up);
 }

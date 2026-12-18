@@ -19,8 +19,11 @@ export function sideroom(b: AreaBuilder): void {
     // The path's first point lies in the pool of the room before, at the side doorway. Made by a preset, the state stands where its words hold:
     // at the path's first stop inside the room's own bounds, up the steps (the lead's ruling of Dec 3, 2026, 9:00 AM MT). The preset makes the
     // cell of the outline, so that row names the stop.
-    const cell = b.state(room === last ? 'cell' : `cell${word(room)}`, `up the steps, out of the water, in the cell${from}`, room === last ? { stop: b.stopInside() } : {});
-    const read = b.state(room === last ? 'read' : `read${word(room)}`, `the journal read to its last page${from}`);
+    // The catches and the journal change the state, not where a thing was put down.
+    const cell = b.state(room === last ? 'cell' : `cell${word(room)}`, `up the steps, out of the water, in the cell${from}`, {
+      at: cells[0], ...(room === last ? { stop: b.stopInside() } : {}),
+    });
+    const read = b.state(room === last ? 'read' : `read${word(room)}`, `the journal read to its last page${from}`, { at: cell });
     const aside = b.act(room, 'turn aside', cell);
     const journal = b.act(cell, 'read', read, { thing: 'journal' });
     b.act(cell, 'walk back', room);
@@ -31,7 +34,7 @@ export function sideroom(b: AreaBuilder): void {
     if (room === last) sideWays.push(aside, journal, back);
   }
   // The way in climbs out of the pool of the room before: the lower steps, in the place of the cell, lie under its surface.
-  b.wet(...cells);
+  b.wet(...cells, ...reads);
   b.optional(...sideWays);
 
   const pages = b.mechanism(

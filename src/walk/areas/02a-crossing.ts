@@ -6,8 +6,9 @@ export function crossing(b: AreaBuilder): void {
   const disc = b.tool('disc');
 
   const climb = b.state('climb', 'going down off the broken end');
-  const water = b.state('water', 'wading the middle, waist-deep');
-  const shallows = b.state('shallows', 'in the shallows by the causeway steps');
+  // Three stops on one reachable bed (kit/02-SUBJECT.md, The pick-up messages).
+  const water = b.state('water', 'wading the middle, waist-deep', { dropPlace: climb });
+  const shallows = b.state('shallows', 'in the shallows by the causeway steps', { dropPlace: climb });
 
   const end = b.earlier('boardwalk', 'end');
   const down = b.act(end, 'climb down', climb);

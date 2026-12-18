@@ -135,3 +135,13 @@ describe('what lies over the canvas, by the page\'s own text', () => {
     }
   });
 });
+
+it('allows the paging guide only beside the live list, after keys and before hint, hidden at first', () => {
+  expect(OVER_CANVAS.keyGuide).toEqual({ first: NEVER, walk: MAY, review: MAY, capture: NEVER, session: NEVER });
+  const ids = Object.keys(OVER_CANVAS);
+  const at = ids.indexOf('keys');
+  expect(ids.slice(at, at + 3)).toEqual(['keys', 'keyGuide', 'hint']);
+  expect(owners().get('keyGuide')).toBe('keyGuide');
+  expect(body.match(/id="keyGuide"/g)).toHaveLength(1);
+  expect(body).toMatch(/<pre id="keys" hidden><\/pre>\s*<div id="keyGuide" hidden><\/div>\s*<div id="hint" /);
+});

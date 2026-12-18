@@ -190,6 +190,35 @@ async function openLive(preset) {
   await page.evaluate(() => window.frame(0));
   handedOf.set(page, 1);
   await drawn(page, 1);
+
+  // Ready is still under cover: the desktop refuses keys there, but holder remembers each press.
+  const cover = () => page.evaluate(() => {
+    const stage = document.getElementById('stage');
+    if (!(stage?.querySelector(':scope > canvas#view') instanceof HTMLCanvasElement)) throw new Error('Missing live stage or canvas');
+    return { covered: stage.classList.contains('covered'), hidden: document.getElementById('loading').hidden };
+  });
+  const start = await read(page);
+  expect(start.fault, preset).toBeNull();
+  expect(await cover(), 'the first live frame is under the loading line').toEqual({ covered: true, hidden: false });
+  const waitFrame = async () => {
+    const handed = handedOf.get(page) + 1;
+    expect(await page.evaluate(() => window.frame(0)), `live startup frame ${handed} for ${preset}`).toBeGreaterThan(0);
+    handedOf.set(page, handed);
+    await drawn(page, handed);
+    expect(await read(page), `unchanged start at frame ${handed} for ${preset}`).toEqual(start);
+  };
+  const open = { covered: false, hidden: true };
+  const most = 8;
+  for (let i = 0; i < most; i += 1) {
+    await waitFrame();
+    const { covered, hidden } = await cover();
+    if (!covered && hidden) break;
+    if (i === most - 1) throw new Error(`LIVE START STILL COVERED for ${preset} after ${most} extra frames: covered=${covered}, loading.hidden=${hidden}`);
+  }
+  // StartHold releases the desktop on the first frame that finds the cover gone.
+  await waitFrame();
+  expect(await cover(), preset).toEqual(open);
+  expect(await page.evaluate(() => document.hasFocus()), `live page focused before input for ${preset}`).toBe(true);
   return { page, said };
 }
 
@@ -200,6 +229,7 @@ const read = (page) => page.evaluate(([alligator, spider]) => {
   const sp = s.slots?.[spider];
   return {
     tick: s.tick, at: s.walker.table.at, x: s.walker.feet[0], z: s.walker.feet[2], yawDeg: s.walker.rig.yawDeg, fault: s.fault ?? null,
+    y: s.walker.feet[1],
     animals: (g?.animals ?? []).length, action: sp?.action ?? null, spiderZ: sp?.body?.p?.[2] ?? null,
   };
 }, [ALLIGATOR, SPIDER]);
@@ -284,6 +314,7 @@ describe('both creatures on a live page, the display\'s frames handed out by the
     let s = await read(page);
     expect(s.at).toBe(n.states.pass);
     const from = s.tick;
+    const start = s;
     const states = [s.at];
     // The big one's part: the first of the two; the second swims in the escape alone.
     const big = counter(page, ALLIGATOR_PARTS[0]);
@@ -301,6 +332,12 @@ describe('both creatures on a live page, the display\'s frames handed out by the
       const was = s.tick;
       s = await frame(page);
       frames += 1;
+      if (frames === 1) {
+        const first = `first crossing frame with ${want.join('+')}: tick ${from} to ${s.tick}, xz ${start.x},${start.z} to ${s.x},${s.z}`;
+        expect(await page.evaluate(() => window.showcase.info().world.device), first).toMatchObject({ name: 'desktop', used: true });
+        expect(s.tick, first).toBeGreaterThan(from);
+        expect(Math.hypot(s.x - start.x, s.z - start.z), first).toBeGreaterThan(0);
+      }
       mostTicks = Math.max(mostTicks, s.tick - was);
       mostAnimals = Math.max(mostAnimals, s.animals);
       if (states.at(-1) !== s.at) states.push(s.at);

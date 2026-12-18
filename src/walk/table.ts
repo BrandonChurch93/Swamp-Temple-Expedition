@@ -132,12 +132,18 @@ export class AreaBuilder {
   }
 
   /** A state of this area. Its id is the unit's id and a short word of the table's own. */
-  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; stop?: number; enters?: number; open?: OpenMark } = {}): string {
+  state(key: string, what: string, extra: { noReach?: boolean; room?: string; at?: string; dropPlace?: string; stop?: number; enters?: number; open?: OpenMark } = {}): string {
     const id = `${this.rows.unit}.${key}`;
     if (extra.stop !== undefined && this.layoutArea.path[extra.stop] === undefined) fail(`the state \`${id}\` stands at stop ${extra.stop} of the path of area ${this.rows.area}, which world/layout.json does not have.`);
     if (extra.enters !== undefined && this.layoutArea.path[extra.enters] === undefined) fail(`a preset enters the state \`${id}\` at stop ${extra.enters} of the path of area ${this.rows.area}, which world/layout.json does not have.`);
     if (extra.room !== undefined) this.t.unit(extra.room);
     if (this.t.states.has(id)) fail(`the state \`${id}\` is written twice.`);
+    if (extra.dropPlace !== undefined) {
+      const owner = this.t.states.get(extra.dropPlace);
+      if (!owner || owner.unit !== this.rows.unit || owner.place || owner.dropPlace || owner.noReach) {
+        fail(`the drop place of \`${id}\` must be a reachable place of its own in this unit.`);
+      }
+    }
     const { at, stop, enters, ...rest } = extra;
     const same = at === undefined ? undefined : this.t.states.get(at) ?? fail(`the state \`${id}\` shares the place of \`${at}\`, which is no state.`);
     const row: StateRow = { id, area: this.rows.area, unit: this.rows.unit, what, ...rest, ...(same ? { place: same.place ?? same.id } : {}), ...(stop === undefined ? {} : { stop }), ...(enters === undefined ? {} : { enters: { stop: enters } }) };

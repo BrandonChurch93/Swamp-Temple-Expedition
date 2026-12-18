@@ -3,8 +3,9 @@
 // holds, out of its turn every catch lets go. When the last catch holds, the far door and the head it carries sink
 // by the travel world/layout.json gives them, in the seconds `units.flooded.build.doorSinkSeconds` gives the whole
 // of it, and stay down. A slot made at a state after that pull has them down.
-import type { Ground, Place, Shape, Solid, System, World } from '../../walk/contract.ts';
+import type { Ground, HandName, Place, Shape, Solid, System, World } from '../../walk/contract.ts';
 import { bottomOf, topOf } from '../../walk/geometry.ts';
+import { nextShoal, type Shoal } from '../../walk/shoal.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { buildWalkTable } from '../../walk/table.ts';
@@ -23,7 +24,53 @@ interface FloodedBuild { doorSinkSeconds: number }
 const buildOf = (sources: WalkSources): FloodedBuild => (sources.config.units as unknown as Record<string, { build: FloodedBuild }>)[UNIT].build;
 
 /** The slot of the flooded room: the state of the table it last saw, whether the last catch has held (the far door sinks), and the share of its way down the door has made. */
-export interface FloodedSlot extends Seen { sunk: boolean; share: number }
+export interface FloodedSlot extends Seen {
+  sunk: boolean; share: number; shoal?: Shoal;
+  /** Ring part actually pulled by each still closed hand, never reconstructed from catches. */
+  pulls?: Partial<Record<HandName, string>>;
+  /** The accepted row for each grip. A second hand on the same part may have taken another row. */
+  pullSources?: Partial<Record<HandName, { from: string; tick: number }>>;
+  /** Only the tick on which a part actually returns, in hand order. */
+  returns?: { hand: HandName; part: string; from: string; tick: number }[];
+}
+
+function expire(slot: FloodedSlot): FloodedSlot {
+  if (!slot.returns) return slot;
+  const { returns: _old, ...rest } = slot;
+  return rest;
+}
+
+function release(slot: FloodedSlot, opening?: Record<HandName, boolean>): FloodedSlot {
+  if (!slot.pulls) return slot;
+  const { pulls, pullSources, ...rest } = slot;
+  if (!opening) return rest;
+  const main = opening.main ? undefined : pulls.main;
+  const other = opening.other ? undefined : pulls.other;
+  if (main === pulls.main && other === pulls.other) return slot;
+  if (main !== undefined) return { ...rest, pulls: { main }, ...(pullSources?.main && { pullSources: { main: pullSources.main } }) };
+  if (other !== undefined) return { ...rest, pulls: { other }, ...(pullSources?.other && { pullSources: { other: pullSources.other } }) };
+  return rest;
+}
+
+/** Judge a handoff after the fresh grips. Neither a second owner nor a takeover lets the part run home. */
+function returning(before: FloodedSlot, slot: FloodedSlot, opening: Record<HandName, boolean>, tick: number): FloodedSlot {
+  if (!before.pullSources || (!opening.main && !opening.other)) return slot;
+  const returns: NonNullable<FloodedSlot['returns']> = [];
+  for (const hand of ['main', 'other'] as const) {
+    const part = before.pulls?.[hand], source = before.pullSources[hand];
+    if (!opening[hand] || !part || !source || source.tick >= tick) continue;
+    if (slot.pulls?.main === part || slot.pulls?.other === part || returns.some(r => r.part === part)) continue;
+    returns.push({ hand, part, from: source.from, tick });
+  }
+  return returns.length ? { ...slot, returns } : slot;
+}
+
+function withShoal(slot: FloodedSlot, shoal?: Shoal): FloodedSlot {
+  if (slot.shoal === shoal) return slot;
+  if (shoal) return { ...slot, shoal };
+  const { shoal: _old, ...quiet } = slot;
+  return quiet;
+}
 
 /** The stop of the layout's path that lies nearest to a thing: its place in the order of the stops (the walk's own rule for the rings). */
 function stopOf(sources: WalkSources, thing: Thing): number {
@@ -62,8 +109,9 @@ export function heldAt(world: World, at: string): string[] {
   }, world.sources);
 }
 
-/** How far a ring stands from its place in the layout at a state of the table: pulled by the layout's travel where its catch holds. */
-export const pulledBy = (world: World, at: string, thing: Thing): number[] => (heldAt(world, at).includes(thing.part) ? thing.solid.travel! : [0, 0, 0]);
+/** Both right and wrong rings run home on release. Only the catch outlasts the grip. */
+export const pulledBy = (slot: Pick<FloodedSlot, 'pulls'>, thing: Thing): number[] | undefined =>
+  slot.pulls?.main === thing.part || slot.pulls?.other === thing.part ? thing.solid.travel : undefined;
 
 /** What sinks when the last catch holds: the things the layout gives a travel that are no ring. */
 export function sinkersOf(sources: WalkSources, table: WalkTable): Thing[] {
@@ -97,12 +145,15 @@ export const mechanism: Mechanism<FloodedSlot> = {
 };
 
 /**
- * What a hand reaches of the rings: each ring where it is drawn (pulled by the layout's travel where its catch
- * holds, `pulledBy`), a little grown. A hand that closes there pulls it.
+ * What a hand reaches of the rings: each ring where it is drawn, a little grown.
+ * A hand that closes there pulls it.
  */
-export function reachOf(slot: Pick<FloodedSlot, 'at'>, world: World): Reach[] {
+export function reachOf(slot: Pick<FloodedSlot, 'at' | 'pulls'>, world: World): Reach[] {
   const margin = reachMarginM(world.sources);
-  return ringsOf(world.sources, world.table).map((r): Reach => ({ id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid, pulledBy(world, slot.at, r.part)), margin), by: 'grip' }));
+  return ringsOf(world.sources, world.table).map((r): Reach => ({
+    id: r.part.part, verb: r.verb, thing: r.thing, shape: grown(walkShape(r.part.solid, pulledBy(slot, r.part)), margin),
+    by: 'grip', currentGrip: true,
+  }));
 }
 
 /**
@@ -185,9 +236,22 @@ export const system: System<FloodedSlot> = {
   ground: (sources): Ground => { const ground = groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))); return { ...ground, solids: [...ground.solids, ...throatSides(sources)] }; },
   make: (at) => sunkAtMake(slotAt(mechanism, at.world, at.seed, at.table.at), at),
   step(before, tick) {
-    let slot = follow(mechanism, before, tick.world, tick.table().at);
-    report(tick, reachOf(slot, tick.world), (_reach, row) => { const next = mechanism.on(slot, row, tick.world); slot = { ...next, at: row.to }; });
+    let slot = follow(mechanism, expire(before), tick.world, tick.table().at);
+    // A fresh grip this tick sees the ring at home if its owner just let go.
+    slot = release(slot, tick.letGo);
+    report(tick, reachOf(slot, tick.world), (reach, row, hand) => {
+      const next = mechanism.on(slot, row, tick.world);
+      slot = { ...next, at: row.to };
+      if (hand) {
+        slot.pulls = { ...next.pulls, [hand]: reach.id };
+        slot.pullSources = { ...next.pullSources, [hand]: { from: row.id, tick: tick.tick } };
+      }
+    });
     slot = follow(mechanism, slot, tick.world, tick.table().at);
+    if (!slot.at.startsWith(`${UNIT}.`)) slot = release(slot);
+    else slot = returning(before, slot, tick.letGo, tick.tick);
+    // A pull or rise can change the table state without leaving the school.
+    slot = withShoal(slot, slot.at.startsWith(`${UNIT}.`) ? nextShoal(tick, slot.shoal) : undefined);
     // The door goes down by the tick, in the seconds the config gives the whole of its way.
     // With the marks of the bursts of grit that fall in the room with the escape's small debris (../escape/grit.ts).
     return gritNext(sunkAtTick(slot.sunk && slot.share < 1 ? { ...slot, share: wholeAt(slot.share + tick.world.tickSeconds / buildOf(tick.world.sources).doorSinkSeconds) } : slot, before, tick), UNIT, tick);
@@ -199,7 +263,7 @@ export const system: System<FloodedSlot> = {
     floors: [],
   }),
   // A walker who is put back finds a door that had started down wholly down. A set-back takes the marks of the grit away.
-  putBack: (slot, back) => { const next = gritOff(follow(mechanism, slot, back.world, back.row.to)); return next.sunk ? { ...next, share: 1 } : next; },
+  putBack: (slot, back) => { const next = release(expire(withShoal(gritOff(follow(mechanism, slot, back.world, back.row.to))))); return next.sunk ? { ...next, share: 1 } : next; },
 };
 
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */

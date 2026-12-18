@@ -134,3 +134,142 @@ describe('the order in which a visitor\'s page asks for the files of the models'
     expect(drawer.loading).toBe(false);
   });
 });
+
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import * as THREE from 'three';
+import type { BuiltModel, Vec3 } from './draw.ts';
+import { ModelsDrawer } from './models.ts';
+
+it('turns the real two journal files without moving or damaging the shared paper', async () => {
+  const root = resolve(__dirname, '../..');
+  const layout = JSON.parse(readFileSync(resolve(root, 'world/layout.json'), 'utf8'));
+  const area = layout.areas.find((a: { unit: string }) => a.unit === 'sideroom');
+  const centre: Vec3 = area.solids.find((s: { name: string }) => s.name === 'Journal on the raised slab').centre;
+  const { yawDeg, bowRad, inkColour, leafGapM, inkLiftM, doorScale } = JSON.parse(readFileSync(resolve(root, 'config/showcase.json'), 'utf8')).hands.build.journal;
+  const part = 'sideroom.journal-on-the-raised-slab', file = 'public/models/sideroom/journal-on-the-raised-slab.glb';
+  const book: BuiltModel = { is: 'model', part, unit: 'sideroom', standIn: false, pose: { p: [0, 0, 0], q: [0, 0, 0, 1] },
+    file, files: { rough: file.replace('sideroom/', 'sideroom/rough/') } };
+  let tier = 'film', reads = 0;
+  const drawer = new ModelsDrawer('http://site.test/', async (address) => {
+    reads++;
+    return new Uint8Array(readFileSync(resolve(root, 'public', new URL(address).pathname.slice(1)))).buffer;
+  }, null, () => tier);
+  const show = (turn01?: number) => drawer.show([turn01 === undefined ? book :
+    { ...book, folio: { centre, yawDeg, bowRad, inkColour, turn01, leafGapM, inkLiftM, doorScale } }], undefined);
+  const one = () => {
+    const roots = drawer.rootsOf(part);
+    expect(roots).toHaveLength(1);
+    return roots[0];
+  };
+  const paper = () => one().getObjectsByProperty('isMesh', true).find((o) => String(o.userData.name).endsWith('journal-paper')) as THREE.Mesh;
+  const mesh = (name: string) => one().getObjectByName(name) as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+  for (tier of ['film', 'rough']) {
+    show();
+    await drawer.settled();
+    show();
+    const original = paper().geometry;
+    const count = original.index!.count;
+    expect(count).toBe(tier === 'film' ? 65460 : 2166);
+    expect(one().getObjectByName('folio')).toBeUndefined();
+    show(0);
+    const held = one(), leaf = mesh('turning-leaf'), last = mesh('last-page'), drawing = mesh('drawing');
+    const palm = mesh('stop-palm'), idol = mesh('idol');
+    expect(leaf.material).toBe(paper().material);
+    expect(last.material).toBe(leaf.material);
+    expect(original.index!.count).toBe(count);
+    expect(count - paper().geometry.index!.count).toBe(tier === 'film' ? 1350 : 1098);
+    expect(drawing.geometry.getAttribute('position').count).toBeGreaterThanOrEqual(count - paper().geometry.index!.count);
+    const points = (o: THREE.Mesh) => Array.from(o.geometry.getAttribute('position').array);
+    const front = points(leaf), ink = points(drawing);
+    // Both old groups now share a centre. Find all six bands, including the
+    // four square keyways on the smallest, and reject the former side-by-side marks.
+    const rings: number[] = [], keys = new Set<string>();
+    for (let i = 0; i < ink.length; i += 3) {
+      if (ink[i + 2] < 0) continue;
+      const x = ink[i] * 1000 - 103.35, z = ink[i + 2] * 1000 - 54;
+      const r = Math.hypot(x, z);
+      rings.push(r);
+      if (Math.abs(r - 10) < 0.15 && Math.min(Math.abs(x), Math.abs(z)) < 1.7) {
+        keys.add(Math.abs(x) > Math.abs(z) ? (x < 0 ? 'W' : 'E') : (z < 0 ? 'N' : 'S'));
+      }
+    }
+    expect(keys.size).toBe(4);
+    expect(Math.max(...rings)).toBeCloseTo(53.08, 2);
+    for (const mm of [1300, 1015, 830, 425, 285, 205]) {
+      const outer = (mm + (mm > 425 ? 27 : 10)) / 25;
+      expect(rings.some((v) => Math.abs(v - outer) < 0.01)).toBe(true);
+    }
+    expect(leaf.geometry.boundingBox!.min.x).toBeCloseTo(0, 6);
+    expect(leaf.geometry.boundingBox!.max.x).toBeCloseTo(0.186, 6);
+    expect(leaf.geometry.boundingBox!.max.y).toBeLessThan(0.08);
+    const high = [centre[0], centre[1] + 0.2, centre[2]];
+    expect(drawer.beyond(high, 0.05)).toContain(held);
+    // Probe in the book frame, not the screen. The leaf covers both marks until turned.
+    const firstHit = (down: number, up = false) => {
+      const frame = mesh('turning-leaf').parent!.matrixWorld;
+      const origin = new THREE.Vector3(0.108, up ? -0.2 : 0.35, down).applyMatrix4(frame);
+      const ray = new THREE.Raycaster(origin, new THREE.Vector3(0, up ? 1 : -1, 0).transformDirection(frame));
+      return ray.intersectObjects(['stop-palm', 'idol', 'turning-leaf', 'last-page'].map(mesh), false)[0]?.object.name;
+    };
+    expect(firstHit(-0.05)).toBe('turning-leaf');
+    expect(firstHit(0.061)).toBe('turning-leaf');
+    drawer.takeMoved();
+    show(0.5);
+    expect(one()).toBe(held);
+    const middle = points(leaf), midInk = points(drawing);
+    expect(middle).not.toEqual(front);
+    expect(midInk).not.toEqual(ink);
+    expect(leaf.geometry.boundingBox!.max.y).toBeGreaterThan(0.19);
+    expect(drawer.beyond(high, 0.05)).toEqual([]);
+    expect(drawer.movers(() => false)).toContain(held);
+    const moved = drawer.takeMoved();
+    expect(moved).toHaveLength(2);
+    const [a, b, c, radius] = moved[1];
+    const ball = new THREE.Sphere(new THREE.Vector3(a, b, c), radius + 1e-6);
+    for (const o of [leaf, drawing]) {
+      const p = o.geometry.getAttribute('position');
+      let inside = true;
+      for (let i = 0; i < p.count; i++) inside &&= ball.containsPoint(new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld));
+      expect(inside).toBe(true);
+    }
+    show(0.5);
+    expect(drawer.takeMoved()).toEqual([]);
+    show(1);
+    expect(leaf.geometry.boundingBox!.max.x).toBeCloseTo(0, 6);
+    expect(leaf.geometry.boundingBox!.min.x).toBeCloseTo(-0.186, 6);
+    expect(firstHit(-0.05)).toBe('stop-palm');
+    expect(firstHit(0.061)).toBe('idol');
+    expect(firstHit(0.061, true)).toBe('last-page');
+    for (const mark of [palm, idol, drawing]) expect(mark.material.side).toBe(THREE.FrontSide);
+    expect(drawing.geometry.getAttribute('normal').getY(0)).toBeLessThan(0);
+    expect(palm.geometry.getAttribute('normal').getY(0)).toBeCloseTo(1);
+    expect(idol.geometry.getAttribute('normal').getY(0)).toBeCloseTo(1);
+    drawer.dress(() => [1, 1, 1]);
+    expect(palm.material).toBe(leaf.material);
+    drawer.dress(null);
+    expect(palm.material.side).toBe(THREE.FrontSide);
+    show(0.5);
+    expect(points(leaf)).toEqual(middle);
+    expect(points(drawing)).toEqual(midInk);
+    show(0);
+    expect(points(leaf)).toEqual(front);
+    expect(points(drawing)).toEqual(ink);
+    let freed = 0, shared = 0;
+    for (const o of [leaf.geometry, last.geometry, palm.geometry, idol.geometry, drawing.geometry, paper().geometry]) o.addEventListener('dispose', () => { freed++; });
+    palm.material.addEventListener('dispose', () => { freed++; });
+    original.addEventListener('dispose', () => { shared++; });
+    leaf.material.addEventListener('dispose', () => { shared++; });
+    show();
+    expect(freed).toBe(7);
+    expect(shared).toBe(0);
+    expect(one().getObjectByName('folio')).toBeUndefined();
+    expect(paper().geometry).toBe(original);
+    expect(original.index!.count).toBe(count);
+    show(1);
+    expect(firstHit(0.061)).toBe('idol');
+  }
+  drawer.show([], undefined);
+  expect(drawer.rootsOf(part)).toEqual([]);
+  expect(reads).toBe(2);
+});

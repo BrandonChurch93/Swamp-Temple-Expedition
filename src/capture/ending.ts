@@ -45,6 +45,7 @@ export const sessionRestingWords = (otherSide: Side): string => `${SESSION_RESTI
  */
 export const SESSION_SNAP_TURNING_WORDS = 'Snap turning';
 export const sessionTurnWords = (smooth: boolean): string => (smooth ? SMOOTH_TURNING_WORDS : SESSION_SNAP_TURNING_WORDS);
+export const SESSION_SETTLE_WORDS = 'Let your view settle before reaching.';
 
 /**
  * The colour the eyes of a session go to at the start-again, red, green and blue of 255: the session's own dark,
@@ -111,4 +112,11 @@ export class SessionEnding {
     this.held = 0;
     return { words: null, again: true };
   }
+}
+
+/** A new visit can begin before the next tick. No hold or line crosses that boundary. */
+export function clearSessionEnding(held: SessionEnding, line: { clear(): void }): null {
+  held.after(false, false);
+  line.clear();
+  return null;
 }

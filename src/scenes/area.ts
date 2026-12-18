@@ -55,6 +55,13 @@ export function areaOf(sources: WalkSources, unit: string): LayoutArea {
   return sources.layout.areas.find((a) => a.unit === unit) ?? fail(`world/layout.json has no area of the unit \`${unit}\`.`);
 }
 
+/** The height recorded for the area's water, not a height inferred from a solid. */
+export function waterSurfaceOf(area: LayoutArea): number {
+  const y = (area as LayoutArea & { water_level_y?: number }).water_level_y;
+  if (typeof y !== 'number' || !Number.isFinite(y)) return fail(`No finite water surface for ${area.id} in world/layout.json.`);
+  return y;
+}
+
 /** The id of a part: the unit and the layout's name of the thing, with no space in it. */
 export function partOf(unit: string, name: string): string {
   return `${unit}.${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;

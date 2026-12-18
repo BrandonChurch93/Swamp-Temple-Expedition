@@ -1143,3 +1143,35 @@ describe('the second stone of the site, on the stair of the flooded room', () =>
     expect(lowered.is).toBe('held');
   });
 });
+
+it('assigns a stone mark to the named water, not the walker or the stone', () => {
+  // Use the room's water name on the field sheet and throw the deck stone from the starting state.
+  const deck = DECK_LIE[0].unit;
+  const room = sources.layout.areas.find((a) => a.unit !== deck && S.lie.some((lie) => lie.unit === a.unit))!;
+  const water = room.solids.find((s) => s.kind === 'water')!;
+  expect(room.unit).not.toBe(START_UNIT);
+  expect(room.unit).not.toBe(deck);
+  const named = { ...WATER, id: water.name };
+  const mark = (from: WalkSources, sheets = [named]) => {
+    const field = fieldSystem({ setBack: false, said: null });
+    const w = new Walk({ sources: from, hands: [{ ...field, ground: () => ({ ...FIELD, waters: sheets }) }, ...systems] });
+    expect(w.table.at).toBe(AT_START.table.at);
+    expect(stoneOf(w).unit).toBe(deck);
+    const [x, , z] = WATER.shape.centre;
+    take(w);
+    throwFrom(w, [x, 1, z], [0, 0, 0]);
+    fly(w);
+    const marks = stoneMarks(stonesOf(w.state));
+    expect(marks).toHaveLength(1);
+    near(marks[0].at, [x, topOf(WATER.shape), z]);
+    return marks[0].unit;
+  };
+  expect(mark(DECK_ALONE)).toBe(room.unit);
+  // A prefix on a second sheet still takes precedence, even after the named sheet.
+  expect(mark(DECK_ALONE, [named, { ...WATER, id: `${deck}.test-sheet` }])).toBe(deck);
+  // Only another water with the same name makes the owner ambiguous.
+  for (const kind of ['floor', 'water']) {
+    const areas = sources.layout.areas.map((a) => a.unit === deck ? { ...a, solids: [...a.solids, { ...water, kind }] } : a);
+    expect(mark({ ...DECK_ALONE, layout: { ...sources.layout, areas } })).toBe(kind === 'water' ? START_UNIT : room.unit);
+  }
+});

@@ -13,14 +13,17 @@
 // to its rest in the time the config gives, slowing all the way; the walk makes the walker on it there and it
 // carries him in (src/walk/state.ts, rideIn). So the boat's floor is a floor that moves (src/walk/contract.ts,
 // Moving) and no floor of the ground. In a walk made further along the way, or behind a set-back, the boat lies
-// at its rest from the first tick. The scene keeps of its own only the table's state it stands in and whether
-// its walk began with the glide; it imports no drawing.
+// at its rest from the first tick. The scene keeps the table state, whether the walk began with the glide,
+// the first walk onto the run, and briefly the feet of the frogs jumping off the lip. It imports no drawing.
 import type { Floor, GroundKind, System, Vec3, World } from '../../walk/contract.ts';
+import { dockHop, type DockHop } from '../../walk/dockhop.ts';
+import { fireflies, type GlowStart } from '../../walk/fireflies.ts';
 import { setBackPresets } from '../../walk/state.ts';
-import { topOf, turned } from '../../walk/geometry.ts';
+import { inside, topOf, turned } from '../../walk/geometry.ts';
+import { ringKeepTicks } from '../../walk/marks.ts';
 import { beginsWalk } from '../../walk/timing.ts';
 import type { WalkSources } from '../../walk/sources.ts';
-import { buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, groundOf, partOf, pointAt, shapeOf, thingOf, type UnitBuild } from '../area.ts';
 import { boatLeftLanding } from '../escape/system.ts';
 import { dry, named, stepIds } from '../named.ts';
 
@@ -36,8 +39,42 @@ export const STUFF: { boat: GroundKind; dock: GroundKind } = { boat: 'deck', doc
 
 export interface LandingBuild extends UnitBuild { boatFloorPoint: number; boatWayM: number; glideInS: number }
 
-/** What the landing keeps: the state of the table it stands in, and whether its walk began with the boat gliding in. */
-export interface LandingSlot { at: string; glides: boolean }
+export interface LandingSlot {
+  at: string;
+  glides: boolean;
+  frogs?: DockHop;
+  fireflies?: GlowStart;
+  frogHits?: { bornTick: number; at: Vec3 }[];
+}
+
+function keepFeet(slot: LandingSlot, tick: number, world: World, reset = false): LandingSlot {
+  if (!slot.frogHits) return slot;
+  const keep = ringKeepTicks(world);
+  const live = slot.frogHits.filter(h => tick - h.bornTick <= keep && (!reset || h.bornTick !== tick));
+  if (live.length === slot.frogHits.length) return slot;
+  const { frogHits, ...rest } = slot;
+  return live.length ? { ...rest, frogHits: live } : rest;
+}
+
+export function firefliesAt(slot: LandingSlot, tick: number, world: World) {
+  if (!slot.fireflies || !boatHere(slot, world)) return [];
+  return fireflies(UNIT, thingOf(world.sources, UNIT, 'run').centre, slot.fireflies, tick, world.tickSeconds);
+}
+
+export function frogsAt(sources: WalkSources, age: number): DockHop | undefined {
+  const area = areaOf(sources, UNIT);
+  const dock = shapeOf(thingOf(sources, UNIT, 'platform'));
+  const water = area.solids.find(s => s.kind === 'water');
+  if (dock.kind !== 'box' || !water) throw new Error('The landing needs a platform box and water.');
+  const arrival = build(sources).stairs['step-off'].path[1];
+  return dockHop(sources.config, dock, area.path[arrival].p, topOf(shapeOf(water)), age);
+}
+
+function clearFrogs(slot: LandingSlot): LandingSlot {
+  if (!slot.frogs) return slot;
+  const { frogs, ...rest } = slot;
+  return rest;
+}
 
 /** Whether the boat lies at the landing: until the escape's folder has it at the foot of the flight, and never after. */
 export function boatHere(slot: LandingSlot, world: Pick<World, 'sources' | 'table'>): boolean {
@@ -136,14 +173,36 @@ export const system: System<LandingSlot> = {
   make: (at) => ({ at: at.table.at, glides: at.table.at === at.world.table.first && !setBackPresets(at.world).some((back) => back.name === at.preset) }),
   step: (before, tick) => {
     const at = tick.table().at;
-    const slot = before.at === at ? before : { ...before, at };
+    let slot = keepFeet(before, tick.tick, tick.world);
+    if (slot.at !== at) slot = { ...slot, at };
+    // A going is already in the moved walker before systems step. Do not infer one
+    // from a preset or a table fold alone, nor restart on the walk back to the dock.
+    if (!before.fireflies && before.at === 'landing.dock' && tick.before.walker.table.at === before.at
+      && at === 'landing.run' && tick.walker.table.at === at) {
+      slot = { ...slot, fireflies: { born: tick.tick, seed: tick.seed } };
+    }
     // The cues of the table's start (the bow against the dock) are set off in the tick that brings the bow to the
     // dock: the last tick of the glide, and with no glide the one tick that begins the walk (src/walk/timing.ts).
     const sources = tick.world.sources;
     const meets = before.glides ? tick.before.tick === Math.max(0, glideTicks(sources) - 1) : beginsWalk(tick.world, tick.before);
     if (meets) for (const cue of tick.world.table.start.cues) tick.cue(cue, bowPoint(sources));
-    return slot;
+    // Only the step off, not the dock beat (also on walking back) or a preset already on the dock.
+    if (at !== 'landing.dock') return clearFrogs(slot);
+    const off = before.at === 'landing.boat' && tick.before.walker.table.at === before.at
+      && (!before.glides || tick.before.tick >= glideTicks(sources));
+    if (!off && !before.frogs) return slot;
+    const frogs = frogsAt(sources, off ? 0 : before.frogs!.age + 1);
+    // As for L03, each foot meets the surface for one tick and then is absent.
+    if (frogs && frogs.age > 0 && frogs.age < tick.tick) {
+      const sheet = shapeOf(areaOf(sources, UNIT).solids.find(s => s.kind === 'water')!);
+      for (const foot of frogs.feet) {
+        if (!foot || foot[1] !== topOf(sheet) || !inside(sheet, foot[0], foot[2])) continue;
+        slot = { ...slot, frogHits: [...(slot.frogHits ?? []), { bornTick: tick.tick, at: [...foot] }] };
+      }
+    }
+    return frogs ? { ...slot, frogs } : clearFrogs(slot);
   },
+  putBack: (slot, back) => clearFrogs(keepFeet(slot, back.tick, back.world, true)),
   // The one flat boat's floor, where it is at this tick; none from the moment the escape's folder has the boat.
   // While it rides in it is kept to the middle of the boat (ridingFloor); at its rest it is the hull's.
   moving: (slot, tick, world) => {

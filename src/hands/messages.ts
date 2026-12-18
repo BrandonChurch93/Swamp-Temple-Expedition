@@ -344,8 +344,26 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
   const letterM = letterHeightOf(world);
   const lineStepM = letterM + n.wordsLineGapM;
   const takeWithinM = takeWithinOf(world);
+  // All straight segments from the eyes to a sample stay in this box. Grow the list only here, never across calls.
+  let boxM = -1;
+  let nearby = solids;
   /** No line stands inside or behind a solid: the line is brought toward his eyes, a letter's height at a time, until the way to every point of it is clear. A solid he stands in is no solid here. */
-  const hidden = (p: Vec3): boolean => solids.some((s) => { const part = insideSolid(eyes, p, s); return part !== null && part[0] > 0; });
+  const hidden = (p: Vec3): boolean => {
+    const reach = Math.max(Math.abs(p[0] - eyes[0]), Math.abs(p[1] - eyes[1]), Math.abs(p[2] - eyes[2]));
+    if (Number.isFinite(reach) && reach > boxM) {
+      boxM = reach + numbers.readDistanceM;
+      nearby = solids.filter(s => {
+        const size = s.size;
+        if (!size || size.length !== 3) return true;
+        // Half the sum covers every yaw, and either cylinder radius. Separation must be strict.
+        const side = boxM + (Math.abs(size[0]) + Math.abs(size[2])) / 2;
+        return !(Math.abs(s.centre[2] - eyes[2]) > side || Math.abs(s.centre[0] - eyes[0]) > side ||
+          Math.abs(s.centre[1] - eyes[1]) > boxM + Math.abs(size[1]) / 2);
+      });
+    }
+    const list = reach <= boxM ? nearby : solids;
+    return list.some(s => { const part = insideSolid(eyes, p, s); return part !== null && part[0] > 0; });
+  };
   /**
    * A line of the shut way nearer to his eyes than messages.readDistanceM is as large in his view as at that
    * distance (the lead's ruling of Dec 3, 2026, 9:26 AM MT): the height of its letters, and with it its length

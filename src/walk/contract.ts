@@ -234,7 +234,7 @@ export interface WalkerPart {
   headUnder?: true;
 }
 
-/** The slots of the systems, by their names. The folder that owns a system declares the type of its slot. One more is the walk's own (./marks.ts, WALKER_SLOT): the walker's mark on the water and the rings he has left, there only while he has a mark or a ring is kept. */
+/** The slots of the systems, by their names. The folder that owns a system declares the type of its slot. The walk reserves WALKER_SLOT (./marks.ts) for a water mark or remaining rings, and LAMP_SLOT (./lampstep.ts) for a gathering or thinning swarm and its last contact. */
 export interface Slots { [system: string]: unknown }
 
 /** The one state. Plain data: it can be copied, compared and written down. */

@@ -24,21 +24,22 @@ import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_D
 import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
 import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
-import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
-import { restPressed, TurnLine } from './session-controls.ts';
+import { AGAIN_DARK_COLOUR, clearSessionEnding, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
+import { ReachCue, restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_KEY, PAUSE_LINE } from './pause.ts';
-import { listInPanel } from './key-list.ts';
+import { guideKeyList, listInPanel, writeDesktopHint } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
-import { StartHold, type FileCounts } from './loading.ts';
+import { StartHold, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
-import { shownFrameText, shownFrameTimer } from './frame-times.ts';
+import { graphicsFrame, shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
+import { desktopKeyAllowed } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, sidesFor, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import { catchUpOf } from './catch-up.ts';
 import { EYE_MARK, eyeDrawn } from './eye-drawn.ts';
@@ -47,6 +48,7 @@ import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
 import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
 import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type PictureLeave, type WorldSeam, type WrittenInput } from './world.ts';
+import { visitorTicks } from './wild-cues.ts';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
@@ -56,6 +58,108 @@ const HEADSET_WAY = "The page's own renderer enters a session through WebXR itse
 
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
+
+/** The panel and the API share one request, made inside the gesture. Each visit owns its own end callback. */
+export function headsetDoor(
+  enterSession: (frame: (elapsed: number) => void, ended: () => void, side: Side) => Promise<{ leave(): Promise<void> }>,
+  sessionFrame: (elapsed: number) => void, mainSideAsked: () => Side, changed: (active: boolean) => void,
+) {
+  const entered = () => ({ inSession: true, way: HEADSET_WAY });
+  let pending: Promise<ReturnType<typeof entered>> | null = null;
+  let current: (() => Promise<{ inSession: boolean }>) | null = null;
+
+  const start = async (pressed?: () => void) => {
+    pressed?.();
+    let session: { leave(): Promise<void> } | null = null;
+    let ended = false;
+    const sessionLeft = () => {
+      ended = true;
+      if (current !== leave) return;
+      current = null;
+      changed(false);
+    };
+    const refreshKeyList = () => {
+      // A successful leave can settle before its end event, or much later.
+      if (!session) return sessionLeft();
+      if (ended) throw new Error('The session ended before entry.');
+      current = leave;
+      changed(true);
+    };
+    const leave = async () => {
+      if (session) await session.leave();
+      session = null;
+      refreshKeyList();
+      return { inSession: false };
+    };
+    session = await enterSession(sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
+    refreshKeyList();
+    return entered();
+  };
+
+  const enter = (pressed?: () => void) => {
+    if (pending) return pending;
+    if (current) return Promise.resolve(entered());
+    // Publish the promise before calling out, even if a listener re-enters synchronously.
+    let begin!: () => void;
+    pending = new Promise<ReturnType<typeof entered>>((resolve) => {
+      begin = () => resolve(start(pressed));
+    }).finally(() => { pending = null; });
+    begin();
+    return pending;
+  };
+  return {
+    enter,
+    press(pressed: () => void, refused: (fault: unknown) => void) {
+      if (!pending && !current) void enter(pressed).catch(refused);
+    },
+    async leave() {
+      if (!current) return { inSession: false };
+      const result = await current();
+      return current !== null ? { inSession: true } : result;
+    },
+  };
+}
+
+/** Only a running tick takes a pose. Frames and queued presses cannot change the grip we return with. */
+export class LiveHands {
+  private last: TickInputs | null = null;
+  private seeded = false;
+
+  constructor(private readonly desktop: DesktopDevice | null) {}
+
+  take(inSession: boolean, written: boolean, sample: () => TickInputs): TickInputs | null {
+    if (inSession) this.last = sample();
+    else if (this.desktop?.touched) this.last = this.desktop.take();
+    else if (written) return null;
+    return this.last;
+  }
+
+  left(): void {
+    this.desktop?.returnFromSession(this.last?.grip);
+    if (!this.last) return;
+    this.seeded = true;
+    this.last = { ...this.last, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  }
+
+  again(): void {
+    if (this.seeded) this.desktop?.restart();
+    this.seeded = false;
+    this.last = null;
+  }
+}
+
+/** Only the flat page's accepted end key starts fresh desktop input, not every new run. */
+export class VisitorEnding extends Ending {
+  constructor(private readonly activeDesktop: () => DesktopDevice | null) {
+    super();
+  }
+
+  override again(code: string, ended: boolean): boolean {
+    if (!super.again(code, ended)) return false;
+    this.activeDesktop()?.restart();
+    return true;
+  }
+}
 
 /** The diagnostic views. The names are fixed by the architecture. */
 export const DIAGNOSTICS = ['standins', 'ids', 'albedo', 'normals', 'depth', 'texels', 'light', 'fires', 'water', 'colliders', 'path', 'messages'] as const;
@@ -388,6 +492,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let buttonsOfFrame: () => void = () => undefined;
   let saysOfFrame: () => void = () => undefined;
   let sessionLeft: () => void = () => undefined;
+  /** Drop only the words and placement from the previous display, not the wait for the next act. */
+  let clearVisitHint: () => void = () => undefined;
   /** How many ticks of the dark of a start-again made in a session are still to come (engine.headsetAgainDarkSeconds); none at every other time. */
   let againDarkLeft = 0;
   /**
@@ -676,7 +782,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         lift: { seconds: config.engine.headsetLiftSeconds, marginM: config.engine.headsetLiftMarginM, eyeHeightM: config.walk.eyeHeightM, mps: config.engine.headsetLowerMps, backSeconds: config.engine.headsetLiftBackSeconds },
       })
     : null;
-  let session: { leave(): Promise<void> } | null = null;
+  let session: true | null = null;
+  const reachCue = mode === 'live' && headset ? new ReachCue(config.walk.eyeHeightM, config.engine.headsetLiftMarginM) : null;
+  let refreshKeyList: () => void = () => undefined;
   sessionStands = () => session !== null;
   /**
    * The side of the walker's main hand, read once when a session is entered (the lead's ruling SS-10 of Dec 14,
@@ -719,6 +827,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // Laid inside the panel: no line longer than the panel is wide (./key-list.ts).
       list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\n');
       list.hidden = mode !== 'live';
+      const guide = document.getElementById('keyGuide');
+      if (mode === 'live' && guide) guideKeyList(list, guide, canvas!, () => session !== null || o.covered?.() === true,
+        (update) => { refreshKeyList = update; });
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
   }
@@ -755,14 +866,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     }
     // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
     // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
-    // The headset makes the ticks while a session runs, and where no desktop stands beside it.
+    // Outside live, an explicit headset probe can still drive without a session.
+    const liveHands = mode === 'live' && headset ? new LiveHands(desktop) : null;
+    const sampleHeadset = () => headset!.take(seam!.still(run!.state) as TickInputs);
     clock.onTick(() => {
       // A take handed to autopilot is played to its end and held there; no device moves the walker meanwhile.
       if (handed.loaded) {
         if (!hasEnded(handed, run!.tick)) run!.goTo(run!.tick + 1);
         return;
       }
-      if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
+      if (liveHands) {
+        const input = liveHands.take(session !== null && !!headset?.touched, run!.inputCount > 0, sampleHeadset);
+        if (input) run!.drive(input);
+        else run!.goTo(run!.tick + 1);
+      } else if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
       else if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
       else run!.goTo(run!.tick + 1);
     });
@@ -780,6 +897,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // A start-again made in a session is made at the tick its eyes go to the page's own dark, whole
       // (againDarkLeft, below): the lift is gone inside the dark.
       walkMadeAnew = () => {
+        reachCue?.clear();
+        liveHands?.again();
         headset.again();
         liftRestedNow = false;
         liftRestedAtM = 0;
@@ -794,12 +913,19 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // page's own line is not seen there. The flat page's line is asked and written as before, and only where it was.
     const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
     if (hint || (headset && mode === 'live')) {
-      const watch = new HintWatch();
+      const watch = new HintWatch(undefined, config.messages.readDistanceM, config.engine.desktopLoweredHeadM);
       // Where the session's line is laid (the lead's ruling SS-12 of Dec 14, 2026, point 5): before the head, by the end's line's own rule and its two keys.
       const hintLine = new EndingLine({ awayDegrees: config.engine.headsetEndingAwayDegrees, awayTicks: ticksOfSeconds(config.engine.headsetEndingAwaySeconds, config.clock.tickHz) });
+      clearVisitHint = () => {
+        sessionHint = null;
+        sessionHintAt = null;
+        sessionHintHeightM = null;
+        hintLine.clear();
+        if (hint) writeDesktopHint(hint, null);
+      };
       clock.onTick(() => {
-        const onPage = hint !== null && document.getElementById('keys')?.hidden === false;
-        const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
+        const onPage = session === null && hint !== null && document.getElementById('keys')?.hidden === false;
+        const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, session !== null ? headset : null);
         const before = sessionHint;
         sessionHint = session !== null ? words : null;
         // The line's height is read from the wearer's head at the tick the line appears or says another sentence, and at no other.
@@ -818,19 +944,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         }
         if (hint) {
           const line = onPage ? words : null;
-          hint.textContent = line ?? '';
-          hint.hidden = line === null;
+          writeDesktopHint(hint, line);
         }
       });
     }
     // What happened in the tick just made goes to the page, for its sound (./cue-sound.ts): read from the run, after
     // the tick, and nothing is written.
     if (visitorMode && o.happened) {
-      clock.onTick(() => {
-        if (run === null) return;
-        const events = run.eventsAt(run.tick);
-        if (events.length) o.happened!(events);
-      });
+      const tell = visitorTicks(events => o.happened!(events));
+      clock.onTick(() => tell(run));
     }
     // A set-back made in the tick: a session that keeps the sun's shadow map draws it anew in its next frame
     // (../core/session-spare.ts). Read from the run, after the tick; nothing is written.
@@ -840,7 +962,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       });
     }
     if (visitorMode) {
-      const ending = new Ending();
+      const ending = new VisitorEnding(() => session === null ? desktop : null);
       const endedNow = (): boolean => !handed.loaded && run !== null && seam!.ended?.(run.state) === true;
       clock.onTick(() => {
         const words = ending.after(endedNow());
@@ -854,6 +976,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (strength !== null) o.flash?.(strength);
       });
       window.addEventListener('keydown', (e) => {
+        if (!desktopKeyAllowed(e, document) || session !== null) return;
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
         startRun(seed, preset);
@@ -873,12 +996,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           if (againDarkLeft > 0) againDarkLeft -= 1;
           const stands = session !== null && endedNow() ? standingOf(run!.state) : null;
           if (stands === null) {
-            held.after(false, false);
-            line.clear();
-            sessionEnding = null;
+            sessionEnding = clearSessionEnding(held, line);
             return;
           }
           if (liftRestedNow) line.clear();
+          if (headset.takeTriggerBreak()) held.after(true, false);
           const told = held.after(true, headset.bothTriggersDown());
           if (told.again) {
             preset = START_PRESET;
@@ -901,7 +1023,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // it is held a line of words stands in the world before the head (./ending.ts, sessionRestingWords). The
         // main hand's upper face button changes the way of turning (the device does that itself, ./headset.ts), and
         // a line names the new way for engine.headsetTurnLineSeconds. One line stands at a time: the end's, else
-        // the rest's, else the turn's, else the line of the next owed act.
+        // the rest's, else the turn's, else the returning wearer's lift cue, else the line of the next owed act.
         const turnLine = new TurnLine(ticksOfSeconds(config.engine.headsetTurnLineSeconds, hz));
         const saysLine = new EndingLine({ awayDegrees: config.engine.headsetEndingAwayDegrees, awayTicks: ticksOfSeconds(config.engine.headsetEndingAwaySeconds, hz) });
         /** The words of the line that was laid last; null where none stands. */
@@ -912,12 +1034,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           saysText = null;
           sessionSays = null;
         };
-        /** What a button's line says now: the rest's words while the walk is held, else the turn's while its count runs; null on the flat page and under a take. */
+        /** Retire the lift cue even while a button's words take precedence. */
         const saysWhat = (): { kind: SessionSaysKind; text: string } | null => {
           if (session === null || run === null || handed.loaded) return null;
+          const settle = reachCue?.shown(headset.lift) ?? null;
           if (pause.held) return { kind: 'rest', text: sessionRestingWords(sidesFor(headset.mainSide).other) };
           const turn = turnLine.shown;
-          return turn !== null ? { kind: 'turn', text: turn } : null;
+          if (turn !== null) return { kind: 'turn', text: turn };
+          return settle !== null && run.inputCount === 0 && !endedNow() ? { kind: 'settle', text: settle } : null;
         };
         // After a tick: the turn's line has one tick less; a line that stands is carried by the rig and laid anew by the end's rule. A line that is new is laid by the frame (below).
         clock.onTick(() => {
@@ -932,6 +1056,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         buttonsOfFrame = () => {
           const pressed = headset.presses();
           if (session === null || handed.loaded || run === null) return;
+          // Read the tracked height before this frame's ticks, including a frame under a hold.
+          if (reachCue?.watching) reachCue.tracked(headset.head()?.p[1], headset.lift);
           if (pressed.turn > 0) {
             turnLine.changed(headset.turn === TURNS[1]);
             // The start panel's box says the way the device turns by: it follows a change made in a session.
@@ -959,8 +1085,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         };
         // The session is left: no line of a button stands on the flat page, and a walk that the session held goes on.
         sessionLeft = () => {
+          reachCue?.clear();
+          liveHands?.left();
           turnLine.clear();
           saysNone();
+          sessionEnding = clearSessionEnding(held, line);
           if (pause.held && pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);
         };
       }
@@ -970,6 +1099,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // it holds, the clock follows no real time: no tick runs and no frame is drawn, so the picture stands.
     if (mode === 'live') {
       window.addEventListener('keydown', (e) => {
+        if (!desktopKeyAllowed(e, document)) return;
         if (e.repeat || handed.loaded || run === null || session !== null) return;
         if (!pause.held && seam!.ended?.(run.state) === true) return;
         const words = pause.press(e.code, clock, desktop);
@@ -1003,12 +1133,37 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** How many of an eye's most frequent colours headsetEyes() names. No setting: what a test reads. */
   const EYE_COLOURS = 12;
   const eyesAsked: ((eyes: Record<string, unknown>) => void)[] = [];
+  // The flat page and the session share one canvas. Its return count also catches a loss between frames.
+  let graphics = { session: false, lost: false, givenBacks: visitorMode ? renderer!.givenBacks : 0 };
+  const pictureTime = (inSession: boolean, elapsed: number): number | null => {
+    const current = { session: inSession, lost: renderer!.lost, givenBacks: renderer!.givenBacks };
+    const frame = graphicsFrame(graphics, current, elapsed, clock.tickSeconds);
+    graphics = current;
+    if (frame.countLoss) {
+      shown.lost += 1;
+      if (current.lost) {
+        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
+        if (o.tell) o.tell(words);
+        else note(words);
+      }
+    }
+    if (frame.restore) {
+      renderer!.givenBack();
+      buffersNew = true;
+      // The old shadow map went with the context. The next flat draw still owes its graphics check.
+      if (inSession) spare.begin();
+      o.tell?.(null);
+    }
+    return frame.elapsed;
+  };
   /** One frame of the session, after the device was read: the ticks of real time, then the picture, each eye. */
   const sessionFrame = (elapsedSeconds: number): void => {
-    // The time since the frame of the session before this one; the first of a session has none and hands in 0.
-    sessionTimes.add(elapsedSeconds);
+    const seconds = visitorMode ? pictureTime(true, elapsedSeconds) : elapsedSeconds;
+    if (seconds !== null) sessionTimes.add(elapsedSeconds);
     // The buttons that are pressed once are read first: a press that holds the walk holds it before this frame's ticks.
     buttonsOfFrame();
+    if (seconds === null) return;
+    elapsedSeconds = seconds;
     // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
     if (visitorMode) clock.follow(elapsedSeconds);
     saysOfFrame();
@@ -1086,15 +1241,29 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       three.xr.enabled = false;
     }
   };
-  const enterHeadset = async (): Promise<Record<string, unknown>> => {
+  // A session can change without a change of size or cover. Publish only the current visit.
+  const door = headsetDoor((frame, ended, side) => {
     if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
-    if (!session) {
-      // The savings count the session's frames from its first, which draws the sun's shadow map.
-      spare.begin();
-      session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
-    }
-    return { inSession: true, way: HEADSET_WAY };
+    // The savings count the session's frames from its first, which draws the sun's shadow map.
+    spare.begin();
+    return enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, frame, ended, side);
+  }, sessionFrame, mainSideAsked, active => {
+    // The first frame on the other display may draw before the next tick.
+    clearVisitHint();
+    session = active ? true : null;
+    if (!active) return sessionLeft();
+    if (!handed.loaded && run?.inputCount === 0) reachCue?.entered();
+    refreshKeyList();
+    // Even a session without a tracked frame can suspend the flat display loop.
+    if (visitorMode) graphics.session = true;
+  });
+  // Keep the end action already chosen above and refresh once it finishes.
+  const afterSession = sessionLeft;
+  sessionLeft = () => {
+    afterSession();
+    refreshKeyList();
   };
+  const enterHeadset = door.enter;
   /**
    * Sets the savings of a session on the open page (../core/session-spare.ts; the lead's ruling SS-28 of Dec 15,
    * 2026, row 4): the far limit, the shadow number, the mirror, each where it is named. Under the guard of
@@ -1115,8 +1284,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const smooth = document.getElementById('smooth') as HTMLInputElement | null;
     if (panel && button) {
       button.addEventListener('click', () => {
-        o.refused?.(null);
-        void enterHeadset().catch((e) => {
+        door.press(() => { o.refused?.(null); }, (e) => {
           note(`No session was entered. ${(e as Error).message}`);
           o.refused?.(e);
         });
@@ -1485,7 +1653,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * Enters an immersive session through WebXR with the page's own renderer; from its first frame what it tracks
      * makes the ticks and the world is drawn into it. The page's button calls this from a press; the tests call it.
      */
-    async enterHeadset(): Promise<Record<string, unknown>> {
+    enterHeadset(): Promise<Record<string, unknown>> {
       return enterHeadset();
     },
 
@@ -1514,9 +1682,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
     /** Leaves the session entered by enterHeadset(). */
     async leaveHeadset(): Promise<Record<string, unknown>> {
-      if (session) await session.leave();
-      session = null;
-      return { inSession: false };
+      return door.leave();
     },
 
     step(ticks: number): Record<string, unknown> {
@@ -1729,50 +1895,37 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   window.addEventListener('resize', afterRest(() => void fillWindow(), config.engine.windowResizeRestMs));
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
   const shownTimer = shownFrameTimer();
-  // The graphics context can be taken from a page for a while (a driver that starts anew, a tab laid aside on a
-  // phone or a headset). Until it is given back no call draws anything and none says so. The world then waits
-  // at its tick, so that nothing happens to a walker who sees nothing, and the page tells him. When the context
-  // is back, three.js makes its buffers anew by itself; what was gathered is forgotten, the first frame is checked
-  // as in new buffers, and the ticks go on from where they stood (`info().shown.lost` counts the times).
-  let pictureLost = false;
-  let backsSeen = renderer!.givenBacks;
   const startHold = new StartHold(o.covered);
+  const prepareLoading = loadingProgress(() => grey!.modelFiles(), () => grey!.prepareModels());
+  let startPending = true;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
-    if (renderer!.lost) {
-      if (!pictureLost) {
-        pictureLost = true;
-        shown.lost += 1;
-        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
-        if (o.tell) o.tell(words);
-        else note(words);
-      }
-      return;
-    }
-    // A context taken and given back between two frames (a tab laid aside draws none) was never met lost here:
-    // the canvas's own count says it, and it is one loss like any other, without the words.
-    if (pictureLost || renderer!.givenBacks !== backsSeen) {
-      if (!pictureLost) shown.lost += 1;
-      pictureLost = false;
-      backsSeen = renderer!.givenBacks;
-      renderer!.givenBack();
-      buffersNew = true;
-      o.tell?.(null);
-    }
+    const seconds = pictureTime(false, elapsed);
+    if (seconds === null) return;
     shownTimer.passed(elapsed);
     // The walk holds its start while the page covers the scene (the loading line stands; ./loading.ts, StartHold):
     // nothing happens to a walker who sees nothing. No tick runs and the device hears no mouse, as under a pause
-    // (./pause.ts); the frames are drawn as before, at the tick the walk stands at, so that the line can go by a
-    // frame drawn through. Let go, the device hears again unless a pause holds the clock meanwhile.
+    // (./pause.ts). Let go, the device hears again unless a pause holds the clock meanwhile.
     const waits = startHold.frame();
     if (waits && desktop) desktop.held = startHold.held || !clock.followsRealTime;
     // The page's own frame follows in its one line, as it stood. While the walk waits the time handed to it is
     // nought: the clock then runs no tick and carries nothing over (../core/clock.ts, follow).
-    if (waits) elapsed = 0;
+    elapsed = waits ? 0 : seconds;
     const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
+      // The models and sheets settle without another draw. Use the cover just polled, not waits alone:
+      // the first uncovered frame still waits. Once settled, draw even under cover for firstFrameAfter.
+      let drawing = false;
       try {
+        if (waits && startHold.held && startPending && mode === 'live' && drawsWorld) {
+          const tick = tickNow();
+          const keeping = keepLoadingFrame({ mode, drawsWorld, covered: startHold.held, pending: startPending, buffersNew, tick });
+          // A resize or restore also prepares the arrivals, in drawAt itself. Remember them but don't lay twice.
+          if (keeping || (buffersNew && tick === 0)) prepareLoading(keeping);
+          if (keeping) return;
+        }
+        drawing = true;
         drawAt(secondsNow(), { kind: mode }, visitorMode);
       } catch (e) {
         // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
@@ -1780,6 +1933,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         stop();
         stoppedBy = faultOf(e, tickNow());
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
+        if (!drawing) return;
       }
       countShown();
       const sinceShown = shownTimer.shown();
@@ -1789,5 +1943,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     }
   });
   // Ready once the built models that stand at the start are loaded, and the take that was handed in, where one was.
-  showcase.ready = modelsSettled().then(() => (takeAsked === null ? undefined : playHanded(takeAsked))).then(() => showcase.info());
+  const initialModels = modelsSettled();
+  if (mode === 'live' && drawsWorld) {
+    // Observe both outcomes without replacing the promise that passes failures on to the page.
+    const settled = () => { startPending = false; };
+    void initialModels.then(settled, settled);
+  }
+  showcase.ready = initialModels.then(() => (takeAsked === null ? undefined : playHanded(takeAsked))).then(() => showcase.info());
 }

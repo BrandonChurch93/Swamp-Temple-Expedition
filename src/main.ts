@@ -3,7 +3,7 @@
 // the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
-import { COVERED, FILES_EVERY_MS, LOADING_FILES_ID, LOADING_ID, STAGE_ID, drawnThroughMark, filesLine, firstFrameAfter, loadingShown, type FileCounts } from './capture/loading.ts';
+import { COVERED, FILES_EVERY_MS, LOADING_FILES_ID, LOADING_ID, STAGE_ID, drawnThroughMark, firstFrameAfter, loadingFilesLine, loadingShown, type FileCounts } from './capture/loading.ts';
 import { ADDRESS_WORDS, FirstView, SESSION_ANSWER_MS, answeredAfter, answeredWithin, firstViewStands, notAllowedWords, touchAlone } from './capture/first-view.ts';
 import { keyLines } from './capture/desktop.ts';
 import { SESSION_MODE, TURNS } from './capture/headset.ts';
@@ -145,14 +145,18 @@ let readFiles: (() => FileCounts | null) | null = null;
 let filesTimer: number | null = null;
 let lineStands = true;
 /** Writes the count as it is now, under the line where the line stands; answers how many files failed. */
-function countFiles(): number {
+function countFiles(dismissing = false): number {
   const counts = readFiles ? readFiles() : null;
   const count = document.getElementById(LOADING_FILES_ID);
-  const words = filesLine(counts);
+  const line = document.getElementById(LOADING_ID);
+  const words = loadingFilesLine(counts, {
+    first: first?.stands === true,
+    waiting: !dismissing && lineStands && line !== null && !line.hidden,
+    worldCame,
+  });
   if (count && words !== '') {
-    const line = document.getElementById(LOADING_ID);
     if (line && !line.hidden) count.style.top = `${line.getBoundingClientRect().bottom}px`;
-    count.textContent = words;
+    if (count.textContent !== words) count.textContent = words;
     count.hidden = false;
   }
   return counts ? counts.failed : 0;
@@ -231,7 +235,7 @@ function flash(strength: number): void {
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);
   // The count of the files is written once more as the line goes, and its timer stops.
-  const failedFiles = lineStands ? countFiles() : 0;
+  const failedFiles = lineStands ? countFiles(true) : 0;
   if (line) line.hidden = true;
   lineStands = false;
   if (filesTimer !== null) window.clearInterval(filesTimer);

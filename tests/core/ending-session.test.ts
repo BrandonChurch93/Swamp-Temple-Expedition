@@ -371,6 +371,7 @@ describe('where the page runs it (src/capture/interface.ts, read as text)', () =
 
   it('the flat page\'s key handler stands as it stood: the end, the key, the start\'s preset, the run made anew, the words cleared', () => {
     expect(page).toContain(`      window.addEventListener('keydown', (e) => {
+        if (!desktopKeyAllowed(e, document) || session !== null) return;
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
         startRun(seed, preset);
@@ -393,5 +394,48 @@ describe('where the page runs it (src/capture/interface.ts, read as text)', () =
     expect(again![1]).not.toMatch(/location|reload|leave\(|session = null/);
     // The numbers are the config's.
     for (const key of ['headsetAgainHoldSeconds', 'headsetEndingAwayDegrees', 'headsetEndingAwaySeconds', 'headsetAgainDarkSeconds']) expect(page, key).toContain(`config.engine.${key}`);
+  });
+});
+
+import { clearSessionEnding } from '../../src/capture/ending.ts';
+
+describe('the end belongs to one headset visit', () => {
+  it('leaving one tick short breaks the hold even with no flat tick or trigger release', () => {
+    const held = new SessionEnding(HOLD);
+    const line = new EndingLine({ awayDegrees: DEGREES, awayTicks: AWAY });
+    const holding = { words: SESSION_HOLDING_WORDS, again: false };
+    expect(HOLD).toBe(120);
+    expect(HOLD / hz).toBe(config.engine.headsetAgainHoldSeconds);
+    for (let t = 1; t < HOLD; t += 1) expect(held.after(true, true)).toEqual(holding);
+    const first = line.after(headAt([0, 1.6, 0], 0), 0, numbers);
+    expect(clearSessionEnding(held, line)).toBeNull();
+    expect(line.place).toBeNull();
+
+    expect(held.after(true, true)).toEqual(holding);
+    const next = headAt([0, 1.6, 0], 30);
+    const laid = line.after(next, 0, numbers);
+    expect(laid).toEqual({ at: beforeHead(next, 0, numbers), laid: true });
+    expect(laid.at).not.toEqual(first.at);
+    for (let t = 2; t < HOLD; t += 1) expect(held.after(true, true)).toEqual(holding);
+    expect(held.after(true, true)).toEqual({ words: null, again: true });
+  });
+
+  it('clearing twice leaves no words or anchor and a released return gives the invitation', () => {
+    const held = new SessionEnding(HOLD);
+    const line = new EndingLine({ awayDegrees: DEGREES, awayTicks: AWAY });
+    expect(held.after(true, true).words).toBe(SESSION_HOLDING_WORDS);
+    line.after(headAt([0, 1.6, 0], 0), 0, numbers);
+    for (let n = 0; n < 2; n += 1) {
+      expect(clearSessionEnding(held, line)).toBeNull();
+      expect(line.place).toBeNull();
+    }
+    expect(held.after(true, false)).toEqual({ words: SESSION_ENDED_WORDS, again: false });
+  });
+
+  it('clears on departure before resuming a rest, not just on the next tick', () => {
+    const page = read('src/capture/interface.ts');
+    expect(page).toMatch(/session = active \? true : null;\s*if \(!active\) return sessionLeft\(\);/);
+    expect(page).toMatch(/sessionLeft = \(\) => \{\s*reachCue\?\.clear\(\);\s*liveHands\?\.left\(\);\s*turnLine\.clear\(\);\s*saysNone\(\);\s*sessionEnding = clearSessionEnding\(held, line\);\s*if \(pause\.held/);
+    expect(page).toMatch(/if \(stands === null\) \{\s*sessionEnding = clearSessionEnding\(held, line\);\s*return;\s*\}/);
   });
 });

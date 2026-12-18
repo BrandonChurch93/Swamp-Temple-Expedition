@@ -9,7 +9,9 @@
   "pipeline/blender/hands/tools.py",
   "pipeline/blender/hands/tools.json",
   "pipeline/blender/hands/check-sheets.py",
-  "pipeline/blender/hands/handin.py"
+  "pipeline/blender/hands/handin.py",
+  "pipeline/blender/hands/spanner/bake.py",
+  "pipeline/blender/hands/spanner/frame.mjs"
  ],
  "commands": [
   "<blender 4.5.17> -b --python pipeline/blender/hands/build.py -- --out <take>/model",
@@ -242,6 +244,10 @@
    "stone": {
     "bytes": 21876,
     "sha256": "c3a45d5deeb441959cf034cc58d80cf2cd3450d239ead18938c7eae29e1e026e"
+   },
+   "spanner": {
+    "bytes": 181216,
+    "sha256": "c0e22e52432cb3c268ca419df511c40c228a32adc52449f47676f8d16d3a55d2"
    }
   },
   "sheets": {
@@ -299,8 +305,8 @@
    }
   },
   "table": {
-   "bytes": 9456,
-   "sha256": "db8487f601d9c17760015decc33d12c6be9b319b741978c907d300d0a030c996",
+   "bytes": 9632,
+   "sha256": "49595f9bb8aa70d3267e0a4d2c7a8331d6b7ab4839842d614cffacab8dc907c2",
    "file": "public/models/hands/models.json"
   },
   "record": {
@@ -595,6 +601,16 @@
      }
     },
     "bytes": 21876
+   },
+   "spanner": {
+    "triangles": 1248,
+    "boxM": [0.2, 0.04, 0.06],
+    "materials": ["spanner-iron"],
+    "form": {
+     "leastM": [-0.1, -0.02, -0.03],
+     "mostM": [0.1, 0.02, 0.03]
+    },
+    "bytes": 181216
    }
   },
   "more": {
@@ -623,6 +639,20 @@
     "python3 pipeline/blender/hands/handin.py - <take> <root> <served folder> <branch> <commit>"
    ],
    "note": "The loose stone is of this commit of its own bake branch, cut from the head of the things' bake branch and never merged into main; the other things stay of the commits named above."
+  },
+  "spanner": {
+   "branch": "agent/spanner-bake",
+   "commit": "c7e44caa28c118281793228d0c3238bf36c2bf47",
+   "things": ["spanner"],
+   "scripts": [
+    "pipeline/blender/hands/spanner/bake.py",
+    "pipeline/blender/hands/spanner/frame.mjs"
+   ],
+   "commands": [
+    "(cd forge && ../tool/blender-4.5.17-linux-x64/blender -b --factory-startup --python-exit-code 1 --python pipeline/blender/hands/spanner/bake.py -- \"$PWD/../fixed\")",
+    "node forge/pipeline/blender/hands/spanner/frame.mjs fixed/spanner.glb f3/output/spanner.glb"
+   ],
+   "note": "From the same ignored out/work/ root, forge/ is the isolated bake branch at this commit, with verified Blender 4.5.17 LTS in tool/ and Node 20.20.2. Begin each step with its output folder (fixed/ then f3/output/) empty. The Blender script introduced at 89ac2d79a6d73c38564ef2d4f054eebaecb19807 makes the iron tool. The frame step finishes its tangents. Copy only f3/output/spanner.glb unchanged; neither script goes into the runtime. Bounds here are in the final file's +y-up frame."
   }
  }
 }

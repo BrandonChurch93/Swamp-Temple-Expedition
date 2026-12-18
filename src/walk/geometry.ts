@@ -11,7 +11,12 @@ export function turned(x: number, z: number, deg: number): [number, number] {
 }
 
 /** The rig that carries the walker's head and hands at a tick, and how far they are laid lower under a low roof (./contract.ts, WalkerPart). */
-export interface Carrier { rig: { p: Vec3; yawDeg: number }; sunkM?: number }
+export interface Carrier {
+  rig: { p: Vec3; yawDeg: number };
+  sunkM?: number;
+  head?: { p: Vec3 };
+  hands?: Record<'main' | 'other', { p: Vec3 }>;
+}
 
 /**
  * A point of the world in the frame of the rig that carries it: what the laying of the inputs on the rig and the
@@ -33,7 +38,19 @@ export function inRig(p: Vec3, by: Carrier): Vec3 {
 export function ownMoveM(now: Vec3, by: Carrier, was: Vec3, wasBy: Carrier): number {
   const a = inRig(now, by);
   const b = inRig(was, wasBy);
-  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  let dy = a[1] - b[1];
+  if (by.head && wasBy.head && by.hands && wasBy.hands) {
+    // A duck or rise carries both hands. A nod alone must not move a still hand.
+    const height = (p: Vec3, c: Carrier) => p[1] - c.rig.p[1] + (c.sunkM ?? 0);
+    const change = (p: Vec3, q: Vec3) => height(p, by) - height(q, wasBy);
+    const rise = change(by.head.p, wasBy.head.p);
+    const follows = (y: number) => Math.abs(y - rise) < Math.abs(y);
+    // The blade tip can move differently from the hand: only take away shared motion there too.
+    if (follows(dy) && follows(change(by.hands.main.p, wasBy.hands.main.p)) && follows(change(by.hands.other.p, wasBy.hands.other.p))) {
+      dy -= rise;
+    }
+  }
+  return Math.hypot(a[0] - b[0], dy, a[2] - b[2]);
 }
 
 /** The direction on the floor plan that a thing faces at a heading: at 0 it is -z. */

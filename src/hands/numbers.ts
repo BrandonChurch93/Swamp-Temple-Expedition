@@ -1,7 +1,7 @@
 // The numbers of the hands, read from config/showcase.json (hands.build) by code: no number of the hands is
 // written here. Each of them is the build's starting number (addendum 005, rule 23).
 import { PUBLIC_DIR } from '../core/public-dir.ts';
-import type { Vec3, World } from '../walk/contract.ts';
+import type { Pose, Vec3, World } from '../walk/contract.ts';
 
 /** The unit of this folder, a key of `units` in the config, and the name of its slot in the one state. */
 export const HANDS = 'hands';
@@ -29,6 +29,15 @@ export interface HandsBuild {
   stowReachM: number;
   /** The loose stones (./stones.ts): how far across one is, how fast it gains speed in its fall, the longest it flies, the ticks the hand's own speed is measured over, and where each lies when the world is made. */
   stones: StonesBuild;
+  journal: {
+    widthM: number; depthM: number; belowM: number; yawDeg: number; tiltDeg: number; marginM: number;
+    supportM: number; supportTurnDeg: number; overhangM: number;
+    armRadiusM: number; wristPitchDeg: number; pressM: number;
+    readSeconds: number; turnSeconds: number; bowRad: number; inkColour: Vec3;
+    leafGapM: number; inkLiftM: number; doorScale: number;
+  };
+  oldToolSizeM: Vec3;
+  spannerGrip: { curl01: number } & Record<HandName, Pose>;
   handSizeM: Vec3;
   macheteBladeM: Vec3;
   macheteGripM: Vec3;
@@ -73,7 +82,7 @@ export interface HandsBuild {
 }
 
 const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'lanternHoldTurnDeg', 'fingerPartDeg', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds', 'wordsFarAboveEyesM', 'wordsNearLeastM', 'wordsMoveMps'] as const;
-const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
+const SIZES = ['oldToolSizeM', 'handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;
 const MODELS = ['handRight', 'handLeft'] as const;
@@ -96,6 +105,20 @@ export function buildOf(world: Pick<World, 'sources'>): HandsBuild {
   if (from === null || typeof from !== 'object') throw new Error('The hands: config/showcase.json holds no `hands.build`.');
   const wrong: string[] = [];
   const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+  const spanner = from.spannerGrip as HandsBuild['spannerGrip'] | undefined;
+  if (!spanner || !number(spanner.curl01) || spanner.curl01 < 0 || spanner.curl01 > 1 || !HAND_NAMES.every((hand) => {
+    const wrist = spanner[hand];
+    return wrist && Array.isArray(wrist.p) && wrist.p.length === 3 && wrist.p.every(number) &&
+      Array.isArray(wrist.q) && wrist.q.length === 4 && wrist.q.every(number) && Math.abs(Math.hypot(...wrist.q) - 1) <= 1e-6;
+  })) wrong.push('spannerGrip');
+  const journal = from.journal as Partial<HandsBuild['journal']> | undefined;
+  if (!journal || !number(journal.yawDeg) || !number(journal.tiltDeg) || !number(journal.supportTurnDeg) ||
+    !Array.isArray(journal.inkColour) || journal.inkColour.length !== 3 || !journal.inkColour.every((v) => number(v) && v >= 0 && v <= 1) ||
+    ![journal.widthM, journal.depthM, journal.belowM, journal.marginM, journal.supportM, journal.overhangM,
+      journal.armRadiusM, journal.wristPitchDeg, journal.pressM,
+      journal.readSeconds, journal.turnSeconds, journal.bowRad, journal.leafGapM, journal.inkLiftM, journal.doorScale].every((v) => number(v) && v! > 0) ||
+    journal.wristPitchDeg! > 90 || journal.pressM! > journal.supportM! ||
+    journal.bowRad! >= 1 || journal.inkLiftM! >= journal.leafGapM! || journal.doorScale! * 1327 >= 54) wrong.push('journal');
   for (const key of NUMBERS) if (!(number(from[key]) && (from[key] as number) > 0)) wrong.push(key);
   for (const key of SIZES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every((v) => number(v) && (v as number) > 0))) wrong.push(key);
   for (const key of PLACES) if (!(Array.isArray(from[key]) && (from[key] as unknown[]).length === 3 && (from[key] as unknown[]).every(number))) wrong.push(key);

@@ -28,8 +28,16 @@ export const LOADING_WORDS = 'The swamp is loading: about 165 MB, a minute or mo
 export const FILES_LOADED_WORDS = '{loaded} of {files} model files loaded.';
 export const FILES_NOT_LOADED_WORDS = '{failed} did not load.';
 
+/** After the models load, while the visitor still waits for the first view. */
+export const PREPARING_SCENE_WORDS = 'Preparing the scene.';
+export const DRAWING_FIRST_VIEW_WORDS = 'Drawing the first view.';
+
 /** What the script adds to the loading line where no first view stands (an address of the review menu, mode=live): there the walk starts by itself. */
 export const STARTS_BY_ITSELF_WORDS = 'The walk starts by itself when it is ready.';
+
+/** The list during a walk, and its guide when it needs more than one page. */
+export const WALK_KEYS_WORDS = 'Walking controls';
+export const PAGE_KEYS_WORDS = 'H hides. Page Up/Down scroll. Home/End jump.';
 
 /** The one main button of the first view (kit/02-SUBJECT.md, The page; the planner's call, Dec 1, 2026). */
 export const BEGIN_WORDS = 'Begin the expedition';
@@ -86,6 +94,9 @@ export const HEADSET_LINES = [
   'The left stick walks: pushed away from the walker is forward.',
   'The right stick turns the walker: by one snap at a push, or smoothly with Smooth turning switched on.',
   "A controller's squeeze closes the hand that holds it, and so does a bare hand's pinch.",
+  'Hold the lower face button on the right controller to duck. Release it to rise.',
+  'Press the upper button on the right controller to switch between snap and smooth turning.',
+  'Press the upper button on the left controller to pause. Press it again to resume.',
 ];
 
 /** The one button of the old start panel (index.html, `#enter`): it enters a session in a headset. */

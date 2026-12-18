@@ -112,3 +112,132 @@ describe('a refused press says one plain sentence in the page\'s notice', () => 
     expect(face).toContain('note(`No session was entered. ${(e as Error).message}`);');
   });
 });
+
+describe('one headset entry for the button and the API', () => {
+  function wait() {
+    let finish!: () => void, fail!: (fault: Error) => void;
+    const done = new Promise<void>((resolve, reject) => { finish = resolve; fail = reject; });
+    return { done, finish, fail };
+  }
+
+  function page() {
+    const calls: string[] = [];
+    const noticeOf = notice();
+    const press = new RefusedPress(() => noticeOf);
+    const visits: { request: ReturnType<typeof wait>; bind: ReturnType<typeof wait>; end(): void; exit: ReturnType<typeof wait> }[] = [];
+    const door = headsetDoor(async (frame, ended, side) => {
+      calls.push('request ' + side);
+      const visit = { request: wait(), bind: wait(), end: ended, exit: wait() };
+      visits.push(visit);
+      await visit.request.done;
+      calls.push('bind');
+      await visit.bind.done;
+      frame(0);
+      return { leave: () => { calls.push('leave'); return visit.exit.done; } };
+    }, () => calls.push('frame'), () => 'right', active => calls.push(active ? 'opened' : 'left'));
+    const click = () => door.press(() => { calls.push('pressed'); press.pressed(); },
+      e => { calls.push('refused'); press.refused(e); });
+    const open = async () => {
+      const result = door.enter();
+      const next = visits[visits.length - 1];
+      next.request.finish();
+      next.bind.finish();
+      expect(await result).toMatchObject({ inSession: true, way: expect.any(String) });
+      return next;
+    };
+    return { calls, visits, noticeOf, door, click, open };
+  }
+
+  for (const first of ['button', 'API']) {
+    it(`requests synchronously from the ${first}, sharing both request and binding without a second notice`, async () => {
+      const { calls, visits, noticeOf, door, click } = page();
+      if (first === 'button') click();
+      const request = door.enter();
+      const prefix = first === 'button' ? ['pressed'] : [];
+      expect(calls).toEqual([...prefix, 'request right']);
+      click();
+      expect(door.enter()).toBe(request);
+      visits[0].request.finish();
+      await visits[0].request.done;
+      expect(calls).toEqual([...prefix, 'request right', 'bind']);
+      click();
+      expect(door.enter()).toBe(request);
+      visits[0].bind.finish();
+      const result = await request;
+      expect(result).toMatchObject({ inSession: true, way: expect.any(String) });
+      click();
+      expect(await door.enter()).toEqual(result);
+      expect(calls).toEqual([...prefix, 'request right', 'bind', 'frame', 'opened']);
+      expect(noticeOf.hidden).toBe(true);
+      expect(visits).toHaveLength(1);
+    });
+  }
+
+  for (const stage of ['request', 'bind'] as const) {
+    it(`reports a real ${stage} failure once and accepts a new gesture`, async () => {
+      const { calls, visits, noticeOf, door, click } = page();
+      click();
+      const fault = new Error('Not granted.');
+      const failed = door.enter();
+      if (stage === 'bind') {
+        visits[0].request.finish();
+        await visits[0].request.done;
+      }
+      click();
+      visits[0][stage].fail(fault);
+      await expect(failed).rejects.toBe(fault);
+      expect(calls.filter(c => c === 'refused')).toHaveLength(1);
+      expect(noticeOf.textContent).toBe(refusedWords(fault.message));
+      click();
+      expect(noticeOf.hidden).toBe(true);
+      expect(visits).toHaveLength(2);
+      const next = door.enter();
+      visits[1].request.finish();
+      visits[1].bind.finish();
+      expect(await next).toMatchObject({ inSession: true });
+      visits[0].end();
+      expect(calls).not.toContain('left');
+    });
+  }
+
+  it('keeps the replacement when the old leave resolves after its end event', async () => {
+    const { open, door, calls, visits } = page();
+    const old = await open();
+    const leaving = door.leave();
+    old.end();
+    const next = await open();
+    old.end();
+    old.exit.finish();
+    expect(await leaving).toEqual({ inSession: true });
+    expect(await door.enter()).toMatchObject({ inSession: true });
+    expect(visits).toHaveLength(2);
+    expect(calls.filter(c => c === 'left')).toHaveLength(1);
+    next.end();
+    next.end();
+    expect(await door.leave()).toEqual({ inSession: false });
+    expect(calls.filter(c => c === 'left')).toHaveLength(2);
+  });
+
+  it('ignores an old end arriving after successful leave and a new entry', async () => {
+    const { open, door, calls, visits } = page();
+    const old = await open();
+    const leaving = door.leave();
+    old.exit.finish();
+    expect(await leaving).toEqual({ inSession: false });
+    const next = await open();
+    old.end();
+    expect(await door.enter()).toMatchObject({ inSession: true });
+    expect(visits).toHaveLength(2);
+    expect(calls.filter(c => c === 'left')).toHaveLength(1);
+    const failure = new Error('Cannot leave.');
+    const failed = door.leave();
+    next.exit.fail(failure);
+    await expect(failed).rejects.toBe(failure);
+    expect(await door.enter()).toMatchObject({ inSession: true });
+    expect(visits).toHaveLength(2);
+    next.end();
+    expect(calls.filter(c => c === 'left')).toHaveLength(2);
+  });
+});
+
+import { headsetDoor } from '../../src/capture/interface.ts';

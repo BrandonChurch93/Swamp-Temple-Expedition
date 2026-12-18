@@ -17,9 +17,10 @@ export function flooded(b: AreaBuilder): void {
   const under = b.state('under', 'at the kerb, the head under the water; no catch holds', { at: foot });
   const under1 = b.state('under1', `the head still under the water; 1 of the ${n} catches holds`, { at: foot });
   const holds = [under];
-  for (let k = 1; k < n; k += 1) holds.push(b.state(`catch${k}`, `the head up; ${k} of the ${n} catches ${k === 1 ? 'holds' : 'hold'}`));
+  // The catches change the way back from the side room, not the ledge a tool lies on (SP15).
+  for (let k = 1; k < n; k += 1) holds.push(b.state(`catch${k}`, `the head up; ${k} of the ${n} catches ${k === 1 ? 'holds' : 'hold'}`, { dropPlace: foot }));
   const door = b.moving('Far door')[0];
-  const open = b.state('open', `all ${n} catches hold, the far door sunk`);
+  const open = b.state('open', `all ${n} catches hold, the far door sunk`, { dropPlace: foot });
   holds.push(open);
 
   const down = b.act(b.earlier('roots', 'far'), 'walk', foot);

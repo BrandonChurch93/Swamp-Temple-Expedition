@@ -3021,6 +3021,9 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   p.settled(hand, 6);
   p.wait(0.5 + 0.4 * p.stream('grip').next());
   if (!done()) throw new Missed('the hand closed on it and the table does not have the act');
+  // For his brief look after letting go, hold the midpoint measured while he still has the ring.
+  // Otherwise his eyes follow it home and then aim where he guessed the first pull would end.
+  if (p.gaze === middle) p.gaze = middle();
   p.grip(hand, false);
   p.wait(0.25);
   p.duckM = under;

@@ -2,14 +2,16 @@
 // changed in place. It holds all that the drawing and the other folders read of the hands: where each hand is
 // and what it holds, where each thing is, the swing of the blade, the light held up, and every pick-up message
 // with its place, its words and whether it shows.
-import type { Pose, Vec3, World, WalkerPart } from '../walk/contract.ts';
+import type { Pose, Quat, Vec3, World, WalkerPart } from '../walk/contract.ts';
+import type { BuiltModel } from '../core/draw.ts';
 import { floorAt } from '../walk/state.ts';
-import { facing, ownMoveM } from '../walk/geometry.ts';
+import { facing, ownMoveM, quatTimes, turnedBy } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, type Body } from './places.ts';
+import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, sideOf, type Body } from './places.ts';
 import { wordsOf, type FarWords, type Message } from './messages.ts';
 import { stonesMade, type StonesPart } from './stones.ts';
+import { spannerHeld, spannerMade, type Spanner } from './spanner.ts';
 
 export interface HandPart {
   pose: Pose;
@@ -55,6 +57,134 @@ export interface HandsSlot {
    * the same bytes as before the stones were. ./systems.ts lays it into the slot that `settle` gives.
    */
   stones?: StonesPart;
+  /** One of the camp's old tools, not a required thing of the table. */
+  spanner?: Spanner;
+  /** The page and palm in their first world frame. Later poses apply only the change from that first grip. */
+  journal?: { hand: HandName; startTick: number; centre: Vec3; offset: Vec3; back: Quat; tilt: Quat; unlay: Quat; support: Vec3 };
+}
+
+/** Pure sampling: even drawing out of order never advances a grip or changes its pickup tick. */
+export function folioAt(grip: NonNullable<HandsSlot['journal']>, tick: number, world: World): NonNullable<BuiltModel['folio']> {
+  const { readSeconds, turnSeconds, yawDeg, bowRad, inkColour, leafGapM, inkLiftM, doorScale } = buildOf(world).journal;
+  const elapsed = (tick - grip.startTick) * world.tickSeconds;
+  const u = Math.max(0, Math.min(1, (elapsed - readSeconds) / turnSeconds));
+  const turn01 = u * u * (3 - 2 * u);
+  return { centre: [...grip.centre], yawDeg, turn01, bowRad, inkColour: [...inkColour], leafGapM, inkLiftM, doorScale };
+}
+
+/** Draw a two-hand read above the slab and an extended carry inside the passage. Keep close or overhead manipulation
+ * one-to-one, easing in the common translation from one body radius to two.
+ * The effective palm already includes any frame tracking. Never write the walk. */
+export function tuckJournal(world: World, slot: HandsSlot, turn01: number): HandsSlot {
+  const grip = slot.journal;
+  if (!grip) return slot;
+  const hand = slot.hands[grip.hand], palm = hand.pose;
+  const feet = slot.body.feet, radius = world.sources.config.walk.bodyWidthM / 2;
+  const reach = Math.hypot(palm.p[0] - feet[0], palm.p[2] - feet[2]);
+  if (reach <= radius) return slot;
+  const solids = world.sources.layout.areas.find((area) => area.unit === 'sideroom')?.solids;
+  if (!solids) return slot;
+
+  // Same spread frame as journalInHand, before undoing the file's baked yaw.
+  const delta = quatTimes(palm.q, grip.back), spread = quatTimes(delta, grip.tilt);
+  const offset = turnedBy(grip.offset, delta);
+  const { journal: book, lightThing, lanternBodyM, handSizeM } = buildOf(world);
+  const half = book.widthM / 2, depth = book.depthM / 2;
+  // The high tip in core/folio.ts is 46 mm above centre plus 27 mm of curl.
+  // The bend can add at most bowRad * sin(angle) to the straight leaf's sine.
+  const lift = turn01 === 1 ? 0 : half * Math.min(1, (1 + book.bowRad) * Math.sin(Math.PI * turn01));
+  const top = (46 + 27) / 1000 + book.leafGapM + book.inkLiftM + lift;
+  let minX = Infinity, maxX = -Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  for (const x of [-half, half]) for (const y of [-book.belowM, top]) for (const z of [-depth, depth]) {
+    const corner = turnedBy([x, y, z], spread);
+    minX = Math.min(minX, corner[0]);
+    maxX = Math.max(maxX, corner[0]);
+    maxY = Math.max(maxY, corner[1]);
+    minZ = Math.min(minZ, corner[2]);
+    maxZ = Math.max(maxZ, corner[2]);
+  }
+  const cx = palm.p[0] + offset[0], cy = palm.p[1] + offset[1], cz = palm.p[2] + offset[2];
+  let low = -Infinity, high = Infinity, ceiling = Infinity;
+  for (const wall of solids) {
+    if (!wall.size || wall.turn_y_deg) continue;
+    const [x, y, z] = wall.centre, [width, height, length] = wall.size;
+    // Let each inward face recede with horizontal separation, rather than
+    // snapping the book back as soon as a corner clears the end of a wall.
+    const give = Math.max(0, x - width / 2 - (cx + maxX), cx + minX - (x + width / 2)) - book.leafGapM;
+    switch (wall.name) {
+      case 'Jamb, left of the camera':
+      case 'Side passage wall, north':
+        high = Math.min(high, z - length / 2 + give - (cz + maxZ));
+        break;
+      case 'Jamb, right of the camera':
+      case 'Side passage wall, south':
+        low = Math.max(low, z + length / 2 - give - (cz + minZ));
+        break;
+      case 'Side passage roof':
+        ceiling = Math.min(ceiling, y - height / 2 + give - (cy + maxY));
+    }
+  }
+  const weight = Math.min(1, (reach - radius) / radius);
+  const other = grip.hand === 'main' ? 'other' : 'main';
+  const carrier = slot.hands[other], lamp = slot.things[lightThing];
+  const held = carrier.holds === lightThing && lamp?.place === 'hand' && lamp.pose;
+  const slab = held && solids.find((s) => s.name === 'Raised slab');
+  const jamb = held && solids.find((s) => s.name === 'Jamb, right of the camera');
+  const opposite = held && solids.find((s) => s.name === 'Jamb, left of the camera');
+  let up = 0, sideways = 0, lampUp = 0, lampAcross = 0;
+  if (slab && slab.size && !slab.turn_y_deg && jamb && jamb.size && !jamb.turn_y_deg &&
+      opposite && opposite.size && !opposite.turn_y_deg) {
+    const [x, y, z] = slab.centre, [w, h, l] = slab.size;
+    const surface = y + h / 2, palmHalf = handSizeM[1] / 2;
+    const clear = surface + lanternBodyM[1] + palmHalf + book.marginM;
+    // Both palms have their own reach. Fade out over a body radius beyond
+    // the slab's footprint and outside the vertical range of a low read.
+    const unit = (v: number) => Math.max(0, Math.min(1, v));
+    const near = (p: Vec3) => unit(1 - Math.max(0, Math.abs(p[0] - x) - w / 2,
+      Math.abs(p[2] - z) - l / 2, y - h / 2 - p[1], p[1] - clear) / radius);
+    const read = near(palm.p);
+    const pad = book.armRadiusM + book.marginM;
+    const south = jamb.centre[2] + jamb.size[2] / 2 + pad;
+    const north = opposite.centre[2] - opposite.size[2] / 2 - pad;
+    up = read * Math.max(0, surface + book.armRadiusM - palmHalf - palm.p[1]);
+    sideways = read * (Math.max(south, Math.min(north, palm.p[2])) - palm.p[2]);
+
+    // Looking from the jamb toward the slab, a right-hand book leaves
+    // the lantern on the reader's left. Don't pull a distant crossed hand
+    // through the spread. Measure from the book AFTER the passage clamp.
+    const side = sideOf(grip.hand) * Math.sign(jamb.centre[0] - x);
+    const centre = cz + weight * Math.max(low, Math.min(sideways, high));
+    const at = carrier.pose.p;
+    const extension = unit((Math.hypot(at[0] - feet[0], at[2] - feet[2]) - radius) / radius);
+    const local = weight * read * extension * near(at);
+    const separation = side * (at[2] - centre);
+    const space = half + lanternBodyM[2] / 2 + book.armRadiusM / 2 + book.marginM;
+    lampUp = local * Math.max(0, clear - at[1]);
+    lampAcross = local * side * unit(1 + separation / half) * Math.max(0, space - separation);
+  }
+  const across = weight * Math.max(low, Math.min(sideways, high));
+  const rise = weight * Math.min(ceiling, up);
+  let view = slot;
+  if (across !== 0 || rise !== 0) {
+    const p: Vec3 = [palm.p[0], palm.p[1] + rise, palm.p[2] + across];
+    view = { ...slot, hands: { ...slot.hands, [grip.hand]: { ...hand, pose: { ...palm, p } } } };
+  }
+  if (!held || (lampUp === 0 && lampAcross === 0)) return view;
+  const moved = ([x, y, z]: Vec3): Vec3 => [x, y + lampUp, z + lampAcross];
+  return {
+    ...view,
+    hands: { ...view.hands, [other]: { ...carrier, pose: { ...carrier.pose, p: moved(carrier.pose.p) } } },
+    things: { ...view.things, [lightThing]: { ...lamp, pose: { ...held, p: moved(held.p) } } },
+    light: slot.light?.hand === other ? { ...slot.light, at: moved(slot.light.at) } : slot.light,
+  };
+}
+
+/** Standing, held-up and tracked hands all keep the same ownership. The journal already
+ * stores a grip relative to its palm; the spanner instead carries an absolute pose. */
+export function withProps(world: World, slot: HandsSlot, view: HandsSlot): HandsSlot {
+  const tool = slot.spanner;
+  const spanner = tool?.hand ? spannerHeld(world, tool.rest, tool.hand, view.hands[tool.hand].pose) : tool;
+  return { ...view, ...(spanner && { spanner }), ...(slot.journal && { journal: slot.journal }) };
 }
 
 const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });
@@ -98,7 +228,12 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
   // A slot that is made holds the loose stones where the world lays them (./stones.ts, stonesMade; the lead's
   // rulings LR-16 and LR-17 of Dec 14, 2026, K3, way B): the system's make calls this alone, so every slot made
   // here, by the page or by a test, is the slot the drawing is handed. A world that lays none has no such field.
-  if (!before) { const made = stonesMade(world); if (made !== undefined) slot.stones = made; }
+  if (!before) {
+    const made = stonesMade(world);
+    if (made !== undefined) slot.stones = made;
+    const spanner = spannerMade(world);
+    if (spanner !== undefined) slot.spanner = spanner;
+  }
   if (before) {
     for (const h of HAND_NAMES) slot.hands[h].holds = before.hands[h].holds;
     for (const t of world.table.tools) if (before.things[t.id]) slot.things[t.id] = { ...before.things[t.id], pose: before.things[t.id].pose && copyPose(before.things[t.id].pose as Pose) };

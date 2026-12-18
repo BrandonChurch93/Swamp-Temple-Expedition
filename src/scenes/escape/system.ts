@@ -6,6 +6,7 @@
 // falls (src/walk/timing.ts); the boat goes along its line from the tick the walker boards it. The round door is the gate's
 // (the lead's line of Dec 3, 2026, 3:18 AM MT): this folder neither draws it nor moves it nor reports the act at it.
 import type { Floor, Ground, Place, Shape, System, Vec3, Water, World } from '../../walk/contract.ts';
+import { fireflies, type GlowStart } from '../../walk/fireflies.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { allMechanisms, buildWalkTable } from '../../walk/table.ts';
@@ -19,7 +20,7 @@ import { aboutCorner, alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
 import { BY_WALKER, KIND, START_UNIT_KEY } from '../logrun/words.ts';
 import { doorState, gapPoint, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
-import { thingOf } from '../area.ts';
+import { thingOf, solidOf, areaOf as layoutArea } from '../area.ts';
 import type { MovingShape } from '../../walk/contract.ts';
 import type { Stream } from '../../core/random.ts';
 import { overheadRoots, type OverheadRoot } from './overhead.ts';
@@ -55,7 +56,14 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * step below; the lead's rulings EC-42 and EC-43 of Dec 15, 2026). It is there only where it is above none: a slot
  * at rest, made at once or put back, and the slot of one who owes nothing bear none.
  */
-export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; owedM?: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean; owed?: OwedCue[]; shook?: Shook; grit?: Grit[]; whipped?: Whipped }
+export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; owedM?: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean; owed?: OwedCue[]; shook?: Shook; grit?: Grit[]; whipped?: Whipped; fireflies?: GlowStart }
+
+/** The points stay over the crossing, not relative to the travelling deck. */
+export function firefliesAt(slot: EscapeSlot, tick: number, world: World) {
+  if (!slot.fireflies || !released(slot, world)) return [];
+  const water = solidOf(layoutArea(world.sources, 'crossing'), 'Swamp water, crossing');
+  return fireflies(UNIT, water.centre, slot.fireflies, tick, world.tickSeconds);
+}
 
 /**
  * The most the walker can owe a room's water, in metres along the way out (`EscapeSlot.owedM`; the lead's ruling
@@ -964,7 +972,14 @@ export const system: System<EscapeSlot> = {
     // The rows of the table that the walk took since the tick before, as they are taken: a run among them owes its cues at events (`eventCuesNext`).
     const taken: ActRow[] = [];
     let slot = walked(before, world, tick.table().at, taken);
-    report(tick, reachOf(slot, world), (_reach, row) => { const next = mechanism.on(slot, row, world); slot = { ...next, at: row.to }; });
+    report(tick, reachOf(slot, world), (_reach, row) => {
+      const next = mechanism.on(slot, row, world);
+      slot = { ...next, at: row.to };
+      // Only a successful boarding, never the replay of a row by a preset.
+      if (!slot.fireflies && row.id === boarding(world.sources, world.table).act) {
+        slot = { ...slot, fireflies: { born: tick.tick, seed: tick.seed } };
+      }
+    });
     slot = walked(slot, world, tick.table().at, taken);
     // The sheet kept since he went through the gap is drawn no more once the round door is shut for good; the door
     // is the gate's, read as it stood a tick ago (and a world with no gate has no door to see it through).

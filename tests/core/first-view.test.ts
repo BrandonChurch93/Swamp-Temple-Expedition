@@ -587,6 +587,17 @@ describe('How to move', () => {
     // The words of the turning line that name the box are the box's own words.
     expect(turns).toContain(copy.SMOOTH_TURNING_WORDS);
   });
+
+  it('distinguishes holding the duck button from pressing the turn and pause buttons in the headset instructions', () => {
+    const lines = howToMoveLines(['W  forward']);
+    const headset = lines.indexOf(copy.IN_A_HEADSET_WORDS);
+    expect(headset).toBeGreaterThan(0);
+    expect(lines.slice(headset + 1).filter((line) => line.includes('button'))).toEqual([
+      `Hold the lower face button on the ${MAIN_HAND} controller to duck. Release it to rise.`,
+      `Press the upper button on the ${MAIN_HAND} controller to switch between snap and smooth turning.`,
+      `Press the upper button on the ${OTHER_HAND} controller to pause. Press it again to resume.`,
+    ]);
+  });
 });
 
 // index.html, by text. The rules of the style block: each selector with what it sets.

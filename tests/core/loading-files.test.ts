@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FILES_EVERY_MS, LOADING_FILES_ID, LOADING_ID, filesLine } from '../../src/capture/loading.ts';
+import { loadingFilesLine } from '../../src/capture/loading.ts';
 import { FILES_LOADED_WORDS, FILES_NOT_LOADED_WORDS, LOADING_WORDS } from '../../src/copy.ts';
 import { MODEL_ENDING, PUBLIC_DIR } from '../../src/core/models.ts';
 
@@ -44,6 +45,31 @@ describe('the count of the world\'s files beside the loading line', () => {
   it('is read by a timer of the page a few times a second', () => {
     expect(FILES_EVERY_MS).toBeGreaterThanOrEqual(100);
     expect(FILES_EVERY_MS).toBeLessThanOrEqual(1000);
+  });
+
+  it('says what the first view waits for after every model loaded', () => {
+    const counts = { files: 3, loading: 0, failed: 0 };
+    const view = { first: true, waiting: true };
+    expect(loadingFilesLine(counts, { ...view, worldCame: false })).toBe('3 of 3 model files loaded. Preparing the scene.');
+    expect(loadingFilesLine(counts, { ...view, worldCame: true })).toBe('3 of 3 model files loaded. Drawing the first view.');
+  });
+
+  it('leaves unknown, empty, incomplete or failed counts alone in both phases', () => {
+    for (const worldCame of [false, true]) {
+      for (const counts of [null, { files: 0, loading: 0, failed: 0 }, { files: 3, loading: 1, failed: 0 }, { files: 3, loading: 0, failed: 1 }]) {
+        expect(loadingFilesLine(counts, { first: true, waiting: true, worldCame })).toBe(filesLine(counts));
+      }
+    }
+  });
+
+  it('keeps the plain count outside the first view and on dismissal, including failures', () => {
+    for (const worldCame of [false, true]) {
+      for (const failed of [0, 1]) {
+        const counts = { files: 3, loading: 0, failed };
+        expect(loadingFilesLine(counts, { first: false, waiting: true, worldCame })).toBe(filesLine(counts));
+        expect(loadingFilesLine(counts, { first: true, waiting: false, worldCame })).toBe(filesLine(counts));
+      }
+    }
   });
 });
 

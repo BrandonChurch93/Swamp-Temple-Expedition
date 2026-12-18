@@ -18,7 +18,7 @@ import { before, hookName, readFrom } from './sight.ts';
 import { handsWith, holding } from './shapes.ts';
 import { settle, type HandsSlot } from './slot.ts';
 import { systems } from './systems.ts';
-import { Walk, sources, spied, ticksUntil } from './testing.ts';
+import { Walk, sources, spied, ticksUntil, wayTo } from './testing.ts';
 
 const PLACES: readonly ToolPlace[] = ['found', 'hand', 'rides', 'down', 'lost', 'done'];
 const units = Object.keys(sources.config.units);
@@ -487,6 +487,51 @@ describe('a thing that comes back by itself (kit/03-METHOD.md, Words in the worl
     expect(w.state.tick - let_).toBe(back);
   };
 
+  // The scenes' stand-in puts the last place under the walker only after his hands are ready.
+  const atLastPlace = () => {
+    const w = new Walk({ preset: 'escape' });
+    const { id, hand, second } = inHand(w);
+    const last = w.world.table.last;
+    const way = allActs(w.world.table).find((a) => a.to === last && a.needs?.inHand?.includes(id))!;
+    // These feet stay at the preset. Give the approach to the stand-in in one tick, so no turn back over
+    // a doorway is inferred from the unmoving feet between acts. The last going itself is the walk's.
+    const approach = wayTo(w.world, w.table.at, way.from);
+    w.scene(...approach);
+    expect(w.told.said).toHaveLength(approach.length);
+    for (const result of w.told.said) expect(result.ok).toBe(true);
+    expect(w.table.at).toBe(way.from);
+    w.tick({ [hand]: { closed: true }, [second]: { closed: true } });
+    expect(w.hands.things[id].loose).toBe(false);
+    const width = sources.config.walk.bodyWidthM;
+    w.world.ground.places.push({ state: last, shape: { kind: 'round', centre: w.state.walker.feet, radiusM: width, heightM: width } });
+    return { w, id, hand, second, last, from: way.from };
+  };
+
+  it('waits at the last place if the hand lets go on the very tick the way needs the thing in hand', () => {
+    const { w, id, hand, last, from } = atLastPlace();
+    w.tick({ [hand]: { closed: false } });
+    expect(w.table.tools[id]).toBe('lost');
+    expect(handsWith(w.hands, id)).toEqual([]);
+    expect(w.table.at).toBe(from);
+    untilBack(w, w.state.tick);
+    expect(w.table.at).toBe(from);
+    expect(w.table.tools[id]).toBe('hand');
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    w.tick();
+    expect(w.table.at).toBe(last);
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+  });
+
+  it('goes on the very tick the other hand opens, and still lets go after the last place', () => {
+    const { w, id, hand, second, last } = atLastPlace();
+    w.tick({ [second]: { closed: false } });
+    expect(w.table.at).toBe(last);
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    w.tick({ [hand]: { closed: false } });
+    expect(w.table.at).toBe(last);
+    expect(w.table.tools[id]).toBe('lost');
+  });
+
   it('is back on the ground in front of the walker, within reach, where its returnsTo says so: the stone disc let go over no floor has no place and no words, lies before his feet after messages.returnSeconds, and both hands take it there', () => {
     const disc = toolOf(new Walk(), Object.entries(sources.config.hands.items).find(([, item]) => (item as { hand: string }).hand === 'both')?.[0] as string);
     expect(disc.returnPlace).toBe('down');
@@ -693,4 +738,44 @@ describe('a thing let go over the deep pool (config messages.unreachable)', () =
     const v = letGo(beside[0], beside[2]);
     expect(v.w.table.tools[v.tool.id]).toBe('down');
   });
+});
+
+import { shutSolid, shutWay, wordsMade } from './messages.ts';
+
+describe('a dropped tool at the shut way: the sight line belongs to this view', () => {
+  for (const shape of ['box', 'cylinder']) {
+    it('moves the words before a ' + shape + ' and restores the exact clear placement', () => {
+      const w = new Walk(), way = shutWay(w.world)!, curtain = shutSolid(w.world);
+      const id = way.wants[0], distance = w.world.table.numbers.readDistanceM;
+      const table = structuredClone(w.table);
+      table.at = way.from;
+      for (const tool of way.wants) table.tools[tool] = 'rides';
+      table.tools[id] = 'down';
+      // Keep the posts for the take messages. Without a curtain the table alone marks the shut way.
+      const blocker = { name: 'pillar', kind: 'wall', moves: false, shape, turn_y_deg: 35,
+        centre: [1000, 1, -distance / 2], size: [0.4, 3, 0.3] };
+      const layout = sources.layout;
+      const areas = layout.areas.map(a => ({ ...a, solids: a.solids.filter(s => s !== curtain) }));
+      areas[0].solids.push(blocker);
+      const world = { ...w.world, sources: { ...sources, layout: { ...layout, areas } } };
+      const line = (x: number, z: number) => {
+        const pose: Pose = { p: [x, 0, z], q: [0, 0, 0, 1] };
+        const things = { ...w.hands.things, [id]: { ...w.hands.things[id], place: table.tools[id], pose } };
+        const result = wordsMade(world, table, things, [x, 1, 0], [], {});
+        return result.messages.find(m => m.id === id + '.dropped.shutWay')!;
+      };
+      const clear = line(1020, -4);
+      expect(clear.showing).toBe(true);
+      expect(clear.at).toEqual([1020, 1, -distance]);
+      const blocked = line(1000, -4);
+      expect(blocked.at![2]).toBeGreaterThan(-distance / 2);
+      expect(blocked.at![2]).toBeLessThan(0);
+      expect(line(1000, 4).at).toEqual([1000, 1, distance]);
+      expect(line(1020, -4)).toEqual(clear);
+      expect(line(1000, -4)).toEqual(blocked);
+      blocker.centre[0] = 1020;
+      expect(line(1000, -4).at).toEqual([1000, 1, -distance]);
+      expect(line(1020, -4).at![2]).toBe(blocked.at![2]);
+    });
+  }
 });

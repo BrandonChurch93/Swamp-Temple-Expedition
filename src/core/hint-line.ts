@@ -8,6 +8,10 @@
 // changes what it is given, so both run in node as they run on the page (../capture/interface.ts reads the
 // state after a tick and writes the sentence into the page's element).
 import data from './hints.json';
+import type { HandsSlot } from '../hands/slot.ts';
+import type { HandName } from '../walk/contract.ts';
+import type { GateSlot } from '../scenes/gate/system.ts';
+import type { LogRunSlot } from '../scenes/logrun/system.ts';
 
 /** A row of ./hints.json: an act of the walk's outline, the states it is done in, and its sentence. */
 export interface HintRow {
@@ -19,6 +23,21 @@ export interface HintRow {
   states: readonly string[];
   words: string;
   standIn: boolean;
+  /** Display only, in place of an already owed disc gesture. */
+  recovery?: { words: string; standIn: boolean };
+  pickupRecovery?: { desktop: string; loweredDesktop?: string; headset: string; approach: string; standIn: boolean };
+  /** Show the way past the still logs before the door reaches its last gap. */
+  beforeGap?: { words: string; standIn: boolean };
+  /** In these states the thing still lies where it was found. Keep the row's place in the order. */
+  whenFound?: { states: readonly string[]; words: string; standIn: boolean };
+  /** Keep the tool in hand instead of stowing it if another thing has not yet been taken. */
+  whenUncollected?: { states: readonly string[]; thing: string; words: string; standIn: boolean };
+  /** Before an act that needs a free hand, when both palms are occupied. */
+  whenHandsFull?: { tools: readonly string[]; words: string; standIn: boolean };
+  /** Things the walker must carry first, in the order to fetch them. */
+  whenMissing?: readonly { thing: string; found: string; dropped: string; droppedFrom: string; standIn: boolean }[];
+  /** One group per shared place of the table; the words locate a thing out of hand's reach. */
+  whenDown?: readonly { states: readonly string[]; words: string; standIn: boolean }[];
   /** Where the sentence is one the config already has: where. */
   wordsFrom?: string;
   /**
@@ -58,6 +77,13 @@ export interface Hints {
   afterSeconds: number;
   rows: readonly HintRow[];
   tells?: readonly TellRow[];
+  toolRecovery?: Partial<Record<'machete' | 'lantern', {
+    rides: string; down: string; missedDesktop?: string; missedController?: string; missedHand?: string; approach?: string; standIn: boolean;
+  }>>;
+}
+
+interface PickupReader {
+  pickupKind(name: HandName): 'controller' | 'hand' | undefined;
 }
 
 export const HINTS: Hints = data;
@@ -68,9 +94,60 @@ export const HINTS: Hints = data;
  * `afterSeconds`; null before that, null where the state owes no act that has a sentence (a plain walk on, the
  * last state, a state off the rows), and null once every such act of the state is done.
  */
-export function hintLine(hints: Hints, at: string, done: readonly string[], secondsSinceAct: number): string | null {
-  const owed = hints.rows.find((row) => row.states.includes(at) && !done.includes(row.act));
-  return owed !== undefined && secondsSinceAct >= hints.afterSeconds ? owed.words : null;
+export function hintLine(hints: Hints, at: string, done: readonly string[], secondsSinceAct: number, tools?: Readonly<Record<string, string>>, lies?: Readonly<Record<string, string>>): string | null {
+  return lineFor(undefined, hints, at, done, secondsSinceAct, tools, lies);
+}
+
+/** Loose things have no table place. Count palms, not objects or closed grips.
+ * Read this at display time only: letting go of a prop does not restart the wait. */
+function bothOccupied(state: unknown): boolean {
+  const slot = (state as { slots?: { hands?: HandsSlot } } | null)?.slots?.hands;
+  if (!slot) return false;
+  const stones = slot.stones?.stones;
+  const occupied = (hand: 'main' | 'other') => {
+    const holds = slot.hands?.[hand]?.holds;
+    return (typeof holds === 'string' && holds.length > 0) || slot.spanner?.hand === hand ||
+      (Array.isArray(stones) && stones.some((stone) => stone?.is === 'held' && stone.hand === hand));
+  };
+  return occupied('main') && occupied('other');
+}
+
+function lineFor(state: unknown, hints: Hints, at: string, done: readonly string[], secondsSinceAct: number, tools?: Readonly<Record<string, string>>, lies?: Readonly<Record<string, string>>): string | null {
+  if (!(secondsSinceAct >= hints.afterSeconds)) return null;
+  for (const row of hints.rows) {
+    if (done.includes(row.act)) continue;
+    if (row.whenDown && row.thing !== null && tools?.[row.thing] === 'down' && row.whenDown.some((place) => place.states.includes(at))) {
+      const droppedAt = lies?.[row.thing];
+      const where = row.whenDown.find((place) => place.states.includes(droppedAt ?? ''));
+      // There is no walk back until the second cut. Name the place without telling him to turn back.
+      if (!where?.states.includes(at)) return where?.words ?? null;
+      const stow = hints.rows.find((r) => r.verb === 'stow' && r.thing !== null && tools[r.thing] === 'hand');
+      return stow?.words ?? row.words;
+    }
+    if (row.whenFound?.states.includes(at) && row.thing !== null && tools?.[row.thing] === 'found') return row.whenFound.words;
+    if (row.states.includes(at)) {
+      if (tools && row.whenMissing) {
+        let missing = false;
+        for (const need of row.whenMissing) {
+          const place = tools[need.thing];
+          if (place === 'hand' || place === 'rides') continue;
+          if (place === 'found') return need.found;
+          if (place === 'down') return need.dropped;
+          // A lost thing comes back by itself. Another might still be fetched.
+          missing = true;
+        }
+        if (missing) return null;
+      }
+      const keep = row.whenUncollected;
+      if (keep && row.verb === 'stow' && typeof row.thing === 'string' && tools?.[row.thing] === 'hand'
+        && Array.isArray(keep.states) && keep.states.includes(at)
+        && typeof keep.thing === 'string' && keep.thing && tools[keep.thing] === 'found'
+        && typeof keep.words === 'string' && keep.words.trim()) return keep.words;
+      const full = row.whenHandsFull;
+      return full && (full.tools.every((tool) => tools?.[tool] === 'hand') || bothOccupied(state)) ? full.words : row.words;
+    }
+  }
+  return null;
 }
 
 /**
@@ -93,10 +170,10 @@ export function doneByTools(hints: Hints, at: string, tools: Readonly<Record<str
 }
 
 /** What the watcher reads of a state: the table's part of the walker (src/walk/types.ts, Walker), or null where a state has none. */
-function tableOf(state: unknown): { at: string; tools: Record<string, string>; hits?: unknown; fight?: unknown } | null {
-  const table = (state as { walker?: { table?: { at?: unknown; tools?: unknown; hits?: unknown; fight?: unknown } } } | null)?.walker?.table;
+function tableOf(state: unknown): { at: string; tools: Record<string, string>; lies?: Record<string, string>; hits?: unknown; fight?: unknown } | null {
+  const table = (state as { walker?: { table?: { at?: unknown; tools?: unknown; lies?: Record<string, string>; hits?: unknown; fight?: unknown } } } | null)?.walker?.table;
   if (!table || typeof table.at !== 'string' || typeof table.tools !== 'object' || table.tools === null) return null;
-  return { at: table.at, tools: table.tools as Record<string, string>, hits: table.hits, fight: table.fight };
+  return { at: table.at, tools: table.tools as Record<string, string>, lies: table.lies, hits: table.hits, fight: table.fight };
 }
 
 /**
@@ -117,6 +194,152 @@ export function tellLine(hints: Hints, state: unknown, inHeadset = false): strin
   return row?.words ?? null;
 }
 
+/** A closed grip alone tells us nothing about what the palm carries. */
+function missedDisc(slot: HandsSlot | undefined, tools: Record<string, string>, place: 'found' | 'down' = 'found'): boolean {
+  if (!slot || tools.disc !== place || Object.values(tools).includes('hand')) return false;
+  const { main, other } = slot.hands ?? {};
+  if (main?.closed !== true || main.holds !== null || other?.closed !== true || other.holds !== null) return false;
+  if (slot.journal !== undefined || (slot.spanner !== undefined && slot.spanner?.hand !== null)) return false;
+  const stones = slot.stones?.stones;
+  return slot.stones === undefined || (Array.isArray(stones) &&
+    stones.every(stone => stone?.is === 'lies' || stone?.is === 'flies' || stone?.is === 'gone'));
+}
+
+/** Use the current grip, not a remembered attempt: releasing or closing again need not change the table. */
+function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string): string {
+  const { at, tools } = table;
+  const turning = at === 'gate.fitted';
+  if (!turning && at !== 'crossing.shallows' && at !== 'gate.backShallows') return owed;
+  const verb = turning ? 'turn' : 'take';
+  const row = hints.rows.find(r => r.act === verb + ' disc' && r.verb === verb && r.thing === 'disc' &&
+    r.states.includes(at) && r.words === owed);
+  const words = row?.recovery?.words;
+  if (typeof words !== 'string' || !words.trim()) return owed;
+  const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
+  if (!turning) return missedDisc(slots?.hands, tools) ? words : owed;
+  const gate = slots?.gate;
+  return gate?.disc === 'fitted' && Number.isFinite(gate.turnedDeg) && gate.turnedDeg !== 0 &&
+    gate.turning === false && gate.handsDeg === null ? words : owed;
+}
+
+/** A missed pickup needs a closed, empty palm on the side that dropped the tool.
+ * Stones and the spanner do not appear in holds. An incomplete prop record proves nothing. */
+function missedPickup(slot: HandsSlot | undefined, tool: string): HandName | false {
+  const thing = slot?.things?.[tool];
+  if (!slot || thing?.place !== 'down') return false;
+  const hand = thing.lastHand;
+  if (hand !== 'main' && hand !== 'other') return false;
+  const palm = slot.hands?.[hand];
+  if (palm?.closed !== true || palm.holds !== null) return false;
+  const opposite = hand === 'main' ? 'other' : 'main';
+  if (slot.spanner !== undefined && slot.spanner?.hand !== null && slot.spanner?.hand !== opposite) return false;
+  if (slot.stones === undefined) return hand;
+  const stones = slot.stones?.stones;
+  if (!Array.isArray(stones)) return false;
+  for (const stone of stones) {
+    if (stone?.is === 'held' && stone.hand === opposite) continue;
+    if (stone?.is !== 'lies' && stone?.is !== 'flies' && stone?.is !== 'gone') return false;
+  }
+  return hand;
+}
+
+function pickupPoint(p: unknown): p is [number, number, number] {
+  return Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+}
+
+/** Only the distance on the ground matters, but an incomplete pose proves nothing. */
+function beyondPickup(feet: unknown, palm: unknown, drop: unknown, distance?: number): boolean {
+  if (distance === undefined || !Number.isFinite(distance) || distance <= 0) return false;
+  return pickupPoint(feet) && pickupPoint(palm) && pickupPoint(drop) &&
+    Math.hypot(feet[0] - drop[0], feet[2] - drop[2]) > distance &&
+    Math.hypot(palm[0] - drop[0], palm[2] - drop[2]) > distance;
+}
+
+/** Opening either hand retires the advice immediately, without resetting the ordinary pickup wait. */
+function droppedDiscWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, distance?: number, loweredHeadM?: number): string {
+  const { at, tools, lies } = table;
+  if (at !== 'causeway.open' && at !== 'gate.socket') return owed;
+  const row = hints.rows.find(r => r.act === 'pick up disc' && r.verb === 'pick up' && r.thing === 'disc' &&
+    r.states.includes(at) && r.words === owed);
+  const advice = row?.pickupRecovery;
+  const where = lies?.disc;
+  if (!advice || typeof where !== 'string' || !row?.whenDown?.some(group => group.states.includes(at) && group.states.includes(where))) return owed;
+  const view = state as { walker?: { feet?: unknown }; slots?: { hands?: HandsSlot } };
+  const slot = view.slots?.hands;
+  if (!slot || !missedDisc(slot, tools, 'down') || slot.things?.disc?.place !== 'down') return owed;
+  if (Object.values(slot.things).some(thing => !thing?.place || thing.place === 'hand')) return owed;
+  const feet = view.walker?.feet, drop = slot.things.disc.pose?.p;
+  const main = slot.hands.main.pose?.p, other = slot.hands.other.pose?.p;
+  if (!pickupPoint(feet) || !pickupPoint(drop) || !pickupPoint(main) || !pickupPoint(other) ||
+      distance === undefined || !Number.isFinite(distance) || distance <= 0) return owed;
+  const far = beyondPickup(feet, main, drop, distance) && beyondPickup(feet, other, drop, distance);
+  const words = far ? advice.approach : inHeadset ? advice.headset : advice.desktop;
+  if (!far && !inHeadset && typeof words === 'string' && words.trim() &&
+      loweredHeadM !== undefined && Number.isFinite(loweredHeadM) && loweredHeadM > 0) {
+    const eyes = slot.body?.eyesUpM, low = advice.loweredDesktop;
+    // bodyOf subtracts the floor from the world head. Repeat that arithmetic rather than guessing a tolerance.
+    if (Number.isFinite(eyes) && eyes > 0 && (eyes === loweredHeadM || eyes === feet[1] + loweredHeadM - feet[1]) &&
+        typeof low === 'string' && low.trim()) return low;
+  }
+  return typeof words === 'string' && words.trim() ? words : owed;
+}
+
+/** Undefined keeps the owed row. Silence and recovery are not a telling of that row. */
+function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, reader?: PickupReader | null, readDistanceM?: number): string | null | undefined {
+  const { at, tools } = table;
+  const curtain = at === 'boardwalk.curtain';
+  const early = at === 'causeway.vines' || at === 'gate.vines' ? 'cut vines' : at === 'logrun.sill' ? 'cut rope' : undefined;
+  const act = curtain ? 'cut curtain' : early ? early : at === 'roots.murals' ? 'light murals'
+    : at === 'roots.curtains' || at === 'heart.altar' ? 'cut roots'
+    : at === 'roots.thin' ? 'cut thin roots' : at === 'roots.webs' ? 'cut webs' : undefined;
+  if (!act) return undefined;
+  const row = hints.rows.find(r => r.states.includes(at) && (curtain || r.words === owed));
+  if (row?.act !== act || row.verb + ' ' + row.thing !== act) return undefined;
+  const lighting = act === 'light murals';
+  if (lighting && (state as { slots?: { roots?: { lit?: unknown } } }).slots?.roots?.lit === true) return null;
+  let tool: 'lantern' | 'machete' = lighting ? 'lantern' : 'machete';
+  if (curtain) {
+    // Follow the first reachable need in dock order, not whichever palm missed.
+    const need = row.whenMissing?.find(n => tools[n.thing] === 'found' || tools[n.thing] === 'down');
+    if (!need || (need.thing !== 'machete' && need.thing !== 'lantern') ||
+      tools[need.thing] !== 'down' || need.dropped !== owed || hints.toolRecovery?.[need.thing]?.down !== owed) return undefined;
+    tool = need.thing;
+  }
+  const place = tools[tool];
+  if (place === 'lost') return null;
+  if (early && place !== 'down') return undefined;
+  if (place !== 'rides' && place !== 'down') return undefined;
+  const recovery = hints.toolRecovery?.[tool];
+  const words = recovery?.[place];
+  if (typeof words !== 'string' || !words.trim()) return undefined;
+  const fallback = curtain ? undefined : words;
+  const where = table.lies?.[tool];
+  if (place !== 'down' || (where !== undefined && where !== at) || (inHeadset && !reader)) return fallback;
+  const view = state as { walker?: { feet?: unknown }; slots?: { hands?: HandsSlot } };
+  const slot = view.slots?.hands;
+  const hand = missedPickup(slot, tool);
+  if (!hand) return fallback;
+  const kind = inHeadset ? reader?.pickupKind(hand) : undefined;
+  const missed = !inHeadset ? recovery?.missedDesktop
+    : kind === 'controller' ? recovery?.missedController : kind === 'hand' ? recovery?.missedHand : undefined;
+  if (typeof missed !== 'string' || !missed.trim()) return fallback;
+  const approach = recovery?.approach;
+  if (typeof approach === 'string' && approach.trim() &&
+    beyondPickup(view.walker?.feet, slot?.hands?.[hand]?.pose?.p, slot?.things?.[tool]?.pose?.p, readDistanceM)) return approach;
+  return missed;
+}
+
+/** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.
+ * Read the world head, already turned by the rig. The Z component of its rotated forward vector
+ * (0, 0, -1) is 2(x² + y²) - 1 for a unit quaternion. Sideways and vertical are not away. */
+function facesAway(q: unknown): boolean {
+  if (!Array.isArray(q) || q.length !== 4) return false;
+  const [x, y, z, w] = q;
+  if (![x, y, z, w].every(Number.isFinite)) return false;
+  const norm = x * x + y * y + z * z + w * w;
+  return Math.abs(norm - 1) < 1e-5 && 2 * (x * x + y * y) / norm - 1 > 1e-9;
+}
+
 /**
  * The watcher: given the state after each tick, it counts the ticks since the table last took an act and gives
  * the rule's sentence. The table took an act where its state, a tool's place or the fight's count differs from
@@ -130,7 +353,7 @@ export class HintWatch {
   private readonly toldAt = new Map<string, number>();
   private shownTick = 0;
 
-  constructor(private readonly hints: Hints = HINTS) {}
+  constructor(private readonly hints: Hints = HINTS, private readonly readDistanceM?: number, private readonly desktopLoweredHeadM?: number) {}
 
   /** After a tick: the sentence to show, or null. `tick` is the state's tick, and `tickHz` the ticks of a second. */
   after(state: unknown, tick: number, tickHz: number): string | null {
@@ -142,7 +365,7 @@ export class HintWatch {
       this.mark = mark;
       this.sinceTick = tick;
     }
-    return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz);
+    return lineFor(state, this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz, table.tools, table.lies);
   }
 
   /**
@@ -151,22 +374,52 @@ export class HintWatch {
    * A sentence said once is given in one telling and no more while the table stands in the row's state
    * (tests/core/hint-once.test.ts); once the table has left that state it is told again on coming back.
    */
-  shown(state: unknown, tick: number, tickHz: number, inHeadset = false): string | null {
+  shown(state: unknown, tick: number, tickHz: number, inHeadset = false, reader?: PickupReader | null): string | null {
     let owed = this.after(state, tick, tickHz);
     // A tick before the last one shown: the walk was started again, and what was told is forgotten.
     if (tick < this.shownTick) this.toldAt.clear();
     this.shownTick = tick;
     // A sentence said once (the lead's ruling of Dec 10, 2026, 10:51 PM MT): one telling, as long as the wait
     // before it (`afterSeconds`), from the tick it first shows; after that not again, however long he stands.
-    const at = tableOf(state)?.at;
+    const table = tableOf(state);
+    const at = table?.at;
     // The table has left the row's state: its telling is forgotten, so one who walks out and in again is told once more
     // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
     if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
+    if (owed !== null && table) {
+      const recovery = toolWords(this.hints, state, table, owed, inHeadset, reader, this.readDistanceM);
+      if (recovery !== undefined) return tellLine(this.hints, state, inHeadset) ?? recovery;
+    }
     const once = owed === null || at === undefined ? undefined : this.hints.rows.find((row) => row.once === true && row.words === owed && row.states.includes(at));
     if (once !== undefined) {
       const began = this.toldAt.get(once.act);
       if (began === undefined) this.toldAt.set(once.act, tick);
       else if ((tick - began) / tickHz >= this.hints.afterSeconds) owed = null;
+    }
+    // On page and in session the ride can end before the usual wait. The boarding stamp, unlike
+    // boat travel alone, excludes presets. Show only during the early stretch, never again at 12 s.
+    if (at === 'escape.boat') {
+      const ride = state as { slots?: { escape?: { at?: string; boatM?: number; fireflies?: { born?: number } } }; walker?: { head?: { q?: unknown } } };
+      const slot = ride.slots?.escape;
+      const m = slot?.boatM;
+      if (slot?.at === at && Number.isFinite(slot.fireflies?.born) && typeof m === 'number' && Number.isFinite(m) && m > 0) {
+        const look = this.hints.rows.find(row => row.act === 'look back' && row.states.includes(at));
+        if (look) owed = m >= 3.25 && m < 7.8 && facesAway(ride.walker?.head?.q) ? look.words : null;
+      }
+    }
+    if (owed !== null && table) owed = discWords(this.hints, state, table, owed);
+    if (owed !== null && table) owed = droppedDiscWords(this.hints, state, table, owed, inHeadset, this.readDistanceM, this.desktopLoweredHeadM);
+    if (at === 'escape.logrun' && owed !== null) {
+      // The door follows the walk, never the clock. At its last gap it stays there even if the walker backs up.
+      const slots = (state as { slots?: { logrun?: LogRunSlot; gate?: GateSlot } }).slots;
+      const gate = slots?.gate;
+      if (slots?.logrun?.at === at && slots.logrun.dead === true && gate?.closing === 'follows' &&
+          Number.isFinite(gate.closedShare) && gate.closedShare >= 0 && gate.closedShare < 1) {
+        const row = this.hints.rows.find(r => r.act === 'squeeze through gap' && r.verb === 'squeeze through' &&
+          r.thing === 'gap' && r.states.includes(at) && r.words === owed);
+        const words = row?.beforeGap?.words;
+        if (typeof words === 'string' && words.trim()) owed = words;
+      }
     }
     return tellLine(this.hints, state, inHeadset) ?? owed;
   }

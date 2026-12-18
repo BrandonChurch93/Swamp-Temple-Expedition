@@ -32,6 +32,8 @@ export const OVER_CANVAS: Record<string, Record<string, string>> = {
   notice: { first: MAY, walk: MAY, review: MAY, capture: MAY, session: MAY },
   // The list of keys. KNOWN below names its one case at a capture address.
   keys: { first: UNDER, walk: MAY, review: MAY, capture: NEVER, session: MAY },
+  // Paging guide for the eligible, visible live desktop list only while its lines overflow.
+  keyGuide: { first: NEVER, walk: MAY, review: MAY, capture: NEVER, session: NEVER },
   // The line of the next owed act, beside the list of keys.
   hint: { first: NEVER, walk: MAY, review: MAY, capture: NEVER, session: MAY },
   // The old button of a headset and its box, where a session is offered.

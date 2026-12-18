@@ -6,19 +6,27 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { builtWaterOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+import type { System, TickContext } from '../../walk/contract.ts';
+import { moveToward } from '../../walk/drive.ts';
+import { setBackPresets, stepState } from '../../walk/state.ts';
+import { pointAt } from '../area.ts';
+import { system } from './system.ts';
+import { walkSeam } from '../../capture/walked.ts';
+import { gatherDrawings, gatherHandsSlots } from '../../capture/world.ts';
+import { builtWaterOf, markFaultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { partOf, thingOf } from '../area.ts';
 import { CUT, cutBuildOf, cutRow } from '../cut.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
-import { makeState } from '../../walk/state.ts';
-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { makeState, makeWorld, stillInputs } from '../../walk/state.ts';
+import { gatherSystems } from '../../walk/systems.ts';
+import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
 import { bedSolids, builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
 import { builtVines } from './draw.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
 import type { Pose } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
-import { middleAt } from '../afloat-pose.ts';
+import { adriftAt, middleAt } from '../afloat-pose.ts';
 import { fallingModels, type ModelTable } from '../boardwalk/models.ts';
 import { afloatOf, drawing, type AfloatLength } from './draw.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
@@ -79,6 +87,140 @@ function stillWorld(): World {
   for (const length of Object.values(afloat.lengths)) { length.driftM = 0; length.turnDeg = 0; }
   return { ...world, sources: { ...sources, config } };
 }
+
+describe('the cut lengths meeting the water', () => {
+  const { row } = cutRow(world, UNIT);
+  const build = cutBuildOf(sources, UNIT);
+  const hz = sources.config.clock.tickHz;
+  const duration = Math.round(build.fallSeconds * hz);
+  const keep = Math.round(sources.config.walk.ringKeepSeconds * hz);
+  const slot = (s: ReturnType<typeof stateIn>) => s.slots[UNIT] as CausewaySlot;
+  const cut = () => swing(stateIn(UNIT, tableBefore(row.id)), UNIT, bladeHand(UNIT), build.swings);
+
+  it('keeps the nose contact through a cut and exit, not a preset, early exit or reset at impact', () => {
+    let ctx!: TickContext;
+    const tap: System<CausewaySlot> = { ...system, step(s, t) { ctx = t; return system.step(s, t); } };
+    const w = makeWorld(sources, [tap]);
+    const still = stillInputs(w);
+    const [x, , z] = pointAt(sources, UNIT, 2);
+    let state = makeState(w, SEED, UNIT);
+    const hit = { bornTick: 137, at: [-6.1, -1.2, 18.6 - 1.8 / 2 + 0.7 / 4] };
+    const mark = { ...hit, unit: UNIT, part: 'causeway.swamp-water-causeway-left', strength: 1 };
+    const check = (s: CausewaySlot, n: number, wet: boolean) => {
+      const saved = structuredClone(s);
+      if (wet) expect(s.snakeHit).toStrictEqual(hit);
+      else expect(s).not.toHaveProperty('snakeHit');
+      const marks = drawing.marks!(s, n, w);
+      expect(marks).toStrictEqual(wet ? [mark] : []);
+      expect(markFaultsOf(marks, n, [UNIT])).toStrictEqual([]);
+      expect(s).toStrictEqual(saved);
+    };
+    const change = (s: CausewaySlot, at: string, n: number) =>
+      system.step(s, { ...ctx, tick: n, table: () => ({ ...state.walker.table, at }) });
+    check(slot(makeState(w, SEED, 'gate')), 0, false);
+    state = stepState(w, state, still).state;
+    check(slot(state), 1, false);
+    while (state.tick < 144) {
+      state = stepState(w, state, { ...still, move: moveToward(w, state, still, [x, z]) }).state;
+      check(slot(state), state.tick, state.tick >= 137);
+      if (state.tick === 136) check(change(slot(state), 'gate.vines', 137), 137, false);
+      if (state.tick === 137) {
+        const reset = system.putBack!(slot(state), { ...ctx, row: setBackPresets(w)[0].row });
+        expect(reset).not.toHaveProperty('snakeBorn');
+        check(reset, 137, false);
+      }
+    }
+    expect(slot(state)).not.toHaveProperty('snakeBorn');
+    const reset = system.putBack!(slot(state), { ...ctx, row: setBackPresets(w)[0].row });
+    const open = change(reset, 'causeway.open', 145);
+    expect(open.vines.cut).toBe(true);
+    check(open, 145, true);
+    const gone = change(open, 'gate.vines', 137 + keep);
+    check(gone, 137 + keep, true);
+    check(change(gone, 'gate.vines', 138 + keep), 138 + keep, false);
+    const fallen = slot(cut());
+    let down = fallen;
+    for (let n = 0; n < duration; n++) down = change(down, 'causeway.open', 145 + n);
+    const at = 145 + duration;
+    const vines = drawing.marks!(down, at, w);
+    expect(vines.length).toBeGreaterThan(0);
+    expect(drawing.marks!({ ...down, snakeHit: reset.snakeHit }, at, w)).toStrictEqual([...vines, mark]);
+  });
+
+  it('leaves one stationary ring per floating node at impact, not at its later drifting position', () => {
+    let state = cut();
+    // The swing helper moves once and holds once: the last move, not the hold, made the cut.
+    const last = 2 * build.swings - 1;
+    const born = last + duration;
+    expect(slot(state).vines.passes?.at(-1)?.tick).toBe(last);
+    expect(slot(state).vines.fallenTicks).toBe(1);
+    while (state.tick < born) {
+      expect(drawing.marks!(slot(state), state.tick, world)).toEqual([]);
+      state = tick(state, stillInputs(world));
+    }
+    const part = slot(state);
+    expect(part.vines.fallenTicks).toBe(duration);
+    const saved = JSON.stringify(part);
+    const at = (n: number) => drawing.marks!(part, n, world);
+    const rings = at(born);
+    expect(markFaultsOf(rings, born, [UNIT])).toEqual([]);
+    const afloat = afloatOf(sources);
+    const wet = restVines().filter(m => m.node && Object.hasOwn(afloat.lengths, m.node));
+    expect(wet.length).toBeGreaterThan(0);
+    expect(wet.length).toBeLessThan(restVines().length);
+    expect(rings).toHaveLength(Object.keys(afloat.lengths).length);
+    expect(rings).toHaveLength(wet.length);
+    const sheets = sources.layout.areas.find(a => a.unit === UNIT)!.solids.filter(s => s.kind === 'water');
+    wet.forEach((m, i) => {
+      const name = m.node!;
+      const length = afloat.lengths[name];
+      // Its turn is about its own middle, so only the circular drift carries that point in plan.
+      const { by } = adriftAt({ ...afloat, ...length }, SEED, name, born, 1 / hz);
+      const x = length.middle[0] + by[0], z = length.middle[2] + by[2];
+      const sheet = sheets.find(s => Math.abs(x - s.centre[0]) <= s.size![0] / 2 && Math.abs(z - s.centre[2]) <= s.size![2] / 2)!;
+      expect(sheet.turn_y_deg ?? 0).toBe(0);
+      const { at: p, ...fields } = rings[i];
+      expect(fields).toEqual({ part: vinesPart, unit: UNIT, bornTick: born, strength: 1 });
+      // The file's rotations are rounded to six decimals.
+      expect(p[0]).toBeCloseTo(x, 5);
+      expect(p[1]).toBe(sheet.centre[1] + sheet.size![1] / 2);
+      expect(p[2]).toBeCloseTo(z, 5);
+    });
+    const first = JSON.stringify(rings);
+    for (const n of [born - 1, born + keep + 1, born + 3 * keep]) expect(at(n)).toEqual([]);
+    for (const n of [born + keep, born + 1, born]) expect(JSON.stringify(at(n))).toBe(first);
+    expect(JSON.stringify(part)).toBe(saved);
+
+    // Install the stepped scene slot in the full set of folders at the same table state and tick.
+    const whole = makeWorld(sources, gatherSystems());
+    const base = stateIn(UNIT, state.walker.table, whole);
+    const roundSides = (sources.config as unknown as { engine: { standInRoundSidesCount: number } }).engine.standInRoundSidesCount;
+    const seam = walkSeam(whole, gatherDrawings(), { roundSides, handsSlots: gatherHandsSlots() });
+    const gathered = seam.picture({ ...base, tick: born, slots: { ...base.slots, [UNIT]: part } }).waterMarks ?? [];
+    expect(gathered.filter(m => m.part === vinesPart)).toEqual(rings);
+  });
+
+  it('requires actual completed passes and a built length over a local water sheet', () => {
+    const exit = slot(stateIn(UNIT, row.to));
+    const { vines } = slot(cut());
+    const passes = vines.passes!;
+    const born = passes[passes.length - 1].tick + duration;
+    const down = { ...vines, fallenTicks: duration };
+    for (const bad of [exit.vines, { ...down, cut: false }, { ...down, swings: build.swings - 1 },
+      { ...down, passes: passes.slice(1) }, { ...down, passes: [...passes].reverse() },
+      { ...down, passes: passes.map(p => ({ ...p, tick: p.tick + 0.5 })) }]) {
+      expect(drawing.marks!({ vines: bad }, born, world)).toEqual([]);
+    }
+    const copy = stillWorld();
+    const lengths = afloatOf(copy.sources).lengths;
+    const name = Object.keys(lengths)[0];
+    const count = Object.keys(lengths).length;
+    lengths['not-a-node'] = { ...lengths[name] };
+    expect(drawing.marks!({ vines: down }, born, copy)).toHaveLength(count);
+    lengths[name].middle = [...vinesSolid.centre];
+    expect(drawing.marks!({ vines: down }, born, copy)).toHaveLength(count - 1);
+  });
+});
 
 describe('the causeway', () => {
   it('draws every thing of its area of the layout once: every head that has a built form as its model where the layout has its thing, with a file for every tier, and every other thing as a stand-in at its size and place', () => {

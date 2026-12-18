@@ -187,6 +187,14 @@
      0.04363
     ]
    }
+  },
+  "spanner": {
+   "nodes": ["spanner"],
+   "materials": ["spanner-iron"],
+   "boxM": {
+    "min": [-0.1, -0.02, -0.03],
+    "max": [0.1, 0.02, 0.03]
+   }
   }
  }
 }

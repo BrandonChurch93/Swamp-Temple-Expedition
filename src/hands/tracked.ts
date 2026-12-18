@@ -20,7 +20,7 @@ import type { Pose, Vec3, World } from '../walk/contract.ts';
 import { quatOfYaw, quatTimes, turned } from '../walk/geometry.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { bladeEnds, heldPose, kindOf } from './places.ts';
-import { handsHolding, type HandsSlot } from './slot.ts';
+import { handsHolding, withProps, type HandsSlot } from './slot.ts';
 
 /** Where the device has each hand it tracks at a frame, in the rig's frame, as an input of a tick has it. A hand left out is not tracked. */
 export type TrackedHands = Partial<Record<HandName, Pose>>;
@@ -68,5 +68,5 @@ export function trackedSlot(world: World, slot: HandsSlot, tracked: TrackedHands
   let light = slot.light;
   const lightPose = things[n.lightThing]?.pose;
   if (light && lightPose) light = { ...light, at: [lightPose.p[0], lightPose.p[1], lightPose.p[2]] };
-  return { ...slot, hands, things, blade, light };
+  return withProps(world, slot, { ...slot, hands, things, blade, light });
 }

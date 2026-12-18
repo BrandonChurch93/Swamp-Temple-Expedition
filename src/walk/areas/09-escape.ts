@@ -22,10 +22,11 @@ export function escape(b: AreaBuilder): void {
   });
   const forecourt = b.state('forecourt', 'through the gap, the door shut behind, on the forecourt', { room: 'gate' });
   const flight = b.state('flight', 'down the causeway, which holds, at the boat', {
-    room: 'causeway', open: { point: '12', reading: 'the boat waits at the foot of the causeway flight', ruled: true },
+    room: 'causeway', dropPlace: forecourt, open: { point: '12', reading: 'the boat waits at the foot of the causeway flight', ruled: true },
   });
   const boat = b.state('boat', 'in the boat as it is carried off', { noReach: true, room: 'crossing' });
-  const away = b.state('away', 'the last look back done: the crown of the tree above the water, the idol in the hand', { room: 'crossing' });
+  // Looking back does not put the crossing bed within reach of the boat.
+  const away = b.state('away', 'the last look back done: the crown of the tree above the water, the idol in the hand', { noReach: true, room: 'crossing' });
 
   const take = b.act(b.earlier('heart', 'freed'), 'take', altar, { thing: idol, gives: idol });
   const run = [
