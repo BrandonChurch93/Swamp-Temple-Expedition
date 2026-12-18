@@ -507,9 +507,9 @@ export async function sessionOffered(allowed: boolean | null = null): Promise<bo
 }
 
 /**
- * Enters an immersive session with the page's own renderer, through three's session manager, and reads every
- * frame of it into the device. `each` is called inside every frame of the session, after the device was read,
- * with the frame's own time and the time since the frame before it: there the page steps and draws.
+ * Enters an immersive session with the page's own renderer, through three's session manager. Only frames with
+ * a viewer pose read the device and call `each`, even if a hand is missing. The elapsed seconds passed to
+ * `each` are zero on the first such frame and on the first frame back after losing the viewer pose.
  * `mainSide` is the side of the walker's main hand, read once, here: the constant of ./hand-side.ts where no
  * control has given another. Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
  */
@@ -533,7 +533,11 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
   manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
     if (!on) return;
     const tracked = readTracked(frame, manager.getReferenceSpace());
-    if (tracked) device.read(tracked);
+    if (tracked === null) {
+      last = null;
+      return;
+    }
+    device.read(tracked);
     device.pull(readTriggers(frame));
     const elapsed = last === null ? 0 : (timeMs - last) / 1000;
     last = timeMs;

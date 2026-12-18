@@ -708,3 +708,96 @@ describe('where the page reads the buttons (src/capture/interface.ts, read as te
     expect(page).toContain('if (pause.held && pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);');
   });
 });
+
+import { enterSession, type SessionManagerLike } from '../../src/capture/headset.ts';
+
+describe('the session loop while the viewer pose is missing', () => {
+  it('skips untracked frames and starts elapsed time afresh without requiring controllers', async () => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    let finish: () => void;
+    const session = {
+      addEventListener(_kind: 'end', listener: () => void) { finish = listener; },
+      async end() { finish(); },
+    };
+    const manager: SessionManagerLike & { loop: ((ms: number, f: FrameLike) => void) | null } = {
+      enabled: true, loop: null,
+      setReferenceSpaceType() {},
+      async setSession(value) { expect(value).toBe(session); },
+      getReferenceSpace: () => 'floor',
+      setAnimationLoop(each) { this.loop = each; },
+    };
+    class CountingDevice extends HeadsetDevice {
+      pulls = 0;
+      override pull(values: Partial<Record<Side, number>>): void {
+        this.pulls++;
+        super.pull(values);
+      }
+    }
+    const device = new CountingDevice(plain('smooth'));
+    const held = webFrame({ left: [0], right: [0] });
+    const moving: FrameLike = {
+      ...held,
+      session: { inputSources: Array.from(held.session.inputSources, source => ({
+        ...source,
+        [PAD_OF_SOURCE]: {
+          buttons: source[PAD_OF_SOURCE]!.buttons,
+          axes: source.handedness === MAIN_HAND_SIDE ? [0, 0, 1, 0] : [0, 0, 0, -1],
+        },
+      })) },
+    };
+    const absent: FrameLike = {
+      getViewerPose: () => null,
+      getPose() { throw new Error('A hand was read without a viewer.'); },
+      get session(): never { throw new Error('Inputs were read without a viewer.'); },
+    };
+    const elapsed: number[] = [];
+    const ticks: TickInputs[] = [];
+    let ended = 0;
+    try {
+      Object.defineProperty(globalThis, 'navigator', {
+        configurable: true, value: { xr: { requestSession: async () => session } },
+      });
+      const entered = await enterSession(device, manager, seconds => {
+        elapsed.push(seconds);
+        for (let i = 0; i < Math.round(seconds * HZ); i++) ticks.push(device.take(STILL));
+      }, () => { ended++; });
+      const send = manager.loop!;
+      send(0, absent);
+      send(100, absent);
+      expect([device.frames, device.pulls, elapsed.length]).toEqual([0, 0, 0]);
+      send(200, moving);
+      send(300, moving);
+      expect(elapsed).toEqual([0, 0.1]);
+      expect(device.bothTriggersDown()).toBe(true);
+      expect(ticks[0].move.forward).toBeGreaterThan(0);
+      expect(ticks[0].turnDeg).toBeLessThan(0);
+      const count = ticks.length;
+      send(400, absent);
+      send(1300, absent);
+      expect([device.frames, device.pulls, elapsed.length]).toEqual([2, 2, 2]);
+      expect(ticks).toHaveLength(count);
+      expect(device.bothTriggersDown()).toBe(true);
+
+      const headOnly = { ...held, session: { inputSources: [] } };
+      send(1400, headOnly);
+      expect(elapsed).toEqual([0, 0.1, 0]);
+      expect(ticks).toHaveLength(count);
+      expect(device.bothTriggersDown()).toBe(false);
+      send(1500, headOnly);
+      expect(ticks).toHaveLength(count * 2);
+      expect(ticks[count].move.forward).toBe(0);
+      expect(ticks[count].turnDeg).toBe(0);
+      send(1550, held);
+      expect(elapsed).toEqual([0, 0.1, 0, 0.1, 0.05]);
+      expect(device.bothTriggersDown()).toBe(true);
+      await entered.leave();
+      expect(manager.loop).toBeNull();
+      expect(device.bothTriggersDown()).toBe(false);
+      send(1600, moving);
+      expect([ended, device.frames, device.pulls, elapsed.length]).toEqual([1, 5, 6, 5]);
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'navigator', before);
+      else delete (globalThis as { navigator?: unknown }).navigator;
+    }
+  });
+});
