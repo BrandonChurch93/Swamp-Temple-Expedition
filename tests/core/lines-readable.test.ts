@@ -493,3 +493,64 @@ describe('choosing a hand and adjusting reach', () => {
     expect(guide).toContain('Tap M or N once per step. Holding either key does not repeat the movement.');
   });
 });
+
+import { writeDesktopHint } from '../../src/capture/key-list.ts';
+
+describe('writing the desktop hint between ticks', () => {
+  function fixture() {
+    let text = '', hidden = true;
+    const writes: string[] = [];
+    const hint = {
+      get textContent() { return text; },
+      set textContent(value: string) { writes.push('text'); text = value; },
+      get hidden() { return hidden; },
+      set hidden(value: boolean) { writes.push('hidden'); hidden = value; },
+    };
+    const tick = (line: string | null, ...expected: string[]) => {
+      writes.length = 0;
+      writeDesktopHint(hint, line);
+      expect(writes).toEqual(expected);
+      expect(hint.textContent).toBe(line ?? '');
+      expect(hint.hidden).toBe(line === null);
+    };
+    return { hint, tick };
+  }
+
+  it('changes text before visibility and leaves a steady sentence or gap untouched', () => {
+    const { tick } = fixture();
+    tick(null);
+    tick('Take the lantern.', 'text', 'hidden');
+    tick('Take the lantern.');
+    tick('Cut the vines.', 'text');
+    tick(null, 'text', 'hidden');
+    tick(null);
+    tick('Cut the vines.', 'text', 'hidden');
+  });
+
+  it('repairs just the property changed elsewhere, even when the requested line has not changed', () => {
+    const { hint, tick } = fixture();
+    const line = 'Take the lantern.';
+    tick(line, 'text', 'hidden');
+    hint.textContent = 'Other words.';
+    tick(line, 'text');
+    hint.hidden = true;
+    tick(line, 'hidden');
+    tick(null, 'text', 'hidden');
+    hint.textContent = line;
+    tick(null, 'text');
+    hint.hidden = false;
+    tick(null, 'hidden');
+  });
+
+  it('hides only for null, not for an empty sentence', () => {
+    const { tick } = fixture();
+    tick('', 'hidden');
+    tick('');
+    tick(null, 'hidden');
+  });
+
+  it('passes the page-gated line to the writer without a second assignment', () => {
+    expect(page).toMatch(/if \(hint\) \{\s*const line = onPage \? words : null;\s*writeDesktopHint\(hint, line\);\s*\}/);
+    expect(page).not.toMatch(/\bhint\.(textContent|hidden)\s*=(?!=)/);
+  });
+});

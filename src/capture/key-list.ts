@@ -113,3 +113,11 @@ export function guideKeyList(list: HTMLElement, guide: HTMLElement, canvas: HTML
   register?.(update);
   update();
 }
+
+/** Compare against the page itself so a steady hint needs no writes between ticks. */
+export function writeDesktopHint(hint: Pick<HTMLElement, 'textContent' | 'hidden'>, line: string | null): void {
+  const text = line ?? '';
+  const hidden = line === null;
+  if (hint.textContent !== text) hint.textContent = text;
+  if (hint.hidden !== hidden) hint.hidden = hidden;
+}

@@ -29,7 +29,7 @@ import { restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_KEY, PAUSE_LINE } from './pause.ts';
-import { guideKeyList, listInPanel } from './key-list.ts';
+import { guideKeyList, listInPanel, writeDesktopHint } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -837,8 +837,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         }
         if (hint) {
           const line = onPage ? words : null;
-          hint.textContent = line ?? '';
-          hint.hidden = line === null;
+          writeDesktopHint(hint, line);
         }
       });
     }
