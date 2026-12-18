@@ -1281,3 +1281,124 @@ describe('the last frame of a headset session', () => {
     }
   }
 });
+
+describe('the returning headset wearer waits for the view to settle', () => {
+  const words = 'Let your view settle before reaching.';
+  const low = 1.25;
+  const returning = () => {
+    const cue = new ReachCue(EYES, LIFT.marginM);
+    cue.entered();
+    cue.clear();
+    cue.entered();
+    return cue;
+  };
+  const observe = (cue: ReachCue, d: HeadsetDevice) => {
+    cue.tracked(d.head()?.p[1], d.lift);
+    return cue.shown(d.lift);
+  };
+
+  it('counts actual visits, not requests, and gives the next wearer a fresh read', async () => {
+    const cue = new ReachCue(EYES, LIFT.marginM);
+    const d = new HeadsetDevice(whole());
+    let refused = true;
+    const door = headsetDoor(async (_frame, ended, side) => {
+      if (refused) throw new Error('refused');
+      d.enter(side);
+      return { leave: async () => ended() };
+    }, () => {}, () => MAIN_HAND_SIDE, active => active ? cue.entered() : cue.clear());
+    await expect(door.enter()).rejects.toThrow('refused');
+    refused = false;
+    await door.enter();
+    await door.enter();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBeNull();
+    for (let i = 0; i < LIFT_TICKS + HZ; i++) tick(d, frame(low));
+    expect(d.lift.rests).toBe(true);
+    expect(d.lift.nowM).toBeGreaterThan(0);
+    await door.leave();
+    await door.enter();
+    expect(d.lift).toEqual({ toM: null, nowM: 0, rests: false });
+    expect(cue.shown(d.lift)).toBeNull();
+    d.read(frame(EYES));
+    expect(observe(cue, d)).toBeNull();
+    await door.leave();
+    await door.enter();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBe(words);
+    await door.leave();
+    expect(observe(cue, d)).toBeNull();
+  });
+
+  for (const side of ['left', 'right'] as const) {
+    it(`shows from the first low frame to actual rest, never on the way down, main ${side}`, () => {
+      const cue = returning();
+      const d = new HeadsetDevice(whole());
+      d.enter(side);
+      d.read(frame(low, {}, side));
+      expect(observe(cue, d)).toBe(words);
+      expect(d.lift.toM).toBeNull();
+      let above = false;
+      for (let i = 0; i < LIFT_TICKS + HZ && !d.lift.rests; i++) {
+        tick(d, frame(low, { [side]: { lower: true } }, side));
+        const lift = d.lift;
+        if (d.head()!.p[1] >= EYES - LIFT.marginM && !lift.rests) above = true;
+        expect(observe(cue, d)).toBe(lift.rests ? null : words);
+        expect(d.lift).toEqual(lift);
+      }
+      expect(above).toBe(true);
+      expect(d.lift.rests).toBe(true);
+      expect(d.lift.nowM).toBeCloseTo(EYES - low, 10);
+      for (let i = 0; i <= BACK_TICKS; i++) tick(d, frame(EYES, {}, side));
+      expect(d.lift.toM).toBe(0);
+      expect(d.lift.nowM).toBeGreaterThan(0);
+      expect(observe(cue, d)).toBeNull();
+    });
+  }
+
+  it('retires on a high reading even between ticks or under another line, and on start-again', () => {
+    const cue = returning();
+    const d = new HeadsetDevice(whole());
+    expect(observe(cue, d)).toBeNull();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBe(words);
+    d.read(frame(EYES - LIFT.marginM));
+    cue.tracked(d.head()!.p[1], d.lift);
+    d.read(frame(low));
+    expect(observe(cue, d)).toBeNull();
+    cue.entered();
+    expect(observe(cue, d)).toBe(words);
+    cue.clear();
+    d.again();
+    d.read(frame(low));
+    expect(observe(cue, d)).toBeNull();
+    const margin = new ReachCue(EYES, EYES - low);
+    margin.entered();
+    margin.entered();
+    expect(observe(margin, d)).toBeNull();
+  });
+
+  it('uses the existing world words and the live manual visit only, below rest and turn', () => {
+    expect(SESSION_SETTLE_WORDS).toBe(words);
+    expect(sessionSaysOf('settle', words, 'walk.start', [1, 2, 3], 0.05)).toEqual({
+      is: 'words', id: 'settle', unit: 'walk', text: words, at: [1, 2, 3], letterHeightM: 0.05, why: SESSION_SAYS.settle.why,
+    });
+    const page = read('src/capture/interface.ts');
+    expect(page).toContain("mode === 'live' && headset ? new ReachCue(config.walk.eyeHeightM, config.engine.headsetLiftMarginM) : null");
+    expect(page).toMatch(/if \(!active\) return sessionLeft\(\);\s*if \(!handed\.loaded && run\?\.inputCount === 0\) reachCue\?\.entered\(\);/);
+    expect(page).toMatch(/walkMadeAnew = \(\) => \{\s*reachCue\?\.clear\(\);/);
+    expect(page).toMatch(/sessionLeft = \(\) => \{\s*reachCue\?\.clear\(\);/);
+    expect(page).toContain('reachCue.tracked(headset.head()?.p[1], headset.lift)');
+    const choice = page.slice(page.indexOf('const saysWhat ='), page.indexOf('// After a tick: the turn'));
+    let last = -1;
+    for (const part of ['session === null', 'handed.loaded', 'reachCue?.shown', 'pause.held', 'turnLine.shown', 'run.inputCount === 0', '!endedNow()', "kind: 'settle'"]) {
+      const here = choice.indexOf(part);
+      expect(here, part).toBeGreaterThan(last);
+      last = here;
+    }
+    expect(page).toContain('const said = ended ?? says ?? (hinted && sessionHintAt ? { ...hinted, at: sessionHintAt } : hinted);');
+  });
+});
+
+import { ReachCue } from '../../src/capture/session-controls.ts';
+import { SESSION_SETTLE_WORDS } from '../../src/capture/ending.ts';
+import { headsetDoor } from '../../src/capture/interface.ts';

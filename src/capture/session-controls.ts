@@ -4,7 +4,36 @@
 // no clock and no state and draws nothing, so it runs in node as it runs on the page (./interface.ts reads the
 // device at each frame of the session and hands the rules what it found). The words stand in ./ending.ts, beside
 // the session's other words.
-import { sessionTurnWords } from './ending.ts';
+import { SESSION_SETTLE_WORDS, sessionTurnWords } from './ending.ts';
+import { liftFor, type HeadsetDevice } from './headset.ts';
+
+/** Only a return needs the reminder. No height or lift carries over from the previous wearer. */
+export class ReachCue {
+  private visited = false;
+  private state: 'off' | 'waiting' | 'low' = 'off';
+
+  constructor(private readonly eyesM: number, private readonly marginM: number) {}
+
+  entered(): void {
+    this.state = this.visited ? 'waiting' : 'off';
+    this.visited = true;
+  }
+
+  clear(): void { this.state = 'off'; }
+  get watching(): boolean { return this.state !== 'off'; }
+
+  tracked(headM: number | undefined, lift: HeadsetDevice['lift']): void {
+    if (!this.watching || headM === undefined) return;
+    // head() includes the lift but not the button's lowering. A high initial sample rules out a lift.
+    if (lift.toM === null && liftFor(headM - lift.nowM, this.eyesM, this.marginM) === 0) return this.clear();
+    this.state = 'low';
+  }
+
+  shown(lift: HeadsetDevice['lift']): string | null {
+    if (lift.rests || (lift.toM !== null && lift.toM <= lift.nowM)) this.clear();
+    return this.state === 'low' ? SESSION_SETTLE_WORDS : null;
+  }
+}
 
 /**
  * Whether a press of the rest's button does anything, by the rule of the flat page's key (./pause.ts as

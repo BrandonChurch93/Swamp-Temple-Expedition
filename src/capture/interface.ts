@@ -25,7 +25,7 @@ import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
 import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
 import { AGAIN_DARK_COLOUR, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
-import { restPressed, TurnLine } from './session-controls.ts';
+import { ReachCue, restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_KEY, PAUSE_LINE } from './pause.ts';
@@ -781,6 +781,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       })
     : null;
   let session: true | null = null;
+  const reachCue = mode === 'live' && headset ? new ReachCue(config.walk.eyeHeightM, config.engine.headsetLiftMarginM) : null;
   let refreshKeyList: () => void = () => undefined;
   sessionStands = () => session !== null;
   /**
@@ -894,6 +895,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // A start-again made in a session is made at the tick its eyes go to the page's own dark, whole
       // (againDarkLeft, below): the lift is gone inside the dark.
       walkMadeAnew = () => {
+        reachCue?.clear();
         liveHands?.again();
         headset.again();
         liftRestedNow = false;
@@ -1013,7 +1015,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // it is held a line of words stands in the world before the head (./ending.ts, sessionRestingWords). The
         // main hand's upper face button changes the way of turning (the device does that itself, ./headset.ts), and
         // a line names the new way for engine.headsetTurnLineSeconds. One line stands at a time: the end's, else
-        // the rest's, else the turn's, else the line of the next owed act.
+        // the rest's, else the turn's, else the returning wearer's lift cue, else the line of the next owed act.
         const turnLine = new TurnLine(ticksOfSeconds(config.engine.headsetTurnLineSeconds, hz));
         const saysLine = new EndingLine({ awayDegrees: config.engine.headsetEndingAwayDegrees, awayTicks: ticksOfSeconds(config.engine.headsetEndingAwaySeconds, hz) });
         /** The words of the line that was laid last; null where none stands. */
@@ -1024,12 +1026,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           saysText = null;
           sessionSays = null;
         };
-        /** What a button's line says now: the rest's words while the walk is held, else the turn's while its count runs; null on the flat page and under a take. */
+        /** Retire the lift cue even while a button's words take precedence. */
         const saysWhat = (): { kind: SessionSaysKind; text: string } | null => {
           if (session === null || run === null || handed.loaded) return null;
+          const settle = reachCue?.shown(headset.lift) ?? null;
           if (pause.held) return { kind: 'rest', text: sessionRestingWords(sidesFor(headset.mainSide).other) };
           const turn = turnLine.shown;
-          return turn !== null ? { kind: 'turn', text: turn } : null;
+          if (turn !== null) return { kind: 'turn', text: turn };
+          return settle !== null && run.inputCount === 0 && !endedNow() ? { kind: 'settle', text: settle } : null;
         };
         // After a tick: the turn's line has one tick less; a line that stands is carried by the rig and laid anew by the end's rule. A line that is new is laid by the frame (below).
         clock.onTick(() => {
@@ -1044,6 +1048,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         buttonsOfFrame = () => {
           const pressed = headset.presses();
           if (session === null || handed.loaded || run === null) return;
+          // Read the tracked height before this frame's ticks, including a frame under a hold.
+          if (reachCue?.watching) reachCue.tracked(headset.head()?.p[1], headset.lift);
           if (pressed.turn > 0) {
             turnLine.changed(headset.turn === TURNS[1]);
             // The start panel's box says the way the device turns by: it follows a change made in a session.
@@ -1071,6 +1077,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         };
         // The session is left: no line of a button stands on the flat page, and a walk that the session held goes on.
         sessionLeft = () => {
+          reachCue?.clear();
           liveHands?.left();
           turnLine.clear();
           saysNone();
@@ -1234,6 +1241,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   }, sessionFrame, mainSideAsked, active => {
     session = active ? true : null;
     if (!active) return sessionLeft();
+    if (!handed.loaded && run?.inputCount === 0) reachCue?.entered();
     refreshKeyList();
     // Even a session without a tracked frame can suspend the flat display loop.
     if (visitorMode) graphics.session = true;
