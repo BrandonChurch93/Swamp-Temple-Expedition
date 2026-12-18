@@ -1512,3 +1512,58 @@ describe('a restart needs both triggers without a break between ticks', () => {
     expect(page).toMatch(/if \(stands === null\) \{\s*sessionEnding = clearSessionEnding\(held, line\);\s*return;\s*\}\s*if \(liftRestedNow\) line\.clear\(\);\s*if \(headset\.takeTriggerBreak\(\)\) held\.after\(true, false\);\s*const told = held\.after\(true, headset\.bothTriggersDown\(\)\);/);
   });
 });
+
+describe('what the pickup line can read of a grip', () => {
+  for (const main of ['left', 'right'] as const) {
+    it('reads both current kinds with main on the ' + main + ', never inferring from buttons or sticks', () => {
+      const n = { ...plain(), gripClosed01: 0.8 };
+      const d = new HeadsetDevice(n);
+      d.enter(main);
+      expect(d.pickupKind('main')).toBeUndefined();
+      const other = main === 'left' ? 'right' : 'left';
+      const sample = frame(EYES, {}, main);
+      sample.hands[main] = { pose: MAIN_AT, kind: 'controller', closed01: n.gripClosed01, stick: null };
+      sample.hands[other] = { ...controller(OTHER_AT, { lower: true }, [1, 0], 1), kind: 'hand' };
+      const before = structuredClone(sample);
+      d.read(sample);
+      expect(d.pickupKind('main')).toBe('controller');
+      expect(d.pickupKind('other')).toBe('hand');
+      expect(sample).toEqual(before);
+      expect(d.frames).toBe(1);
+      d.read({ head: sample.head, hands: { [main]: sample.hands[other], [other]: sample.hands[main] } });
+      expect(d.pickupKind('main')).toBe('hand');
+      expect(d.pickupKind('other')).toBe('controller');
+      for (const value of [0.799, 0, NaN, Infinity]) {
+        d.read({ head: sample.head, hands: { [main]: controller(MAIN_AT, {}, [0, 0], value) } });
+        expect(d.pickupKind('main')).toBeUndefined();
+        expect(d.pickupKind('other')).toBeUndefined();
+      }
+      d.read(sample);
+      expect(d.pickupKind('main')).toBe('controller');
+      d.enter(other);
+      expect(d.pickupKind('main')).toBeUndefined();
+      expect(d.pickupKind('other')).toBeUndefined();
+    });
+  }
+
+  it('does not offer squeeze on an unlocated grip even while the tick keeps holding it', () => {
+    const d = new HeadsetDevice(plain()), floor = {};
+    d.enter('right');
+    const web = webFrame({ right: [1] });
+    expect(tick(d, readTracked(web, floor)!).grip.main).toBe(true);
+    expect(d.pickupKind('main')).toBe('controller');
+    const missing = readTracked({ ...web, getPose: () => null }, floor)!;
+    expect(tick(d, missing).grip.main).toBe(true);
+    expect(d.pickupKind('main')).toBeUndefined();
+    expect(tick(d, readTracked(web, floor)!).grip.main).toBe(true);
+    expect(d.pickupKind('main')).toBe('controller');
+    expect(tick(d, readTracked(webFrame({}), floor)!).grip.main).toBe(false);
+    expect(d.pickupKind('main')).toBeUndefined();
+  });
+
+  it('passes the device to the existing live hint only in session', () => {
+    const page = read('src/capture/interface.ts');
+    expect(page).toContain("if (hint || (headset && mode === 'live'))");
+    expect(page).toContain('watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, session !== null ? headset : null)');
+  });
+});

@@ -131,6 +131,7 @@ export interface Presses {
 export class HeadsetDevice {
   private n: HeadsetNumbers;
   private tracked: Tracked | null = null;
+  private framesAtEntry = 0;
   private squeezes?: Squeezes;
   private held: Partial<Record<Side, { squeeze: Squeeze; pose: Pose }>> = {};
   /** How far each controller's trigger was pulled at the newest frame, by its side (readTriggers); none before the first. */
@@ -187,6 +188,7 @@ export class HeadsetDevice {
    * and a button that is down at the session's first frame presses nothing until it was let go.
    */
   enter(mainSide: Side = MAIN_HAND_SIDE): void {
+    this.framesAtEntry = this.frames;
     this.triggerBreak = false;
     this.held = {};
     this.squeezes = undefined;
@@ -254,6 +256,14 @@ export class HeadsetDevice {
     const out = this.pressed;
     this.pressed = { rest: 0, turn: 0 };
     return out;
+  }
+
+  /** For the pickup line only: a grip kept through loss of its pose is not a located hand. */
+  pickupKind(name: HandName): TrackedHand['kind'] | undefined {
+    if (this.frames === this.framesAtEntry) return undefined;
+    const hand = this.tracked?.hands[this.sideOf[name]];
+    if (!hand?.pose || !Number.isFinite(hand.closed01) || !(hand.closed01 >= this.n.gripClosed01)) return undefined;
+    return hand.kind === 'controller' || hand.kind === 'hand' ? hand.kind : undefined;
   }
 
   read(tracked: Tracked): void {

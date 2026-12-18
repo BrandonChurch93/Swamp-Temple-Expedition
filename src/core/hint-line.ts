@@ -9,6 +9,7 @@
 // state after a tick and writes the sentence into the page's element).
 import data from './hints.json';
 import type { HandsSlot } from '../hands/slot.ts';
+import type { HandName } from '../walk/contract.ts';
 import type { GateSlot } from '../scenes/gate/system.ts';
 
 /** A row of ./hints.json: an act of the walk's outline, the states it is done in, and its sentence. */
@@ -72,7 +73,13 @@ export interface Hints {
   afterSeconds: number;
   rows: readonly HintRow[];
   tells?: readonly TellRow[];
-  toolRecovery?: Partial<Record<'machete' | 'lantern', { rides: string; down: string; missedDesktop?: string; standIn: boolean }>>;
+  toolRecovery?: Partial<Record<'machete' | 'lantern', {
+    rides: string; down: string; missedDesktop?: string; missedController?: string; missedHand?: string; standIn: boolean;
+  }>>;
+}
+
+interface PickupReader {
+  pickupKind(name: HandName): 'controller' | 'hand' | undefined;
 }
 
 export const HINTS: Hints = data;
@@ -213,7 +220,7 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
 
 /** A missed pickup needs a closed, empty palm on the side that dropped the tool.
  * Stones and the spanner do not appear in holds. An incomplete prop record proves nothing. */
-function missedPickup(slot: HandsSlot | undefined, tool: string): boolean {
+function missedPickup(slot: HandsSlot | undefined, tool: string): HandName | false {
   const thing = slot?.things?.[tool];
   if (!slot || thing?.place !== 'down') return false;
   const hand = thing.lastHand;
@@ -222,18 +229,18 @@ function missedPickup(slot: HandsSlot | undefined, tool: string): boolean {
   if (palm?.closed !== true || palm.holds !== null) return false;
   const opposite = hand === 'main' ? 'other' : 'main';
   if (slot.spanner !== undefined && slot.spanner?.hand !== null && slot.spanner?.hand !== opposite) return false;
-  if (slot.stones === undefined) return true;
+  if (slot.stones === undefined) return hand;
   const stones = slot.stones?.stones;
   if (!Array.isArray(stones)) return false;
   for (const stone of stones) {
     if (stone?.is === 'held' && stone.hand === opposite) continue;
     if (stone?.is !== 'lies' && stone?.is !== 'flies' && stone?.is !== 'gone') return false;
   }
-  return true;
+  return hand;
 }
 
 /** Undefined keeps the owed row. Silence and recovery are not a telling of that row. */
-function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean): string | null | undefined {
+function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, reader?: PickupReader | null): string | null | undefined {
   const { at, tools } = table;
   const act = at === 'roots.murals' ? 'light murals'
     : at === 'roots.curtains' || at === 'heart.altar' ? 'cut roots'
@@ -250,10 +257,13 @@ function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
   const recovery = hints.toolRecovery?.[tool];
   const words = recovery?.[place];
   if (typeof words !== 'string' || !words.trim()) return undefined;
-  const missed = recovery?.missedDesktop;
-  if (!inHeadset && place === 'down' && typeof missed === 'string' && missed.trim() &&
-    missedPickup((state as { slots?: { hands?: HandsSlot } }).slots?.hands, tool)) return missed;
-  return words;
+  if (place !== 'down' || (inHeadset && !reader)) return words;
+  const hand = missedPickup((state as { slots?: { hands?: HandsSlot } }).slots?.hands, tool);
+  if (!hand) return words;
+  const kind = inHeadset ? reader?.pickupKind(hand) : undefined;
+  const missed = !inHeadset ? recovery?.missedDesktop
+    : kind === 'controller' ? recovery?.missedController : kind === 'hand' ? recovery?.missedHand : undefined;
+  return typeof missed === 'string' && missed.trim() ? missed : words;
 }
 
 /** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.
@@ -301,7 +311,7 @@ export class HintWatch {
    * A sentence said once is given in one telling and no more while the table stands in the row's state
    * (tests/core/hint-once.test.ts); once the table has left that state it is told again on coming back.
    */
-  shown(state: unknown, tick: number, tickHz: number, inHeadset = false): string | null {
+  shown(state: unknown, tick: number, tickHz: number, inHeadset = false, reader?: PickupReader | null): string | null {
     let owed = this.after(state, tick, tickHz);
     // A tick before the last one shown: the walk was started again, and what was told is forgotten.
     if (tick < this.shownTick) this.toldAt.clear();
@@ -314,7 +324,7 @@ export class HintWatch {
     // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
     if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
     if (owed !== null && table) {
-      const recovery = toolWords(this.hints, state, table, owed, inHeadset);
+      const recovery = toolWords(this.hints, state, table, owed, inHeadset, reader);
       if (recovery !== undefined) return tellLine(this.hints, state, inHeadset) ?? recovery;
     }
     const once = owed === null || at === undefined ? undefined : this.hints.rows.find((row) => row.once === true && row.words === owed && row.states.includes(at));
