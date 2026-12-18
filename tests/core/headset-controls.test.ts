@@ -1035,3 +1035,143 @@ describe('a live squeeze without a grip pose', () => {
     });
   }
 });
+
+describe('session entry and teardown', () => {
+  type Loop = Parameters<SessionManagerLike['setAnimationLoop']>[0];
+  const makeSession = () => ({
+    finish: () => {},
+    ends: 0,
+    addEventListener(_kind: 'end', listener: () => void) { this.finish = listener; },
+    async end() { this.ends++; this.finish(); },
+  });
+  const held = webFrame({ left: [0], right: [0] });
+  const fixture = () => {
+    const device = new HeadsetDevice(plain());
+    const times: number[] = [];
+    const state = { session: makeSession(), ended: 0, bindings: 0, clears: 0, loop: null as Loop };
+    const manager: SessionManagerLike = {
+      enabled: true,
+      setReferenceSpaceType() {},
+      async setSession() { state.bindings++; },
+      getReferenceSpace: () => 'floor',
+      setAnimationLoop(loop) { state.loop = loop; if (!loop) state.clears++; },
+    };
+    const enter = (side: Side) => enterSession(device, manager, seconds => times.push(seconds), () => { state.ended++; }, side);
+    return { device, times, state, manager, enter };
+  };
+  const withXR = async (requestSession: (() => Promise<ReturnType<typeof makeSession>>) | undefined, run: () => Promise<void>) => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    try {
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { xr: requestSession && { requestSession } } });
+      await run();
+    } finally {
+      if (before) Object.defineProperty(globalThis, 'navigator', before);
+      else delete (globalThis as { navigator?: unknown }).navigator;
+    }
+  };
+
+  it('does not touch the device or renderer without XR or when the request is denied', async () => {
+    const { device, state, enter } = fixture();
+    const denial = new Error('denied');
+    device.enter('right');
+    device.pull({ left: 1, right: 1 });
+    await withXR(undefined, async () => {
+      await expect(enter('left')).rejects.toThrow('no WebXR');
+    });
+    await withXR(async () => { throw denial; }, async () => {
+      await expect(enter('left')).rejects.toBe(denial);
+    });
+    expect([device.mainSide, device.bothTriggersDown(), state.bindings, state.clears, state.ended]).toEqual(['right', true, 0, 0, 0]);
+  });
+
+  for (const side of ['left', 'right'] as const) {
+    for (const where of ['floor', 'binding', 'loop'] as const) {
+      it(`rejects an end during ${where}, main ${side}, without a page exit or stale frame`, async () => {
+        const { device, state, manager, enter, times } = fixture();
+        const session = state.session;
+        device.pull({ left: 1, right: 1 });
+        let resume!: () => void;
+        const pending = new Promise<void>(resolve => { resume = resolve; });
+        const saved: NonNullable<Loop>[] = [];
+        manager.setReferenceSpaceType = () => { if (where === 'floor') session.finish(); };
+        manager.setSession = async () => {
+          state.bindings++;
+          if (where === 'binding') await pending;
+        };
+        manager.setAnimationLoop = loop => {
+          state.loop = loop;
+          if (loop) {
+            saved.push(loop);
+            if (where === 'loop') session.finish();
+            loop(100, held);
+          }
+        };
+        await withXR(async () => session, async () => {
+          const entry = enter(side);
+          await Promise.resolve();
+          if (where === 'binding') session.finish();
+          resume();
+          await expect(entry).rejects.toThrow();
+          session.finish();
+          for (const callback of saved) callback(200, held);
+          expect(state.bindings).toBe(where === 'floor' ? 0 : 1);
+          expect(saved).toHaveLength(where === 'loop' ? 1 : 0);
+          expect([state.loop, session.ends, state.ended, device.frames, device.bothTriggersDown(), times]).toEqual([null, 0, 0, 0, false, []]);
+        });
+      });
+    }
+  }
+
+  for (const where of ['listener', 'floor', 'binding', 'loop'] as const) {
+    it(`preserves the ${where} error through cleanup and isolates a later entry`, async () => {
+      const { device, state, manager, enter, times } = fixture();
+      const old = state.session;
+      const original = new Error(where);
+      const secondary = new Error('cleanup');
+      const saved: NonNullable<Loop>[] = [];
+      const install = manager.setAnimationLoop;
+      device.pull({ left: 1, right: 1 });
+      if (where === 'listener') old.addEventListener = () => { throw original; };
+      if (where === 'floor') manager.setReferenceSpaceType = () => { throw original; };
+      if (where === 'binding') manager.setSession = async () => { throw original; };
+      if (where === 'loop') manager.setAnimationLoop = loop => {
+        install(loop);
+        if (!loop) throw secondary;
+        saved.push(loop);
+        throw original;
+      };
+      old.end = () => {
+        old.ends++;
+        if (where === 'floor') throw secondary;
+        return Promise.reject(secondary);
+      };
+      await withXR(async () => state.session, async () => {
+        await expect(enter('left')).rejects.toBe(original);
+        expect(old.ends).toBe(1);
+        expect([state.loop, state.ended, device.bothTriggersDown()]).toEqual([null, 0, false]);
+        if (where === 'loop') expect(state.clears).toBe(1);
+        state.session = makeSession();
+        manager.setReferenceSpaceType = () => {};
+        manager.setSession = async () => {};
+        manager.setAnimationLoop = install;
+        const current = await enter('right');
+        const live = state.loop!;
+        live(500, held);
+        old.finish();
+        old.finish();
+        for (const callback of saved) callback(600, held);
+        expect(state.loop).toBe(live);
+        expect([device.mainSide, device.frames, device.bothTriggersDown(), state.ended]).toEqual(['right', 1, true, 0]);
+        live(750, held);
+        expect(times).toEqual([0, 0.25]);
+        const clears = state.clears;
+        await current.leave();
+        state.session.finish();
+        await current.leave();
+        live(1000, held);
+        expect([state.loop, state.session.ends, state.clears, state.ended]).toEqual([null, 1, clears + 1, 1]);
+        expect([device.frames, device.bothTriggersDown(), times]).toEqual([2, false, [0, 0.25]]);
+      });
+    });
+  }
+});

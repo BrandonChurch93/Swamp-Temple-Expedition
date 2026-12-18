@@ -563,31 +563,61 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
   const xr = xrOfBrowser();
   if (!xr) throw new Error('This browser has no WebXR (navigator.xr): no session can be entered.');
   const session = await xr.requestSession(SESSION_MODE, { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
-  // The side of the main hand is read here, once, for the whole session.
-  device.enter(mainSide);
-  manager.setReferenceSpaceType(FLOOR_SPACE);
-  await manager.setSession(session);
-  let on = true;
-  let last: number | null = null;
-  session.addEventListener('end', () => {
-    on = false;
-    manager.setAnimationLoop(null);
-    // No session, no trigger held: a hold does not reach over into the next session.
-    device.pull({});
-    ended();
-  });
-  manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
-    if (!on) return;
-    const tracked = readTracked(frame, manager.getReferenceSpace());
-    if (tracked === null) {
-      last = null;
-      return;
+  let stopped = false;
+  let started = false;
+  let installingLoop = false;
+  let interrupt!: () => void;
+  const interrupted = new Promise<void>(resolve => { interrupt = resolve; });
+  const check = () => {
+    if (stopped) throw new Error('The session ended before entry.');
+  };
+  try {
+    session.addEventListener('end', () => {
+      if (stopped) return;
+      stopped = true;
+      // Until entry succeeds, the caller has no session to leave. Wake a pending bind instead.
+      if (!started) return interrupt();
+      manager.setAnimationLoop(null);
+      // No session, no trigger held: a hold does not reach over into the next session.
+      device.pull({});
+      ended();
+    });
+    check();
+    // The side of the main hand is read here, once, for the whole session.
+    device.enter(mainSide);
+    manager.setReferenceSpaceType(FLOOR_SPACE);
+    check();
+    await Promise.race([manager.setSession(session), interrupted]);
+    check();
+    let last: number | null = null;
+    installingLoop = true;
+    manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
+      if (!started || stopped) return;
+      const tracked = readTracked(frame, manager.getReferenceSpace());
+      if (tracked === null) {
+        last = null;
+        return;
+      }
+      device.read(tracked);
+      device.pull(readTriggers(frame));
+      const elapsed = last === null ? 0 : (timeMs - last) / 1000;
+      last = timeMs;
+      each(elapsed);
+    });
+    check();
+    started = true;
+    return { leave: () => (stopped ? Promise.resolve() : session.end()) };
+  } catch (error) {
+    // Disarm this listener before cleanup: even a delayed end must not clear a later session.
+    const needsEnd = !stopped;
+    stopped = true;
+    if (installingLoop) {
+      try { manager.setAnimationLoop(null); } catch { /* Keep the entry error. */ }
     }
-    device.read(tracked);
-    device.pull(readTriggers(frame));
-    const elapsed = last === null ? 0 : (timeMs - last) / 1000;
-    last = timeMs;
-    each(elapsed);
-  });
-  return { leave: () => (on ? session.end() : Promise.resolve()) };
+    try { device.pull({}); } catch { /* Still release the session. */ }
+    if (needsEnd) {
+      try { void session.end().catch(() => {}); } catch { /* Keep the entry error. */ }
+    }
+    throw error;
+  }
 }
