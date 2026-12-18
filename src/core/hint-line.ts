@@ -25,6 +25,7 @@ export interface HintRow {
   standIn: boolean;
   /** Display only, in place of an already owed disc gesture. */
   recovery?: { words: string; standIn: boolean };
+  pickupRecovery?: { desktop: string; headset: string; approach: string; standIn: boolean };
   /** Show the way past the still logs before the door reaches its last gap. */
   beforeGap?: { words: string; standIn: boolean };
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
@@ -194,8 +195,8 @@ export function tellLine(hints: Hints, state: unknown, inHeadset = false): strin
 }
 
 /** A closed grip alone tells us nothing about what the palm carries. */
-function missedDisc(slot: HandsSlot | undefined, tools: Record<string, string>): boolean {
-  if (!slot || tools.disc !== 'found' || Object.values(tools).includes('hand')) return false;
+function missedDisc(slot: HandsSlot | undefined, tools: Record<string, string>, place: 'found' | 'down' = 'found'): boolean {
+  if (!slot || tools.disc !== place || Object.values(tools).includes('hand')) return false;
   const { main, other } = slot.hands ?? {};
   if (main?.closed !== true || main.holds !== null || other?.closed !== true || other.holds !== null) return false;
   if (slot.journal !== undefined || (slot.spanner !== undefined && slot.spanner?.hand !== null)) return false;
@@ -242,14 +243,38 @@ function missedPickup(slot: HandsSlot | undefined, tool: string): HandName | fal
   return hand;
 }
 
+function pickupPoint(p: unknown): p is [number, number, number] {
+  return Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+}
+
 /** Only the distance on the ground matters, but an incomplete pose proves nothing. */
 function beyondPickup(feet: unknown, palm: unknown, drop: unknown, distance?: number): boolean {
   if (distance === undefined || !Number.isFinite(distance) || distance <= 0) return false;
-  const point = (p: unknown): p is [number, number, number] => Array.isArray(p) && p.length === 3 &&
-    Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
-  return point(feet) && point(palm) && point(drop) &&
+  return pickupPoint(feet) && pickupPoint(palm) && pickupPoint(drop) &&
     Math.hypot(feet[0] - drop[0], feet[2] - drop[2]) > distance &&
     Math.hypot(palm[0] - drop[0], palm[2] - drop[2]) > distance;
+}
+
+/** Opening either hand retires the advice immediately, without resetting the ordinary pickup wait. */
+function droppedDiscWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, distance?: number): string {
+  const { at, tools, lies } = table;
+  if (at !== 'causeway.open' && at !== 'gate.socket') return owed;
+  const row = hints.rows.find(r => r.act === 'pick up disc' && r.verb === 'pick up' && r.thing === 'disc' &&
+    r.states.includes(at) && r.words === owed);
+  const advice = row?.pickupRecovery;
+  const where = lies?.disc;
+  if (!advice || typeof where !== 'string' || !row?.whenDown?.some(group => group.states.includes(at) && group.states.includes(where))) return owed;
+  const view = state as { walker?: { feet?: unknown }; slots?: { hands?: HandsSlot } };
+  const slot = view.slots?.hands;
+  if (!slot || !missedDisc(slot, tools, 'down') || slot.things?.disc?.place !== 'down') return owed;
+  if (Object.values(slot.things).some(thing => !thing?.place || thing.place === 'hand')) return owed;
+  const feet = view.walker?.feet, drop = slot.things.disc.pose?.p;
+  const main = slot.hands.main.pose?.p, other = slot.hands.other.pose?.p;
+  if (!pickupPoint(feet) || !pickupPoint(drop) || !pickupPoint(main) || !pickupPoint(other) ||
+      distance === undefined || !Number.isFinite(distance) || distance <= 0) return owed;
+  const far = beyondPickup(feet, main, drop, distance) && beyondPickup(feet, other, drop, distance);
+  const words = far ? advice.approach : inHeadset ? advice.headset : advice.desktop;
+  return typeof words === 'string' && words.trim() ? words : owed;
 }
 
 /** Undefined keeps the owed row. Silence and recovery are not a telling of that row. */
@@ -376,6 +401,7 @@ export class HintWatch {
       }
     }
     if (owed !== null && table) owed = discWords(this.hints, state, table, owed);
+    if (owed !== null && table) owed = droppedDiscWords(this.hints, state, table, owed, inHeadset, this.readDistanceM);
     if (at === 'escape.logrun' && owed !== null) {
       // The door follows the walk, never the clock. At its last gap it stays there even if the walker backs up.
       const slots = (state as { slots?: { logrun?: LogRunSlot; gate?: GateSlot } }).slots;

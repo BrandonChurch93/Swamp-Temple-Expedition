@@ -1475,3 +1475,131 @@ describe('the still logs on the way out', () => {
     });
   }
 });
+
+describe('a missed two-hand pickup of the dropped stone disc', () => {
+  const pick = 'Pick up the stone disc.';
+  const desktop = 'Open both hands. Hold C, look down a little, then press F and G.';
+  const headset = 'Open both hands. Reach down and grip the disc again.';
+  const closer = 'Open both hands. Move closer to the disc.';
+  const dropped = (at = 'causeway.open', where = 'causeway.vines') => {
+    const palm = () => ({ closed: true, holds: null as string | null, pose: { p: [1, 1, 0] as unknown } });
+    return {
+      walker: { feet: [0.501, 0, 0] as unknown, table: {
+        at, tools: { disc: 'down', machete: 'rides', lantern: 'rides' }, lies: { disc: where },
+      } },
+      slots: { hands: {
+        hands: { main: palm(), other: palm() },
+        things: { disc: { place: 'down', pose: { p: [0, 0, 0] as unknown } } },
+      } },
+    };
+  };
+  function delayed(state: unknown, distance: number | undefined, xr = false, hints = HINTS) {
+    const watch = new HintWatch(hints, distance);
+    watch.shown(state, 0, tickHz, xr);
+    return watch.shown(state, HINTS.afterSeconds * tickHz, tickHz, xr);
+  }
+
+  it('waits for the ordinary pickup at either site, including a drop at the previous vines', () => {
+    for (const [at, vines] of [['causeway.open', 'causeway.vines'], ['gate.socket', 'gate.vines']] as const) {
+      for (const where of [at, vines]) for (const xr of [false, true]) {
+        const state = dropped(at, where), original = structuredClone(state);
+        const watch = new HintWatch(HINTS, 2), wait = HINTS.afterSeconds * tickHz;
+        const { tools, lies } = state.walker.table;
+        expect(watch.shown(state, 0, tickHz, xr)).toBeNull();
+        expect(watch.shown(state, wait - 1, tickHz, xr)).toBeNull();
+        expect(watch.shown(state, wait, tickHz, xr)).toBe(xr ? headset : desktop);
+        expect(watch.after(state, wait, tickHz)).toBe(pick);
+        expect(hintLine(HINTS, at, doneByTools(HINTS, at, tools), HINTS.afterSeconds, tools, lies)).toBe(pick);
+        expect(state).toEqual(original);
+      }
+    }
+  });
+
+  it('changes with either grip without another wait, and clears when the disc is taken', () => {
+    for (const first of ['main', 'other'] as const) {
+      const state = dropped('gate.socket', 'gate.vines'), { hands } = state.slots.hands;
+      const watch = new HintWatch(HINTS, 2), wait = HINTS.afterSeconds * tickHz;
+      const second = first === 'main' ? 'other' : 'main';
+      watch.shown(state, 0, tickHz);
+      expect(watch.shown(state, wait, tickHz)).toBe(desktop);
+      hands[first].closed = false;
+      expect(watch.shown(state, wait + 1, tickHz)).toBe(pick);
+      hands[second].closed = false;
+      expect(watch.shown(state, wait + 2, tickHz)).toBe(pick);
+      hands[first].closed = true;
+      expect(watch.shown(state, wait + 3, tickHz)).toBe(pick);
+      hands[second].closed = true;
+      expect(watch.shown(state, wait + 4, tickHz)).toBe(desktop);
+      state.walker.table.tools.disc = state.slots.hands.things.disc.place = 'hand';
+      hands.main.holds = hands.other.holds = 'disc';
+      expect(watch.shown(state, wait + 5, tickHz)).toBeNull();
+      expect(watch.shown(state, 2 * wait + 5, tickHz)).toBe('Release the disc in the socket.');
+    }
+  });
+
+  it('requires proof of two empty hands and a dropped disc in both records', () => {
+    const state = dropped(), slot = state.slots.hands;
+    const show = (hands: unknown) => delayed({ ...state, slots: { hands } }, 2);
+    for (const hand of ['main', 'other']) {
+      for (const palm of [undefined, { closed: true }, { ...slot.hands.main, holds: 'machete' }]) {
+        expect(show({ ...slot, hands: { ...slot.hands, [hand]: palm } })).toBe(pick);
+      }
+      for (const prop of [{ journal: { hand } }, { spanner: { hand } }, { stones: { stones: [{ is: 'held', hand }] } }]) {
+        expect(show({ ...slot, ...prop })).toBe(pick);
+      }
+    }
+    for (const bad of [undefined, {}, { ...slot, things: {} }, { ...slot, spanner: {} }, { ...slot, stones: {} },
+      { ...slot, things: { ...slot.things, rope: { place: 'hand' } } }]) expect(show(bad)).toBe(pick);
+    slot.things.disc.place = 'found';
+    expect(show(slot)).toBe(pick);
+    slot.things.disc.place = 'down';
+    Object.assign(state.walker.table.tools, { rope: 'hand' });
+    expect(show(slot)).toBe(pick);
+  });
+
+  it('needs all three ground distances strictly beyond the reading limit for either display', () => {
+    for (const xr of [false, true]) {
+      const state = dropped('gate.socket', 'gate.vines'), { hands } = state.slots.hands;
+      state.walker.feet = [2.475, 0, 0];
+      hands.main.pose.p = [0, 1, 2.01];
+      hands.other.pose.p = [-2.01, 1, 0];
+      expect(delayed(state, 2, xr)).toBe(closer);
+      for (const hand of [hands.main, hands.other]) {
+        hand.pose.p = [0, 100, 2];
+        expect(delayed(state, 2, xr)).toBe(xr ? headset : desktop);
+        hand.pose.p = [0, 1, 2.01];
+      }
+      state.walker.feet = [2, -100, 0];
+      expect(delayed(state, 2, xr)).toBe(xr ? headset : desktop);
+    }
+  });
+
+  it('does not infer near from missing or nonfinite evidence', () => {
+    for (const limit of [undefined, NaN, Infinity, 0, -1]) expect(delayed(dropped(), limit)).toBe(pick);
+    for (const bad of [undefined, null, [1, 1], [1, Infinity, 1], [NaN, 1, 0], [1, 1, '0'], [1, 1, 1, 1]]) {
+      const a = dropped(), b = dropped(), c = dropped(), d = dropped();
+      a.walker.feet = bad;
+      b.slots.hands.hands.main.pose.p = bad;
+      c.slots.hands.hands.other.pose.p = bad;
+      d.slots.hands.things.disc.pose.p = bad;
+      for (const state of [a, b, c, d]) expect(delayed(state, 2)).toBe(pick);
+    }
+  });
+
+  it('keeps location and tell priority and falls back when advice is unavailable', () => {
+    expect(delayed(dropped('gate.socket', 'causeway.vines'), 2)).toBe('The disc lies on the causeway.');
+    expect(delayed(dropped('causeway.open', 'unknown'), 2)).toBeNull();
+    const row = HINTS.rows.find(r => r.act === 'pick up disc')!;
+    const advice = row.pickupRecovery!;
+    expect(advice.standIn).toBe(true);
+    const blank = { ...advice, desktop: ' ', headset: '', approach: ' ' };
+    for (const pickupRecovery of [undefined, blank]) {
+      const hints = { ...HINTS, rows: [{ ...row, pickupRecovery }] };
+      for (const xr of [false, true]) for (const distance of [2, 0.25]) {
+        expect(delayed(dropped(), distance, xr, hints)).toBe(pick);
+      }
+    }
+    const tells = [{ tell: 'first', states: ['causeway.open'], words: 'First.', standIn: true }];
+    expect(delayed(dropped(), 2, false, { ...HINTS, tells })).toBe('First.');
+  });
+});
