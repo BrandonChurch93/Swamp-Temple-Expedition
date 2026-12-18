@@ -41,11 +41,11 @@ describe('movement on the floor', () => {
   });
 
   it('keeps the small turn in each quadrant and after full turns in either direction', () => {
-    const level: Quat = [0, 0, 0, 1];
+    const straightAhead: Quat = [0, 0, 0, 1];
     const up: Quat = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
     const s = 0.19509032201612825;
     const c = 0.9807852804032304;
-    for (const head of [level, up]) {
+    for (const head of [straightAhead, up]) {
       for (const turn of [-720, 0, 1080]) {
         expect(moveBasis(head, turn + 11.25).forward).toEqual([-s, -c]);
         expect(moveBasis(head, turn + 101.25).forward).toEqual([-c, s]);
@@ -53,8 +53,8 @@ describe('movement on the floor', () => {
         expect(moveBasis(head, turn + 281.25).forward).toEqual([c, -s]);
       }
     }
-    expect(moveBasis(level, 45).forward).toEqual([-0.7071067811865476, -0.7071067811865475]);
-    expect(moveBasis(level, -1e-10).forward).toEqual([1.7453292519943296e-12, -1]);
+    expect(moveBasis(straightAhead, 45).forward).toEqual([-0.7071067811865476, -0.7071067811865475]);
+    expect(moveBasis(straightAhead, -1e-10).forward).toEqual([1.7453292519943296e-12, -1]);
   });
 
   it('keeps an exact sideways direction free of any residual forward component', () => {

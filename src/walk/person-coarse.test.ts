@@ -5,7 +5,7 @@
 // desktop device that is given only what he did at his own; and a broken copy fails: at 20 ticks a look he does not.
 // Held here too: the follower as he was is unmoved by it. The lines of his that read the coarse person's number
 // (PersonWay.every) give, with no number given, the same inputs, the same calls at the device and the same places
-// over the whole take as before the number was there: three sums, taken on the tree before it.
+// over the whole take. The exact sums and the two dated changes to their reference are below.
 // It is no page run: no page is opened and nothing is drawn. The live clock of a page is not proved here.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -30,8 +30,8 @@ const world = makeWorld(sources, gatherSystems());
 const IDLE_TICKS = 30;
 
 /**
- * The follower with no way given, beside the whole take, on the tree before PersonWay.every was there
- * (main e7569ee2e): the sha256 of his inputs of every tick, of his calls at the device, and of where he stood.
+ * The follower with no way given, beside the whole take. These checks started before PersonWay.every
+ * (main e7569ee2e). Each sum hashes one unrounded JSON value per tick, in order, with no separator.
  */
 const AS_HE_WAS = {
   ticks: 41394,
@@ -41,20 +41,28 @@ const AS_HE_WAS = {
   // head of train 3 (52e666bce), in run 7 (the lead's ruling HR-28 of Dec 15, 2026).
   inputs: '6a8b1f175749316481f28a40c66f73125fa810646a1115800cf4b8bc8da3cce1',
   calls: 'a0606c4da404b774e57f731863942f4bd0be27d862174f9801e672afbab81e60',
-  stood: '6eaa462af7845ba2707ce3f210f9e3c209a04a57080bfc75c5e053b3665989f9',
+  // HR-29, Dec 18, 2026: before strideTurn (9237841e1), stood was
+  // 6eaa462af7845ba2707ce3f210f9e3c209a04a57080bfc75c5e053b3665989f9.
+  // At 61dc2cbec only the horizontal coordinates changed (21,133 ticks; largest difference
+  // 6.591e-15 m, rounded up). Keep the exact new positions, and independently pin every
+  // heading and state to the earlier run. No rounding or alternate digest is accepted.
+  stood: '622437469e3a0cf1a6c80a1983989dfdd032e5cd73934f7fde3ede0740868b55',
+  yawAndState: 'b57f4983c4d1b5fa5a51d5fa5aaac7408cc3b0dde3af91e34720d2ad7a68bf47',
 } as const;
 
-/** The three sums of the follower's run beside `inputs`. */
-function sumsOf(inputs: readonly TickInputs[], preset: string, way: PersonLacks & PersonWay): { ticks: number; inputs: string; calls: string; stood: string } {
+/** All four checks of the follower's run beside `inputs`. */
+function sumsOf(inputs: readonly TickInputs[], preset: string, way: PersonLacks & PersonWay): { ticks: number; inputs: string; calls: string; stood: string; yawAndState: string } {
   const [his, calls, stood] = [createHash('sha256'), createHash('sha256'), createHash('sha256')];
+  const yawAndState = createHash('sha256');
   let ticks = 0;
   personFollows(world, cfg.seed, preset, inputs, way, (_take, stepped, _given, hisInputs, done) => {
     ticks += 1;
     his.update(JSON.stringify(hisInputs));
     calls.update(JSON.stringify(done));
     stood.update(JSON.stringify([stepped.state.walker.feet, stepped.state.walker.rig.yawDeg, stepped.state.walker.table.at]));
+    yawAndState.update(JSON.stringify([stepped.state.walker.rig.yawDeg, stepped.state.walker.table.at]));
   });
-  return { ticks, inputs: his.digest('hex'), calls: calls.digest('hex'), stood: stood.digest('hex') };
+  return { ticks, inputs: his.digest('hex'), calls: calls.digest('hex'), stood: stood.digest('hex'), yawAndState: yawAndState.digest('hex') };
 }
 
 describe('a coarse person at the desktop, who looks and presses once in so many ticks, beside the whole take', () => {
