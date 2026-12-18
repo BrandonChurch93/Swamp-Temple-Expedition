@@ -59,6 +59,34 @@ const HEADSET_WAY = "The page's own renderer enters a session through WebXR itse
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
 
+/** Only a running tick takes a pose. Frames and queued presses cannot change the grip we return with. */
+export class LiveHands {
+  private last: TickInputs | null = null;
+  private seeded = false;
+
+  constructor(private readonly desktop: DesktopDevice | null) {}
+
+  take(inSession: boolean, written: boolean, sample: () => TickInputs): TickInputs | null {
+    if (inSession) this.last = sample();
+    else if (this.desktop?.touched) this.last = this.desktop.take();
+    else if (written) return null;
+    return this.last;
+  }
+
+  left(): void {
+    this.desktop?.returnFromSession(this.last?.grip);
+    if (!this.last) return;
+    this.seeded = true;
+    this.last = { ...this.last, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  }
+
+  again(): void {
+    if (this.seeded) this.desktop?.restart();
+    this.seeded = false;
+    this.last = null;
+  }
+}
+
 /** Only the flat page's accepted end key starts fresh desktop input, not every new run. */
 export class VisitorEnding extends Ending {
   constructor(private readonly activeDesktop: () => DesktopDevice | null) {
@@ -774,14 +802,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     }
     // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
     // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
-    // The headset makes the ticks while a session runs, and where no desktop stands beside it.
+    // Outside live, an explicit headset probe can still drive without a session.
+    const liveHands = mode === 'live' && headset ? new LiveHands(desktop) : null;
+    const sampleHeadset = () => headset!.take(seam!.still(run!.state) as TickInputs);
     clock.onTick(() => {
       // A take handed to autopilot is played to its end and held there; no device moves the walker meanwhile.
       if (handed.loaded) {
         if (!hasEnded(handed, run!.tick)) run!.goTo(run!.tick + 1);
         return;
       }
-      if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
+      if (liveHands) {
+        const input = liveHands.take(session !== null && !!headset?.touched, run!.inputCount > 0, sampleHeadset);
+        if (input) run!.drive(input);
+        else run!.goTo(run!.tick + 1);
+      } else if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
       else if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
       else run!.goTo(run!.tick + 1);
     });
@@ -799,6 +833,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // A start-again made in a session is made at the tick its eyes go to the page's own dark, whole
       // (againDarkLeft, below): the lift is gone inside the dark.
       walkMadeAnew = () => {
+        liveHands?.again();
         headset.again();
         liftRestedNow = false;
         liftRestedAtM = 0;
@@ -975,6 +1010,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         };
         // The session is left: no line of a button stands on the flat page, and a walk that the session held goes on.
         sessionLeft = () => {
+          liveHands?.left();
           turnLine.clear();
           saysNone();
           if (pause.held && pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);

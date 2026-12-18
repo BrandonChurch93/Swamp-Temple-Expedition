@@ -162,6 +162,15 @@ export class DesktopDevice {
     this.touched = false;
   }
 
+  /** Discard presses gathered behind the session. The next toggle starts from the grip the walk saw. */
+  returnFromSession(grip?: TickInputs['grip']): void {
+    this.restart();
+    if (grip) {
+      this.closed.main = grip.main;
+      this.closed.other = grip.other;
+    }
+  }
+
   /** A key went down or came up. Answers whether the key is one of the desktop's own. */
   key(code: string, isDown: boolean, repeat = false): boolean {
     // Neither a release nor a repeat left over from the previous walk is a first press.

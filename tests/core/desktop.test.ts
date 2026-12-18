@@ -709,3 +709,123 @@ describe('another walk on the same desktop', () => {
     expect(play.page.listening()).toEqual([]);
   });
 });
+
+describe('returning from a live headset session', () => {
+  const tracked = (main: boolean, other: boolean) => {
+    const input = device().take();
+    input.head.p = [0.1, 1.25, -0.15];
+    input.head.q = [0, 0.6, 0, 0.8];
+    input.hands.main.p = [0.22, 1.03, -0.7];
+    input.hands.other.p = [-0.18, 0.96, -0.65];
+    input.hands.other.q = [0.6, 0, 0, 0.8];
+    input.grip = { main, other };
+    input.move = { forward: 1, right: -1, run: true };
+    input.turnDeg = 30;
+    return input;
+  };
+  const noPoll = (): never => { throw new Error('The flat page sampled the old stick.'); };
+  const still = (input: ReturnType<typeof tracked>) => ({ ...input, move: { forward: 0, right: 0, run: false }, turnDeg: 0 });
+
+  for (const main of [false, true]) for (const other of [false, true]) {
+    it(`keeps the consumed pose and grips (${main}, ${other}) until fresh desktop use`, () => {
+      const d = device();
+      const live = new LiveHands(d);
+      const page = pageOfTheTest();
+      const off = attachDesktop(d, page.canvas, { free: true, onList: () => undefined });
+      const down = (code: string, repeat = false) => page.send('keydown', { code, repeat });
+      const up = (code: string) => page.send('keyup', { code });
+      const flat = () => live.take(false, false, noPoll);
+      const before = tracked(main, other);
+      let queued = before;
+      const read = () => queued;
+      down('KeyW');
+      down('ShiftLeft');
+      expect(flat()?.move.forward).toBe(1);
+      expect(live.take(true, false, read)).toEqual(before);
+      queued = tracked(!main, !other);
+      queued.head.p[0] += 1;
+      page.send('mousemove', { movementX: 90, movementY: -60 });
+      down('KeyE');
+      page.send('mousemove', { movementX: 15, movementY: 20 });
+      for (const code of ['KeyM', 'KeyF', 'KeyG', 'KeyC', 'KeyD']) down(code);
+      live.left();
+      for (const code of ['KeyW', 'ShiftLeft', 'KeyE', 'KeyM', 'KeyF', 'KeyG', 'KeyC', 'KeyD']) {
+        down(code, true);
+        up(code);
+      }
+      expect(d.touched).toBe(false);
+      expect(flat()).toEqual(still(before));
+      expect(flat()).toEqual(still(before));
+      expect(before.turnDeg).toBe(30);
+      expect(before.move.forward).toBe(1);
+      // A second entry and exit with no tick cannot replace the last grip with a queued press.
+      down('KeyG');
+      live.left();
+      expect(flat()).toEqual(still(before));
+      up('KeyG');
+      down('KeyF');
+      down('KeyF', true);
+      down('KeyW', true);
+      const fresh = device().take();
+      expect(flat()).toEqual({ ...fresh, grip: { main: !main, other } });
+      up('KeyF');
+      down('KeyG');
+      down('KeyG', true);
+      expect(flat()).toEqual({ ...fresh, grip: { main: !main, other: !other } });
+      up('KeyG');
+      down('KeyW');
+      expect(flat()?.move).toEqual({ forward: 1, right: 0, run: false });
+      off();
+    });
+  }
+
+  it('does not poll a headset-only stick outside its session, and a real open replaces the grip', () => {
+    const live = new LiveHands(null);
+    expect(live.take(false, false, noPoll)).toBeNull();
+    const closed = tracked(true, true);
+    live.take(true, false, () => closed);
+    live.left();
+    expect(live.take(false, false, noPoll)).toEqual(still(closed));
+    live.left();
+    expect(live.take(false, false, noPoll)).toEqual(still(closed));
+    const open = tracked(false, false);
+    expect(live.take(true, false, () => open)).toEqual(open);
+    live.left();
+    expect(live.take(false, false, noPoll)).toEqual(still(open));
+    expect(live.take(false, true, noPoll)).toBeNull();
+    live.again();
+    expect(live.take(false, false, noPoll)).toBeNull();
+  });
+
+  it('uses the last desktop tick if no XR tick ran and leaves pause ownership alone', () => {
+    const d = device();
+    const live = new LiveHands(d);
+    const flat = () => live.take(false, false, noPoll);
+    expect(flat()).toBeNull();
+    d.mouseMove(13, 7);
+    d.press(0);
+    const consumed = flat()!;
+    d.press(0);
+    d.held = true;
+    live.left();
+    expect(d.held).toBe(true);
+    expect(d.press(2)).toBe(false);
+    expect(flat()).toEqual(still(consumed));
+    d.held = false;
+    expect(d.press(0)).toBe(true);
+    expect(flat()?.grip).toEqual({ main: false, other: false });
+    live.take(true, false, () => tracked(true, true));
+    live.left();
+    live.again();
+    expect(flat()).toBeNull();
+    d.key('KeyW', true);
+    expect(flat()?.grip).toEqual({ main: false, other: false });
+    live.take(true, false, () => tracked(true, true));
+    live.again();
+    live.left();
+    expect(flat()).toBeNull();
+    expect(d.take()).toEqual(device().take());
+  });
+});
+
+import { LiveHands } from '../../src/capture/interface.ts';
