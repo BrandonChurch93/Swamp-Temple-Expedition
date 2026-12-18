@@ -353,15 +353,19 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   const root = doc.documentElement as HTMLElement | null | undefined;
   let away = false;
   const left = () => { away = true; };
+  // The stage can be covered before the first frame sets the device's loading hold.
+  const mouseBlocked = (e: MouseEvent) => e.defaultPrevented || doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);
   const move = (e: MouseEvent) => {
     if (away) {
       away = false;
       return;
     }
+    if (mouseBlocked(e) || doc.hasFocus?.() === false) return;
     if (held() || free) device.mouseMove(e.movementX, e.movementY);
   };
   const refused = () => { free = true; };
   const press = (e: MouseEvent) => {
+    if (mouseBlocked(e)) return;
     // A press on the picture gives the page the keyboard. A page inside a frame has it only once the frame has
     // the focus, which the browser gives by the default of a press: so where the document has no focus the press
     // takes it, its default is left alone, and it closes no hand. A document that has the focus, or cannot say,
@@ -377,6 +381,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     if (device.press(e.button)) e.preventDefault();
   };
   const wheel = (e: WheelEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || mouseBlocked(e) || doc.hasFocus?.() === false) return;
     if (held() || free) {
       device.wheel(e.deltaY);
       e.preventDefault();

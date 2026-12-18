@@ -133,3 +133,134 @@ describe('a press on the picture gives the page the keyboard', () => {
     }
   });
 });
+
+describe('desktop mouse events belong to the uncovered, focused game', () => {
+  function wired(focus: boolean | null, hold: typeof mouseFree) {
+    const p = pageOfTheTest(focus);
+    const d = new DesktopDevice(numbers);
+    const stage = { covered: false };
+    Object.assign(p.doc, {
+      documentElement: p.canvas,
+      getElementById: (id: string) => id === 'stage'
+        ? { classList: { contains: (name: string) => name === 'covered' && stage.covered } }
+        : null,
+    });
+    attachDesktop(d, p.canvas, { free: false, onList: () => undefined, hold });
+    return { ...p, d, stage };
+  }
+
+  it('ignores motion and reach without focus, before and after blur, even with a lock; a closed hand stays closed', () => {
+    for (const hold of [mouseFree, mouseHeld]) {
+      const { d, page, send, doc, canvas } = wired(false, hold);
+      if (hold.holds) doc.pointerLockElement = canvas;
+      const idle = d.take();
+      send('mousemove', { movementX: 125, movementY: -8 });
+      send('wheel', { deltaY: -100 });
+      expect(d.take()).toEqual(idle);
+      expect(d.touched).toBe(false);
+      expect(page.prevented).toBe(0);
+      send('mousedown', { button: 0 });
+      expect(page.focused).toBe(1);
+      expect(page.prevented).toBe(0);
+      expect(d.take()).toEqual(idle);
+      page.has = true;
+      send('mousedown', { button: 0 });
+      const carrying = d.take();
+      expect(carrying.grip.main).toBe(true);
+      page.has = false;
+      send('blur');
+      send('mousemove', { movementX: 125, movementY: 7 });
+      send('wheel', { deltaY: -100 });
+      expect(d.take()).toEqual(carrying);
+      expect(page.prevented).toBe(1);
+      page.has = true;
+      send('mousemove', { movementX: 125, movementY: 0 });
+      send('wheel', { deltaY: -100 });
+      const resumed = d.take();
+      expect(resumed.turnDeg).toBe(-125 * numbers.mouseDegreesPerPixel);
+      expect(resumed.hands.main.p).not.toEqual(carrying.hands.main.p);
+      expect(resumed.grip.main).toBe(true);
+      expect(page.prevented).toBe(2);
+    }
+  });
+
+  it('neither takes focus nor asks for a lock on a covered or previously handled first press', () => {
+    for (const covered of [false, true]) {
+      const { d, page, send, doc, canvas, stage } = wired(false, mouseHeld);
+      stage.covered = covered;
+      send('mousedown', { button: 0, defaultPrevented: !covered });
+      expect(page).toEqual({ has: false, focused: 0, asked: 0, prevented: 0 });
+      expect(d.touched).toBe(false);
+      stage.covered = false;
+      send('mousedown', { button: 0 });
+      expect(page).toEqual({ has: false, focused: 1, asked: 1, prevented: 0 });
+      expect(d.take().grip.main).toBe(false);
+      doc.pointerLockElement = canvas;
+      page.has = true;
+      send('mousedown', { button: 0 });
+      expect(d.take().grip.main).toBe(true);
+      expect(page.prevented).toBe(1);
+    }
+  });
+
+  it('leaves the entire tick alone under the initial cover or on handled events, with free or locked mouse', () => {
+    for (const hold of [mouseFree, mouseHeld]) {
+      for (const covered of [true, false]) {
+        const { d, page, send, stage, doc, canvas } = wired(true, hold);
+        if (hold.holds) doc.pointerLockElement = canvas;
+        stage.covered = covered;
+        expect(d.held).toBe(false);
+        const idle = d.take();
+        const defaultPrevented = !covered;
+        send('mousemove', { movementX: 125, movementY: -10, defaultPrevented });
+        send('wheel', { deltaY: -100, defaultPrevented });
+        send('mousedown', { button: 2, defaultPrevented });
+        expect(d.take()).toEqual(idle);
+        expect(d.touched).toBe(false);
+        expect(page).toEqual({ has: true, focused: 0, asked: 0, prevented: 0 });
+        stage.covered = false;
+        send('mousedown', { button: 2 });
+        expect(d.take().grip.other).toBe(true);
+        expect(d.touched).toBe(true);
+        expect(page.prevented).toBe(1);
+      }
+    }
+  });
+
+  it('leaves modified wheel defaults and hand depth alone, and still accepts ordinary reach without hasFocus', () => {
+    for (const focus of [true, null]) {
+      for (const hold of [mouseFree, mouseHeld]) {
+        const { d, doc, canvas, page, send } = wired(focus, hold);
+        if (hold.holds) doc.pointerLockElement = canvas;
+        const idle = d.take();
+        for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) {
+          send('wheel', { deltaY: -100, [modifier]: true });
+          expect(d.take()).toEqual(idle);
+          expect(d.touched).toBe(false);
+          expect(page.prevented).toBe(0);
+        }
+        send('wheel', { deltaY: -100 });
+        expect(d.take().hands.main.p).not.toEqual(idle.hands.main.p);
+        expect(d.touched).toBe(true);
+        expect(page.prevented).toBe(1);
+      }
+    }
+  });
+
+  it('keeps the leave guard in free fallback and accepts the next real turn', () => {
+    const { d, send, page } = wired(null, mouseHeld);
+    send('mousedown', { button: 0 });
+    expect(page.asked).toBe(1);
+    send('pointerlockerror');
+    send('mouseleave');
+    send('mousemove', { movementX: 200, movementY: 30 });
+    expect(d.take()).toEqual(new DesktopDevice(numbers).take());
+    expect(d.touched).toBe(false);
+    send('mousemove', { movementX: 20, movementY: 0 });
+    send('mousedown', { button: 0 });
+    const tick = d.take();
+    expect(tick.turnDeg).toBe(-20 * numbers.mouseDegreesPerPixel);
+    expect(tick.grip.main).toBe(true);
+    expect(page.prevented).toBe(1);
+  });
+});
