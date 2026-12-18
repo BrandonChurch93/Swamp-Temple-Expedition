@@ -80,6 +80,20 @@ const isHandKey = (code: string) => code === 'KeyF' || code === 'KeyG' || code =
 const REST_KEY = 'KeyR';
 /** The key that shows or hides the list of keys on the page. It never reaches the state. */
 export const LIST_KEY = 'KeyH';
+
+const PAGE_CONTROLS = 'input, textarea, select, [role="textbox"], button, a[href], [role="button"], [role="link"], [contenteditable]:not([contenteditable="false"])';
+
+/** Whether the walk may take this event, before any listener acts on it or cancels its default. */
+export function desktopKeyAllowed(e: KeyboardEvent, doc: Document): boolean {
+  if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.key === 'Process' || doc.hasFocus?.() === false) return false;
+  if (e.ctrlKey || e.metaKey || (e.altKey && e.code !== LIST_KEY)) return false;
+  if (e.repeat && (e.code === 'KeyP' || e.code === 'Enter')) return false;
+  const target = e.target as HTMLElement | null;
+  if (target?.isContentEditable || target?.parentElement?.isContentEditable ||
+      target?.matches?.(PAGE_CONTROLS) || target?.closest?.(PAGE_CONTROLS)) return false;
+  return !doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);
+}
+
 /** The mouse buttons, by MouseEvent.button: the left one is the main hand, the right one the other. */
 const BUTTON_HANDS: Record<number, HandName> = { 0: 'main', 2: 'other' };
 
@@ -294,6 +308,10 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   let free = options.free || !hold.holds;
   const held = () => hold.isHeld(canvas);
   const onKey = (isDown: boolean) => (e: KeyboardEvent) => {
+    if (!desktopKeyAllowed(e, doc)) {
+      if (!isDown) device.letGoOfKey(e.code);
+      return;
+    }
     if (isHandKey(e.code)) {
       // Always release the latch, even if a shortcut or a text field took the key after the press.
       if (!isDown) {

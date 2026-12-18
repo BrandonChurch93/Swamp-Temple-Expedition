@@ -2,6 +2,7 @@
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
+import { desktopKeyAllowed } from '../../src/capture/desktop.ts';
 import { attachDesktop, DESKTOP_KEYS, DesktopDevice, keyLines, type DesktopNumbers } from '../../src/capture/desktop.ts';
 import { mouseHold as mouseFree } from '../../src/capture/mouse-free.ts';
 import { mouseHold as mouseHeld } from '../../src/capture/mouse-held.ts';
@@ -143,6 +144,98 @@ function pageOfTheTest() {
   const send = (name: string, e: Record<string, unknown> = {}) => { for (const f of heard.get(name) ?? []) f({ preventDefault: () => undefined, ...e }); };
   return { canvas: canvas as unknown as HTMLCanvasElement, doc, asked, send, listening: () => [...heard.entries()].filter(([, list]) => list.length > 0).map(([name]) => name).sort() };
 }
+
+describe('keyboard ownership at the desktop listeners', () => {
+  const physical = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    'KeyI', 'KeyK', 'ShiftLeft', 'ShiftRight', 'KeyC', 'KeyE', 'KeyQ', 'KeyR', 'KeyF', 'KeyG', 'KeyN', 'KeyM'];
+  const untouched = () => { throw new Error('the page must not consume this event'); };
+  const contexts = [
+    { defaultPrevented: true }, { isComposing: true }, { keyCode: 229 }, { key: 'Process' },
+    { target: { isContentEditable: true } }, { target: { parentElement: { isContentEditable: true } } },
+    ...['input', 'textarea', 'select', '[role="textbox"]', 'button', 'a[href]', '[role="button"]', '[role="link"]'].flatMap(selector => {
+      const matches = (s: string) => s.split(',').some(part => part.trim() === selector);
+      return [{ target: { matches } }, { target: { closest: (s: string) => matches(s) ? {} : null } }];
+    }),
+  ];
+  const blocked = [...contexts.map(extra => ({ extra, focus: true, cover: false })),
+    { extra: {}, focus: false, cover: false }, { extra: {}, focus: true, cover: true }];
+
+  it('leaves typing, controls, composition, loss of focus and loading to the page without waking the device', () => {
+    for (const { extra, focus, cover } of blocked) {
+      const page = pageOfTheTest(), d = device();
+      Object.assign(page.doc, { hasFocus: () => focus,
+        getElementById: (id: string) => id === 'stage' ? { classList: { contains: (c: string) => cover && c === 'covered' } } : null });
+      attachDesktop(d, page.canvas, { free: true, onList: untouched });
+      for (const code of [...physical, 'KeyH', 'KeyP', 'Enter']) {
+        const event = { code, ...extra, preventDefault: untouched };
+        expect(desktopKeyAllowed(event as unknown as KeyboardEvent, page.canvas.ownerDocument), code).toBe(false);
+        page.send('keydown', event);
+        page.send('keyup', event);
+        expect(d.touched, code).toBe(false);
+        expect(d.take(), code).toStrictEqual(device().take());
+      }
+    }
+  });
+
+  it.each(physical)('forgets just %s on a guarded release even while paused, without consuming it', code => {
+    for (const { extra, focus, cover } of blocked) {
+      const page = pageOfTheTest();
+      const settings = { ...numbers, keyTurnDegreesPerTick: 1 };
+      const d = new DesktopDevice(settings), control = new DesktopDevice(settings);
+      attachDesktop(d, page.canvas, { free: false, onList: untouched });
+      for (const key of [code === 'KeyC' ? 'KeyW' : 'KeyC', code]) {
+        page.send('keydown', { code: key });
+        expect(control.key(key, true)).toBe(true);
+      }
+      expect(d.take()).toStrictEqual(control.take());
+      Object.assign(page.doc, { hasFocus: () => focus,
+        getElementById: () => ({ classList: { contains: () => cover } }) });
+      d.held = true;
+      page.send('keyup', { code, ...extra, preventDefault: untouched });
+      d.held = false;
+      expect(control.key(code, false)).toBe(true);
+      expect(d.key(code, false)).toBe(false);
+      d.mouseMove(10, -5);
+      control.mouseMove(10, -5);
+      expect(d.take()).toStrictEqual(control.take());
+      expect(d.take()).toStrictEqual(control.take());
+    }
+  });
+
+  it('allows only fresh unmodified pause and restart presses, with Shift still available', () => {
+    const doc = pageOfTheTest().canvas.ownerDocument;
+    for (const code of ['KeyP', 'Enter']) {
+      const allowed = (extra: Partial<KeyboardEvent>) => desktopKeyAllowed({ code, ...extra } as KeyboardEvent, doc);
+      expect(allowed({})).toBe(true);
+      expect(allowed({ shiftKey: true })).toBe(true);
+      for (const flags of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { repeat: true }]) {
+        expect(allowed(flags)).toBe(false);
+        expect(allowed({ ...flags, shiftKey: true })).toBe(false);
+      }
+    }
+  });
+
+  it('leaves browser H alone but keeps Alt-H and held Shift with repeated movement and arrows', () => {
+    const page = pageOfTheTest(), d = new DesktopDevice({ ...numbers, keyTurnDegreesPerTick: 1 });
+    let toggles = 0, consumed = 0;
+    attachDesktop(d, page.canvas, { free: true, onList: () => { toggles++; } });
+    const preventDefault = () => { consumed++; };
+    for (const flags of [{ ctrlKey: true }, { metaKey: true }, { ctrlKey: true, altKey: true }]) {
+      for (const name of ['keydown', 'keyup']) page.send(name, { code: 'KeyH', ...flags, preventDefault: untouched });
+    }
+    expect([toggles, consumed, d.touched]).toStrictEqual([0, 0, false]);
+    for (const name of ['keydown', 'keyup']) page.send(name, { code: 'KeyH', altKey: true, preventDefault });
+    expect([toggles, consumed, d.touched]).toStrictEqual([1, 2, false]);
+    for (const code of ['ShiftRight', 'KeyW', 'ArrowRight']) {
+      for (const repeat of [false, true]) page.send('keydown', { code, repeat, shiftKey: true, preventDefault });
+    }
+    expect(consumed).toBe(8);
+    expect(d.take().move).toStrictEqual({ forward: 1, right: 0, run: true });
+    expect(d.take().turnDeg).toBe(-1);
+    page.send('blur');
+    expect(d.take()).toStrictEqual(new DesktopDevice({ ...numbers, keyTurnDegreesPerTick: 1 }).take());
+  });
+});
 
 describe('a shortcut takes a desktop key', () => {
   const controls = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',

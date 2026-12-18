@@ -39,6 +39,7 @@ import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
+import { desktopKeyAllowed } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, sidesFor, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import { catchUpOf } from './catch-up.ts';
 import { EYE_MARK, eyeDrawn } from './eye-drawn.ts';
@@ -869,6 +870,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (strength !== null) o.flash?.(strength);
       });
       window.addEventListener('keydown', (e) => {
+        if (!desktopKeyAllowed(e, document) || session !== null) return;
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
         startRun(seed, preset);
@@ -985,6 +987,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // it holds, the clock follows no real time: no tick runs and no frame is drawn, so the picture stands.
     if (mode === 'live') {
       window.addEventListener('keydown', (e) => {
+        if (!desktopKeyAllowed(e, document)) return;
         if (e.repeat || handed.loaded || run === null || session !== null) return;
         if (!pause.held && seam!.ended?.(run.state) === true) return;
         const words = pause.press(e.code, clock, desktop);

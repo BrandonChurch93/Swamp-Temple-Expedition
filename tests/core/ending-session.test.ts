@@ -371,6 +371,7 @@ describe('where the page runs it (src/capture/interface.ts, read as text)', () =
 
   it('the flat page\'s key handler stands as it stood: the end, the key, the start\'s preset, the run made anew, the words cleared', () => {
     expect(page).toContain(`      window.addEventListener('keydown', (e) => {
+        if (!desktopKeyAllowed(e, document) || session !== null) return;
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
         startRun(seed, preset);
