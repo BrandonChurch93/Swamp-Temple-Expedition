@@ -727,13 +727,14 @@ function toolShape(slot: HandsSlot, world: World, tool: string): Shape | null {
  * `done` is told each act that held. `was` is what the last tick's call gave back: the shapes a tool met then, so
  * that an act whose row leaves the table where it stands is reported once, as the tool comes to its shape.
  */
-export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow) => void = () => undefined, was: readonly string[] = []): string[] {
+export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow, hand?: HandName) => void = () => undefined, was: readonly string[] = []): string[] {
   const met: string[] = [];
   const rowsById = kept(tick.world.table, 'rows by id', () => new Map(allActs(tick.world.table).map((r) => [r.id, r])));
   for (const reach of reaches) {
     const row = actsFrom(tick.world.table, tick.table().at).find((r) => actsOn(r, reach.verb, reach.thing));
     if (!row) continue;
     let where: Vec3 | null = null;
+    let matched: HandName | undefined;
     if (reach.by === 'feet') {
       const [now, was] = [tick.walker.feet, tick.before.walker.feet];
       if (inside(reach.shape, now[0], now[2]) && !inside(reach.shape, was[0], was[2])) where = now;
@@ -751,7 +752,7 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
         if (hand) where = tick.walker.hands[hand].p;
       } else {
         for (const hand of HANDS) {
-          if (tick.gripped[hand] && meets(handShape(slot, tick.world, hand), reach.shape)) { where = tick.walker.hands[hand].p; break; }
+          if (tick.gripped[hand] && meets(handShape(slot, tick.world, hand), reach.shape)) { matched = hand; where = tick.walker.hands[hand].p; break; }
         }
       }
     } else {
@@ -760,13 +761,13 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
       for (const hand of hands) {
         const now = tick.walker.hands[hand].p;
         const entered = reach.by === 'tool' ? !holds(reach.shape, tick.before.walker.hands[hand].p) : tick.gripped[hand];
-        if (holds(reach.shape, now) && entered) { where = now; break; }
+        if (holds(reach.shape, now) && entered) { if (reach.by === 'grip') matched = hand; where = now; break; }
       }
     }
     if (!where) continue;
     const result = tick.act({ verb: reach.verb, thing: reach.thing }, { p: where });
     const taken = result.ok && result.act !== undefined ? rowsById.get(result.act) : undefined;
-    if (taken) done(reach, taken);
+    if (taken) done(reach, taken, matched);
   }
   return met;
 }

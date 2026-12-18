@@ -16,6 +16,10 @@ import { drawing as page } from './draw.ts';
 import { greyOf, handedIn } from './made.ts';
 import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, wadedFrom, type FloodedSlot } from './system.ts';
 import { KIND, TURN_RIGHT } from '../logrun/words.ts';
+import { systems as hands } from '../../hands/systems.ts';
+import { inRig } from '../../walk/geometry.ts';
+import { setBackPresets } from '../../walk/state.ts';
+import type { Vec3 } from '../../walk/contract.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -25,10 +29,13 @@ const area = areaOf(sources, UNIT);
 const sinkers = sinkersOf(sources, world.table);
 /** Where the layout has the things that sink once they are down: each by its own travel. */
 const down: Record<string, Moved> = Object.fromEntries(sinkers.map((t) => [t.part, { size: t.solid.size!, p: t.solid.centre.map((v, i) => v + t.solid.travel![i]) }]));
-/** The rings whose pull in its turn lies on the table's way to a state, read here from the table's rows; and where the layout has them pulled. */
-function pulledAt(state: string): Record<string, Moved> {
+/** Count catches from the table alone. No row says that a hand is still closed. */
+function catchesAt(state: string): string[] {
   const way = wayTo(world.table, seed, state);
   const held = ringsOf(sources, world.table).filter((r) => way.some((row) => row.turn === TURN_RIGHT && row.verb === r.verb && row.thing === r.thing));
+  return held.map((r) => r.part.part);
+}
+function travelOf(held: ReturnType<typeof ringsOf>): Record<string, Moved> {
   return Object.fromEntries(held.map((r) => [r.part.part, { size: r.part.solid.size!, p: r.part.solid.centre.map((v, i) => v + r.part.solid.travel![i]), asLaid: true }]));
 }
 /**
@@ -121,7 +128,7 @@ function doorFaults(mech: Mechanism<FloodedSlot>): string[] {
     const want = wayTo(world.table, seed, state.id).some((r) => r.id === lastPull.id);
     const slot = slotAt(mech, world, seed, state.id);
     if (slot.sunk !== want) faults.push(`${state.id}: the far door is ${slot.sunk ? 'sunk' : 'up'}, and the table has it ${want ? 'sunk' : 'up'}`);
-    for (const fault of drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), { ...(want ? down : {}), ...pulledAt(state.id) })) faults.push(`${state.id}: ${fault}`);
+    for (const fault of drawnFaults(sources, UNIT, drawing.draw(slot, 0, world), want ? down : {})) faults.push(`${state.id}: ${fault}`);
     if ((system.moving!(slot, 0, world).shapes.length === 0) !== want) faults.push(`${state.id}: the far door ${want ? 'still stops the body' : 'does not stop the body'}`);
     if (want) sunk += 1; else up += 1;
   }
@@ -168,35 +175,76 @@ describe('the rings, drawn', () => {
   const route = routeAreas(sources).map((a) => a.id);
   const after = world.table.areas.filter((a) => route.indexOf(a.area) >= route.indexOf(area.id)).flatMap((a) => a.states);
   const rings = ringsOf(sources, world.table);
-  /** What is wrong with the rings of a drawing at every state of the table from the room to the end; and how many are pulled at each. */
+  const numbered = (n: number) => rings.find(r => r.thing === `ring ${n}`)!;
+  const room = (s: WorldState) => slotOf<FloodedSlot>(s, UNIT);
+  const begin = (w = world) => makeState(w, seed, UNIT);
+  // Positive numbers close on that ring, negative numbers approach open; zero stays open away.
+  // A fifth position closes well clear. The hand with a shape is seen one tick before the grip.
+  function move(s: WorldState, main: number, other: number, duck = false, w = world, acts: number[] = []) {
+    const input = stillInputs(w);
+    if (duck) input.head.p[1] = sources.config.walk.eyeHeightM / 4;
+    for (const hand of ['main', 'other'] as const) {
+      const n = hand === 'main' ? main : other;
+      input.grip[hand] = n > 0;
+      input.hands[hand].p = n === 0 || n === 5 ? [0, 3, 0] : inRig(numbered(Math.abs(n)).part.solid.centre as Vec3, s.walker);
+    }
+    const result = stepState(w, s, input);
+    const rows = w.table.areas.find(a => a.area === area.id)!.acts;
+    const ids = new Set(result.events.flatMap(e => e.kind === 'table' && e.act && rows.some(r => r.id === e.act && r.verb === 'pull') ? [e.act] : []));
+    expect([...ids].map(id => rows.find(r => r.id === id)!.thing)).toEqual(acts.map(n => numbered(n).thing));
+    return result.state;
+  }
+
+  function rightPulls() {
+    let s = move(begin(), 0, 0, true);
+    return [1, 2, 3, 4].map(n => {
+      const held = move(s, n, 0, n === 1, world, [n]);
+      s = move(held, 0, 0);
+      expect(heldAt(world, room(held).at)).toHaveLength(n);
+      expect(heldAt(world, room(s).at)).toHaveLength(n);
+      return { ring: numbered(n), held, released: s };
+    });
+  }
+  function positions() {
+    return [
+      ...after.map(state => ({ slot: slotAt(mechanism, world, seed, state.id), pulled: {} })),
+      ...rightPulls().flatMap(({ ring, held, released }) => [
+        { slot: room(held), pulled: travelOf([ring]) }, { slot: room(released), pulled: {} },
+      ]),
+    ];
+  }
+  /** Every state from the room to the end, then actual grips and releases; counts are catches only. */
   function ringFaults(draw: (slot: FloodedSlot) => DrawList): { faults: string[]; counts: number[] } {
     const faults: string[] = [];
     const counts: number[] = [];
-    for (const state of after) {
-      const pulled = pulledAt(state.id);
-      counts.push(Object.keys(pulled).length);
+    for (const { slot, pulled } of positions()) {
+      counts.push(catchesAt(slot.at).length);
       const others = [...sinkers.map((t) => t.part)];
-      for (const fault of drawnFaults(sources, UNIT, draw(slotAt(mechanism, world, seed, state.id)).filter((t) => !(t.is === 'standin' && others.includes(t.part))), pulled, others)) faults.push(`${state.id}: ${fault}`);
+      for (const fault of drawnFaults(sources, UNIT, draw(slot).filter((t) => !(t.is === 'standin' && others.includes(t.part))), pulled, others)) faults.push(`${slot.at}: ${fault}`);
     }
     return { faults, counts };
   }
-  it('are drawn pulled by the layout\'s travel where their catch holds and at rest where it does not, at every state of the table from the room to the end', () => {
+  it('travel only while held and rest at every preset from the room to the end, independently of catches', () => {
     expect(rings.length).toBe(4);
     for (const r of rings) expect(Math.hypot(...r.part.solid.travel!), r.thing).toBeGreaterThan(0);
     const { faults, counts } = ringFaults((slot) => drawing.draw(slot, 0, world));
     expect(faults).toEqual([]);
     expect([...new Set(counts)].sort()).toEqual(rings.map((_, i) => i).concat(rings.length));
-    for (const state of after) expect(heldAt(world, state.id).sort(), state.id).toEqual(Object.keys(pulledAt(state.id)).sort());
+    for (const state of after) expect([...heldAt(world, state.id)].sort(), state.id).toEqual(catchesAt(state.id).sort());
   });
   it('fail on a broken copy: rings that are never drawn pulled, as the blockout had them, and rings all drawn pulled from the first', () => {
-    expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.first }, 0, world)).faults).not.toEqual([]);
-    expect(ringFaults((slot) => drawing.draw({ ...slot, at: world.table.last }, 0, world)).faults).not.toEqual([]);
+    const broken = (out: boolean) => ringFaults(slot => drawing.draw(slot, 0, world).map(t => {
+      const ring = t.is === 'standin' ? rings.find(r => r.part.part === t.part) : undefined;
+      return ring ? standIn(ring.part, out ? ring.part.solid.travel! : [0, 0, 0]) : t;
+    }));
+    expect(broken(false).faults).not.toEqual([]);
+    expect(broken(true).faults).not.toEqual([]);
   });
   /** What is wrong with where a hand reaches the rings: a ring's shape does not stand round the place it is drawn at, at a state of the table from the room to the end. */
   function reachedFaults(reaches: (slot: FloodedSlot) => ReturnType<typeof reachOf>): string[] {
     const faults: string[] = [];
-    for (const state of after) {
-      const slot = slotAt(mechanism, world, seed, state.id);
+    for (const { slot } of positions()) {
+      const state = { id: slot.at };
       const drawn = drawing.draw(slot, 0, world);
       for (const r of rings) {
         const thing = drawn.flatMap((t) => (t.is === 'standin' && t.part === r.part.part ? [t] : []))[0];
@@ -210,10 +258,14 @@ describe('the rings, drawn', () => {
   }
   it('are reached by a hand where they are drawn, pulled or at rest, at every state of the table from the room to the end', () => {
     expect(reachedFaults((slot) => reachOf(slot, world))).toEqual([]);
-    // At rest the shape is the layout's place; with every catch holding it has gone by the layout's travel.
+    // Even the last preset is at rest. Only the closing hand moves a ring.
     const [rest, last] = [reachOf(mechanism.rest(world), world), reachOf({ at: world.table.last }, world)];
-    for (const [i, r] of rings.entries()) {
-      const [a, b] = [rest[i].shape, last[i].shape];
+    expect(last).toStrictEqual(rest);
+    for (const { ring: r, held, released } of rightPulls()) {
+      const i = rings.indexOf(r);
+      const [a, b] = [rest[i].shape, reachOf(room(held), world)[i].shape];
+      expect(a.centre).toStrictEqual(r.part.solid.centre);
+      expect(reachOf(room(released), world)).toStrictEqual(rest);
       expect(b.centre.map((v, k) => v - a.centre[k]), r.thing).toEqual(r.part.solid.travel!.map((v) => expect.closeTo(v, 9)));
     }
   });
@@ -221,6 +273,115 @@ describe('the rings, drawn', () => {
     const left = reachedFaults(() => reachOf(mechanism.rest(world), world));
     expect(left.length).toBeGreaterThan(0);
     expect(left.every((f) => f.includes('from where it is drawn'))).toBe(true);
+  });
+
+  function check(slot: FloodedSlot, out: number[], count: number) {
+    const drawn = page.draw(slot, 0, world);
+    const reach = reachOf(slot, world);
+    const moved = travelOf(out.map(numbered));
+    expect(heldAt(world, slot.at)).toHaveLength(count);
+    expect([...heldAt(world, slot.at)].sort()).toEqual(catchesAt(slot.at).sort());
+    for (const { part } of rings) {
+      const want = moved[part.part]?.p ?? part.solid.centre;
+      const offsets = drawn.flatMap(t => t.is === 'model' && t.part === part.part ? [t.pose.p] : []);
+      expect(offsets).toStrictEqual([want.map((v, i) => v - part.solid.centre[i])]);
+      expect(offsets[0].map((v, i) => v + part.solid.centre[i])).toStrictEqual(want);
+      expect(reach.filter(r => r.id === part.part).map(r => r.shape.centre)).toStrictEqual([want]);
+    }
+  }
+  for (const shapes of [false, true]) {
+    it(`follows the matching hand, not the first grip edge, with hand shapes: ${shapes}`, () => {
+      const w = shapes ? makeWorld(sources, [system, ...hands]) : world;
+      for (const main of [false, true]) {
+        const near = move(begin(w), main ? -1 : 0, main ? 0 : -1, true, w);
+        expect(room(near).at).toBe('flooded.under');
+        const pull = move(near, main ? 1 : 5, main ? 5 : 1, true, w, [1]);
+        check(room(pull), [1], 1);
+        const stay = move(pull, main ? 5 : 0, main ? 0 : 5, true, w);
+        check(room(stay), [1], 1);
+        check(room(move(stay, 0, 0, true, w)), [], 1);
+        check(room(pull), [1], 1);
+      }
+      const near = move(begin(w), -1, -1, true, w);
+      const both = move(near, 1, 1, true, w, [1]);
+      check(room(both), [1], 1);
+      check(room(move(both, 0, 1, true, w)), [], 1);
+      check(room(move(both, 1, 0, true, w)), [1], 1);
+    });
+  }
+  it('holds a wrong self-loop once, releases before another grip that tick and accepts a fresh regrip', () => {
+    const wrong = move(begin(), 2, 0, false, world, [2]);
+    expect(room(wrong).at).toBe('flooded.foot');
+    check(room(wrong), [2], 0);
+    check(room(move(wrong, 2, 0)), [2], 0);
+    const input = stillInputs(world);
+    const solid = numbered(2).part.solid;
+    // Inside the home reach but outside the pulled one: 0.2 m from home, 0.4 m from pulled.
+    input.hands.other.p = inRig(solid.centre.map((x, i) => x - solid.travel![i]) as Vec3, wrong.walker);
+    input.grip.other = true;
+    const switched = stepState(world, wrong, input);
+    expect(switched.events.some(e => e.kind === 'table' && e.act === 'flooded.foot:pull:ring 2')).toBe(true);
+    check(room(switched.state), [2], 0);
+    const home = move(switched.state, 0, 0);
+    check(room(home), [], 0);
+    check(room(move(home, 0, 2, false, world, [2])), [2], 0);
+  });
+  it('keeps distinct hand travel through a wrong reset, then returns either ring independently', () => {
+    const first = move(move(begin(), 0, 0, true), 1, 0, true, world, [1]);
+    const up = move(first, 1, 0);
+    check(room(up), [1], 1);
+    const wrong = move(up, 1, 3, false, world, [3]);
+    check(room(wrong), [1, 3], 0);
+    check(room(move(wrong, 0, 3)), [3], 0);
+    check(room(move(wrong, 1, 0)), [1], 0);
+    check(room(move(wrong, 0, 0)), [], 0);
+    const simultaneous = move(begin(), 3, 2, false, world, [2, 3]);
+    check(room(simultaneous), [2, 3], 0);
+    check(room(move(simultaneous, 3, 0)), [3], 0);
+  });
+  it('leaves a miss and a matched but refused row at home, even if the hand stays closed', () => {
+    const missed = move(begin(), 5, 0);
+    check(room(missed), [], 0);
+    check(room(move(missed, 2, 0)), [], 0);
+    let attempts = 0;
+    const refused: typeof system = { ...system, step: (slot, tick) => system.step(slot, { ...tick,
+      act: () => {
+        attempts++;
+        return { ok: false, walker: tick.table(), act: 'flooded.foot:pull:ring 2', events: [] };
+      },
+    }) };
+    const w = makeWorld(sources, [refused]);
+    const closed = move(begin(w), 2, 0, false, w);
+    check(room(closed), [], 0);
+    check(room(move(closed, 2, 0, false, w)), [], 0);
+    expect(attempts).toBe(1);
+  });
+  it('keeps the fourth ring out while the door sinks and the door down after release', () => {
+    let s = rightPulls()[3].held;
+    expect(room(s).sunk).toBe(true);
+    expect(wholly(room(s))).toBe(false);
+    const seconds = (sources.config.units as unknown as Record<string, { build: { doorSinkSeconds: number } }>)[UNIT].build.doorSinkSeconds;
+    for (let i = 0; i < Math.round(seconds * sources.config.clock.tickHz); i++) {
+      check(room(s), [4], 4);
+      s = move(s, 4, 0);
+    }
+    expect(wholly(room(s))).toBe(true);
+    check(room(s), [4], 4);
+    const released = move(s, 0, 0);
+    expect(wholly(room(released))).toBe(true);
+    check(room(released), [], 4);
+  });
+  it('drops physical travel on exit and putBack even with the hand closed; a preset inherits none', () => {
+    const s = move(begin(), 2, 0, false, world, [2]);
+    const away = makeState(world, seed, 'roots');
+    const old = { ...away, walker: { ...away.walker, grip: s.walker.grip }, slots: { ...away.slots, [UNIT]: room(s) } };
+    check(room(move(old, 5, 0)), [], 0);
+    const row = setBackPresets(world)[0].row;
+    const reset = system.putBack!(room(s), { world, seed, before: s, tick: s.tick + 1, walker: away.walker, row,
+      stream: () => { throw new Error('reset used a stream'); } });
+    check(reset, [], catchesAt(row.to).length);
+    check(room(begin()), [], 0);
+    check(room(s), [2], 0);
   });
 });
 
