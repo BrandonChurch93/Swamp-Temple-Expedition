@@ -172,6 +172,17 @@ export function tellLine(hints: Hints, state: unknown, inHeadset = false): strin
   return row?.words ?? null;
 }
 
+/** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.
+ * Read the world head, already turned by the rig. The Z component of its rotated forward vector
+ * (0, 0, -1) is 2(x² + y²) - 1 for a unit quaternion. Sideways and vertical are not away. */
+function facesAway(q: unknown): boolean {
+  if (!Array.isArray(q) || q.length !== 4) return false;
+  const [x, y, z, w] = q;
+  if (![x, y, z, w].every(Number.isFinite)) return false;
+  const norm = x * x + y * y + z * z + w * w;
+  return Math.abs(norm - 1) < 1e-5 && 2 * (x * x + y * y) / norm - 1 > 1e-9;
+}
+
 /**
  * The watcher: given the state after each tick, it counts the ticks since the table last took an act and gives
  * the rule's sentence. The table took an act where its state, a tool's place or the fight's count differs from
@@ -222,6 +233,17 @@ export class HintWatch {
       const began = this.toldAt.get(once.act);
       if (began === undefined) this.toldAt.set(once.act, tick);
       else if ((tick - began) / tickHz >= this.hints.afterSeconds) owed = null;
+    }
+    // On page and in session the ride can end before the usual wait. The boarding stamp, unlike
+    // boat travel alone, excludes presets. Show only during the early stretch, never again at 12 s.
+    if (at === 'escape.boat') {
+      const ride = state as { slots?: { escape?: { at?: string; boatM?: number; fireflies?: { born?: number } } }; walker?: { head?: { q?: unknown } } };
+      const slot = ride.slots?.escape;
+      const m = slot?.boatM;
+      if (slot?.at === at && Number.isFinite(slot.fireflies?.born) && typeof m === 'number' && Number.isFinite(m) && m > 0) {
+        const look = this.hints.rows.find(row => row.act === 'look back' && row.states.includes(at));
+        if (look) owed = m >= 3.25 && m < 7.8 && facesAway(ride.walker?.head?.q) ? look.words : null;
+      }
     }
     return tellLine(this.hints, state, inHeadset) ?? owed;
   }

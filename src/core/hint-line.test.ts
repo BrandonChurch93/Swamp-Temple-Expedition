@@ -722,3 +722,100 @@ describe('a free palm for the journal', () => {
     }
   });
 });
+
+describe('the look back on the outgoing boat, at display time only', () => {
+  const at = 'escape.boat';
+  const row = HINTS.rows.find(r => r.act === 'look back' && r.states.includes(at))!;
+  const away = [0, 1, 0, 0], temple = [0, 0, 0, 1];
+  const born = 100;
+  // The escape system stamps a successful boarding but not a preset (src/walk/fireflies.test.ts).
+  const rider = (boatM: number, q: unknown = away) => ({
+    walker: { table: { at, tools: {} }, head: { q }, rig: { yawDeg: 0 } },
+    slots: { escape: { at, boatM, fireflies: { born, seed } } },
+  });
+
+  for (const headset of [false, true]) {
+    it(`uses the world head, not rig yaw, only in the half-open distance window (headset: ${headset})`, () => {
+      const watch = new HintWatch();
+      let tick = born;
+      const show = (state: unknown) => watch.shown(state, tick++, tickHz, headset);
+      expect(show(rider(0.02))).toBeNull();
+      expect(show(rider(3.25 - 1e-8))).toBeNull();
+      const start = rider(3.25, Object.freeze([...away]));
+      const saved = JSON.stringify(start);
+      Object.freeze(start.slots.escape);
+      Object.freeze(start.walker);
+      expect(show(Object.freeze(start))).toBe(row.words);
+      expect(JSON.stringify(start)).toBe(saved);
+      const turned = rider(4, temple);
+      turned.walker.rig.yawDeg = 180;
+      expect(show(turned)).toBeNull();
+      // Pitch sixty degrees while looking away; the same pitch toward the temple.
+      expect(show(rider(4.1, [0, Math.sqrt(3) / 2, -0.5, 0]))).toBe(row.words);
+      expect(show(rider(4.2, [0.5, 0, 0, Math.sqrt(3) / 2]))).toBeNull();
+      for (const sign of [-1, 1]) {
+        const s = sign * Math.SQRT1_2;
+        expect(show(rider(5, [0, s, 0, Math.SQRT1_2]))).toBeNull();
+        expect(show(rider(5, [s, 0, 0, Math.SQRT1_2]))).toBeNull();
+      }
+      const nearSide = (z: number) => [0, Math.sqrt((1 + z) / 2), 0, Math.sqrt((1 - z) / 2)];
+      expect(show(rider(6, nearSide(5e-10)))).toBeNull();
+      expect(show(rider(6, nearSide(2e-9)))).toBe(row.words);
+      expect(show(rider(7.8 - 1e-8))).toBe(row.words);
+      expect(show(rider(7.8))).toBeNull();
+      expect(show(rider(8))).toBeNull();
+    });
+
+    it(`keeps the raw wait, suppresses late repeats and starts fresh on rewind (headset: ${headset})`, () => {
+      const watch = new HintWatch();
+      const wait = tickHz * HINTS.afterSeconds;
+      expect(watch.shown(rider(0.02), born, tickHz, headset)).toBeNull();
+      expect(watch.shown(rider(4), born + 180, tickHz, headset)).toBe(row.words);
+      expect(watch.after(rider(4), born + 180, tickHz)).toBeNull();
+      expect(watch.after(rider(15), born + wait - 1, tickHz)).toBeNull();
+      expect(watch.after(rider(15.6), born + wait, tickHz)).toBe(row.words);
+      expect(hintLine(HINTS, at, [], HINTS.afterSeconds)).toBe(row.words);
+      for (const q of [away, temple, null]) {
+        expect(watch.shown(rider(15.6, q), born + wait, tickHz, headset)).toBeNull();
+        expect(watch.shown(rider(25, q), born + 2 * wait, tickHz, headset)).toBeNull();
+      }
+      const end = rider(5);
+      end.walker.table.at = end.slots.escape.at = 'escape.away';
+      expect(watch.shown(end, born + 3 * wait, tickHz, headset)).toBeNull();
+      expect(watch.shown(rider(0.02), born, tickHz, headset)).toBeNull();
+      expect(watch.shown(rider(4), born + 180, tickHz, headset)).toBe(row.words);
+    });
+
+    it(`leaves unlinked states on their ordinary timer (headset: ${headset})`, () => {
+      const { walker, slots } = rider(4);
+      for (const escape of [undefined, { at, boatM: 4 }, { ...slots.escape, at: 'escape.flight' },
+        { ...slots.escape, fireflies: { born: NaN } }, { ...slots.escape, boatM: Infinity }, { ...slots.escape, boatM: -1 }]) {
+        const state = escape ? { walker, slots: { escape } } : { walker: { table: walker.table } };
+        const watch = new HintWatch();
+        expect(watch.shown(state, born, tickHz, headset)).toBeNull();
+        expect(watch.shown(state, born + HINTS.afterSeconds * tickHz, tickHz, headset)).toBe(row.words);
+      }
+      const wrong = rider(4);
+      wrong.walker.table.at = 'escape.flight';
+      expect(new HintWatch().shown(wrong, born, tickHz, headset)).toBeNull();
+      expect(new HintWatch().shown({ slots }, born, tickHz, headset)).toBeNull();
+    });
+
+    it(`rejects malformed poses and reads the supplied row beneath tells (headset: ${headset})`, () => {
+      const watch = new HintWatch();
+      for (const q of [null, {}, [], [0, 1, 0], [...away, 0], [0, '1', 0, 0], [0, NaN, 0, 0],
+        [0, Infinity, 0, 0], [0, 0, 0, 0], [0, 2, 0, 0], [0, 1e-20, 0, 0]]) {
+        expect(watch.shown(rider(4, q), born, tickHz, headset)).toBeNull();
+      }
+      const state = rider(4);
+      expect(watch.shown({ ...state, walker: { table: state.walker.table } }, born, tickHz, headset)).toBeNull();
+      const rows = [{ ...row, words: 'Alternate wording.' }];
+      expect(new HintWatch({ ...HINTS, rows }).shown(state, born, tickHz, headset)).toBe(rows[0].words);
+      expect(new HintWatch({ ...HINTS, rows: [] }).shown(state, born, tickHz, headset)).toBeNull();
+      const tells = [{ tell: 'priority', states: [at], words: 'Tell first.', standIn: true }];
+      const priority = new HintWatch({ ...HINTS, rows, tells });
+      expect(priority.shown(state, born, tickHz, headset)).toBe(tells[0].words);
+      expect(priority.shown(rider(10), born + 500, tickHz, headset)).toBe(tells[0].words);
+    });
+  }
+});
