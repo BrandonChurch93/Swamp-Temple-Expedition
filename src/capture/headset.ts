@@ -571,17 +571,20 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
   const check = () => {
     if (stopped) throw new Error('The session ended before entry.');
   };
-  try {
-    session.addEventListener('end', () => {
-      if (stopped) return;
-      stopped = true;
-      // Until entry succeeds, the caller has no session to leave. Wake a pending bind instead.
-      if (!started) return interrupt();
+  // Either the event or a successful end() can arrive first. Disarm old frames before calling out.
+  const finish = () => {
+    if (stopped) return;
+    stopped = true;
+    // Until entry succeeds, the caller has no session to leave. Wake a pending bind instead.
+    if (!started) return interrupt();
+    try {
       manager.setAnimationLoop(null);
-      // No session, no trigger held: a hold does not reach over into the next session.
-      device.pull({});
-      ended();
-    });
+    } finally {
+      try { device.pull({}); } finally { ended(); }
+    }
+  };
+  try {
+    session.addEventListener('end', finish);
     check();
     // The side of the main hand is read here, once, for the whole session.
     device.enter(mainSide);
@@ -606,7 +609,23 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
     });
     check();
     started = true;
-    return { leave: () => (stopped ? Promise.resolve() : session.end()) };
+    let leaving: Promise<void> | null = null;
+    const end = async () => {
+      await session.end();
+      finish();
+    };
+    return {
+      leave() {
+        if (stopped) return Promise.resolve();
+        if (leaving) return leaving;
+        // Share the attempt even if end() calls back synchronously. A refusal alone leaves the loop live.
+        let ask!: () => void;
+        leaving = new Promise<void>(resolve => { ask = () => resolve(end()); })
+          .finally(() => { leaving = null; });
+        ask();
+        return leaving;
+      },
+    };
   } catch (error) {
     // Disarm this listener before cleanup: even a delayed end must not clear a later session.
     const needsEnd = !stopped;

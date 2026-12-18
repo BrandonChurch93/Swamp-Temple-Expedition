@@ -1175,3 +1175,109 @@ describe('session entry and teardown', () => {
     });
   }
 });
+
+describe('the last frame of a headset session', () => {
+  const held = webFrame({ left: [0], right: [0] });
+  const released = webFrame({});
+  const visit = () => {
+    let finish!: () => void;
+    let fail!: (error: Error) => void;
+    const pending = new Promise<void>((resolve, reject) => { finish = resolve; fail = reject; });
+    return {
+      event: () => {}, finish, fail, ends: 0,
+      addEventListener(_kind: 'end', listener: () => void) { this.event = listener; },
+      end() { this.ends++; return pending; },
+    };
+  };
+  type Loop = Parameters<SessionManagerLike['setAnimationLoop']>[0];
+  const rig = () => {
+    const device = new HeadsetDevice(plain());
+    const state = { loop: null as Loop, clears: 0, ended: 0, times: [] as number[] };
+    const manager: SessionManagerLike = {
+      enabled: true, setReferenceSpaceType() {}, async setSession() {}, getReferenceSpace: () => 'floor',
+      setAnimationLoop(loop) { state.loop = loop; if (!loop) state.clears++; },
+    };
+    const enter = async (session: ReturnType<typeof visit>, side: Side) => {
+      const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+      try {
+        const xr = { requestSession: async () => session };
+        Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { xr } });
+        return await enterSession(device, manager, elapsed => state.times.push(elapsed), () => { state.ended++; }, side);
+      } finally {
+        if (before) Object.defineProperty(globalThis, 'navigator', before);
+        else delete (globalThis as { navigator?: unknown }).navigator;
+      }
+    };
+    return { state, device, enter };
+  };
+
+  for (const side of ['left', 'right'] as const) {
+    for (const first of ['promise', 'event'] as const) {
+      it(`stops on the ${first} first, without touching the replacement, main ${side}`, async () => {
+        const { state, device, enter } = rig();
+        const old = visit();
+        const session = await enter(old, side);
+        const stale = state.loop!;
+        stale(500, held);
+        expect(device.bothTriggersDown()).toBe(true);
+        const leaving = session.leave();
+        expect(session.leave()).toBe(leaving);
+        expect(old.ends).toBe(1);
+        expect(state.loop).toBe(stale);
+        if (first === 'promise') {
+          old.finish();
+          await leaving;
+        } else old.event();
+        stale(750, held);
+        expect([state.loop, state.clears, state.ended, device.frames, device.bothTriggersDown(), state.times])
+          .toEqual([null, 1, 1, 1, false, [0]]);
+
+        const next = visit();
+        const other = side === 'left' ? 'right' : 'left';
+        const current = await enter(next, other);
+        const live = state.loop!;
+        live(1000, held);
+        old.event();
+        old.event();
+        old.finish();
+        await leaving;
+        await session.leave();
+        stale(1100, released);
+        expect(state.loop).toBe(live);
+        expect([old.ends, state.clears, state.ended, device.frames, device.mainSide, device.bothTriggersDown()])
+          .toEqual([1, 1, 1, 2, other, true]);
+        live(1250, held);
+        expect(state.times).toEqual([0, 0, 0.25]);
+        next.event();
+        await current.leave();
+        expect([next.ends, state.loop, state.clears, state.ended, device.bothTriggersDown()]).toEqual([0, null, 2, 2, false]);
+      });
+    }
+
+    for (const how of ['throw', 'reject'] as const) {
+      it(`shares a failed leave (${how}) and accepts a fresh leave without an event, main ${side}`, async () => {
+        const { state, device, enter } = rig();
+        const old = visit();
+        const fault = new Error('Cannot end yet.');
+        if (how === 'throw') old.end = () => { old.ends++; throw fault; };
+        const session = await enter(old, side);
+        const live = state.loop!;
+        live(0, held);
+        const failed = session.leave();
+        expect(session.leave()).toBe(failed);
+        if (how === 'reject') old.fail(fault);
+        await expect(failed).rejects.toBe(fault);
+        expect(state.loop).toBe(live);
+        expect([old.ends, state.ended, state.clears, device.bothTriggersDown()]).toEqual([1, 0, 0, true]);
+        live(250, held);
+        expect(state.times).toEqual([0, 0.25]);
+        old.end = async () => { old.ends++; };
+        await session.leave();
+        await session.leave();
+        live(500, held);
+        expect([old.ends, state.loop, state.ended, state.clears, device.frames, device.bothTriggersDown()])
+          .toEqual([2, null, 1, 1, 2, false]);
+      });
+    }
+  }
+});
