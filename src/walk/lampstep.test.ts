@@ -68,7 +68,7 @@ describe('the swarm follows the final lantern of the tick', () => {
     const row = allStates(world.table).find(r => r.id === next.walker.table.at)!;
     const tryHands = (hands: Partial<HandsSlot>) => lampStep(world, s,
       { ...next, slots: { ...next.slots, hands: { ...h, ...hands } } }, row, false);
-    expect(tryHands({})?.level).toBe(1);
+    expect(tryHands({})?.gatheringTicks).toBe(1);
     expect(tryHands({ light: null })).toBeUndefined();
     expect(tryHands({ light: { ...h.light!, hand: 'main' } })).toBeUndefined();
     expect(tryHands({ light: { ...h.light!, at: [0, 0, 0] } })).toBeUndefined();
@@ -116,7 +116,7 @@ describe('the swarm follows the final lantern of the tick', () => {
     s = stepState(world, s, handInputs(world, s, { other: { at: handsOf(s).rides.lantern, closed: true } })).state;
     expect(s.walker.table.tools.lantern).toBe('hand');
     s = stepState(world, s, high(s)).state;
-    expect(slot(s)?.level).toBe(1);
+    expect(slot(s)?.gatheringTicks).toBe(1);
     console.log('lamp stow', stowed, 'raised again', s.tick);
   });
 

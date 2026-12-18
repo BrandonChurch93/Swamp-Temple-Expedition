@@ -20,7 +20,7 @@ const points: Record<Place, Vec3[]> = {
     [1.89, 1.08, 26.78], [1.93, 1.53, 25.29], [2.38, .42, 29.58], [3.39, .31, 32.11]],
 };
 
-/** Numeric levels only (02, 03, addendum 015 rule 4). The slot holds no oscillator
+/** Numeric intensities only (02, 03, addendum 015 rule 4). The slot holds no oscillator
  * or random state. Even a point whose neighbours have not started has its own ID. */
 export function fireflies(unit: Place, centre: readonly number[], start: GlowStart, tick: number, tickSeconds: number): Firefly[] {
   if (landmark[unit].some((v, k) => v !== centre[k])) throw new Error('Recheck firefly clearances at ' + unit);

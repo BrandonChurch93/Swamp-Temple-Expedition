@@ -4,7 +4,7 @@ import { schoolNumbers, schoolOf } from '../creatures/fish.ts';
 import { dist, turned } from '../creatures/math.ts';
 import { systems as hands } from '../hands/systems.ts';
 import { heldAt, ringsOf, system, UNIT, type FloodedSlot } from '../scenes/flooded/system.ts';
-import { areaOf } from '../scenes/logrun/blockout.ts';
+import { areaOf, solidOf, waterSurfaceOf } from '../scenes/area.ts';
 import type { HandName, Vec3, WorldState } from './contract.ts';
 import { inRig } from './geometry.ts';
 import { shoalAt } from './shoal.ts';
@@ -15,7 +15,8 @@ const sources = readWalkSources(resolve(__dirname, '../..'));
 const world = makeWorld(sources, [system, ...hands]);
 const seed = sources.config.seed;
 const area = areaOf(sources, UNIT);
-const surface = area.water_level_y!;
+const water = solidOf(area, 'Water of the flooded room');
+const surface = water.centre[1] + water.size![1] / 2;
 const first = ringsOf(sources, world.table).find(r => r.thing === 'ring 1')!;
 const ring = first.part.solid.centre as Vec3;
 const kerb = area.path.reduce((a, b) => dist(a.p as Vec3, ring) < dist(b.p as Vec3, ring) ? a : b).p;
@@ -35,6 +36,14 @@ function reach(before: WorldState, hand: HandName, point: Vec3, grip = false, du
 }
 
 describe('one school at the first ring', () => {
+  it('matches the upper face of the water and refuses a missing surface even with the solid present', () => {
+    expect(water.kind).toBe('water');
+    expect(water.shape).toBe('box');
+    expect(waterSurfaceOf(area)).toBe(surface);
+    const { id, unit, name, path, obstacles, solids } = area;
+    expect(() => waterSurfaceOf({ id, unit, name, path, obstacles, solids })).toThrow(/surface/);
+  });
+
   const far: Vec3 = [kerb[0], ring[1], kerb[2]];
   const dry: Vec3 = [ring[0], surface + schoolNumbers().lengthMostM, ring[2]];
   for (const hand of ['main', 'other'] as const) {

@@ -62,7 +62,6 @@ const UNREAD: Record<string, string> = {
   'WalkTable.wayForward': 'hands',
   'MessageRow.area': 'hands',
   'MessageRow.cues': 'hands',
-  'HandRow.verb': 'hands',
   'HandRow.cues': 'hands',
   'BedRow.cue': 'sound',
   'NoEventRow.cue': 'sound',
@@ -291,6 +290,7 @@ describe('the fields of the table that nothing reads yet (addendum 005, rule 18)
     expect(reads.some((r) => r.file.startsWith(`${HERE}/`) && MAKERS.some((m) => r.file.slice(HERE.length + 1).startsWith(m)))).toBe(false);
     // The search finds a reader where there is one: the walk reads the point of a set-back, and another folder a row of the table.
     expect(reads.some((r) => r.field === 'SetBackRow.point' && r.file.startsWith(`${HERE}/`))).toBe(true);
+    expect(reads).toContainEqual({ file: 'walk/lampstep.ts', field: 'HandRow.verb' });
     expect(reads.some((r) => !r.file.startsWith(`${HERE}/`))).toBe(true);
   });
 

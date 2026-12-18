@@ -15,7 +15,7 @@ export function swarmTimes(world: World) {
 type Times = Readonly<ReturnType<typeof swarmTimes>>;
 export interface SwarmState {
   readonly tick: number;
-  readonly level: number; // ticks of gathering, capped at the table time
+  readonly gatheringTicks: number; // ticks of gathering, capped at the table time
   readonly pass: number; // distance in ticks along the approach; negative on withdrawal
   readonly lastTap: number | null;
 }
@@ -50,7 +50,7 @@ function angle(seed: number, id: number, seconds: number): number {
   return Math.atan2(Math.sin(a), Math.cos(a));
 }
 
-/** One top-level tick. Edges belong only to this step, not to a later sample of the state. */
+/** One walk tick. Edges belong only to this step, not to a later sample of the state. */
 export function stepSwarm(previous: SwarmState | undefined, input: SwarmInput) {
   const { tick, seed, eligible, setBack, times: { withinTicks, leastGapTicks, hz } } = input;
   if (previous && (tick < previous.tick || (tick === previous.tick && !setBack))) {
@@ -59,12 +59,12 @@ export function stepSwarm(previous: SwarmState | undefined, input: SwarmInput) {
   const lastTap = previous?.lastTap ?? null;
   // A cut in the inputs is not evidence of a held-up light during the missing ticks.
   const prior = !setBack && previous?.tick === tick - 1 ? previous : undefined;
-  const old = prior?.level ?? 0;
-  const level = setBack ? 0 : eligible ? Math.min(withinTicks, old + 1) : Math.max(0, old - 2);
-  const gathered = level === withinTicks && old < withinTicks;
+  const old = prior?.gatheringTicks ?? 0;
+  const gatheringTicks = setBack ? 0 : eligible ? Math.min(withinTicks, old + 1) : Math.max(0, old - 2);
+  const gathered = gatheringTicks === withinTicks && old < withinTicks;
   let pass = prior?.pass ?? 0;
   const end = touchTicks(hz);
-  if (!level) pass = 0;
+  if (!gatheringTicks) pass = 0;
   else if (pass !== 0) {
     // Once turned back, finish coming out even if immediately raised again.
     pass = eligible && pass > 0 && pass < end ? pass + 1 : 1 - Math.abs(pass);
@@ -74,20 +74,20 @@ export function stepSwarm(previous: SwarmState | undefined, input: SwarmInput) {
     if (a >= -1.35 && a <= -1.05 && hash01(seed, turn, tick) < 1 - Math.exp(-5 / hz)) pass = 1;
   }
   const tapped = pass === end;
-  const state: SwarmState = { tick, level, pass, lastTap: tapped ? tick : lastTap };
+  const state: SwarmState = { tick, gatheringTicks, pass, lastTap: tapped ? tick : lastTap };
   return { state, gathered, tapped };
 }
 
 /** Points in metres relative to the upright light pose, not the top of the model. */
 export function swarmAt(state: SwarmState | undefined, seed: number, times: Times): Insect[] {
-  if (!state?.level) return [];
+  if (!state?.gatheringTicks) return [];
   const { hz, withinTicks } = times;
   const t = state.tick / hz;
   const members: Insect[] = [];
   for (let id = 0; id < 6; id++) {
     const phase = tau * hash01(seed, orbit, id, 3);
     const delay = .36 * hash01(seed, orbit, id, 4);
-    const weight = smooth((state.level / withinTicks - delay) / (1 - delay));
+    const weight = smooth((state.gatheringTicks / withinTicks - delay) / (1 - delay));
     const a = angle(seed, id, t);
     const radius = .166 + .022 * Math.sin(3.7 * t + phase) + (1 - weight) * (.21 + .08 * hash01(seed, orbit, id, 5));
     const y = -.026 + .055 * Math.sin(phase + 4.1 * t) + .012 * Math.sin(8.7 * t + id);

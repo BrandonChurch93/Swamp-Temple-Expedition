@@ -52,7 +52,7 @@ describe('insects at the raised lantern (006, rule 11)', () => {
     expect(advance(s, s!.tick).gathered).toBe(false);
     const later = advance(s, 50000);
     expect(later.tapped || later.gathered).toBe(false);
-    expect(later.state.level).toBe(1);
+    expect(later.state.gatheringTicks).toBe(1);
   });
 
   it('replays immutable state, varies with seed and never delivers a contact twice', () => {

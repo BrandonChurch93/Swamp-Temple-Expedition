@@ -66,7 +66,7 @@ export function lampStep(world: World, before: WorldState, state: WorldState, ro
   const eligible = lampRaised(state, lamp.id, row);
   if (!previous && (!eligible || setBack)) return;
   const next = stepSwarm(previous, { tick: state.tick, seed: state.seed, times: lamp.times, eligible, setBack }).state;
-  return next.level || next.lastTap !== null ? next : undefined;
+  return next.gatheringTicks || next.lastTap !== null ? next : undefined;
 }
 
 function placed(pose: Pose, point: Vec3): Vec3 {
@@ -83,7 +83,7 @@ export interface LampFrame {
  * lantern as the insects thin. Its position never aliases the hands' own pose. */
 export function lampAt(world: World, state: WorldState): LampFrame | undefined {
   const swarm = state.slots[LAMP_SLOT] as SwarmState | undefined;
-  if (!swarm?.level || swarm.tick !== state.tick) return;
+  if (!swarm?.gatheringTicks || swarm.tick !== state.tick) return;
   const lamp = lampOf(world);
   if (!lamp) return;
   const pose = lampPose(state, lamp.id);

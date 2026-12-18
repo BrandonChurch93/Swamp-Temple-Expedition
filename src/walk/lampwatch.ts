@@ -23,7 +23,7 @@ export function checkLamp(world: World, before: LampSeen | undefined, state: Wor
   const { tick } = state;
   const faults: CueTimeFault[] = [];
   const slot = state.slots[LAMP_SLOT] as SwarmState | undefined;
-  const active = !!slot && slot.level > 0;
+  const active = !!slot && slot.gatheringTicks > 0;
   const hands = state.slots.hands as HandsSlot | undefined;
   if (!before && !frame && !active && !hands?.light?.up) return { seen: undefined, faults };
   const lamp = lampOf(world);

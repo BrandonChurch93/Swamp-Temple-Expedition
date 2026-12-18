@@ -2,8 +2,8 @@
 // approach, not individual fish, and the walk never advances a random stream to react.
 import { fishRow, schoolDrawn, schoolNumbers, schoolOf } from '../creatures/fish.ts';
 import { ease, quatAbout, quatTimes, unit } from '../creatures/math.ts';
+import { waterSurfaceOf } from '../scenes/area.ts';
 import type { Pose, TickContext, Vec3, World } from './contract.ts';
-import type { LayoutArea } from './sources.ts';
 
 export interface Shoal { startTick: number; dx: number; dz: number }
 
@@ -19,8 +19,9 @@ const spread = length * school.apartAcrossLengths;
 
 function place(world: World) {
   const id = fishRow(world).area;
-  const area: (LayoutArea & { water_level_y?: number }) | undefined = world.sources.layout.areas.find(a => a.id === id);
-  if (area?.water_level_y === undefined) throw new Error('The school needs the surface of its area in world/layout.json.');
+  const area = world.sources.layout.areas.find(a => a.id === id);
+  if (!area) throw new Error('The school needs its area in world/layout.json.');
+  const surface = waterSurfaceOf(area);
   const face = (name: string, axis: number, side: number) => {
     const box = area.solids.find(s => s.name === name);
     if (!box?.size || box.shape !== 'box' || box.turn_y_deg !== 0) throw new Error(`The school needs the upright box "${name}" in world/layout.json.`);
@@ -32,7 +33,7 @@ function place(world: World) {
   const x = face(HEAD, 0, -1) - half - length;
   const y = face(HEAD, 1, 1) - school.highM / 2 - length / 2;
   const z = face(LIP, 2, -1) - across - length;
-  return { x, y, z, surface: area.water_level_y, left: face(FLOOR, 0, -1), rear: face(FLOOR, 2, -1) };
+  return { x, y, z, surface, left: face(FLOOR, 0, -1), rear: face(FLOOR, 2, -1) };
 }
 
 // One sway out, two to gather again at half pace. The same end tick clears

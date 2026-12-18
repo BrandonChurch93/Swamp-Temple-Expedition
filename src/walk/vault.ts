@@ -52,7 +52,7 @@ function out(holes: Holes, s: number, far: boolean): Vec3[] {
 }
 
 // One global clock through turnbacks and setbacks. Leave at least a second of quiet
-// at each edge of every twelve-second window. No scan back to the birth tick.
+// at each edge of every twelve-second interval. No scan back to the birth tick.
 function crossing(vault: Vault, age: number, hz: number) {
   const elapsed = age - 3 * hz;
   const window = Math.floor(elapsed / (12 * hz));
