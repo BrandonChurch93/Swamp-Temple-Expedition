@@ -1006,6 +1006,22 @@ export const swampWaterLines = (w: { rippleCount: number; ringMax: number; wakeM
   return before(out, '  // Scum (./afloat.ts, scumShare): a thin pale skin in patches, drawn to every waterline by the shore, open where\n', WAKE_LAMP);
 };
 
+// A colour draw can do more than colour its target. Check the attached models afresh: their materials
+// can change from sample to sample. Leave custom callbacks and transmission passes on the ordinary path.
+function needsTriggerDraw(material: THREE.Material): boolean {
+  return material.onBeforeRender !== THREE.Material.prototype.onBeforeRender ||
+    ('transmission' in material && material.transmission !== 0);
+}
+
+function hasTriggerWork(object: THREE.Object3D): boolean {
+  const plain = THREE.Object3D.prototype;
+  if (object.onBeforeRender !== plain.onBeforeRender || object.onAfterRender !== plain.onAfterRender ||
+      object.onBeforeShadow !== plain.onBeforeShadow || object.onAfterShadow !== plain.onAfterShadow) return true;
+  const material = (object as THREE.Mesh).material;
+  if (material && (Array.isArray(material) ? material.some(needsTriggerDraw) : needsTriggerDraw(material))) return true;
+  return object.children.some(hasTriggerWork);
+}
+
 /** The outside, lit: the stand-ins of a picture under the sun and the sky, the water, and the fog with its shafts. */
 export class OutsideLook implements DrawableScene {
   readonly name = 'outside';
@@ -1064,6 +1080,7 @@ export class OutsideLook implements DrawableScene {
   private readonly invViewProj = new THREE.Matrix4();
   private readonly sunDir: THREE.Vector3;
   private readonly tiny: THREE.WebGLRenderTarget;
+  private readonly trigger = new THREE.ArrayCamera([new THREE.PerspectiveCamera()]);
   private mirror: THREE.WebGLRenderTarget | null = null;
   /** The surroundings as the surfaces mirror them: made once, with the first frame. */
   private surround: THREE.WebGLRenderTarget | null = null;
@@ -1235,6 +1252,7 @@ export class OutsideLook implements DrawableScene {
     this.mirrorFogPerM = w.mirrorFogPerM;
     this.mirrorMatrix.makeScale(1, -1, 1).setPosition(0, 2 * facts.waterY, 0);
     this.tiny = new THREE.WebGLRenderTarget(16, 16, { depthBuffer: true });
+    this.trigger.cameras[0].viewport = this.tiny.viewport.clone();
   }
 
   /** The material of a surface by its name, made once (null: the grey of a stand-in without a surface). */
@@ -1517,6 +1535,32 @@ export class OutsideLook implements DrawableScene {
     if (!this.shadowWithSample) this.castShadows(r);
   }
 
+  // In super-three 185 the array camera itself selects the lights and casters. Only after the shadow
+  // map does the renderer test the layers of each eye for colour. Keep one eye (and so the usual
+  // viewport, clipping and depth-mask handling), but no colour objects for this discarded target.
+  private triggerCamera(r: THREE.WebGLRenderer): THREE.PerspectiveCamera {
+    const source = this.camera;
+    const xr = r.xr;
+    // Session eyes can draw with xr.enabled temporarily off (standins.ts).
+    if (!xr || xr.enabled || xr.isPresenting || ('isMultiview' in xr && xr.isMultiview) ||
+        r.capabilities?.reversedDepthBuffer !== false || !r.shadowMap.enabled || r.shadowMap.autoUpdate ||
+        r.shadowMap.type !== THREE.PCFShadowMap || this.scene.overrideMaterial || this.scene.background ||
+        Object.getPrototypeOf(source) !== THREE.PerspectiveCamera.prototype || source.parent || source.children.length ||
+        !source.matrixAutoUpdate || !source.matrixWorldAutoUpdate || source.reversedDepth || source.viewport ||
+        source.updateMatrixWorld !== THREE.PerspectiveCamera.prototype.updateMatrixWorld ||
+        source.updateMatrix !== THREE.Object3D.prototype.updateMatrix || Object.keys(source.userData).length ||
+        hasTriggerWork(this.scene)) return source;
+
+    // The original render updates this unparented camera. Do that here too; copy the actual projection,
+    // including any view offset. The renderer updates the parent, not its individual eyes.
+    source.updateMatrixWorld();
+    this.trigger.copy(source, false);
+    const eye = this.trigger.cameras[0];
+    eye.copy(source, false);
+    eye.layers.disableAll();
+    return this.trigger;
+  }
+
   /**
    * The sun's shadow map, once a frame. It is drawn through a small pass of the whole scene, with the sun on
    * whatever is shown alone, so that the map is the same in every view. The water and the sky cast nothing.
@@ -1534,7 +1578,7 @@ export class OutsideLook implements DrawableScene {
     this.sky.visible = false;
     r.setRenderTarget(this.tiny);
     r.clear();
-    r.render(this.scene, this.camera);
+    r.render(this.scene, this.triggerCamera(r));
     r.clippingPlanes = planes;
     this.scene.fog = null;
     this.water.visible = true;

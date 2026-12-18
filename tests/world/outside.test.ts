@@ -513,3 +513,148 @@ describe('the wake behind what moves through the water', () => {
     expect(source).toContain('uWakeGlint: { value: new THREE.Vector4(look.skySeen.horizonColour[0] * look.skySeen.strength, look.skySeen.horizonColour[1] * look.skySeen.strength, look.skySeen.horizonColour[2] * look.skySeen.strength, w.wakeGlint01) }');
   });
 });
+
+import { OutsideLook } from '../../src/world/outside.ts';
+
+describe('the throwaway colour pass that asks for the sun map', () => {
+  // Exercise drawSample itself. Supply the mirror normally allocated at frame start; no GL or surroundings bake.
+  function fixture() {
+    const [sun, sky, , lantern] = config.look.lightGroups;
+    const world = new OutsideLook({ seed: config.seed, look, groups: { sun, sky, lantern }, directionToSun: toSun, covers, waterY: 0, roundSides: 8, exposure: 1 });
+    world.shadowWithSample = true;
+    const mirror = new THREE.WebGLRenderTarget(80, 45);
+    world['mirror'] = mirror;
+    const picture = new THREE.WebGLRenderTarget(160, 90);
+    const guest = new THREE.Group();
+    const caster = new THREE.Mesh(new THREE.BoxGeometry(), [new THREE.MeshStandardMaterial(), new THREE.MeshStandardMaterial()]);
+    caster.layers.set(31);
+    caster.castShadow = true;
+    guest.add(caster);
+    world.setGuest(guest);
+    const planes = [new THREE.Plane()];
+    const xr = { enabled: false, isPresenting: false, isMultiview: false };
+    let target: THREE.WebGLRenderTarget;
+    const calls: { camera: THREE.PerspectiveCamera; target: THREE.WebGLRenderTarget; due: boolean; water: boolean; sky: boolean }[] = [];
+    const renderer = {
+      xr, clippingPlanes: planes, capabilities: { reversedDepthBuffer: false },
+      shadowMap: { enabled: true, autoUpdate: false, needsUpdate: false, type: THREE.PCFShadowMap },
+      setRenderTarget(t: THREE.WebGLRenderTarget) { target = t; },
+      clear() {}, setClearColor() {},
+      render(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+        scene.updateMatrixWorld();
+        camera.updateMatrixWorld();
+        calls.push({ camera, target, due: this.shadowMap.needsUpdate, water: world['water'].visible, sky: world['sky'].visible });
+        if (this.shadowMap.needsUpdate) {
+          world['sun'].shadow.updateMatrices(world['sun']);
+          this.shadowMap.needsUpdate = false;
+        }
+      },
+    };
+    const source = world.camera;
+    const draw = (due = true) => {
+      calls.length = 0;
+      world['shadowStale'] = due;
+      world.drawSample({
+        frame: { renderer } as unknown as Parameters<OutsideLook['beginFrame']>[0], width: 160, height: 90, time: 0,
+        camera: source, sceneTarget: picture, diagnostic: null, lightGroup: null, accumulate() {}, accumulateUnder() {},
+        sample: { index: 0, count: 1, pixel: [0, 0], lens: [0, 0], weight: 1, shutter: 0, dither: 0.5 },
+      });
+      expect(calls.map(c => c.due)).toEqual(due ? [true, false, false] : [false, false]);
+      expect(calls.at(-2)!.target).toBe(mirror);
+      expect(calls.at(-1)!.target).toBe(picture);
+      for (const call of calls.slice(-2)) expect(call.camera).toBe(source);
+      expect(calls.slice(-2).map(c => [c.water, c.sky])).toEqual([[false, true], [true, true]]);
+      expect(renderer.clippingPlanes).toBe(planes);
+      expect(world['scene'].fog).toBeNull();
+      expect(world['shadowStale']).toBe(false);
+      expect(renderer.shadowMap.autoUpdate).toBe(false);
+      if (due) {
+        expect(calls[0].target).toBe(world['tiny']);
+        expect([calls[0].water, calls[0].sky]).toEqual([false, false]);
+      }
+      return calls[0].camera;
+    };
+    return { world, source, guest, caster, xr, renderer, draw };
+  }
+
+  it('retains the full caster view and updates both camera copies, masking only the one colour viewport', () => {
+    const { world, source, guest, caster, draw } = fixture();
+    const parent = draw() as THREE.ArrayCamera;
+    expect(parent).toBeInstanceOf(THREE.ArrayCamera);
+    expect(parent.cameras).toHaveLength(1);
+    const child = parent.cameras[0];
+    const all = new THREE.Layers();
+    all.enableAll();
+    expect(child.layers.test(all)).toBe(false);
+    source.layers.enable(31);
+    source.position.set(7, 3, -11);
+    source.lookAt(-2, 1, 4);
+    source.zoom = 1.25;
+    source.fov = 61;
+    source.setViewOffset(160, 90, 0.25, -0.375, 160, 90);
+    source.updateMatrixWorld();
+    const original = source.clone();
+    guest.position.set(4, 2, -6);
+    guest.rotation.y = 0.4;
+    caster.position.set(1, 0, 2);
+    guest.updateMatrixWorld(true);
+    const placed = caster.matrixWorld.clone();
+    const light = world['sun'];
+    world['scene'].updateMatrixWorld(true);
+    light.shadow.updateMatrices(light);
+    const expected = light.shadow.matrix.clone().multiply(placed);
+    expect(draw()).toBe(parent);
+    expect(parent.cameras[0]).toBe(child);
+    for (const camera of [parent, child, source]) {
+      expect(camera.matrixWorld.elements).toEqual(original.matrixWorld.elements);
+      expect(camera.matrixWorldInverse.elements).toEqual(original.matrixWorldInverse.elements);
+      expect(camera.projectionMatrix.elements).toEqual(original.projectionMatrix.elements);
+      expect(camera.projectionMatrixInverse.elements).toEqual(original.projectionMatrixInverse.elements);
+      expect(camera.view).toEqual(original.view);
+    }
+    expect(parent.layers.mask).toBe(original.layers.mask);
+    expect(source.layers.mask).toBe(original.layers.mask);
+    expect(parent.layers.test(light.layers)).toBe(true);
+    expect(parent.layers.test(caster.layers)).toBe(true);
+    expect(child.layers.test(all)).toBe(false);
+    expect(child.viewport!.toArray()).toEqual([0, 0, 16, 16]);
+    expect(source.viewport).toBeUndefined();
+    expect(light.shadow.mapSize.toArray()).toEqual([4096, 4096]);
+    expect(world['shadowMatrix'].clone().multiply(caster.matrixWorld).elements).toEqual(expected.elements);
+    expect(draw(false)).toBe(source);
+  });
+
+  it('keeps the original trigger for headset eyes even with XR disabled, special state and late guest hooks', () => {
+    const { world, source, xr, renderer, caster, draw } = fixture();
+    const regular = draw();
+    expect(regular).not.toBe(source);
+    for (const key of ['isPresenting', 'enabled', 'isMultiview'] as const) {
+      xr[key] = true;
+      expect(draw()).toBe(source);
+      xr[key] = false;
+    }
+    renderer.capabilities.reversedDepthBuffer = true;
+    expect(draw()).toBe(source);
+    renderer.capabilities.reversedDepthBuffer = false;
+    source.matrixAutoUpdate = false;
+    expect(draw()).toBe(source);
+    source.matrixAutoUpdate = true;
+    const scene = world['scene'];
+    const before = scene.onBeforeRender;
+    scene.onBeforeRender = () => {};
+    expect(draw()).toBe(source);
+    scene.onBeforeRender = before;
+    for (const hook of ['onBeforeRender', 'onAfterRender', 'onBeforeShadow', 'onAfterShadow'] as const) {
+      const saved = caster[hook];
+      caster[hook] = () => {};
+      expect(draw()).toBe(source);
+      Object.assign(caster, { [hook]: saved });
+    }
+    const second = caster.material[1];
+    const saved = second.onBeforeRender;
+    second.onBeforeRender = () => {};
+    expect(draw()).toBe(source);
+    second.onBeforeRender = saved;
+    expect(draw()).toBe(regular);
+  });
+});
