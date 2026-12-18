@@ -226,3 +226,54 @@ describe('a carried tool cuts nothing; only a stroke cuts', () => {
     expect(state.walker.feet, 'his feet stood still while he struck').toEqual(feet);
   });
 });
+
+import { ownMoveM } from '../../src/walk/geometry.ts';
+
+describe('the body carries both hands when it ducks and rises', () => {
+  it('at the altar even a one-tick duck or rise is no swing; a stroke there still cuts', () => {
+    const walked = goIn(HEART.cut, makeState(world, seed, HEART.preset), null);
+    expect(walked.stood).toBe(true);
+    const standing = stillInputs(world);
+    const low = stillInputs(world);
+    const drop = standing.head.p[1] - 0.6; // desktopLoweredHeadM
+    for (const pose of [low.head, low.hands.main, low.hands.other]) pose.p[1] -= drop;
+    let state = walked.state;
+    for (const input of [low, standing, low, low, standing, standing]) {
+      const step = run(HEART.cut, state, [input]);
+      state = step.state;
+      expect(state.walker.table.at).toBe(HEART.before);
+      expect(state.walker.table.tools.machete).toBe('hand');
+      expect(handsOf(state).blade?.speedMps).toBeCloseTo(0, 8);
+      expect(step.swungAt).toEqual([]);
+      expect(step.cutAt).toEqual([]);
+    }
+    const { lift, strike } = stroke(standing.hands.main.p);
+    const lifted = run(HEART.cut, state, lift);
+    expect(lifted.cutAt).toEqual([]);
+    const struck = run(HEART.cut, lifted.state, strike);
+    expect(struck.swungAt.length).toBeGreaterThan(0);
+    expect(struck.cutAt).toHaveLength(1);
+    expect(struck.state.walker.table.at).toBe(HEART.after);
+    expect(struck.state.walker.feet).toEqual(walked.state.walker.feet);
+  });
+
+  it('keeps independent motion, including the rest of a stroke during a rise over a step under a roof', () => {
+    const at = (y: number): Vec3 => [0, y, 0];
+    const frame = (head: number, main: number, other: number, floor = 0, sunkM = 0) => {
+      const pose = (y: number) => ({ p: at(floor + y - sunkM) });
+      return { rig: { p: at(floor), yawDeg: 0 }, sunkM, head: pose(head), hands: { main: pose(main), other: pose(other) } };
+    };
+    const before = frame(1, 0.5, 0.5);
+    const move = (now: typeof before) => ownMoveM(now.hands.main.p, now, before.hands.main.p, before);
+    expect(move(frame(1.5, 0.5, 0.5))).toBe(0); // a nod
+    expect(move(frame(1, 1, 0.5))).toBe(0.5);
+    expect(move(frame(1.5, 1, 0.5))).toBe(0.5); // the other hand did not rise
+    expect(move(frame(1.5, 1, 1, 2, 0.25))).toBe(0);
+    expect(move(frame(1.5, 1.125, 1, 2, 0.25))).toBe(0.125);
+    expect(move(frame(1.5, 0.875, 1))).toBe(0.125);
+    const up = frame(1.5, 1, 1);
+    expect(ownMoveM([3, 1, 4], up, at(0.5), before)).toBe(5);
+    expect(ownMoveM(at(0.625), up, at(0.5), before)).toBe(0.125); // never add speed to a tip
+    expect(ownMoveM(at(1), { rig: up.rig }, at(0.5), before)).toBe(0.5);
+  });
+});
