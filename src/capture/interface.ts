@@ -1128,7 +1128,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let graphics = { session: false, lost: false, givenBacks: visitorMode ? renderer!.givenBacks : 0 };
   const pictureTime = (inSession: boolean, elapsed: number): number | null => {
     const current = { session: inSession, lost: renderer!.lost, givenBacks: renderer!.givenBacks };
-    const frame = graphicsFrame(graphics, current, elapsed);
+    const frame = graphicsFrame(graphics, current, elapsed, clock.tickSeconds);
     graphics = current;
     if (frame.countLoss) {
       shown.lost += 1;

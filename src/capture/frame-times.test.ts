@@ -153,3 +153,75 @@ describe('the graphics context shared by flat and session frames', () => {
     expect(page).toContain('if (visitorMode) graphics.session = true;');
   });
 });
+
+describe('the first visible callback after an observed flat canvas loss', () => {
+  const flat = { session: false, lost: false, givenBacks: 0 };
+  const dark = { ...flat, lost: true };
+  const back = { ...flat, givenBacks: 1 };
+  const clockOf = (tickHz = 60) => new FixedClock({ tickHz, physicsSubsteps: 1, captureFps: 6, maxCatchUpTicks: 4 });
+
+  it('keeps the half tick across dark callbacks, runs tick six on return and counts the loss once', () => {
+    const clock = clockOf();
+    let previous = flat;
+    let losses = 0;
+    const step = (current: typeof flat, ticks: number, waits = false) => {
+      const frame = graphicsFrame(previous, current, ticks * clock.tickSeconds, clock.tickSeconds);
+      previous = current;
+      if (frame.countLoss) losses++;
+      return frame.elapsed === null ? null : clock.follow(waits ? 0 : frame.elapsed);
+    };
+    expect(step(flat, 2 * clock.maxCatchUpTicks, true)).toBe(0); // first uncovered frame still waits
+    expect(step(flat, 1.5)).toBe(1);
+    for (let i = 0; i < clock.maxCatchUpTicks; i++) expect(step(flat, 1)).toBe(1);
+    expect(clock.tick).toBe(5);
+    for (let i = 0; i < clock.maxCatchUpTicks; i++) expect(step(dark, 1)).toBeNull();
+    expect(clock.tick).toBe(5);
+    expect(step(back, 1)).toBe(1);
+    expect(clock.tick).toBe(6);
+    expect(step(back, 0.5)).toBe(1);
+    expect(losses).toBe(1);
+  });
+
+  for (const hz of [60, 72, 90, 120]) {
+    it('takes only actual display time at ' + hz + ' Hz and caps jitter at the supplied tick', () => {
+      const display = 1 / hz;
+      expect(graphicsFrame(dark, back, display, clockOf().tickSeconds)).toEqual({ countLoss: false, restore: true, elapsed: display });
+      const clock = clockOf(hz);
+      const tick = clock.tickSeconds;
+      expect(clock.follow(tick / 2)).toBe(0);
+      expect(clock.follow(graphicsFrame(dark, back, tick / 2, tick).elapsed!)).toBe(1);
+      expect(graphicsFrame(dark, back, tick * 1.001, tick).elapsed).toBe(tick);
+      expect(graphicsFrame(dark, back, tick * 1.99, tick).elapsed).toBe(tick);
+      expect(graphicsFrame(back, back, 3 * tick, tick).elapsed).toBe(3 * tick);
+    });
+  }
+
+  it('does not step dark, stale, invalid, unobserved or multiple returns, or a session boundary', () => {
+    const tick = clockOf().tickSeconds;
+    for (const gap of [0, -tick, 2 * tick, 10, NaN, Infinity]) expect(graphicsFrame(dark, back, gap, tick).elapsed).toBe(0);
+    for (const invalid of [undefined, 0, -tick, NaN, Infinity]) expect(graphicsFrame(dark, back, tick, invalid).elapsed).toBe(0);
+    expect(graphicsFrame(dark, back, tick).elapsed).toBe(0);
+    expect(graphicsFrame(flat, back, tick, tick)).toEqual({ countLoss: true, restore: true, elapsed: 0 });
+    expect(graphicsFrame(dark, { ...back, lost: true }, tick, tick)).toEqual({ countLoss: false, restore: false, elapsed: null });
+    for (const givenBacks of [-1, 0, 2, 3]) {
+      expect(graphicsFrame(dark, { ...back, givenBacks }, tick, tick)).toEqual({ countLoss: false, restore: true, elapsed: 0 });
+    }
+    for (const [from, to] of [[true, true], [false, true], [true, false]]) {
+      expect(graphicsFrame({ ...dark, session: from }, { ...back, session: to }, tick, tick).elapsed).toBe(0);
+    }
+    expect(graphicsFrame({ ...flat, session: true }, flat, tick, tick).elapsed).toBe(0);
+  });
+
+  it('leaves a paused clock paused and uses the live clock tick in pictureTime', () => {
+    const clock = clockOf();
+    clock.step(3);
+    const elapsed = graphicsFrame(dark, back, clock.tickSeconds, clock.tickSeconds).elapsed;
+    expect(clock.follow(elapsed!)).toBe(0);
+    expect(clock.tick).toBe(3);
+    expect(clock.followsRealTime).toBe(false);
+    const page = readFileSync(resolve(__dirname, 'interface.ts'), 'utf8');
+    const shared = page.slice(page.indexOf('const pictureTime ='), page.indexOf('const sessionFrame ='));
+    expect(shared).toContain('const frame = graphicsFrame(graphics, current, elapsed, clock.tickSeconds);');
+    expect(shared).toContain('return frame.elapsed;');
+  });
+});

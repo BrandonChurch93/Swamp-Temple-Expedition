@@ -68,9 +68,16 @@ interface GraphicsSample {
 }
 
 /** Null skips the frame. Zero still draws, without stepping through a loss or time already handled in a session. */
-export function graphicsFrame(previous: GraphicsSample, current: GraphicsSample, seconds: number) {
+export function graphicsFrame(previous: GraphicsSample, current: GraphicsSample, seconds: number, tickSeconds = 0) {
   const restore = !current.lost && (previous.lost || current.givenBacks !== previous.givenBacks);
   const countLoss = !previous.lost && (current.lost || restore);
   const backOnPage = previous.session && !current.session;
-  return { countLoss, restore, elapsed: current.lost ? null : restore || backOnPage ? 0 : seconds };
+  // Flat callbacks continued through the loss. Count only the fresh interval ending at the first
+  // visible frame, never a gap of two ticks or more; timestamp jitter cannot add a second tick.
+  if (restore) {
+    const fresh = previous.lost && !previous.session && !current.session &&
+      current.givenBacks === previous.givenBacks + 1 && real(tickSeconds) && real(seconds) && seconds < 2 * tickSeconds;
+    return { countLoss, restore, elapsed: fresh ? Math.min(seconds, tickSeconds) : 0 };
+  }
+  return { countLoss, restore, elapsed: current.lost ? null : backOnPage ? 0 : seconds };
 }
