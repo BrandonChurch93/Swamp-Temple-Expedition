@@ -17,6 +17,7 @@ import { greyOf, handedIn } from './made.ts';
 import { down as wholly, heldAt, mechanism, reachOf, ringsOf, sinkersOf, sunkBy, system, UNIT, wadedFrom, type FloodedSlot } from './system.ts';
 import { KIND, TURN_RIGHT } from '../logrun/words.ts';
 import { systems as hands } from '../../hands/systems.ts';
+import { handShape, handsOf, holding, type HandName } from '../../hands/shapes.ts';
 import { inRig } from '../../walk/geometry.ts';
 import { setBackPresets } from '../../walk/state.ts';
 import type { Vec3 } from '../../walk/contract.ts';
@@ -178,6 +179,105 @@ describe('the rings, drawn', () => {
   const numbered = (n: number) => rings.find(r => r.thing === `ring ${n}`)!;
   const room = (s: WorldState) => slotOf<FloodedSlot>(s, UNIT);
   const begin = (w = world) => makeState(w, seed, UNIT);
+  describe('ring 1 at the instant the palm closes', () => {
+    const shaped = makeWorld(sources, [system, ...hands]);
+    const start = begin(shaped);
+    const ring = numbered(1).part;
+    const centre = ring.solid.centre as Vec3;
+    const reach = reachOf(room(start), shaped).find(r => r.id === ring.part)!.shape;
+    const palm = handShape(handsOf(start), shaped, 'main');
+    if (palm.kind !== 'box') throw new Error('Expected a hand box');
+    const edge = topOf(reach) + palm.size[1] / 2;
+    const at = (y: number): Vec3 => [centre[0], y, centre[2]];
+    const near = at(edge - 0.01), far = at(edge + 0.01), apart = at(edge + 0.6);
+    const from = 'flooded.under:pull:ring 1';
+
+    function step(s: WorldState, hand: HandName, point: Vec3, close: boolean, opposite?: Vec3, w = shaped) {
+      const input = stillInputs(w);
+      input.head.p[1] = sources.config.walk.eyeHeightM / 4;
+      for (const h of ['main', 'other'] as const) {
+        input.hands[h].p = inRig(h === hand ? point : opposite ?? apart, s.walker);
+        input.grip[h] = close && (h === hand || opposite !== undefined);
+      }
+      const original = JSON.stringify([s, input]);
+      const result = stepState(w, s, input);
+      expect(JSON.stringify([s, input])).toBe(original);
+      return result;
+    }
+
+    function outcome({ state, events }: ReturnType<typeof step>, owner?: HandName) {
+      const slot = room(state);
+      expect(state.walker.table.at).toBe(owner ? 'flooded.under1' : 'flooded.under');
+      expect(slot.at).toBe(state.walker.table.at);
+      expect(slot.pulls ?? {}).toEqual(owner ? { [owner]: ring.part } : {});
+      expect(slot.pullSources ?? {}).toEqual(owner ? { [owner]: { from, tick: state.tick } } : {});
+      const points = events.flatMap(e => e.kind === 'cue' && e.cue === 'M13' && e.from === from ? [e.p] : []);
+      expect(points).toEqual(owner ? [state.walker.hands[owner].p] : []);
+    }
+
+    for (const hand of ['main', 'other'] as const) {
+      it(`uses the closing ${hand} box, not its last position or the path between`, () => {
+        for (const [before, now, hit] of [
+          [far, near, true], [near, far, false], [far, centre, true], [centre, far, false],
+          [centre, centre, true], [far, far, false],
+        ] as const) {
+          const open = step(start, hand, before, false).state;
+          expect(open.walker.grip[hand]).toBe(false);
+          const result = step(open, hand, now, true);
+          expect(result.state.walker.grip[hand]).toBe(true);
+          outcome(result, hit ? hand : undefined);
+          const tool = hand === 'main' ? 'machete' : 'lantern';
+          expect(holding(handsOf(result.state))[hand]).toBe(tool);
+          expect(result.state.walker.table.tools[tool]).toBe('hand');
+        }
+      });
+
+      it(`awards only ${hand} when both close and only that palm moved in`, () => {
+        const open = step(start, hand, far, false, near).state;
+        outcome(step(open, hand, near, true, far), hand);
+      });
+
+      it(`requires a fresh ${hand} closure after a miss`, () => {
+        const open = step(start, hand, near, false).state;
+        const miss = step(open, hand, far, true);
+        outcome(miss);
+        const held = step(miss.state, hand, centre, true);
+        outcome(held);
+        const released = step(held.state, hand, centre, false);
+        outcome(released);
+        outcome(step(released.state, hand, near, true), hand);
+      });
+    }
+
+    it('still takes main first when both palms arrive on the same closure', () => {
+      const open = step(start, 'main', far, false, far).state;
+      outcome(step(open, 'main', near, true, centre), 'main');
+    });
+
+    it('does not assign a refused pull or retry while closed', () => {
+      let attempts = 0;
+      const refused: typeof system = { ...system, step: (slot, tick) => system.step(slot, { ...tick,
+        act: () => {
+          attempts++;
+          return { ok: false, walker: tick.table(), act: from, events: [] };
+        },
+      }) };
+      const w = makeWorld(sources, [refused, ...hands]);
+      const open = step(begin(w), 'other', far, false, undefined, w).state;
+      const closed = step(open, 'other', near, true, undefined, w);
+      outcome(closed);
+      outcome(step(closed.state, 'other', centre, true, undefined, w));
+      expect(attempts).toBe(1);
+    });
+
+    it('uses the current point without the hands system, not the extra half-box', () => {
+      const open = step(begin(), 'main', far, false, undefined, world).state;
+      outcome(step(open, 'main', near, true, undefined, world));
+      outcome(step(open, 'main', centre, true, undefined, world), 'main');
+      const inside = step(begin(), 'main', centre, false, undefined, world).state;
+      outcome(step(inside, 'main', far, true, undefined, world));
+    });
+  });
   // Positive numbers close on that ring, negative numbers approach open; zero stays open away.
   // A fifth position closes well clear. The hand with a shape is seen one tick before the grip.
   function move(s: WorldState, main: number, other: number, duck = false, w = world, acts: number[] = []) {

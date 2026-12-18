@@ -653,6 +653,8 @@ export interface Reach {
   shape: Shape;
   /** `tool`: the hand that holds the row's tool comes into the shape. `grip`: a hand closes inside it. `feet`: the walker steps into it. */
   by: 'tool' | 'grip' | 'feet';
+  /** Flooded rings take the palm's pose on the closing tick. */
+  currentGrip?: true;
 }
 
 const HANDS: readonly HandName[] = ['main', 'other'];
@@ -722,7 +724,8 @@ function toolShape(slot: HandsSlot, world: World, tool: string): Shape | null {
  * Reports each act of the table that the walker does on a reach shape at this tick, once. Where the hands' own
  * system stands in the world the reach is judged by the hands' shapes as the walker last saw them (the scenes
  * step before the hands): the swing of the blade or the light held up meets the shape, or a hand closes whose box
- * meets it. In a world without the hands (a unit's own tests) it is judged by the hand's point: the tool's hand
+ * meets it. Exception: a flooded ring uses that same box at the current grip pose, not its path to the ring.
+ * In a world without the hands (a unit's own tests) it is judged by the hand's point: the tool's hand
  * comes into the shape, or a hand closes inside it. The feet step into a shape of theirs either way.
  * `done` is told each act that held. `was` is what the last tick's call gave back: the shapes a tool met then, so
  * that an act whose row leaves the table where it stands is reported once, as the tool comes to its shape.
@@ -752,7 +755,9 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
         if (hand) where = tick.walker.hands[hand].p;
       } else {
         for (const hand of HANDS) {
-          if (tick.gripped[hand] && meets(handShape(slot, tick.world, hand), reach.shape)) { matched = hand; where = tick.walker.hands[hand].p; break; }
+          if (!tick.gripped[hand]) continue;
+          const pose = reach.by === 'grip' && reach.currentGrip ? tick.walker.hands[hand] : undefined;
+          if (meets(handShape(slot, tick.world, hand, pose), reach.shape)) { matched = hand; where = tick.walker.hands[hand].p; break; }
         }
       }
     } else {
