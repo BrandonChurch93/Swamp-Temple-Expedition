@@ -31,6 +31,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
 - Open step: batches: batch271 is on `main` (train 7 landed Dec 16, 2026, and with it trains 4, 5 and 6; the numbers 216 and 217 stand on no commit of `main`).
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
+- Open step: Dec 18, 2026, 11:46 AM MT. Batch 272 and the refreshed register are on main. The local walk reached escape.away. Its strict check is red; the private update is unconfirmed. See Decisions and Open items.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -307,6 +308,8 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 7:34 PM MT, for the lead's next status (files in `out/work/share/s3021/`): Hall of Roots, Spider and Flooded Room, each drawn on main at film tier beside its picture (07, 08, 09), unmarked, 1874x525.
 - Dec 8, 2026, 8:28 PM MT, for the lead's next status (files in `out/work/share/s3121/`): Side Room, Heart, Escape Inside and Under the Water, each drawn on main at film tier beside its picture (11, 12, 13, 10), unmarked, 1874x525.
 - Dec 8, 2026, 8:57 PM MT, for the lead's next status (files in `out/work/share/s3221/`): the alligator and the hands, each beside its pictures, drawn from main as it stands (two pairs); the fourteen pairs of the quality check lie in `out/work/share/qc72/`.
+- Dec 18, 2026, 11:42 AM MT: Swamp Temple Expedition - Latest Picture 1 (landing, tick 720) and Latest Picture 2 (side room, tick 28620). Local browser, 556b1741d, 320x180, unmarked. Working views, not judged stills.
+- Dec 18, 2026: Preview 06 - Whole Experience remains the newest finished preview. Earlier silent cut, not a recording of batch 272.
 
 ## Clock
 
@@ -1195,6 +1198,17 @@ none
 - Dec 15, 2026, 10:19 PM MT (the lead's ruling of that clock, STATED: as `ASSETS.md` at `25ef5b5a5` holds it in its rows 295 and 348; `kit/06-ASSETS.md`, row 164, read by the helper at that head on Dec 16, 2026): the terms of the font and of the audiomap tools. The kit itself allows the font `@fontsource/literata` 5.3.0 (OFL-1.1): `kit/06-ASSETS.md`, row 164, its second sentence, word for word: "Fonts under the SIL Open Font License, served from the site itself and never from another host." Its row stands in `ASSETS.md` (row 256). This row stands over the row of Dec 14, 2026, 7:00 PM MT in this section, which held that the font's row waits and is open question nine to Brandon: that word is taken back and the question to Brandon is withdrawn; no row of For Brandon to decide names the font. The old row stays as it is, as history. The 35 packages of the audiomap environment, the nine among them whose licence is other than one single licence of the kit's four, stand as tools of the build on three limits: none is shipped to the browser, none is laid in git, and each stays in the list with its version and its licence (`ASSETS.md`, row 348, holds the lead's words). What stays owed of `ASSETS.md`: Status.
 - Dec 15, 2026, 10:37 PM MT (the addendum's own row 3, read by the helper at `25ef5b5a5`; this row is written on the lead's mail TWENTY-FIVE-HM of Dec 16, 2026, 4:34 PM MT): addendum 023, `kit/addenda/023-a-judged-view-shows-its-scene-not-one-part.md`, is in force by the lead's ruling of that clock, as the file itself says; this is the row its Part E asks of the record. It is on `main` with batch 270, joined as `21b096dc5`, and `kit/addenda/README.md` holds its line (row 38). By its rule 10 the states of `logrun.test` (preset logrun, tick 135) and of `escape.test` and `escape.walker` (preset escape, tick 900) are ruled and are trials no longer. Open by the file's own Part F and left open here: F1, the reword of the notes under the three states, a later step on a numbered mail of the lead's and no part of this write; F2, `causeway.head`'s record, which stays its own open step in the Status; F3, whether the escape pair is owed another state, a question for the quality round at the end. This row waives nothing for the sheet of any unit and clears nothing in the record.
 - Dec 16, 2026, 5:08 PM MT (on the lead's mail TWENTY-FIVE-HM of Dec 16, 2026, 4:34 PM MT; addendum 023, rules 5 and 10, read by the helper at `25ef5b5a5`): a new row on the row of Dec 4, 2026, 2:50 AM MT in this section (trial states of three judged views), which stays as it is, word for word. Its words "the water at 0.197 m under the layout's camera at 0.275 m" name two heights and not a gap: by rule 5 of addendum 023, MEASURED at commit `35551741c` with no site built and no picture drawn, at the preset escape, tick 900, the water's top in the hall stands at y 0.197248, which is 0.077752 m under the camera at y 0.275; it stands under the camera through tick 950 and at or over it from tick 951. Its words that the states are trial states and that "the kit's two lines are with the manager" are history: the three states are ruled (the row of addendum 023, above), and what waited for the manager's word is the lead's call since Dec 4, 2026, 12:49 PM MT (addendum 016, as rule 10 of addendum 023 has it). Of `causeway.head` nothing is settled by this row; its record stays open.
+- Dec 18, 2026, 11:04 AM MT. Train 9, batch 272: agent/side-read ac7c887a8033fde0ae4851daf8bf3378f34fe6c6 joined 9cf75521ade0089cb12a1b3f3c05d71d5296968d at 32af552ba74c503ce1d925f8e4b5b806db4409dd. Register commit 556b1741d92c0087f4b1d84303336567ce46ab91; tree b589a78c28e67de1c660c3dc330d902710b1c4f3. Train 8 stays held.
+- MEASURED on that register commit: 401 quick and 95 slow files, including all 18 walk and perform files. 6721 ordinary passes, four expected failures and two skips. No new red. Not a hosted pass.
+- MEASURED: 352 parts labelled built, two stand-ins and two ended. A part's label is not a quality score. The route held all 22 earlier stops, 40.1 seconds at the journal and 9.7 at the last stop.
+- Dec 18, 2026, silent working folder at 556b1741d: 716 files, 369978968 bytes, inventory SHA256 162aa95c4317624e29b4de8011a2ea14a54618e16bc5a4440c41dcb334d41650. Identical before and after the local walk, no-build host check and private update attempt. No generated audio.
+- The packed replay left lockcheck on main UNKNOWN, exit 1. Separate stricter checker 469d58d07eff2da195b7b6e37b985442afeee6a4 passed nine lines on those same bytes, unpacking to the original. It is not on main. Neither proof replaces the other.
+- Dec 18, 2026, 11:14:55 to 11:42:51 AM MT, MEASURED locally: Chromium WebGL 2, controlled clock, 41394 ticks from landing.boat to escape.away in 11 areas. All 96 actions and 60 states matched. Not real time, hosted play or a headset.
+- MEASURED: 784 scheduled draws, 424 local requests all answered 200, zero failed requests, external calls or page errors. One silent-world warning. Strict result: exit 1. Of 911 events, 384 differed only in cue coordinates; times matched exactly.
+- Maximum absolute coordinate difference 1.1368683772161603e-13, tick 35494. The other failure: 2524 reports of omitted looks, including water and a rough escape folder. No failed model draws. A stand-in for escape torrents appeared in 128 draws. No waiver.
+- Dec 18, 2026, 11:44 AM MT: hostcheck, no build, exit 0. MEASURED size in MiB: total 352.839 of 400, largest 8.734 of 10, first load by files 6.560 of 25. Local tracking permission allowed. Hosted UNKNOWN: 403 bot wall.
+- Dec 18, 2026, 11:46:13 to 11:46:14 AM MT. One private update attempt for 556b1741d, by the tester on the lead's express order, validation on. STATED: exception without a receipt. Exact text unavailable after local filtering. Cause UNKNOWN. No retry.
+- The lead recorded the fault. Separate uncached signed-out looks before and after: "This artifact is private". That proves refusal, not the hosted version. Dec 12 remains the last confirmed update. No hosted pass under addendum 001 A9.
 
 ## Calls by the manager
 
@@ -1384,6 +1398,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
 - The open rows of Dec 14, 2026 (the lead's mails of 4:27 PM to 7:20 PM MT) lie whole under Decisions made by the Builder, by their clocks; they are not said again here (addendum 007, rule 28).
+- Dec 18: keep the exact replay and omitted-look failures open. Resolve the packed check on main. No confirmed private update for batch 272. The Phase 2 gate of record still waits. No real headset result.
 
 ## Review items not done
 
@@ -1422,6 +1437,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | `look_builder` | Dec 3 | `agent/look-roof` | the waters' surface, `src/world` |
 | `hero_second_builder` | Dec 5 | `agent/hero` | the heart's two waters, the causeway bed, the escape's torrents |
 | `room_waters_builder` | Dec 9 | `agent/roomwater` | the rising water, the foam, the door list, the escape record |
+| landing_integrator | Dec 18 | agent/train-9 | Landed batch 272; separate records work only on the lead's word. |
+| landing_whole_runner | Dec 18 | detached | Independent records reach check returned; at rest. |
+| working_copy_tester | Dec 18 | 556b1741d | Local walk and one private attempt returned; no further upload. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1508,6 +1526,7 @@ none
 - Dec 15, 2026, 9:35 PM MT: `52e666bce` to `main`, forward only, taken at the first try: train 3, batches 224 to 232, 65 commits. One plain push by the lead's helper on the lead's word (TWENTY-FIVE-FT, point 2), after the gate of phase 1 at that head on the second test runner's machine. Main's head read from GitHub before (`6f6189d0f`, 9:35:03 PM MT) and after (`52e666bce`, 9:35:05 PM MT).
 - Dec 15, 2026, 10:06 PM MT: `5d9415068` to `main`, forward only, taken at the first try: the one records write over trains 2 and 3, two commits, `14c330bde` and `5d9415068`, one file, kit/PROGRESS.md. One plain push by the lead's helper on the lead's word (TWENTY-FIVE-FY, points 1 and 2). Main's head read from GitHub before (`52e666bce`, 10:06:26 PM MT) and after (`5d9415068`, 10:06:28 PM MT).
 - Dec 16, 2026, 4:21 PM MT: `25ef5b5a5` to `main`, forward only, taken at the first try: train 7 with trains 4, 5 and 6 in it, batches 233 to 271 and the register's commit `4735e74d2`, 186 commits. One plain push by the lead's helper on the lead's word (TWENTY-FIVE-HJ), after the gate of phase 1 at that head on the train runner's machine. Main's head read from GitHub before (`5d9415068`, 4:21:44 PM MT) and after (`25ef5b5a5`, 4:21:46 PM MT).
+- Dec 18, 2026, 11:04:29 to 11:04:31 AM MT: main forward from 9cf75521a to 556b1741d, 107 commits, 125 paths. One push on the lead's order. GitHub head verified after. No Vercel mark.
 
 ## Session log
 
@@ -3696,6 +3715,7 @@ none
 - Dec 16, 2026, 5:08 PM MT: Stopped, cause UNKNOWN, Dec 16: the step HE of 1:31 PM MT and PART 328 of about 2:07 PM MT. Neither is taken up again. Detail: Blocked turns.
 - Dec 16, 2026, 5:08 PM MT: No update of the private working copy was confirmed: one call, Dec 16, 4:25 PM MT, answered with an error; no second call. Last confirmed update: Dec 12. Detail: Decisions.
 - Dec 16, 2026, 5:08 PM MT: Addendum 023 logged as its Part E asks: in force since Dec 15, 2026, 10:37 PM MT; on `main` with batch 270, `21b096dc5`. Detail: Decisions.
+- Dec 18, 2026, 11:46 AM MT. The lead checked the landed head, the silent folder, the local browser route and its two strict failures. The private update was not confirmed. Details under Decisions. Clock and paid sound stay stopped.
 
 ## From planning (Dec 1, 2026)
 
