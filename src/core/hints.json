@@ -11,7 +11,8 @@
         {"thing": "lantern", "found": "Get the lantern from the dock.", "dropped": "Pick up your lantern.", "droppedFrom": "config/showcase.json messages.items[1].dropped", "standIn": true}
       ]},
     {"act": "climb down", "verb": "climb down", "thing": null, "states": ["boardwalk.end"], "words": "Climb down into the water.", "standIn": true},
-    {"act": "stow machete", "verb": "stow", "thing": "machete", "states": ["crossing.shallows", "causeway.open", "gate.socket", "gate.backShallows", "heart.freed"], "words": "Stow the machete.", "standIn": true},
+    {"act": "stow machete", "verb": "stow", "thing": "machete", "states": ["crossing.shallows", "causeway.open", "gate.socket", "gate.backShallows", "heart.freed"], "words": "Stow the machete.", "standIn": true,
+      "whenUncollected": {"states": ["causeway.open"], "thing": "disc", "words": "Keep the machete for the gate.", "standIn": true}},
     {"act": "stow lantern", "verb": "stow", "thing": "lantern", "states": ["crossing.shallows", "gate.backShallows", "flooded.foot"], "words": "Stow the lantern.", "standIn": true},
     {"act": "take disc", "verb": "take", "thing": "disc", "states": ["crossing.shallows", "gate.backShallows"], "words": "Lift the disc with both hands.", "standIn": true},
     {"act": "set down disc", "verb": "set down", "thing": "disc", "states": ["causeway.vines", "gate.vines"], "words": "Set down the stone disc.", "standIn": true},

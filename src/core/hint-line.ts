@@ -22,6 +22,8 @@ export interface HintRow {
   standIn: boolean;
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
   whenFound?: { states: readonly string[]; words: string; standIn: boolean };
+  /** Keep the tool in hand instead of stowing it if another thing has not yet been taken. */
+  whenUncollected?: { states: readonly string[]; thing: string; words: string; standIn: boolean };
   /** Before an act that needs a free hand, when both palms are occupied. */
   whenHandsFull?: { tools: readonly string[]; words: string; standIn: boolean };
   /** Things the walker must carry first, in the order to fetch them. */
@@ -121,6 +123,11 @@ function lineFor(state: unknown, hints: Hints, at: string, done: readonly string
         }
         if (missing) return null;
       }
+      const keep = row.whenUncollected;
+      if (keep && row.verb === 'stow' && typeof row.thing === 'string' && tools?.[row.thing] === 'hand'
+        && Array.isArray(keep.states) && keep.states.includes(at)
+        && typeof keep.thing === 'string' && keep.thing && tools[keep.thing] === 'found'
+        && typeof keep.words === 'string' && keep.words.trim()) return keep.words;
       const full = row.whenHandsFull;
       return full && (full.tools.every((tool) => tools?.[tool] === 'hand') || bothOccupied(state)) ? full.words : row.words;
     }

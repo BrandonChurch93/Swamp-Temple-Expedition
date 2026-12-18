@@ -873,3 +873,91 @@ describe('a free palm for the flooded rings', () => {
     });
   }
 });
+
+describe('keeping the machete between the two vine cuts', () => {
+  for (const headset of [false, true]) {
+    for (const lantern of ['hand', 'rides']) {
+      it(`waits and clears on the missed-disc walk (headset ${headset}, lantern ${lantern})`, () => {
+        const watch = new HintWatch();
+        const wait = HINTS.afterSeconds * tickHz;
+        expect(wait).toBe(720);
+        let { walker } = startWalk(table, seed);
+        let tick = 0;
+        const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, headset);
+        const act = (verb: string, thing?: string) => {
+          const result = step(table, walker, { verb, thing });
+          expect(result.ok, `${walker.at}: ${verb}`).toBe(true);
+          walker = result.walker;
+          tick++;
+          expect(shown(0)).toBeNull();
+        };
+        const delayed = (at: string, words: string | null) => {
+          expect(walker.at).toBe(at);
+          expect(shown(wait - 1)).toBeNull();
+          expect(shown(wait)).toBe(words);
+          tick += wait;
+        };
+        for (const input of outlineOf(table)) {
+          if (walker.at === 'crossing.shallows') break;
+          walker = step(table, walker, input).walker;
+        }
+        if (lantern === 'rides') act('stow', 'lantern');
+        act('climb');
+        act('walk');
+        delayed('causeway.vines', 'Cut the vines.');
+        act('cut', 'vines');
+        expect(walker.tools).toMatchObject({ disc: 'found', machete: 'hand', lantern });
+        delayed('causeway.open', 'Keep the machete for the gate.');
+        act('walk');
+        delayed('gate.vines', 'Cut the vines.');
+        act('cut', 'vines');
+        delayed('gate.socket', 'Stow the machete.');
+        act('stow', 'machete');
+        for (const at of ['gate.socket', 'gate.backCauseway', 'gate.backFlight']) {
+          delayed(at, 'Find the disc in the shallows.');
+          act('walk back');
+        }
+        if (lantern === 'hand') act('stow', 'lantern');
+        delayed('gate.backShallows', 'Lift the disc with both hands.');
+        act('take', 'disc');
+        expect(walker.tools.disc).toBe('hand');
+        delayed('gate.backShallows', null);
+      });
+    }
+
+    it(`still stows for the disc set down beside the vines (headset ${headset})`, () => {
+      let { walker } = startWalk(table, seed);
+      for (const input of outlineOf(table)) {
+        walker = step(table, walker, input).walker;
+        if (walker.at === 'causeway.open') break;
+      }
+      expect(walker.at).toBe('causeway.open');
+      expect(walker.tools).toMatchObject({ disc: 'down', machete: 'hand' });
+      const watch = new HintWatch();
+      const state = { walker: { table: walker } };
+      expect(watch.shown(state, 0, tickHz, headset)).toBeNull();
+      expect(watch.shown(state, 719, tickHz, headset)).toBeNull();
+      expect(watch.shown(state, 720, tickHz, headset)).toBe('Stow the machete.');
+    });
+  }
+
+  it('requires a pending stow, a held tool and an explicitly uncollected thing', () => {
+    const row = HINTS.rows.find(r => r.act === 'stow machete')!;
+    const hints = { ...HINTS, rows: [row] };
+    const at = 'causeway.open';
+    const held = { machete: 'hand', disc: 'found' };
+    const fallback: (Record<string, string> | undefined)[] = [
+      undefined, {}, { disc: 'found' }, { machete: 'hand' },
+      { ...held, machete: 'rides' }, { ...held, disc: 'unknown' }, { ...held, disc: 'hand' },
+    ];
+    for (const tools of fallback) {
+      expect(hintLine(hints, at, [], 12, tools)).toBe(row.words);
+    }
+    expect(hintLine(hints, at, [row.act], 12, held)).toBeNull();
+    expect(hintLine(hints, 'gate.vines', [], 12, held)).toBeNull();
+    const keep = { ...row.whenUncollected!, words: 'Keep it.', thing: 'token' };
+    const custom = { ...hints, rows: [{ ...row, whenUncollected: keep }] };
+    expect(hintLine(custom, at, [], 12, held)).toBe(row.words);
+    expect(hintLine(custom, at, [], 12, { ...held, token: 'found' })).toBe(keep.words);
+  });
+});
