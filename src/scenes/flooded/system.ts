@@ -28,18 +28,41 @@ export interface FloodedSlot extends Seen {
   sunk: boolean; share: number; shoal?: Shoal;
   /** Ring part actually pulled by each still closed hand, never reconstructed from catches. */
   pulls?: Partial<Record<HandName, string>>;
+  /** The accepted row for each grip. A second hand on the same part may have taken another row. */
+  pullSources?: Partial<Record<HandName, { from: string; tick: number }>>;
+  /** Only the tick on which a part actually returns, in hand order. */
+  returns?: { hand: HandName; part: string; from: string; tick: number }[];
+}
+
+function expire(slot: FloodedSlot): FloodedSlot {
+  if (!slot.returns) return slot;
+  const { returns: _old, ...rest } = slot;
+  return rest;
 }
 
 function release(slot: FloodedSlot, opening?: Record<HandName, boolean>): FloodedSlot {
   if (!slot.pulls) return slot;
-  const { pulls, ...rest } = slot;
+  const { pulls, pullSources, ...rest } = slot;
   if (!opening) return rest;
   const main = opening.main ? undefined : pulls.main;
   const other = opening.other ? undefined : pulls.other;
   if (main === pulls.main && other === pulls.other) return slot;
-  if (main !== undefined) return { ...rest, pulls: { main } };
-  if (other !== undefined) return { ...rest, pulls: { other } };
+  if (main !== undefined) return { ...rest, pulls: { main }, ...(pullSources?.main && { pullSources: { main: pullSources.main } }) };
+  if (other !== undefined) return { ...rest, pulls: { other }, ...(pullSources?.other && { pullSources: { other: pullSources.other } }) };
   return rest;
+}
+
+/** Judge a handoff after the fresh grips. Neither a second owner nor a takeover lets the part run home. */
+function returning(before: FloodedSlot, slot: FloodedSlot, opening: Record<HandName, boolean>, tick: number): FloodedSlot {
+  if (!before.pullSources || (!opening.main && !opening.other)) return slot;
+  const returns: NonNullable<FloodedSlot['returns']> = [];
+  for (const hand of ['main', 'other'] as const) {
+    const part = before.pulls?.[hand], source = before.pullSources[hand];
+    if (!opening[hand] || !part || !source || source.tick >= tick) continue;
+    if (slot.pulls?.main === part || slot.pulls?.other === part || returns.some(r => r.part === part)) continue;
+    returns.push({ hand, part, from: source.from, tick });
+  }
+  return returns.length ? { ...slot, returns } : slot;
 }
 
 function withShoal(slot: FloodedSlot, shoal?: Shoal): FloodedSlot {
@@ -210,16 +233,20 @@ export const system: System<FloodedSlot> = {
   ground: (sources): Ground => { const ground = groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))); return { ...ground, solids: [...ground.solids, ...throatSides(sources)] }; },
   make: (at) => sunkAtMake(slotAt(mechanism, at.world, at.seed, at.table.at), at),
   step(before, tick) {
-    let slot = follow(mechanism, before, tick.world, tick.table().at);
+    let slot = follow(mechanism, expire(before), tick.world, tick.table().at);
     // A fresh grip this tick sees the ring at home if its owner just let go.
     slot = release(slot, tick.letGo);
     report(tick, reachOf(slot, tick.world), (reach, row, hand) => {
       const next = mechanism.on(slot, row, tick.world);
       slot = { ...next, at: row.to };
-      if (hand) slot.pulls = { ...next.pulls, [hand]: reach.id };
+      if (hand) {
+        slot.pulls = { ...next.pulls, [hand]: reach.id };
+        slot.pullSources = { ...next.pullSources, [hand]: { from: row.id, tick: tick.tick } };
+      }
     });
     slot = follow(mechanism, slot, tick.world, tick.table().at);
     if (!slot.at.startsWith(`${UNIT}.`)) slot = release(slot);
+    else slot = returning(before, slot, tick.letGo, tick.tick);
     // A pull or rise can change the table state without leaving the school.
     slot = withShoal(slot, slot.at.startsWith(`${UNIT}.`) ? nextShoal(tick, slot.shoal) : undefined);
     // The door goes down by the tick, in the seconds the config gives the whole of its way.
@@ -233,7 +260,7 @@ export const system: System<FloodedSlot> = {
     floors: [],
   }),
   // A walker who is put back finds a door that had started down wholly down. A set-back takes the marks of the grit away.
-  putBack: (slot, back) => { const next = release(withShoal(gritOff(follow(mechanism, slot, back.world, back.row.to)))); return next.sunk ? { ...next, share: 1 } : next; },
+  putBack: (slot, back) => { const next = release(expire(withShoal(gritOff(follow(mechanism, slot, back.world, back.row.to))))); return next.sunk ? { ...next, share: 1 } : next; },
 };
 
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */

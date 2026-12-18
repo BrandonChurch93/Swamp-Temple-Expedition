@@ -20,6 +20,7 @@ import { shoalAt } from '../../src/walk/shoal.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { makeWorld, slotOf, stillInputs } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
+import { setBackPresets, stepState } from '../../src/walk/state.ts';
 
 const src = readWalkSources(resolve(__dirname, '../..'));
 const { seed, clock: { tickHz: hz } } = src.config;
@@ -175,5 +176,223 @@ describe('visitor water cues from live scene samples', () => {
     const all = combined.make(seed, 'roots');
     expect(combined.visitorEvents!(all, [...raw, { kind: 'cue', from: 'bats/-1', cue: 'L11' }])).toEqual([]);
     expect(combined.visitorEvents!(all, other)).toBe(other);
+  });
+});
+
+describe('visitor M15 follows the last hand to open, not the catch', () => {
+  const w = makeWorld(src, [flooded]);
+  const real = seam(w);
+  const project = real.visitorEvents!;
+  const begin = () => new WorldRun(real, seed, 'flooded', hz);
+  const ring = (n: number) => ringsOf(src, w.table).find(r => r.thing === `ring ${n}`)!.part.solid;
+  const source = (at: string, n: number) => `flooded.${at}:pull:ring ${n}`;
+  const returned = (at: string, n: number) => ({
+    kind: 'cue', cue: 'M15', from: source(at, n), p: ring(n).centre.map((v, i) => v + ring(n).travel![i]),
+  });
+  const echoes = (list: readonly unknown[]) => (list as readonly TickEvent[]).filter((e): e is Cue => e.kind === 'cue' && e.cue === 'M15');
+  // A negative number approaches with fingers open, five closes away from all rings.
+  function input(s: WorldState, main: number, other: number, duck = false) {
+    const next = stillInputs(w);
+    if (duck) next.head.p[1] = src.config.walk.eyeHeightM / 4;
+    for (const hand of ['main', 'other'] as const) {
+      const n = hand === 'main' ? main : other;
+      next.grip[hand] = n > 0;
+      next.hands[hand].p = !n || n === 5 ? [0, 3, 0] : inRig(ring(Math.abs(n)).centre as Vec3, s.walker);
+    }
+    return next;
+  }
+  function drive(run: ReturnType<typeof begin>, main: number, other: number, duck = false) {
+    const before = run.state;
+    const saved = JSON.stringify(before);
+    const s = run.drive(input(before, main, other, duck));
+    const raw = Object.freeze(run.eventsAt(run.tick));
+    const record = JSON.stringify([s, raw, run.events()]);
+    const projected = project(s, raw);
+    expect(combined.visitorEvents!(s, raw)).toStrictEqual(projected);
+    expect(project(s, raw)).toStrictEqual(projected);
+    expect(JSON.stringify([s, run.eventsAt(run.tick), run.events()])).toBe(record);
+    expect(JSON.stringify(before)).toBe(saved);
+    return { s, raw, projected, heard: echoes(projected), recorded: echoes(raw).map(e => e.from) };
+  }
+
+  it('keeps the pull on record, delivers the return once even on an empty tick, and replays from earlier snapshots', () => {
+    const heard: Cue[] = [];
+    const tell = visitorTicks(batch => heard.push(...echoes(batch)));
+    for (const main of [true, false]) {
+      const run = begin();
+      const close = input(run.state, main ? 2 : 0, main ? 0 : 2);
+      const open = input(run.state, 0, 0);
+      run.add([{ tick: 0, ...close }, { tick: 2, ...open }]);
+      const pulled = run.goTo(1);
+      const raw = Object.freeze(run.eventsAt(1));
+      expect(echoes(raw).map(e => e.from)).toEqual([source('foot', 2)]);
+      expect((raw as TickEvent[]).flatMap(e => e.kind === 'cue' && e.from === source('foot', 2) ? [e.cue] : [])).toEqual(['M13', 'M14', 'M15']);
+      const record = JSON.stringify([pulled, run.events()]);
+      tell(run);
+      expect(project(pulled, raw)).toEqual(raw.filter(e => e !== echoes(raw)[0]));
+      expect(JSON.stringify([pulled, run.events()])).toBe(record);
+      run.goTo(2);
+      tell(run);
+      const opened = run.goTo(3);
+      const before = JSON.stringify([opened, run.events()]);
+      expect(echoes(run.eventsAt(3))).toEqual([]);
+      expect(project(opened, [])).toStrictEqual([returned('foot', 2)]);
+      tell(run);
+      tell(run);
+      expect(JSON.stringify([opened, run.events()])).toBe(before);
+      expect(echoes(project(run.goTo(4), []))).toEqual([]);
+      tell(run);
+      expect(run.goTo(0).tick).toBe(0);
+      expect(run.goTo(3)).toStrictEqual(opened);
+      expect(JSON.stringify([opened, run.events()])).toBe(before);
+      expect(echoes(project(run.state, []))).toStrictEqual([returned('foot', 2)]);
+      expect(echoes(run.events().map(e => e.event))).toStrictEqual(echoes(raw));
+    }
+    expect(heard).toStrictEqual([returned('foot', 2), returned('foot', 2)]);
+  });
+
+  it('keeps the submerged pull, fish and all later catches separate through the open door', () => {
+    const run = begin();
+    drive(run, 0, 0, true);
+    const first = drive(run, 1, 0, true);
+    expect(first.recorded).toEqual([source('under', 1)]);
+    expect(first.heard).toEqual([]);
+    expect(ids(first.projected)).toEqual(['C09']);
+    expect((first.raw as TickEvent[]).flatMap(e => e.kind === 'cue' && e.from === source('under', 1) ? [e.cue] : [])).toEqual(['M13', 'M18', 'M15']);
+    expect(drive(run, 0, 0, true).heard).toStrictEqual([returned('under', 1)]);
+    drive(run, 0, 0);
+    for (const n of [2, 3, 4]) {
+      const at = `catch${n - 1}`;
+      const pull = drive(run, 0, n);
+      expect(pull.recorded).toEqual([source(at, n)]);
+      expect(pull.heard).toEqual([]);
+      expect(pull.projected).toStrictEqual(pull.raw.filter(e => e !== echoes(pull.raw)[0]));
+      if (n === 4) {
+        expect(pull.s.walker.table.at).toBe('flooded.open');
+        const seconds = (src.config.units as unknown as Record<string, { build: { doorSinkSeconds: number } }>).flooded.build.doorSinkSeconds;
+        for (let i = 0; i < Math.round(seconds * hz); i++) {
+          run.drive(input(run.state, 0, 4));
+          expect(echoes(project(run.state, run.eventsAt(run.tick)))).toEqual([]);
+        }
+        expect(slotOf<FloodedSlot>(run.state, 'flooded').share).toBe(1);
+      }
+      expect(drive(run, 0, 0).heard).toStrictEqual([returned(at, n)]);
+    }
+  });
+
+  it('selects the actual final owner on a repeated part, resolves ties main first and silences same-tick takeover', () => {
+    for (const mainFirst of [true, false]) {
+      const run = begin();
+      drive(run, 0, 0, true);
+      const a = drive(run, mainFirst ? 1 : 0, mainFirst ? 0 : 1, true);
+      const b = drive(run, 1, 1, true);
+      expect(a.recorded).toEqual([source('under', 1)]);
+      expect(b.recorded).toEqual([source('under1', 1)]);
+      expect(b.s.walker.table.at).toBe('flooded.under');
+      expect([...a.heard, ...b.heard]).toEqual([]);
+      for (const keepMain of [true, false]) {
+        const one = real.step(b.s, input(b.s, keepMain ? 1 : 0, keepMain ? 0 : 1, true));
+        expect(echoes(project(one.state, one.events))).toEqual([]);
+        const last = real.step(one.state, input(one.state, 0, 0, true));
+        expect(echoes(project(last.state, last.events))).toStrictEqual([returned(mainFirst === keepMain ? 'under' : 'under1', 1)]);
+      }
+      expect(drive(run, 0, 0, true).heard).toStrictEqual([returned(mainFirst ? 'under' : 'under1', 1)]);
+      const transfer = real.step(a.s, input(a.s, mainFirst ? 0 : 1, mainFirst ? 1 : 0, true));
+      expect(echoes(transfer.events).map(e => e.from)).toEqual([source('under1', 1)]);
+      expect(echoes(project(transfer.state, transfer.events))).toEqual([]);
+      const home = real.step(transfer.state, input(transfer.state, 0, 0, true));
+      expect(echoes(project(home.state, home.events))).toStrictEqual([returned('under1', 1)]);
+    }
+  });
+
+  it('projects distinct parts separately, including a release on another self-loop pull tick', () => {
+    const run = begin();
+    const both = drive(run, 3, 2);
+    expect(both.recorded).toEqual([source('foot', 2), source('foot', 3)]);
+    expect(both.heard).toEqual([]);
+    expect(drive(run, 0, 0).heard).toStrictEqual([returned('foot', 3), returned('foot', 2)]);
+    drive(run, 2, 0);
+    const swap = drive(run, 0, 3);
+    expect(swap.recorded).toEqual([source('foot', 3)]);
+    expect(swap.heard).toStrictEqual([returned('foot', 2)]);
+    expect(drive(run, 0, 0).heard).toStrictEqual([returned('foot', 3)]);
+  });
+
+  it('uses the preceding palm that really met the ring when both grips closed', () => {
+    const shaped = new WorldRun(seam(makeWorld(src, [flooded, ...hands])), seed, 'flooded', hz);
+    drive(shaped, 0, -1, true);
+    const hit = drive(shaped, 5, 1, true);
+    expect(hit.recorded).toEqual([source('under', 1)]);
+    expect(hit.heard).toEqual([]);
+    expect(drive(shaped, 0, 5, true).heard).toEqual([]);
+    const opened = drive(shaped, 0, 0, true);
+    expect(opened.heard).toStrictEqual([returned('under', 1)]);
+    const closed = { ...opened.s, walker: { ...opened.s.walker, grip: hit.s.walker.grip } };
+    expect(project(closed, [])).toEqual([]);
+    const next = drive(shaped, 0, 0, true);
+    expect(next.heard).toEqual([]);
+    expect(project({ ...next.s, tick: opened.s.tick }, [])).toEqual([]);
+  });
+
+  it('requires the installed system and the exact accepted source, and keeps other objects in order', () => {
+    const run = begin();
+    const pull = drive(run, 2, 0);
+    const foreign = [{ kind: 'cue', cue: 'M15', from: 'elsewhere' }, { kind: 'cue', cue: 'M15', from: source('foot', 3) },
+      { kind: 'cue', cue: 'M16', from: source('foot', 2) }, { kind: 'table' }];
+    const raw = Object.freeze([foreign[0], ...pull.raw, ...foreign.slice(1)]);
+    const keep = raw.filter(e => e !== echoes(pull.raw)[0]);
+    const filtered = project(pull.s, raw);
+    expect(filtered).toStrictEqual(keep);
+    keep.forEach((e, i) => expect(filtered[i]).toBe(e));
+    const bare = seam(makeWorld(src, []));
+    expect(bare.visitorEvents?.(pull.s, raw) ?? raw).toBe(raw);
+    const held = drive(run, 2, 0);
+    expect(project(held.s, raw)).toBe(raw);
+    const opened = drive(run, 0, 0);
+    expect(project(opened.s, foreign)).toStrictEqual([...foreign, returned('foot', 2)]);
+    expect(bare.visitorEvents?.(opened.s, foreign) ?? foreign).toBe(foreign);
+    expect(project({ ...opened.s, tick: opened.s.tick + 1 }, foreign)).toBe(foreign);
+    expect(project(begin().state, foreign)).toBe(foreign);
+    const bats = { kind: 'cue', cue: 'L11', from: 'bats/-1' };
+    const roots = combined.make(seed, 'roots').slots.roots;
+    const together = { ...opened.s, slots: { ...opened.s.slots, roots } };
+    expect(combined.visitorEvents!(together, [bats, ...foreign])).toStrictEqual([...foreign, returned('foot', 2)]);
+  });
+
+  it('ignores a miss, refusal, engine reset, putBack and exit, without dropping foreign events', () => {
+    const run = begin();
+    expect(drive(run, 5, 0).heard).toEqual([]);
+    expect(drive(run, 0, 0).heard).toEqual([]);
+    let attempts = 0;
+    const reject: typeof flooded = { ...flooded, step: (slot, tick) => flooded.step(slot, { ...tick, act: () => {
+      attempts++;
+      return { ok: false, act: source('foot', 2), walker: tick.table(), events: [] };
+    } }) };
+    const refused = makeWorld(src, [reject]);
+    const miss = stepState(refused, run.state, input(run.state, 2, 0));
+    expect(attempts).toBe(1);
+    const same = [{ kind: 'cue', cue: 'M15', from: source('foot', 2) }];
+    expect(project(miss.state, same)).toBe(same);
+    const opened = real.step(miss.state, input(miss.state, 0, 0));
+    expect(echoes(project(opened.state, opened.events))).toEqual([]);
+    const pull = drive(run, 2, 0);
+    const release = drive(run, 0, 0);
+    const back = { kind: 'setBack' };
+    const other = { kind: 'cue', cue: 'M15', from: 'elsewhere' };
+    expect(project(pull.s, [...pull.raw, other, back])).toStrictEqual([...pull.projected, other, back]);
+    expect(project(release.s, [other, back])).toStrictEqual([other, back]);
+    const away = real.make(seed, 'roots');
+    for (const s of [pull.s, release.s]) {
+      const slot = slotOf<FloodedSlot>(s, 'flooded');
+      const clean = flooded.putBack!(slot, { world: w, seed, before: s, tick: s.tick, walker: away.walker,
+        row: setBackPresets(w)[0].row, stream: () => { throw new Error('unexpected stream'); } });
+      const reset = { ...s, slots: { ...s.slots, flooded: clean } };
+      expect(project(reset, [other, back])).toStrictEqual([other, back]);
+      expect(project(reset, [...pull.raw, other, back])).toStrictEqual([...pull.projected, other, back]);
+      const old = { ...away, walker: { ...away.walker, grip: s.walker.grip }, slots: { ...away.slots, flooded: slot } };
+      const gone = real.step(old, input(old, 0, 0));
+      expect(echoes(project(gone.state, gone.events))).toEqual([]);
+      expect(project({ ...s, walker: away.walker }, [other])).toStrictEqual([other]);
+    }
   });
 });
