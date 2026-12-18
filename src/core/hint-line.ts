@@ -72,7 +72,7 @@ export interface Hints {
   afterSeconds: number;
   rows: readonly HintRow[];
   tells?: readonly TellRow[];
-  toolRecovery?: Partial<Record<'machete' | 'lantern', { rides: string; down: string; standIn: boolean }>>;
+  toolRecovery?: Partial<Record<'machete' | 'lantern', { rides: string; down: string; missedDesktop?: string; standIn: boolean }>>;
 }
 
 export const HINTS: Hints = data;
@@ -211,8 +211,29 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
     gate.turning === false && gate.handsDeg === null ? words : owed;
 }
 
+/** A missed pickup needs a closed, empty palm on the side that dropped the tool.
+ * Stones and the spanner do not appear in holds. An incomplete prop record proves nothing. */
+function missedPickup(slot: HandsSlot | undefined, tool: string): boolean {
+  const thing = slot?.things?.[tool];
+  if (!slot || thing?.place !== 'down') return false;
+  const hand = thing.lastHand;
+  if (hand !== 'main' && hand !== 'other') return false;
+  const palm = slot.hands?.[hand];
+  if (palm?.closed !== true || palm.holds !== null) return false;
+  const opposite = hand === 'main' ? 'other' : 'main';
+  if (slot.spanner !== undefined && slot.spanner?.hand !== null && slot.spanner?.hand !== opposite) return false;
+  if (slot.stones === undefined) return true;
+  const stones = slot.stones?.stones;
+  if (!Array.isArray(stones)) return false;
+  for (const stone of stones) {
+    if (stone?.is === 'held' && stone.hand === opposite) continue;
+    if (stone?.is !== 'lies' && stone?.is !== 'flies' && stone?.is !== 'gone') return false;
+  }
+  return true;
+}
+
 /** Undefined keeps the owed row. Silence and recovery are not a telling of that row. */
-function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string): string | null | undefined {
+function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean): string | null | undefined {
   const { at, tools } = table;
   const act = at === 'roots.murals' ? 'light murals'
     : at === 'roots.curtains' || at === 'heart.altar' ? 'cut roots'
@@ -226,8 +247,13 @@ function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
   const place = tools[tool];
   if (place === 'lost') return null;
   if (place !== 'rides' && place !== 'down') return undefined;
-  const words = hints.toolRecovery?.[tool]?.[place];
-  return typeof words === 'string' && words.trim() ? words : undefined;
+  const recovery = hints.toolRecovery?.[tool];
+  const words = recovery?.[place];
+  if (typeof words !== 'string' || !words.trim()) return undefined;
+  const missed = recovery?.missedDesktop;
+  if (!inHeadset && place === 'down' && typeof missed === 'string' && missed.trim() &&
+    missedPickup((state as { slots?: { hands?: HandsSlot } }).slots?.hands, tool)) return missed;
+  return words;
 }
 
 /** The boat backs towards +Z without turning. The temple is behind the outgoing rider, towards -Z.
@@ -288,7 +314,7 @@ export class HintWatch {
     // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
     if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
     if (owed !== null && table) {
-      const recovery = toolWords(this.hints, state, table, owed);
+      const recovery = toolWords(this.hints, state, table, owed, inHeadset);
       if (recovery !== undefined) return tellLine(this.hints, state, inHeadset) ?? recovery;
     }
     const once = owed === null || at === undefined ? undefined : this.hints.rows.find((row) => row.once === true && row.words === owed && row.states.includes(at));

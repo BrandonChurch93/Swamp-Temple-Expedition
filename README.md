@@ -63,7 +63,7 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | Left and Right arrows, held | Turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot. |
 | I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
-| C, held | Lowers the head, so that it can go under the water. |
+| C, held | Crouch to go underwater. Look down a bit for dropped tools. |
 | Left mouse button | Or F: close the main hand to grab or use an object. Press again to let go. |
 | Right mouse button | Or G: close or open the other hand. |
 | E, held, and the mouse | Aims the main hand: the mouse moves the hand and not the view. |

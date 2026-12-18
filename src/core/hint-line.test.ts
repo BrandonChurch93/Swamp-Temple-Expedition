@@ -1120,3 +1120,73 @@ describe('the tool for the next cut or the murals, on display only', () => {
     });
   }
 });
+
+describe('desktop relief for a closed empty hand after dropping a tool', () => {
+  for (const [at, tool, act] of [['roots.webs', 'machete', 'Cut the webs.'], ['roots.murals', 'lantern', 'Light the murals.']] as const) {
+    for (const hand of ['main', 'other'] as const) {
+      const opposite = hand === 'main' ? 'other' : 'main';
+      const thing = { place: 'down', lastHand: hand };
+      const empty = { closed: true, holds: null };
+      const slot = { hands: { [hand]: empty }, things: { [tool]: thing } };
+      const state = (hands: unknown, lit = false) => ({
+        walker: { table: { at, tools: { [tool]: 'down' } } }, slots: { hands, roots: { lit } },
+      });
+      const pick = 'Pick up your ' + tool + '.';
+      const help = 'Open your hand, hold C, look down a little and grab the ' + tool + '.';
+
+      it(tool + ' in the ' + hand + ' hand: only the desktop changes, after the same wait and only until the hand opens', () => {
+        const wait = HINTS.afterSeconds * tickHz;
+        const watch = new HintWatch();
+        const missed = state(slot);
+        const before = structuredClone(missed);
+        expect(watch.shown(missed, 0, tickHz)).toBeNull();
+        expect(watch.shown(missed, wait - 1, tickHz)).toBeNull();
+        expect(watch.shown(missed, wait, tickHz)).toBe(help);
+        expect(watch.after(missed, wait, tickHz)).toBe(act);
+        expect(watch.shown(missed, wait + 1, tickHz, true)).toBe(pick);
+        expect(watch.shown(state({ ...slot, hands: { [hand]: { ...empty, closed: false }, [opposite]: empty } }), wait + 2, tickHz)).toBe(pick);
+        expect(watch.shown(missed, 2 * wait, tickHz)).toBe(help);
+        expect(missed).toEqual(before);
+        if (tool === 'lantern') {
+          expect(watch.shown(state(slot, true), 2 * wait + 1, tickHz)).toBeNull();
+          const held = { walker: { table: { at, tools: { lantern: 'hand' } } } };
+          expect(watch.shown(held, 3 * wait, tickHz)).toBeNull();
+          expect(watch.shown(held, 4 * wait, tickHz)).toBe(act);
+          expect(watch.shown(held, 5 * wait, tickHz)).toBeNull();
+        }
+      });
+
+      it(tool + ' needs a confirmed miss by the ' + hand + ' hand, not a prop or an incomplete record', () => {
+        const watch = new HintWatch();
+        watch.shown(state(slot), 0, tickHz);
+        const show = (hands: unknown) => watch.shown(state(hands), HINTS.afterSeconds * tickHz, tickHz);
+        for (const bad of [undefined, null, {}, { hands: slot.hands }, { things: slot.things },
+          ...[{}, { closed: true }, { holds: null }, { ...empty, closed: 1 }, { ...empty, holds: 'disc' }]
+            .map(palm => ({ ...slot, hands: { [hand]: palm } })),
+          ...[{}, { ...thing, place: 'rides' }, { place: 'down' }, { ...thing, lastHand: 'left' }, { ...thing, lastHand: opposite }]
+            .map(item => ({ ...slot, things: { [tool]: item } })),
+          { ...slot, spanner: { hand } }, { ...slot, spanner: {} }, { ...slot, stones: {} },
+          { ...slot, stones: { stones: [{ is: 'held' }] } }, { ...slot, stones: { stones: [{ is: 'held', hand }] } },
+        ]) expect(show(bad)).toBe(pick);
+        expect(show({ ...slot, spanner: { hand: opposite }, stones: { stones: [{ is: 'lies' }] } })).toBe(help);
+        expect(show({ ...slot, spanner: { hand: null }, stones: { stones: [{ is: 'held', hand: opposite }] } })).toBe(help);
+      });
+    }
+  }
+
+  it('keeps tell priority and uses only supplied recovery words', () => {
+    const at = 'heart.altar';
+    const current = { walker: { table: { at, tools: { machete: 'down' } } },
+      slots: { hands: { things: { machete: { place: 'down', lastHand: 'other' } }, hands: { other: { closed: true, holds: null } } } } };
+    const show = (hints: Hints) => {
+      const watch = new HintWatch(hints);
+      watch.shown(current, 0, tickHz);
+      return watch.shown(current, hints.afterSeconds * tickHz, tickHz);
+    };
+    const recovery = { down: 'Retrieve it.', rides: 'Draw it.', standIn: true };
+    expect(show({ ...HINTS, toolRecovery: { machete: recovery } })).toBe(recovery.down);
+    expect(show({ ...HINTS, toolRecovery: { machete: { ...recovery, missedDesktop: ' ' } } })).toBe(recovery.down);
+    expect(show({ ...HINTS, toolRecovery: { machete: { ...recovery, missedDesktop: 'Try lower.' } } })).toBe('Try lower.');
+    expect(show({ ...HINTS, tells: [{ tell: 'first', states: [at], words: 'First.', standIn: true }] })).toBe('First.');
+  });
+});

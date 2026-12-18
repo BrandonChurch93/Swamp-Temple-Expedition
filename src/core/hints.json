@@ -3,8 +3,8 @@
   "afterSeconds": 12,
   "afterSecondsStandIn": true,
   "toolRecovery": {
-    "machete": {"rides": "Draw the machete from your hip.", "down": "Pick up your machete.", "standIn": true},
-    "lantern": {"rides": "Take the lantern from your belt.", "down": "Pick up your lantern.", "standIn": true}
+    "machete": {"rides": "Draw the machete from your hip.", "down": "Pick up your machete.", "missedDesktop": "Open your hand, hold C, look down a little and grab the machete.", "standIn": true},
+    "lantern": {"rides": "Take the lantern from your belt.", "down": "Pick up your lantern.", "missedDesktop": "Open your hand, hold C, look down a little and grab the lantern.", "standIn": true}
   },
   "rows": [
     {"act": "take machete", "verb": "take", "thing": "machete", "states": ["landing.dock"], "words": "Take the machete.", "standIn": true, "wordsFrom": "config/showcase.json messages.items[0].take"},

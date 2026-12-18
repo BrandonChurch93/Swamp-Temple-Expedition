@@ -829,3 +829,14 @@ describe('returning from a live headset session', () => {
 });
 
 import { LiveHands } from '../../src/capture/interface.ts';
+
+import { readFileSync } from 'node:fs';
+import { KEY_LIST_WIDTH } from '../../src/capture/key-list.ts';
+
+it('shows how to reach dropped tools as well as go underwater on the same C line', () => {
+  const words = 'crouch to go underwater. Look down a bit for dropped tools';
+  const row = DESKTOP_KEYS.findIndex(key => key.with === 'C, held');
+  expect(DESKTOP_KEYS[row].does).toBe(words);
+  expect(keyLines()[row].length).toBeLessThanOrEqual(KEY_LIST_WIDTH);
+  expect(readFileSync(resolve(ROOT, 'README.md'), 'utf8')).toContain('| C, held | C' + words.slice(1) + '. |');
+});

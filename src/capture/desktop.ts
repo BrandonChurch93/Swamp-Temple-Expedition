@@ -49,7 +49,7 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'Left and Right arrows, held', does: 'turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot' },
   { with: 'I and K, held', does: 'tilt the head up and down, as the mouse does, between the same stops' },
   { with: 'Shift, held', does: 'run' },
-  { with: 'C, held', does: 'lowers the head, so that it can go under the water' },
+  { with: 'C, held', does: 'crouch to go underwater. Look down a bit for dropped tools' },
   { with: 'Left mouse button', does: 'or F: close the main hand to grab or use an object. Press again to let go' },
   { with: 'Right mouse button', does: 'or G: close or open the other hand' },
   { with: 'E, held, and the mouse', does: 'aims the main hand: the mouse moves the hand and not the view (a swing of the machete)' },
