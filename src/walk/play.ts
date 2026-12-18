@@ -6,6 +6,8 @@ import { checkCueTimes, cueTimesStart, timedCuesOf, type CueTimeFault } from './
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 import { headingOf, quatOfYaw, quatTimes, turned, yawOf } from './geometry.ts';
 import { INPUT_LIST_FORMAT, type InputList, type ListStep } from './inputs.ts';
+import { lampAt, LAMP_SLOT } from './lampstep.ts';
+import { checkLamp, type LampSeen } from './lampwatch.ts';
 import { makeState, stepState, stillInputs } from './state.ts';
 
 /** The name of the report's format. */
@@ -104,6 +106,7 @@ export function playList(world: World, list: InputList, endAtSetBack = false): P
   // The times of the cues are held to on every tick (./cuetimes.ts).
   const timed = timedCuesOf(world);
   let seen = cueTimesStart(world, timed, state);
+  let lampSeen: LampSeen | undefined;
   const cueFaults: CueTimeFault[] = [];
   const stands = (at: string): void => { if (at !== stood[stood.length - 1].at) stood.push({ tick: state.tick, at }); };
   /** True once a set-back took the walker: with `endAtSetBack` the list ends at that tick (./setbacklists.ts looks for it). */
@@ -124,6 +127,11 @@ export function playList(world: World, list: InputList, endAtSetBack = false): P
     for (const e of r.events) if (e.kind === 'table' && e.event.kind === 'moved') stands(e.event.to);
     stands(state.walker.table.at);
     const back = r.events.some((e) => e.kind === 'setBack');
+    if (state.slots.hands || state.slots[LAMP_SLOT] || lampSeen) {
+      const checked = checkLamp(world, lampSeen, state, back, lampAt(world, state));
+      lampSeen = checked.seen;
+      cueFaults.push(...checked.faults);
+    }
     taken = taken || back;
     return back;
   };

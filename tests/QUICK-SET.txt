@@ -120,6 +120,7 @@ src/walk/headunder.test.ts
 src/walk/ids.test.ts
 src/walk/kept.test.ts
 src/walk/lampstep.test.ts
+src/walk/lampwatch.test.ts
 src/walk/logs.test.ts
 src/walk/lowroof.test.ts
 src/walk/marks.test.ts
