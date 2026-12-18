@@ -720,6 +720,26 @@ function toolShape(slot: HandsSlot, world: World, tool: string): Shape | null {
   return handShape(slot, world, hands[0]);
 }
 
+/** Choose by contact alone, before the table moves. An unavailable or refused ring gets no second choice. */
+function gripTarget(tick: TickContext, reaches: readonly Reach[], hand: HandName): Reach | undefined {
+  const pose = tick.walker.hands[hand];
+  const palm = HANDS_UNIT in tick.before.slots ? handShape(handsOf(tick.before), tick.world, hand, pose) : null;
+  let best: Reach | undefined;
+  let distance = Infinity;
+  for (const reach of reaches) {
+    if (reach.by !== 'grip' || !reach.currentGrip) continue;
+    if (palm ? !meets(palm, reach.shape) : !holds(reach.shape, pose.p)) continue;
+    const [x, y, z] = reach.shape.centre;
+    const d = Math.hypot(x - pose.p[0], y - pose.p[1], z - pose.p[2]);
+    // A rig round trip can put an exact midpoint a few ulps to one side.
+    if (!best || d < distance - 1e-12 || (Math.abs(d - distance) <= 1e-12 && reach.id < best.id)) {
+      best = reach;
+      distance = d;
+    }
+  }
+  return best;
+}
+
 /**
  * Reports each act of the table that the walker does on a reach shape at this tick, once. Where the hands' own
  * system stands in the world the reach is judged by the hands' shapes as the walker last saw them (the scenes
@@ -732,13 +752,19 @@ function toolShape(slot: HandsSlot, world: World, tool: string): Shape | null {
  */
 export function report(tick: TickContext, reaches: readonly Reach[], done: (reach: Reach, row: ActRow, hand?: HandName) => void = () => undefined, was: readonly string[] = []): string[] {
   const met: string[] = [];
+  const choosing = (tick.gripped.main || tick.gripped.other) && reaches.some(r => r.by === 'grip' && r.currentGrip);
+  const main = choosing && tick.gripped.main ? gripTarget(tick, reaches, 'main') : undefined;
+  const other = choosing && tick.gripped.other ? gripTarget(tick, reaches, 'other') : undefined;
   const rowsById = kept(tick.world.table, 'rows by id', () => new Map(allActs(tick.world.table).map((r) => [r.id, r])));
   for (const reach of reaches) {
     const row = actsFrom(tick.world.table, tick.table().at).find((r) => actsOn(r, reach.verb, reach.thing));
     if (!row) continue;
     let where: Vec3 | null = null;
     let matched: HandName | undefined;
-    if (reach.by === 'feet') {
+    if (reach.by === 'grip' && reach.currentGrip) {
+      matched = reach === main ? 'main' : reach === other ? 'other' : undefined;
+      if (matched) where = tick.walker.hands[matched].p;
+    } else if (reach.by === 'feet') {
       const [now, was] = [tick.walker.feet, tick.before.walker.feet];
       if (inside(reach.shape, now[0], now[2]) && !inside(reach.shape, was[0], was[2])) where = now;
     } else if (HANDS_UNIT in tick.before.slots) {
@@ -756,8 +782,7 @@ export function report(tick: TickContext, reaches: readonly Reach[], done: (reac
       } else {
         for (const hand of HANDS) {
           if (!tick.gripped[hand]) continue;
-          const pose = reach.by === 'grip' && reach.currentGrip ? tick.walker.hands[hand] : undefined;
-          if (meets(handShape(slot, tick.world, hand, pose), reach.shape)) { matched = hand; where = tick.walker.hands[hand].p; break; }
+          if (meets(handShape(slot, tick.world, hand), reach.shape)) { matched = hand; where = tick.walker.hands[hand].p; break; }
         }
       }
     } else {

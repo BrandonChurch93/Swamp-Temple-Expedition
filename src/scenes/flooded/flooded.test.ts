@@ -179,6 +179,112 @@ describe('the rings, drawn', () => {
   const numbered = (n: number) => rings.find(r => r.thing === `ring ${n}`)!;
   const room = (s: WorldState) => slotOf<FloodedSlot>(s, UNIT);
   const begin = (w = world) => makeState(w, seed, UNIT);
+  describe('one closing palm where the reaches of rings 2 and 3 overlap', () => {
+    const shaped = makeWorld(sources, [system, ...hands]);
+    const part = (n: number) => numbered(n).part.part;
+    const centre = (n: number) => numbered(n).part.solid.centre as Vec3;
+    const midway = (a: Vec3, b: Vec3) => a.map((x, i) => (x + b[i]) / 2) as Vec3;
+    const mid = midway(centre(2), centre(3));
+    // Vary only height: ranking by horizontal distance alone would leave all three tied.
+    const toward = (n: number, p = mid): Vec3 => [p[0], p[1] + Math.sign(centre(n)[1] - p[1]) * 0.01, p[2]];
+    const tied = part(2) < part(3) ? 2 : 3;
+    const source = (k: number, n: number) => `flooded.catch${k}:pull:ring ${n}`;
+
+    function caught(k: number, w = shaped) {
+      const duck = move(begin(w), 0, 0, true, w);
+      let s = move(move(duck, 1, 0, true, w, [1]), 0, 0, false, w);
+      for (let n = 2; n <= k; n++) s = move(move(s, n, 0, false, w, [n]), 0, 0, false, w);
+      expect(room(s).at).toBe(`flooded.catch${k}`);
+      return s;
+    }
+
+    function close(s: WorldState, points: Partial<Record<HandName, Vec3>>, w = shaped) {
+      const input = stillInputs(w);
+      for (const hand of ['main', 'other'] as const) {
+        const p = points[hand];
+        input.grip[hand] = !!p;
+        input.hands[hand].p = p ? inRig(p, s.walker) : [0, 3, 0];
+      }
+      const before = JSON.stringify([s, input]);
+      const { state, events } = stepState(w, s, input);
+      expect(JSON.stringify([s, input])).toBe(before);
+      const cues = events.flatMap(e => e.kind === 'cue' && e.from.includes(':pull:') ? [[e.cue, e.from, e.p]] : []);
+      const acts = events.flatMap(e => e.kind === 'table' && e.act?.includes(':pull:') && e.event.kind === 'mechanism' ? [e.act] : []);
+      return { state, cues, acts };
+    }
+
+    for (const hand of ['main', 'other'] as const) {
+      it(`chooses one nearest ring for ${hand}, even when it clears the catches`, () => {
+        for (const k of [1, 2, 3]) {
+          const s = caught(k);
+          for (const [point, n] of [[toward(2), 2], [toward(3), 3], [mid, tied]] as const) {
+            const { state, cues, acts } = close(s, { [hand]: point });
+            const from = source(k, n);
+            expect(acts).toEqual([from]);
+            expect(cues).toEqual(['M13', 'M14', 'M15'].map(id => [id, from, state.walker.hands[hand].p]));
+            expect(room(state).at).toBe(n === k + 1 ? `flooded.catch${n}` : 'flooded.foot');
+            expect(room(state).pulls).toEqual({ [hand]: part(n) });
+            expect(room(state).pullSources).toEqual({ [hand]: { from, tick: state.tick } });
+            const held = close(state, { [hand]: toward(5 - n) });
+            expect(held.acts).toEqual([]);
+            expect(held.cues).toEqual([]);
+            expect(room(held.state).pulls).toEqual(room(state).pulls);
+            const open = close(held.state, {});
+            expect(room(open.state).pulls).toBeUndefined();
+            expect(room(open.state).returns).toEqual([{ hand, from, part: part(n), tick: open.state.tick }]);
+          }
+        }
+      });
+    }
+
+    it('keeps main on a shared choice and dispatches distinct choices in reach order, not hand order', () => {
+      const s = caught(1);
+      const same = close(s, { main: toward(2), other: toward(2) });
+      expect(same.acts).toEqual([source(1, 2)]);
+      expect(room(same.state).pulls).toEqual({ main: part(2) });
+      const both = close(s, { main: toward(3), other: toward(2) });
+      expect(both.acts).toEqual([source(1, 2), source(2, 3)]);
+      expect(room(both.state).pulls).toEqual({ other: part(2), main: part(3) });
+      expect(room(both.state).at).toBe('flooded.catch3');
+    });
+
+    it('does not try the runner-up on refusal, on a shared loss or while held', () => {
+      const attempts: string[] = [];
+      const refused: typeof system = { ...system, step: (slot, tick) => system.step(slot, { ...tick,
+        act: (input, where) => {
+          if (input.verb !== 'pull' || input.thing === 'ring 1') return tick.act(input, where);
+          attempts.push(input.thing!);
+          return { ok: false, walker: tick.table(), events: [] };
+        },
+      }) };
+      const w = makeWorld(sources, [refused, ...hands]);
+      const points = { main: toward(3), other: toward(3) };
+      const hit = close(caught(1, w), points, w);
+      expect(hit.acts).toEqual([]);
+      expect(hit.cues).toEqual([]);
+      expect(room(hit.state).pulls).toBeUndefined();
+      expect(room(close(hit.state, points, w).state).at).toBe('flooded.catch1');
+      expect(attempts).toEqual(['ring 3']);
+    });
+
+    it('uses the moved centre and only actual contacts, including the point-only world', () => {
+      const s = caught(2, world);
+      expect(close(s, { main: mid }, world).acts).toEqual([]);
+      const held = close(s, { main: centre(3) }, world).state;
+      const pulled = reachOf(room(held), world).find(r => r.id === part(3))!.shape.centre;
+      const overlap = midway(centre(2), pulled);
+      for (const n of [2, 3]) {
+        const next = close(held, { main: centre(3), other: toward(n, overlap) }, world);
+        expect(next.acts).toEqual([source(3, n)]);
+        expect(room(next.state).pulls).toEqual({ main: part(3), other: part(n) });
+      }
+      const first = close(caught(2), { main: centre(3) }).state;
+      // At rest this palm favours 2, but ring 3 has come forward and is now closer.
+      const second = close(first, { main: centre(3), other: toward(2) });
+      expect(second.acts).toEqual([source(3, 3)]);
+      expect(room(second.state).pulls).toEqual({ main: part(3), other: part(3) });
+    });
+  });
   describe('ring 1 at the instant the palm closes', () => {
     const shaped = makeWorld(sources, [system, ...hands]);
     const start = begin(shaped);
