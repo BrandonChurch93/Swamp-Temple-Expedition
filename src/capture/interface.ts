@@ -59,6 +59,67 @@ const HEADSET_WAY = "The page's own renderer enters a session through WebXR itse
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
 
+/** The panel and the API share one request, made inside the gesture. Each visit owns its own end callback. */
+export function headsetDoor(
+  enterSession: (frame: (elapsed: number) => void, ended: () => void, side: Side) => Promise<{ leave(): Promise<void> }>,
+  sessionFrame: (elapsed: number) => void, mainSideAsked: () => Side, changed: (active: boolean) => void,
+) {
+  const entered = () => ({ inSession: true, way: HEADSET_WAY });
+  let pending: Promise<ReturnType<typeof entered>> | null = null;
+  let current: (() => Promise<{ inSession: boolean }>) | null = null;
+
+  const start = async (pressed?: () => void) => {
+    pressed?.();
+    let session: { leave(): Promise<void> } | null = null;
+    let ended = false;
+    const sessionLeft = () => {
+      ended = true;
+      if (current !== leave) return;
+      current = null;
+      changed(false);
+    };
+    const refreshKeyList = () => {
+      // A successful leave can settle before its end event, or much later.
+      if (!session) return sessionLeft();
+      if (ended) throw new Error('The session ended before entry.');
+      current = leave;
+      changed(true);
+    };
+    const leave = async () => {
+      if (session) await session.leave();
+      session = null;
+      refreshKeyList();
+      return { inSession: false };
+    };
+    session = await enterSession(sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
+    refreshKeyList();
+    return entered();
+  };
+
+  const enter = (pressed?: () => void) => {
+    if (pending) return pending;
+    if (current) return Promise.resolve(entered());
+    // Publish the promise before calling out, even if a listener re-enters synchronously.
+    let begin!: () => void;
+    pending = new Promise<ReturnType<typeof entered>>((resolve) => {
+      begin = () => resolve(start(pressed));
+    }).finally(() => { pending = null; });
+    begin();
+    return pending;
+  };
+  return {
+    enter,
+    press(pressed: () => void, refused: (fault: unknown) => void) {
+      if (!pending && !current) void enter(pressed).catch(refused);
+    },
+    async leave() {
+      if (!current) return { inSession: false };
+      const result = await current();
+      return current !== null ? { inSession: true } : result;
+    },
+  };
+}
+
 /** Only a running tick takes a pose. Frames and queued presses cannot change the grip we return with. */
 export class LiveHands {
   private last: TickInputs | null = null;
@@ -719,7 +780,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         lift: { seconds: config.engine.headsetLiftSeconds, marginM: config.engine.headsetLiftMarginM, eyeHeightM: config.walk.eyeHeightM, mps: config.engine.headsetLowerMps, backSeconds: config.engine.headsetLiftBackSeconds },
       })
     : null;
-  let session: { leave(): Promise<void> } | null = null;
+  let session: true | null = null;
   let refreshKeyList: () => void = () => undefined;
   sessionStands = () => session !== null;
   /**
@@ -1164,25 +1225,26 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       three.xr.enabled = false;
     }
   };
-  // A session can change without a change of size or cover. Keep the end action
-  // already chosen above (even when it does nothing) and refresh once it finishes.
+  // A session can change without a change of size or cover. Publish only the current visit.
+  const door = headsetDoor((frame, ended, side) => {
+    if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
+    // The savings count the session's frames from its first, which draws the sun's shadow map.
+    spare.begin();
+    return enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, frame, ended, side);
+  }, sessionFrame, mainSideAsked, active => {
+    session = active ? true : null;
+    if (!active) return sessionLeft();
+    refreshKeyList();
+    // Even a session without a tracked frame can suspend the flat display loop.
+    if (visitorMode) graphics.session = true;
+  });
+  // Keep the end action already chosen above and refresh once it finishes.
   const afterSession = sessionLeft;
   sessionLeft = () => {
     afterSession();
     refreshKeyList();
   };
-  const enterHeadset = async (): Promise<Record<string, unknown>> => {
-    if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
-    if (!session) {
-      // The savings count the session's frames from its first, which draws the sun's shadow map.
-      spare.begin();
-      session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; sessionLeft(); }, mainSideAsked());
-      refreshKeyList();
-      // Even a session without a tracked frame can suspend the flat display loop.
-      if (visitorMode) graphics.session = true;
-    }
-    return { inSession: true, way: HEADSET_WAY };
-  };
+  const enterHeadset = door.enter;
   /**
    * Sets the savings of a session on the open page (../core/session-spare.ts; the lead's ruling SS-28 of Dec 15,
    * 2026, row 4): the far limit, the shadow number, the mirror, each where it is named. Under the guard of
@@ -1203,8 +1265,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const smooth = document.getElementById('smooth') as HTMLInputElement | null;
     if (panel && button) {
       button.addEventListener('click', () => {
-        o.refused?.(null);
-        void enterHeadset().catch((e) => {
+        door.press(() => { o.refused?.(null); }, (e) => {
           note(`No session was entered. ${(e as Error).message}`);
           o.refused?.(e);
         });
@@ -1573,7 +1634,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * Enters an immersive session through WebXR with the page's own renderer; from its first frame what it tracks
      * makes the ticks and the world is drawn into it. The page's button calls this from a press; the tests call it.
      */
-    async enterHeadset(): Promise<Record<string, unknown>> {
+    enterHeadset(): Promise<Record<string, unknown>> {
       return enterHeadset();
     },
 
@@ -1602,10 +1663,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
     /** Leaves the session entered by enterHeadset(). */
     async leaveHeadset(): Promise<Record<string, unknown>> {
-      if (session) await session.leave();
-      session = null;
-      refreshKeyList();
-      return { inSession: false };
+      return door.leave();
     },
 
     step(ticks: number): Record<string, unknown> {
