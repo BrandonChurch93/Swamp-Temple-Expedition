@@ -1603,3 +1603,111 @@ describe('a missed two-hand pickup of the dropped stone disc', () => {
     expect(delayed(dropped(), 2, false, { ...HINTS, tells })).toBe('First.');
   });
 });
+
+describe('lining up a dropped disc while already crouching', () => {
+  const low = 'Hold C. Step until the disc is between your hands. Open both, then press F and G.';
+  const stand = 'Open both hands. Hold C, look down a little, then press F and G.';
+  const xr = 'Open both hands. Reach down and grip the disc again.';
+  const pick = 'Pick up the stone disc.';
+  const sites = [['causeway.open', 'causeway.vines'], ['gate.socket', 'gate.vines']] as const;
+  function miss(at = 'gate.socket', where = 'gate.vines', floor = 0) {
+    const palm = () => ({ closed: true, holds: null as string | null, pose: { p: [1, floor, 0] } });
+    const feet = [0.5, floor, 0];
+    return {
+      walker: { feet, table: { at, tools: { disc: 'down', machete: 'rides', lantern: 'rides' }, lies: { disc: where } } },
+      slots: { hands: {
+        body: { feet, eyesUpM: floor + 0.6 - floor },
+        hands: { main: palm(), other: palm() },
+        things: { disc: { place: 'down', pose: { p: [0, floor, 0] } } },
+      } },
+    };
+  }
+  function show(state: unknown, height?: number, hints = HINTS, distance = 2, headset = false) {
+    const watch = new HintWatch(hints, distance, height);
+    watch.shown(state, 0, tickHz, headset);
+    return watch.shown(state, HINTS.afterSeconds * tickHz, tickHz, headset);
+  }
+
+  it('waits through the previous tick at both sites and never names desktop keys in a headset', () => {
+    for (const [at, vines] of sites) for (const where of [at, vines]) for (const headset of [false, true]) {
+      const state = miss(at, where), before = structuredClone(state);
+      const watch = new HintWatch(HINTS, 2, 0.6), wait = HINTS.afterSeconds * tickHz;
+      expect(watch.shown(state, 0, tickHz, headset)).toBeNull();
+      expect(watch.shown(state, wait - 1, tickHz, headset)).toBeNull();
+      expect(watch.shown(state, wait, tickHz, headset)).toBe(headset ? xr : low);
+      expect(watch.after(state, wait, tickHz)).toBe(pick);
+      expect(state).toEqual(before);
+    }
+  });
+
+  it('follows current posture, either hand opening and a successful pickup without storing the miss', () => {
+    for (const name of ['main', 'other'] as const) {
+      const state = miss(), slot = state.slots.hands;
+      const watch = new HintWatch(HINTS, 2, 0.6), wait = HINTS.afterSeconds * tickHz;
+      slot.body.eyesUpM = 1.65;
+      watch.shown(state, 0, tickHz);
+      expect(watch.shown(state, wait, tickHz)).toBe(stand);
+      slot.body.eyesUpM = 0.6;
+      expect(watch.shown(state, wait + 1, tickHz)).toBe(low);
+      slot.hands[name].closed = false;
+      expect(watch.shown(state, wait + 2, tickHz)).toBe(pick);
+      slot.hands[name].closed = true;
+      expect(watch.shown(state, wait + 3, tickHz)).toBe(low);
+      slot.hands.main.holds = slot.hands.other.holds = 'disc';
+      state.walker.table.tools.disc = slot.things.disc.place = 'hand';
+      expect(watch.shown(state, wait + 4, tickHz)).toBeNull();
+      expect(watch.shown(state, 2 * wait + 4, tickHz)).toBe('Release the disc in the socket.');
+    }
+  });
+
+  it('uses the supplied height and allows only the round trip through the floor', () => {
+    for (const floor of [-2.8, 0, 4.25]) for (const height of [0.6, 0.73]) {
+      const state = miss('causeway.open', 'causeway.vines', floor);
+      state.slots.hands.body.eyesUpM = floor + height - floor;
+      expect(show(state, height)).toBe(low);
+      for (const delta of [-1e-9, 1e-9]) {
+        state.slots.hands.body.eyesUpM = height + delta;
+        expect(show(state, height)).toBe(stand);
+      }
+    }
+  });
+
+  it('requires finite positive evidence on both sides and never guesses from a missing body', () => {
+    const state = miss(), slot = state.slots.hands;
+    const withBody = (body: unknown) => ({ ...state, slots: { hands: { ...slot, body } } });
+    expect(show(withBody(undefined), 0.6)).toBe(stand);
+    for (const bad of [undefined, NaN, Infinity, 0, -1]) {
+      expect(show(state, bad)).toBe(stand);
+      expect(show(withBody({ eyesUpM: bad }), bad)).toBe(stand);
+      expect(show(withBody({ eyesUpM: bad }), 0.6)).toBe(stand);
+    }
+    expect(show(withBody({ eyesUpM: '0.6' }), 0.6)).toBe(stand);
+  });
+
+  it('leaves far, wrong-place, invalid distance, occupied and incomplete poses alone', () => {
+    for (const [at, vines] of sites) for (const headset of [true, false]) {
+      const state = miss(at, vines);
+      expect(show(state, 0.6, HINTS, 0.25, headset)).toBe('Open both hands. Move closer to the disc.');
+      expect(show(state, 0.6, HINTS, NaN, headset)).toBe(pick);
+      state.slots.hands.hands.other.holds = 'machete';
+      expect(show(state, 0.6, HINTS, 2, headset)).toBe(pick);
+      state.slots.hands.hands.other.holds = null;
+      state.slots.hands.hands.main.pose.p = [0, NaN, 1];
+      expect(show(state, 0.6, HINTS, 2, headset)).toBe(pick);
+    }
+    expect(show(miss('gate.socket', 'causeway.vines'), 0.6)).toBe('The disc lies on the causeway.');
+  });
+
+  it('keeps the existing answer when the optional stand-in is unavailable and preserves tell priority', () => {
+    const row = HINTS.rows.find(r => r.act === 'pick up disc')!;
+    const advice = row.pickupRecovery!;
+    expect(advice.standIn).toBe(true);
+    for (const loweredDesktop of [undefined, '', '  ', 'Line up.']) {
+      const pickupRecovery = { ...advice, loweredDesktop };
+      const hints = { ...HINTS, rows: [{ ...row, pickupRecovery }] };
+      expect(show(miss(), 0.6, hints)).toBe(loweredDesktop?.trim() || stand);
+    }
+    const tells = [{ tell: 'first', states: ['gate.socket'], words: 'First.', standIn: true }];
+    expect(show(miss(), 0.6, { ...HINTS, tells })).toBe('First.');
+  });
+});

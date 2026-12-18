@@ -24,7 +24,7 @@
     {"act": "hold machete", "verb": "hold", "thing": "machete", "states": ["causeway.vines", "gate.vines", "logrun.sill"], "words": "Hold the machete.", "standIn": true},
     {"act": "cut vines", "verb": "cut", "thing": "vines", "states": ["causeway.vines", "gate.vines"], "words": "Cut the vines.", "standIn": true},
     {"act": "pick up disc", "verb": "pick up", "thing": "disc", "states": ["causeway.open", "gate.socket"], "words": "Pick up the stone disc.", "standIn": true, "wordsFrom": "config/showcase.json messages.neededLater[0].dropped",
-      "pickupRecovery": {"desktop": "Open both hands. Hold C, look down a little, then press F and G.", "headset": "Open both hands. Reach down and grip the disc again.", "approach": "Open both hands. Move closer to the disc.", "standIn": true},
+      "pickupRecovery": {"desktop": "Open both hands. Hold C, look down a little, then press F and G.", "loweredDesktop": "Hold C. Step until the disc is between your hands. Open both, then press F and G.", "headset": "Open both hands. Reach down and grip the disc again.", "approach": "Open both hands. Move closer to the disc.", "standIn": true},
       "whenDown": [
         {"states": ["crossing.shallows", "gate.backShallows"], "words": "The disc lies in the shallows.", "standIn": true},
         {"states": ["causeway.flight", "gate.backFlight"], "words": "The disc lies on the steps.", "standIn": true},

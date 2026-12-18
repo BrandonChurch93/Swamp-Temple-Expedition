@@ -25,7 +25,7 @@ export interface HintRow {
   standIn: boolean;
   /** Display only, in place of an already owed disc gesture. */
   recovery?: { words: string; standIn: boolean };
-  pickupRecovery?: { desktop: string; headset: string; approach: string; standIn: boolean };
+  pickupRecovery?: { desktop: string; loweredDesktop?: string; headset: string; approach: string; standIn: boolean };
   /** Show the way past the still logs before the door reaches its last gap. */
   beforeGap?: { words: string; standIn: boolean };
   /** In these states the thing still lies where it was found. Keep the row's place in the order. */
@@ -256,7 +256,7 @@ function beyondPickup(feet: unknown, palm: unknown, drop: unknown, distance?: nu
 }
 
 /** Opening either hand retires the advice immediately, without resetting the ordinary pickup wait. */
-function droppedDiscWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, distance?: number): string {
+function droppedDiscWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, inHeadset: boolean, distance?: number, loweredHeadM?: number): string {
   const { at, tools, lies } = table;
   if (at !== 'causeway.open' && at !== 'gate.socket') return owed;
   const row = hints.rows.find(r => r.act === 'pick up disc' && r.verb === 'pick up' && r.thing === 'disc' &&
@@ -274,6 +274,13 @@ function droppedDiscWords(hints: Hints, state: unknown, table: NonNullable<Retur
       distance === undefined || !Number.isFinite(distance) || distance <= 0) return owed;
   const far = beyondPickup(feet, main, drop, distance) && beyondPickup(feet, other, drop, distance);
   const words = far ? advice.approach : inHeadset ? advice.headset : advice.desktop;
+  if (!far && !inHeadset && typeof words === 'string' && words.trim() &&
+      loweredHeadM !== undefined && Number.isFinite(loweredHeadM) && loweredHeadM > 0) {
+    const eyes = slot.body?.eyesUpM, low = advice.loweredDesktop;
+    // bodyOf subtracts the floor from the world head. Repeat that arithmetic rather than guessing a tolerance.
+    if (Number.isFinite(eyes) && eyes > 0 && (eyes === loweredHeadM || eyes === feet[1] + loweredHeadM - feet[1]) &&
+        typeof low === 'string' && low.trim()) return low;
+  }
   return typeof words === 'string' && words.trim() ? words : owed;
 }
 
@@ -346,7 +353,7 @@ export class HintWatch {
   private readonly toldAt = new Map<string, number>();
   private shownTick = 0;
 
-  constructor(private readonly hints: Hints = HINTS, private readonly readDistanceM?: number) {}
+  constructor(private readonly hints: Hints = HINTS, private readonly readDistanceM?: number, private readonly desktopLoweredHeadM?: number) {}
 
   /** After a tick: the sentence to show, or null. `tick` is the state's tick, and `tickHz` the ticks of a second. */
   after(state: unknown, tick: number, tickHz: number): string | null {
@@ -401,7 +408,7 @@ export class HintWatch {
       }
     }
     if (owed !== null && table) owed = discWords(this.hints, state, table, owed);
-    if (owed !== null && table) owed = droppedDiscWords(this.hints, state, table, owed, inHeadset, this.readDistanceM);
+    if (owed !== null && table) owed = droppedDiscWords(this.hints, state, table, owed, inHeadset, this.readDistanceM, this.desktopLoweredHeadM);
     if (at === 'escape.logrun' && owed !== null) {
       // The door follows the walk, never the clock. At its last gap it stays there even if the walker backs up.
       const slots = (state as { slots?: { logrun?: LogRunSlot; gate?: GateSlot } }).slots;
