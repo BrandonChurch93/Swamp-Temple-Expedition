@@ -5,6 +5,7 @@
 // rows. The sentences and the seconds are stand-ins; the case holds them to the form they were ordered in.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
+import { ringsOf } from '../scenes/flooded/system.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import { allStates, buildWalkTable, outlineOf } from '../walk/table.ts';
 import { startWalk, step } from '../walk/step.ts';
@@ -437,11 +438,97 @@ it('locates a dropped disc and waits for both hands at its shared place under ei
   }
 });
 
+it('ties the two middle pulls to the water surface and the raised right grip facing from the stairs', () => {
+  const sources = readWalkSources(ROOT);
+  const room = sources.layout.areas.find(a => a.unit === 'flooded')!;
+  const water = room.solids.find(s => s.kind === 'water')!;
+  const surface = water.centre[1] + water.size![1] / 2;
+  expect(surface).toBe(-1.2);
+  const rings = ringsOf(sources, table);
+  expect(rings).toHaveLength(4);
+  const grip = (id: string) => rings.find(r => r.verb === 'pull' && r.thing === id)!.part.solid;
+  expect(rings.filter(r => r.part.solid.centre[1] === surface).map(r => r.thing)).toStrictEqual(['ring 2']);
+  expect(grip('ring 2').centre).toStrictEqual([1.6, -1.2, -37.8]);
+  const right = grip('ring 3');
+  const left = grip('ring 4');
+  expect(right.name).toBe('Ring, back wall right head');
+  expect(right.centre).toStrictEqual([1.19, -0.8, -38.45]);
+  expect(right.centre[1]).toBeGreaterThan(surface);
+  expect(right.centre[2]).toBe(left.centre[2]);
+  const stairs = room.path[0].p;
+  const door = room.path[room.path.length - 1].p;
+  expect(door[2]).toBeLessThan(stairs[2]);
+  expect(door[0]).toBe(stairs[0]);
+  expect(left.centre[0]).toBeLessThan(door[0]);
+  expect(right.centre[0]).toBeGreaterThan(door[0]);
+  expect(right.centre[2]).toBeLessThan(grip('ring 2').centre[2]);
+});
+
+it('restarts the middle clues after a visit or a wrong pull and clears them on opening under both policies', () => {
+  const wait = 12 * tickHz;
+  const second = 'Pull the ring at the waterline.';
+  const third = 'Pull the upper right ring.';
+  // Ring one can be pulled again at the first catch only before rising, not from catch1.
+  const wrong = [[1, 3], [1, 4], [2, 1], [2, 2], [2, 4]] as const;
+  for (const headset of [false, true]) for (const [stage, mistake] of wrong) {
+    const watch = new HintWatch();
+    let { walker } = startWalk(table, seed);
+    let tick = 0;
+    const act = (verb: string, thing?: string) => {
+      const result = step(table, walker, { verb, thing });
+      expect(result.ok, `${walker.at}: ${verb} ${thing ?? ''}`).toBe(true);
+      walker = result.walker;
+      tick++;
+    };
+    const delayed = (at: string, words: string | null) => {
+      expect(walker.at).toBe(at);
+      const shown = (elapsed: number) => watch.shown({ walker: { table: walker } }, tick + elapsed, tickHz, headset);
+      expect(shown(0)).toBeNull();
+      expect(shown(wait - 1)).toBeNull();
+      expect(shown(wait)).toBe(words);
+      expect(shown(2 * wait)).toBe(words);
+      tick += 2 * wait;
+    };
+    for (const input of outlineOf(table)) {
+      if (walker.at === 'flooded.foot') break;
+      act(input.verb, input.thing);
+    }
+    act('stow', 'lantern');
+    const begin = () => {
+      delayed('flooded.foot', 'Duck underwater by the stairs.');
+      act('duck');
+      delayed('flooded.under', 'Pull the ring by the stairs.');
+      act('pull', 'ring 1');
+      delayed('flooded.under1', 'Lift your head.');
+      act('rise');
+      delayed('flooded.catch1', second);
+    };
+    begin();
+    if (stage === 2) {
+      act('pull', 'ring 2');
+      delayed('flooded.catch2', third);
+    }
+    act('pull', `ring ${mistake}`);
+    begin();
+    for (const [catchNo, clue] of [[1, second], [2, third]] as const) {
+      act('turn aside');
+      delayed(`sideroom.cellCatch${catchNo}`, 'Read the journal.');
+      act('walk back');
+      delayed(`flooded.catch${catchNo}`, clue);
+      act('pull', `ring ${catchNo + 1}`);
+      if (catchNo === 1) delayed('flooded.catch2', third);
+    }
+    delayed('flooded.catch3', 'Follow the wall to ring four.');
+    act('pull', 'ring 4');
+    delayed('flooded.open', null);
+  }
+});
+
 it('offers the optional journal from every ledge and returns to the same catches under both policies', () => {
   const visits = [
     ['flooded.foot', 'Foot', 'Duck underwater by the stairs.'],
-    ['flooded.catch1', 'Catch1', 'Pull the second ring.'],
-    ['flooded.catch2', 'Catch2', 'Pull the third ring.'],
+    ['flooded.catch1', 'Catch1', 'Pull the ring at the waterline.'],
+    ['flooded.catch2', 'Catch2', 'Pull the upper right ring.'],
     ['flooded.catch3', 'Catch3', 'Follow the wall to ring four.'],
     ['flooded.open', '', null],
   ] as const;
