@@ -1143,13 +1143,43 @@ describe('built room water beyond the highest pool', () => {
     shape: { kind: 'water', depthM: 0.02, outline: [[-0.25, -0.25], [0.25, -0.25], [0.25, 0.25], [-0.25, 0.25]] },
   };
 
-  it('only a live seed can promote a reach-only neighbour; retries without resetting the picture', () => {
+  it('keeps the Side Room dry when both a local seed and the passage are below its floor', () => {
     const eyes = [...seed.pose.p];
     const owner = areaAt(areas, eyes)!;
-    expect(owner.bounds.max[0]).toBeCloseTo(-2.65, 7);
-    expect(wetRoomOf(pictureOf([sideWater], eyes), sides, owner, w.mirrorKeepUnderM)).toBeNull();
-    const f = fixture(eyes, [seed, sideWater]);
+    expect(owner.id).toBe('7a');
+    expect(owner.floorY).toBe(-1);
+    expect(seed.pose.p[1]).toBeLessThan(owner.floorY!);
+    expect(sideWater.pose.p[1]).toBe(seed.pose.p[1]);
+    const pair = [seed, sideWater];
+    expect(wetRoomOf(pictureOf(pair, eyes), sides, owner, w.mirrorKeepUnderM)).toBeNull();
+    const f = fixture(eyes, pair);
     f.camera.position.y = seed.pose.p[1] + 0.25;
+    expect(f.run(0).rows.map(r => r.by)).toEqual(['secondary', 'secondary']);
+    expect(f.seen.map(r => [r.mirror, r.lid])).toEqual([[false, false]]);
+    expect(f.seen[0].secondary).toBeCloseTo(0.25 + 1.45 + 0.60, 4);
+    f.camera.position.y = seed.pose.p[1] - 0.25;
+    expect(f.run(1).rows.map(r => r.by)).toEqual(['secondary', 'secondary']);
+    expect(f.seen.map(r => [r.mirror, r.lid])).toEqual([[false, false]]);
+    expect(f.hook.without).toEqual([]);
+  });
+
+  it('only a live seed can promote a reach-only neighbour; retries without resetting the picture', () => {
+    const owner = areaAt(areas, seed.pose.p)!;
+    expect(owner.id).toBe('7a');
+    expect(owner.floorY).toBe(-1);
+    // Rise above the dry floor without changing either footprint or the layout.
+    const y = owner.floorY! + 0.5;
+    const lift = (s: BuiltWater): BuiltWater => ({
+      ...s, pose: { p: [s.pose.p[0], y, s.pose.p[2]], q: s.pose.q },
+    });
+    const risenSeed = lift(seed), passage = lift(sideWater);
+    const eyes = [...risenSeed.pose.p];
+    expect(areaAt(areas, eyes)).toBe(owner);
+    expect(owner.bounds.max[0]).toBeCloseTo(-2.65, 7);
+    expect(wetRoomOf(pictureOf([passage], eyes), sides, owner, w.mirrorKeepUnderM)).toBeNull();
+    expect(wetRoomOf(pictureOf([risenSeed], eyes), sides, owner, w.mirrorKeepUnderM)?.waterY).toBe(y);
+    const f = fixture(eyes, [risenSeed, passage]);
+    f.camera.position.y = y + 0.25;
     expect(f.run(0).rows.map(r => r.by)).toEqual(['primary', 'primary']);
     expect(f.seen.map(r => r.mirror)).toEqual([true, false]);
     const a = f.originals[0];
@@ -1160,9 +1190,9 @@ describe('built room water beyond the highest pool', () => {
     f.group.add(a);
     expect(f.run(2).rows.map(r => r.by)).toEqual(['primary', 'primary']);
     expect(f.hook.without).toEqual([]);
-    const extra = flat(seed);
+    const extra = flat(risenSeed);
     f.group.add(extra);
-    f.camera.position.y = seed.pose.p[1] - 0.25;
+    f.camera.position.y = y - 0.25;
     expect(f.run(3).rows.map(r => r.by)).toEqual(['fallback', 'secondary']);
     expect(f.seen[0].lid).toBe(false);
     f.group.remove(extra);
