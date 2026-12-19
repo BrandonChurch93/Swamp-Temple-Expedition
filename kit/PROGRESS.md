@@ -35,9 +35,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 19, 2026, 11:17 AM MT. The main line has the lantern clue, the main-hand shortcut and Hall machete recovery. The ordinary desktop start timed out on the separate Boardwalk and Heart build. Review the post-draw check in the next LARCH hand-in before testing it. Keep both that proposal and the combined build off main. The live walk remains open.
-- Open step: Dec 19, 2026, 12:16 PM MT. The revised start passed its isolated logic checks and built off main. Compare the next two independent builds with the first clean output. Full checks and an ordinary desktop start remain unproved. No update to the private page.
-- Open step: Dec 19, 2026, 12:17 PM MT. Both independent builds matched the reference. Prepare the full quick checks on that exact version, then verify all results. No desktop or hosted proof yet.
+- Open step: Dec 19, 2026, 1:16 PM MT. Quick counts verified on 61f5f9fae6, kept off main. Review the remaining evidence and resolve the slow checks without transferring earlier results. Do not publish or retry a held start.
+- Open step: prove the revised desktop start, then the private update and the hosted walk. Retain the reset observer and headset checks. The earlier stepped local walk does not answer these.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -322,6 +321,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 18, 9:52 PM MT: next four prepared for status, local walk eec1320e5, unmarked, 320x180. Boardwalk, Gate, Flooded Room, Escape at ticks 4440, 13860, 24840, 35880. These are not shots from the hosted copy.
 - Dec 19, 11:17 AM MT: Swamp Temple Expedition - Latest Picture 1 and Latest Picture 2. Local desktop reading checks at 1280x720: take the lantern, then the reminder that it is still on its dock hook. Unmarked. Swamp Temple Expedition - Preview 06 - Whole Experience remains the newest finished preview, an earlier silent 960x540 walk (11:26), not the desktop candidate.
 - Dec 19, 12:16 PM MT: same two lantern checks and silent Preview 06 remain newest. No new imagery or recording of the revised start.
+- Dec 19, 1:15 PM MT: unchanged local lantern pickup and dock reminder; silent Preview 06 remains newest. No new desktop or headset footage.
 
 ## Clock
 
@@ -1248,6 +1248,10 @@ none
 - Dec 19, 11:17 AM MT. LARCH A through C are scratch only. B paced hidden drawings; C makes the flat loop and twelve proposed tests share the decision code or its helpers. Originals, scope and registration checked as text. None run. A query can clear the last drawing's omission report. Require positive evidence immediately after drawing, before any reuse. Do not infer actual eligibility, driver timing or a repaired start from source inspection.
 - Dec 19, 12:16 PM MT. MEASURED: LARCH2443-E checks the just-drawn result and rules out reuse on missing or incomplete evidence. Simulated drawing only: 15 expected failures before, 15 passes after. Isolated c0136b0981 plus 6264457198 yielded 3c613a3b6e. No merge into main, no real graphics timing or click proof.
 - Dec 19, 12:16 PM MT. MEASURED: one setup stopped on a tuple/list mismatch before a project command. A second machine passed type-checking in 5.270 s, then stopped on a 120.249 ms observation gap during build. Both held. New untouched machine with separate processors for observation and work: build exited normally in 7.152 s, max gap 36.222 ms under 100, every wait zero. Silent 715-file output, 364069956 bytes, 585 models. Compare independent builds against that manifest; no test credit inferred.
+- Dec 19, 1:15 PM MT. MEASURED: 3c613a3b6e quick run 401/402 groups, 5562 passed, two skipped, one failed. The display-order check looked inside the display callback and did not find the session guard, which had moved into a helper. Rejected for joining.
+- Dec 19, 1:15 PM MT. MEASURED on that older version only: 61 entry checks passed. Reports from 19 other runs show 167 passes. Verified 285 command records and their waits; final outer return for C19 UNKNOWN. No retry and no transfer.
+- Dec 19, 1:15 PM MT. Kept 61f5f9fae6 isolated. Its only change from 3c613a3b6e puts that body back in the callback, keeping cancellation and rethrow. The frame-order test is unchanged. Five independent outputs matched: 715 files, 364069942 bytes, 7.506/6.953/6.905/7.100/7.294 seconds.
+- Dec 19, 1:15 PM MT. A sixth build stopped on a 116.027 ms observation gap against the 100 ms limit. MEASURED: signal 9 and no post-check, no tests. Held. Entry checks assigned separately on a verified build, not on the stopped machine.
 
 ## Calls by the manager
 
@@ -1441,7 +1445,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 18: prove the causeway return without steering physical movement. Resolve water notices, temporary torrents and private update. The hosted check and a real headset run remain open.
 - Dec 18: verify water on both sides of the room boundary, retain any remaining notices and the temporary torrents label. The private update, a hosted walk and physical headset checks are still open.
 - Dec 18: confirm the clue works from a walking position. Keep the mural words and torrents listed as temporary. The reset observer, private update, hosted walk and physical headset remain open. No check removed or reduced.
-- Dec 19: matching builds verified. Still owed on 3c613a3b6e: 402 quick, 95 slow including 18 under rule 2. No automatic join, prior credit or retry of H8, H12 or the ordinary-start failure. The reset observer, ordinary start, updated private copy, hosted walk and physical headset check remain open. No new film or sound.
+- Dec 19: quick counts verified on 61f5f9fae6. Of 95 slow checks, 64 are assigned, including 18 walk and performance checks, and 31 remain outside those assignments. No automatic join.
+- Dec 19: the ordinary desktop start, reset observer, private update, hosted walk and physical headset check remain open. Keep all stopped steps, including H8 and H12, closed to retries. No new film or sound.
 
 ## Review items not done
 
@@ -1460,7 +1465,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-none
+- Dec 19, 1:16 PM MT: four independent slow selections on 61f5f9fae6 under way. Review returned data after each finishes. The preceding version's walk evidence is separate. No desktop visitor, hosted session, film or paid sound job.
 
 ## Running agents
 
@@ -1502,9 +1507,15 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | glade_guide_builder | Dec 19 | c0136b0981 | Loading change and logic tests returned. Idle. |
 | quince_quick_runner | Dec 19 | 3c613a3b6e | Stopped before project execution. Hold. |
 | quince_path_runner | Dec 19 | 3c613a3b6e | Type check passed. Failed build held. |
-| quince_desk_runner | Dec 19 | 3c613a3b6e | Reference output verified. Idle. |
-| quince_suite_runner | Dec 19 | 3c613a3b6e | Matched reference. Idle, no test release. |
-| quince_walk_runner | Dec 19 | 3c613a3b6e | Matched reference. Idle, no test release. |
+| quince_desk_runner | Dec 19 | 3c613a3b6e | 167 passes in retained reports; outer C19 return unknown. Held. |
+| quince_suite_runner | Dec 19 | 3c613a3b6e | Earlier quick check failed; retained evidence. Idle. |
+| quince_walk_runner | Dec 19 | 3c613a3b6e | Earlier walk selection reported done; separate evidence requested. |
+| alpine_quick_runner | Dec 19 | 61f5f9fae6 | Quick counts verified, evidence retained. Idle. |
+| alpine_walk_runner | Dec 19 | 61f5f9fae6 | Walk and performance checks in progress. |
+| alpine_entry_runner | Dec 19 | 61f5f9fae6 | First local entry checks on this version. No ordinary visitor run. |
+| oasis_desk_runner | Dec 19 | 61f5f9fae6 | Hands, movement and scene checks in progress. |
+| oasis_scene_runner | Dec 19 | 61f5f9fae6 | Scene and route checks in progress. |
+| oasis_core_runner | Dec 19 | 61f5f9fae6 | Build timing failure, no tests. Held. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -3790,6 +3801,19 @@ none
 - Dec 19, 2026, 11:17 AM MT. Rechecked the stepped escape on main, the separate combined checks and the failed ordinary desktop start. The 26 local desktop message readings had a minimum contrast of 5.73:1. Next: review the hidden-frame safeguard and test it in isolation. No new publish, score, paid sound or film. Quality clock paused at 95.955 of 156 hours; 1,937 of 3,000 credits used.
 - Dec 19, 2026, 12:16 PM MT. Verified the revised covered-start logic before and after and checked the first clean isolated build against the full output list and logs. Two comparison builds assigned. No ordinary visitor or headset result, no new publish, score, paid sound or film. Clock still paused; 1,937 of 3,000 credits used.
 - Dec 19, 2026, 12:17 PM MT. MEASURED: both builds returned the same complete output manifest as the reference. Q 7.273 s, T 6.814 s; maximum observation gaps including controls 40.382 and 24.045 ms. Checked the test list as text only. Full tests still owed.
+- Dec 19, 2026, 1:15 PM MT. Recorded one frame-order failure, isolated the correction without editing the test and verified five matching builds. A sixth stopped before testing. Full checks continue. No new published version, formal score, paid sound or film.
+- Dec 19, 2026, 1:16 PM MT. MEASURED on 61f5f9fae6: matched the quick run's 402 registrations to the requested list and summed the results. 5563 passed, 2 expected audio-map skips, no failures. Frame timing 24 and loading readiness 15 passed. Direct exit zero, no reported faults, identical site before and after. Not an ordinary start or release check.
+- Dec 19, 2026, 1:15 PM MT. The following prior notes have moved here from Status, Open items and Running agents, superseded by this entry.
+- Open step: Dec 19, 2026, 11:17 AM MT. The main line has the lantern clue, the main-hand shortcut and Hall machete recovery. The ordinary desktop start timed out on the separate Boardwalk and Heart build. Review the post-draw check in the next LARCH hand-in before testing it. Keep both that proposal and the combined build off main. The live walk remains open.
+- Open step: Dec 19, 2026, 12:16 PM MT. The revised start passed its isolated logic checks and built off main. Compare the next two independent builds with the first clean output. Full checks and an ordinary desktop start remain unproved. No update to the private page.
+- Open step: Dec 19, 2026, 12:17 PM MT. Both independent builds matched the reference. Prepare the full quick checks on that exact version, then verify all results. No desktop or hosted proof yet.
+- Dec 19: matching builds verified. Still owed on 3c613a3b6e: 402 quick, 95 slow including 18 under rule 2. No automatic join, prior credit or retry of H8, H12 or the ordinary-start failure. The reset observer, ordinary start, updated private copy, hosted walk and physical headset check remain open. No new film or sound.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| quince_desk_runner | Dec 19 | 3c613a3b6e | Reference output verified. Idle. |
+| quince_suite_runner | Dec 19 | 3c613a3b6e | Matched reference. Idle, no test release. |
+| quince_walk_runner | Dec 19 | 3c613a3b6e | Matched reference. Idle, no test release. |
 
 ## From planning (Dec 1, 2026)
 
