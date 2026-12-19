@@ -272,8 +272,10 @@ function stood(over: Partial<FirstViewDoors> = {}): { doc: Doc; view: FirstView;
   const ids = FIRST_VIEW_IDS;
   const doc = new Doc([...Object.values(ids), ...UNDER_FIRST_VIEW]);
   for (const id of [ids.view, ids.still, ids.sentence, ids.session, ids.howPanel, ids.creditsPanel]) doc.at(id).hidden = true;
-  doc.at(ids.begin).setAttribute('aria-disabled', 'true');
-  doc.at(ids.begin).setAttribute('aria-describedby', 'loading');
+  for (const id of [ids.begin, ids.onScreen]) {
+    doc.at(id).setAttribute('aria-disabled', 'true');
+    doc.at(id).setAttribute('aria-describedby', 'loading');
+  }
   for (const id of [ids.how, ids.credits]) doc.at(id).setAttribute('aria-expanded', 'false');
   const calls: string[] = [];
   const view = new FirstView(doc as unknown as Document, {
@@ -290,6 +292,14 @@ function stood(over: Partial<FirstViewDoors> = {}): { doc: Doc; view: FirstView;
 
 describe('the first view\'s states', () => {
   const ids = FIRST_VIEW_IDS;
+
+  function expectStarts(doc: Doc, state: 'loading' | 'ready' | 'entering'): void {
+    for (const id of [ids.begin, ids.onScreen]) {
+      expect(doc.at(id).getAttribute('aria-disabled'), id).toBe(state === 'ready' ? 'false' : 'true');
+      expect(doc.at(id).getAttribute('aria-describedby'), id).toBe(state === 'loading' ? 'loading' : null);
+      expect(doc.at(id).getAttribute('disabled'), id).toBe(null);
+    }
+  }
 
   it('stands at once: the name, the buttons\' words, Begin with the focus and not yet to be pressed, the parts under it inert', () => {
     const { doc, view } = stood();
@@ -323,10 +333,12 @@ describe('the first view\'s states', () => {
   it('a press while the world loads does nothing: the cover stays, no session is asked, the first view stands', () => {
     const { doc, view, calls } = stood();
     view.sessionOffered(true);
+    expectStarts(doc, 'loading');
     doc.at(ids.begin).send('click');
     doc.at(ids.onScreen).send('click');
     expect(calls).toEqual([]);
     expect(view.state).toBe('loading');
+    expectStarts(doc, 'loading');
     expect(doc.at(ids.view).hidden).toBe(false);
   });
 
@@ -372,7 +384,10 @@ describe('the first view\'s states', () => {
 
     const flat = stood();
     flat.view.sessionOffered(true);
+    flat.doc.at(ids.onScreen).focus();
     flat.view.lineGone(true);
+    expectStarts(flat.doc, 'ready');
+    expect(flat.doc.focused).toBe(ids.onScreen);
     flat.calls.length = 0;
     flat.doc.at(ids.onScreen).send('click');
     expect(flat.calls).toEqual(['pressed', 'uncover']);
@@ -381,6 +396,10 @@ describe('the first view\'s states', () => {
     const none = stood();
     none.view.sessionOffered(false);
     expect(none.doc.at(ids.session).hidden).toBe(true);
+    none.view.lineGone(true);
+    expect(none.view.lateYes()).toBe(false); // Already loaded: show the option without loading again.
+    expect(none.doc.at(ids.session).hidden).toBe(false);
+    expectStarts(none.doc, 'ready');
   });
 
   /** A door to a session that the test answers: the ask stays open until `answer` is called. */
@@ -406,6 +425,7 @@ describe('the first view\'s states', () => {
     // Inside the press: the session is asked, and nothing is uncovered.
     expect(calls).toEqual(['pressed', 'enterSession']);
     expect(view.state).toBe('entering');
+    expectStarts(doc, 'entering');
     expect(view.stands).toBe(true);
     expect(doc.at(ids.view).hidden).toBe(false);
     expect(doc.at(ids.begin).getAttribute('aria-disabled')).toBe('true');
@@ -427,11 +447,17 @@ describe('the first view\'s states', () => {
     for (const how of ['refused', 'failed'] as const) {
       const calls: string[] = [];
       const asked = door(calls);
-      const { doc, view } = stood({ enterSession: asked.enterSession, uncover: () => { calls.push('uncover'); }, pressed: () => { calls.push('pressed'); } });
+      const { doc, view, calls: turns } = stood({ enterSession: asked.enterSession, uncover: () => { calls.push('uncover'); }, pressed: () => { calls.push('pressed'); } });
       view.sessionOffered(true);
       view.lineGone(true);
       doc.at(ids.begin).focus();
       doc.at(ids.begin).send('click');
+      expectStarts(doc, 'entering');
+      expect(turns, how).toEqual(['setSmooth false']);
+      doc.at(ids.smooth).checked = true;
+      doc.at(ids.smooth).send('change');
+      expect(turns, how).toEqual(['setSmooth false', 'setSmooth true']);
+      expectStarts(doc, 'entering');
       if (how === 'refused') await asked.answer(false);
       else await asked.fail();
       expect(calls, how).toEqual(['pressed', 'enterSession']);
@@ -439,11 +465,15 @@ describe('the first view\'s states', () => {
       expect(view.stands, how).toBe(true);
       expect(doc.at(ids.view).hidden, how).toBe(false);
       expect(doc.at(ids.begin).getAttribute('aria-disabled'), how).toBe('false');
+      expectStarts(doc, 'ready');
+      expect(doc.at(ids.smooth).checked, how).toBe(true);
+      expect(turns, how).toEqual(['setSmooth false', 'setSmooth true']);
       expect(doc.focused, `${how}: the focus is not moved`).toBe(ids.begin);
       // The next press is taken: of the small button, the flat walk; and it is told as a press, so that the notice clears.
       doc.at(ids.onScreen).send('click');
       expect(calls, how).toEqual(['pressed', 'enterSession', 'pressed', 'uncover']);
       expect(view.state, how).toBe('begun');
+      expect(doc.at(ids.view).hidden, how).toBe(true);
     }
   });
 
@@ -656,6 +686,10 @@ describe('index.html: the first view\'s parts', () => {
     expect(begin).toContain('type="button"');
     expect(begin).toContain('aria-disabled="true"');
     expect(begin).toContain('aria-describedby="loading"');
+    const onScreen = /<button id="onScreen"[^>]*>/.exec(view)?.[0] ?? '';
+    expect(onScreen).toContain('type="button"');
+    expect(onScreen).toContain('aria-disabled="true"');
+    expect(onScreen).toContain('aria-describedby="loading"');
     expect(view).not.toMatch(/\sdisabled\b/);
     expect(read('src', 'capture', 'first-view.ts')).not.toMatch(/\.disabled\b|'disabled'/);
   });

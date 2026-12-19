@@ -35,6 +35,15 @@ npm test           # the tests
 
 The commands that draw (`still`, `seq`, `budget`, `determinism`, `caps`, `look`) start a Chromium that Playwright has installed on the machine. They download none.
 
+## Start the walk
+
+Open the experience at its plain address, without `?mode=live` or other review settings. While the swamp loads, you can open **How to move** or **Credits**. Press Esc to close the panel. The boat waits for you. When the loading line clears and **Begin the expedition** is ready:
+
+- On a computer, choose **Walk on this screen instead** if it appears. Otherwise press **Begin the expedition**. Use the mouse and keys once the boat ride starts.
+- In a headset browser, look for **Walk on this screen instead** on the start page. An offer can arrive late, even after loading. If both choices are visible, leave **Smooth turning** off for snap turns or switch it on, then press **Begin the expedition** to request VR. Answer the browser’s prompt. A flat picture in the browser is not a headset session.
+
+If the browser offers no headset session, Begin starts a flat walk on a computer. A touch-only screen may show a message instead of loading the world. If the experience is inside another page, try **Open this address in a tab of its own** when offered. If entry fails after you press Begin, the start page stays up. Read the reason, then try again or choose the flat walk. See [A first try on a real Quest](QUEST.md#a-first-try-on-a-real-quest). Whether the private working copy permits entry is unknown.
+
 ## Modes
 
 The page takes its mode from the address. A value that is not a mode is repaired, with a note in the console.
@@ -48,35 +57,51 @@ The page takes its mode from the address. A value that is not a mode is repaired
 
 Which scene stands behind a mode (`src/capture/world.ts`, `sceneByDefault`): `live` and `autopilot` draw the world; `capture` and `probe` draw the heavy test scene unless the address asks for the world with `scene=world`.
 
-In `live` at a desktop the mouse and the keys move the walker (the list below). The page also carries a button, "Enter with a headset", and a switch for smooth turning; a session is entered from a press of that button, never by a word of the address. How the world runs in a real headset is UNKNOWN (`QUEST.md`).
+The plain address and `?mode=live` both select `live`, but only the plain one waits at the start page. Any parameter name the page reads, even `?stats=1` or `?mode=`, skips that page. An unrelated parameter alone does not. At a live review address the walk starts by itself when ready. The older **Enter with a headset** button may be available on the flat page once the world is ready. Pressing it requests a session; no address setting enters one for you.
 
 `autopilot` plays a take that the address names with `take=`, a file of the site. `npm run perform` writes the performer's takes into a folder git ignores, so a site built from this repo alone holds none.
 
 ## Keys at a desktop
 
-The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H shows or hides the list.
+Once the walk starts, press H for the controls. If the list is long, use Page Up and Page Down to scroll, Home and End to jump to the top and bottom, and H to hide it. Keep focus on the walk or the list, not on a button. To take a break, press P; press P again to resume.
 
 | With | Does |
 | --- | --- |
-| Mouse | Looks: turns the walker and tilts the head. |
+| Mouse | Turn and tilt the view. If the page asks to hold the mouse, click the picture first; that click does not grab. Esc frees the mouse. On a page with a free mouse, move it over the picture. |
 | W A S D, or the Up and Down arrows | Walk: forward, left, back, right, from where the walker faces (the arrows: forward and back). |
 | Left and Right arrows, held | Turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot. |
 | I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
 | C, held | Crouch to go underwater. Look down a bit for dropped tools. |
 | Left mouse button | Or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete. |
-| Right mouse button | Or G: close or open the other hand. |
-| E, held, and the mouse | Aims the main hand: the mouse moves the hand and not the view. |
-| Q, held, and the mouse | Aims the other hand. |
+| Right mouse button | Or G: close or open the left hand. |
+| E, held, and the mouse | Move the main hand instead of the view, for example to swing the machete through vines. |
+| Q, held, and the mouse | Move the other hand, for example to raise the lantern. |
 | Mouse wheel | Adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer. |
 | R | Resets hands. Stand, look fully down. G: stow/take lantern. |
 | H | Shows or hides the list. |
+| P | Pause or resume. |
+| Enter | Only after the expedition is over: start again. |
 
 The mouse wheel adjusts the reach of the last hand you aimed. For keyboard control, tap E or Q and release it. Tap M or N once per step. Holding either key does not repeat the movement.
 
-To free a hand, release C, E and Q so you stand up and stop aiming. Tap R to reset both hand positions, then hold K until you are looking all the way down. R does not open your hands or swap what they hold.
+### At your belt or on the ground?
 
-With the lantern in your other hand (left), press G or right-click to open that hand at the belt hook. Press G or right-click again there to take the lantern back. For the machete in your main hand (right), use F or left-click at the sheath instead. Letting go away from the belt can set the tool down.
+**Belt:** Release C, E and Q so you stand up and stop aiming. Tap R to reset both hand positions, then hold K until you are looking all the way down. R does not open your hands or swap what they hold.
+
+If you already hold a tool, keep that hand closed until it reaches its place on the belt. Open it there to stow the tool. To retrieve it, close the empty hand there. Use G or right-click for the left hand at the lantern hook, F or left-click for the right hand at the machete sheath. Opening your hand away from the belt can drop the tool.
+
+**Dropped tool:** Move close and open the hand you need. Hold C to crouch, look down a little and close the hand on the tool (F for the right hand, G for the left). If you miss, open the hand before moving closer and trying again.
+
+**Dropped stone disc:** Stow any tools first. Open both hands, hold C and look down a little. Step until the disc is between your hands, then press F and G. If you miss, stay low and open both hands before trying again. At the gate, line up the centre of the disc with the centre of the socket, then release both hands. Once the disc is seated, grip it again with both hands. Keep both grips closed and try changing the angle of the line between your hands. Hold E and move the mouse to move the right hand, then release E and hold Q while moving the mouse to move the left. Try small adjustments, one hand at a time.
+
+## In a headset
+
+Use two controllers. Move with the left stick and push the right stick sideways to turn. For another 45-degree snap, let the stick return to centre before pushing again. Press the upper right face button to switch between snap and smooth turning. Hold the lower right face button to duck; release it to rise. The upper left face button pauses and resumes the walk.
+
+Reach and squeeze the controller grip to close that hand; release to open it. For a dropped tool, open, reach down and squeeze. For the disc, use both hands. If the device supplies tracked hands and pinch input, a pinch can close a hand. Bare hands do not supply the sticks, face buttons or restart triggers.
+
+Only when the expedition is over, hold both controller **triggers**, not the grips, together for two seconds to walk again. Letting either go early starts the count over.
 
 ## The review menu
 
