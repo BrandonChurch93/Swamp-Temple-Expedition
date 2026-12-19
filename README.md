@@ -64,7 +64,7 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
 | C, held | Crouch to go underwater. Look down a bit for dropped tools. |
-| Left mouse button | Or F: close the main hand to grab or use an object. Press again to let go. |
+| Left mouse button | Or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete. |
 | Right mouse button | Or G: close or open the other hand. |
 | E, held, and the mouse | Aims the main hand: the mouse moves the hand and not the view. |
 | Q, held, and the mouse | Aims the other hand. |

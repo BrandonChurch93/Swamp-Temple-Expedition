@@ -1051,6 +1051,7 @@ describe('the tool for the next cut or the murals, on display only', () => {
     ['heart.altar', 'machete', 'Cut the roots.'],
     ['roots.thin', 'machete', 'Cut the thin roots.'],
     ['roots.webs', 'machete', 'Cut the webs.'],
+    ['roots.opening', 'machete', 'Hit the spider.'],
     ['roots.murals', 'lantern', 'Light the murals.'],
   ] as const;
   const state = (at: string, tools: Record<string, unknown>, lit?: unknown) => ({
@@ -1119,6 +1120,27 @@ describe('the tool for the next cut or the murals, on display only', () => {
       expect(watch.shown(board, 12 * tickHz, tickHz, headset)).toBe('Cut the vine curtain.');
     });
   }
+});
+
+it('at the spider opening a missed machete grab needs help only until the main hand opens', () => {
+  const watch = new HintWatch(), wait = HINTS.afterSeconds * tickHz;
+  const table = { at: 'roots.opening', tools: { machete: 'down' } };
+  const state = (closed: boolean) => ({
+    walker: { table },
+    slots: { hands: { hands: { main: { closed, holds: null } }, things: { machete: { place: 'down', lastHand: 'main' } } } },
+  });
+  const missed = state(true);
+  const reader = (kind: 'controller' | 'hand') => ({
+    pickupKind: (name: 'main' | 'other') => name === 'main' ? kind : undefined,
+  });
+  expect(watch.shown(missed, 0, tickHz)).toBeNull();
+  expect(watch.shown(missed, wait, tickHz)).toBe('Open your hand, hold C, look down a little and grab the machete.');
+  expect(watch.shown(missed, wait + 1, tickHz, true, reader('controller'))).toBe('Open, reach down, squeeze the machete.');
+  expect(watch.shown(missed, wait + 2, tickHz, true, reader('hand'))).toBe('Open, reach down, pinch the machete.');
+  expect(watch.shown(missed, wait + 3, tickHz, true)).toBe('Pick up your machete.');
+  expect(watch.after(missed, wait + 3, tickHz)).toBe('Hit the spider.');
+  expect(watch.shown(state(false), wait + 4, tickHz)).toBe('Pick up your machete.');
+  expect(watch.shown(state(false), wait + 5, tickHz, true, reader('hand'))).toBe('Pick up your machete.');
 });
 
 describe('desktop relief for a closed empty hand after dropping a tool', () => {

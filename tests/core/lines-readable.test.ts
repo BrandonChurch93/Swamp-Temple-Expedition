@@ -194,6 +194,18 @@ describe('what the page tells of the desktop\'s keys is the list as its panel la
   const rows = keyLines();
   const told = listInPanel(rows);
 
+  it('shows how to stow and retrieve the machete on the second line of the main hand and in the guide', () => {
+    const key = 'Left mouse button';
+    const first = 'or F: close the main hand to grab or use. Tap again to open.';
+    const next = 'Stand, tap R, look fully down (K). F: stow/take machete';
+    const row = rows.find(line => line.startsWith(key + ' '))!;
+    expect(listInPanel([row])).toEqual([key.padEnd(36) + first, ' '.repeat(36) + next]);
+    const words = row.slice(key.length).trim();
+    const guide = readFileSync(resolve(ROOT, 'README.md'), 'utf8');
+    const entry = guide.split(/\r?\n/).find(line => line.startsWith(`| ${key} | `));
+    expect(entry).toBe(`| ${key} | ${words[0].toUpperCase()}${words.slice(1)}. |`);
+  });
+
   it('shows how to stow and retrieve the lantern on one R line and in the desktop guide', () => {
     const row = rows.find(line => line.startsWith('R '))!;
     expect(told).toContain(row);

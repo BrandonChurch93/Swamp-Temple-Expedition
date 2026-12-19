@@ -50,7 +50,7 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'I and K, held', does: 'tilt the head up and down, as the mouse does, between the same stops' },
   { with: 'Shift, held', does: 'run' },
   { with: 'C, held', does: 'crouch to go underwater. Look down a bit for dropped tools' },
-  { with: 'Left mouse button', does: 'or F: close the main hand to grab or use an object. Press again to let go' },
+  { with: 'Left mouse button', does: 'or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete' },
   { with: 'Right mouse button', does: 'or G: close or open the other hand' },
   { with: 'E, held, and the mouse', does: 'aims the main hand: the mouse moves the hand and not the view (a swing of the machete)' },
   { with: 'Q, held, and the mouse', does: 'aims the other hand (the lantern held up)' },

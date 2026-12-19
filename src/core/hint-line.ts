@@ -291,7 +291,8 @@ function toolWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
   const early = at === 'causeway.vines' || at === 'gate.vines' ? 'cut vines' : at === 'logrun.sill' ? 'cut rope' : undefined;
   const act = curtain ? 'cut curtain' : early ? early : at === 'roots.murals' ? 'light murals'
     : at === 'roots.curtains' || at === 'heart.altar' ? 'cut roots'
-    : at === 'roots.thin' ? 'cut thin roots' : at === 'roots.webs' ? 'cut webs' : undefined;
+    : at === 'roots.thin' ? 'cut thin roots' : at === 'roots.webs' ? 'cut webs'
+    : at === 'roots.opening' ? 'hit spider' : undefined;
   if (!act) return undefined;
   const row = hints.rows.find(r => r.states.includes(at) && (curtain || r.words === owed));
   if (row?.act !== act || row.verb + ' ' + row.thing !== act) return undefined;
