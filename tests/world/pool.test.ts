@@ -1265,8 +1265,46 @@ describe('built room water beyond the highest pool', () => {
     expect(f.seen.map(r => [r.mirror, r.lid, r.hidden])).toEqual([[false, false, [true]]]);
     expect(f.hook.without).toEqual([]);
     const g = fixture(roots, [rising(0.5)]);
+    // Risen water has two room draws and an intervening full-target air pass.
+    // Observe the actual inputs during each render, before the uniforms unwind.
+    const room: boolean[] = [];
+    const draw = g.renderer.render;
+    let reflected: THREE.WebGLRenderTarget | undefined;
+    let misted: THREE.WebGLRenderTarget | undefined;
+    Object.assign(g.renderer, { render: (scene: THREE.Object3D, camera: THREE.Camera) => {
+      draw();
+      room.push(scene === g.group);
+      const target = g.renderer.getRenderTarget() as THREE.WebGLRenderTarget;
+      if (scene !== g.group) {
+        expect(camera).toBeInstanceOf(THREE.OrthographicCamera);
+        expect(scene.children).toHaveLength(1);
+        const plane = scene.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+        expect(plane.material.uniforms.tColor.value).toBe(reflected!.texture);
+        expect(plane.material.uniforms.tDepth.value).toBe(reflected!.depthTexture);
+        expect(target).not.toBe(reflected);
+        misted = target;
+      } else if (g.renderer.clippingPlanes.length) {
+        expect(camera).toBe(g.camera);
+        expect(target.depthTexture).toBeInstanceOf(THREE.DepthTexture);
+        expect(scene.getObjectByName('the water of a room')).toBeUndefined();
+        reflected = target;
+      } else {
+        expect(camera).toBe(g.camera);
+        const layers = scene.getObjectByName('the water of a room')!.children;
+        expect(layers).toHaveLength(2);
+        for (const layer of layers) {
+          const material = (layer as THREE.Mesh).material as THREE.ShaderMaterial;
+          expect(material.uniforms.tMirror.value).toBe(misted!.texture);
+        }
+      }
+    } });
     expect(g.run(2).rows[0]).toMatchObject({ by: 'primary', submitted: true });
-    expect(g.seen.map(r => r.mirror)).toEqual([true, false]);
+    expect(room).toEqual([true, false, true]);
+    expect(g.seen.map(r => r.mirror)).toEqual([true, false, false]);
+    expect(g.seen.filter((_, i) => room[i]).map(r => r.mirror)).toEqual([true, false]);
+    expect(g.seen.map(r => r.hidden)).toEqual([[true], [true], [true]]);
+    expect(g.seen.map(r => r.secondary)).toEqual([0, 0, 0]);
+    expect(g.seen[2].primary).toBeCloseTo(13.9 * 51.2, 3);
     expect(g.hook.without).toEqual([]);
   });
 
