@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 19, 2026, 2:14 PM MT. 61f5f9fae6 stays isolated. Verified 81 of 95 slow selections, including disc and escape on the emulator. Check the page evidence after drain and the fresh spare setup. Preserve every hold.
+- Open step: Dec 19, 2026, 3:10 PM MT. 61f5f9fae6 stays isolated. Verified 86 of 95 slow selections. Review the start buttons and guides independently on their own base; run the checks they reach. Preserve all holds.
 - Open step: prove the revised desktop start, then the private update and the hosted walk. Retain the reset observer and headset checks. The earlier stepped local walk does not answer these.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -323,6 +323,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 19, 12:16 PM MT: same two lantern checks and silent Preview 06 remain newest. No new imagery or recording of the revised start.
 - Dec 19, 1:15 PM MT: unchanged local lantern pickup and dock reminder; silent Preview 06 remains newest. No new desktop or headset footage.
 - Dec 19, 2:14 PM MT: same two local lantern checks and earlier silent Preview 06. No new views of the revised start or headset footage.
+- Dec 19, 3:10 PM MT: same two unmarked local desktop views, lantern pickup and dock reminder. The earlier silent Preview 06 remains newest. No recording of the proposed entry change.
 
 ## Clock
 
@@ -1254,6 +1255,8 @@ none
 - Dec 19, 1:15 PM MT. Kept 61f5f9fae6 isolated. Its only change from 3c613a3b6e puts that body back in the callback, keeping cancellation and rethrow. The frame-order test is unchanged. Five independent outputs matched: 715 files, 364069942 bytes, 7.506/6.953/6.905/7.100/7.294 seconds.
 - Dec 19, 1:15 PM MT. A sixth build stopped on a 116.027 ms observation gap against the 100 ms limit. MEASURED: signal 9 and no post-check, no tests. Held. Entry checks assigned separately on a verified build, not on the stopped machine.
 - Dec 19, 2:14 PM MT. Do not count an exit alone. H9, G2 and G7 lack continuous evidence (132.729, 116.329 and 244.006 ms against 100 ms); no retries. K's 29 reported passes stay out: the lock directory timestamps changed during H6. Keep the identity check. J stopped in setup, before G3–G5. G8 never started on T; separate first setup on N.
+- Dec 19, 3:10 PM MT. Count E8 after drain, H10 with its own evidence, G3–G5 on the separate run. Keep H6 out. G8 reported a gap above 100 ms and no post-check; no credit or retry.
+- The start choices should tell assistive technology when each can be used. Keep the same press checks. The isolated comparison does not stand for a browser test, the project suite or the older desktop candidate.
 
 ## Calls by the manager
 
@@ -1429,7 +1432,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 747 MB free (MEASURED Dec 11), under `work.freeDiskGb`. Page tests: builders' machines.
+- Disk: about 45 MB free (MEASURED Dec 19, 3:10 PM MT), under `work.freeDiskGb`. Builds, page tests and other project runs stay off the lead's machine.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1447,7 +1450,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 18: prove the causeway return without steering physical movement. Resolve water notices, temporary torrents and private update. The hosted check and a real headset run remain open.
 - Dec 18: verify water on both sides of the room boundary, retain any remaining notices and the temporary torrents label. The private update, a hosted walk and physical headset checks are still open.
 - Dec 18: confirm the clue works from a walking position. Keep the mural words and torrents listed as temporary. The reset observer, private update, hosted walk and physical headset remain open. No check removed or reduced.
-- Dec 19: 81 of 95 slower selections verified on 61f5f9fae6. Open: three interrupted, four excluded or deferred, two under review, three hints not started, page and spare. No automatic join. Require separate proof of offline isolation with loopback before ordinary start.
+- Dec 19: 86 of 95 slow selections verified on 61f5f9fae6. Nine open: four interrupted, one changed cache identity, four excluded or deferred. No automatic join. Require separate proof of offline isolation with loopback before ordinary start.
 - Dec 19: the ordinary desktop start, reset observer, private update, hosted walk and physical headset check remain open. Keep all stopped steps, including H8 and H12, closed to retries. No new film or sound.
 
 ## Review items not done
@@ -1467,7 +1470,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 19, 2:14 PM MT. Page test awaiting drain and review. Separate spare setup only, no test yet. No visitor, hosted update, film or paid sound.
+- Dec 19, 3:10 PM MT. No active test, visitor run, upload, film or sound job. The scheduled wake-up remains active.
 
 ## Running agents
 
@@ -1506,13 +1509,10 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | rowan_fixture_runner | Dec 19 | e4f057809d | H12 held; idle. |
 | rowan_desk_runner | Dec 19 | e4f057809d | Ordinary desktop start timed out. No retry; idle. |
 | rowan_page_runner | Dec 19 | scratch review | Independent review of B returned; idle. |
-| glade_guide_builder | Dec 19 | c0136b0981 | Loading change and logic tests returned. Idle. |
 | quince_quick_runner | Dec 19 | 3c613a3b6e | Stopped before project execution. Hold. |
 | quince_path_runner | Dec 19 | 3c613a3b6e | Type check passed. Failed build held. |
 | quince_desk_runner | Dec 19 | 3c613a3b6e | 167 passes in retained reports; outer C19 return unknown. Held. |
 | quince_suite_runner | Dec 19 | 3c613a3b6e | Earlier quick check failed; retained evidence. Idle. |
-| island_page_runner | Dec 19 | 61f5f9fae6 | Page check, not credited before drain and evidence review. |
-| island_spare_runner | Dec 19 | 66595b14c2 | First setup for spare only. No tests authorized. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -3800,6 +3800,25 @@ none
 - Dec 19, 2026, 12:17 PM MT. MEASURED: both builds returned the same complete output manifest as the reference. Q 7.273 s, T 6.814 s; maximum observation gaps including controls 40.382 and 24.045 ms. Checked the test list as text only. Full tests still owed.
 - Dec 19, 2026, 1:15 PM MT. Recorded one frame-order failure, isolated the correction without editing the test and verified five matching builds. A sixth stopped before testing. Full checks continue. No new published version, formal score, paid sound or film.
 - Dec 19, 2026, 1:16 PM MT. MEASURED on 61f5f9fae6: matched the quick run's 402 registrations to the requested list and summed the results. 5563 passed, 2 expected audio-map skips, no failures. Frame timing 24 and loading readiness 15 passed. Direct exit zero, no reported faults, identical site before and after. Not an ordinary start or release check.
+- Dec 19, 2026, 3:10 PM MT. MEASURED on isolated 61f5f9fae6: 1,233 passes and two expected D16 failures across 86 distinct slow selections. Added 111 page, 19 preset and seven emulator passes. No credit across versions.
+- MEASURED: the closing message first appeared at tick 40736 on both the flat page and emulator. It held position for 119 ticks over 2.56 m. After a two-trigger restart, eye location differed by 4.86e-8 m at tick 30.
+- These are separate emulator checks, not a continuous walk or hardware result. Hint height was 1.649999976 m against 1.65 m. Four interrupted observations: H9, G2, G7 and G8. H6 remains excluded separately.
+- MEASURED in isolation against 245da11bee: both compilations used the same 62 inputs. In 19 observations, the flat choice lacked 22 accessibility values before and none after. All other recorded fields matched, including focus and accepted presses.
+- Earlier compiler packaging failure kept separate. Reviewed the desktop and Quest guide drafts against 21 inputs, including controls and restart timing. Neither proposal is on main. No hosted update, film, paid call or new score. Clock paused.
+- Superseded entries from Status, Open items, Running jobs and Running agents:
+- Open step: Dec 19, 2026, 2:14 PM MT. 61f5f9fae6 stays isolated. Verified 81 of 95 slow selections, including disc and escape on the emulator. Check the page evidence after drain and the fresh spare setup. Preserve every hold.
+- Disk: 747 MB free (MEASURED Dec 11), under `work.freeDiskGb`. Page tests: builders' machines.
+- Dec 19: 81 of 95 slower selections verified on 61f5f9fae6. Open: three interrupted, four excluded or deferred, two under review, three hints not started, page and spare. No automatic join. Require separate proof of offline isolation with loopback before ordinary start.
+- Dec 19, 2:14 PM MT. Page test awaiting drain and review. Separate spare setup only, no test yet. No visitor, hosted update, film or paid sound.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| glade_guide_builder | Dec 19 | c0136b0981 | Loading change and logic tests returned. Idle. |
+| island_page_runner | Dec 19 | 61f5f9fae6 | Page check, not credited before drain and evidence review. |
+| island_spare_runner | Dec 19 | 66595b14c2 | First setup for spare only. No tests authorized. |
+| island_comfort_runner | Dec 19 | 61f5f9fae6 | Separate emulator checks returned. Idle. |
+| glade_guide_builder | Dec 19 | isolated drafts | Guides and start-button comparison returned. Idle. |
+
 - Dec 19, 2026, 2:14 PM MT. MEASURED on 61f5f9fae6: 1096 passes and two expected D16 failures across 81 distinct slow selections: walk 18/355, desk 19/167, entry 7/61, scene 20/296, tools 6/199, hands 7/11, reading 3/3, session 1/4. Separate quick 5563 plus two expected skips. Stopped or unverified results excluded. Three observation gaps rejected. J reported 109.705 ms during clone; no tests.
 - MEASURED in separate emulator segments: the disc opened the gate at tick 13267. Idol in hand at 34489 to escape.away at 39589, zero setbacks, returns to earlier points or page errors. Pause held 18.89 s. At two heights the room reset at 1192. This is not proof of an uninterrupted desktop walk, hosted copy or physical headset.
 - Prior entries from Status, Open items, Running jobs and Running agents, superseded:
