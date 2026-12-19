@@ -156,6 +156,8 @@ export interface Words {
   at: Vec3;
   /** The height of a capital letter, in metres. */
   letterHeightM: number;
+  /** Inside this distance, keep the letters at the angle they subtend here. Absent for fixed-size words. */
+  capNearM?: number;
   /** Why it shows, in a few plain words, for the `messages` view ("the machete was never picked up"). May be left out. */
   why?: string;
   /**
@@ -168,6 +170,18 @@ export interface Words {
    * go softly, over the length the config gives. Left out, the line is whole until it leaves the list.
    */
   goesInTicks?: number;
+}
+
+/** Size a fresh picture from the original line, never from the preceding picture. Its place stays fixed. */
+export function wordsForEyes(words: Words, eyes: readonly number[]): Words {
+  const cap = words.capNearM;
+  if (cap === undefined) return words;
+  const [x, y, z] = words.at;
+  const distance = Math.hypot(x - eyes[0], y - eyes[1], z - eyes[2]);
+  // Reconstructing the nominal distance from world coordinates can lose a few low bits.
+  if (distance >= cap * (1 - 8 * Number.EPSILON)) return words;
+  const scale = Math.max(Number.EPSILON, distance / cap);
+  return { ...words, letterHeightM: Math.max(Number.MIN_VALUE, words.letterHeightM * scale) };
 }
 
 /**
@@ -624,6 +638,7 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
       if (!named(thing.text)) say('its words are empty');
       if (!Array.isArray(thing.at) || thing.at.length !== 3 || !finite(thing.at)) say('its place is not three numbers');
       if (!positive(thing.letterHeightM)) say('the height of its letters is not a number above zero');
+      if (thing.capNearM !== undefined && !positive(thing.capNearM)) say('its capNearM is not a number above zero');
       if (thing.why !== undefined && !named(thing.why)) say('its reason is empty');
       for (const [name, ticks] of [['shownTicks', thing.shownTicks], ['goesInTicks', thing.goesInTicks]] as const) {
         if (ticks !== undefined && !(Number.isInteger(ticks) && ticks >= 0)) say(`its ${name} is not a whole number of ticks, 0 or more`);

@@ -5,6 +5,7 @@
 // stands the hall's dressing, made shapes that are parts of the unit's own and no things of the layout
 // (./dressing.ts). The spider is the creatures' folder's to draw.
 import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
+import { lineLengthM } from '../../core/words-length.ts';
 import { letterHeightOf } from '../../hands/numbers.ts';
 import type { World } from '../../walk/contract.ts';
 import { actsOn, areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout.ts';
@@ -38,15 +39,17 @@ export const orderPart: OwnPart = {
  * with, not what stands in brackets, not the word the heads end with.
  */
 export function orderLine(paint: MuralPaint): string {
-  const short = (name: string): string => name.replace(/\([^)]*\)/g, '').replace(/^\s*ring\b[\s,]*/i, '').replace(/\s+head\s*$/i, '').trim();
+  const short = (name: string): string => name.replace(/\([^)]*\)/g, '').replace(/^\s*ring\b[\s,]*/i, '')
+    .replace(/\s+head\s*$/i, '').trim()
+    .replace(/^under the surface$/i, 'under').replace(/^back wall\b/i, 'back');
   return paint.signs.map((s) => `${s.turn} ${short(s.ring)}`).join(', ');
 }
 
 /**
  * STAND-IN, named as one (the deputy's note n3938 of Dec 10, 2026; kit/02-SUBJECT.md, line 100): the murals lit
  * hand the order of the rings as a line of words, drawn as a message is. Its middle stands on the line from the
- * walker's eyes, where the layout's path stops nearest the murals, to the murals: to the middle of the stretch of
- * them no pier stands before, a quarter of their height over their middle, clear of the light he holds up. It
+ * walker's eyes, where the layout's path stops nearest the murals, to their face: opposite that stop where the
+ * widest gap between piers allows, an eighth of their height over their middle. At the stop it
  * stands at the distance messages are read at from those eyes, its letters a message's height. Nothing where the
  * bake painted no order or the table has no act that lights.
  */
@@ -75,11 +78,16 @@ function orderWords(world: Pick<World, 'sources' | 'table'>): { text: string; at
     let free: [number, number][] = [span(murals.solid, along)];
     for (const pier of piers) { const [from, to] = span(pier.solid, along); free = free.flatMap(([a, b]): [number, number][] => [[a, Math.min(b, from)], [Math.max(a, to), b]]).filter(([a, b]) => b > a); }
     const widest = [...free].sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0] ?? span(murals.solid, along);
-    const aim = [centre[0], centre[1] + size[1] / 4, centre[2]];
-    aim[along] = (widest[0] + widest[1]) / 2;
+    const text = orderLine(paint);
+    const letterHeightM = letterHeightOf(world);
+    const half = lineLengthM(text, letterHeightM) / 2;
+    const [lo, hi] = widest;
+    const aim = [centre[0], centre[1] + size[1] / 8, centre[2]];
+    aim[across] = face;
+    aim[along] = hi - lo < 2 * half ? (lo + hi) / 2 : Math.max(lo + half, Math.min(hi - half, stop[along]));
     const to = [aim[0] - eyes[0], aim[1] - eyes[1], aim[2] - eyes[2]];
     const by = cfg.messages.readDistanceM / Math.hypot(to[0], to[1], to[2]);
-    return { text: orderLine(paint), at: [eyes[0] + to[0] * by, eyes[1] + to[1] * by, eyes[2] + to[2] * by], letterHeightM: letterHeightOf(world) };
+    return { text, at: [eyes[0] + to[0] * by, eyes[1] + to[1] * by, eyes[2] + to[2] * by], letterHeightM };
   }, world.sources);
 }
 
@@ -118,7 +126,7 @@ export const drawing: FolderDrawing<RootsSlot | undefined> = {
     }
     // The murals lit, and the walker in the state he lights them in: the order of the rings in words, down with the hall as its things are.
     const order = part?.lit && litIn(world).includes(part.at) ? orderWords(world) : null;
-    if (order) list.push({ is: 'words', id: orderPart.part, unit: UNIT, text: order.text, at: [order.at[0], order.at[1] - downM, order.at[2]], letterHeightM: order.letterHeightM, why: 'the murals are lit' });
+    if (order) list.push({ is: 'words', id: orderPart.part, unit: UNIT, text: order.text, at: [order.at[0], order.at[1] - downM, order.at[2]], letterHeightM: order.letterHeightM, capNearM: world.sources.config.messages.readDistanceM, why: 'the murals are lit' });
     // At a shudder of the escape the hall's named things rattle off their places for a while (../escape/shudder.ts).
     // After them the bursts of grit that fall in the hall with the escape's small debris (../escape/grit.ts).
     return withGrit(withRattle(list, UNIT, part, tick, world), part, tick, world);

@@ -7,7 +7,7 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { flaggedOf, PARTICLES_MOST, particlesOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
+import { flaggedOf, PARTICLES_MOST, particlesOf, standInsOf, wordsForEyes, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { Moved, ballOfShape, boxOfShape, isBall, roundHolds, type Ball, type Box, type Stood } from './moved.ts';
 import { PARTICLE_NUMBERS, countOf, particlesAt } from './particles.ts';
@@ -420,6 +420,11 @@ export function modelTintOf(thing: BuiltModel, view: string): Vec3 | null {
 /** The same where a look draws the sample: each eye goes through the flat view's own passes. */
 export const SESSION_COLOUR_LOOK = 'the look\'s own sample for each eye and the frame\'s last pass after it: the look\'s grade, the flat view\'s filmic curve and the display\'s transfer, the pattern against banding; no vignette';
 
+/** The drawer and the messages view measure the same lines from the same eyes. */
+function pictureWords(picture: WorldPicture): Words[] {
+  return picture.things.filter((t): t is Words => t.is === 'words').map((w) => wordsForEyes(w, picture.eyes.p));
+}
+
 export class StandInWorld implements DrawableScene {
   readonly name = 'world';
   /** The seed of the state the picture is drawn from: the frame interface sets it with the state. */
@@ -518,7 +523,7 @@ export class StandInWorld implements DrawableScene {
     if (this.wordsMade) this.wordsMade.group.visible = on;
     // The marks of a view of the words are sized by the letters while they are drawn.
     this.marksStale = true;
-    this.words?.show(this.picture.things.filter((t): t is Words => t.is === 'words'), this.picture.eyes.p);
+    this.words?.show(pictureWords(this.picture), this.picture.eyes.p);
     return on;
   }
 
@@ -639,7 +644,7 @@ export class StandInWorld implements DrawableScene {
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
-    this.words?.show(picture.things.filter((t): t is Words => t.is === 'words'), picture.eyes.p);
+    this.words?.show(pictureWords(picture), picture.eyes.p);
     this.look?.setPicture?.(picture);
     // A mark on the water that draws spreads or moves with the tick (./draw.ts, WaterMark) and is drawn by the
     // look, in the water's own surface: only the look can say where. Where it says (`marksMoved` of its hook),
@@ -884,7 +889,7 @@ export class StandInWorld implements DrawableScene {
       }
     }
     if (view === 'messages') {
-      const words = p.things.filter((t): t is Words => t.is === 'words');
+      const words = pictureWords(p);
       for (const w of words) {
         // Where it floats and how large: a sheet as high as its letters and as long as its line at half a letter's height a letter, turned to the walker about the upright.
         const turn = Math.atan2(p.eyes.p[0] - w.at[0], p.eyes.p[2] - w.at[2]);

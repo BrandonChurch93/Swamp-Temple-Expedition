@@ -234,3 +234,79 @@ describe('the line of the order is drawn only in the state the murals are lit in
     expect(words(drawing.draw(unlit, state.tick, world))).toEqual([]);
   });
 });
+
+import { faultsOf, wordsForEyes } from '../../core/draw.ts';
+import { facing } from '../../core/letters.ts';
+import { turned } from '../../walk/geometry.ts';
+
+describe('reading the lit order from lantern reach', () => {
+  const reader: Words['at'] = [1.693925428225371, 1.65, -15.998222651919669];
+  function litOrder(): Words {
+    const { state } = lighting();
+    return words(drawing.draw(slotOf<Lit>(state, UNIT), state.tick, world))[0];
+  }
+
+  it('keeps each painted turn and its direction, including the far ring on the right wall', () => {
+    const line = litOrder();
+    expect(line.text).toBe('1 under, 2 right wall far, 3 back right, 4 back left');
+    const paint = muralPaint()!;
+    expect(orderLine({ ...paint, signs: [...paint.signs].reverse() })).toBe(line.text.split(', ').reverse().join(', '));
+    expect(line.capNearM).toBe(cfg.messages.readDistanceM);
+  });
+
+  it('fits both ends from top to bottom at the close pause, where fixed-size letters overflow', () => {
+    const line = litOrder();
+    const near = wordsForEyes(line, reader);
+    const { right, up } = facing(line.at, reader);
+    // The walker looks a little past a right turn from -z, pitched fifteen degrees up.
+    const [fx, fz] = turned(0, -1, -91);
+    const pitch = 15 * Math.PI / 180;
+    const c = Math.cos(pitch), s = Math.sin(pitch);
+    const { preview, captureFovDegrees } = cfg.formats;
+    const tanX = Math.tan(captureFovDegrees * Math.PI / 360);
+    const tanY = tanX * preview.height / preview.width;
+    const fits = (w: Words): boolean => {
+      const half = lineLengthM(w.text, w.letterHeightM) / 2;
+      for (const end of [-half, half]) for (const edge of [-w.letterHeightM / 2, w.letterHeightM / 2]) {
+        const [x, y, z] = w.at.map((v, i) => v - reader[i] + right[i] * end + up[i] * edge);
+        const forward = x * fx + z * fz;
+        const depth = forward * c + y * s;
+        if (!(depth > 0 && Math.abs(-x * fz + z * fx) < depth * tanX && Math.abs(y * c - forward * s) < depth * tanY)) return false;
+      }
+      return true;
+    };
+    expect(fits(line)).toBe(false);
+    expect(fits(near)).toBe(true);
+    const distance = Math.hypot(...line.at.map((v, i) => v - reader[i]));
+    expect(near.letterHeightM).toBeGreaterThan(0);
+    expect(near.letterHeightM).toBeLessThan(line.letterHeightM);
+    const angular = near.letterHeightM / distance;
+    expect(angular).toBeCloseTo(line.letterHeightM / cfg.messages.readDistanceM, 12);
+    expect(angular * preview.width / (2 * tanX)).toBeGreaterThan(21);
+  });
+
+  it('only sizes the current picture, not the source, the nominal view or ordinary messages', () => {
+    const line = litOrder();
+    const original = { ...line, at: [...line.at] };
+    const close = wordsForEyes(line, reader);
+    expect(close).toEqual({ ...original, letterHeightM: close.letterHeightM });
+    expect(close.at).toBe(line.at);
+    expect(wordsForEyes(line, reader)).toEqual(close);
+    expect(wordsForEyes(line, eyes)).toBe(line);
+    expect(wordsForEyes(line, [line.at[0], line.at[1] + 2 * cfg.messages.readDistanceM, line.at[2]])).toBe(line);
+    const { capNearM: _cap, ...ordinary } = line;
+    expect(wordsForEyes(ordinary, reader)).toBe(ordinary);
+    const centre = wordsForEyes(line, line.at);
+    expect(centre.letterHeightM).toBeGreaterThan(0);
+    expect(Number.isFinite(centre.letterHeightM)).toBe(true);
+    expect(line).toEqual(original);
+  });
+
+  it('rejects a nonpositive or nonfinite near distance in the draw list', () => {
+    const line = litOrder();
+    expect(faultsOf([line], [UNIT])).toEqual([]);
+    for (const capNearM of [0, -1, NaN, Infinity]) {
+      expect(faultsOf([{ ...line, capNearM }], [UNIT])).toEqual([expect.stringContaining('capNearM')]);
+    }
+  });
+});
