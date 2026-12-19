@@ -22,10 +22,12 @@ import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple }
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
 import { TEXELS_KEY, TEXELS_SKY, TEXELS_VIEW, TexelsPass, heldAtOf } from './texels.ts';
-import { RoomWater, coneFactsOf, feetOf, risenOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
+import { RoomWater, coneFactsOf, feetOf, risenOf, roomPartsOf, thrownPoolsOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
-import { surfaceOf as sheetHasSurface, waterDrawnOf, type SheetDrawn, type WaterFacts } from './water-drawn.ts';
+import { attach, during, protect } from './restore.ts';
+import { SecondaryFault, SecondarySheets, boundedSheet, duplicate, flatOf, type Resolution } from './secondary.ts';
+import { sheetOf, waterDrawnOf, type SheetDrawn, type WaterFacts } from './water-drawn.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -104,7 +106,12 @@ export function carriedLightOf(look: LookNumbers, at: Triple, inside = false, ar
 }
 
 /** The hook the page is handed. */
+/** Check phase before interpreting rows. Submission is not proof of visibility or GPU success. */
+export interface WaterSample {
+  diagnostic: string | null; phase: string; rows: Resolution[];
+}
 export interface LookOut {
+  readonly waterSample: WaterSample;
   readonly grade?: GradeNumbers;
   readonly views: readonly string[];
   /**
@@ -173,9 +180,73 @@ export function waterFactsOf(areas: readonly AreaIn[], look: Pick<LookNumbers, '
  * of the picture's built sheets (./water-drawn.ts). A built sheet without a surface keeps its flat shape in sight.
  */
 export function hidesBuiltWater(userData: unknown, drawn: readonly SheetDrawn[]): boolean {
-  if (!isRecord(userData) || userData.water !== true || typeof userData.part !== 'string') return false;
+  if (!isRecord(userData) || userData.particles === true || userData.water !== true || typeof userData.part !== 'string') return false;
   const piece = typeof userData.piece === 'string' ? userData.piece : null;
   return drawn.some((row) => row.built && row.by !== null && row.part === userData.part && row.piece === piece);
+}
+
+// Two motions are not described by a single room box at the sheet's current height.
+// Compile their exact plan from the same layout as the drawing. Never turn the
+// enclosing escape area into a room, or accept an arbitrary face across a gap.
+function templeSheets(layout: unknown, areas: readonly AreaIn[]): (s: BuiltWater) => boolean {
+  const none = () => false;
+  if (!isRecord(layout) || !Array.isArray(layout.areas)) return none;
+  const source = layout.areas.filter(isRecord);
+  const entries = source.filter(a => a.unit === 'escape');
+  const water = entries[0]?.water;
+  if (entries.length !== 1 || !isRecord(water) || !isRecord(water.temple_goes_down)) return none;
+  const { areas: ids, settled_m: limit } = water.temple_goes_down;
+  if (!Array.isArray(ids) || typeof limit !== 'number' || !Number.isFinite(limit) || limit <= 0) return none;
+  // As in sinkingOf, a qualified entry (only the front of the gate) is not a whole room.
+  const whole = ids.filter((id): id is string => typeof id === 'string' && /^\S+$/.test(id));
+  const rooms = areas.filter(a => whole.includes(a.id));
+  if (!whole.length || rooms.length !== whole.length || new Set(whole).size !== whole.length ||
+      whole.some(id => rooms.filter(a => a.id === id).length !== 1) || rooms.some(a => a.outside)) return none;
+
+  type Plan = { unit: string; x: number; z: number; hx: number; hz: number };
+  const beds = new Map<string, Plan & { y: number; depth: number }>();
+  for (const room of rooms) {
+    const data = source.find(a => a.id === room.id);
+    if (!data || typeof data.unit !== 'string' || !data.unit || !Array.isArray(data.solids)) return none;
+    for (const solid of data.solids.filter(isRecord)) {
+      if (solid.kind !== 'water' || solid.shape !== 'box' || solid.moves !== false || solid.turn_y_deg !== 0 ||
+          typeof solid.name !== 'string' || !isTriple(solid.centre) || !isTriple(solid.size) || !solid.size.every(n => n > 0)) continue;
+      const [x, cy, z] = solid.centre, [w, depth, d] = solid.size;
+      const name = solid.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const part = data.unit + '.' + name;
+      if (!name || beds.has(part)) return none;
+      beds.set(part, { unit: data.unit, x, y: cy + depth / 2, z, hx: w / 2, hz: d / 2, depth });
+    }
+  }
+  // waterOf uses one rectangle over the escape route and the other whole
+  // rooms. Recognise only that rectangle and its bed, never its bounding box alone.
+  const levels = water.inside_levels;
+  const spanning = Array.isArray(levels) && levels.length > 0 &&
+    levels.every(l => isRecord(l) && typeof l.area === 'string' && whole.includes(l.area));
+  const lo = (i: number) => Math.min(...rooms.map(a => a.bounds.min[i]));
+  const hi = (i: number) => Math.max(...rooms.map(a => a.bounds.max[i]));
+  const flood = { unit: 'escape', x: (lo(0) + hi(0)) / 2, z: (lo(2) + hi(2)) / 2,
+    hx: (hi(0) - lo(0)) / 2, hz: (hi(2) - lo(2)) / 2 };
+  const floor = lo(1), ceiling = hi(1);
+  return s => {
+    const [x, y, z] = s.pose.p, [a, b, c, w] = s.pose.q;
+    if (s.piece !== undefined || a !== 0 || b !== 0 || c !== 0 || w !== 1) return false;
+    const { depthM, outline: p } = s.shape;
+    const matches = (t: Plan) => s.unit === t.unit && x === t.x && z === t.z && p.length === 4 &&
+      p[0][0] === -t.hx && p[0][1] === -t.hz && p[1][0] === t.hx && p[1][1] === -t.hz &&
+      p[2][0] === t.hx && p[2][1] === t.hz && p[3][0] === -t.hx && p[3][1] === t.hz;
+    if (s.part === 'escape.the-rising-water') {
+      // The sum of the box centre and half its depth may round at the last bit.
+      return spanning && matches(flood) && depthM !== null && y > floor && y <= ceiling &&
+        Math.abs(y - (floor + depthM)) <= Number.EPSILON * (Math.abs(floor) + depthM);
+    }
+    const bed = beds.get(s.part);
+    if (!bed || !matches(bed) || depthM !== bed.depth || y >= bed.y || y < bed.y - limit) return false;
+    // Check the entire unsunk rectangle (including the side passage across
+    // the seam). Only the proof uses the old pose. Both drawers get the real one.
+    const rest: BuiltWater = { ...s, pose: { p: [x, bed.y, z], q: s.pose.q } };
+    return boundedSheet(rest, areaAt(areas, rest.pose.p), rooms);
+  };
 }
 
 /** The areas of world/layout.json, as the look needs them: the box, whether the area has a fog (the outside), and its water. */
@@ -329,6 +400,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const waterFacts = waterFactsOf(areas, look);
   let builtSheets: BuiltWater[] = [];
   let builtDrawn: SheetDrawn[] = [];
+  const other = new SecondarySheets(look, roundSides, areas, templeSheets(facts.layout, areas));
+  const missed = new Map<BuiltWater, string>();
+  const structural = new Map<BuiltWater, string>();
+  let record: WaterSample = { diagnostic: null, phase: 'no picture', rows: [] };
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea, look.inside.bounceRoofByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
   outside.shadowWithSample = true;
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
@@ -366,7 +441,24 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     return at && !at.outside ? roomPartsOf({ things: [sheet] } as unknown as WorldPicture, roundSides, at, look.water.mirrorKeepUnderM) : [];
   };
 
+  const owner = (s: BuiltWater) => s.pose?.p ? areaAt(areas, s.pose.p) : null;
+  const issue = (s: BuiltWater): string | null => {
+    // Preserve the outside's own-triangle predicate, including a tilted sheet.
+    const at = owner(s);
+    if (at?.outside && sheetOf(s)) {
+      const [out] = waterDrawnOf([s], s.pose.p, waterFacts);
+      if (!out.by) return out.why;
+      return flatOf(s, roundSides, false) ? null : 'invalid outdoor water face or pose';
+    }
+    if (!flatOf(s, roundSides)) return 'invalid water face or pose';
+    const [row] = waterDrawnOf([s], s.pose.p, waterFacts, at?.outside ? [] : roomPartsAlone(s));
+    if (at?.outside || row.by !== null) return row.by === null ? row.why : null;
+    if (!other.holds(s, at)) return row.why;
+    return other.supported ? null : 'secondary water shader stages unavailable';
+  };
+
   return {
+    get waterSample() { return { ...record, rows: record.rows.map(row => ({ ...row })) }; },
     views: [LIGHT_VIEW, TEXELS_VIEW],
     get grade(): GradeNumbers | undefined {
       return area?.outside ? { ...outside.grade, exposure } : undefined;
@@ -396,15 +488,30 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
       builtSheets = picture.things.filter((thing): thing is BuiltWater => thing.is === 'water');
-      // For an eye in a room the record takes the parts of that room's water, as the room's own drawing takes them.
-      builtDrawn = builtSheets.length > 0 ? waterDrawnOf(builtSheets, picture.eyes.p, waterFacts, area && !area.outside ? roomPartsOf(picture, roundSides, area, look.water.mirrorKeepUnderM) : []) : [];
+      structural.clear();
+      missed.clear();
+      record = { diagnostic: null, phase: 'picture set', rows: [] };
+      for (const s of builtSheets) {
+        const why = issue(s) ?? (duplicate(picture, s) ? 'ambiguous sheet key' : null);
+        if (why) structural.set(s, why);
+      }
       if (!area?.outside) return;
-      // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
-      // A built sheet of water is laid as a stand-in sheet is, so the key holds it too.
-      const key = JSON.stringify(picture.things.filter((thing) => thing.is === 'standin' || thing.is === 'water'));
+      // Feed exactly the admitted sheets to OutsideLook, its cache and the
+      // guest mask. Non-water entries and their stable order are unchanged.
+      const daylight = new Set<BuiltWater>();
+      builtDrawn = [];
+      for (const sheet of builtSheets) {
+        if (structural.has(sheet)) continue;
+        const [row] = waterDrawnOf([sheet], picture.eyes.p, waterFacts);
+        if (!row?.by) continue;
+        daylight.add(sheet);
+        builtDrawn.push(row);
+      }
+      const shown = { ...picture, things: picture.things.filter(t => t.is !== 'water' || daylight.has(t)) };
+      const key = JSON.stringify(shown.things.filter(t => t.is === 'standin' || t.is === 'water'));
       if (key === thingsKey) return;
+      outside.setPicture(shown);
       thingsKey = key;
-      outside.setPicture(picture);
     },
     beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void {
       // The one thing the tier's name changes in the look, inside as outside: how many steps the air's march takes.
@@ -417,90 +524,137 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     },
     drawSample(ctx: SampleContext, scene: LookSceneIn): void {
       const r = ctx.frame.renderer;
+      if (ctx.diagnostic === null) missed.clear();
+      record = { diagnostic: ctx.diagnostic, phase: 'setup', rows: builtSheets.map(s => ({
+        part: s.part, piece: s.piece ?? null, by: 'unresolved', why: 'not submitted', triangles: 0, submitted: false, matteSubmitted: false,
+      })) };
       if (!area?.outside) {
-        // The inside: the drawer's own plain pass, as it draws it itself, but for the light. The drawer's own lights
-        // (the sun and the sky of the outside) are hidden for the sample and the inside's own stand in the group.
-        const dark: THREE.Object3D[] = [];
-        scene.group.traverse((o) => {
-          // The carried light stays: it is the walker's own, inside as outside, and the drawer has it from `lights`.
-          if ((o as THREE.Light).isLight === true && o.visible && (o as THREE.PointLight).isPointLight !== true) {
-            o.visible = false;
-            dark.push(o);
-          }
-        });
-        inside.showAlone(ctx.diagnostic === LIGHT_VIEW ? ((ctx as { lightGroup?: string | null }).lightGroup ?? null) : null);
-        // The flame's shine on a wake in a room's water belongs to the carried light's group: in the view of the light it shows with that group alone, or with all.
-        roomWater.showLantern(ctx.diagnostic !== LIGHT_VIEW || ((ctx as { lightGroup?: string | null }).lightGroup ?? lantern) === lantern);
-        // The stand-ins take the inside's light on the look file's one plain grey, as they do outside: the drawer's
-        // own fixed pale greys stood unlit in the dark of a room.
-        const asTheyWere = inside.lightStandIns(scene.group, ctx.diagnostic === LIGHT_VIEW);
-        // The air belongs to the clean picture of a room: the dust drifts in the scene, the mist is the sample's last pass.
-        // The view of the texture detail (./texels.ts) shows the room as the clean picture holds it, without its air.
         const coded = ctx.diagnostic === TEXELS_VIEW;
-        const room = area !== null && (ctx.diagnostic === null || coded) ? area : null;
-        const specks = room && !coded ? air.dustOf(room.id, room.bounds, ctx) : null;
-        // The sky over a room that stands open to it belongs to the clean picture, as the air does.
-        const sky = room ? openSkies.get(room.id) ?? null : null;
-        scene.group.add(inside.rig);
-        if (specks) scene.group.add(specks);
-        if (sky) scene.group.add(sky);
-        // The water of a room belongs to the clean picture, for an eye over it: the room's mirror is drawn first,
-        // with the room's light and sky in it, and the look's own sheets lie where the drawer's sheet lay. A room
-        // without water and the view of the light are drawn as before.
-        // The room's water is the picture's own: the sheet that lies in the room at this tick, at its own height (the
-        // flooded room's at the layout's line; water that rises in a room where it stands now).
-        const pool = room && scene.picture ? wetRoomOf(scene.picture, roundSides, room, look.water.mirrorKeepUnderM) : null;
-        const stands = pool && scene.picture && roomWater.set(scene.picture, pool) ? pool : null;
-        // Water that has risen in the room (the flood of the escape) wears the look file's own block for it, with
-        // foam round where water that flies comes down on it; every other room's water wears what it wore (./pool.ts, wear).
-        const risen = stands !== null && room !== null && scene.picture !== null && risenOf(scene.picture, roundSides, stands, room, areas, look.water.mirrorKeepUnderM);
-        roomWater.wear(risen, stands, stands && scene.picture ? feetOf(scene.picture, stands, look.water.mirrorKeepUnderM) : []);
-        const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
-        // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
-        const sunk = stands && !pooled ? stands : null;
-        // A sheet of water that no room's water holds here wears a plain tone of water in the clean picture (first pass).
-        const asSheetsWere = room && scene.picture ? roomWater.wearPlain(scene.group, scene.picture, stands !== null) : (): void => undefined;
-        // What flies in the room is drawn by the look's own line, in the room's light (./flying.ts).
-        const asSourcesWere = scene.picture ? flying.wear(scene.group, scene.picture.things, ctx.diagnostic === LIGHT_VIEW) : (): void => undefined;
-        // The light the lit pools of the room's water throw up on the roof and walls over it: none where no water stands.
-        setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS, look.water.roomThrowTint) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time, look.water.roomThrowWall01);
-        // The glow of the room's shafts in its mist, as a wet surface mirrors it: none in the view of the light, where no mist is laid.
-        const glow = room ? air.glowOf(room.id, room.bounds, GLOW_BEAMS) : null;
-        setGlow(outside.glow, glow ? glow.beams : [], glow ? glow.mist : [0, 0, 1, 0], look.inside.wetGlow01);
-        let dry = (): void => undefined;
+        const room = area && (ctx.diagnostic === null || coded) ? area : null;
+        const { group, picture } = scene;
+        const light = (ctx as { lightGroup?: string | null }).lightGroup;
+        const sample = record;
+        const priorTarget = r.getRenderTarget?.();
+        let stage = 'room setup';
+        let under: number | null = null;
         try {
-          // The mirror of risen water takes the room's mist before the sheets read it: the picture's own mist is the
-          // sample's last pass, and a mirror without it is black where the picture shows a place by its mist alone.
-          // Every other room's water is drawn by the lines it was drawn by.
-          if (pooled) dry = roomWater.begin(ctx, scene.group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned, risen && room ? (mirror, into, turned) => air.onMirror(room.id, room.bounds, ctx, mirror, into, turned, pooled.waterY) : null);
-          else if (sunk) dry = roomWater.beginUnder(ctx, scene.group, inside, roomMurkOf(look, openings));
-          if (coded) {
-            roomWater.markTexels();
-            for (const dome of openSkies.values()) (dome.material as THREE.Material).userData[TEXELS_KEY] = TEXELS_SKY;
-            texels.draw(ctx, scene.group, heldAtOf((ctx as { lightGroup?: string | null }).lightGroup));
-          } else {
-            r.setRenderTarget(ctx.sceneTarget);
-            r.setClearColor(0x000000, 1);
-            r.clear();
-            r.render(scene.group, ctx.camera);
+          during(defer => {
+            protect(group, defer);
+            // Reserve cleanup before setup, including errors before a helper hands back its undo.
+            const found = room && picture ? other.assemble(picture, group, ctx.camera, room, ctx.time, owner, issue) : null;
+            if (found) {
+              sample.rows = found.rows;
+              if (!coded) for (const [i, row] of found.rows.entries()) {
+                if (row.by === 'fallback' && builtSheets[i] && !owner(builtSheets[i])?.outside)
+                  missed.set(builtSheets[i], row.why);
+              }
+            } else {
+              for (const row of sample.rows) {
+                row.by = ctx.diagnostic === null ? 'fallback' : 'diagnostic';
+                row.why = ctx.diagnostic === null ? 'no room holds the eye' : 'drawer light view';
+              }
+            }
+            group.traverse(o => {
+              // Hide the drawer's sun and sky, never the walker's own point light.
+              if ((o as THREE.Light).isLight === true && o.visible && (o as THREE.PointLight).isPointLight !== true) {
+                o.visible = false;
+              }
+            });
+            defer(() => inside.showAlone(null));
+            defer(() => roomWater.showLantern(true));
+            inside.showAlone(ctx.diagnostic === LIGHT_VIEW ? light ?? null : null);
+            roomWater.showLantern(ctx.diagnostic !== LIGHT_VIEW || (light ?? lantern) === lantern);
+            defer(inside.lightStandIns(group, ctx.diagnostic === LIGHT_VIEW));
+            const specks = room && !coded ? air.dustOf(room.id, room.bounds, ctx) : null;
+            const sky = room ? openSkies.get(room.id) ?? null : null;
+            attach(group, inside.rig, defer);
+            if (specks) attach(group, specks, defer);
+            if (sky) attach(group, sky, defer);
+            const pool = found?.pool ?? null;
+            defer(() => roomWater.releaseSelection());
+            const stands = pool && found && roomWater.set(found.admitted, pool, found.primary) ? pool : null;
+            if (pool && !stands) throw new Error('Room water admission and geometry disagree');
+            const risen = !!stands && !!room && !!found && risenOf(found.admitted, roundSides, stands, room, areas, look.water.mirrorKeepUnderM);
+            roomWater.wear(risen, stands, stands && picture ? feetOf(picture, stands, look.water.mirrorKeepUnderM) : []);
+            const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
+            const sunk = stands && !pooled ? stands : null;
+            under = sunk?.waterY ?? null;
+            if (found) defer(roomWater.wearPlain(group, picture, !!stands, found.matte));
+            if (picture) defer(flying.wear(group, picture.things, ctx.diagnostic === LIGHT_VIEW));
+            setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS, look.water.roomThrowTint) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time, look.water.roomThrowWall01);
+            const glow = room ? air.glowOf(room.id, room.bounds, GLOW_BEAMS) : null;
+            setGlow(outside.glow, glow ? glow.beams : [], glow ? glow.mist : [0, 0, 1, 0], look.inside.wetGlow01);
+            if (found) {
+              if (found.spare) attach(group, found.spare, defer);
+              for (const mesh of found.replace) mesh.visible = false;
+            }
+            // These belong to RoomWater. If begin throws after add but before returning
+            // dry, the two attachments and the under-pass uniform still unwind.
+            for (const node of [roomWater.sheets, roomWater.lid])
+              defer(() => { if (node.parent === group) group.remove(node); });
+            const see = outside.under.uLookSee.value;
+            defer(() => { outside.under.uLookSee.value = see; });
+            stage = pooled ? 'mirror' : 'room surface';
+            if (pooled) defer(roomWater.begin(ctx, group, pooled, inside, outside.under, outside.thrown.uSfThrowTurned,
+              risen && room ? (mirror, into, turned) => air.onMirror(room.id, room.bounds, ctx, mirror, into, turned, pooled.waterY) : null));
+            else if (sunk) defer(roomWater.beginUnder(ctx, group, inside, roomMurkOf(look, openings)));
+            stage = 'main setup';
+            const submit = () => {
+              stage = 'main draw';
+              for (const row of sample.rows) {
+                row.submitted = row.by === 'primary' || row.by === 'secondary';
+                row.matteSubmitted = found?.plain.has(row) === true;
+              }
+            };
+            if (coded) {
+              roomWater.markTexels(defer);
+              if (sky) {
+                const data = (sky.material as THREE.Material).userData;
+                const prior = data[TEXELS_KEY];
+                defer(() => { if (prior === undefined) delete data[TEXELS_KEY]; else data[TEXELS_KEY] = prior; });
+                data[TEXELS_KEY] = TEXELS_SKY;
+              }
+              texels.draw(ctx, group, heldAtOf(light), submit);
+            } else {
+              r.setRenderTarget(ctx.sceneTarget);
+              r.setClearColor(0x000000, 1);
+              r.clear();
+              submit();
+              r.render(group, ctx.camera);
+            }
+            sample.phase = 'returned';
+            stage = 'cleanup';
+          });
+          stage = 'accumulation';
+          if (coded || !room) ctx.accumulate();
+          else ctx.accumulate(air.passOf(room.id, room.bounds, ctx, under));
+        } catch (error) {
+          // This exit also covers a throwing undo or accumulation after main returned.
+          if (priorTarget !== undefined) {
+            try { r.setRenderTarget(priorTarget); } catch { /* retain the first error */ }
           }
-        } finally {
-          dry();
-          if (sky) scene.group.remove(sky);
-          if (specks) scene.group.remove(specks);
-          scene.group.remove(inside.rig);
-          asSourcesWere();
-          asSheetsWere();
-          asTheyWere();
-          for (const o of dark) o.visible = true;
+          sample.phase = stage + ' failed';
+          for (const row of sample.rows) if (row.by === 'covered') row.why = 'coverage unconfirmed: ' + sample.phase;
+          if (error instanceof SecondaryFault && !coded) {
+            sample.rows.forEach((row, i) => {
+              if (row.by === 'secondary') {
+                row.why = error.message;
+                if (builtSheets[i]) missed.set(builtSheets[i], error.message);
+              }
+            });
+          }
+          throw error;
         }
-        if (coded) ctx.accumulate();
-        else if (room) ctx.accumulate(air.passOf(room.id, room.bounds, ctx, sunk ? sunk.waterY : null));
-        else ctx.accumulate();
         return;
       }
       // The drawer's things stand in the look's world for this sample: its stand-ins and its own lights are hidden
       // (the look draws the stand-ins from the picture and lights everything itself), its built models are drawn.
+      // The existing outdoor renderer owns the pass; no per-piece GPU result is inferred.
+      for (const row of record.rows) {
+        const by = builtDrawn.find(x => x.part === row.part && x.piece === row.piece);
+        row.by = by?.by ? 'outside' : 'fallback';
+        row.why = by?.why ?? 'not an outdoor sheet';
+      }
       const hidden: THREE.Object3D[] = [];
       scene.group.traverse((o) => {
         // The flat shape of a built sheet of water is hidden too, where the look draws a surface for that sheet.
@@ -526,6 +680,10 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           texels.draw(ctx, outside.texelsScene(), heldAtOf((ctx as { lightGroup?: string | null }).lightGroup));
           ctx.accumulate();
         } else outside.drawSample(ctx);
+        record.phase = 'outside returned';
+      } catch (error) {
+        record.phase = 'outside failed';
+        throw error;
       } finally {
         asSourcesWere();
         outside.setGuest(null);
@@ -546,15 +704,15 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       return lookDrawsSource(source, look);
     },
     surfaceOf(sheet: BuiltWater): boolean {
-      return sheetHasSurface(sheet, waterFacts, roomPartsAlone(sheet));
+      return issue(sheet) === null;
     },
     get without(): readonly LookWithout[] {
       // The files the look could not load, and the built sheets of the picture set last that it draws no surface
       // for: each asked as `surfaceOf` asks it, with the function's own reason.
       const dry: LookWithout[] = [];
       for (const sheet of builtSheets) {
-        const [row] = waterDrawnOf([sheet], sheet.pose.p, waterFacts, roomPartsAlone(sheet));
-        if (row.by === null) dry.push({ part: sheet.part, ...(sheet.piece === undefined ? {} : { piece: sheet.piece }), why: row.why });
+        const why = structural.get(sheet) ?? missed.get(sheet);
+        if (why) dry.push({ part: sheet.part, ...(sheet.piece === undefined ? {} : { piece: sheet.piece }), why });
       }
       return [...(sheets ? sheets.without : []), ...dry];
     },

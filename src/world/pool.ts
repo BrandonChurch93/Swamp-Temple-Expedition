@@ -13,6 +13,7 @@
 // this water leaves no ring on it; a crest has no glint (no bright bank stands low under a roof); the net of
 // light on the roof.
 import * as THREE from 'three';
+import { during, type Defer } from './restore.ts';
 import type { SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { BEAM_SHARE, beamOf, gapOf, secondOf, splitOf, type Beam } from './air.ts';
@@ -117,17 +118,26 @@ export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: We
  * is the room's, and where the water has not come over the room's floor: a dry room has no water to draw. A built
  * sheet of water makes a room wet as a stand-in sheet does.
  */
-export function wetRoomOf(picture: WorldPicture, roundSides: number, area: { bounds: Box; waterY: number | null; bedY?: number | null; floorY?: number | null }, nearM: number): WetRoom | null {
+export function wetRoomOf(picture: WorldPicture, roundSides: number, area: { bounds: Box; waterY: number | null; bedY?: number | null; floorY?: number | null }, nearM: number,
+  admitted?: ReadonlySet<WorldPicture['things'][number]>): WetRoom | null {
   const { min, max } = area.bounds;
+  // Fix the level from the original geometry first. Reach-only neighbours may
+  // extend it, never seed it. An absent high drawer cannot promote a lower pool.
+  let live = false;
   let top: { y: number; depthM: number | null } | null = null;
   for (const thing of picture.things) {
     if ((thing.is !== 'standin' && thing.is !== 'water') || thing.shape.kind !== 'water') continue;
     const sheet = standInTriangles({ ...picture, things: [thing] }, roundSides).water;
     let inRoom = sheetInPlan(sheet, area.bounds, nearM);
     for (let i = 0; inRoom && i < sheet.length; i += 3) inRoom = sheet[i + 1] >= min[1] - nearM && sheet[i + 1] <= max[1] + nearM && Math.abs(sheet[i + 1] - sheet[1]) < nearM;
-    if (inRoom && (top === null || sheet[1] > top.y)) top = { y: sheet[1], depthM: thing.shape.depthM };
+    if (!inRoom) continue;
+    const usable = !admitted || admitted.has(thing);
+    if (top === null || sheet[1] > top.y || (sheet[1] === top.y && !live && usable)) {
+      top = { y: sheet[1], depthM: thing.shape.depthM };
+      live = usable;
+    }
   }
-  if (top === null) return null;
+  if (top === null || !live) return null;
   const bed = area.bedY ?? null;
   if (area.waterY !== null && Math.abs(top.y - area.waterY) < nearM) return { bounds: area.bounds, waterY: area.waterY, bedY: bed };
   const floor = area.floorY ?? null;
@@ -213,7 +223,8 @@ export function roomPartsOf(picture: WorldPicture, roundSides: number, area: Par
  */
 export function hidesRoomSheet(userData: unknown, parts: ReadonlySet<string>): boolean {
   if (typeof userData !== 'object' || userData === null) return false;
-  const data = userData as { standIn?: unknown; water?: unknown; part?: unknown };
+  const data = userData as { standIn?: unknown; water?: unknown; part?: unknown; particles?: unknown };
+  if (data.particles === true) return false;
   return (data.standIn === true || data.water === true) && typeof data.part === 'string' && parts.has(data.part);
 }
 
@@ -551,6 +562,7 @@ export class RoomWater {
   private key = '';
   private parts: ReadonlySet<string> = new Set();
   private count = 0;
+  private selected: ReadonlySet<THREE.Object3D> | null = null;
   /** The carried light's own light at this tick (red, green, blue, with its strength), and whether its shine on a wake is shown. */
   private lampLight: [number, number, number] = [0, 0, 0];
   private lampShown = true;
@@ -658,7 +670,13 @@ export class RoomWater {
    * from over the water, one for the top seen from under it. The plain tone a sheet wears that no room's water
    * holds (wearPlain) has no pattern: it stays on the list by name (TX-2, point 5).
    */
-  markTexels(): void {
+  markTexels(defer?: Defer): void {
+    if (defer) for (const material of [this.under, this.over, this.below, this.plain]) {
+      if (!material) continue;
+      const data = material.userData;
+      const prior = data[TEXELS_KEY];
+      defer(() => { if (prior === undefined) delete data[TEXELS_KEY]; else data[TEXELS_KEY] = prior; });
+    }
     const { over, under } = roomWaterMarks(this.look.water);
     this.under.userData[TEXELS_KEY] = over;
     this.over.userData[TEXELS_KEY] = over;
@@ -744,11 +762,14 @@ export class RoomWater {
   }
 
   /** Takes the room's sheets from a tick's picture. True where the room has water to draw. */
-  set(picture: WorldPicture, room: WetRoom): boolean {
-    const key = JSON.stringify([room, picture.things.filter((thing) => (thing.is === 'standin' || thing.is === 'water') && thing.shape.kind === 'water')]);
+  set(picture: WorldPicture, room: WetRoom, selection?: {
+    triangles: Float32Array; parts: string[]; hide: ReadonlySet<THREE.Object3D>;
+  }): boolean {
+    this.selected = selection?.hide ?? null;
+    const key = JSON.stringify(selection ? [room, selection.parts, selection.triangles] :
+      [room, picture.things.filter(thing => thing.is === 'standin' || thing.is === 'water')]);
     if (key !== this.key) {
-      this.key = key;
-      const { triangles, parts } = roomSheetsOf(picture, this.roundSides, room, this.look.water.mirrorKeepUnderM);
+      const { triangles, parts } = selection ?? roomSheetsOf(picture, this.roundSides, room, this.look.water.mirrorKeepUnderM);
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.BufferAttribute(triangles, 3));
       for (const child of [...this.sheets.children, this.lid]) {
@@ -758,6 +779,7 @@ export class RoomWater {
       }
       this.parts = new Set(parts);
       this.count = triangles.length / 9;
+      this.key = key;
     }
     return this.count > 0 && this.parts.size > 0;
   }
@@ -806,27 +828,30 @@ export class RoomWater {
     const was = group.matrix.clone();
     const auto = group.matrixAutoUpdate;
     const planes = r.clippingPlanes;
-    group.matrixAutoUpdate = false;
-    group.matrix.premultiply(this.turned);
-    group.updateMatrixWorld(true);
+    const priorTurn = turned.value;
     try {
-      // The surfaces are told that the world is drawn turned over at the water (the light the water throws up goes by the point's own place).
-      turned.value = 1;
-      r.clippingPlanes = [this.clip];
-      r.setRenderTarget(mirror);
-      r.setClearColor(0x000000, 1);
-      r.clear();
-      r.render(group, ctx.camera);
-    } catch (e) {
-      // A draw that breaks leaves the drawer's sheets shown, as they were.
-      for (const o of hidden) o.visible = true;
-      throw e;
-    } finally {
-      turned.value = 0;
-      r.clippingPlanes = planes;
-      group.matrix.copy(was);
-      group.matrixAutoUpdate = auto;
-      group.updateMatrixWorld(true);
+      during(defer => {
+        defer(() => group.updateMatrixWorld(true));
+        defer(() => { group.matrixAutoUpdate = auto; });
+        defer(() => { group.matrix.copy(was); });
+        defer(() => { r.clippingPlanes = planes; });
+        defer(() => { turned.value = priorTurn; });
+        group.matrixAutoUpdate = false;
+        group.matrix.premultiply(this.turned);
+        group.updateMatrixWorld(true);
+        turned.value = 1;
+        r.clippingPlanes = [this.clip];
+        r.setRenderTarget(mirror);
+        r.setClearColor(0x000000, 1);
+        r.clear();
+        r.render(group, ctx.camera);
+      });
+    } catch (error) {
+      during(defer => {
+        for (const o of hidden) defer(() => { o.visible = true; });
+        throw error;
+      });
+      throw error;
     }
     const u = this.over.uniforms;
     if (mist && this.misted) {
@@ -834,7 +859,10 @@ export class RoomWater {
       try {
         mist(mirror, this.misted, this.turned);
       } catch (e) {
-        for (const o of hidden) o.visible = true;
+        during(defer => {
+          for (const o of hidden) defer(() => { o.visible = true; });
+          throw e;
+        });
         throw e;
       }
       u.tMirror.value = this.misted.texture;
@@ -874,10 +902,14 @@ export class RoomWater {
   }
 
   /** Hides the drawer's own sheets of the room's water, stand-in and built (hidesRoomSheet); hands back what it hid. */
+  releaseSelection(): void { this.selected = null; }
+
   private hide(group: THREE.Object3D): THREE.Object3D[] {
     const hidden: THREE.Object3D[] = [];
     group.traverse((o) => {
-      if (hidesRoomSheet(o.userData, this.parts) && o.visible) {
+      if (o.parent === group && !o.children.length && (o as THREE.Mesh).isMesh &&
+          (this.selected ? this.selected.has(o) : hidesRoomSheet(o.userData, this.parts)) &&
+          o.userData.particles !== true && o.visible) {
         o.visible = false;
         hidden.push(o);
       }
@@ -921,17 +953,17 @@ export class RoomWater {
    * parts are left alone (they are hidden, and the room's own sheets lie in their place). A first pass, to be seen
    * as water and no more.
    */
-  wearPlain(group: THREE.Object3D, picture: WorldPicture, holds: boolean): () => void {
+  wearPlain(group: THREE.Object3D, picture: WorldPicture, holds: boolean, matte?: ReadonlySet<THREE.Mesh>): () => void {
     const sheets = new Set<string>();
     for (const thing of picture.things) {
-      if ((thing.is === 'standin' || thing.is === 'water') && thing.shape.kind === 'water') sheets.add(`${thing.part}\u0000${thing.piece ?? ''}`);
+      if ((thing.is === 'standin' || thing.is === 'water') && thing.shape?.kind === 'water') sheets.add(`${thing.part}\u0000${thing.piece ?? ''}`);
     }
     const were: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
     group.traverse((o) => {
       const mesh = o as THREE.Mesh;
       const data = o.userData as { part?: unknown; piece?: unknown };
       if (mesh.isMesh !== true || typeof data.part !== 'string') return;
-      if (!sheets.has(`${data.part}\u0000${typeof data.piece === 'string' ? data.piece : ''}`) || (holds && this.parts.has(data.part))) return;
+      if (matte ? !matte.has(mesh) : !sheets.has(`${data.part}\u0000${typeof data.piece === 'string' ? data.piece : ''}`) || (holds && this.parts.has(data.part))) return;
       if (this.plain === null) {
         const [r, g, b] = this.look.water.roomSiltColour;
         this.plain = new THREE.MeshStandardMaterial({ roughness: this.look.standIn.roughness01, metalness: 0, side: THREE.DoubleSide });

@@ -810,3 +810,748 @@ describe('a sample of a room that holds water', () => {
     expect(group.children).not.toContain(water.sheets);
   });
 });
+
+// The secondary path: synthetic sheets, arithmetic and a renderer spy only.
+import { vi } from 'vitest';
+import { SecondarySheets } from '../../src/world/secondary.ts';
+import { risenOf } from '../../src/world/pool.ts';
+import { OutsideLook } from '../../src/world/outside.ts';
+import { builtWaterOf, type BuiltWater } from '../../src/core/draw.ts';
+import { trianglesOf } from '../../src/core/standins.ts';
+import { boundedSheet } from '../../src/world/secondary.ts';
+import { during } from '../../src/world/restore.ts';
+import { TEXELS_KEY, TEXELS_VIEW, roomWaterMarks } from '../../src/world/texels.ts';
+
+describe('built room water beyond the highest pool', () => {
+  const top = (name: string, direction: number): BuiltWater => {
+    const s = builtWaterOf(sheetAt(name, mid[0] + direction * half / 2, room.waterY, mid[2]));
+    return { ...s, shape: { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } };
+  };
+  const high = { ...top('two levels', -1), piece: 'upper' };
+  const low = { ...builtWaterOf(sheetAt('two levels', mid[0], underWater[1], mid[2])), piece: 'lower' };
+  const anchor = top('one level', 1);
+  const beside = middle(dryRoom);
+  const hookOf = () => makeLook({ config, layout, inventory: null, lookFile }, null);
+  const flat = (s: BuiltWater) => {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(trianglesOf(s.shape, sides), 3));
+    geometry.computeVertexNormals();
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial());
+    mesh.userData = { standIn: false, water: true, unit: s.unit, part: s.part, piece: s.piece ?? null };
+    mesh.position.set(...s.pose.p);
+    mesh.quaternion.set(...s.pose.q);
+    return mesh;
+  };
+
+  it('supports an enclosed horizontal sheet without making its room wet; rejects malformed, uncovered and sunken copies', () => {
+    const [x, y, z] = beside;
+    const r = Math.min(dryRoom.bounds.max[0] - x, dryRoom.bounds.max[2] - z) / 2;
+    const s: BuiltWater = { ...low, pose: { p: [x, y, z], q: NO_TURN },
+      shape: { ...low.shape, outline: [[-r, -r], [r, -r], [r, r], [-r, r]] } };
+    const floorY = dryRoom.bounds.max[1];
+    const fixture = { ...layout, areas: layout.areas.map(a => String(a.id) === dryRoom.id ? { ...a, floor_y: floorY } : a) };
+    const hook = makeLook({ config, layout: fixture, inventory: null, lookFile }, null);
+    const seen = pictureOf([s], beside);
+    expect(wetRoomOf(seen, sides, { ...dryRoom, floorY }, w.mirrorKeepUnderM)).toBeNull();
+    expect(hook.surfaceOf(s)).toBe(true);
+    hook.setPicture(pictureOf([high], overWater));
+    expect(hook.surfaceOf(s)).toBe(true);
+    const beyond = Math.max(...areas.map(a => a.bounds.max[2])) - z + 1;
+    const bad: BuiltWater[] = [
+      { ...s, shape: { ...s.shape, outline: [[0, 0], [r, 0], [0, beyond]] } },
+      { ...s, pose: { ...s.pose, p: [x, Math.min(...areas.map(a => a.bounds.min[1])) - 1, z] } },
+      { ...s, pose: { ...s.pose, q: [0.6, 0, 0, 0.8] } },
+      { ...s, pose: { ...s.pose, q: [0, 0, 0, 0] } },
+      { ...s, shape: { ...s.shape, depthM: -1 } },
+      { ...s, shape: { ...s.shape, outline: [[0, 0], [0, 1], [0, 2]] } },
+      { ...s, shape: { ...s.shape, outline: [[0, 0], [1, 1], [1, 0], [0, 1]] } },
+      { ...s, shape: { ...s.shape, outline: [[0, 0], [r, 0], [0, Number.NaN]] } },
+      { ...s, shape: { ...s.shape, outline: [[0, 0], [r, 0], [0, Number.MAX_VALUE]] } },
+    ];
+    for (const t of bad) {
+      expect(hook.surfaceOf(t)).toBe(false);
+      hook.setPicture(pictureOf([t], beside));
+      expect(hook.without).toEqual([{ part: t.part, piece: t.piece, why: expect.any(String) }]);
+    }
+    hook.setPicture(pictureOf([s, s], beside));
+    expect(hook.without).toHaveLength(2);
+    expect(hook.surfaceOf(s)).toBe(true);
+    hook.setPicture(seen);
+    expect(hook.without).toEqual([]);
+  });
+
+  const sideWater: BuiltWater = {
+    ...low, part: 'boundary', pose: { p: [-3.075, -1.2, -36.7], q: NO_TURN },
+    shape: { kind: 'water', depthM: 0.02, outline: [[-1.025, -0.5], [1.025, -0.5], [1.025, 0.5], [-1.025, 0.5]] },
+  };
+
+  it('requires complete connected indoor coverage at the sheet height, not corners or a catchall', () => {
+    const owner = areaAt(areas, sideWater.pose.p)!;
+    const outside = areas.find(a => a.outside && areaAt(areas, middle(a)) === a)!;
+    const [x, y, z] = middle(outside);
+    const tilted: BuiltWater = { ...sideWater, pose: { p: [x, y, z], q: [Math.sin(0.2), 0, 0, Math.cos(0.2)] } };
+    const height = areas.find(a => a.outside && a.waterY !== null)!.waterY!;
+    const offset = Math.abs(y - height) + w.mirrorKeepUnderM + 1;
+    const wide = offset / Math.sin(0.4);
+    const airborne: BuiltWater = { ...tilted, shape: { ...tilted.shape, outline: [[-1, -wide], [1, -wide], [1, wide], [-1, wide]] } };
+    expect(hookOf().surfaceOf(airborne)).toBe(true);
+    expect(owner.bounds.max[0]).toBeCloseTo(-2.65, 7);
+    expect(boundedSheet(sideWater, owner, [owner])).toBe(false);
+    expect(boundedSheet(sideWater, owner, areas)).toBe(true);
+    expect(hookOf().surfaceOf(sideWater)).toBe(true);
+    const box = (x0: number, x1: number, y0 = -2, y1 = 1, z0 = -38, z1 = -36) =>
+      ({ ...owner, bounds: { min: [x0, y0, z0], max: [x1, y1, z1] } });
+    const left = box(-5, -2.65), right = box(-2.65, -1), cover = box(-6, 0, -3, 2, -39, -35);
+    expect(boundedSheet(sideWater, left, [left, right, cover])).toBe(true);
+    for (const bad of [box(-2.649, -1), box(-2.65, -1, -1), { ...right, outside: true }])
+      expect(boundedSheet(sideWater, left, [left, bad, cover])).toBe(false);
+    expect(boundedSheet(sideWater, cover, [left, right, cover])).toBe(false);
+    expect(boundedSheet(sideWater, null, [left, right])).toBe(false);
+  });
+
+  function fixture(eyes: number[], sheets: BuiltWater[]) {
+    const hook = hookOf();
+    const picture = pictureOf(sheets, eyes);
+    hook.setPicture(picture);
+    const group = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+    camera.position.set(eyes[0], eyes[1], eyes[2]);
+    const originals = sheets.map(flat);
+    group.add(...originals);
+    const flying = new THREE.Mesh();
+    flying.userData = { unit, part: anchor.part, piece: null, particles: true, standIn: true };
+    group.add(flying);
+    const sun = new THREE.DirectionalLight();
+    group.add(sun);
+    const planes: THREE.Plane[] = [];
+    const seen: { mirror: boolean; hidden: boolean[]; secondary: number; primary: number; lid: boolean }[] = [];
+    const controls = { fail: '', inspect: (_mesh: THREE.Mesh | undefined, _mirror: boolean) => {} };
+    const areaOf = (mesh?: THREE.Mesh) => {
+      if (!mesh) return 0;
+      const p = mesh.geometry.getAttribute('position');
+      let sum = 0;
+      for (let i = 0; i < p.count; i += 3) {
+        sum += Math.abs((p.getX(i + 1) - p.getX(i)) * (p.getZ(i + 2) - p.getZ(i)) -
+          (p.getZ(i + 1) - p.getZ(i)) * (p.getX(i + 2) - p.getX(i))) / 2;
+      }
+      return sum;
+    };
+    const initialTarget = {};
+    let currentTarget: unknown = initialTarget;
+    const renderer = {
+      clippingPlanes: planes, getRenderTarget: () => currentTarget,
+      setRenderTarget: (next: unknown) => { currentTarget = next; }, setClearColor: () => {}, clear: () => {},
+      render: () => {
+        const mirror = renderer.clippingPlanes.length > 0;
+        const secondary = group.children.filter(o => o.name === 'secondary room sheets') as THREE.Mesh[];
+        const primary = group.getObjectByName('the water of a room')?.children[0] as THREE.Mesh | undefined;
+        expect(secondary.length).toBeLessThanOrEqual(1);
+        expect(flying.visible).toBe(true);
+        seen.push({ mirror, hidden: originals.map(m => !m.visible), secondary: areaOf(secondary[0]),
+          primary: areaOf(primary), lid: !!group.getObjectByName("the top of a room's water, from under it") });
+        controls.inspect(secondary[0], mirror);
+        if (controls.fail === (mirror ? 'mirror' : 'main')) throw new Error(controls.fail);
+      },
+    };
+    const run = (time: number, diagnostic: string | null = null) => {
+      const before = [...group.children];
+      const materials = originals.map(m => m.material), visible = originals.map(m => m.visible);
+      const ctx = { frame: { renderer }, camera, sceneTarget: {}, sample: { dither: 0 }, time, width: 64, height: 36,
+        diagnostic, lightGroup: null, accumulate: () => {
+          if (controls.fail === 'accumulate') throw new Error('accumulate');
+        } } as unknown as SampleContext;
+      seen.length = 0;
+      try { hook.drawSample(ctx, { group, camera, picture }); }
+      finally {
+        expect(group.children.length).toBe(before.length);
+        expect(group.children.every((o, i) => o === before[i])).toBe(true);
+        expect(originals.every((o, i) => o.visible === visible[i] && o.material === materials[i])).toBe(true);
+        expect(renderer.clippingPlanes).toBe(planes);
+        expect(group.matrix.equals(new THREE.Matrix4())).toBe(true);
+        expect(group.matrixWorld.equals(new THREE.Matrix4())).toBe(true);
+        expect(group.matrixAutoUpdate && sun.visible && flying.visible).toBe(true);
+      }
+      return hook.waterSample;
+    };
+    return { hook, camera, group, controls, originals, run, renderer, seen, initialTarget };
+  }
+
+  it('admits the mixed upper triangles once with a pure anchor and creates no primary without it', () => {
+    const pieces = [high, low, anchor];
+    const above = fixture(overWater, pieces);
+    const record = above.run(0);
+    expect(record.rows.map(s => s.by)).toEqual(['primary', 'secondary', 'primary']);
+    expect(record.rows.every(s => s.submitted)).toBe(true);
+    expect(above.seen.map(s => s.mirror)).toEqual([true, false]);
+    expect(above.seen.every(s => s.hidden.every(Boolean))).toBe(true);
+    expect(above.seen[0].primary).toBe(0);
+    expect(above.seen[1].primary).toBeCloseTo(4 * half * half, 4);
+    expect(above.seen[1].secondary).toBeCloseTo(4 * half * half, 4);
+    const below = fixture(underWater, pieces);
+    expect(below.run(1).rows.map(s => s.by)).toEqual(['primary', 'secondary', 'primary']);
+    expect(below.seen.map(s => s.lid)).toEqual([true]);
+    const alone = fixture(overWater, [high, low]);
+    expect(alone.run(0).rows.map(s => s.by)).toEqual(['secondary', 'secondary']);
+    expect(alone.seen.map(s => s.mirror)).toEqual([false]);
+    const malformed = { ...low, shape: { ...low.shape, depthM: -1 } };
+    const broken = fixture(overWater, [high, malformed]);
+    expect(broken.run(0).rows.map(s => s.by)).toEqual(['secondary', 'fallback']);
+    expect(broken.seen[0].hidden).toEqual([true, false]);
+    expect(broken.hook.without).toHaveLength(1);
+  });
+
+  it('unions identical and partially overlapping faces, retaining the protruding strip, in either path', () => {
+    const shifted = { ...high, part: 'shifted', pose: { ...high.pose, p: [mid[0], room.waterY, mid[2]] as [number, number, number] } };
+    const twin = { ...high, part: 'twin' };
+    for (const eyes of [overWater, beside]) {
+      const f = fixture(eyes, [high, twin, shifted]);
+      const rows = f.run(1).rows;
+      expect(rows[1]).toMatchObject({ triangles: 0, submitted: false, by: 'covered' });
+      expect(rows[1].why).toContain('covered by earlier');
+      expect(rows[2].triangles).toBeGreaterThan(0);
+      const main = f.seen[f.seen.length - 1];
+      expect(main.hidden).toEqual([true, true, true]);
+      expect(main.primary + main.secondary).toBeCloseTo(3 * half * half, 4);
+      expect(f.seen.filter(s => s.mirror)).toHaveLength(eyes === overWater ? 1 : 0);
+    }
+  });
+
+  it('moves one reused program on both sides; texels traverses the actual recipe and light restores the flat', () => {
+    const f = fixture(beside, [sideWater]);
+    let shader: Parameters<THREE.Material['onBeforeCompile']>[0] | undefined;
+    let material: THREE.MeshStandardMaterial | undefined;
+    let point = 0;
+    const turns: number[] = [];
+    f.controls.inspect = mesh => {
+      const m = mesh!.material as THREE.MeshStandardMaterial;
+      expect(m.side).toBe(THREE.DoubleSide);
+      expect(m.color.toArray()).toEqual([...w.roomSiltColour]);
+      const mark = m.userData[TEXELS_KEY];
+      expect(mark.from).toContain('src/world/secondary.ts');
+      expect(mark.from).toContain('both faces');
+      expect(mark.from).not.toContain('poolFrag');
+      expect(mark.pointM).toBe((roomWaterMarks(w).over as { pointM: number }).pointM);
+      point = mark.pointM;
+      if (!shader) {
+        material = m;
+        shader = { ...THREE.ShaderLib.standard, uniforms: {} } as unknown as Parameters<typeof m.onBeforeCompile>[0];
+        m.onBeforeCompile(shader, f.renderer as unknown as THREE.WebGLRenderer);
+        expect(shader.fragmentShader).toContain('gl_FrontFacing');
+        expect(shader.fragmentShader).toContain('uSheetLong.w * uSheetLong.y * uSheetLong.z');
+        expect(shader.vertexShader).toContain('vSheetXZ = (modelMatrix');
+      }
+      expect(m).toBe(material);
+      turns.push((shader.uniforms.uSheetLong.value as THREE.Vector4).w);
+    };
+    f.camera.position.y = sideWater.pose.p[1] + 1;
+    expect(f.run(0).rows[0].by).toBe('secondary');
+    f.camera.position.y = sideWater.pose.p[1] - 1;
+    f.run(1);
+    f.run(0);
+    expect(turns).toEqual([0, 1, 0]);
+    f.controls.inspect = mesh => {
+      const m = mesh!.material as THREE.ShaderMaterial;
+      expect(m.isShaderMaterial).toBe(true);
+      expect(m.side).toBe(THREE.DoubleSide);
+      expect(m.uniforms.uTxPointM.value).toBe(point);
+    };
+    expect(f.run(1, TEXELS_VIEW).rows[0].submitted).toBe(true);
+    f.controls.inspect = mesh => expect(mesh).toBeUndefined();
+    expect(f.run(1, LIGHT_VIEW).rows[0].by).toBe('diagnostic');
+    expect(f.seen[0].hidden).toEqual([false]);
+    f.controls.inspect = mesh => expect(mesh!.material).toBe(material);
+    expect(f.run(2).phase).toBe('returned');
+    expect(f.hook.without).toEqual([]);
+  });
+
+  it('never hides an unverified drawer on the primary or secondary path; retries a corrected mesh', () => {
+    for (const eyes of [overWater, beside]) {
+      for (const fault of ['pose', 'user', 'part', 'duplicate', 'normal', 'child', 'range', 'hidden', 'missing', 'particles']) {
+        const f = fixture(eyes, [high]);
+        const mesh = f.originals[0];
+        if (fault === 'pose') mesh.position.x += 1;
+        if (fault === 'user') mesh.userData.unit = 'not this unit';
+        if (fault === 'part') mesh.userData.piece = 'not this piece';
+        if (fault === 'duplicate') f.group.add(flat(high));
+        if (fault === 'normal') mesh.geometry.deleteAttribute('normal');
+        if (fault === 'child') { const parent = new THREE.Group(); f.group.add(parent); parent.add(mesh); }
+        if (fault === 'range') mesh.geometry.setDrawRange(0, 0);
+        if (fault === 'hidden') mesh.visible = false;
+        if (fault === 'missing') f.group.remove(mesh);
+        if (fault === 'particles') mesh.userData.particles = true;
+        const row = f.run(1).rows[0];
+        expect(row.by).toBe('fallback');
+        expect(row.submitted).toBe(false);
+        expect(f.seen[0].hidden).toEqual([fault === 'hidden']);
+        expect(f.hook.without).toHaveLength(1);
+        expect(f.hook.surfaceOf(high)).toBe(true);
+        if (fault === 'normal' || fault === 'range') expect(row.matteSubmitted).toBe(false);
+        if (fault === 'range') {
+          const failure = f.hook.without;
+          for (const view of [LIGHT_VIEW, TEXELS_VIEW]) {
+            expect(f.run(1, view).rows[0].matteSubmitted).toBe(false);
+            expect(f.hook.without).toEqual(failure);
+          }
+          mesh.geometry.setDrawRange(0, Infinity);
+          expect(f.run(1).rows[0].submitted).toBe(true);
+          expect(f.hook.without).toEqual([]);
+        }
+      }
+    }
+  });
+
+  it('restores and retries the same hook after mirror, main, diagnostic or early setup exceptions', () => {
+    const f = fixture(overWater, [high, low, anchor]);
+    for (const fail of ['mirror', 'main']) {
+      for (const view of [null, TEXELS_VIEW]) {
+        f.controls.fail = fail;
+        expect(() => f.run(1, view)).toThrow(fail);
+        expect(f.hook.waterSample.phase).toContain('failed');
+        expect(f.hook.waterSample.rows.every(r => r.submitted === (fail === 'main'))).toBe(true);
+        expect(f.hook.without).toEqual([]);
+        f.controls.fail = '';
+        expect(f.run(2).phase).toBe('returned');
+      }
+    }
+    f.controls.inspect = mesh => {
+      const m = mesh!.material as THREE.MeshStandardMaterial;
+      m.onBeforeCompile({ vertexShader: '', fragmentShader: '' } as Parameters<typeof m.onBeforeCompile>[0],
+        f.renderer as unknown as THREE.WebGLRenderer);
+    };
+    expect(() => f.run(1)).toThrow('Missing secondary water shader stage');
+    expect(f.hook.without).toEqual([{ part: low.part, piece: low.piece, why: 'Missing secondary water shader stage' }]);
+    f.controls.inspect = () => {};
+    expect(f.run(1).phase).toBe('returned');
+    expect(f.hook.without).toEqual([]);
+    const stop = () => { throw new Error('attachment failure'); };
+    f.group.addEventListener('childadded', stop);
+    try { expect(() => f.run(2)).toThrow('attachment failure'); }
+    finally { f.group.removeEventListener('childadded', stop); }
+    expect(f.run(2).phase).toBe('returned');
+    const done: number[] = [];
+    expect(() => during(defer => {
+      defer(() => { done.push(1); });
+      defer(() => { throw new Error('later'); });
+      defer(() => { done.push(2); });
+      throw new Error('first');
+    })).toThrow('first');
+    expect(done).toEqual([2, 1]);
+  });
+
+  const seed: BuiltWater = {
+    ...sideWater, part: 'in-plan', pose: { p: [-5.5, -1.2, -36.7], q: NO_TURN },
+    shape: { kind: 'water', depthM: 0.02, outline: [[-0.25, -0.25], [0.25, -0.25], [0.25, 0.25], [-0.25, 0.25]] },
+  };
+
+  it('keeps the Side Room dry when both a local seed and the passage are below its floor', () => {
+    const eyes = [...seed.pose.p];
+    const owner = areaAt(areas, eyes)!;
+    expect(owner.id).toBe('7a');
+    expect(owner.floorY).toBe(-1);
+    expect(seed.pose.p[1]).toBeLessThan(owner.floorY!);
+    expect(sideWater.pose.p[1]).toBe(seed.pose.p[1]);
+    const pair = [seed, sideWater];
+    expect(wetRoomOf(pictureOf(pair, eyes), sides, owner, w.mirrorKeepUnderM)).toBeNull();
+    const f = fixture(eyes, pair);
+    f.camera.position.y = seed.pose.p[1] + 0.25;
+    expect(f.run(0).rows.map(r => r.by)).toEqual(['secondary', 'secondary']);
+    expect(f.seen.map(r => [r.mirror, r.lid])).toEqual([[false, false]]);
+    expect(f.seen[0].secondary).toBeCloseTo(0.25 + 1.45 + 0.60, 4);
+    f.camera.position.y = seed.pose.p[1] - 0.25;
+    expect(f.run(1).rows.map(r => r.by)).toEqual(['secondary', 'secondary']);
+    expect(f.seen.map(r => [r.mirror, r.lid])).toEqual([[false, false]]);
+    expect(f.hook.without).toEqual([]);
+  });
+
+  it('only a live seed can promote a reach-only neighbour; retries without resetting the picture', () => {
+    const owner = areaAt(areas, seed.pose.p)!;
+    expect(owner.id).toBe('7a');
+    expect(owner.floorY).toBe(-1);
+    // Rise above the dry floor without changing either footprint or the layout.
+    const y = owner.floorY! + 0.5;
+    const lift = (s: BuiltWater): BuiltWater => ({
+      ...s, pose: { p: [s.pose.p[0], y, s.pose.p[2]], q: s.pose.q },
+    });
+    const risenSeed = lift(seed), passage = lift(sideWater);
+    const eyes = [...risenSeed.pose.p];
+    expect(areaAt(areas, eyes)).toBe(owner);
+    expect(owner.bounds.max[0]).toBeCloseTo(-2.65, 7);
+    expect(wetRoomOf(pictureOf([passage], eyes), sides, owner, w.mirrorKeepUnderM)).toBeNull();
+    expect(wetRoomOf(pictureOf([risenSeed], eyes), sides, owner, w.mirrorKeepUnderM)?.waterY).toBe(y);
+    const f = fixture(eyes, [risenSeed, passage]);
+    f.camera.position.y = y + 0.25;
+    expect(f.run(0).rows.map(r => r.by)).toEqual(['primary', 'primary']);
+    expect(f.seen.map(r => r.mirror)).toEqual([true, false]);
+    const a = f.originals[0];
+    f.group.remove(a);
+    expect(f.run(1).rows.map(r => r.by)).toEqual(['fallback', 'secondary']);
+    expect(f.seen.map(r => [r.mirror, r.lid])).toEqual([[false, false]]);
+    expect(f.seen[0].secondary).toBeCloseTo(1.45 + 0.60, 4);
+    f.group.add(a);
+    expect(f.run(2).rows.map(r => r.by)).toEqual(['primary', 'primary']);
+    expect(f.hook.without).toEqual([]);
+    const extra = flat(risenSeed);
+    f.group.add(extra);
+    f.camera.position.y = y - 0.25;
+    expect(f.run(3).rows.map(r => r.by)).toEqual(['fallback', 'secondary']);
+    expect(f.seen[0].lid).toBe(false);
+    f.group.remove(extra);
+    expect(f.run(4).rows.map(r => r.by)).toEqual(['primary', 'primary']);
+    expect(f.seen[0].lid).toBe(true);
+  });
+
+  it('does not promote an admitted lower level, even with a rejected pure top, or lose a valid tied mixed seed', () => {
+    const f = fixture(overWater, [anchor, low]);
+    expect(f.run(0).rows.map(r => r.by)).toEqual(['primary', 'secondary']);
+    f.group.remove(f.originals[0]);
+    expect(f.run(1).rows.map(r => r.by)).toEqual(['fallback', 'secondary']);
+    expect(f.seen.map(r => r.mirror)).toEqual([false]);
+    f.group.add(f.originals[0]);
+    expect(f.run(2).rows.map(r => r.by)).toEqual(['primary', 'secondary']);
+    const dead = { ...anchor, part: 'dead tie' };
+    const tie = fixture(overWater, [dead, high, low, anchor]);
+    tie.group.remove(tie.originals[0]);
+    expect(tie.run(0).rows.map(r => r.by)).toEqual(['fallback', 'primary', 'secondary', 'primary']);
+  });
+
+  it('a rejected spanning sheet cannot give an admitted small pool the risen treatment', () => {
+    const eyes = [...seed.pose.p];
+    const owner = { ...areaAt(areas, eyes)!, waterY: null, floorY: seed.pose.p[1] - 0.1 };
+    const d = Math.max(...[0, 2].map(k => owner.bounds.max[k] - owner.bounds.min[k])) + 1;
+    const span: BuiltWater = { ...seed, part: 'missing span', shape: { ...seed.shape, outline: [[-d, -d], [d, -d], [d, d], [-d, d]] } };
+    const picture = pictureOf([span, seed], eyes);
+    const group = new THREE.Scene();
+    group.add(flat(seed));
+    const hook = hookOf();
+    const assembly = new SecondarySheets(look, sides, areas).assemble(picture, group, new THREE.PerspectiveCamera(),
+      owner, 0, s => areaAt(areas, s.pose.p), s => hook.surfaceOf(s) ? null : 'no surface');
+    expect(assembly.pool).not.toBeNull();
+    expect(assembly.admitted.things).toEqual([seed]);
+    expect(risenOf(picture, sides, assembly.pool!, owner, areas, w.mirrorKeepUnderM)).toBe(true);
+    expect(risenOf(assembly.admitted, sides, assembly.pool!, owner, areas, w.mirrorKeepUnderM)).toBe(false);
+  });
+
+  // The four solid boxes of water in the rooms that sink whole. The part,
+  // centre, depth and ordered local corners here are independent layout facts.
+  const travelling = (part: string, x: number, y: number, z: number, hx: number, hz: number, depthM = 0.02): BuiltWater => ({
+    is: 'water', standIn: false, unit: part.split('.')[0], part, pose: { p: [x, y, z], q: NO_TURN },
+    shape: { kind: 'water', depthM, outline: [[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] },
+  });
+  const down = (m: number) => [
+    travelling('flooded.water-of-the-flooded-room', 0, -1.2 - m, -34.5, 2.05, 4.4),
+    travelling('sideroom.water-in-the-side-passage', -3.075, -1.2 - m, -36.7, 1.025, 0.5),
+    travelling('heart.water-at-the-foot-of-the-steps', 0, -1.2 - m, -40.25, 0.7, 0.75),
+    travelling('heart.puddle-in-front-of-the-altar', 0.05, -0.99 - m, -43.9, 1.15, 0.3),
+  ];
+  const rising = (y: number) => travelling('escape.the-rising-water',
+    (-8.3 + 5.6) / 2, y, (-52.2 - 1) / 2, (5.6 + 8.3) / 2, (52.2 - 1) / 2, y + 2.5);
+  const roots = [0, 1.6, -27.94];
+
+  it('keeps the spanning flood at its true height before it clears the Hall floor, then uses the pool', () => {
+    const s = rising(-0.125);
+    const f = fixture(roots, [s]);
+    const owner = areaAt(areas, roots)!;
+    expect(owner.id).toBe('6');
+    expect(boundedSheet(s, owner, areas)).toBe(false);
+    expect(wetRoomOf(pictureOf([s], roots), sides, owner, w.mirrorKeepUnderM)).toBeNull();
+    const expected = standInTriangles(pictureOf([s], roots), sides).water;
+    expect(expected.length).toBe(18);
+    f.controls.inspect = mesh => {
+      expect(mesh!.visible).toBe(true);
+      expect(mesh!.geometry.getAttribute('position').array).toEqual(expected);
+    };
+    expect(f.hook.surfaceOf(s)).toBe(true);
+    expect(f.run(1).rows[0]).toMatchObject({ by: 'secondary', triangles: 2, submitted: true });
+    expect(f.seen.map(r => [r.mirror, r.lid, r.hidden])).toEqual([[false, false, [true]]]);
+    expect(f.hook.without).toEqual([]);
+    const g = fixture(roots, [rising(0.5)]);
+    // Risen water has two room draws and an intervening full-target air pass.
+    // Observe the actual inputs during each render, before the uniforms unwind.
+    const room: boolean[] = [];
+    const draw = g.renderer.render;
+    let reflected: THREE.WebGLRenderTarget | undefined;
+    let misted: THREE.WebGLRenderTarget | undefined;
+    Object.assign(g.renderer, { render: (scene: THREE.Object3D, camera: THREE.Camera) => {
+      draw();
+      room.push(scene === g.group);
+      const target = g.renderer.getRenderTarget() as THREE.WebGLRenderTarget;
+      if (scene !== g.group) {
+        expect(camera).toBeInstanceOf(THREE.OrthographicCamera);
+        expect(scene.children).toHaveLength(1);
+        const plane = scene.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+        expect(plane.material.uniforms.tColor.value).toBe(reflected!.texture);
+        expect(plane.material.uniforms.tDepth.value).toBe(reflected!.depthTexture);
+        expect(target).not.toBe(reflected);
+        misted = target;
+      } else if (g.renderer.clippingPlanes.length) {
+        expect(camera).toBe(g.camera);
+        expect(target.depthTexture).toBeInstanceOf(THREE.DepthTexture);
+        expect(scene.getObjectByName('the water of a room')).toBeUndefined();
+        reflected = target;
+      } else {
+        expect(camera).toBe(g.camera);
+        const layers = scene.getObjectByName('the water of a room')!.children;
+        expect(layers).toHaveLength(2);
+        for (const layer of layers) {
+          const material = (layer as THREE.Mesh).material as THREE.ShaderMaterial;
+          expect(material.uniforms.tMirror.value).toBe(misted!.texture);
+        }
+      }
+    } });
+    expect(g.run(2).rows[0]).toMatchObject({ by: 'primary', submitted: true });
+    expect(room).toEqual([true, false, true]);
+    expect(g.seen.map(r => r.mirror)).toEqual([true, false, false]);
+    expect(g.seen.filter((_, i) => room[i]).map(r => r.mirror)).toEqual([true, false]);
+    expect(g.seen.map(r => r.hidden)).toEqual([[true], [true], [true]]);
+    expect(g.seen.map(r => r.secondary)).toEqual([0, 0, 0]);
+    expect(g.seen[2].primary).toBeCloseTo(13.9 * 51.2, 3);
+    expect(g.hook.without).toEqual([]);
+  });
+
+  it('proves the original room coverage and exact drop, never a general extension of the boxes', () => {
+    const hook = hookOf();
+    for (const m of [1.299, 1.3, 1.301, 1.51, 1.511, 4.2, 10]) {
+      const sheets = down(m);
+      hook.setPicture(pictureOf(sheets, roots));
+      expect(sheets.every(s => hook.surfaceOf(s))).toBe(true);
+      expect(hook.without).toEqual([]);
+    }
+    const bad = down(10.00001);
+    for (const s of [...down(10), rising(-0.125)]) {
+      const [x, y, z] = s.pose.p;
+      bad.push({ ...s, unit: 'other' }, { ...s, part: s.part + '-copy' }, { ...s, piece: 'extra' },
+        { ...s, pose: { ...s.pose, p: [x + 0.001, y, z] } },
+        { ...s, pose: { ...s.pose, p: [x, y, z + 0.001] } },
+        { ...s, pose: { ...s.pose, q: [0, 1, 0, 0] } },
+        { ...s, shape: { ...s.shape, depthM: s.shape.depthM! + 0.001 } },
+        { ...s, shape: { ...s.shape, outline: s.shape.outline.map(([a, b]) => [a * 1.01, b] as const) } });
+    }
+    for (const s of bad) {
+      expect(hook.surfaceOf(s), s.part).toBe(false);
+      hook.setPicture(pictureOf([s], roots));
+      expect(hook.without).toHaveLength(1);
+    }
+    const [first] = down(10);
+    hook.setPicture(pictureOf([first, { ...first }], roots));
+    expect(hook.without).toHaveLength(2);
+    expect(hook.surfaceOf(first)).toBe(true);
+  });
+
+  it('submits a lowered passage below every area, retaining a real clean miss until its drawer recovers', () => {
+    const s = down(10)[1];
+    expect(areaAt(areas, s.pose.p)).toBeNull();
+    const f = fixture(roots, [s]);
+    const original = f.originals[0];
+    const expected = standInTriangles(pictureOf([s], roots), sides).water;
+    f.controls.inspect = mesh => expect(mesh!.geometry.getAttribute('position').array).toEqual(expected);
+    expect(f.run(0).rows[0]).toMatchObject({ by: 'secondary', submitted: true, triangles: 2 });
+    expect(f.seen[0].hidden).toEqual([true]);
+    expect(f.seen[0].secondary).toBeCloseTo(2.05, 4);
+    f.controls.inspect = mesh => expect(mesh).toBeUndefined();
+    original.position.y += 0.001;
+    expect(f.run(1).rows[0]).toMatchObject({ by: 'fallback', submitted: false });
+    expect(f.seen[0].hidden).toEqual([false]);
+    expect(f.hook.without).toHaveLength(1);
+    f.run(1, LIGHT_VIEW);
+    expect(f.hook.without).toHaveLength(1);
+    expect(f.hook.surfaceOf(s)).toBe(true);
+    original.position.set(...s.pose.p);
+    f.controls.inspect = mesh => expect(mesh!.geometry.getAttribute('position').array).toEqual(expected);
+    expect(f.run(2).rows[0].submitted).toBe(true);
+    expect(f.hook.without).toEqual([]);
+  });
+
+  it('passes the four lowered sheets to the outdoor water mesh and hides only their guest flats', () => {
+    const eyes = middle(areas.find(a => a.outside && areaAt(areas, middle(a)) === a)!);
+    const sheets = down(10);
+    const bad = { ...sheets[0], part: 'unrelated' };
+    const picture = pictureOf([...sheets, bad], eyes);
+    const hook = hookOf();
+    const group = new THREE.Scene(), camera = new THREE.PerspectiveCamera();
+    camera.position.set(eyes[0], eyes[1], eyes[2]);
+    const originals = [...sheets, bad].map(flat);
+    group.add(...originals);
+    const spy = vi.spyOn(OutsideLook.prototype, 'setPicture');
+    const sceneTarget = new THREE.WebGLRenderTarget(64, 36);
+    try {
+      hook.setPicture(picture);
+      expect(spy.mock.calls[0][0].things).toEqual(sheets);
+      const outside = spy.mock.contexts[0] as unknown as { water: THREE.Mesh; surround: THREE.WebGLRenderTarget };
+      // Supply the environment target; no PMREM calculation or GL context in this test.
+      outside.surround = sceneTarget;
+      const expected = standInTriangles(pictureOf(sheets, eyes), sides).water;
+      expect(expected.length).toBe(72);
+      let target: unknown, calls = 0;
+      const renderer = {
+        shadowMap: {}, clippingPlanes: [], setClearColor: () => {}, clear: () => {},
+        setRenderTarget: (t: unknown) => { target = t; },
+        render: (scene: THREE.Scene) => {
+          if (target !== sceneTarget) return;
+          calls++;
+          expect(scene.children).toContain(outside.water);
+          expect(outside.water.visible).toBe(true);
+          expect(group.parent).not.toBeNull();
+          expect(originals.map(m => m.visible)).toEqual([false, false, false, false, true]);
+          const data = outside.water.geometry.getAttribute('position').array;
+          expect(data.length).toBe(18 + expected.length);
+          expect(Array.from(data).slice(18)).toEqual(Array.from(expected));
+        },
+      };
+      const ctx = { frame: { renderer, width: 64, height: 36 }, camera, sceneTarget, sample: { index: 0, count: 1, dither: 0 },
+        time: 1, width: 64, height: 36, diagnostic: null, accumulate: () => {} } as unknown as SampleContext;
+      hook.beginFrame(ctx.frame, 1, 1);
+      hook.drawSample(ctx, { group, picture, camera });
+      expect(calls).toBe(1);
+      expect(group.parent).toBeNull();
+      expect(originals.every(m => m.visible)).toBe(true);
+      expect(hook.without.map(row => row.part)).toEqual([bad.part]);
+    } finally { spy.mockRestore(); sceneTarget.dispose(); }
+  });
+
+  it('uses one outdoor list for distinct-height duplicate rejection, cache and acceptance', () => {
+    const a = areas.find(b => b.outside && areaAt(areas, middle(b)) === b)!;
+    const eyes = middle(a);
+    const y = areas.find(b => b.outside && b.waterY !== null)!.waterY!;
+    const [x, , z] = eyes;
+    const height = [eyes[1], (eyes[1] + a.bounds.max[1]) / 2, (eyes[1] + a.bounds.min[1]) / 2]
+      .find(h => Math.abs(h - y) > w.mirrorKeepUnderM && areaAt(areas, [x, h, z]) === a)!;
+    const first: BuiltWater = { ...seed, pose: { p: [x, height, z], q: NO_TURN } };
+    const other = { ...first, part: 'distinct' };
+    const hook = hookOf();
+    expect(hook.surfaceOf(first)).toBe(true);
+    const spy = vi.spyOn(OutsideLook.prototype, 'setPicture');
+    try {
+      hook.setPicture(pictureOf([first, { ...first }, other], eyes));
+      expect(hook.without).toHaveLength(2);
+      expect(spy.mock.calls[0][0].things).toEqual([other]);
+      hook.setPicture(pictureOf([other], eyes));
+      expect(spy).toHaveBeenCalledTimes(1);
+      hook.setPicture(pictureOf([first, other], eyes));
+      expect(spy.mock.calls[1][0].things).toEqual([first, other]);
+      expect(hook.without).toEqual([]);
+      hook.setPicture(pictureOf([first, first, other], eyes));
+      expect(spy.mock.calls[2][0].things).toEqual([other]);
+    } finally { spy.mockRestore(); }
+  });
+
+  it('restores the entry target on late errors and never certifies coverage on a failed sample', () => {
+    const f = fixture(overWater, [high, { ...high, part: 'under cover' }]);
+    f.controls.fail = 'accumulate';
+    expect(() => f.run(0)).toThrow('accumulate');
+    expect(f.renderer.getRenderTarget()).toBe(f.initialTarget);
+    expect(f.hook.waterSample.phase).toBe('accumulation failed');
+    expect(f.hook.waterSample.rows[1].why).toContain('unconfirmed');
+    f.controls.fail = '';
+    const stop = () => { throw new Error('cleanup error'); };
+    f.group.addEventListener('childremoved', stop);
+    try {
+      expect(() => f.run(1)).toThrow('cleanup error');
+      expect(f.renderer.getRenderTarget()).toBe(f.initialTarget);
+      expect(f.hook.waterSample.phase).toBe('cleanup failed');
+      f.controls.fail = 'main';
+      expect(() => f.run(2)).toThrow('main');
+      expect(f.renderer.getRenderTarget()).toBe(f.initialTarget);
+    } finally { f.group.removeEventListener('childremoved', stop); }
+    f.controls.fail = '';
+    expect(f.run(3).phase).toBe('returned');
+  });
+
+  it('legacy RoomWater callers still hide and restore a built drawer for both passes without a selection', () => {
+    const water = new RoomWater(look, sides, 2);
+    const picture = pictureOf([anchor], overWater);
+    expect(water.set(picture, room)).toBe(true);
+    const group = new THREE.Scene();
+    const sheet = flat(anchor);
+    group.add(sheet);
+    const camera = new THREE.PerspectiveCamera();
+    camera.position.set(overWater[0], overWater[1], overWater[2]);
+    const renderer = { clippingPlanes: [], setRenderTarget: () => {}, setClearColor: () => {}, clear: () => {},
+      render: () => expect(sheet.visible).toBe(false) };
+    const ctx = { frame: { renderer }, camera, time: 0, width: 64, height: 36 } as unknown as SampleContext;
+    const lights = { cones: [], soft: new THREE.HemisphereLight() };
+    const dry = water.begin(ctx, group, room, lights, { uLookSee: { value: 1 } });
+    expect(sheet.visible).toBe(false);
+    dry();
+    expect(sheet.visible).toBe(true);
+    const up = water.beginUnder(ctx, group, lights, [0.1, 0.2, 0.3]);
+    expect(sheet.visible).toBe(false);
+    up();
+    expect(sheet.visible).toBe(true);
+  });
+
+  it('builds the pool from an unrepresented stand-in, not from a rejected drawer or a missing built sheet', () => {
+    const s = sheetAt('declared pool', mid[0], room.waterY, mid[2]);
+    const owner = areaAt(areas, overWater)!;
+    const choose = new SecondarySheets(look, sides, areas);
+    const group = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+    const pick = (...things: unknown[]) => choose.assemble(pictureOf(things, overWater), group, camera,
+      owner, 1, b => areaAt(areas, b.pose.p), () => null);
+    const declared = pick(s);
+    expect(declared.pool?.waterY).toBe(room.waterY);
+    expect(declared.primary.triangles).toEqual(standInTriangles(pictureOf([s], overWater), sides).water);
+    expect(declared.primary.hide.size).toBe(0);
+    expect(declared.rows).toEqual([]);
+    expect(pick(s, s).pool).toBeNull();
+    const built = builtWaterOf(s);
+    const lost = pick(built);
+    expect(lost.pool).toBeNull();
+    expect(lost.rows[0]).toMatchObject({ by: 'fallback', submitted: false, matteSubmitted: false });
+    expect(pick(s, low).pool).toBeNull();
+    const raw = flat(built);
+    raw.userData = { unit, part: s.part, piece: null, standIn: true };
+    group.add(raw);
+    raw.visible = false;
+    expect(pick(s).pool).toBeNull();
+    raw.visible = true;
+    expect(pick(s).primary.hide.has(raw)).toBe(true);
+    const nest = new THREE.Group();
+    group.add(nest);
+    nest.add(raw);
+    expect(pick(s).pool).toBeNull();
+    group.remove(nest);
+    expect(pick(s).pool?.waterY).toBe(room.waterY);
+  });
+
+  it('does not make a second mirror over an orphan or a missing high stand-in above live water', () => {
+    const s = sheetAt('pool', mid[0], room.waterY, mid[2]);
+    const more = sheetAt('raised', mid[0], room.waterY + 2 * w.mirrorKeepUnderM, mid[2]);
+    const group = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera();
+    const choose = new SecondarySheets(look, sides, areas);
+    const pick = (things: unknown[]) => choose.assemble(pictureOf(things, overWater), group, camera,
+      areaAt(areas, overWater)!, 1, b => areaAt(areas, b.pose.p), () => null);
+    group.add(new THREE.PointLight());
+    expect(pick([s]).pool?.waterY).toBe(room.waterY);
+    const raw = flat(builtWaterOf(s));
+    group.add(raw);
+    raw.userData = { unit, part: 'orphan', piece: null, standIn: true };
+    expect(pick([s]).pool).toBeNull();
+    delete raw.userData.part;
+    expect(pick([s]).primary.triangles.length).toBe(0);
+    raw.userData.part = s.part;
+    expect(pick([s]).primary.hide.has(raw)).toBe(true);
+    const missing = pick([s, more]);
+    expect(missing.pool).toBeNull();
+    expect(missing.primary.hide.size).toBe(0);
+    expect(raw.visible).toBe(true);
+    expect(pick([s]).pool?.waterY).toBe(room.waterY);
+  });
+
+  it('keeps the carried point light through mirror and main, restoring sun and prior darkness even on error', () => {
+    const f = fixture(overWater, [anchor]);
+    const sun = f.group.children.find(o => o instanceof THREE.DirectionalLight)!;
+    const lamp = new THREE.PointLight(), off = new THREE.AmbientLight();
+    off.visible = false;
+    f.group.add(lamp, off);
+    const states: boolean[][] = [];
+    f.controls.inspect = () => { states.push([sun.visible, lamp.visible, off.visible]); };
+    f.controls.fail = 'main';
+    expect(() => f.run(0)).toThrow('main');
+    expect([sun.visible, lamp.visible, off.visible]).toEqual([true, true, false]);
+    f.controls.fail = '';
+    f.run(1);
+    expect(states).toEqual(Array(4).fill([false, true, false]));
+    expect([sun.visible, lamp.visible, off.visible]).toEqual([true, true, false]);
+  });
+});

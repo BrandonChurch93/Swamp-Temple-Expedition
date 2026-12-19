@@ -56,6 +56,7 @@
 // knows a sheet of words by what it is (isWordsSheet) and writes it as a row of its own among the surfaces of no
 // pattern, the whole sheet as the drawer lays it, never as a stand-in.
 import * as THREE from 'three';
+import { during } from './restore.ts';
 import { NO_PATTERN, TEXEL_CODE_GLSL, TEXEL_KINDS, TEXEL_KIND_FINE, TEXEL_KIND_GRAIN, TEXEL_KIND_SHEET_MAPPED, TEXEL_KIND_SHEET_TILED, TEXEL_KIND_UNNAMED, TEXEL_KIND_WATER, TEXEL_MEASURED, TEXEL_NO_PATTERN, TEXEL_NO_SURFACE, TEXEL_STAND_IN, TEXEL_WATER_SHARE, bytesOf } from './texel-code.mjs';
 
 /** The view's name among the diagnostic views (src/capture/interface.ts, DIAGNOSTICS). */
@@ -524,41 +525,42 @@ export class TexelsPass {
    * `asked`: what heldAtOf gives for the view's word: null; or the set distance at which every surface is reckoned
    * straight on (TEXELS_HELD); or TEXELS_KINDS_ASKED, by which each measured pixel carries the kind of its mark.
    */
-  draw(ctx: { frame: { renderer: THREE.WebGLRenderer }; camera: THREE.Camera; height: number; sceneTarget: THREE.WebGLRenderTarget }, root: THREE.Object3D, asked: TexelsAsked = null): void {
+  draw(ctx: { frame: { renderer: THREE.WebGLRenderer }; camera: THREE.Camera; height: number; sceneTarget: THREE.WebGLRenderTarget }, root: THREE.Object3D, asked: TexelsAsked = null, submitting?: () => void): void {
     const r = ctx.frame.renderer;
     // Half the picture's height over the tangent of half the camera's height of view: the camera's own matrix holds the second.
     this.focalPx = (ctx.height / 2) * (ctx.camera as THREE.PerspectiveCamera).projectionMatrix.elements[5];
-    const were: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
-    const hidden: THREE.Object3D[] = [];
     this.heldM = typeof asked === 'number' && asked > 0 ? asked : 0;
     this.kinds = asked === TEXELS_KINDS_ASKED;
     this.drawn = { shapes: 0, focalPx: this.focalPx, heldAtM: this.heldM > 0 ? this.heldM : null, kinds: this.kinds, surfaces: {} };
-    root.traverseVisible((o) => {
-      const mesh = o as THREE.Mesh;
-      if (mesh.isMesh === true) {
-        const meshMark = ((o.userData as Record<string, unknown>)[TEXELS_KEY] as TexelsMark | undefined) ?? null;
-        const own = mesh.material;
-        were.push([mesh, own]);
-        this.drawn.shapes += 1;
-        mesh.material = Array.isArray(own) ? own.map((m) => this.materialFor(m, meshMark)) : this.materialFor(own, meshMark);
-      } else if ((o as THREE.Points).isPoints === true || (o as THREE.Line).isLine === true || (o as THREE.Sprite).isSprite === true) {
-        hidden.push(o);
+    during(defer => {
+      const hidden: THREE.Object3D[] = [];
+      root.traverseVisible(o => {
+        const mesh = o as THREE.Mesh;
+        if (mesh.isMesh === true) {
+          const meshMark = (o.userData[TEXELS_KEY] as TexelsMark | undefined) ?? null;
+          const own = mesh.material;
+          defer(() => { mesh.material = own; });
+          this.drawn.shapes += 1;
+          mesh.material = Array.isArray(own) ? own.map(m => this.materialFor(m, meshMark)) : this.materialFor(own, meshMark);
+        } else if ((o as THREE.Points).isPoints || (o as THREE.Line).isLine || (o as THREE.Sprite).isSprite) hidden.push(o);
+      });
+      for (const o of hidden) {
+        defer(() => { o.visible = true; });
+        o.visible = false;
       }
-    });
-    for (const o of hidden) o.visible = false;
-    const fog = (root as THREE.Scene).isScene === true ? (root as THREE.Scene).fog : null;
-    try {
-      if ((root as THREE.Scene).isScene === true) (root as THREE.Scene).fog = null;
+      const scene = root as THREE.Scene;
+      if (scene.isScene) {
+        const fog = scene.fog;
+        defer(() => { scene.fog = fog; });
+        scene.fog = null;
+      }
       r.setRenderTarget(ctx.sceneTarget);
+      defer(() => r.setClearColor(0x000000, 1));
       r.setClearColor(this.clear, 1);
       r.clear();
+      submitting?.();
       r.render(root, ctx.camera);
-    } finally {
-      if ((root as THREE.Scene).isScene === true) (root as THREE.Scene).fog = fog;
-      for (const o of hidden) o.visible = true;
-      for (const [mesh, own] of were) mesh.material = own;
-      r.setClearColor(0x000000, 1);
-    }
+    });
   }
 
   dispose(): void {
