@@ -37,6 +37,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
 - Open step: Dec 19, 2026, 11:17 AM MT. The main line has the lantern clue, the main-hand shortcut and Hall machete recovery. The ordinary desktop start timed out on the separate Boardwalk and Heart build. Review the post-draw check in the next LARCH hand-in before testing it. Keep both that proposal and the combined build off main. The live walk remains open.
 - Open step: Dec 19, 2026, 12:16 PM MT. The revised start passed its isolated logic checks and built off main. Compare the next two independent builds with the first clean output. Full checks and an ordinary desktop start remain unproved. No update to the private page.
+- Open step: Dec 19, 2026, 12:17 PM MT. Both independent builds matched the reference. Prepare the full quick checks on that exact version, then verify all results. No desktop or hosted proof yet.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -1440,7 +1441,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 18: prove the causeway return without steering physical movement. Resolve water notices, temporary torrents and private update. The hosted check and a real headset run remain open.
 - Dec 18: verify water on both sides of the room boundary, retain any remaining notices and the temporary torrents label. The private update, a hosted walk and physical headset checks are still open.
 - Dec 18: confirm the clue works from a walking position. Keep the mural words and torrents listed as temporary. The reset observer, private update, hosted walk and physical headset remain open. No check removed or reduced.
-- Dec 19: compare the two isolated builds with the verified reference. Still owed on 3c613a3b6e: 402 quick, 95 slow including 18 under rule 2. No automatic join, prior credit or retry of H8, H12 or the ordinary-start failure. The reset observer, ordinary start, updated private copy, hosted walk and physical headset check remain open. No new film or sound.
+- Dec 19: matching builds verified. Still owed on 3c613a3b6e: 402 quick, 95 slow including 18 under rule 2. No automatic join, prior credit or retry of H8, H12 or the ordinary-start failure. The reset observer, ordinary start, updated private copy, hosted walk and physical headset check remain open. No new film or sound.
 
 ## Review items not done
 
@@ -1459,7 +1460,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-Dec 19, 12:16 PM MT: two independent builds assigned, HERON2479-Q and T. One build each, no tests or publish, stop by 12:52 PM MT. No render or sound.
+none
 
 ## Running agents
 
@@ -1502,8 +1503,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | quince_quick_runner | Dec 19 | 3c613a3b6e | Stopped before project execution. Hold. |
 | quince_path_runner | Dec 19 | 3c613a3b6e | Type check passed. Failed build held. |
 | quince_desk_runner | Dec 19 | 3c613a3b6e | Reference output verified. Idle. |
-| quince_suite_runner | Dec 19 | 3c613a3b6e | Separate build assigned, no test release. |
-| quince_walk_runner | Dec 19 | 3c613a3b6e | Separate build assigned, no test release. |
+| quince_suite_runner | Dec 19 | 3c613a3b6e | Matched reference. Idle, no test release. |
+| quince_walk_runner | Dec 19 | 3c613a3b6e | Matched reference. Idle, no test release. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -3788,6 +3789,7 @@ none
 - Dec 18, 2026, 9:52 PM MT. New water on main. Local stepped route reached the boat without a missing surface notice. Private copy not updated by this step. Playable work continues. Clock, paid sound and film remain stopped.
 - Dec 19, 2026, 11:17 AM MT. Rechecked the stepped escape on main, the separate combined checks and the failed ordinary desktop start. The 26 local desktop message readings had a minimum contrast of 5.73:1. Next: review the hidden-frame safeguard and test it in isolation. No new publish, score, paid sound or film. Quality clock paused at 95.955 of 156 hours; 1,937 of 3,000 credits used.
 - Dec 19, 2026, 12:16 PM MT. Verified the revised covered-start logic before and after and checked the first clean isolated build against the full output list and logs. Two comparison builds assigned. No ordinary visitor or headset result, no new publish, score, paid sound or film. Clock still paused; 1,937 of 3,000 credits used.
+- Dec 19, 2026, 12:17 PM MT. MEASURED: both builds returned the same complete output manifest as the reference. Q 7.273 s, T 6.814 s; maximum observation gaps including controls 40.382 and 24.045 ms. Checked the test list as text only. Full tests still owed.
 
 ## From planning (Dec 1, 2026)
 
