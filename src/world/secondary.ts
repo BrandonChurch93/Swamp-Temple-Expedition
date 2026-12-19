@@ -292,12 +292,17 @@ export class SecondarySheets {
   readonly supported: boolean;
   private readonly ripple: THREE.Vector4;
   private mesh: THREE.Mesh | null = null;
-  constructor(private readonly look: LookNumbers, private readonly sides: number, private readonly areas: readonly Owner[]) {
+  constructor(private readonly look: LookNumbers, private readonly sides: number, private readonly areas: readonly Owner[],
+              private readonly travels: (s: BuiltWater) => boolean = () => false) {
     const w = look.water;
     this.ripple = new THREE.Vector4(w.rippleSlope, 2 * Math.PI / w.rippleLengthM[1], w.rippleSpeedMps[0], 0);
     this.supported = w.rippleLengthM[1] > 0 && w.roomRippleSecond[0] > 0 && w.underRippleEveryM > 0 &&
       ((w.rippleSlope > 0 && w.rippleSpeedMps[0] !== 0) || (w.roomRippleSlope > 0 && w.underRippleTurnsPerS !== 0)) &&
       THREE.ShaderLib.standard?.vertexShader?.includes(begin) === true && THREE.ShaderLib.standard?.fragmentShader?.includes(mapped) === true;
+  }
+
+  holds(s: BuiltWater, owner: Owner | null): boolean {
+    return boundedSheet(s, owner, this.areas) || this.travels(s);
   }
 
   private surface(data: number[], time: number): THREE.Mesh | null {
@@ -369,7 +374,7 @@ export class SecondarySheets {
       if (r.why || (!mesh && (!r.top || s.is !== 'standin'))) continue;
       if (!r.top) {
         if (s.is === 'standin') { draw.why = 'plain stand-in'; continue; }
-        if (!boundedSheet(s, owner(s), this.areas) || !this.supported || !Number.isFinite(time)) {
+        if (!this.holds(s, owner(s)) || !this.supported || !Number.isFinite(time)) {
           draw.why = 'no bounded secondary surface at this sample';
           continue;
         }

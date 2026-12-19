@@ -185,6 +185,70 @@ export function hidesBuiltWater(userData: unknown, drawn: readonly SheetDrawn[])
   return drawn.some((row) => row.built && row.by !== null && row.part === userData.part && row.piece === piece);
 }
 
+// Two motions are not described by a single room box at the sheet's current height.
+// Compile their exact plan from the same layout as the drawing. Never turn the
+// enclosing escape area into a room, or accept an arbitrary face across a gap.
+function templeSheets(layout: unknown, areas: readonly AreaIn[]): (s: BuiltWater) => boolean {
+  const none = () => false;
+  if (!isRecord(layout) || !Array.isArray(layout.areas)) return none;
+  const source = layout.areas.filter(isRecord);
+  const entries = source.filter(a => a.unit === 'escape');
+  const water = entries[0]?.water;
+  if (entries.length !== 1 || !isRecord(water) || !isRecord(water.temple_goes_down)) return none;
+  const { areas: ids, settled_m: limit } = water.temple_goes_down;
+  if (!Array.isArray(ids) || typeof limit !== 'number' || !Number.isFinite(limit) || limit <= 0) return none;
+  // As in sinkingOf, a qualified entry (only the front of the gate) is not a whole room.
+  const whole = ids.filter((id): id is string => typeof id === 'string' && /^\S+$/.test(id));
+  const rooms = areas.filter(a => whole.includes(a.id));
+  if (!whole.length || rooms.length !== whole.length || new Set(whole).size !== whole.length ||
+      whole.some(id => rooms.filter(a => a.id === id).length !== 1) || rooms.some(a => a.outside)) return none;
+
+  type Plan = { unit: string; x: number; z: number; hx: number; hz: number };
+  const beds = new Map<string, Plan & { y: number; depth: number }>();
+  for (const room of rooms) {
+    const data = source.find(a => a.id === room.id);
+    if (!data || typeof data.unit !== 'string' || !data.unit || !Array.isArray(data.solids)) return none;
+    for (const solid of data.solids.filter(isRecord)) {
+      if (solid.kind !== 'water' || solid.shape !== 'box' || solid.moves !== false || solid.turn_y_deg !== 0 ||
+          typeof solid.name !== 'string' || !isTriple(solid.centre) || !isTriple(solid.size) || !solid.size.every(n => n > 0)) continue;
+      const [x, cy, z] = solid.centre, [w, depth, d] = solid.size;
+      const name = solid.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      const part = data.unit + '.' + name;
+      if (!name || beds.has(part)) return none;
+      beds.set(part, { unit: data.unit, x, y: cy + depth / 2, z, hx: w / 2, hz: d / 2, depth });
+    }
+  }
+  // waterOf uses one rectangle over the escape route and the other whole
+  // rooms. Recognise only that rectangle and its bed, never its bounding box alone.
+  const levels = water.inside_levels;
+  const spanning = Array.isArray(levels) && levels.length > 0 &&
+    levels.every(l => isRecord(l) && typeof l.area === 'string' && whole.includes(l.area));
+  const lo = (i: number) => Math.min(...rooms.map(a => a.bounds.min[i]));
+  const hi = (i: number) => Math.max(...rooms.map(a => a.bounds.max[i]));
+  const flood = { unit: 'escape', x: (lo(0) + hi(0)) / 2, z: (lo(2) + hi(2)) / 2,
+    hx: (hi(0) - lo(0)) / 2, hz: (hi(2) - lo(2)) / 2 };
+  const floor = lo(1), ceiling = hi(1);
+  return s => {
+    const [x, y, z] = s.pose.p, [a, b, c, w] = s.pose.q;
+    if (s.piece !== undefined || a !== 0 || b !== 0 || c !== 0 || w !== 1) return false;
+    const { depthM, outline: p } = s.shape;
+    const matches = (t: Plan) => s.unit === t.unit && x === t.x && z === t.z && p.length === 4 &&
+      p[0][0] === -t.hx && p[0][1] === -t.hz && p[1][0] === t.hx && p[1][1] === -t.hz &&
+      p[2][0] === t.hx && p[2][1] === t.hz && p[3][0] === -t.hx && p[3][1] === t.hz;
+    if (s.part === 'escape.the-rising-water') {
+      // The sum of the box centre and half its depth may round at the last bit.
+      return spanning && matches(flood) && depthM !== null && y > floor && y <= ceiling &&
+        Math.abs(y - (floor + depthM)) <= Number.EPSILON * (Math.abs(floor) + depthM);
+    }
+    const bed = beds.get(s.part);
+    if (!bed || !matches(bed) || depthM !== bed.depth || y >= bed.y || y < bed.y - limit) return false;
+    // Check the entire unsunk rectangle (including the side passage across
+    // the seam). Only the proof uses the old pose. Both drawers get the real one.
+    const rest: BuiltWater = { ...s, pose: { p: [x, bed.y, z], q: s.pose.q } };
+    return boundedSheet(rest, areaAt(areas, rest.pose.p), rooms);
+  };
+}
+
 /** The areas of world/layout.json, as the look needs them: the box, whether the area has a fog (the outside), and its water. */
 export function areasOf(layout: unknown): AreaIn[] {
   if (!isRecord(layout) || !Array.isArray(layout.areas)) throw new Error('world/layout.json has no list `areas`.');
@@ -336,7 +400,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const waterFacts = waterFactsOf(areas, look);
   let builtSheets: BuiltWater[] = [];
   let builtDrawn: SheetDrawn[] = [];
-  const other = new SecondarySheets(look, roundSides, areas);
+  const other = new SecondarySheets(look, roundSides, areas, templeSheets(facts.layout, areas));
   const missed = new Map<BuiltWater, string>();
   const structural = new Map<BuiltWater, string>();
   let record: WaterSample = { diagnostic: null, phase: 'no picture', rows: [] };
@@ -388,8 +452,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     }
     if (!flatOf(s, roundSides)) return 'invalid water face or pose';
     const [row] = waterDrawnOf([s], s.pose.p, waterFacts, at?.outside ? [] : roomPartsAlone(s));
-    if (at?.outside || !at || row.by !== null) return row.by === null ? row.why : null;
-    if (!boundedSheet(s, at, areas)) return row.why;
+    if (at?.outside || row.by !== null) return row.by === null ? row.why : null;
+    if (!other.holds(s, at)) return row.why;
     return other.supported ? null : 'secondary water shader stages unavailable';
   };
 
@@ -481,7 +545,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
             if (found) {
               sample.rows = found.rows;
               if (!coded) for (const [i, row] of found.rows.entries()) {
-                if (row.by === 'fallback' && builtSheets[i] && owner(builtSheets[i])?.outside === false)
+                if (row.by === 'fallback' && builtSheets[i] && !owner(builtSheets[i])?.outside)
                   missed.set(builtSheets[i], row.why);
               }
             } else {
