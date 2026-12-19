@@ -34,6 +34,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 11:46 AM MT. Batch 272 and the refreshed register are on main. The local walk reached escape.away. Its strict check is red; the private update is unconfirmed. See Decisions and Open items.
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
+- Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -314,6 +315,8 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 18, 2026: Preview 06 - Whole Experience remains the newest finished preview. Earlier silent cut, not a recording of batch 272.
 - Dec 18, 2026, 2:49 PM MT: Swamp Temple Expedition - Latest Picture 1 (Landing, tick 720) and Latest Picture 2 (Side Room, tick 28620). Local browser, edbf1877b, 320x180, unmarked. Earlier silent Preview 06 remains the latest finished video.
 - Dec 18, 2026, 3:47 PM MT: Swamp Temple Expedition - Latest Picture 1 (Crossing, tick 8400) and Latest Picture 2 (Causeway, tick 10200). Local browser, 6a67d96cd, 320x180, unmarked. The earlier silent Preview 06 remains the latest finished video.
+- Dec 18, 9:11 PM MT: Swamp Temple Expedition - Latest Picture 1 to 4. Earlier restart points, 6a67d96cd: Boardwalk, Heart, Flooded Room and Log Run. Tick zero, unmarked, 960x540. Silent Preview 06 remains the latest video.
+- Dec 18, 9:52 PM MT: next four prepared for status, local walk eec1320e5, unmarked, 320x180. Boardwalk, Gate, Flooded Room, Escape at ticks 4440, 13860, 24840, 35880. These are not shots from the hosted copy.
 
 ## Clock
 
@@ -1228,6 +1231,12 @@ none
 - Dec 18, 4:06 PM MT. One private update with validation in the original working folder returned an error. Local copy unchanged, 716 files, 369982388 bytes. Signed-out access still refused. No receipt. Cause and hosted revision UNKNOWN. No retry.
 - Dec 18, 3:57 PM MT. Partner STATED that a GPU is available for game, browser, VR and render work. Performance here UNKNOWN. Prove it on a small job before relying on it. No change to the final host decision.
 - Distinguish a sheet's own surface from the pool that reflects a room. A passage can cross two rooms. A second height must not raise the mirror. Keep unsupported sheets reported; prove motion in the browser before accepting a change.
+- Dec 18, 9:42 PM MT. Room water eec1320e59f38996973a760c4ee39b157176864e tree 0ca8eb48b8911ac38b1456c1075cd999dc7d592c. MEASURED: 401 quick and 95 slow files, including 18 walk and perform; 6809 passes, three expected failures and two skips. Early whole 134 separately.
+- MEASURED Dec 18, 8:32 to 9:38 PM MT. Local Chrome with WebGL2, 41394 fixed steps, all 911 events matched across eleven areas through escape.away. All 425 requests returned 200. Not a speed or headset test.
+- Across the same 784 scheduled draws the missing water notices fell from 1740 to zero. The temporary torrents remained reported in 128 draws. These counts do not establish what was visible or how good it looked.
+- Independent offline keyboard checks are separate: one ordinary trip reached the boat. Four room presets allowed movement again after a reset. A further observer expected hallDoor to persist; the state advanced to logrun. That check stopped red. No retry.
+- Dec 18, 9:49 PM MT. The private update stopped before upload. The two copies matched, but the last readiness condition did not pass. No call, no retry. The earlier failed uploads are separate. The exact cause is UNKNOWN.
+- Dec 18, 9:50 PM MT. MEASURED: sign-in still required at the same working address with no added access. Hosted revision and live play remain UNKNOWN. Nothing public. Keep both active stand-ins named and retain every earlier hold.
 
 ## Calls by the manager
 
@@ -1420,6 +1429,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 18: keep the exact replay and omitted-look failures open. Resolve the packed check on main. No confirmed private update for batch 272. The Phase 2 gate of record still waits. No real headset result.
 - Dec 18: prove the causeway return without steering physical movement. Resolve water notices, temporary torrents and private update. The hosted check and a real headset run remain open.
 - Dec 18: verify water on both sides of the room boundary, retain any remaining notices and the temporary torrents label. The private update, a hosted walk and physical headset checks are still open.
+- Dec 18: confirm the clue works from a walking position. Keep the mural words and torrents listed as temporary. The reset observer, private update, hosted walk and physical headset remain open. No check removed or reduced.
 
 ## Review items not done
 
@@ -1468,6 +1478,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | grove_whole_reader | Dec 18 | 6a67d96cd | Local walk returned. The private update returned no receipt. |
 | grove_apparatus_reader | Dec 18 | agent/room-surfaces-831 | Room water and tests in isolation. No join yet. |
 | grove_fixture_reader | Dec 18 | 6a67d96cd | Independent water review returned. Prepare a browser check of both faces. |
+| landing_integrator | Dec 18 | agent/room-water-flood-1018 | Landed room water. One local record next, not a push. |
+| cypress_route_examiner | Dec 18 | eec1320e5 | Local walk and custody returned. Last readiness check held before upload. At rest. |
+| lily_route_verifier | Dec 18 | eec1320e5 | Previous independent observation stopped red. No retry. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1557,6 +1570,7 @@ none
 - Dec 18, 2026, 11:04:29 to 11:04:31 AM MT: main forward from 9cf75521a to 556b1741d, 107 commits, 125 paths. One push on the lead's order. GitHub head verified after. No Vercel mark.
 - Dec 18, 2026, 2:47:39 to 2:47:41 PM MT: main forward from bb5f5465f to edbf1877b, seven commits. One push on the lead's word, head and tree verified. No Vercel mark.
 - Dec 18, 2026, 4:03:14 to 4:03:16 PM MT: main forward from edbf1877b to 6a67d96cd, three commits. One push on the lead's word, head and tree verified.
+- Dec 18, 2026, 9:42:20 to 9:42:22 PM MT: main advanced from 6a67d96cd to eec1320e5, nine commits. One nonforce push. Head and tree verified.
 
 ## Session log
 
@@ -3748,6 +3762,7 @@ none
 - Dec 18, 2026, 11:46 AM MT. The lead checked the landed head, the silent folder, the local browser route and its two strict failures. The private update was not confirmed. Details under Decisions. Clock and paid sound stay stopped.
 - Dec 18, 2026, 3:00 PM MT. The packed walk landed and all 911 events matched locally. The private update was refused. The causeway return is under test. Clock and paid sound remain stopped.
 - Dec 18, 2026, 4:14 PM MT. The causeway return landed. No one stuck in 208 approaches. The private update was not confirmed. Work continues on room water. The clock, paid sound and film remain stopped.
+- Dec 18, 2026, 9:52 PM MT. New water on main. Local stepped route reached the boat without a missing surface notice. Private copy not updated by this step. Playable work continues. Clock, paid sound and film remain stopped.
 
 ## From planning (Dec 1, 2026)
 
