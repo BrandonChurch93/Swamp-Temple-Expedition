@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 8:40 AM MT. Review the crossing proposal as data. Check stairs, wading, belt storage, one free hand, two hands on the disc and standing again. Separate orders required before each run.
+- Open step: Dec 20, 9:17 AM MT. Verify the web, spider timing, three or four swings and descent to the flooded room with ordinary desktop inputs. Separate permissions for emitting the observer and checking the walk.
 - Open step: keep all slow checks owed by the loading change. Resolve the test runner's directory scan against the holds before considering any isolated run. No changed check or bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second and resume.
@@ -343,6 +343,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 6:43 AM MT. STATED: Boardwalk and Gate captured; transfer waits for replay to end. Latest verified copies: earlier local lantern pickup and dock reminder. Latest finished walk: earlier silent Preview 06.
 - Dec 20, 7:41 AM MT. MEASURED: new local stepped browser views, Boardwalk after the cut at tick 4,440 and Gate open at 13,860. Both unmarked, 320 by 180. Latest finished walk: earlier silent Preview 06.
 - Dec 20, 8:40 AM MT. The same unmarked Boardwalk and Gate views and earlier silent Preview 06 remain newest. The control simulation made no pictures.
+- Dec 20, 9:17 AM MT. Boardwalk and Gate remain the newest unmarked views. No new game frame from the first GPU upload. The previous silent Preview 06 remains the latest finished preview.
 
 ## Clock
 
@@ -1312,6 +1313,12 @@ none
 - After 72 fall ticks, walking from 1,840 reached Boardwalk end and the first alligator beat at 2,013. Both tools stayed held. Independent geometry and event checks agreed. No browser or headset conclusion.
 - Keep the loading candidate separate. A successful test stream cannot erase either failed final check. No amended expectation, repeat, merge or slower run authorised.
 - Mural return 8: both messages fit and remain separated in the geometry check. A left hand or lamp could overlap the lettering. No finding about visible obstruction without the actual view.
+- Dec 20, 9:17 AM MT. MEASURED in the desktop input simulation on 348483bb34. Down from the Boardwalk at tick 2,083, wading at 2,173, shallows at 3,294. One free hand left the disc. Two took it at 3,804.
+- The walker stood with the disc. Gate vines cut at 5,516. The disc seated at 5,735. The door turned 90 degrees and rolled clear. Across the sill by 6,081. The logs were passed by walking, without a set-back.
+- Recovered machete and lantern at 6,820 and 6,821. Cut the thick roots at 6,950, raised the lamp at 7,087 and lit the murals at 7,088. Crossed the aisle transition at 7,213. Cut thin roots at 7,314.
+- The failed observer expected every part to see a cut at once. Systems before the hall see its previous state on that tick, then catch up on the next. Walking changes state before those systems. Ten ordered snapshots agree.
+- Keep these as input checks, not visible browser, hosted or headset proof. No change to the controls, rules or earlier failed result.
+- For the private graphics check use one validated input in memory. The disk copy would cross the reserve. Keep the silent package immutable and the game offline. Only accept a native first frame before the ordinary walk.
 
 ## Calls by the manager
 
@@ -1487,7 +1494,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 251,387,904 bytes free on the lead Dec 20, 8:40 AM MT before this record. Still below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Disk: 248,074,240 bytes free on the lead Dec 20, 9:16 AM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1538,7 +1545,8 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 8:40 AM MT. No running job. The crossing proposal awaits review. No launch released. Wake active every fifteen minutes. An overlapping wake starts nothing.
+- Dec 20, 9:17 AM MT. SPATE3195-B reserved once. One managed T4, 424 seconds remote. Up to 600 seconds each to submit and collect. Owner bare_site_runner through 10:44 AM MT. Record identifiers privately. No resubmission.
+- SPAN3192-C and SPAN3193-C reserved separately for moss_controls_runner, proposal only until explicit grants. Offline. Sixty seconds each. Authority ends 9:40 AM MT. Appointment ends 9:50. An overlapping wake starts nothing.
 
 ## Running agents
 
@@ -1661,7 +1669,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
-| moss_controls_runner | Dec 20 | 348483bb34 | Desktop simulations through Boardwalk returned. Crossing proposal only. Idle. |
+| moss_controls_runner | Dec 20 | 348483bb34 | Hall controls through webs checked. Stair proposal pending independent review. |
+| bare_site_runner | Dec 20 | 348483bb34 | One new transport for the silent private GPU check. No disk archive. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1763,6 +1772,7 @@ none
 - Dec 20, 2026, 1:56 AM MT. Fetched and checked merge at bd2afd79d9. Progress only. Verify remote after pushing.
 - Dec 20, 2026, 2:54 AM MT. Fetched and checked merge at 3f27d9eef0. Progress only pending review of the isolated merge. Verify remote after pushing.
 - Dec 20, 2026, 3:51 AM MT. Fetched and checked merge at 578580d329. Only this progress record goes up. Verify remote after pushing.
+- Dec 20, 2026, 9:17 AM MT. Main fetched and fast-forward checked at d8466dc24f. Only the progress record changes. Check remote after pushing.
 
 ## Session log
 
@@ -4414,6 +4424,27 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | mural_comparison_runner | Dec 20 | 702bb8cc27 | Reviewed remaining browser and recording checks without starting them. Idle. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Focused tests and candidate returned. Own quick suite released once. Awaiting complete receipts. |
+
+### Dec 20, 2026, 9:17 AM MT · From the crossing to the hall
+
+- MEASURED. The silent build and its lock check agreed on 715 files, 364,048,921 bytes. No take or sound. Not a release package. No change on the private site.
+- Checked raw waits, source identities, emitted graph and observations from desktop control runs through the log run and the hall. The walker reached the hall at 6,748. No assistance or set-back. The mural light registered before the second curtain.
+- CANDELA3186-C remains stopped. RELAY3190-C ended 9:10:30 AM MT. Job 33314, owner 10621. Both waits zero and both families empty. 2,789 samples. Minimum 15,344,996,352 bytes. Through the thin roots to the webs at 7,315.
+- REEDWALK3187-B submitted 9:10:39 AM MT. Rate limit during upload. Launcher and outer process returned one at 9:12:19. No game call identifier. Confirmed app stop 9:12:35. No retry. THATCH3194-B held before packing for lack of disk above reserve.
+- SPATE3195-B is separate. Same game, browser and requirements. Memory transport, one private worker, checks before and after. No external game traffic. No hosted change, trial look, film, new sound or clock.
+
+Earlier entries preserved:
+
+- Open step: Dec 20, 8:40 AM MT. Review the crossing proposal as data. Check stairs, wading, belt storage, one free hand, two hands on the disc and standing again. Separate orders required before each run.
+- Disk: 251,387,904 bytes free on the lead Dec 20, 8:40 AM MT before this record. Still below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Dec 20, 9:10 AM MT. REEDWALK3187-B reserved once. One managed T4. Silent working build 348483bb34. Allow ten minutes to submit and ten to collect, 424 seconds on the card. No duplicate submission. Record both identifiers privately.
+- Owner bare_site_runner through 10:44 AM MT. Check the first frame, normal Begin, movement to Boardwalk, pause and resume. No recording, external access from the game, site release or paid sound.
+- Dec 20, 8:40 AM MT. No running job. The crossing proposal awaits review. No launch released. Wake active every fifteen minutes. An overlapping wake starts nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| moss_controls_runner | Dec 20 | 348483bb34 | Desktop simulations through Boardwalk returned. Crossing proposal only. Idle. |
+| bare_site_runner | Dec 20 | 348483bb34 | Silent build returned. Reserved for one private graphics check. |
 
 ## From planning (Dec 1, 2026)
 
