@@ -35,8 +35,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 19, 2026, 5:09 PM MT. Two corrected builds match. Finish the start, page and quick checks in isolation. Compare both turn settings during headset requests. Keep the earlier failed revision apart. No join yet.
-- Open step: prove the revised desktop start, then the private update and the hosted walk. Retain the reset observer and headset checks. The earlier stepped local walk does not answer these.
+- Open step: Dec 19, 2026, 6:07 PM MT. Start and guide changes joined at b86a56f27c. Test the ordinary desktop start: Begin once, Boardwalk load, advancing play, pause over one second and resume. No launch approved yet.
+- Open step: keep the return observer, private update, hosted walk and physical headset checks separate. The stepped local walk, simulated requests and automated page checks prove none of those. Preserve every stopped step.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -325,6 +325,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 19, 2:14 PM MT: same two local lantern checks and earlier silent Preview 06. No new views of the revised start or headset footage.
 - Dec 19, 3:10 PM MT: same two unmarked local desktop views, lantern pickup and dock reminder. The earlier silent Preview 06 remains newest. No recording of the proposed entry change.
 - Dec 19, 5:09 PM MT: same unmarked local lantern pickup and dock reminder. Preview 06 remains the newest finished silent walk. None shows the revised start.
+- Dec 19, 6:07 PM MT: the unmarked lantern pickup and dock reminder remain the newest local views. Silent Preview 06 is still the newest finished walk. All three predate the revised start.
 
 ## Clock
 
@@ -1260,6 +1261,8 @@ none
 - The start choices should tell assistive technology when each can be used. Keep the same press checks. The isolated comparison does not stand for a browser test, the project suite or the older desktop candidate.
 - Dec 19, 4:10 PM MT. Keep Smooth turning usable while the browser decides on headset access. The chosen setting must reach the walk, including after refusal. Do not admit another start during that wait.
 - Dec 19, 5:09 PM MT. Keep the desktop instructions in step with the panel for stowing and taking both tools. Restore the two lines, not a change to the tests.
+- Dec 19, 5:34 PM MT. Lead ruling under 007.6, 002 Part A rule 5 and 004 rule 10: only the four idle ignored transfer duplicates 2571/{builder,reader,deltaD,deltaP}/text.json.xz removed. Original retained, 1,502,692 bytes, SHA256 5eb0a08e630214c18ddf8d2709c2d812fec2080aae5cc606405c001643278830. Four allocations of 1,507,328 bytes released (6,029,312 bytes). Restore instructions in out/work/dec19-0905-instruments/2586/strand2596/copies.md. No broader removal allowed.
+- Dec 19, 6:07 PM MT. Accept the six changes from 529bff4e63 after fresh checks on the corrected guide. Both starts report the same availability. Preserve the turning choice made while a headset request is pending. The controls do not start a second expedition. No headset or visual approval inferred.
 
 ## Calls by the manager
 
@@ -1435,7 +1438,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: about 18 MB free (MEASURED Dec 19, 5:09 PM MT), below the reserve. No project run on the lead’s machine.
+- Disk: 11,763,712 bytes available on the lead at 6:06 PM MT Dec 19, below reserve. No local project runs, new checkouts, installs or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1455,8 +1458,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 18: confirm the clue works from a walking position. Keep the mural words and torrents listed as temporary. The reset observer, private update, hosted walk and physical headset remain open. No check removed or reduced.
 - Dec 19: 86 of 95 slow selections verified on 61f5f9fae6. Nine open: four interrupted, one changed cache identity, four excluded or deferred. No automatic join. Require separate proof of offline isolation with loopback before ordinary start.
 - Dec 19: the ordinary desktop start, reset observer, private update, hosted walk and physical headset check remain open. Keep all stopped steps, including H8 and H12, closed to retries. No new film or sound.
-- Dec 19: test both settings across refusal, rejection and success. Then check types, build, all quick tests and six slow selections on the new version. Run the changed page test alone. Do not borrow earlier passes.
-- Dec 19: the first guide revision failed two checks. Keep the temporary file identity question separate from those failures. Require fresh evidence on the correction and keep all previous stops.
+- Dec 19: ordinary desktop proof still owed. Require independently verified loopback-only isolation and read-only inputs. No retry of the stopped host check. The replacement is a design, not a run.
+- Dec 19: keep the two earlier guide failures and the separate temporary file question on their original revisions. The corrected start passed its own quick and six selected slow checks.
 
 ## Review items not done
 
@@ -1475,7 +1478,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 19, 5:09 PM MT. The corrected start is under separate local checks. Earlier full page check remains separate. No visitor walk, upload, film or sound job. Wake-up remains set.
+- Dec 19, 6:07 PM MT. No active build or browser job. The entry machine is held, no desktop launch authorized. No upload, film or sound job. Scheduled wake-up remains set.
 
 ## Running agents
 
@@ -1518,15 +1521,17 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | quince_path_runner | Dec 19 | 3c613a3b6e | Type check passed. Failed build held. |
 | quince_desk_runner | Dec 19 | 3c613a3b6e | 167 passes in retained reports; outer C19 return unknown. Held. |
 | quince_suite_runner | Dec 19 | 3c613a3b6e | Earlier quick check failed; retained evidence. Idle. |
-| glade_guide_builder | Dec 19 | isolated start | Revised guide and controls returned. Fresh comparison prepared, not released. |
+| glade_guide_builder | Dec 19 | isolated start | Guide and simulated comparison returned. Earlier versions kept separate. |
 | island_page_runner | Dec 19 | 52af2fd93c | Checked scope and revised refusal test as text. Returned. |
 | basin_entry_runner | Dec 19 | aaa1fe4521 | Earlier focused checks returned, no transfer. |
 | basin_quick_runner | Dec 19 | aaa1fe4521 | Earlier quick checks failed. Retain the evidence. |
-| basin_page_runner | Dec 19 | aaa1fe4521 | Earlier page check in isolation; drain and report only. |
+| basin_page_runner | Dec 19 | aaa1fe4521 | Earlier page work stays separate. No result borrowed for the corrected build. |
 | spit_page_runner | Dec 19 | isolated setup | Stopped before Git. No retry. |
-| spit_entry_runner | Dec 19 | 529bff4e63 | Corrected build measured. First page check released separately. |
-| spit_quick_runner | Dec 19 | 529bff4e63 | Type check passed. Build checks; full quick set still owed. |
-| spit_screen_runner | Dec 19 | 529bff4e63 | Matched the corrected build. Page preparation, not a page result. |
+| spit_entry_runner | Dec 19 | 529bff4e63 | 56 focused checks passed. Custody only, held before the ordinary desktop test. |
+| spit_quick_runner | Dec 19 | 529bff4e63 | Types passed, 5,533 quick passes and two expected skips. Idle. |
+| spit_screen_runner | Dec 19 | 529bff4e63 | 111 page checks passed. Idle. |
+| strand_join_deputy | Dec 19 | b86a56f27c | Join checked. Stopped after failed push; lead recovered the exact commit. |
+| islet_host_reviewer | Dec 19 | desktop preparation | New isolated test design returned, inactive. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1617,6 +1622,7 @@ none
 - Dec 18, 2026, 2:47:39 to 2:47:41 PM MT: main forward from bb5f5465f to edbf1877b, seven commits. One push on the lead's word, head and tree verified. No Vercel mark.
 - Dec 18, 2026, 4:03:14 to 4:03:16 PM MT: main forward from edbf1877b to 6a67d96cd, three commits. One push on the lead's word, head and tree verified.
 - Dec 18, 2026, 9:42:20 to 9:42:22 PM MT: main advanced from 6a67d96cd to eec1320e5, nine commits. One nonforce push. Head and tree verified.
+- Dec 19, 2026, 6:04:13 PM MT: isolated push of b86a56f27c failed before authentication (exit 128). No repeat there. Remote main still at 65cfa90956 at 6:04:26 and 6:05:07 PM. Lead verified the exact commit and fast-forwarded the records checkout for one ordinary push with this log. Verify the remote separately.
 
 ## Session log
 
@@ -3823,6 +3829,23 @@ none
 - Corrected 529bff4e63, sole parent a30cfd3b92, restores just those two lines against the earlier proposed change. It stays private. Three fresh copies each passed supply and provision. The type check returned zero with empty streams.
 - MEASURED: two silent builds took 6.931 and 6.866 seconds. The complete manifests matched, 715 entries, 585 models, 364,049,098 bytes. No browser or headset success inferred. Finish the separate page, quick and focused checks before any join.
 - No new score, render, sound call or upload. Quality clock stopped. Ordinary start, return observer, physical headset and private hosted walk are still unverified.
+- Dec 19, 2026, 6:07 PM MT. MEASURED on 529bff4e63: 5,533 quick, 56 focused and 111 page checks passed (5,700 total); two expected audio skips. Six selected slow files, including the changed page file on its own. Three silent builds matched across all 715 files, 364,049,098 bytes. Type check passed. Earlier failed guide not counted.
+- Separate simulated comparisons: missing accessibility values fell from 22 to zero and turning mismatches from six to zero. These comparisons are not tests of a headset. MEASURED evidence index: 2586/strand2596/N2613.json, 23 pins verified, SHA256 22dead883e37ee17c1a94ab03d9775745494e1c86eeed3f225ced3e31b79dace.
+- Joined tree ab625f499e4831f15d69caa3f81ede75e3623f31, parents 65cfa90956 and 529bff4e63 at b86a56f27c. Type, parts and approved-picture checks passed; join: 98 commands and 201 waits; commit: 47 and 94. Register: 352 built, two stand-ins (mural clue and escape torrents), two ended. Not a visual score.
+- Push stopped after 33 earlier commands. Two exits 128 and two signal 9 waits; the forced list names both signalled children. No further deputy action. Lead recovered the unchanged merge, verified its commit bytes, parents, listing and exact six-file difference. Only this log follows it. No private deployment.
+- The isolated desktop plan is not released. The first host check stopped over a process-group assumption, not a game result. Keep all holds and history; no clock start, manager mail, film, paid sound, score or completion. Quality clock paused at 95.955 of 156 hours. Ledger 1,937 of 3,000 credits.
+- Superseded Status, Open items, Running jobs and Running agents:
+- Open step: Dec 19, 2026, 5:09 PM MT. Two corrected builds match. Finish the start, page and quick checks in isolation. Compare both turn settings during headset requests. Keep the earlier failed revision apart. No join yet.
+- Open step: prove the revised desktop start, then the private update and the hosted walk. Retain the reset observer and headset checks. The earlier stepped local walk does not answer these.
+- Disk: about 18 MB free (MEASURED Dec 19, 5:09 PM MT), below the reserve. No project run on the lead’s machine.
+- Dec 19: test both settings across refusal, rejection and success. Then check types, build, all quick tests and six slow selections on the new version. Run the changed page test alone. Do not borrow earlier passes.
+- Dec 19: the first guide revision failed two checks. Keep the temporary file identity question separate from those failures. Require fresh evidence on the correction and keep all previous stops.
+- Dec 19, 5:09 PM MT. The corrected start is under separate local checks. Earlier full page check remains separate. No visitor walk, upload, film or sound job. Wake-up remains set.
+- | glade_guide_builder | Dec 19 | isolated start | Revised guide and controls returned. Fresh comparison prepared, not released. |
+- | basin_page_runner | Dec 19 | aaa1fe4521 | Earlier page check in isolation; drain and report only. |
+- | spit_entry_runner | Dec 19 | 529bff4e63 | Corrected build measured. First page check released separately. |
+- | spit_quick_runner | Dec 19 | 529bff4e63 | Type check passed. Build checks; full quick set still owed. |
+- | spit_screen_runner | Dec 19 | 529bff4e63 | Matched the corrected build. Page preparation, not a page result. |
 - Superseded Status, Latest pictures, Open items and Running jobs:
 - Open step: Dec 19, 2026, 4:10 PM MT. Review the prepared comparison of both starts and turn choice. Test the exact revisions before joining. The earlier desktop candidate stays separate. All holds stand.
 - Dec 19, 4:10 PM MT: unchanged unmarked local lantern pickup and dock reminder. Silent Preview 06 is still the newest finished walk. They predate the start revisions.
