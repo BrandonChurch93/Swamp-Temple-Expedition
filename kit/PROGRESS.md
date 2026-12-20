@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 11:48 AM MT. Independently check the revised mural visit and late headset entry proposals, separately from the graphics warning. No release. Reset is measured in simulation only. Require the first resumed frame and later movement. Preserve all previous stops. No further GPU submission.
+- Open step: Dec 20, 12:47 PM MT. Seek an independent runner. Check the headset guard before input. Require the first resumed frame and later movement. Preserve all holds. No further GPU submission.
 - Open step: keep all slow checks owed by the loading change. Resolve the test runner's directory scan against the holds before considering any isolated run. No changed check or bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second and resume.
@@ -345,7 +345,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 8:40 AM MT. The same unmarked Boardwalk and Gate views and earlier silent Preview 06 remain newest. The control simulation made no pictures.
 - Dec 20, 9:17 AM MT. Boardwalk and Gate remain the newest unmarked views. No new game frame from the first GPU upload. The previous silent Preview 06 remains the latest finished preview.
 - Dec 20, 9:40 AM MT. Latest Picture 1, Boardwalk, and Latest Picture 2, Gate, remain the latest unmarked views. Silent Preview 06 remains the latest finished preview. No GPU frame.
-- Dec 20, 11:48 AM MT. Latest Picture 1: Boardwalk after the cut, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked local stepped replay frames. Preview 06, Whole Experience, still the latest finished preview, silent. No new frame.
+- Dec 20, 12:47 PM MT. Latest Picture 1, Boardwalk after the cut, tick 4440. Latest Picture 2, Gate open, tick 13860. Earlier unmarked stepped replay views. Silent Preview 06, Whole Experience, remains newest. No fresh frame.
 
 ## Clock
 
@@ -1533,6 +1533,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Private copy unchanged by this work. Served revision unknown. The later offline review stopped on unexpected processes. No new host probe.
 - Do not join the first mural proposal: it changes the headset call required by an existing check. The revision separates room tracking from display. Confirm hidden departures, restart and both sides of the twelve-second wait on the revision. Do not credit it with the earlier simulation.
 - Check headset success after drawing has stopped. Keep this separate from the notice shown after graphics recovery. Neither proposal was run. A late exit request need not mean the headset has closed. Confirm the real browser and headset separately.
+- Revised mural, delayed entry and warning checks ran in simulation only. Keep the first mural and first keyboard versions out. Check permanent stop before reading poses and triggers without disabling normal play after a refused exit.
+- No permission to retry dependency preparation after the monitor gap. Resolve shared teardown against the held paths before any project checks. Preserve full quick and every reached or doubtful slow check, including all eighteen walk and performance checks.
 
 ## Review items not done
 
@@ -1551,7 +1553,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 11:48 AM MT. Local waits ended. Both reviewers idle. No GPU submission. Prior container failed; stop and charges still unknown. Wake every fifteen minutes. An overlap starts nothing.
+- Dec 20, 12:47 PM MT. No local wait outstanding. Three builders idle. Dependency preparation stopped. Earlier GPU container failed; app stop and charges unknown. No resubmission. Wake every fifteen minutes. Overlaps add nothing.
 
 ## Running agents
 
@@ -1674,8 +1676,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
-| moss_controls_runner | Dec 20 | 348483bb34 | Restart and guide simulations returned. Warning and late entry reviewed as source only. Idle. |
-| bare_site_runner | Dec 20 | 348483bb34 | Independent reach, warning and late headset checks from source. No staging or launch. Idle. |
+| moss_controls_runner | Dec 20 | 348483bb34 | Returned paired headset, warning and keyboard simulations. Idle. |
+| bare_site_runner | Dec 20 | 348483bb34 | Checked the startup message and links in simulation. Idle. |
+| grove_capture_builder | Dec 20 | agent/capture-grove | Local candidate only. Dependency work stopped. Revised keyboard proposal separate. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -4510,6 +4513,27 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | moss_controls_runner | Dec 20 | 348483bb34 | Browser controls reviewed from source, without a launch. Idle. |
 | bare_site_runner | Dec 20 | 348483bb34 | Silent build and replay package lists compared. No staging. Idle. |
+
+### Dec 20, 2026, 12:47 PM MT · The mural on return and inputs after drawing stops
+
+- Main at 366020cbd3 before this entry, gameplay unchanged since 348483bb34. Local proposal e96d317b31 is separate, not joined. The dependency monitor gap reached 120.059455 ms. Work stopped. No retry.
+- Extracted code, not live play: across 253 inputs the revised mural cue reduced mismatches from 37 to zero. Six delayed headset grants never reported active after a permanent drawing stop. Actual exit unverified.
+- Of sixteen graphics warning cases, only failed startup changed. A separate page proposal cleared the stale denial and link in sixteen failed starts without changing eight controls. Actual speech unverified.
+- The corrected keyboard proposal blocked one restart, three pause changes and four help toggles. Twelve paired sequences, 92 keys on each side, 40 after the permanent stop. Not a browser test.
+- Source trace: the headset still samples inputs before the protected frame. Draft rushes3311-proposal.diff, 6401 bytes, SHA256 0226ee298c6d0249da1c595f2cd62efffd0a9c833c1bb8ad5f4daddd7a782d76. Not run, not joined. No live headset result.
+- Ordinary Begin through Boardwalk, pause over one second, first resumed frame, later movement, eighth mural on return, actual reset, private update, hosted walk and Quest remain open. No new frame, upload, paid sound, film, clock start or manager mail.
+- Handoff out/work/dec19-0905-instruments/resume3310.md SHA256 de2c6dbf62dd55f380f470e212f43738c655118e2cc08e93559f91224956f832. Quality paused: 95.955078 of 156 hours used, 60.044922 left. Ledger unchanged: 69 kept, 1,937 of 3,000 credits.
+
+Earlier entries preserved:
+
+- Open step: Dec 20, 11:48 AM MT. Independently check the revised mural visit and late headset entry proposals, separately from the graphics warning. No release. Reset is measured in simulation only. Require the first resumed frame and later movement. Preserve all previous stops. No further GPU submission.
+- Dec 20, 11:48 AM MT. Latest Picture 1: Boardwalk after the cut, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked local stepped replay frames. Preview 06, Whole Experience, still the latest finished preview, silent. No new frame.
+- Dec 20, 11:48 AM MT. Local waits ended. Both reviewers idle. No GPU submission. Prior container failed; stop and charges still unknown. Wake every fifteen minutes. An overlap starts nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| moss_controls_runner | Dec 20 | 348483bb34 | Restart and guide simulations returned. Warning and late entry reviewed as source only. Idle. |
+| bare_site_runner | Dec 20 | 348483bb34 | Independent reach, warning and late headset checks from source. No staging or launch. Idle. |
 
 ## From planning (Dec 1, 2026)
 
