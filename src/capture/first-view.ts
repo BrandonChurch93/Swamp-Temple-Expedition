@@ -199,7 +199,7 @@ export class FirstView {
     }
     const smooth = this.part<HTMLInputElement>(ids.smooth);
     smooth.checked = this.doors.smooth;
-    smooth.addEventListener('change', () => { if (this.now === 'ready') this.doors.setSmooth(smooth.checked); });
+    smooth.addEventListener('change', () => { if (this.now === 'ready' || this.now === 'entering') this.doors.setSmooth(smooth.checked); });
 
     begin.addEventListener('click', () => this.begin(this.offered));
     this.part(ids.onScreen).addEventListener('click', () => this.begin(false));
@@ -272,11 +272,18 @@ export class FirstView {
     return this.stands;
   }
 
+  /** Once loading ends, both starts follow the same guard, even if the flat choice is not shown until later. */
+  private startButtons(): void {
+    for (const id of [FIRST_VIEW_IDS.begin, FIRST_VIEW_IDS.onScreen]) {
+      const button = this.part(id);
+      button.setAttribute('aria-disabled', String(this.now !== 'ready'));
+      button.removeAttribute('aria-describedby');
+    }
+  }
+
   private ready(): void {
     this.now = 'ready';
-    const begin = this.part(FIRST_VIEW_IDS.begin);
-    begin.setAttribute('aria-disabled', 'false');
-    begin.removeAttribute('aria-describedby');
+    this.startButtons();
     // The box may have been set while the world loaded: the old box takes its state now, where it is wired.
     this.doors.setSmooth(this.part<HTMLInputElement>(FIRST_VIEW_IDS.smooth).checked);
     this.part(FIRST_VIEW_IDS.say).textContent = READY_WORDS;
@@ -298,8 +305,7 @@ export class FirstView {
       return;
     }
     this.now = 'entering';
-    const begin = this.part(FIRST_VIEW_IDS.begin);
-    begin.setAttribute('aria-disabled', 'true');
+    this.startButtons();
     void this.doors.enterSession().then((entered) => entered, () => false).then((entered) => {
       if (this.now !== 'entering') return;
       if (entered) {
@@ -307,7 +313,7 @@ export class FirstView {
         return;
       }
       this.now = 'ready';
-      begin.setAttribute('aria-disabled', 'false');
+      this.startButtons();
     });
   }
 

@@ -78,8 +78,8 @@ const framesHeld = () => {
 };
 /** A browser that offers a headset session and gives none: every ask of a session is counted and refused. */
 const OFFERED = `(() => { window.sessionsAsked = 0; const xr = { isSessionSupported: async () => true, requestSession: async () => { window.sessionsAsked += 1; throw new Error('the stub gives no session'); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
-/** A browser that offers a headset session and never answers an ask of one: every ask is counted and stays open. */
-const PENDING = `(() => { window.sessionsAsked = 0; const xr = { isSessionSupported: async () => true, requestSession: () => { window.sessionsAsked += 1; return new Promise(() => {}); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
+/** A browser that offers a headset session and counts each ask, leaving it open until the case refuses it. */
+const PENDING = `(() => { window.sessionsAsked = 0; const xr = { isSessionSupported: async () => true, requestSession: () => { window.sessionsAsked += 1; return new Promise((_, reject) => { window.refusePending = () => reject(new Error('the stub gives no session')); }); }, addEventListener() {}, removeEventListener() {} }; Object.defineProperty(Navigator.prototype, 'xr', { get: () => xr, configurable: true }); })();`;
 /**
  * The headset emulator (iwer, a dev dependency), put into the page by the browser's driver before the page's own
  * code runs, as tests/core/page.test.mjs puts it: no file of a site holds it. Every ask of a session is counted.
@@ -139,7 +139,7 @@ async function openAt(search, { init = [], size = SIZE, hold = false } = {}) {
 }
 
 /** What the first view is on the page now, in words and numbers. */
-const viewNow = (page) => page.evaluate((ids) => {
+const viewNow = (page, readStarts = false) => page.evaluate(({ ids, readStarts }) => {
   const at = (id) => document.getElementById(id);
   const shown = (id) => { const part = at(id); return Boolean(part) && part.getClientRects().length > 0; };
   const state = window.showcase && typeof window.showcase.state === 'function' ? window.showcase.state() : null;
@@ -157,6 +157,14 @@ const viewNow = (page) => page.evaluate((ids) => {
     say: at(ids.say).textContent,
     sentence: shown(ids.sentence) ? at(ids.sentence).textContent : null,
     session: shown(ids.session),
+    starts: readStarts ? [ids.begin, ids.onScreen].map((id) => {
+      const button = at(id);
+      return {
+        id, shown: shown(id), disabled: button.disabled, tabIndex: button.tabIndex,
+        unavailable: button.getAttribute('aria-disabled'), description: button.getAttribute('aria-describedby'),
+        border: getComputedStyle(button).borderTopStyle,
+      };
+    }) : null,
     panels: [ids.howPanel, ids.creditsPanel].filter((id) => shown(id)),
     expanded: [ids.how, ids.credits].map((id) => at(id).getAttribute('aria-expanded')),
     buttons: [...at(ids.view).querySelectorAll('button, input')].filter((one) => one.getClientRects().length > 0).map((one) => one.id),
@@ -165,7 +173,7 @@ const viewNow = (page) => page.evaluate((ids) => {
     tick: state ? state.tick : null,
     world: Boolean(window.showcase && typeof window.showcase.state === 'function'),
   };
-}, FIRST_VIEW_IDS);
+}, { ids: FIRST_VIEW_IDS, readStarts });
 
 /** One frame of the display, handed out STEP_MS after the one before it; how many asks of the page it ran. */
 const frame = (page) => page.evaluate((ms) => window.frame(ms), STEP_MS);
@@ -484,14 +492,24 @@ describe('where the first view stands', () => {
   }, TEST_MS);
 });
 
+function expectStarts(view, state) {
+  const ready = state === 'ready';
+  expect(view.starts, state).toEqual([FIRST_VIEW_IDS.begin, FIRST_VIEW_IDS.onScreen].map((id) => ({
+    id, shown: true, disabled: false, tabIndex: 0,
+    unavailable: ready ? 'false' : 'true', description: state === 'loading' ? 'loading' : null,
+    border: ready ? 'solid' : 'dashed',
+  })));
+}
+
 describe('where the browser offers a headset session', () => {
   it('the small button of the flat screen and the box of smooth turning stand under Begin and are met by Tab in that order; the box holds the old box\'s state and sets it; the small button starts the walk and asks no session', async () => {
     const { page, said } = await openAt('', { init: [OFFERED] });
     await lineGone(page);
     const ids = FIRST_VIEW_IDS;
     await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, ids.session);
-    const now = await viewNow(page);
+    const now = await viewNow(page, true);
     expect(now.buttons).toEqual([ids.begin, ids.onScreen, ids.smooth, ids.how, ids.credits]);
+    expectStarts(now, 'ready');
     expect(await page.evaluate((id) => document.getElementById(id).textContent, ids.onScreen)).toBe(copy.ON_THIS_SCREEN_WORDS);
     expect(await page.evaluate((id) => document.getElementById(id).labels[0].textContent.trim(), ids.smooth), 'the box is named by its label').toBe(copy.SMOOTH_TURNING_WORDS);
     await roundByTab(page, [ids.begin, ids.onScreen, ids.smooth, ids.how, ids.credits]);
@@ -532,16 +550,44 @@ describe('where the browser offers a headset session', () => {
     }, FIRST_VIEW_IDS.begin);
     expect(inPress, 'the session is asked from the same press').toBe(1);
     await framesPass(page, 12);
-    const asking = await viewNow(page);
+    const asking = await viewNow(page, true);
+    expectStarts(asking, 'entering');
+    expect(asking.focus).toBe(FIRST_VIEW_IDS.begin);
     expect([asking.stands, asking.covered, asking.cannotPress, asking.tick], 'the walk waits while the session is asked').toEqual([true, true, 'true', 0]);
     // No press is taken meanwhile: neither a second ask, nor the flat walk.
     await page.keyboard.press('Enter');
     await page.evaluate((id) => document.getElementById(id).click(), FIRST_VIEW_IDS.onScreen);
+    const boxes = () => page.evaluate((id) => ({
+      first: document.getElementById(id).checked, old: document.getElementById('smooth').checked,
+      turn: window.showcase.info().world.headset?.turn ?? null,
+    }), FIRST_VIEW_IDS.smooth);
+    const initial = CONFIG.walk.turn.headset === TURNS[1];
+    expect(await boxes()).toEqual({ first: initial, old: initial, turn: CONFIG.walk.turn.headset });
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    expect((await viewNow(page)).focus).toBe(FIRST_VIEW_IDS.smooth);
+    await page.keyboard.press('Space');
+    const chosen = { first: !initial, old: !initial, turn: TURNS[initial ? 0 : 1] };
+    expect(await boxes()).toEqual(chosen);
+    expect((await viewNow(page)).tick).toBe(0);
     await framesPass(page, 12);
-    const still = await viewNow(page);
+    const still = await viewNow(page, true);
     expect([still.stands, still.covered, still.tick]).toEqual([true, true, 0]);
+    expectStarts(still, 'entering');
     expect(await page.evaluate(() => window.sessionsAsked)).toBe(1);
     expect(told(said)).toEqual([]);
+    await page.evaluate(() => window.refusePending());
+    // The notice and the two controls settle in separate promise handlers.
+    await waitOnPage(page, ({ begin, onScreen }) => !document.getElementById('notice').hidden
+      && [begin, onScreen].every((id) => document.getElementById(id).getAttribute('aria-disabled') === 'false'), FIRST_VIEW_IDS);
+    const refused = await viewNow(page, true);
+    expectStarts(refused, 'ready');
+    expect(refused.focus).toBe(FIRST_VIEW_IDS.smooth);
+    expect([refused.stands, refused.covered, refused.tick]).toEqual([true, true, 0]);
+    expect(refused.notice).toContain('the stub gives no session');
+    expect(await boxes()).toEqual(chosen);
+    expect(await page.evaluate(() => window.sessionsAsked)).toBe(1);
+    expect(told(said)).toEqual([expect.stringContaining('No session was entered. ')]);
   }, TEST_MS);
 
   it('a browser that does not say within the bound whether it offers one is taken as offering none: the session\'s parts stay away, and Begin starts the flat walk', async () => {
@@ -603,13 +649,17 @@ describe('the lead\'s word SP-3: the world first, then the walker\'s own start',
     await plain.page.mouse.click(begin.x, begin.y);
     await plain.page.keyboard.press('Enter');
     await plain.page.keyboard.press('Space');
+    await plain.page.keyboard.press('Tab');
+    await plain.page.keyboard.press('Enter');
     // The lead's word SP-30 of Dec 14, 2026, point 2: the six frames are counted, and the tick read, only once the
     // page's own object is laid (src/capture/interface.ts lays it whole, after two awaited loads of src/main.ts).
     // The session's part, which this case waited for above, has its box long before that; under load the read
     // came first and found no tick at all. The wait is waitOnPage's own, PAGE_WAIT_MS, a third of the case's limit.
     await waitOnPage(plain.page, () => Boolean(window.showcase && typeof window.showcase.state === 'function'));
     await framesPass(plain.page, 6);
-    const held = await viewNow(plain.page);
+    const held = await viewNow(plain.page, true);
+    expectStarts(held, 'loading');
+    expect(held.focus).toBe(FIRST_VIEW_IDS.onScreen);
     expect([held.stands, held.beginShown, held.cannotPress, held.covered, held.tick]).toEqual([true, true, 'true', true, 0]);
     expect(held.inert, 'the old panel lies under the first view, inert').toContain('startPanel');
     expect(await plain.page.evaluate(() => window.sessionsAsked), 'no session was asked before the world is ready').toBe(0);
@@ -668,8 +718,9 @@ describe('the lead\'s word SP-3: the world first, then the walker\'s own start',
     expect(refused.notice).toBe(`${copy.COULD_NOT_ENTER_WORDS} ${noted[0].slice(noted[0].indexOf('No session was entered. ') + 'No session was entered. '.length)}`);
     // The walk waits: the first view stands with Begin to press again, the focus where it was, the cover on, no tick.
     await framesPass(page, 12);
-    const waiting = await viewNow(page);
+    const waiting = await viewNow(page, true);
     expect([waiting.stands, waiting.covered, waiting.cannotPress, waiting.focus, waiting.tick]).toEqual([true, true, 'false', FIRST_VIEW_IDS.begin, 0]);
+    expectStarts(waiting, 'ready');
     // The notice lies over the first view: at its own place it is what a pointer meets.
     expect(await page.evaluate(() => { const box = document.getElementById('notice').getBoundingClientRect(); const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2); return top ? top.id : null; })).toBe('notice');
     // The next press of Begin takes the notice away inside the press; refused again, the sentence is written anew.
@@ -677,13 +728,16 @@ describe('the lead\'s word SP-3: the world first, then the walker\'s own start',
     expect(inPress, 'the notice clears at the next press').toBe(true);
     await waitOnPage(page, () => !document.getElementById('notice').hidden);
     expect(await page.evaluate(() => window.sessionsAsked)).toBe(2);
-    expect((await viewNow(page)).notice).toBe(refused.notice);
+    const retry = await viewNow(page, true);
+    expect(retry.notice).toBe(refused.notice);
+    expectStarts(retry, 'ready');
     // The small button: the notice goes at its press, and the walk starts on the flat screen.
     await page.focus(`#${FIRST_VIEW_IDS.onScreen}`);
     await page.keyboard.press('Enter');
     await waitOnPage(page, () => window.showcase.state().tick > 0);
     const flat = await viewNow(page);
     expect([flat.stands, flat.covered, flat.notice]).toEqual([false, false, null]);
+    expect(flat.buttons).toEqual([]);
     expect(await page.evaluate(() => window.sessionsAsked)).toBe(2);
     // The old panel's button, now free: refused, the same sentence; at its next press the notice goes inside the press.
     await page.evaluate(() => document.getElementById('enter').click());
