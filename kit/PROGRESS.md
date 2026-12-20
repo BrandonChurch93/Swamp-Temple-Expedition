@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 19, 2026, 4:10 PM MT. Review the prepared comparison of both starts and turn choice. Test the exact revisions before joining. The earlier desktop candidate stays separate. All holds stand.
+- Open step: Dec 19, 2026, 5:09 PM MT. Two corrected builds match. Finish the start, page and quick checks in isolation. Compare both turn settings during headset requests. Keep the earlier failed revision apart. No join yet.
 - Open step: prove the revised desktop start, then the private update and the hosted walk. Retain the reset observer and headset checks. The earlier stepped local walk does not answer these.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -324,7 +324,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 19, 1:15 PM MT: unchanged local lantern pickup and dock reminder; silent Preview 06 remains newest. No new desktop or headset footage.
 - Dec 19, 2:14 PM MT: same two local lantern checks and earlier silent Preview 06. No new views of the revised start or headset footage.
 - Dec 19, 3:10 PM MT: same two unmarked local desktop views, lantern pickup and dock reminder. The earlier silent Preview 06 remains newest. No recording of the proposed entry change.
-- Dec 19, 4:10 PM MT: unchanged unmarked local lantern pickup and dock reminder. Silent Preview 06 is still the newest finished walk. They predate the start revisions.
+- Dec 19, 5:09 PM MT: same unmarked local lantern pickup and dock reminder. Preview 06 remains the newest finished silent walk. None shows the revised start.
 
 ## Clock
 
@@ -1259,6 +1259,7 @@ none
 - Dec 19, 3:10 PM MT. Count E8 after drain, H10 with its own evidence, G3–G5 on the separate run. Keep H6 out. G8 reported a gap above 100 ms and no post-check; no credit or retry.
 - The start choices should tell assistive technology when each can be used. Keep the same press checks. The isolated comparison does not stand for a browser test, the project suite or the older desktop candidate.
 - Dec 19, 4:10 PM MT. Keep Smooth turning usable while the browser decides on headset access. The chosen setting must reach the walk, including after refusal. Do not admit another start during that wait.
+- Dec 19, 5:09 PM MT. Keep the desktop instructions in step with the panel for stowing and taking both tools. Restore the two lines, not a change to the tests.
 
 ## Calls by the manager
 
@@ -1434,7 +1435,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: about 35 MB free (MEASURED Dec 19, 4:10 PM MT), under `work.freeDiskGb`. Keep project runs off the lead's machine.
+- Disk: about 18 MB free (MEASURED Dec 19, 5:09 PM MT), below the reserve. No project run on the lead’s machine.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1455,6 +1456,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 19: 86 of 95 slow selections verified on 61f5f9fae6. Nine open: four interrupted, one changed cache identity, four excluded or deferred. No automatic join. Require separate proof of offline isolation with loopback before ordinary start.
 - Dec 19: the ordinary desktop start, reset observer, private update, hosted walk and physical headset check remain open. Keep all stopped steps, including H8 and H12, closed to retries. No new film or sound.
 - Dec 19: test both settings across refusal, rejection and success. Then check types, build, all quick tests and six slow selections on the new version. Run the changed page test alone. Do not borrow earlier passes.
+- Dec 19: the first guide revision failed two checks. Keep the temporary file identity question separate from those failures. Require fresh evidence on the correction and keep all previous stops.
 
 ## Review items not done
 
@@ -1473,7 +1475,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 19, 4:10 PM MT. Simulated comparison prepared only. No test, upload, visitor run, film or sound in progress. Wake-up remains set.
+- Dec 19, 5:09 PM MT. The corrected start is under separate local checks. Earlier full page check remains separate. No visitor walk, upload, film or sound job. Wake-up remains set.
 
 ## Running agents
 
@@ -1518,6 +1520,13 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | quince_suite_runner | Dec 19 | 3c613a3b6e | Earlier quick check failed; retained evidence. Idle. |
 | glade_guide_builder | Dec 19 | isolated start | Revised guide and controls returned. Fresh comparison prepared, not released. |
 | island_page_runner | Dec 19 | 52af2fd93c | Checked scope and revised refusal test as text. Returned. |
+| basin_entry_runner | Dec 19 | aaa1fe4521 | Earlier focused checks returned, no transfer. |
+| basin_quick_runner | Dec 19 | aaa1fe4521 | Earlier quick checks failed. Retain the evidence. |
+| basin_page_runner | Dec 19 | aaa1fe4521 | Earlier page check in isolation; drain and report only. |
+| spit_page_runner | Dec 19 | isolated setup | Stopped before Git. No retry. |
+| spit_entry_runner | Dec 19 | 529bff4e63 | Corrected build measured. First page check released separately. |
+| spit_quick_runner | Dec 19 | 529bff4e63 | Type check passed. Build checks; full quick set still owed. |
+| spit_screen_runner | Dec 19 | 529bff4e63 | Matched the corrected build. Page preparation, not a page result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -3810,6 +3819,15 @@ none
 - These are separate emulator checks, not a continuous walk or hardware result. Hint height was 1.649999976 m against 1.65 m. Four interrupted observations: H9, G2, G7 and G8. H6 remains excluded separately.
 - MEASURED in isolation against 245da11bee: both compilations used the same 62 inputs. In 19 observations, the flat choice lacked 22 accessibility values before and none after. All other recorded fields matched, including focus and accepted presses.
 - Earlier compiler packaging failure kept separate. Reviewed the desktop and Quest guide drafts against 21 inputs, including controls and restart timing. Neither proposal is on main. No hosted update, film, paid call or new score. Clock paused.
+- Dec 19, 2026, 5:09 PM MT. MEASURED on isolated aaa1fe4521: 5,531 quick tests passed, two guide checks failed, two skipped. The panel and desktop guide disagreed on tool storage. No test weakened.
+- Corrected 529bff4e63, sole parent a30cfd3b92, restores just those two lines against the earlier proposed change. It stays private. Three fresh copies each passed supply and provision. The type check returned zero with empty streams.
+- MEASURED: two silent builds took 6.931 and 6.866 seconds. The complete manifests matched, 715 entries, 585 models, 364,049,098 bytes. No browser or headset success inferred. Finish the separate page, quick and focused checks before any join.
+- No new score, render, sound call or upload. Quality clock stopped. Ordinary start, return observer, physical headset and private hosted walk are still unverified.
+- Superseded Status, Latest pictures, Open items and Running jobs:
+- Open step: Dec 19, 2026, 4:10 PM MT. Review the prepared comparison of both starts and turn choice. Test the exact revisions before joining. The earlier desktop candidate stays separate. All holds stand.
+- Dec 19, 4:10 PM MT: unchanged unmarked local lantern pickup and dock reminder. Silent Preview 06 is still the newest finished walk. They predate the start revisions.
+- Disk: about 35 MB free (MEASURED Dec 19, 4:10 PM MT), under `work.freeDiskGb`. Keep project runs off the lead's machine.
+- Dec 19, 4:10 PM MT. Simulated comparison prepared only. No test, upload, visitor run, film or sound in progress. Wake-up remains set.
 - Dec 19, 2026, 4:10 PM MT. MEASURED from text on 52af2fd93c: two reviews agreed on the scope of start and guide changes. No changed dependency in 18 walk and performance paths. Not a run.
 - Checked 167 common source files, 11 data files and 11 scene entries. The list includes 401 quick and 95 slow selections. Six slow checks apply: first view page and world, overlay, headset explanation, site and page.
 - The draft checks focus on Smooth turning after refusal and waits for the notice and both buttons. It passes changes during a pending request. Draft guides clarify late offers, tool storage, disc recovery and turning.
