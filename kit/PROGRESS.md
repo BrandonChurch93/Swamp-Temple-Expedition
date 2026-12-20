@@ -35,9 +35,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 2026, 12:56 AM MT. Keep 804681e3c5 separate. Of 61 selected slow checks, 41 remain. Next: independent review of the unstarted escape, stone and message checks. Preserve every stop. Never repeat completed work.
-- Open step: verify runner, original evidence, isolation and time before separate appointment, check, preparation and run approvals. Deadline 2:20 AM MT or earlier appointment limit. No release. The boat configuration check needs independent host and cache evidence.
-- Open step: test mural return clipping and occlusion. Qualify isolated native graphics and read-only inputs. Begin once, reach Boardwalk, advance, pause over one second and resume. Separate reset, private update, hosted walk and headset.
+- Open step: Dec 20, 2026, 1:56 AM MT. Keep 804681e3c5 separate. Of 61 selected slow checks, 41 remain. The escape preparation stopped before play. No inherited launch, repeated probe, altered wrapper or retry.
+- Open step: review the revised graphics recovery draft against the original tests and refused headset notice. Check mural clipping at wide ratios without steering the player. Measures alone are not play. Keep every prior stop.
+- Open step: qualify isolated native graphics, offline loopback and read-only inputs. Begin once, advance to Boardwalk, pause over one second and resume. Separately check reset, private update, hosted walk and headset.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -334,6 +334,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 19, 11:00 PM MT. Earlier unmarked local lantern pickup and dock reminder remain newest. Silent Preview 06 remains the latest finished walk. None shows the revised start or mural correction.
 - Dec 19, 11:57 PM MT. Latest unmarked pictures: the earlier local lantern pickup and dock reminder. Latest finished walk: silent Preview 06. All predate the revised start and the mural correction.
 - Dec 20, 12:56 AM MT. Latest unmarked pictures: earlier local lantern pickup and dock reminder. Silent Preview 06 remains the latest finished walk. These precede the changed start and mural spacing.
+- Dec 20, 1:56 AM MT. Earlier local lantern pickup and dock reminder remain newest. Silent Preview 06 remains the latest finished walk. All predate the revised start and mural placement.
 
 ## Clock
 
@@ -1281,6 +1282,8 @@ none
 - Preserve the fade and ordinary prompts. The proposed spacing is a calculation, not a change on main. No join until tested. Keep the temporary mural clue and escape torrents on the list.
 - Dec 20, 12:56 AM MT. Accept only the separately reviewed distant reminder and escape grit checks. Both finished before the later observer failure, with independent preparation, output, after-checks and journal entries. The overall attempt stays held.
 - Keep the flooded room result out of the count. The last observer lost track of a process. No finished after-check, no completed journal entry and no repeat. The recorded boat settings are not live play.
+- Dec 20, 1:56 AM MT. Keep all existing checks. Return the graphics recovery draft: it contradicts the earlier clear-notice check and can leave a lost-picture notice after a refused headset request.
+- Do not move the camera or shrink letters to fit an ultrawide screen. Check text movement instead. Hold the mural and escape drafts pending real checks. No change to play or scoring.
 
 ## Calls by the manager
 
@@ -1456,7 +1459,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 12,279,808 bytes free on the lead Dec 20, 12:56 AM MT, before this record. Below reserve. Keep the modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
+- Disk: 10,260,480 bytes free on the lead Dec 20, 1:56 AM MT, before this record. Below reserve. Preserve the modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1479,10 +1482,10 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 19: ordinary desktop proof still owed. Require independently verified loopback-only isolation and read-only inputs. No retry of the stopped host check. The replacement is a design, not a run.
 - Dec 19: keep the two earlier guide failures and the separate temporary file question on their original revisions. The corrected start passed its own quick and six selected slow checks.
 - Dec 19: ordinary start held. The export matched, but independent isolation, read-only inputs and browser identity remain unproved. No repeated host probe. No upload or claim about the current hosted version.
-- Dec 19: verify real framing, depth, legibility and comfort. On return 10 the left edge still clips the first numeral and the start of the reminder. The temporary mural clue and escape torrents remain open.
-- On 804681e3c5, 41 of 61 selected slow checks remain. Next candidates: 35, 81, 46 and separately 60. Keep 74 held, including its two expected failures. No quick or movement repeat.
-- Keep 23 and 76 held for independent offline isolation proof. No repeated host probe. No joining or deployment. Ordinary start, private update and hosted walk remain unverified.
-- Keep 6, 8, 62, 80, 17, 91 and 92 held. No emulator launches on 64 or 96 with possible internal retry. All exclusions, stopped steps and earlier holds stand. No inherited authority.
+- Dec 20: verify real framing, depth, legibility and comfort. The new proposal fits after the turn at 16:9 by calculation, not at 21:9. Check the reminder during the turn. Temporary mural clue and escape torrents remain open.
+- On 804681e3c5, 41 of 61 selected slow checks remain. Preparation for 35 stopped. Keep 74 held, including two expected failures. Boat settings need independent host, cache and isolation evidence. No fresh appointment under the 2:20 AM MT deadline.
+- Keep 23 and 76 held pending independent offline isolation proof. Qualify further browser checks before starting any. No repeat or shortened guards. No join or deployment. Ordinary start, private update and hosted walk unverified.
+- Hold 6, 8, 62, 80, 17, 91 and 92. No emulator starts on 64 or 96 with possible internal retries. All exclusions, stopped steps and earlier holds stand. No inherited authority.
 
 ## Review items not done
 
@@ -1501,7 +1504,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 12:56 AM MT. One independent static review only. No test, build, browser, recording, upload or sound job running. No launch authority. Fifteen-minute wake-up active.
+- Dec 20, 1:56 AM MT. One text revision only. No test, build, browser, upload, recording or sound job running. No launch authority. Fifteen-minute wake-up active.
 
 ## Running agents
 
@@ -1509,12 +1512,12 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 
 | Agent | Since | Branch | Work |
 | --- | --- | --- | --- |
-| `engine_builder` | Dec 2 | `agent/core` | `src/core`, `src/capture`, `tests/core`; the page file's machine |
-| `walk_builder` | Dec 2 | `agent/walk` | `src/walk` |
+| `engine_builder` | Dec 2 | `agent/core` | Core, capture and core tests. Graphics notice revision by Dec 20, 2:05 AM MT, stop 2:20 AM MT. Text only. |
+| `walk_builder` | Dec 2 | `agent/walk` | Walk. Returned escape setback test proposal. Idle. |
 | `tools_builder` | Dec 2 | `agent/tools` | `tools/`, `tests/tools` |
 | `sound_builder` | Dec 2 | `agent/sound` | the one buyer of sound; stopped: no call; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3 | `agent/scenes-near` | landing, boardwalk, crossing, causeway, gate, logrun |
-| `scenes_far_builder` | Dec 3 | `agent/scenes-far` | roots, flooded, sideroom, heart, escape. Returned fixed clue draft. Idle. |
+| `scenes_far_builder` | Dec 3 | `agent/scenes-far` | Roots, flooded, sideroom, heart, escape. Returned mural reader proposal. Idle. |
 | `hands_builder` | Dec 3 | `agent/hands` | `src/hands`. Returned reminder sizing draft. Idle. |
 | `creatures_builder` | Dec 3 | `agent/creatures` | alligator, spider |
 | `perform_builder` | Dec 3 | `agent/perform` | the takes and the slow runs |
@@ -1589,7 +1592,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | return_walk_engineer | Dec 19 | preparation | Walk checks. Idle. |
 | return_focus_engineer | Dec 19 | preparation | Focused checks. Idle. |
 | return_quick_engineer | Dec 19 | preparation | Quick checks. Idle. |
-| spacing_focus_runner | Dec 19 | isolated | Before and after. Idle. |
+| spacing_focus_runner | Dec 19 | isolated | Preparation observer stopped. No gameplay. Idle. |
 | spacing_quick_runner | Dec 19 | isolated | Type, build and quick evidence retained. Idle. |
 | spacing_build_runner | Dec 19 | isolated | Preparation stopped before escape checks. Hold. Idle. |
 | spacing_route_runner | Dec 19 | isolated | Preparation stopped before hands checks. Hold. Idle. |
@@ -1608,7 +1611,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | whole_world_builder | Dec 19 | preparation | Whole world checks held. Idle. |
 | hands_route_builder | Dec 19 | preparation | Seven checks proposed only. Idle. |
 | world_order_auditor | Dec 19 | independent | Offline isolation proof still needed. Idle. |
-| hands_order_auditor | Dec 19 | independent | Final static review of escape, stone and message proposal by Dec 20, 1:32 AM MT. No launch. |
+| hands_order_auditor | Dec 19 | independent | Returned final static review. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1707,6 +1710,7 @@ none
 - Dec 19, 2026, 11:00 PM MT. Fetch and merge check matched ba063093da. Only this progress record goes up. Verify the remote after pushing.
 - Dec 19, 2026, 11:57 PM MT. Fetch and fast-forward check matched e649e04cf3. This push covers only the progress record. Verify upstream after pushing.
 - Dec 20, 2026, 12:56 AM MT. Fetched and checked merge at 7f1f5e3b0c. Progress only. Verify remote after pushing.
+- Dec 20, 2026, 1:56 AM MT. Fetched and checked merge at bd2afd79d9. Progress only. Verify remote after pushing.
 
 ## Session log
 
@@ -4152,6 +4156,33 @@ none
 | spacing_focus_engineer | Dec 19 | preparation | Focused checks. Idle. |
 | spacing_play_reviewer | Dec 19 | independent | Partial evidence review. Idle. |
 | hands_order_auditor | Dec 19 | independent | Static review only. Idle. |
+
+- Dec 20, 2026, 1:56 AM MT. MEASURED: no further slow selection completed. Of 61 selected, 20 accepted with 376 ordinary passes. Retain the earlier quick and movement results on their own revision only.
+- COPPER2879-G stopped at 1:09 AM MT. F4pre ignored-file check: process observation race. The sampler failed before gameplay. No credit or retry. Evidence SHA256 7c504aa9ef845b228a912e8140da60bd956b4f912019e28bf6bb57e294a45ab4. No release for the boat settings.
+- Static reads only: escape setback test, mural reader and word spacing drafts reconstructed against checked inputs. No project typecheck, gameplay or merge. Graphics recovery correction requested at 1:53 AM MT. No existing assertion may be removed.
+- MEASURED by projection: 17 returns, 214 distinct poses, 2,273 ticks after turning. Whole pairs at 16:9 rise from 2,136 to 2,273 including all 1,678 fully opaque ticks. Four close views retain at least 14 pixels of padding.
+- During the turn, 41 to 45 whole pairs in 1,807 ticks. One reminder loses a tick on return 10 and fits again at tick 711. Do not infer visibility behind scenery, motion comfort or headset readability.
+- At 21:9, 644 ticks still clip, 469 fully opaque. Across 193 position groups, each permits vertical adjustment to fit by calculation. Not a single universal shift or proof of simultaneous separation.
+- Private handoff out/work/dec19-0905-instruments/resume2925.md SHA256 f1b8ff8c567d1344db744d2c66ace42586f0f42c98b4e3c32539dd3860fa4d61. Geometry reader SHA256 db8dc25ce1487fe460244116f499c8e9a7bc3f97743c1e25009caafc1074f820.
+- No game change joined, new render, upload, paid sound, manager mail, clock start, score or completion. Quality paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 credits of 3,000.
+- Previous open steps, disk, open items, job and helper lines retained whole:
+- Open step: Dec 20, 2026, 12:56 AM MT. Keep 804681e3c5 separate. Of 61 selected slow checks, 41 remain. Next: independent review of the unstarted escape, stone and message checks. Preserve every stop. Never repeat completed work.
+- Open step: verify runner, original evidence, isolation and time before separate appointment, check, preparation and run approvals. Deadline 2:20 AM MT or earlier appointment limit. No release. The boat configuration check needs independent host and cache evidence.
+- Open step: test mural return clipping and occlusion. Qualify isolated native graphics and read-only inputs. Begin once, reach Boardwalk, advance, pause over one second and resume. Separate reset, private update, hosted walk and headset.
+- Disk: 12,279,808 bytes free on the lead Dec 20, 12:56 AM MT, before this record. Below reserve. Keep the modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
+- Dec 19: verify real framing, depth, legibility and comfort. On return 10 the left edge still clips the first numeral and the start of the reminder. The temporary mural clue and escape torrents remain open.
+- On 804681e3c5, 41 of 61 selected slow checks remain. Next candidates: 35, 81, 46 and separately 60. Keep 74 held, including its two expected failures. No quick or movement repeat.
+- Keep 23 and 76 held for independent offline isolation proof. No repeated host probe. No joining or deployment. Ordinary start, private update and hosted walk remain unverified.
+- Keep 6, 8, 62, 80, 17, 91 and 92 held. No emulator launches on 64 or 96 with possible internal retry. All exclusions, stopped steps and earlier holds stand. No inherited authority.
+- Dec 20, 12:56 AM MT. One independent static review only. No test, build, browser, recording, upload or sound job running. No launch authority. Fifteen-minute wake-up active.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| `engine_builder` | Dec 2 | `agent/core` | `src/core`, `src/capture`, `tests/core`; the page file's machine |
+| `walk_builder` | Dec 2 | `agent/walk` | `src/walk` |
+| `scenes_far_builder` | Dec 3 | `agent/scenes-far` | roots, flooded, sideroom, heart, escape. Returned fixed clue draft. Idle. |
+| spacing_focus_runner | Dec 19 | isolated | Before and after. Idle. |
+| hands_order_auditor | Dec 19 | independent | Final static review of escape, stone and message proposal by Dec 20, 1:32 AM MT. No launch. |
 
 ## From planning (Dec 1, 2026)
 
