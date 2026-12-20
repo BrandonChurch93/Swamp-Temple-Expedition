@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 12:47 PM MT. Seek an independent runner. Check the headset guard before input. Require the first resumed frame and later movement. Preserve all holds. No further GPU submission.
+- Open step: Dec 20, 1:44 PM MT. Check refusal, accepted entry and immediate headset exit together. Require the first resumed frame, later movement and real reset. No project launch, join or further GPU submission.
 - Open step: keep all slow checks owed by the loading change. Resolve the test runner's directory scan against the holds before considering any isolated run. No changed check or bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second and resume.
@@ -345,7 +345,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 8:40 AM MT. The same unmarked Boardwalk and Gate views and earlier silent Preview 06 remain newest. The control simulation made no pictures.
 - Dec 20, 9:17 AM MT. Boardwalk and Gate remain the newest unmarked views. No new game frame from the first GPU upload. The previous silent Preview 06 remains the latest finished preview.
 - Dec 20, 9:40 AM MT. Latest Picture 1, Boardwalk, and Latest Picture 2, Gate, remain the latest unmarked views. Silent Preview 06 remains the latest finished preview. No GPU frame.
-- Dec 20, 12:47 PM MT. Latest Picture 1, Boardwalk after the cut, tick 4440. Latest Picture 2, Gate open, tick 13860. Earlier unmarked stepped replay views. Silent Preview 06, Whole Experience, remains newest. No fresh frame.
+- Dec 20, 1:44 PM MT. Latest Picture 1: Boardwalk after the cut, tick 4440. Latest Picture 2: Gate open, tick 13860. Earlier unmarked replay views. Silent Preview 06, Whole Experience, remains newest. No fresh frame.
 
 ## Clock
 
@@ -1533,8 +1533,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Private copy unchanged by this work. Served revision unknown. The later offline review stopped on unexpected processes. No new host probe.
 - Do not join the first mural proposal: it changes the headset call required by an existing check. The revision separates room tracking from display. Confirm hidden departures, restart and both sides of the twelve-second wait on the revision. Do not credit it with the earlier simulation.
 - Check headset success after drawing has stopped. Keep this separate from the notice shown after graphics recovery. Neither proposal was run. A late exit request need not mean the headset has closed. Confirm the real browser and headset separately.
-- Revised mural, delayed entry and warning checks ran in simulation only. Keep the first mural and first keyboard versions out. Check permanent stop before reading poses and triggers without disabling normal play after a refused exit.
-- No permission to retry dependency preparation after the monitor gap. Resolve shared teardown against the held paths before any project checks. Preserve full quick and every reached or doubtful slow check, including all eighteen walk and performance checks.
+- A refused headset start must leave Begin and the desktop choice available. An accepted visit may end before the first tracked frame. Check both and the first advancing display. No real browser or headset proof.
+- No retry after either dependency stop. Even a single test encounters shared teardown. Resolve the held paths before project checks. Keep full quick and every reached or doubtful slow check, including all eighteen walk and performance checks.
 
 ## Review items not done
 
@@ -1553,7 +1553,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 12:47 PM MT. No local wait outstanding. Three builders idle. Dependency preparation stopped. Earlier GPU container failed; app stop and charges unknown. No resubmission. Wake every fifteen minutes. Overlaps add nothing.
+- Dec 20, 1:44 PM MT. Four builders idle. All local waits ended. Dependency preparation stopped. Earlier GPU container failed; app stop and charges unknown. No resubmission. Wake every fifteen minutes. Overlaps add nothing.
 
 ## Running agents
 
@@ -1676,9 +1676,10 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
-| moss_controls_runner | Dec 20 | 348483bb34 | Returned paired headset, warning and keyboard simulations. Idle. |
-| bare_site_runner | Dec 20 | 348483bb34 | Checked the startup message and links in simulation. Idle. |
-| grove_capture_builder | Dec 20 | agent/capture-grove | Local candidate only. Dependency work stopped. Revised keyboard proposal separate. Idle. |
+| moss_controls_runner | Dec 20 | 348483bb34 | Both sets of paired headset simulations returned. Idle. |
+| bare_site_runner | Dec 20 | 348483bb34 | Shared teardown and diagnostic frame counting reviewed from source. Idle. |
+| grove_capture_builder | Dec 20 | agent/capture-grove | Revised frame count and five regression cases proposed separately. Not run. Idle. |
+| estuary_types_runner | Dec 20 | agent/capture-estuary | Combined candidate local only. Package check stopped before compiler. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -4534,6 +4535,32 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | moss_controls_runner | Dec 20 | 348483bb34 | Restart and guide simulations returned. Warning and late entry reviewed as source only. Idle. |
 | bare_site_runner | Dec 20 | 348483bb34 | Independent reach, warning and late headset checks from source. No staging or launch. Idle. |
+
+### Dec 20, 2026, 1:44 PM MT · Headset entry, permanent drawing faults and the first frame after pause
+
+- Records on 8d2af55af8 before this entry. Gameplay unchanged since 348483bb34. Isolated 783b8c98ec on that records parent combines the keyboard, mural, message, timing and headset work. No join, deployment or project test.
+- MEASURED in extracted code: 24 paired headset scenarios. Six stops with each hand changed. No pose or trigger reads on stopped callbacks. Healthy play continued when leaving stalled or was refused. Normal re-entry unchanged.
+- Seven separate pairs against draft 3347: three permanent graphics faults stopped further input, time and re-entry. A failed eye sample did not interrupt play. Confirmed exit rejected the earlier request. Normal play and temporary loss recovery unchanged.
+- Independent review found a missing diagnostic frame count after the second sample failed. Draft 3354 restores counting after an ordinary draw for diagnostics. Visitors count only after reset. Five new cases proposed, not run. No earlier result carried forward.
+- Source distinction: a refused start retains the first view. An accepted visit may end before tracking. No elapsed time is due on the first flat frame back. This predicts behavior, not live proof.
+- Synthetic pause observer: two valid sequences accepted and 24 invalid reports rejected. A late poll cannot prove a time jump. Multiple frames without a tick are valid. This changes no game code and does not clear the pause defect.
+- Dependency inspection stopped at the TypeScript launcher spelling. The archive matched the lock but ./bin/tsc differed from bin/tsc. Worker, guard and outer exits 1. No compiler or retry. The earlier monitor stop stands separately.
+- Still owed: Begin through Boardwalk with textures, pause over one second, first resumed frame then movement, eighth mural on return, actual reset, private update, hosted walk and Quest. No new frame, sound purchase, film, clock start or manager mail.
+- Handoff out/work/dec19-0905-instruments/resume3355.md SHA256 40766167c0bcc54b92f5c61d9407e1c976f07f9e19ce6ff7d31d74dd0068a52d. Quality paused at 95.955078 of 156 hours used, 60.044922 left. Ledger unchanged at 69 kept calls, 1,937 of 3,000 credits.
+
+Earlier entries preserved:
+
+- Open step: Dec 20, 12:47 PM MT. Seek an independent runner. Check the headset guard before input. Require the first resumed frame and later movement. Preserve all holds. No further GPU submission.
+- Dec 20, 12:47 PM MT. Latest Picture 1, Boardwalk after the cut, tick 4440. Latest Picture 2, Gate open, tick 13860. Earlier unmarked stepped replay views. Silent Preview 06, Whole Experience, remains newest. No fresh frame.
+- Revised mural, delayed entry and warning checks ran in simulation only. Keep the first mural and first keyboard versions out. Check permanent stop before reading poses and triggers without disabling normal play after a refused exit.
+- No permission to retry dependency preparation after the monitor gap. Resolve shared teardown against the held paths before any project checks. Preserve full quick and every reached or doubtful slow check, including all eighteen walk and performance checks.
+- Dec 20, 12:47 PM MT. No local wait outstanding. Three builders idle. Dependency preparation stopped. Earlier GPU container failed; app stop and charges unknown. No resubmission. Wake every fifteen minutes. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| moss_controls_runner | Dec 20 | 348483bb34 | Returned paired headset, warning and keyboard simulations. Idle. |
+| bare_site_runner | Dec 20 | 348483bb34 | Checked the startup message and links in simulation. Idle. |
+| grove_capture_builder | Dec 20 | agent/capture-grove | Local candidate only. Dependency work stopped. Revised keyboard proposal separate. Idle. |
 
 ## From planning (Dec 1, 2026)
 
