@@ -35,9 +35,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 2026, 3:51 AM MT. Verify which unstarted mural reading and first-view checks can run in isolation. Keep all previous stops. No inherited order, repeat, import or join.
-- Open step: the doorway tests lack proof of the final state. The desktop tests returned conflicting exit codes. Keep them separate from each other and from graphics recovery. No transfer of results.
-- Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. Begin once, load Boardwalk, advance, pause over one second and resume. Check reset, private update, hosted walk and physical headset separately.
+- Open step: Dec 20, 2026, 4:50 AM MT. Verify independent offline loopback, read-only inputs and sandboxed native graphics. Begin once, reach Boardwalk, advance, pause over one second and resume. No repeated host probe.
+- Open step: check return 8 first with the lantern and hands present. Check real reading time, overlap and clipping while turning and after. The shorter settled interval is 1.433 seconds in the calculation.
+- Open step: keep reset, private update, hosted walk and physical headset separate. Hold doorway, desktop, graphics and mural changes on their own evidence. No repeated launch, import, inherited order or join.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -337,6 +337,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 1:56 AM MT. Earlier local lantern pickup and dock reminder remain newest. Silent Preview 06 remains the latest finished walk. All predate the revised start and mural placement.
 - Dec 20, 2:54 AM MT. Newest unmarked pictures: the earlier local lantern pickup and dock reminder. Latest finished walk: silent Preview 06. All predate the revised start and mural spacing.
 - Dec 20, 3:51 AM MT. Latest unmarked local views: earlier lantern pickup and dock reminder. Latest finished walk: silent Preview 06. They predate the revised start and proposed mural spacing.
+- Dec 20, 4:50 AM MT. Earlier local lantern pickup and dock reminder remain newest. Silent Preview 06 is the latest finished walk. None shows the revised start or proposed mural spacing.
 
 ## Clock
 
@@ -1465,7 +1466,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 7,688,192 bytes free on the lead Dec 20, 3:51 AM MT before this record. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
+- Disk: 7,258,112 bytes free on the lead Dec 20, 4:50 AM MT before this record. Below reserve. Preserve the modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1489,7 +1490,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 19: keep the two earlier guide failures and the separate temporary file question on their original revisions. The corrected start passed its own quick and six selected slow checks.
 - Dec 19: ordinary start held. The export matched, but independent isolation, read-only inputs and browser identity remain unproved. No repeated host probe. No upload or claim about the current hosted version.
 - Dec 20: on 702bb8cc27, 22 of 62 selected slow groups passed, including 17 of 18 mandatory movement groups. Forty remain. Hold 43 after its timeout. Preserve the quick failures and incomplete final check.
-- Check actual screen clipping, reading and comfort during and after the turn. Projection and one desktop depth rule are not a picture. The widest margins can overlap. Temporary mural clue and escape torrents remain open.
+- Check whether the mural clue and dropped tool reminder can both be read before the fade. Their letter boxes fit in calculated views. This is not a playtest. The clue and escape torrents remain temporary.
+- Hold 11, 12 and 45. A check may launch a real recording process or read withheld tools. Captures with stopped frames, retries or substitute scenes cannot establish ordinary play.
 - Hold 27beaa0a91 and 7d3d57cece. The first lacks final state proof; the second has conflicting exit codes. Keep the graphics change and its earlier failures separate. No code joined.
 - Keep the 41 outstanding checks on 804681e3c5 separate. Preserve 35, 74 and all previous stops. Keep 23 and 76 held for independent isolation proof. No altered wrapper, repeated host probe or inherited authority.
 - Hold 6, 8, 62, 80, 17, 91 and 92. No emulator starts on 64 or 96 with possible internal retries. No deployment. Ordinary start, reset, private update, hosted walk and headset unverified.
@@ -1511,7 +1513,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 3:51 AM MT. All assignments ended. No build, test, browser, upload, recording or sound job running. No inherited launch. Fifteen-minute wake-up confirmed active.
+- Dec 20, 4:50 AM MT. Static reviews returned. No active order or inherited launch. No build, test, browser, recording, upload or sound job running. Fifteen-minute wake-up active.
 
 ## Running agents
 
@@ -1622,7 +1624,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | doorway_regression_runner | Dec 20 | 15a0e81629 | Doorway checks returned. Idle. |
 | recovery_test_runner | Dec 20 | bb17ad561c | Fixture failures and interrupted quick run. Held. Idle. |
 | cairn_integration_runner | Dec 20 | 6e2f7af9bb | Quick run interrupted. Idle. |
-| mural_comparison_runner | Dec 20 | 702bb8cc27 | Further movement checks returned. Boat check held. Idle. |
+| mural_comparison_runner | Dec 20 | 702bb8cc27 | Reviewed remaining browser and recording checks without starting them. Idle. |
 | ash_integration_runner | Dec 20 | 6e2f7af9bb | Shallow history failure retained. Idle. |
 | wren_whole_runner | Dec 20 | 702bb8cc27 | Whole movement results returned. Idle. |
 | sycamore_mural_runner | Dec 20 | 702bb8cc27 | Two quick failures and incomplete final check. Idle. |
@@ -4259,6 +4261,28 @@ none
 | --- | --- | --- | --- |
 | cairn_integration_runner | Dec 20 | 6e2f7af9bb | Combined doorway checks until 3:01 AM MT. No push. |
 | mural_comparison_runner | Dec 20 | 702bb8cc27 | Three further movement checks until 3:05 AM MT. Boat check held. |
+
+- Dec 20, 2026, 4:50 AM MT. MEASURED on recorded return paths, not in a browser: 17 of 18 crossed the four-metre trigger. Return 13 reached 3.996 metres, so no far reminder was due.
+- For all 17, the proposed spacing kept both sets of letter boxes separate and in frame at full opacity for at least 90 elapsed intervals at 60 Hz, or 1.50 seconds. Not a new acceptance rule.
+- At 16:9, 21:9 and 32:9, longest spans were 90 to 109 intervals. With the same anchors and no offsets, only seven, six and three returns reached 90 intervals. That comparison is not an earlier browser run.
+- Checked 61 adjoining ranges from 16:9 through 32:9. Sixteen returns fit the last 1.50 seconds after turning. Return 8 needed the last four turning ticks, 727 through 730. Level at 731. Last fully opaque tick 817.
+- Full opacity after turning lasted 1.433 to 1.800 seconds by calculation. At width 1,280, those four turning samples had at least 13.69 pixels to the edge and 24.31 between lines. Actual reading and comfort UNKNOWN.
+- STATED from static review: 10 and 59 may retry captures; 14 and 15 may relaunch. Group 24 holds production frames. Groups 28, 77 and 78 use substitutes. Groups 9 and 16 use custom lighting builds.
+- STATED: 11 may enumerate withheld tools or launch real capture children. Group 12 can start a sequence process even without output ready. Group 45 can read withheld tools. Held all three. No switch, waiver, launch or result transfer.
+- Movement still 22 of 62 selected groups, 17 of 18 mandatory, on 702bb8cc27. No additional pass. Keep the boat timeout, quick failures, missing doorway comparison and conflicting desktop exits. No game change joined.
+- Handoff out/work/dec19-0905-instruments/resume3031.md SHA256 967b6e3d60d6228f118a45ecf6a77320cd542debc272763f6b94e9850476f144. No upload, new picture, film, manager mail, paid sound, score or completion.
+- Quality clock paused at 95.955078 of 156 hours, 60.044922 left. Rechecked 69 kept calls, 1,937 credits of 3,000. Same earlier unmarked pictures and silent walk.
+- Previous open steps, disk, items, jobs and agent entry retained whole:
+- Open step: Dec 20, 2026, 3:51 AM MT. Verify which unstarted mural reading and first-view checks can run in isolation. Keep all previous stops. No inherited order, repeat, import or join.
+- Open step: the doorway tests lack proof of the final state. The desktop tests returned conflicting exit codes. Keep them separate from each other and from graphics recovery. No transfer of results.
+- Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. Begin once, load Boardwalk, advance, pause over one second and resume. Check reset, private update, hosted walk and physical headset separately.
+- Disk: 7,688,192 bytes free on the lead Dec 20, 3:51 AM MT before this record. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
+- Check actual screen clipping, reading and comfort during and after the turn. Projection and one desktop depth rule are not a picture. The widest margins can overlap. Temporary mural clue and escape torrents remain open.
+- Dec 20, 3:51 AM MT. All assignments ended. No build, test, browser, upload, recording or sound job running. No inherited launch. Fifteen-minute wake-up confirmed active.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| mural_comparison_runner | Dec 20 | 702bb8cc27 | Further movement checks returned. Boat check held. Idle. |
 
 ## From planning (Dec 1, 2026)
 
