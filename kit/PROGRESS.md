@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 9:17 AM MT. Verify the web, spider timing, three or four swings and descent to the flooded room with ordinary desktop inputs. Separate permissions for emitting the observer and checking the walk.
+- Open step: Dec 20, 9:40 AM MT. Desktop control simulation reached the look back. Next check ordinary browser input, not another simulation. GPU stop unconfirmed. No further submission. Preserve every previous stop.
 - Open step: keep all slow checks owed by the loading change. Resolve the test runner's directory scan against the holds before considering any isolated run. No changed check or bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second and resume.
@@ -344,6 +344,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 7:41 AM MT. MEASURED: new local stepped browser views, Boardwalk after the cut at tick 4,440 and Gate open at 13,860. Both unmarked, 320 by 180. Latest finished walk: earlier silent Preview 06.
 - Dec 20, 8:40 AM MT. The same unmarked Boardwalk and Gate views and earlier silent Preview 06 remain newest. The control simulation made no pictures.
 - Dec 20, 9:17 AM MT. Boardwalk and Gate remain the newest unmarked views. No new game frame from the first GPU upload. The previous silent Preview 06 remains the latest finished preview.
+- Dec 20, 9:40 AM MT. Latest Picture 1, Boardwalk, and Latest Picture 2, Gate, remain the latest unmarked views. Silent Preview 06 remains the latest finished preview. No GPU frame.
 
 ## Clock
 
@@ -1319,6 +1320,8 @@ none
 - The failed observer expected every part to see a cut at once. Systems before the hall see its previous state on that tick, then catch up on the next. Walking changes state before those systems. Ten ordered snapshots agree.
 - Keep these as input checks, not visible browser, hosted or headset proof. No change to the controls, rules or earlier failed result.
 - For the private graphics check use one validated input in memory. The disk copy would cross the reserve. Keep the silent package immutable and the game offline. Only accept a native first frame before the ordinary walk.
+- Dec 20, 9:40 AM MT. Distinguish the last walking step from the first carry on the moving deck. Compare each to its own distance, not the combined motion against a stationary edge. Keep the earlier stopped result.
+- The start simulation used real desktop control processing but no browser display. The journal timing alone cannot establish readability. No change to gameplay, checks, hosted files or review state.
 
 ## Calls by the manager
 
@@ -1494,7 +1497,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 248,074,240 bytes free on the lead Dec 20, 9:16 AM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Disk: 245,940,224 bytes free on the lead Dec 20, 9:40 AM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1545,8 +1548,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 9:17 AM MT. SPATE3195-B reserved once. One managed T4, 424 seconds remote. Up to 600 seconds each to submit and collect. Owner bare_site_runner through 10:44 AM MT. Record identifiers privately. No resubmission.
-- SPAN3192-C and SPAN3193-C reserved separately for moss_controls_runner, proposal only until explicit grants. Offline. Sixty seconds each. Authority ends 9:40 AM MT. Appointment ends 9:50. An overlapping wake starts nothing.
+- Dec 20, 9:40 AM MT. All local waits ended. GPU container failed. App stop and billing unconfirmed; no further GPU work. Wake every fifteen minutes. An overlap starts nothing.
 
 ## Running agents
 
@@ -1669,8 +1671,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
-| moss_controls_runner | Dec 20 | 348483bb34 | Hall controls through webs checked. Stair proposal pending independent review. |
-| bare_site_runner | Dec 20 | 348483bb34 | One new transport for the silent private GPU check. No disk archive. |
+| moss_controls_runner | Dec 20 | 348483bb34 | Control simulation reached the look back. Drained, idle. |
+| bare_site_runner | Dec 20 | 348483bb34 | GPU failed before a frame. Stop unconfirmed. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -4445,6 +4447,26 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | moss_controls_runner | Dec 20 | 348483bb34 | Desktop simulations through Boardwalk returned. Crossing proposal only. Idle. |
 | bare_site_runner | Dec 20 | 348483bb34 | Silent build returned. Reserved for one private graphics check. |
+
+### Dec 20, 2026, 9:40 AM MT · From the webs to the moving boat
+
+- MEASURED on 348483bb34. SPAN3193-C: web at 7,687. Four contacts, last at 8,722. Descent to flooded room 9,555. BASIN3200-C: submerged grip 9,750. Four catches stayed set. Door clear 10,692.
+- LEAF3203-C: six steps each way. Journal opened 11,194, turned, closed 11,471. Heart 12,171. Roots cut 12,640. Idol taken 12,759. Water rose in four rooms. Door gap passed 16,545.
+- CANOPY3206-C stopped at boarding 17,626. DRIFT3207-C never ran. DRIFT3212-C checked the forecourt to flight at 16,779, the boarding step and the first 0.021605 m forward carry separately.
+- Both bends, 17,931 and 18,265. After 679 carries the look back registered at 18,304 with idol and lantern. No refusal or setback. Fourteen transitions from the Heart. Job 15113 drained, both waits zero. Handoff out/work/dec19-0905-instruments/resume3211.md.
+- SPATE3195-B submitted once at 9:17 AM MT. Collection ended 9:23 AM MT with container exit one. Stop request failed. Possible continuing charges reported privately. No game frame. No repeat, release, paid sound, clock or film.
+
+Earlier entries preserved:
+
+- Open step: Dec 20, 9:17 AM MT. Verify the web, spider timing, three or four swings and descent to the flooded room with ordinary desktop inputs. Separate permissions for emitting the observer and checking the walk.
+- Disk: 248,074,240 bytes free on the lead Dec 20, 9:16 AM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Dec 20, 9:17 AM MT. SPATE3195-B reserved once. One managed T4, 424 seconds remote. Up to 600 seconds each to submit and collect. Owner bare_site_runner through 10:44 AM MT. Record identifiers privately. No resubmission.
+- SPAN3192-C and SPAN3193-C reserved separately for moss_controls_runner, proposal only until explicit grants. Offline. Sixty seconds each. Authority ends 9:40 AM MT. Appointment ends 9:50. An overlapping wake starts nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| moss_controls_runner | Dec 20 | 348483bb34 | Hall controls through webs checked. Stair proposal pending independent review. |
+| bare_site_runner | Dec 20 | 348483bb34 | One new transport for the silent private GPU check. No disk archive. |
 
 ## From planning (Dec 1, 2026)
 
