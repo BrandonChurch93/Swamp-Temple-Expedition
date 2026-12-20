@@ -35,8 +35,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 19, 2026, 9:05 PM MT. The lower mural clue passed nine more checks but can overlap the dropped tool reminder on return. Keep it separate. Eight selections still open.
-- Open step: compare the return before and after the paired change in isolation. Keep the camera free. Run new impact surveys, focused, build, type, quick and required slow checks on the exact candidate. No join yet.
+- Open step: Dec 19, 2026, 10:03 PM MT. At 1.53 m, the dropped tool reminder still crosses the lit order on return. First reproduce that in a test on the isolated pair. Do not join it.
+- Open step: compare bounded spacing in the world with that failure. Check reachable side steps, other drops, lowering and rising, lamp and hands. Keep both anchors, timing, wording, puzzle and camera. Recheck the exact change before any join.
 - Open step: ordinary desktop start still needs a qualified host. One Begin, Boardwalk transfer, advancing play, pause over a second, resume. Separate reset, private update, hosted walk and headset checks. Preserve every stop.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -330,6 +330,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 19, 7:07 PM MT: same unmarked lantern pickup and dock reminder, both local. Silent Preview 06 remains newest. All predate the revised start. No new recording.
 - Dec 19, 8:05 PM MT. Newest unmarked local views: lantern pickup and dock reminder. Newest finished walk: silent Preview 06. All predate the revised start and the proposed mural change.
 - Dec 19, 9:05 PM MT. Latest local unmarked pictures: lantern pickup and dock reminder. Latest finished preview: silent Preview 06. They predate the revised start and the mural drafts.
+- Dec 19, 10:03 PM MT. Latest unmarked pictures remain the earlier local lantern pickup and dock reminder. Preview 06 remains the latest finished walk. None shows this change.
 
 ## Clock
 
@@ -1273,6 +1274,8 @@ none
 - Use both impact lists together. Keep every outstanding check until separately accounted for. No join, no picture approval and no change to the stand-in list.
 - Dec 19, 9:05 PM MT. Aim the order one capital below the fixed stop’s eye line on the mural face. Size only the distant reminder inside reading distance, including its fade. Check both together before considering a join.
 - Keep the wording, timing, puzzle, controls and fixed anchors. Test actual returns as well as the constructed reminder case. Preserve the questions about visibility, camera angles and the hands.
+- Dec 19, 10:03 PM MT. Keep the inscription on its wall. Try shifting the print of the distant reminder only where the messages compete. Respect both eyes without making the words follow a turn of the head.
+- Preserve the fade and ordinary prompts. The proposed spacing is a calculation, not a change on main. No join until tested. Keep the temporary mural clue and escape torrents on the list.
 
 ## Calls by the manager
 
@@ -1448,7 +1451,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 7,806,976 bytes available on the lead at 9:05 PM MT Dec 19. Below reserve. No local project runs, installs, new checkouts, shared memory or further cleanup. Preserve the modified parent.
+- Disk: 1,544,192 bytes available on the lead at 10:03 PM MT Dec 19 before this record. Below reserve. No local project runs, installs, checkouts, shared memory or further cleanup. Preserve the modified parent.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1471,8 +1474,9 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 19: ordinary desktop proof still owed. Require independently verified loopback-only isolation and read-only inputs. No retry of the stopped host check. The replacement is a design, not a run.
 - Dec 19: keep the two earlier guide failures and the separate temporary file question on their original revisions. The corrected start passed its own quick and six selected slow checks.
 - Dec 19: ordinary start held. The export matched, but independent isolation, read-only inputs and browser identity remain unproved. No repeated host probe. No upload or claim about the current hosted version.
-- Dec 19: mural clue and escape torrents still temporary. Test the return after setting the tool down. Check the lit clue and reminder together with the lamp and hands. Geometry is not legibility or visible duration.
-- Eight outstanding slow selections on a5a627b420: 6, 8, 17, 24, 62, 64, 80 and 96. Browser sizing 17 and 24 separate. No completed check repeats on this revision. No past result carries to a changed revision.
+- Dec 19: temporary mural clue and escape torrents. Check the dropped tool on return at different heights. Geometry alone cannot establish occlusion, legibility, visible duration or comfort.
+- On 5af1db72fc, 49 of 63 selected slow checks outstanding, including 7, 48, 49 and 56. Quick suite unrun. No join. The eight open checks on a5a627b420 remain there. Do not repeat completed checks or transfer results between revisions.
+- Successor: collect both impact lists again and test their union, including doubts. Fresh focused, type, build, quick and required slow evidence on the exact head. Retain all earlier stops. No earlier order carries over.
 - No emulator launch on 64 or 96 with a possible internal retry. Leave 8, 62 and 80 withheld. Line 6 reaches excluded prefixes. All earlier holds continue. Redo both impact lists and take their union, including doubts.
 
 ## Review items not done
@@ -1492,7 +1496,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 19, 9:05 PM MT. The two whole-route checks and the return simulation ended. No active appointment, build, browser, upload, recording or sound job. Scheduled wake-up every fifteen minutes.
+- Dec 19, 10:03 PM MT. All runs and reviews ended or held. No live order, build, browser, upload, recording or sound job. Scheduled wake-up every fifteen minutes.
 
 ## Running agents
 
@@ -1568,6 +1572,18 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | route_gate_engineer | Dec 19 | preparation | Route guards. Idle. |
 | route_trace_examiner | Dec 19 | independent review | Trace evidence. Idle. |
 | route_chain_examiner | Dec 19 | independent review | Route custody. Idle. |
+| return_before_runner | Dec 19 | 672448064f | Original failures recorded. Idle. |
+| return_after_runner | Dec 19 | 5af1db72fc | Focused checks and return traces. Idle. |
+| return_reference_runner | Dec 19 | 5af1db72fc | Reference build only. Idle. |
+| return_walk_runner | Dec 19 | 5af1db72fc | Matching build and selected walk results. Idle. |
+| return_trace_reviewer | Dec 19 | independent review | Walk records checked. Idle. |
+| return_quick_runner | Dec 19 | 5af1db72fc | Type passed. Build stopped. No quick suite. Idle. |
+| return_perform_runner | Dec 19 | preparation | Clone stopped. Idle. |
+| return_whole_runner | Dec 19 | preparation | Build stopped. Idle. |
+| return_build_engineer | Dec 19 | preparation | Build checks. Idle. |
+| return_walk_engineer | Dec 19 | preparation | Walk checks. Idle. |
+| return_focus_engineer | Dec 19 | preparation | Focused checks. Idle. |
+| return_quick_engineer | Dec 19 | preparation | Quick checks. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1662,6 +1678,7 @@ none
 - Dec 19, 2026, 7:07 PM MT. Confirmed main at d991ff96fc after the previous ordinary push. Fetch and fast-forward check matched. Next push covers only this progress record; verify upstream after it.
 - Dec 19, 2026, 8:05 PM MT. Verified the previous records push at 88fecb1e2f. Fetch and fast-forward check matched. This push covers only the progress record. Check upstream after pushing.
 - Dec 19, 2026, 9:05 PM MT. Upstream and local records matched at 6b7effbb54. This push covers only the progress record. Verify the remote after pushing.
+- Dec 19, 2026, 10:03 PM MT. Fetch and fast-forward check matched 1eff31885a. This push covers only the progress record. Verify the remote after pushing.
 
 ## Session log
 
@@ -3904,6 +3921,26 @@ none
 - The initial 44 slow selections are triage, not a limit. Follow 022 and 024. Check the old failure first, then the combined fix, including the real return. No launch authority or earlier result transfers.
 - Private evidence: out/work/dec19-0905-instruments/2586/fairway2709/return2713.md SHA256 71814d02e85667d0968410182102af9781c3aab335b199df62b0ea8a2a4860a5. T2.patch.txt beside it SHA256 6943f97bc5601119defe5aecad5a5c36506958a0d8a4566ea75d5bf2b803ed4c. G2.patch.txt SHA256 bc786a3d2b0785db74eef8f98f375f21cee70dc3d4c9d36fc07b309009ff54e0.
 - No game change joined. No new media, upload, paid sound, score, completion, clock start or manager mail. Quality paused at 95.955078 of 156 hours. Ledger checked: 69 kept, 1,937 credits charged against 3,000.
+- Dec 19, 2026, 10:03 PM MT. MEASURED: the same tests on the earlier mural draft with tests alone, 672448064f, and the isolated paired change 5af1db72fc. Before: 53 passed, three failed. After: 56 passed. No skips.
+- The two mural failures concerned the height of the order. The third concerned the size of the distant reminder during display and fade. Both build outputs matched at 364,049,239 bytes. Type check passed.
+- Two independent impact lists together selected 63 slow checks. Fourteen ran separately on 5af1db72fc, lines 69, 26, 27, 29, 33, 34, 37, 40, 41, 43, 73, 86, 88 and 89. 203 passed, none failed or skipped.
+- Independent reader and lead checked the records. Ended 9:58:16 PM MT. 196 metadata calls, 210 observers, 406 waits, largest gap 70.793 ms. No intervention. Thirteen early observations and four races outside the waits retained. One identity unknown.
+- STATED: separate performance clone and whole build stopped after gaps of 109.582 and 104.644 ms respectively. The later whole-check order expired unsent at 9:34:40 PM. No authority to repeat. No pass inferred.
+- STATED: the quick runner’s build stopped at 9:45:59 PM MT. Inner gap 118.953 ms, outer 84.607 ms. Direct signal 9, adoption outside the bound, three interventions and one race. Empty groups and no children after 4,167.639 ms cleanup.
+- Not natural completion; the quick suite never started. No release or join. The successful builds and walk checks do not clear these stops. The record of the earlier survey, missing checks, requests and holds remains.
+- MEASURED: same 854 simulated ticks on the paired change. Lantern lit the clue at 146, tool dropped at 388, distant reminder from 613 through 852. At 1.65 m both projected lines fit at 717–852, full opacity at 717–817.
+- Lowering head and hands twelve centimetres reproduced the overlap. At 1.53 m a single ray crosses both projected letters, looking level and fifteen degrees up. Vertical ink bounds overlap by 30.31 and 30.19 pixels at 1280 by 720.
+- Calculation only: limiting the reminder’s height cut reminder-only cropping from 228 to zero in 3,456 mixed-height projections. The inscription still cropped in 836. No claim of a rendered view or a headset observation.
+- In 3,528 wider projections, reminder-only cropping fell from 517 to 84. Of these, 60 clipped at the top alone, 18 at the right alone and six at two edges. Check actual reachability. Not implemented.
+- Dec 19, 9:36:56 PM MT: removed only 46 idle, obsolete, ignored courier archives. Retained 16 identical originals. Freed 2,154,496 bytes, from 1,155,072 to 3,309,568 available. Verified manifest and restore command: out/work/dec19-0905-instruments/2586/silt2731.tsv and silt2731.md. No other cleanup.
+- No game change joined, new media, deployment, paid sound, manager mail, clock start, score or completion. Paused at 95.955078 of 156 hours. Ledger: 1,937 credits of 3,000. Private handoff and records kept separately.
+- Previous open steps, disk, open items and jobs retained whole:
+- Open step: Dec 19, 2026, 9:05 PM MT. The lower mural clue passed nine more checks but can overlap the dropped tool reminder on return. Keep it separate. Eight selections still open.
+- Open step: compare the return before and after the paired change in isolation. Keep the camera free. Run new impact surveys, focused, build, type, quick and required slow checks on the exact candidate. No join yet.
+- Disk: 7,806,976 bytes available on the lead at 9:05 PM MT Dec 19. Below reserve. No local project runs, installs, new checkouts, shared memory or further cleanup. Preserve the modified parent.
+- Dec 19: mural clue and escape torrents still temporary. Test the return after setting the tool down. Check the lit clue and reminder together with the lamp and hands. Geometry is not legibility or visible duration.
+- Eight outstanding slow selections on a5a627b420: 6, 8, 17, 24, 62, 64, 80 and 96. Browser sizing 17 and 24 separate. No completed check repeats on this revision. No past result carries to a changed revision.
+- Dec 19, 9:05 PM MT. The two whole-route checks and the return simulation ended. No active appointment, build, browser, upload, recording or sound job. Scheduled wake-up every fifteen minutes.
 - Previous status, disk, open items, jobs and agent rows retained whole from the previous record:
 - Open step: Dec 19, 2026, 8:05 PM MT. Keep the lower mural clue separate. The original failed looking level. The fix passed the focused checks, quick suite and required walk checks. Ten more checks remain open.
 - Open step: next, qualify the two whole-world drawing checks in isolation on the same corrected revision. Require complete results, supervision through exit and independent review. No earlier appointment carries forward. See Open items.
