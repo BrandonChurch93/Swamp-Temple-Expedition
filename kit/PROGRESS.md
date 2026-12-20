@@ -35,9 +35,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 6:43 AM MT. Collect the single browser replay of 348483bb34. Check both exits, sampling, space, pins and final state. Only then consider a separate audit. No replay restart.
-- Open step: get the two new unmarked views with receipts after the browser stops. Check actual events, frames, missing models, stand-ins, page errors, local requests, area changes and ending against the simulation.
-- Open step: review the separate loading change. Verify the tests stayed identical, check both reach lists and failures, then authorize focused checks separately. No inherited authority or join.
+- Open step: Dec 20, 7:41 AM MT. Collect the only quick run on f3d1936396. Check all selections, results, raw waits, outer exit, free space, sampling and final guards. No retry, code join or borrowed result.
+- Open step: keep all slow checks owed by the loading change. Resolve the test runner's directory scan against the holds before considering any isolated run. No changed check or bypass.
+- Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second and resume.
 - Open step: check mural return 8 with lantern and hands while turning and after. Keep reset, private update, hosted walk and physical headset separate. No transfer of test results.
 
@@ -341,6 +341,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 3:51 AM MT. Latest unmarked local views: earlier lantern pickup and dock reminder. Latest finished walk: silent Preview 06. They predate the revised start and proposed mural spacing.
 - Dec 20, 5:46 AM MT. Earlier local lantern pickup and dock reminder remain newest. Silent Preview 06 is the latest finished walk. None shows the pause work, revised start or proposed mural spacing.
 - Dec 20, 6:43 AM MT. STATED: Boardwalk and Gate captured; transfer waits for replay to end. Latest verified copies: earlier local lantern pickup and dock reminder. Latest finished walk: earlier silent Preview 06.
+- Dec 20, 7:41 AM MT. MEASURED: new local stepped browser views, Boardwalk after the cut at tick 4,440 and Gate open at 13,860. Both unmarked, 320 by 180. Latest finished walk: earlier silent Preview 06.
 
 ## Clock
 
@@ -1302,6 +1303,8 @@ none
 - Recovered 11,026,432 bytes. Reversal, original times and checks: out/work/dec19-0905-instruments/2586/dock3083.md SHA256 7ebf770f12d725a4b49856bd9f1ad4130c87754cb9869b41438705e04d4015da. No tracked or published file changed.
 - Dec 20, 6:43 AM MT. Do not omit a starting model by distance alone. After the first successful uncovered live draw, request later models one at a time. Visible scenery always goes first. No change to capture or autopilot.
 - Use the existing seven rows in order of travel: Boardwalk, Causeway, Gate, Heart, Escape. A failed background request gets one ordinary attempt when needed. A failed ordinary request stays failed. Never count speculative work toward Begin or visible readiness.
+- Dec 20, 7:41 AM MT. Accept the stepped browser evidence only for the local replay of 348483bb34. It does not measure live speed, visitor controls, the hosted copy or a physical headset.
+- Keep loading later shapes separate from loading the cut wood textures. A delay between the requests does not establish a visible fault. Check real play before expanding the change.
 
 ## Calls by the manager
 
@@ -1477,7 +1480,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 14,139,392 bytes free on the lead Dec 20, 6:43 AM MT before this record. Below reserve. Preserve the modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
+- Disk: 11,632,640 bytes free on the lead Dec 20, 7:41 AM MT before this record. Below reserve. Preserve the modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1507,7 +1510,9 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Keep the 41 outstanding checks on 804681e3c5 separate. Preserve 35, 74 and all previous stops. Keep 23 and 76 held for independent isolation proof. No altered wrapper, repeated host probe or inherited authority.
 - Hold 6, 8, 62, 80, 17, 91 and 92. No emulator starts on 64 or 96 with possible internal retries. No deployment. Ordinary start, reset, private update, hosted walk and headset unverified.
 - Hold state notes a453b06378 and pause change 612dd67427 separately. Both quick commands returned zero but outer exits were one. Unidentified Git processes at final checks. No retry, exception or transfer of results.
-- Loading change unverified. Keep the earlier doorway, desktop, graphics, notes and mural changes separate. Require independent offline loopback, read-only inputs and sandboxed native graphics for ordinary play. A local stepped walk cannot qualify the private address.
+- Loading f3d1936396: focused checks passed. Full acceptance outstanding. Keep doorway, desktop, graphics, notes and mural changes separate. Require independent offline loopback, read-only inputs and sandboxed native graphics for ordinary play.
+- Hold the individual escape grit run. Even a single selection uses the common end check that visits other test paths. No change to the check or the holds.
+- Private copy unchanged by this work. Served revision unknown. The later offline review stopped on unexpected processes. No new host probe.
 
 ## Review items not done
 
@@ -1526,8 +1531,8 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 6:43 AM MT. HEATH3085-B only, private local browser replay of 348483bb34 since 6:20:01 AM MT. Job 37473, parent 7485, owner 7486. Soft 7:05, hard 7:50. Appointment ends 8:12 AM MT.
-- No audit or second launch released. DELUGE3102-D static implementation only to 7:36 AM MT. Machine appointment ends 8:36 AM MT. Fifteen-minute wake active; an overlap starts nothing.
+- Dec 20, 7:41 AM MT. DELUGE3119-D only. Isolated quick suite on f3d1936396, started 7:26:49 AM MT. Job 74042, owner 12553. Allow 2,400 seconds. Authority ends 8:22 AM MT; appointment ends 8:36 AM MT.
+- Runner owns the wait and final checks. No second launch, slow run or push released. Wake active every fifteen minutes. An overlap starts nothing.
 
 ## Running agents
 
@@ -1578,7 +1583,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | spit_page_runner | Dec 19 | isolated setup | Stopped before Git. No retry. |
 | spit_entry_runner | Dec 19 | 529bff4e63 | Desktop host remained held through expiry. No ordinary browser launched. |
 | spit_quick_runner | Dec 19 | 529bff4e63 | Return, moving boat, ending and mural simulations returned. Idle. |
-| spit_screen_runner | Dec 19 | 529bff4e63 | Independent preliminary loading coverage returned. No test launch. Idle. |
+| spit_screen_runner | Dec 20 | static review | Independent loading coverage and escape test review returned. No launch. Idle. |
 | strand_join_deputy | Dec 19 | b86a56f27c | Join checked. Stopped after failed push; lead recovered the exact commit. |
 | islet_host_reviewer | Dec 19 | desktop preparation | Independent host proof missing. Held. No retry. |
 | mural_before_runner | Dec 19 | 6015a3ba45 | Expected level-view failure recorded. Idle. |
@@ -1646,10 +1651,10 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | ironwood_frame_runner | Dec 20 | 7d3d57cece | Desktop tests returned. Conflicting exit codes. Held. Idle. |
 | sweetgum_notes_runner | Dec 20 | a453b06378 | Three view notes. Exit conflict. Held. Idle. |
 | poplar_pause_runner | Dec 20 | 612dd67427 | Quick results returned. Incomplete final check. Held. Idle. |
-| heath_walk_runner | Dec 20 | 348483bb34 | Supervise one local stepped browser walk. Return evidence after exit. |
-| start_page_builder | Dec 20 | static review | Starting model selection reviewed. Idle. |
+| heath_walk_runner | Dec 20 | 348483bb34 | Local stepped browser replay and audit returned. Later feasibility review stopped. Idle. |
+| start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
-| deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Reproduced eleven missing behaviors. Implementing only. No further runs released. |
+| deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Focused tests and candidate returned. Own quick suite released once. Awaiting complete receipts. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -4347,6 +4352,39 @@ none
 | `engine_builder` | Dec 2 | `agent/core` | Revised graphics notice and wide-screen word placement returned separately. Idle. |
 | spit_screen_runner | Dec 19 | 529bff4e63 | Export checked against all three builds. No visitor launch. Idle. |
 | poplar_pause_runner | Dec 20 | 612dd67427 | One isolated quick suite in progress. No slow run or join. |
+
+- Dec 20, 7:41 AM MT. Fetched and merged dd5c1c81f9. Only this record differs from 348483bb34. Approved pictures checked. No game code joined and no upload. Separate work areas preserved.
+- HEATH3085-B on 348483bb34 finished 7:01:36 AM MT. Local browser, software graphics, stepped autopilot. Both direct exits zero. Adopted process 7531 ended on signal 15 as specifically allowed. No family left. Maximum sampling gap 97.3544 ms. Minimum free 14,701,219,840 bytes.
+- MEASURED: 41,395 ticks including zero, 96 timed action changes, 60 states, 11 areas. Escape boat away at 41,394. All 911 events matched the reference simulation in order: 545 cues, 210 table events and 156 touches.
+- HEATH3107-B separate audit. Reconciled 18 inputs and 10,192 fields across 784 real draws. No failed, omitted or still loading model. Temporary escape torrents appeared on 128 draws. No claim of real-time performance, normal controls or live hosting.
+- Capture receipts match Boardwalk at 4,440 and Gate at 13,860. Latest Picture 1 and Latest Picture 2, unmarked. Earlier silent Preview 06 lasts 685.87 seconds. No new film.
+- Local silent package: 716 files, 369,999,750 bytes. Largest 9,158,698. Manifest SHA256 1a61f522c68456b34acb3543b9ccc5e0e0969b4ae28c6538d96a6e891600ec2a. All 425 local responses returned 200 and matched the listed paths and lengths. Not a comparison of response hashes.
+- Before first autopilot draw: 415 responses, 173,438,555 bytes. Included 335 models, 93,846,104 bytes; 61 images, 68,898,434 bytes; packed take, 5,950,829 bytes. Last initial transfer 46.884 seconds; ready 55.134; first draw 60.128 with 6,714,312 triangles. Not ordinary startup.
+- Later: seven models, 10,989,180 bytes, and three Boardwalk textures, 1,185,312 bytes. Total responses 185,613,047 bytes. COVE3121-P and lead found no cut wood on the whole curtain. On the cut form 128 of 266 primitives use it.
+- Tick 3,600: shape transfer finished at 304,013 ms. Texture requests began at 304,066 to 304,078 and finished by 304,128. Settled draw recorded at 308,629. No visible flash established. Reading a model alone does not load these textures.
+- HEATH3120-B subsequent offline feasibility stopped on unidentified Git 9993 and curl 9994. No authority remains. No retry. No effect on the already finished separate replay and audit.
+- DELUGE3104-D and 3106-D: eleven missing behaviors corrected in isolation, then 43 focused checks passed. Six additional draw release failures reproduced and corrected. Promotion control passed. DELUGE3117-D: 50 focused passes, 18 model and 32 timing. Type checks clean.
+- DELUGE3118-D candidate f3d193639669475d8f7fb7849b723dae0bf617c0 over 348483bb347fadbf690dde9688374cdfd20de5b1. Reconstructed all 15 objects and tree ebd7263f3a9d5775887fa7b152e4c654384e6716. Eight files, 569 additions and 38 deletions. Bundle 10,060 bytes, SHA256 914c0e8eb0ea2ec97f3d3a4dee9cd947387c7a986d9145040c3f30af77d2a231. Held apart.
+- The candidate waits for the first successful uncovered live draw. It gives visible scenery priority over one background request. No capture or autopilot prefetch. No inference of a shorter wait at Begin.
+- DELUGE3119-D separate order under 024.10. First preflight stopped before launch on inherited Git configuration. Child-only isolation passed preflight. Single quick command released on the exact candidate. Expect 5,551 passes and two existing skips, not a result.
+- MANGROVE3116-R and builder reach, physical lines: 6, 9–12, 14–22, 24, 28, 59, 60, 64, 65, 72, 76–79, 93–100. Keep 8, 62 and 80 unknown and held. All other stops preserved. No slow release.
+- MANGROVE3124-R: escape grit body uses Node. The common end check lists and checks all test paths, including held entries where present. Inputs include picture hashes, world data, cues and sound directory checks. No test launched.
+- Handoff out/work/dec19-0905-instruments/resume3124.md SHA256 7063483dd3bb21edcdf33559da3a917f9bfd3caabe2c2c25231824efe43b2380. Paused: 95.955078 of 156 hours used, 60.044922 left. Ledger 69 kept calls, 1,937 credits of 3,000. No paid call, new score or completion.
+- Superseded open steps, disk, hold, jobs and agent rows retained whole:
+- Open step: Dec 20, 6:43 AM MT. Collect the single browser replay of 348483bb34. Check both exits, sampling, space, pins and final state. Only then consider a separate audit. No replay restart.
+- Open step: get the two new unmarked views with receipts after the browser stops. Check actual events, frames, missing models, stand-ins, page errors, local requests, area changes and ending against the simulation.
+- Open step: review the separate loading change. Verify the tests stayed identical, check both reach lists and failures, then authorize focused checks separately. No inherited authority or join.
+- Disk: 14,139,392 bytes free on the lead Dec 20, 6:43 AM MT before this record. Below reserve. Preserve the modified parent. No local project launches, incoming execution, installs, checkouts, shared memory or further cleanup.
+- Loading change unverified. Keep the earlier doorway, desktop, graphics, notes and mural changes separate. Require independent offline loopback, read-only inputs and sandboxed native graphics for ordinary play. A local stepped walk cannot qualify the private address.
+- Dec 20, 6:43 AM MT. HEATH3085-B only, private local browser replay of 348483bb34 since 6:20:01 AM MT. Job 37473, parent 7485, owner 7486. Soft 7:05, hard 7:50. Appointment ends 8:12 AM MT.
+- No audit or second launch released. DELUGE3102-D static implementation only to 7:36 AM MT. Machine appointment ends 8:36 AM MT. Fifteen-minute wake active; an overlap starts nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| spit_screen_runner | Dec 19 | 529bff4e63 | Independent preliminary loading coverage returned. No test launch. Idle. |
+| heath_walk_runner | Dec 20 | 348483bb34 | Supervise one local stepped browser walk. Return evidence after exit. |
+| start_page_builder | Dec 20 | static review | Starting model selection reviewed. Idle. |
+| deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Reproduced eleven missing behaviors. Implementing only. No further runs released. |
 
 ## From planning (Dec 1, 2026)
 
