@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 21, 8:08 AM MT. Ordinary visitor evidence first. The saved walk skipped the ring clue. Check contact, the whole line at the reading stop and the next web. Private draft only. Keep disc and belt separate. No repeat of the disc handoff. Full checks, route, vines and door still open.
+- Open step: Dec 21, 9:06 AM MT. Ordinary visitor evidence first. The saved walk missed the mural clue and closed the journal before the last page. Check the approach, grip and release at the slab, not just the held pose. Keep both drafts, disc and belt separate. No repeat of the disc handoff. Full checks, route, vines and door still open.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
@@ -355,7 +355,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 9:13 PM MT. Latest Picture 1: Boardwalk after passage, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked stepped replay. Silent Preview 06, Whole Experience, remains the newest finished preview. No new frame.
 - Dec 20, 9:55 PM MT. Latest Picture 1: Boardwalk after passage at 4440. Latest Picture 2: Gate open at 13860. Unmarked stepped replay. Silent Preview 06, Whole Experience, still newest. Revised Desktop Field Guide attached. No new frames.
 - Dec 20, 10:53 PM MT. Attached the revised Desktop Field Guide, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Unmarked replay pictures. No new game frames.
-- Dec 21, 8:08 AM MT. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Same unmarked local replay pictures. No new frames, view of the proposed approach or live result.
+- Dec 21, 9:06 AM MT. Revised Desktop Field Guide and Headset Field Guide for the journal. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Earlier unmarked replay pictures. No new frame, draft playthrough or live result.
 
 ## Clock
 
@@ -1513,7 +1513,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 46,878,720 bytes free on the lead Dec 21, 8:08 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- Disk: 63,881,216 bytes free on the lead Dec 21, 9:06 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
 - Dec 21: the recorded walk never lit the mural. A separate saved desktop exercise did, but its eighth return lacks individual hand and lamp positions during the turn. Check movement and actual visibility separately.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
@@ -1580,7 +1580,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 21, 8:08 AM MT. Saved evidence, static checks and geometry work returned. No active test order, visitor launch or render. Fifteen-minute wake active. Overlaps add nothing.
+- Dec 21, 9:06 AM MT. Saved journal evidence, geometry work and static comparison returned. No active test order, visitor launch or render. Fifteen-minute wake active. Overlaps add nothing.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1700,13 +1700,13 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | ironwood_frame_runner | Dec 20 | 7d3d57cece | Desktop tests returned. Conflicting exit codes. Held. Idle. |
 | sweetgum_notes_runner | Dec 20 | a453b06378 | Three view notes. Exit conflict. Held. Idle. |
 | poplar_pause_runner | Dec 20 | 612dd67427 | Quick results returned. Incomplete final check. Held. Idle. |
-| heath_walk_runner | Dec 20 | 348483bb34 | Returned saved mural inputs only. Earlier feasibility stop retained. Idle. No launch order. |
+| heath_walk_runner | Dec 20 | 348483bb34 | Returned stored journal inputs. Later request stopped on unexpected git and curl activity. No retry. Earlier stop retained. Idle, no launch order. |
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
 | marina_custodian | Dec 20 | Sealed working copy | Appointment ended. No confirmation of an update. Idle. |
 | grove_capture_builder | Dec 21 | Disc pickup | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
-| moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf separate. Text review returned. Appointment ended at 7:57 AM MT. Idle. No launch or push. |
+| moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf separate. Journal controls review returned. Idle, no launch or push. |
 | spring_browser_observer | Dec 21 | Grip tracking | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
 | estuary_types_runner | Dec 20 | agent/capture-visitor | Observer 41265b14ce stays separate and unrun. No launch, fetch, checkout or push. Idle. |
 
@@ -5141,6 +5141,30 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | heath_walk_runner | Dec 20 | 348483bb34 | Stepped replay retained. Returned input samples from the saved walk only. Feasibility stop stands. Idle. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf unchanged. Disc handoff held at the earlier preflight restriction. Text only through 7:57 AM MT. Idle. No order to run or push. |
+
+### Dec 21, 2026, 9:06 AM MT · The journal closes before the last page
+
+- Fetched and merged main at 5f7e4e878d. Only this record differs from gameplay 348483bb34. No new gameplay on main, deployment, render or headset play.
+- MEASURED in the earlier saved guided walk: the walker took the journal at tick 28981, let go with P08 at 29110 and walked back at 31192. At 60 ticks a second that is 129 ticks held. The last page would have settled at 29137, 27 ticks (0.45 seconds) after release. A long stay in the room is not a long read.
+- Reconstructed the carried tool from the stored inputs and compared the steel triangles with the raised slab. Strict crossings in all 129 held samples with both versions of the stone. None in the control raised half a metre. This is geometry, not a claim that the camera saw the crossing.
+- Updated the desktop and headset field guides: hold the optional book until the page settles about 2.6 seconds after pickup, then look for the raised palm and idol before closing. The desktop hand toggles; the controller grip stays squeezed.
+- Separate private drafts only. One requires a real lantern contact and a return to the mural reading stop followed by the onward events. The other changes the scripted reach at the slab and holds the page open for a long look after the turn. Checks include both arms, both warning signs, continuous grip, release and departure. No visitor controls changed.
+- MEASURED on a proposed settled hold only: 300 samples, nine book-hand paths. The tool cleared a plane around the body by as little as 1.59 mm. This does not prove safe clearance in motion. The journal draft and its reverse reconstructed exactly; the static TypeScript comparison found no diagnostics in either version. No project tests credited.
+- Next: ordinary visitor entry when independently qualified. Check both ends of the bend, including the return to rest after P08, against the whole reading span. Quick and exact-head slow checks including the 18 movement checks remain open. No transfer of results to the drafts, private site or physical headset.
+- Clock paused at 95.955078 of 156 quality hours, 60.044922 left. Ledger verified: 69 kept, 1,937 of 3,000 credits. No spending, new score or manager mail.
+- Private handoff out/work/dec19-0905-instruments/resume3725.md SHA256 122301ad6d7811e53b42eb4b3037af5765f01d6977312606f71d68492d3aa860.
+
+Earlier entries preserved:
+
+- Open step: Dec 21, 8:08 AM MT. Ordinary visitor evidence first. The saved walk skipped the ring clue. Check contact, the whole line at the reading stop and the next web. Private draft only. Keep disc and belt separate. No repeat of the disc handoff. Full checks, route, vines and door still open.
+- Dec 21, 8:08 AM MT. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Same unmarked local replay pictures. No new frames, view of the proposed approach or live result.
+- Disk: 46,878,720 bytes free on the lead Dec 21, 8:08 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- Dec 21, 8:08 AM MT. Saved evidence, static checks and geometry work returned. No active test order, visitor launch or render. Fifteen-minute wake active. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| heath_walk_runner | Dec 20 | 348483bb34 | Returned saved mural inputs only. Earlier feasibility stop retained. Idle. No launch order. |
+| moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf separate. Text review returned. Appointment ended at 7:57 AM MT. Idle. No launch or push. |
 
 ## From planning (Dec 1, 2026)
 
