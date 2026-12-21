@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 11:52 PM MT. Compact controls on a local branch, 359 focused passes. Verify the next movement results on that same build. Keep full checks and independent type verification due. No gameplay join.
+- Open step: Dec 21, 12:52 AM MT. Type check and 1,571 focused passes on local compact controls. No gameplay merge. Review unrun return door approaches and flooded room closure. Full checks still due. Whole route and vines held.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
@@ -355,7 +355,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 9:13 PM MT. Latest Picture 1: Boardwalk after passage, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked stepped replay. Silent Preview 06, Whole Experience, remains the newest finished preview. No new frame.
 - Dec 20, 9:55 PM MT. Latest Picture 1: Boardwalk after passage at 4440. Latest Picture 2: Gate open at 13860. Unmarked stepped replay. Silent Preview 06, Whole Experience, still newest. Revised Desktop Field Guide attached. No new frames.
 - Dec 20, 10:53 PM MT. Attached the revised Desktop Field Guide, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Unmarked replay pictures. No new game frames.
-- Dec 20, 11:52 PM MT. Latest Picture 1: Boardwalk, tick 4440. Latest Picture 2: Gate, tick 13860. Earlier unmarked replay. Attached silent Preview 06, Whole Experience. No new game frames.
+- Dec 21, 12:52 AM MT. Latest Picture 1: Boardwalk, tick 4440. Latest Picture 2: Gate, tick 13860. Earlier unmarked replay. Silent Preview 06, Whole Experience. Revised Desktop Field Guide. No new game frames.
 
 ## Clock
 
@@ -1513,7 +1513,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 73,977,856 bytes free on the lead Dec 20, 11:52 PM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- Disk: 69,378,048 bytes free on the lead Dec 21, 12:52 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1579,7 +1579,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 11:52 PM MT. Separate runner started serial movement checks on the compact controls branch. Order expires Dec 21, 12:14:15 AM MT. No render or ordinary visitor launch. Fifteen-minute wake active. Overlaps add nothing.
+- Dec 21, 12:52 AM MT. Recovery checks returned. No active test order, visitor launch or render. Previous GPU stop and charges unknown. Fifteen-minute wake active. Overlaps add nothing.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1705,9 +1705,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
 | marina_custodian | Dec 20 | Sealed working copy | Appointment ended. No confirmation of an update. Idle. |
 | grove_capture_builder | Dec 20 | Compact controls | Returned proposed paging checks and pause review. No application. Appointment ended. Idle. |
-| moss_controls_runner | Dec 20 | agent/capture-compact-new | Local c8d9a7b91d. Further movement checks in progress. Appointment through Dec 21, 12:17 AM MT. No push. |
-| spring_browser_observer | Dec 20 | Desktop controls | Isolated keyboard and layout results returned. No game run. Idle through Dec 21, 12:05 AM MT. |
-| estuary_types_runner | Dec 20 | agent/capture-visitor | Independent impact review returned. Observer 41265b14ce separate and unrun. No launch or push. Idle. |
+| moss_controls_runner | Dec 20 | agent/capture-compact-new | Type and focused checks returned on local c8d9a7b91d. Idle through Dec 21, 1:15 AM MT. No push. |
+| spring_browser_observer | Dec 20 | Desktop controls | Isolated keys and layout only. No game run. Appointment ended. Idle. |
+| estuary_types_runner | Dec 20 | agent/capture-visitor | Observer 41265b14ce stays separate and unrun. No launch, fetch, checkout or push. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -4897,6 +4897,32 @@ Earlier entries preserved:
 | moss_controls_runner | Dec 20 | Controls | Returned pause and gate examples. Text only. Appointment ended. |
 | spring_browser_observer | Dec 20 | Desktop layout | Returned script-free browser measurements and pause review. No game run. Appointment ended. Idle. |
 | estuary_types_runner | Dec 20 | agent/capture-visitor | Local custodian only through 10:55 PM MT. Observer 41265b14ce unrun. No launch, fetch, checkout or push. |
+
+### Dec 21, 2026, 12:52 AM MT · Leaving the boat and recovering on the way back
+
+- Fetched and merged main at 16055637e5. Only this record differs from gameplay 348483bb34. Compact controls remain local on c8d9a7b91d. No gameplay merge, publication or live visitor claim.
+- Verified the new compiler run and supervisor independently. Both exited zero. The 1,562 distinct inputs comprise 654 typed files, 36 JSON inputs and 872 declarations. Previous failed supervision remains recorded separately.
+- MEASURED: 1,571 focused cases across 171 distinct test paths on that candidate. Includes 17 of 18 required movement paths. Not a full run. Keep all 401 quick and 95 slow paths in scope.
+- Two separate supervision gaps exceeded the limit. Whole route and vines remain interrupted, not credited. No retries, relaxed limits or skipped requirements.
+- The boat checks covered 66 simulated starts. Across 144 forward walks in the far rooms, 142 stopped and two triggered local setbacks. No persistent trap under the test definition, which accepts a setback as recovery.
+- All six flood recovery cases passed. Simulated walkers moving a quarter or a third of the time cleared every room by the third try. Water eased after setbacks but never below the configured minimum.
+- Revised Desktop Field Guide: stop at the mooring post before reaching. Facing out, sidestep right to pass the logs and again to line up with the return door.
+- Next: review fresh door approaches, sideways travel, flooded room closure and the session ending. No qualified visitor host yet. Keep actual walking, mural return eight, reset, private update, hosted walk and physical headset separate.
+- Quality paused at 95.955078 of 156 hours, 60.044922 left. Ledger reconciled: 69 kept, 1,937 credits of 3,000. No paid calls, render, score or manager mail.
+- Private handoff out/work/dec19-0905-instruments/resume3597.md SHA256 4977107433893727c71291716898652e10b5730fd897e8cc63598cb77851e478.
+
+Earlier entries preserved:
+
+- Open step: Dec 20, 11:52 PM MT. Compact controls on a local branch, 359 focused passes. Verify the next movement results on that same build. Keep full checks and independent type verification due. No gameplay join.
+- Dec 20, 11:52 PM MT. Latest Picture 1: Boardwalk, tick 4440. Latest Picture 2: Gate, tick 13860. Earlier unmarked replay. Attached silent Preview 06, Whole Experience. No new game frames.
+- Disk: 73,977,856 bytes free on the lead Dec 20, 11:52 PM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- Dec 20, 11:52 PM MT. Separate runner started serial movement checks on the compact controls branch. Order expires Dec 21, 12:14:15 AM MT. No render or ordinary visitor launch. Fifteen-minute wake active. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| moss_controls_runner | Dec 20 | agent/capture-compact-new | Local c8d9a7b91d. Further movement checks in progress. Appointment through Dec 21, 12:17 AM MT. No push. |
+| spring_browser_observer | Dec 20 | Desktop controls | Isolated keyboard and layout results returned. No game run. Idle through Dec 21, 12:05 AM MT. |
+| estuary_types_runner | Dec 20 | agent/capture-visitor | Independent impact review returned. Observer 41265b14ce separate and unrun. No launch or push. Idle. |
 
 ## From planning (Dec 1, 2026)
 
