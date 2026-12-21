@@ -1102,7 +1102,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (!desktopKeyAllowed(e, document)) return;
         if (e.repeat || handed.loaded || run === null || session !== null) return;
         if (!pause.held && seam!.ended?.(run.state) === true) return;
-        const words = pause.press(e.code, clock, desktop);
+        const words = pause.pressFlat(e.code, clock, desktop);
         if (words === null) o.tell?.(null);
         else if (words !== undefined) (o.tell ?? note)(words);
       });
@@ -1139,6 +1139,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const current = { session: inSession, lost: renderer!.lost, givenBacks: renderer!.givenBacks };
     const frame = graphicsFrame(graphics, current, elapsed, clock.tickSeconds);
     graphics = current;
+    if (!inSession && current.lost) pause.clearFlatResume();
     if (frame.countLoss) {
       shown.lost += 1;
       if (current.lost) {
@@ -1253,6 +1254,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     session = active ? true : null;
     if (!active) return sessionLeft();
     if (!handed.loaded && run?.inputCount === 0) reachCue?.entered();
+    pause.clearFlatResume();
     refreshKeyList();
     // Even a session without a tracked frame can suspend the flat display loop.
     if (visitorMode) graphics.session = true;
@@ -1912,6 +1914,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // The page's own frame follows in its one line, as it stood. While the walk waits the time handed to it is
     // nought: the clock then runs no tick and carries nothing over (../core/clock.ts, follow).
     elapsed = waits ? 0 : seconds;
+    elapsed = pause.flatSeconds(elapsed);
     const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
       // The models and sheets settle without another draw. Use the cover just polled, not waits alone:
