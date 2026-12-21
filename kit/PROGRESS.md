@@ -35,11 +35,11 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 21, 11:03 AM MT. Read the single private GPU walk result first. No duplicate. Check tools, Boardwalk, pause, swings and passage. Validate the combined mural and journal draft before changing gameplay. Disc and belt stay separate.
+- Open step: Dec 21, 12:01 PM MT. Smooth the first keyboard sweep from rest. Measured 220.794 mm rather than 50 mm. Check release, reversal and reset in reach of vines without changing grip, position or speed rules. Preserve both failed browser observations. No repeat orders.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
-- Open step: check mural return 8 with lantern and hands while turning and after. Keep reset, private update, hosted walk and physical headset separate. No transfer of test results.
+- Open step: mural turn and recovery measured on separate numerical inputs. Check visible hands, lamp, words and floor through the motion. Keep reset, private update, hosted walk and physical headset separate. No transfer of test results.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -355,7 +355,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 9:13 PM MT. Latest Picture 1: Boardwalk after passage, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked stepped replay. Silent Preview 06, Whole Experience, remains the newest finished preview. No new frame.
 - Dec 20, 9:55 PM MT. Latest Picture 1: Boardwalk after passage at 4440. Latest Picture 2: Gate open at 13860. Unmarked stepped replay. Silent Preview 06, Whole Experience, still newest. Revised Desktop Field Guide attached. No new frames.
 - Dec 20, 10:53 PM MT. Attached the revised Desktop Field Guide, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Unmarked replay pictures. No new game frames.
-- Dec 21, 11:03 AM MT. Revised Desktop and Headset Field Guides, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Earlier unmarked replay frames. No new playthrough claimed.
+- Dec 21, 12:01 PM MT. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Same unmarked replay frames. No newer pictures recovered from the two browser runs. These attachments do not show the private proposals.
 
 ## Clock
 
@@ -1513,8 +1513,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 870,117,376 bytes free on the lead Dec 21, 11:02 AM MT, after recoverable cleanup. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory or pruning.
-- Dec 21: the recorded walk never lit the mural. A separate saved desktop exercise did, but its eighth return lacks individual hand and lamp positions during the turn. Check movement and actual visibility separately.
+- Disk: 491,012,096 bytes free on the lead Dec 21, 12:00 PM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory or pruning.
+- Dec 21: the recorded walk missed the mural and closed the journal early. A guided numerical proposal now lights the mural and holds the turned page. Still needs full checks and a visible walk. The separate control exercise recovered the dropped tool.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1580,7 +1580,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 21, 11:03 AM MT. QUAY3756-R: one managed T4 desktop walk submitted. Owner alone waits and collects private results. No repeat. No film render. Fifteen-minute wake active. Overlaps add nothing.
+- Dec 21, 12:01 PM MT. Both managed browser tests returned failures. Numerical observations returned. No active test or film order. No resubmission or retrieval. Fifteen-minute wake active; overlaps add nothing.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1704,7 +1704,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
-| marina_custodian | Dec 21 | QUAY3756-R | One private GPU walk, collect results by 12:45 PM MT. No duplicate or publication. |
+| marina_custodian | Dec 21 | QUAY3756-R and TIDEMARK3764-R | Results returned, both red. No further order. |
+| inlet_numerical_host | Dec 21 | ARC3780-A | Restricted numerical observations returned. No new order. |
+| firth_sampler | Dec 21 | BANK3778-B | Text review returned. No launch or push. |
 | grove_capture_builder | Dec 21 | Disc pickup | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Eligibility review returned. Local a00459cabf remains separate. Idle. |
 | spring_browser_observer | Dec 21 | Grip tracking | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
@@ -5142,6 +5144,31 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | heath_walk_runner | Dec 20 | 348483bb34 | Stepped replay retained. Returned input samples from the saved walk only. Feasibility stop stands. Idle. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf unchanged. Disc handoff held at the earlier preflight restriction. Text only through 7:57 AM MT. Idle. No order to run or push. |
+
+### Dec 21, 2026, 12:01 PM MT · Three keyboard sweeps and the first movement from rest
+
+- Fetched and merged main 2fc9baf4b4. Only the progress record differs from gameplay 348483bb34. All proposals below are separate, reversible and unreleased. No check waived or borrowed from another revision.
+- MEASURED, guided proposal only: 77 of 77 actions in 11 areas over 42,088 ticks at 60 Hz, 903 events, no refusal or setback. Mural lit at 17754. Journal pickup 29475, turn 29631, open 144 ticks before closing. Reached escape.away at 41429. Not a browser walk or a project test.
+- MEASURED, separate ordinary browser controls on T4: reached the Boardwalk with both tools. Pause 1167.45 ms, first resumed frame stable, then 0.32447 m travel on fresh input. The six mouse moves counted three passes where the driver expected one. Timing of the individual moves unknown. The second run failed a combined position and state check at the dock, exact reason unknown. No usable new screenshots or full trace returned. No retry.
+- MEASURED, separate numerical return to the mural: light on at 146; crouch at 796, tool back at 798, stand at 801. Both tools held at 854. Proposed reminder and hand placement remain separate; a few poses cannot prove clearance through motion or readability.
+- MEASURED, keyboard alternative at the Boardwalk preset: holding a direction through key repeats and reversing gave one pass at each of 207, 230 and 261. Three in all. Passed through at 392, z 43.677882, both tools retained. Nine cancellation cases each ended with three identical successive device snapshots. A return to rest changed pose once; check that separately in the walk.
+- Recomputed all 81 measured step lengths. Starting from visible rest, the first stroke moves 220.794 mm in one tick (13.248 m/s); the two later starts each move 50 mm. Fix the transition, not the world's threshold. Text wrap calculation: 22 lines including pause before and after, longest 96; no screen check.
+- Six proposed key checks unrun. Full quick and required slow checks on the same revision, including 18 movement groups, still due. Disc and belt remain separate. No private update confirmed. Hosted walk and physical headset unverified. Stop and cost of the older failed GPU job remain unknown.
+- Quality clock paused: 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits. No new purchase, score, film render or manager mail.
+- Private handoff out/work/dec19-0905-instruments/resume3781.md SHA256 45f2cb6fed0577d4297f566d3f83a47b5713034782e54e8f2be73dc787efeb81.
+
+Earlier entries preserved:
+
+- Open step: Dec 21, 11:03 AM MT. Read the single private GPU walk result first. No duplicate. Check tools, Boardwalk, pause, swings and passage. Validate the combined mural and journal draft before changing gameplay. Disc and belt stay separate.
+- Open step: check mural return 8 with lantern and hands while turning and after. Keep reset, private update, hosted walk and physical headset separate. No transfer of test results.
+- Dec 21, 11:03 AM MT. Revised Desktop and Headset Field Guides, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Earlier unmarked replay frames. No new playthrough claimed.
+- Disk: 870,117,376 bytes free on the lead Dec 21, 11:02 AM MT, after recoverable cleanup. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory or pruning.
+- Dec 21: the recorded walk never lit the mural. A separate saved desktop exercise did, but its eighth return lacks individual hand and lamp positions during the turn. Check movement and actual visibility separately.
+- Dec 21, 11:03 AM MT. QUAY3756-R: one managed T4 desktop walk submitted. Owner alone waits and collects private results. No repeat. No film render. Fifteen-minute wake active. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| marina_custodian | Dec 21 | QUAY3756-R | One private GPU walk, collect results by 12:45 PM MT. No duplicate or publication. |
 
 ### Dec 21, 2026, 11:03 AM MT · Bringing the mural and journal into one guided walk
 
