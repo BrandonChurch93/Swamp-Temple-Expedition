@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 6:30 PM MT. Prioritize ordinary visitor play over more isolated comparisons. Check event times and first visible cuts. Keep pause, mouse, first vines and headset drafts separate. No gameplay join, upload retry or GPU resubmission.
+- Open step: Dec 20, 7:24 PM MT. Verify ordinary play from one Begin. Keep the menu, covered start and delayed start checks separate. No gameplay join, repeated substitute checks, upload retry or GPU resubmission.
 - Open step: resolve the shared test runner's directory scan against the holds before considering any isolated run. Keep all slow checks owed by the loading change. No changed check or bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
@@ -350,6 +350,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 4:36 PM MT. Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, Gate open, remain the newest unmarked replay views. Preview 06, Whole Experience, remains the latest finished preview. Silent. No new frame.
 - Dec 20, 5:32 PM MT. Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, Gate open, are the latest unmarked replay views. Preview 06, Whole Experience, remains the latest finished preview. Silent, with stand-ins. No new frame.
 - Dec 20, 6:30 PM MT. Latest Picture 1: Boardwalk after cutting at 4440. Latest Picture 2: Gate open at 13860. Unmarked replay, not fresh visitor views. Silent Preview 06, Whole Experience, remains newest. Desktop and Headset Field Guides attached.
+- Dec 20, 7:24 PM MT. Latest Picture 1: Boardwalk after the cut at tick 4440. Latest Picture 2: Gate open at 13860. Earlier unmarked replay views. Silent Preview 06, Whole Experience, remains newest. No fresh game frame.
 
 ## Clock
 
@@ -1506,7 +1507,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 84,959,232 bytes free on the lead Dec 20, 6:30 PM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Disk: 82,722,816 bytes free on the lead Dec 20, 7:24 PM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1549,6 +1550,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Keep the desktop swing drafts separate. Seek ordered input times and the exact time each game step covers. A hand position alone cannot distinguish a short fast swing from a slower motion.
 - Check from rest and already aiming, including the wheel, both directions, a pause and a display with no steps. Check grip, walking and a single turn against explicit expectations, not another call to the same device.
 - Check first-vine guidance in the actual controls menu and the fitted disc with controllers. Confirm that releasing a partial turn restores the existing advice and gripping again shows the hand movement. Neither change is installed.
+- Check the real menu after headset refusal. Confirm that the full notice can be read, Credits and controls open at the top, Escape returns focus and the ordinary on-screen start still works.
+- Keep immediate Begin coverage. Separately check a delayed Begin after the opening has settled. Confirm that the first uncovered frame draws at the starting position, then the walk advances. No loading or performance claim yet.
 
 ## Review items not done
 
@@ -1567,7 +1570,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 6:30 PM MT. Old reader collected. No launch order. Builders idle. No project test or render in progress here. Fifteen-minute wake active. Overlaps add nothing.
+- Dec 20, 7:24 PM MT. Builders idle. No launch order, project test or render running here. Fifteen-minute wake active. Overlaps add nothing.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1692,9 +1695,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
 | marina_custodian | Dec 20 | Sealed working copy | Appointment ended. No confirmation of an update. Idle. |
-| grove_capture_builder | Dec 20 | Controls | Returned first-vine and fitted disc wording reviews. Text only. Appointment ended. |
+| grove_capture_builder | Dec 20 | First view | Menu and first visible frame proposals returned as text. No launch. Idle until 7:58 PM MT. |
 | moss_controls_runner | Dec 20 | Controls | Returned pause and gate examples. Text only. Appointment ended. |
-| spring_browser_observer | Dec 20 | Isolated browser | Reported timing and line wraps in a blank tab. No game. Idle until 8:16 PM MT. |
+| spring_browser_observer | Dec 20 | Isolated browser | Menu and focus observations returned. No game or headset session. Idle until 8:16 PM MT. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -1802,6 +1805,7 @@ none
 - Dec 20, 2026, 4:36 PM MT. Fetched and checked merge at 602642931a. Progress only. Verify remote after pushing.
 - Dec 20, 2026, 5:32 PM MT. Fetched and checked merge at 675b9168c6. Progress only. Verify remote after pushing.
 - Dec 20, 2026, 6:30 PM MT. Fetched and checked merge at 9cc7b704a2. Progress only. Verify remote after pushing.
+- Dec 20, 2026, 7:24 PM MT. Fetched and checked merge at e3dfedefae. Progress only. Verify remote after pushing.
 
 ## Session log
 
@@ -4718,6 +4722,32 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | grove_capture_builder | Dec 20 | Desktop input | Proposed preserving timed aim on key release. Text only. Idle. |
 | moss_controls_runner | Dec 20 | Isolated examples | Returned timed movement and recovery comparisons, then examples for key release. Idle. |
+
+### Dec 20, 2026, 7:24 PM MT · Reading a headset notice and starting the walk
+
+- MEASURED: main fetched and current at e3dfedefae. Only the progress record differs from gameplay 348483bb34. No gameplay change joined. No new test order.
+- At 375 by 320 in an isolated browser menu, a long headset refusal covered Credits. Its lower edge moved from 240 to 112.39 pixels in the revision. The same click reached Credits instead of the notice.
+- Across six window sizes and five notice lengths the revision handled 90 clicks and 30 keyboard paths. Sixteen notices needed scrolling. No game or real headset was used.
+- Earlier, 20 of 32 openings had scrolled. All 20 in a separate revised set began at the top. Ten Escape and reopen checks returned there. Nine scrollable panels reached the end within one pixel.
+- Kept the bounded notice, panel focus and combined proposals as reversible text. The combined keyboard sequence needs another Tab when focus has already moved to the panel. It has not run.
+- Checked the first-view proposal against six source versions and reversed it byte for byte. It would stop redrawing only a settled, untouched opening behind the menu after a full round of samples. Speed and visible results unknown.
+- The corrected check requires a fresh draw on the first uncovered callback at the original position and tick zero, then movement in time on the second. The four-callback limit stays.
+- Kept delayed Begin separate from immediate Begin. At 800 by 600, sixteen samples need 61,440,000 bytes. The proposed check allows a reference and one round, then requires two unchanged readings. Calculation only.
+- No application, type check or project run. Full quick and all required slow checks remain. No reset, hosted walk or physical headset result. No private update, GPU retry, paid sound, render, clock start, new score or manager mail.
+- Next: independently verified setup for ordinary Begin, visible textured Boardwalk movement, pause over one second, still first resumed frame, fresh movement and the first cut. Check mural return eight with lantern and hands, then reset.
+- GPU stop, charges and served version unknown. Rechecked 69 kept ledger entries, 1,937 of 3,000 credits. Quality clock paused at 95.955078 of 156 hours, 60.044922 left.
+- Private handoff out/work/dec19-0905-instruments/resume3505.md SHA256 5c56e6b964f341b542619e912f03877839984283fac6bdce33b2d7f7a79e2d11.
+
+Earlier entries preserved:
+
+- Open step: Dec 20, 6:30 PM MT. Prioritize ordinary visitor play over more isolated comparisons. Check event times and first visible cuts. Keep pause, mouse, first vines and headset drafts separate. No gameplay join, upload retry or GPU resubmission.
+- Disk: 84,959,232 bytes free on the lead Dec 20, 6:30 PM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Dec 20, 6:30 PM MT. Old reader collected. No launch order. Builders idle. No project test or render in progress here. Fifteen-minute wake active. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| grove_capture_builder | Dec 20 | Controls | Returned first-vine and fitted disc wording reviews. Text only. Appointment ended. |
+| spring_browser_observer | Dec 20 | Isolated browser | Reported timing and line wraps in a blank tab. No game. Idle until 8:16 PM MT. |
 
 ## From planning (Dec 1, 2026)
 
