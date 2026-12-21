@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 21, 4:43 AM MT. Ordinary visitor evidence first. Local hints passed type check and 631 focused cases. No gameplay merge. Full checks outstanding. Whole route and vines held. Gate recovery remains untested.
+- Open step: Dec 21, 5:29 AM MT. Ordinary visitor evidence first. Review the private disc hint across pause, restart and headset changes. No playtest or gameplay merge. Full checks remain due. Keep the route, vines and door holds.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
@@ -355,7 +355,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 9:13 PM MT. Latest Picture 1: Boardwalk after passage, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked stepped replay. Silent Preview 06, Whole Experience, remains the newest finished preview. No new frame.
 - Dec 20, 9:55 PM MT. Latest Picture 1: Boardwalk after passage at 4440. Latest Picture 2: Gate open at 13860. Unmarked stepped replay. Silent Preview 06, Whole Experience, still newest. Revised Desktop Field Guide attached. No new frames.
 - Dec 20, 10:53 PM MT. Attached the revised Desktop Field Guide, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Unmarked replay pictures. No new game frames.
-- Dec 21, 4:43 AM MT. Attached revised Desktop and Headset Field Guides for setting down and turning the disc. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. No new frames.
+- Dec 21, 5:29 AM MT. Attached revised Headset Field Guide, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Earlier unmarked replay, not a live walk. No new frames.
 
 ## Clock
 
@@ -1513,7 +1513,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 54,398,976 bytes free on the lead Dec 21, 4:43 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- Disk: 52,604,928 bytes free on the lead Dec 21, 5:29 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1579,7 +1579,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 21, 4:43 AM MT. Movement results returned. Gate preflight stopped before Git. No active test order, visitor launch or render. Previous GPU stop and charges unknown. Fifteen-minute wake active. Overlaps add nothing.
+- Dec 21, 5:29 AM MT. Disc proposals returned. No active test order, visitor launch or render. Previous GPU stop and charges unknown. Fifteen-minute wake active. Overlaps add nothing.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1704,9 +1704,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
 | marina_custodian | Dec 20 | Sealed working copy | Appointment ended. No confirmation of an update. Idle. |
-| grove_capture_builder | Dec 20 | Compact controls | Returned proposed paging checks and pause review. No application. Appointment ended. Idle. |
+| grove_capture_builder | Dec 21 | Disc pickup | Proposed delayed grip words and checks. Text only through 7:03 AM MT. Returned, idle. No order to run or push. |
 | moss_controls_runner | Dec 20 | agent/creek3635-hints | Local a00459cabf. Six more movement results. Gate preflight stopped. Appointment ended Dec 21, 4:42 AM MT. Idle. No launch order or push. |
-| spring_browser_observer | Dec 20 | Round door | Returned proposed checks for a fresh turn with tools stowed. No gameplay change. Appointment ended. Idle. |
+| spring_browser_observer | Dec 21 | Grip tracking | Proposed checks for a fresh grip reading. Text only through 7:03 AM MT. Returned, idle. No order to run or push. |
 | estuary_types_runner | Dec 20 | agent/capture-visitor | Observer 41265b14ce stays separate and unrun. No launch, fetch, checkout or push. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
@@ -5033,6 +5033,32 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | moss_controls_runner | Dec 20 | agent/creek3635-hints | Local a00459cabf. Results returned. Idle. No launch order or push. Appointment through Dec 21, 3:45 AM MT only. |
 | spring_browser_observer | Dec 20 | Return doorway | Suggested a forward walking cue. Private draft only. No gameplay change. Appointment ended. Idle. |
+
+### Dec 21, 2026, 5:29 AM MT · Picking the disc up after the vines
+
+- Fetched and merged main at 9a653367e0. Only this record differs from gameplay 348483bb34. No gameplay merge or private update.
+- Updated the Headset Field Guide. When both hands are near the stone, hold the closed grip and squeeze the open one. If both closed too early, release both and reach again.
+- A hand can stay where it was when tracking stopped. Check that it follows the controller before lifting. A disc lost off the path returns to the ground ahead after about eight seconds of play.
+- Private proposal on a00459cabf, separate from the round door changes. After twelve seconds, name the open hand only if both empty palms can reach the dropped disc after the vines and the other grip is squeezed.
+- A retained squeeze alone cannot establish a side. On lost tracking, duplicate sides or changed controller, grip space or floor, keep the general pickup line until a fresh reading. During pause recheck reach without advancing the delay.
+- MEASURED: verified the proposed changes and their reverse as text. Strict TypeScript 5.9.3 check of the headset input and eight dependencies returned zero diagnostics before and after. No game code executed.
+- No full type check, behaviour result or headset test for this proposal. The earlier 631 focused passes belong only to the unchanged local version. All required quick and slow checks remain due.
+- Next: ordinary visitor start, pickups, textured Boardwalk, movement, pause over one second, stable first resumed frame, new movement, three accepted swings, opening then passage. No qualifying host established. No repeat probe.
+- Check the eighth mural return with both hands and lantern, reset, private update, hosted walk and physical Quest separately. Without new visitor evidence, check the disc prompt against the display order on pause, restart and headset changes.
+- Quality clock paused at 95.955078 of 156 hours, 60.044922 left. Reconciled 69 kept entries, 1,937 credits of 3,000. No paid call, new render, score or manager mail.
+- Private handoff out/work/dec19-0905-instruments/resume3676.md SHA256 d92474d62e188243f1c6aeab0289867bed9683cc735b73648f940194934eb3f8.
+
+Earlier entries preserved:
+
+- Open step: Dec 21, 4:43 AM MT. Ordinary visitor evidence first. Local hints passed type check and 631 focused cases. No gameplay merge. Full checks outstanding. Whole route and vines held. Gate recovery remains untested.
+- Dec 21, 4:43 AM MT. Attached revised Desktop and Headset Field Guides for setting down and turning the disc. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. No new frames.
+- Disk: 54,398,976 bytes free on the lead Dec 21, 4:43 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- Dec 21, 4:43 AM MT. Movement results returned. Gate preflight stopped before Git. No active test order, visitor launch or render. Previous GPU stop and charges unknown. Fifteen-minute wake active. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| grove_capture_builder | Dec 20 | Compact controls | Returned proposed paging checks and pause review. No application. Appointment ended. Idle. |
+| spring_browser_observer | Dec 20 | Round door | Returned proposed checks for a fresh turn with tools stowed. No gameplay change. Appointment ended. Idle. |
 
 ## From planning (Dec 1, 2026)
 
