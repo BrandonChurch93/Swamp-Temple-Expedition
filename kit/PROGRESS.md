@@ -35,12 +35,12 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 21, 2:57 PM MT. Integrate the proposed controls on an eligible isolated copy. Keep the quick and slow checks, actual browser, private update, hosted walk and headset separate. Earlier failures stand. No launch order.
+- Open step: Dec 21, 3:54 PM MT. Check agent/capture-fairway at 0d5319b39c separately. Hold the join for full project checks. Get a rendered walk on this revision, not another component replay. No launch order.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
 - Open step: mural turn and recovery measured on separate numerical inputs. Check visible hands, lamp, words and floor through the motion. Keep reset, private update, hosted walk and physical headset separate. No transfer of test results.
-- Open step: require the full project checks before joining the smoother keyboard strokes. Check actual browser focus changes, especially with a shortcut while a stroke is held. Neither a numerical exercise nor a type check is a playthrough.
+- Open step: with the keyboard changes in the rendered game, check both pickups, focus, pause, resumed movement and three cuts. Walk through, not just up to the vines. Keep earlier failures.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -359,7 +359,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 21, 12:01 PM MT. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Same unmarked replay frames. No newer pictures recovered from the two browser runs. These attachments do not show the private proposals.
 - Dec 21, 1:00 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. No newer game frames. Unmarked stepped replay, not the proposed keyboard walk.
 - Dec 21, 1:59 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Existing unmarked replay pictures, not the keyboard exercise. No new render.
-- Dec 21, 2:57 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Existing unmarked stepped replay, not the proposed controls. No new render.
+- Dec 21, 3:54 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Earlier unmarked replay. Both field guides updated. No new render.
 
 ## Clock
 
@@ -1517,9 +1517,9 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 335,556,608 bytes available on the lead Dec 21, 2:57 PM MT. Below reserve. Keep modified parent and all holds. No lead project launches, incoming execution, installs, checkouts, shared memory or pruning.
+- Disk: 328,298,496 bytes available on the lead Dec 21, 3:52 PM MT. Below reserve. Keep modified parent and all holds. No lead project launches, incoming execution, installs, checkouts, shared memory or pruning.
 - Dec 21: the recorded walk missed the mural and closed the journal early. A guided numerical proposal now lights the mural and holds the turned page. Still needs full checks and a visible walk. The separate control exercise recovered the dropped tool.
-- Dec 21: numerical interruptions and shortcut comparisons returned. Revised keyboard and mouse changes not joined. Still needed: full checks, actual browser play, private update, hosted walk and headset. No deployment inferred.
+- Dec 21: the keyboard revision is separate. Accelerated browser inputs reached the return boat without drawing the world. Full checks, rendered play, private update, hosted walk and headset remain open.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1585,7 +1585,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 21, 2:57 PM MT. Numerical work returned. No outstanding test, recovery, upload or render. No new GPU work. Fifteen-minute wake; skip overlaps.
+- Dec 21, 3:54 PM MT. Browser observations returned. No open test, upload, recovery or render order. No new GPU work. Wake every fifteen minutes, skip overlaps.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1709,7 +1709,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
-| marina_custodian | Dec 21 | QUAY3756-R and TIDEMARK3764-R | Results returned, both red. No further order. |
+| marina_custodian | Dec 21 | EDDY3834-R | Earlier exports are not the keyboard revision. Both prior failures stand. Idle. |
 | inlet_numerical_host | Dec 21 | SWIFT3783-A, TACK3787-A, NARROWS3789-A, FOREDECK3790-A | Samples returned. First continuous run red. Revised preflight stopped, no launch. Idle. |
 | inlet_numerical_host | Dec 21 | Continuous keyboard route | Observations returned. Idle. No further order. |
 | estuary_numerical_host | Dec 21 | MOORING3815-A and CREEKSIDE3824-A | Observations returned. Idle. No continuing permission. |
@@ -1717,9 +1717,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | firth_sampler | Dec 21 | BANK3778-B | Text review returned. No launch or push. |
 | grove_capture_builder | Dec 21 | Disc pickup | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Eligibility review returned. Local a00459cabf remains separate. Idle. |
-| spring_browser_observer | Dec 21 | Grip tracking | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
-| estuary_types_runner | Dec 21 | MARSH3817-E | Text only until 3:20 PM MT. Observer 41265b14ce separate. No launch, Git or push. |
-| bare_site_runner | Dec 21 | 348483bb34 | Eligibility review returned. No launch or push. Idle. |
+| spring_browser_observer | Dec 21 | SHORE3832-B, COVE3835-B, TILLER3841-B | Component records returned. No rendered play or continuing order. Idle. |
+| estuary_types_runner | Dec 21 | BASIN3827-E, agent/capture-fairway | 0d5319b39c separate. Observer 41265b14ce separate. No continuing order. Idle. |
+| bare_site_runner | Dec 21 | DELIVERY3828-B and CYPRESS3831-B | Review returned. No site build. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5152,6 +5152,32 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | heath_walk_runner | Dec 20 | 348483bb34 | Stepped replay retained. Returned input samples from the saved walk only. Feasibility stop stands. Idle. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf unchanged. Disc handoff held at the earlier preflight restriction. Text only through 7:57 AM MT. Idle. No order to run or push. |
+
+### Dec 21, 2026, 3:54 PM MT · Keyboard controls through the return boat and a second start
+
+- Fetched and merged 80375b7ba3. Only this record differs from gameplay 348483bb34. The keyboard changes are on a separate branch, not on main or deployed. No site build under expired custody. Earlier exports lack these changes.
+- Verified agent/capture-fairway at 0d5319b39ca3d21c86b0fd8ad6be1755d4b760e6 on the remote, parent 8d2af55af8, tree 8fb65e0ec7002d090555e817e83942fbc9460d66. Four paths, 22 hunks. Added hand strokes, focus recovery, documentation and tests. Full project results outstanding.
+- MEASURED in an isolated browser component: 129 trusted events. Typing stopped walking without dropping tools. Old repeats of W, E and J did nothing. A fresh W restored forward input. No simulation time advanced in this check.
+- A separate accelerated pass used 557 browser key events, including 23 repeats. No drawing. Across all eleven areas 172 checkpoints at 153 instants, 60 transitions and 80 actions matched the fixed sequence. One setback at the logs.
+- Early Enter did not restart. Three pause checks matched across 1,339 ms. Both tools held. Three strokes at 1734, 1772 and 1810. The walker passed the curtain at 2039, z 44.14868 versus the far limit 44.15.
+- Four spider openings and four ring pulls. Journal at 12848, idol at 14573, aboard at 19636. The final look back permits a restart at 20314, with the boat 14.71167 m along its 33.79055 m route.
+- The ride continued 14.6833 game seconds to 21195. Position held through 21255 with idol and lantern. Enter reset to empty hands. Both tools regained by 817. Updated both field guides. No ending rule changed.
+- All 22 help rows reachable both ways: 62/62 text rectangles at 640 by 360 and 80/80 after resize to 390 by 844. Geometry, not visual proof. Rejected 11, 12 and 9 corrupted records respectively.
+- Still due: 401 quick and 95 slow checks, including 18 movement checks. Keep failures and holds. Earlier GPU application stop and charges unknown. No manager mail, clock start, paid call, film render, score or completion.
+- Reconciled 69 kept takes, 1,937 of 3,000 credits. Quality paused at 95.955078 of 156 hours, 60.044922 left. Private handoff out/work/dec19-0905-instruments/resume3840.md SHA256 562cd77efa813cd48a0d48fde342a3d4ca428ee664ef9cf4b087e3e805549462.
+
+Earlier entries preserved:
+
+- Open step: Dec 21, 2:57 PM MT. Integrate the proposed controls on an eligible isolated copy. Keep the quick and slow checks, actual browser, private update, hosted walk and headset separate. Earlier failures stand. No launch order.
+- Open step: require the full project checks before joining the smoother keyboard strokes. Check actual browser focus changes, especially with a shortcut while a stroke is held. Neither a numerical exercise nor a type check is a playthrough.
+- Dec 21, 2:57 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Existing unmarked stepped replay, not the proposed controls. No new render.
+- Disk: 335,556,608 bytes available on the lead Dec 21, 2:57 PM MT. Below reserve. Keep modified parent and all holds. No lead project launches, incoming execution, installs, checkouts, shared memory or pruning.
+- Dec 21: numerical interruptions and shortcut comparisons returned. Revised keyboard and mouse changes not joined. Still needed: full checks, actual browser play, private update, hosted walk and headset. No deployment inferred.
+- Dec 21, 2:57 PM MT. Numerical work returned. No outstanding test, recovery, upload or render. No new GPU work. Fifteen-minute wake; skip overlaps.
+| marina_custodian | Dec 21 | QUAY3756-R and TIDEMARK3764-R | Results returned, both red. No further order. |
+| spring_browser_observer | Dec 21 | Grip tracking | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
+| estuary_types_runner | Dec 21 | MARSH3817-E | Text only until 3:20 PM MT. Observer 41265b14ce separate. No launch, Git or push. |
+| bare_site_runner | Dec 21 | 348483bb34 | Eligibility review returned. No launch or push. Idle. |
 
 ### Dec 21, 2026, 2:57 PM MT · Holding a key through a change of focus
 
