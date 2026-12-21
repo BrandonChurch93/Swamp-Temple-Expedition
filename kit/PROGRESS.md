@@ -20,7 +20,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Live address: https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA is the working address, the private working copy of the world, last published Dec 11, 2026, at about 6:25 PM MT, from commit `2f62d0b37`. On Vercel: none, and nothing goes up there before Brandon's go. Qualified Dec 16, 2026, 5:08 PM MT: the publish of Dec 11, 2026 named in this row is history; the last confirmed update of the private working copy is that of Dec 12, 2026, 8:19:48 AM MT, from `1b9ffa497`, private and not public (Decisions, Dec 14, 2026, 4:22 PM MT and 7:55 PM MT); on Dec 16, 2026 one call was answered with an error and no update was confirmed (Decisions); what is served there now is not claimed here.
 - Repo: public. It stays public while the build runs (`repo.publicNote`).
 - Open step: near's frames go to fresh reviewers.
-- Open step: owed: the spider's legs and coat; the heart's first stop; cue list's ten readings; Blocked turns' last three things; E15's helper.
+- Open step: owed: the spider's legs and coat; the heart's first stop; Blocked turns' last three things; E15's helper. The ten readings are point 4c; see Open items for the remaining copy work.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; `engine_builder` played that build whole on its own machine: the lead's call.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it. Row 1's takes went to him as one listening file on Dec 14, 2026: delivered, not approved.
 - Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 21, 6:24 AM MT. Ordinary visitor evidence first. Disc draft passed static checks only. Establish whether a reversible local handoff is permitted. No launch or merge. Keep full checks, route, vine and door holds.
+- Open step: Dec 21, 7:13 AM MT. Ordinary visitor evidence first. The disc handoff would repeat a stopped preflight. Do not attempt it. Keep the disc and belt work separate, private and unrun. Full checks, route, vines and door still open.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
@@ -355,7 +355,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 9:13 PM MT. Latest Picture 1: Boardwalk after passage, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked stepped replay. Silent Preview 06, Whole Experience, remains the newest finished preview. No new frame.
 - Dec 20, 9:55 PM MT. Latest Picture 1: Boardwalk after passage at 4440. Latest Picture 2: Gate open at 13860. Unmarked stepped replay. Silent Preview 06, Whole Experience, still newest. Revised Desktop Field Guide attached. No new frames.
 - Dec 20, 10:53 PM MT. Attached the revised Desktop Field Guide, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Unmarked replay pictures. No new game frames.
-- Dec 21, 6:24 AM MT. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Earlier unmarked stepped replay, not a visitor test. No new frames.
+- Dec 21, 7:13 AM MT. Revised Desktop Field Guide and Headset Field Guide: timing at the logs. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Earlier unmarked replay pictures, not new frames or live play.
 
 ## Clock
 
@@ -1513,7 +1513,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 48,676,864 bytes free on the lead Dec 21, 6:24 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- Disk: 47,972,352 bytes free on the lead Dec 21, 7:13 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1521,7 +1521,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - The rough cut is not on the working review page: 14,087,033 bytes against `repo.hostedFileMaxMb` 10. A smaller copy from the same frames goes up at the gate of Phase 2.
 - The sound test: 1,937 of 3,000 credits charged (MEASURED, the ledger on `main`). Row 1's 60 takes (the sound repo's `c8d73c4`) are test material, none approved; three loops fail one machine check.
 - M19 is held until Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
-- The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
+- Addendum 006: the ten readings are the list in `src/walk/REPORT.md`, point 4c, not a second decision. STATED in the Dec 16 record: all ten as picked. Still owed: align the working-pick wording, its checks and the generated copy with that ruling. Do not alter behaviour or infer playback from a row.
 - Stand-ins on `main` (the register, MEASURED Dec 11): 2 rows of 348: the murals' order in words, the escape's torrents.
 - Fault, open: the parts check does not read two things of `kit/05-ARCHITECTURE.md`, line 142; tools owes a paper.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
@@ -1575,11 +1575,11 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Where generated sound may live: ElevenLabs' terms forbid offering a sound as an isolated file or in a collection (`ASSETS.md`, ElevenLabs). Until his answer: the private sound repo, and no pack at a public address.
 - The log run's mercy (batch 43, a stand-in): after two set-backs in one visit the logs hang still; the kit says a log never waits for the walker. Undone by `units.logrun.build.mercySetBacks` or a revert.
 - The spider's mends (batch 44, a stand-in): it drops on one who stands, rears on one who backs little, and a slow hand's sweep hits; addendum 008, rule 10 reads against them. Undone by a revert.
-- The log run: ropes 2 and 3 cannot be cut at a desktop (near, MEASURED by node, Dec 10): the cut's place is the sill only. The way on is open by one rope; left as it is.
+- Log run, corrected Dec 21: batch 92 superseded the Dec 10 desktop limit. After each cut, the next rope is reachable beside the fallen log, away from the wall lane. The route without cutting is unchanged. See the Dec 11 decision, `src/scenes/logrun/system.ts` and `ropes-desk.test.ts`.
 
 ## Running jobs
 
-- Dec 21, 6:24 AM MT. Static checks finished. No active test order, visitor launch or render. Fifteen-minute wake active. Overlaps add nothing.
+- Dec 21, 7:13 AM MT. Guide revisions and saved-walk checks returned. No active test order, visitor launch or render. Fifteen-minute wake active. Overlaps add nothing.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1699,14 +1699,14 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | ironwood_frame_runner | Dec 20 | 7d3d57cece | Desktop tests returned. Conflicting exit codes. Held. Idle. |
 | sweetgum_notes_runner | Dec 20 | a453b06378 | Three view notes. Exit conflict. Held. Idle. |
 | poplar_pause_runner | Dec 20 | 612dd67427 | Quick results returned. Incomplete final check. Held. Idle. |
-| heath_walk_runner | Dec 20 | 348483bb34 | Local stepped browser replay and audit returned. Later feasibility review stopped. Idle. |
+| heath_walk_runner | Dec 20 | 348483bb34 | Stepped replay retained. Returned input samples from the saved walk only. Feasibility stop stands. Idle. |
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
 | marina_custodian | Dec 20 | Sealed working copy | Appointment ended. No confirmation of an update. Idle. |
-| grove_capture_builder | Dec 21 | Disc pickup | Returned a second text review. Idle. Text only through 7:03 AM MT. No order to run or push. |
-| moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf unchanged. Declaration and movement reviews returned. Text only through 7:57 AM MT. Idle. No launch order or push. |
-| spring_browser_observer | Dec 21 | Grip tracking | Returned a second text review. Idle. Text only through 7:03 AM MT. No order to run or push. |
+| grove_capture_builder | Dec 21 | Disc pickup | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
+| moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf unchanged. Disc handoff held at the earlier preflight restriction. Text only through 7:57 AM MT. Idle. No order to run or push. |
+| spring_browser_observer | Dec 21 | Grip tracking | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
 | estuary_types_runner | Dec 20 | agent/capture-visitor | Observer 41265b14ce stays separate and unrun. No launch, fetch, checkout or push. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
@@ -1817,6 +1817,7 @@ none
 - Dec 20, 2026, 6:30 PM MT. Fetched and checked merge at 9cc7b704a2. Progress only. Verify remote after pushing.
 - Dec 20, 2026, 7:24 PM MT. Fetched and checked merge at e3dfedefae. Progress only. Verify remote after pushing.
 - Dec 20, 2026, 8:21 PM MT. Fetched and checked merge at 65ce5f0494. Progress only. Verify remote after pushing.
+- Dec 21, 2026, 7:13 AM MT. Fetched and checked merge at 90109a2bb5. Progress only. Verify remote after pushing.
 
 ## Session log
 
@@ -5084,6 +5085,35 @@ Earlier entries preserved:
 | grove_capture_builder | Dec 21 | Disc pickup | Proposed delayed grip words and checks. Text only through 7:03 AM MT. Returned, idle. No order to run or push. |
 | moss_controls_runner | Dec 20 | agent/creek3635-hints | Local a00459cabf. Six more movement results. Gate preflight stopped. Appointment ended Dec 21, 4:42 AM MT. Idle. No launch order or push. |
 | spring_browser_observer | Dec 21 | Grip tracking | Proposed checks for a fresh grip reading. Text only through 7:03 AM MT. Returned, idle. No order to run or push. |
+
+### Dec 21, 2026, 7:13 AM MT · Three logs without a rope cut
+
+- Main fetched and merged at 90109a2bb5. Only this record differs from gameplay 348483bb34. No gameplay merge, publish, new frame or headset test.
+- MEASURED in the saved desktop simulation, not a new run: both tools on the belt at the sill at tick 6081. Right for 35 ticks, wait 37, forward for 303, forward and left for 12, forward again. The walker entered the Hall of Roots at 6748 without a setback. The narrowest gaps recorded were 0.179194 m at the third log and 0.048648 m at the pier.
+- Revised both field guides. From the doorway start before the first log finishes moving right. Ease left just past the middle of the last log to clear the pier. A first setback puts the walker 0.6 m closer; start at the rightmost point then. This retry advice comes from geometry, not a played retry. On return, keep right while facing the round door.
+- The old desktop limit on cuts predates batch 92. The cutting area extends beside fallen logs to the next hanging log except in the wall lane. Corrected the record only. Neither the rope code nor the recorded walk changed.
+- The Dec 16 record of TWENTY-FIVE-GL point 4 names the same ten readings described under point 4c in the walk report. A ruling is recorded, but the table and its checks still carry interim labels. The report's older observation about the swarm predates `lampstep.ts` and the tap in `state.ts`. A continuous bed is not a tap event.
+- A private change distinguishes reaching to the belt from automatically making room for a returning tool. The proposed tests include simultaneous hand actions. Text and static work only, separate from the disc proposal. No tests credited, no change to the shipped interaction, no further sound purchase.
+- The proposed disc handoff shares an already stopped preflight. No retry or substitute. Keep the project compiler, quick and required slow checks outstanding. Check the visitor path before accepting a route. For mural return 8, distinguish actual recorded hand, light and view samples from gaps between frames.
+- Clock paused at 95.955078 of 156 quality hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits. No render, new score or manager mail.
+- Private handoff out/work/dec19-0905-instruments/resume3695.md SHA256 1de43be21c48d353e8c43886967793cc292632eb65e6fd686ce2e1f615c20715.
+
+Earlier entries preserved:
+
+- Open step: owed: the spider's legs and coat; the heart's first stop; cue list's ten readings; Blocked turns' last three things; E15's helper.
+- Open step: Dec 21, 6:24 AM MT. Ordinary visitor evidence first. Disc draft passed static checks only. Establish whether a reversible local handoff is permitted. No launch or merge. Keep full checks, route, vine and door holds.
+- Dec 21, 6:24 AM MT. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Earlier unmarked stepped replay, not a visitor test. No new frames.
+- Disk: 48,676,864 bytes free on the lead Dec 21, 6:24 AM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory, pruning or cleanup.
+- The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
+- The log run: ropes 2 and 3 cannot be cut at a desktop (near, MEASURED by node, Dec 10): the cut's place is the sill only. The way on is open by one rope; left as it is.
+- Dec 21, 6:24 AM MT. Static checks finished. No active test order, visitor launch or render. Fifteen-minute wake active. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| heath_walk_runner | Dec 20 | 348483bb34 | Local stepped browser replay and audit returned. Later feasibility review stopped. Idle. |
+| grove_capture_builder | Dec 21 | Disc pickup | Returned a second text review. Idle. Text only through 7:03 AM MT. No order to run or push. |
+| moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf unchanged. Declaration and movement reviews returned. Text only through 7:57 AM MT. Idle. No launch order or push. |
+| spring_browser_observer | Dec 21 | Grip tracking | Returned a second text review. Idle. Text only through 7:03 AM MT. No order to run or push. |
 
 ## From planning (Dec 1, 2026)
 
