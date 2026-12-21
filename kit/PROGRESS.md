@@ -35,11 +35,12 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 21, 12:01 PM MT. Smooth the first keyboard sweep from rest. Measured 220.794 mm rather than 50 mm. Check release, reversal and reset in reach of vines without changing grip, position or speed rules. Preserve both failed browser observations. No repeat orders.
+- Open step: Dec 21, 1:00 PM MT. In the continuous keyboard walk measure both hands before and after each moving floor step. Keep the first failure visible. From dock to Gate, check stowing, dropping and retrieving the disc, cutting and regripping through the quarter turn. No previous launch order continues.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
 - Open step: mural turn and recovery measured on separate numerical inputs. Check visible hands, lamp, words and floor through the motion. Keep reset, private update, hosted walk and physical headset separate. No transfer of test results.
+- Open step: require the full project checks before joining the smoother keyboard strokes. Check actual browser focus changes, especially with a shortcut while a stroke is held. Neither a numerical exercise nor a type check is a playthrough.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -356,6 +357,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 9:55 PM MT. Latest Picture 1: Boardwalk after passage at 4440. Latest Picture 2: Gate open at 13860. Unmarked stepped replay. Silent Preview 06, Whole Experience, still newest. Revised Desktop Field Guide attached. No new frames.
 - Dec 20, 10:53 PM MT. Attached the revised Desktop Field Guide, Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Unmarked replay pictures. No new game frames.
 - Dec 21, 12:01 PM MT. Latest Picture 1 (Boardwalk, 4440), Latest Picture 2 (Gate, 13860) and silent Preview 06, Whole Experience. Same unmarked replay frames. No newer pictures recovered from the two browser runs. These attachments do not show the private proposals.
+- Dec 21, 1:00 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. No newer game frames. Unmarked stepped replay, not the proposed keyboard walk.
 
 ## Clock
 
@@ -1513,8 +1515,9 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 491,012,096 bytes free on the lead Dec 21, 12:00 PM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory or pruning.
+- Disk: 481,894,400 bytes available on the lead Dec 21, 12:59 PM MT. Below reserve. Preserve modified parent and all previous holds. No lead project launches, incoming execution, installs, checkouts, shared memory or pruning.
 - Dec 21: the recorded walk missed the mural and closed the journal early. A guided numerical proposal now lights the mural and holds the turned page. Still needs full checks and a visible walk. The separate control exercise recovered the dropped tool.
+- Dec 21: the three Boardwalk control cases start at the Boardwalk. No continuous keyboard passage confirmed from the opening boat. The first recorded step ended on a compound check; the revised measurement did not start.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1580,7 +1583,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 21, 12:01 PM MT. Both managed browser tests returned failures. Numerical observations returned. No active test or film order. No resubmission or retrieval. Fifteen-minute wake active; overlaps add nothing.
+- Dec 21, 1:00 PM MT. Numerical Boardwalk observations returned. First continuous observation stopped at tick one. The next preflight left insufficient time; zero launches. No test, render or retrieval order outstanding. Fifteen-minute wake, no overlap work.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1705,7 +1708,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
 | marina_custodian | Dec 21 | QUAY3756-R and TIDEMARK3764-R | Results returned, both red. No further order. |
-| inlet_numerical_host | Dec 21 | ARC3780-A | Restricted numerical observations returned. No new order. |
+| inlet_numerical_host | Dec 21 | SWIFT3783-A, TACK3787-A, NARROWS3789-A, FOREDECK3790-A | Samples returned. First continuous run red. Revised preflight stopped, no launch. Idle. |
+| sweep_reviewer | Dec 21 | ANCHOR3785-R | Independent review of keyboard hand changes returned. Idle. |
 | firth_sampler | Dec 21 | BANK3778-B | Text review returned. No launch or push. |
 | grove_capture_builder | Dec 21 | Disc pickup | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Eligibility review returned. Local a00459cabf remains separate. Idle. |
@@ -5144,6 +5148,29 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | heath_walk_runner | Dec 20 | 348483bb34 | Stepped replay retained. Returned input samples from the saved walk only. Feasibility stop stands. Idle. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Local a00459cabf unchanged. Disc handoff held at the earlier preflight restriction. Text only through 7:57 AM MT. Idle. No order to run or push. |
+
+### Dec 21, 2026, 1:00 PM MT · First stroke, mixed controls and the moving floor
+
+- Fetched and merged main 0e787e19b2. Only this record differs from gameplay 348483bb34. All control changes below are separate, reversible work, not joined, hosted or recommended for the live page.
+- MEASURED, first revision: 188 samples checked. The first hand movement fell from 220.794 to 50.000 mm. The three cuts came at ticks 208, 333 and 362. Both tools through the curtain. Independent review then raised mixed control and focus cases.
+- Revised proposal: keep the return gradual when the mouse or wheel changes its destination. Wait for a still sample on the reversing hand, not the other one. Do not restart the stroke on key repeat after manual takeover. Keep the focus watcher when a shortcut releases an unrelated key. Fourteen proposed checks, not run. Compiler record: 1,562 inputs, no diagnostics. Help layout by calculation: 22 lines, longest 96.
+- MEASURED in three numerical Boardwalk starts with mouse adjustment, wheel adjustment or both during reset: 191 samples each; first step 50 mm. Exactly three cuts at 208, 336 and 365. Reached z 43.677882 at tick 502 each time with both tools. No cut during any of the 99 reset samples per case. Peak hand and tip speed during those returns 0.620655 and 1.373726 m/s.
+- MEASURED separately: all 40 destination changes settled; 80 repeat presses respected manual control. No browser result or project test inferred from these numerical observations.
+- Continuous start: first W tick failed a compound check on the boat. The systems record hands before the moving floor carries the walker. The saved walker position agrees with 1.898 mm sideways and 21.583 mm forward plus 26.644 mm of deck travel forward. Both final palms match to less than a trillionth of a metre. Raw slot poses absent; exact failed comparison UNKNOWN.
+- The updated observer did not launch. Its preflight had 193.239 seconds, below the required 195. Independent calculation checks the deck and both hand offsets against the full 600-step slowing glide. A synthetic fixture detected 27 of 27 inserted errors. This is not a measurement of a full boat ride. No retry order.
+- Preserve all held paths and earlier browser failures. Quick and exact-head slow checks including all required movement tests remain due. Private update, hosted full walk, headset and earlier GPU application stop and charges unconfirmed.
+- Clock paused at 95.955078 of 156 quality hours, 60.044922 left. Ledger reconciled: 69 kept, 1,937 of 3,000 credits. No spend, film render, score or manager mail.
+- Private handoff out/work/dec19-0905-instruments/resume3791.md SHA256 6034c12c2b8b5ae31eedd51a92e4cec1b79de5dc785195c9ce07a43d95a2bc36.
+
+Earlier entries preserved:
+
+- Open step: Dec 21, 12:01 PM MT. Smooth the first keyboard sweep from rest. Measured 220.794 mm rather than 50 mm. Check release, reversal and reset in reach of vines without changing grip, position or speed rules. Preserve both failed browser observations. No repeat orders.
+- Disk: 491,012,096 bytes free on the lead Dec 21, 12:00 PM MT. Below reserve. Preserve modified parent. No project launches here, incoming execution, installs, checkouts, shared memory or pruning.
+- Dec 21, 12:01 PM MT. Both managed browser tests returned failures. Numerical observations returned. No active test or film order. No resubmission or retrieval. Fifteen-minute wake active; overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| inlet_numerical_host | Dec 21 | ARC3780-A | Restricted numerical observations returned. No new order. |
 
 ### Dec 21, 2026, 12:01 PM MT · Three keyboard sweeps and the first movement from rest
 
