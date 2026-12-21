@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: Dec 20, 9:13 PM MT. Verify Begin, both pickups, walking, still first frame after pause, fresh movement, three accepted swings and passage in one visit. Local observer untested. No join, upload retry or GPU resubmission.
+- Open step: Dec 20, 9:55 PM MT. Verify both dock pickups after one Begin, walking, pause, still first resumed frame, fresh movement, three accepted swings and passage in one visit. Guide revised. Observer unrun. No join or retry.
 - Open step: resolve the shared test runner's directory scan against the holds before considering any isolated run. Keep all slow checks owed by the loading change. No changed check or bypass.
 - Open step: distinguish shape loading from the later cut wood textures. Check the first visible change in ordinary play before deciding on extra texture requests.
 - Open step: require independent offline loopback, read-only inputs and sandboxed native graphics. No repeated host probe. Begin once, reach Boardwalk, advance, pause over one second, observe the first resumed frame, then move.
@@ -353,6 +353,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 20, 7:24 PM MT. Latest Picture 1: Boardwalk after the cut at tick 4440. Latest Picture 2: Gate open at 13860. Earlier unmarked replay views. Silent Preview 06, Whole Experience, remains newest. No fresh game frame.
 - Dec 20, 8:21 PM MT. Latest Picture 1: Boardwalk after the cut at tick 4440. Latest Picture 2: Gate open at 13860. Earlier unmarked replay views. Silent Preview 06 remains newest. Desktop Field Guide updated. No new game frame.
 - Dec 20, 9:13 PM MT. Latest Picture 1: Boardwalk after passage, tick 4440. Latest Picture 2: Gate open, tick 13860. Same unmarked stepped replay. Silent Preview 06, Whole Experience, remains the newest finished preview. No new frame.
+- Dec 20, 9:55 PM MT. Latest Picture 1: Boardwalk after passage at 4440. Latest Picture 2: Gate open at 13860. Unmarked stepped replay. Silent Preview 06, Whole Experience, still newest. Revised Desktop Field Guide attached. No new frames.
 
 ## Clock
 
@@ -1510,7 +1511,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 78,282,752 bytes free on the lead Dec 20, 9:13 PM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Disk: 77,303,808 bytes free on the lead Dec 20, 9:55 PM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1576,7 +1577,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 20, 9:13 PM MT. Visitor observer preserved locally. Three builders idle. No launch order, project test or render running here. Fifteen-minute wake active. Overlaps add nothing.
+- Dec 20, 9:55 PM MT. Three builders idle. No active launch order, local project test or render. Private visitor and dock proposals unrun. Fifteen-minute wake active. Overlaps add nothing.
 - No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
 
 ## Running agents
@@ -1701,10 +1702,10 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
 | marina_custodian | Dec 20 | Sealed working copy | Appointment ended. No confirmation of an update. Idle. |
-| grove_capture_builder | Dec 20 | Visitor observer | Proposed ordinary draw and tool observations with unit checks. No launch. Idle until 10:36 PM MT. |
+| grove_capture_builder | Dec 20 | Desktop controls | Reviewed reach and empty grips. Panel rewrite rejected. Guide and hand checks kept separately. Idle until 10:36 PM MT. |
 | moss_controls_runner | Dec 20 | Controls | Returned pause and gate examples. Text only. Appointment ended. |
-| spring_browser_observer | Dec 20 | Pause and walking | Proposed controlled pause check and a separate movement extension. No launch. Idle until 10:36 PM MT. |
-| estuary_types_runner | Dec 20 | agent/capture-visitor | Preserved 41265b14ce locally. No checkout, project command or push. Idle until 10:55 PM MT. |
+| spring_browser_observer | Dec 20 | Dock hints | Returned proposed desktop recovery prompts and checks. Not applied or played. Idle until 10:36 PM MT. |
+| estuary_types_runner | Dec 20 | agent/capture-visitor | Holds local observer 41265b14ce only. No launch, fetch, checkout or push. Idle until 10:55 PM MT. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -4811,6 +4812,35 @@ Earlier entries preserved:
 | --- | --- | --- | --- |
 | grove_capture_builder | Dec 20 | First vines | Reviewed keeping whole vines while the cut model loads. Separate unrun checks. Appointment ended, idle. |
 | spring_browser_observer | Dec 20 | First vines | Returned a desktop hint proposal and review. No game or headset run. Appointment ended, idle. |
+
+### Dec 20, 2026, 9:55 PM MT · Align the open hand at the mooring post
+
+- Fetched and merged main at 0d43ece5bf. Only this record differs from gameplay 348483bb34. No change to the world on main or confirmed private update.
+- Revised the Desktop Field Guide. Stop beside the post. Tilt down a little for the right hand and farther for the left. Bring the left palm to the lantern ring instead of centring the hook.
+- Open a hand that closed on nothing before trying again. R brings the hands to rest without opening them. H hides the hints along with the controls. Restore them after lining up the hand.
+- MEASURED: the first reach adjustment switches from rest to a different starting position. With a level view, the first M moves the hand 10 cm nearer and 15 cm lower. Later taps reach farther.
+- Reconstructed both grip points from the landing and checked eight recorded palms. The largest difference was under one millionth of a metre. No new walk or page run.
+- At stop 634 the earlier simulation put the palms 16.2 and 27.7 cm from the grips. The limit is 35 cm. Walking 39 cm farther put both out of reach, at 43.2 and 48.9 cm.
+- Calculated at stop 634: centring the lantern grip instead would leave the left palm 37.7 cm away. This is a projection, not another pickup attempt.
+- At 16:9 and 70 degrees across, a level view put the machete handle below the picture at three nearby stops. Looking down brought each target into frame and reach in turn. Actual visibility and overlap remain unknown.
+- Checked the proposed hint and hand changes against 23 source versions. Reversed the text changes exactly. The proposed desktop hints wait 12 seconds and address the closed empty hand. Original checks retained. No project test run.
+- Rejected a controls rewrite that conflicts with seven existing wording checks. Kept the existing panel, separate guide wording and proposed hand checks. No gameplay merge. The new guide describes calculations and earlier simulated play, not a visitor session.
+- Next: require independent offline isolation with loopback, read-only inputs and sandboxed native graphics. No repeat host probes or substitute walks. Observe both pickups, textured walking, pause and resume, the opening and later passage in one visit.
+- Keep mural return eight, reset, private update, hosted walk and physical headset separate. Full quick and all required slow checks, including eighteen movement groups, remain due. Shared cleanup still touches held paths even for one selected test.
+- MEASURED: quality clock paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits. No paid call, render, score, manager mail, upload retry or GPU resubmission.
+- Private handoff out/work/dec19-0905-instruments/resume3547.md SHA256 b53fb353d21a4698ebdc11849ae69d3b2cb0cd119635b6e56854b0f36d829486.
+
+Earlier entries preserved:
+
+- Open step: Dec 20, 9:13 PM MT. Verify Begin, both pickups, walking, still first frame after pause, fresh movement, three accepted swings and passage in one visit. Local observer untested. No join, upload retry or GPU resubmission.
+- Disk: 78,282,752 bytes free on the lead Dec 20, 9:13 PM MT. Below reserve. Preserve modified parent. No local project launches, incoming execution, installs, checkouts, shared memory, pruning or further cleanup.
+- Dec 20, 9:13 PM MT. Visitor observer preserved locally. Three builders idle. No launch order, project test or render running here. Fifteen-minute wake active. Overlaps add nothing.
+
+| Agent | Since | Branch | Earlier work |
+| --- | --- | --- | --- |
+| grove_capture_builder | Dec 20 | Visitor observer | Proposed ordinary draw and tool observations with unit checks. No launch. Idle until 10:36 PM MT. |
+| spring_browser_observer | Dec 20 | Pause and walking | Proposed controlled pause check and a separate movement extension. No launch. Idle until 10:36 PM MT. |
+| estuary_types_runner | Dec 20 | agent/capture-visitor | Preserved 41265b14ce locally. No checkout, project command or push. Idle until 10:55 PM MT. |
 
 ## From planning (Dec 1, 2026)
 
