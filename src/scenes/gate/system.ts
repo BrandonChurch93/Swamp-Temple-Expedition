@@ -221,7 +221,7 @@ const turnBetween = (from: number, to: number): number => ((((to - from) % 360) 
 function stepDisc(slot: GateSlot, tick: TickContext): GateSlot {
   const { fit, turn, fitted, home, letGo } = discRows(tick.world);
   const b = build(tick.world.sources).disc;
-  const at = tick.table().at;
+  const { at, tools } = tick.table();
   const socket = socketShape(tick.world.sources);
   const centre: Vec3 = [socket.centre[0], socket.centre[1], socket.centre[2]];
   if (slot.disc === 'home') return slot.rolledTicks < rollTicks(tick.world) ? { ...slot, rolledTicks: slot.rolledTicks + 1 } : slot;
@@ -239,7 +239,9 @@ function stepDisc(slot: GateSlot, tick: TickContext): GateSlot {
   }
   // Fitted: it turns while both hands grip it at the socket, by as much as the line between them turns.
   const hands = handsNow(tick);
-  if (at !== turn.from || !hands.every((h) => h.grips && within(socket, h.p))) {
+  // A closed grip is not a free hand. Pause at the last valid angle before the table would refuse the turn.
+  const blocked = turn.needs?.riding?.some((tool) => tools[tool] !== 'rides');
+  if (at !== turn.from || blocked || !hands.every((h) => h.grips && within(socket, h.p))) {
     if (slot.handsDeg === null) return slot;
     // The hands let go before it locks: the disc comes to rest where it was turned to, and that is said once, at the socket.
     if (slot.turning && letGo && at === turn.from) tick.act({ verb: letGo.verb, ...(letGo.thing === undefined ? {} : { thing: letGo.thing }) }, { p: centre });

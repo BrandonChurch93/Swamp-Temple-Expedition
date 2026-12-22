@@ -13,6 +13,7 @@ import { PIECES } from '../boardwalk/models.ts';
 import { standInOf, stillStandIns } from '../standins.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
+import { step as moveTool } from '../../walk/step.ts';
 import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
 import { actsIn, bladeHand, builtByCode, builtSheetsOf, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
@@ -344,6 +345,78 @@ describe('the gate', () => {
     expect(fitted.walker.table.at).toBe(fit.to);
     expect(actsIn(events)).toEqual([fit.id]);
   });
+
+  for (const tool of ['machete', 'lantern']) {
+    for (const dropped of [false, true]) {
+      for (const direction of [-1, 1]) {
+        it('resumes the same turn (' + direction + ') after stowing the ' + (dropped ? 'dropped ' : 'held ') + tool, () => {
+          let state = stateIn(UNIT, tableBefore(turn.id));
+          const events: TickEvent[] = [];
+          const release = letGo!;
+          const home = buildOf<GateBuild>(sources, UNIT).disc.turnHomeDeg;
+          expect(turn.needs?.riding).toContain(tool);
+          // Keep the live grip and gate slot. Only the table handles the tool in this scene harness.
+          const move = (verb: 'hold' | 'set down' | 'pick up' | 'stow') => {
+            const result = moveTool(world.table, state.walker.table, { verb, thing: tool });
+            expect(result.ok, result.why).toBe(true);
+            state = { ...state, walker: { ...state.walker, table: result.walker } };
+          };
+          const grip = (deg: number) => { state = tick(state, atSocket(state, direction * deg, true), events); };
+          const checkRelease = () => {
+            const cues = events.flatMap((e) => e.kind === 'cue' && e.from === release.id ? [[e.cue, e.p]] : []);
+            expect(cues).toEqual(release.cues.map((cue) => [cue, socket]));
+          };
+
+          grip(0);
+          grip(60);
+          const angle = slotOf(state).turnedDeg;
+          expect(angle).toBeCloseTo(direction * 60, 6);
+          // First interrupt a turn, then a fresh grip at rest on that same partial turn.
+          for (const moving of [true, false]) {
+            if (!moving) grip(0);
+            expect(slotOf(state).handsDeg).not.toBeNull();
+            expect(slotOf(state).turning).toBe(moving);
+            move('hold');
+            if (dropped) move('set down');
+            expect(state.walker.table.tools[tool]).toBe(dropped ? 'down' : 'hand');
+            grip(120);
+            const resting = { disc: 'fitted', turnedDeg: angle, handsDeg: null, turning: false, rolledTicks: 0 };
+            expect(slotOf(state)).toMatchObject(resting);
+            expect(actsIn(events)).toEqual([release.id]);
+            checkRelease();
+            state = turnDisc(state, direction * 120, events);
+            expect(slotOf(state)).toMatchObject(resting);
+            expect(state.walker.table.at).toBe(turn.from);
+            expect(actsIn(events)).toEqual([release.id]);
+            expect(refusedIn(events)).toEqual([]);
+            checkRelease();
+            if (dropped) move('pick up');
+            move('stow');
+            expect(state.walker.table.tools[tool]).toBe('rides');
+          }
+
+          grip(0);
+          expect(slotOf(state).turnedDeg).toBe(angle);
+          grip(home - 60 - 5);
+          expect(slotOf(state).turnedDeg).toBeCloseTo(direction * (home - 5), 6);
+          grip(home - 60 + 5);
+          expect(slotOf(state)).toMatchObject({ disc: 'home', turnedDeg: direction * home, rolledTicks: 0 });
+          expect(state.walker.table.at).toBe(turn.to);
+          expect(actsIn(events)).toEqual([release.id, turn.id]);
+          const total = rollTicks(world);
+          for (let i = 0; i < total; i++) state = tick(state, stillInputs(world), events);
+          expect(slotOf(state).rolledTicks).toBe(total);
+          expect(doorOf(state)).toMatchObject({ stands: 'aside', offset: travel });
+          const path = pathOf(UNIT);
+          const end = path[path.length - 1];
+          expect(farFrom(walkTo(state, end, { events }), end)).toBeLessThan(0.06);
+          expect(actsIn(events).filter((id) => id === release.id || id === turn.id)).toEqual([release.id, turn.id]);
+          expect(refusedIn(events)).toEqual([]);
+          checkRelease();
+        });
+      }
+    }
+  }
 
   it('turns the disc home with both hands, reports the turn once, and rolls the door aside by the ticks of the slot', () => {
     const start = stateIn(UNIT, tableBefore(turn.id));
