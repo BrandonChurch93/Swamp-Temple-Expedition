@@ -12,6 +12,10 @@ import { makeState, makeWorld, movingOf, presetPlace, setBackPresets, stepState,
 import { GROUND_KINDS, HEAD_CUES, HEAD_VERBS, STEP_VERB, SURFACES, headUnder, surfaceOf } from './steps.ts';
 import { gatherSystems } from './systems.ts';
 import { SLOW_TEST_MS, flatFloor } from './testworld.ts';
+import { inside, topOf } from './geometry.ts';
+import { floorAt } from './state.ts';
+import { floorUnder, stepOf } from './steps.ts';
+import { speedInWaterMps } from './timing.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const cfg = sources.config;
@@ -279,6 +283,65 @@ describe('a set-back and the walk\'s own cues', () => {
 });
 
 describe('the floors of the site and their ground kinds', () => {
+  it('the first submerged tread of each flight gives full wading speed and a wading cue, in both directions', () => {
+    const world = makeWorld(sources, gatherSystems());
+    const { floors, waters } = world.ground;
+    const areas = world.table.areas;
+    const before = areas[0].states[0].id;
+    const escape = areas[areas.length - 1].states[0].id;
+    // Centres of the four treads in world/layout.json. Use the built tops, not a literal 0.2 for the depth.
+    for (const [x, z] of [[0, 22.275], [0, -30.55], [-3.95, -36.7], [0, -40.55]]) {
+      const y = floorAt(world.ground, x, z)!;
+      const floor = floorUnder(floors, x, z, y, 1e-9)!;
+      const surface = Math.max(...waters.filter((w) => inside(w.shape, x, z)).map((w) => topOf(w.shape)));
+      const depthM = surface - y;
+      expect(y).toBeCloseTo(-1.4, 12);
+      expect(depthM).toBeCloseTo(full, 12);
+      for (const at of [before, escape]) {
+        const dry = at === before ? cfg.walk.walkSpeedMps : cfg.walk.runSpeedMps;
+        expect(speedInWaterMps(world, dry, depthM), floor.id).toBe(cfg.walk.wadeSpeedMps);
+        const step = stepOf(world, 0, cfg.walk.stepLengthM, { ground: floor.ground, depthM, gait: 'wade', at });
+        expect(step.cue, floor.id).toEqual({ cue: cueOf(at === before ? 'wading' : 'wading fast'), from: stepRow(world) });
+      }
+    }
+  }, SLOW_TEST_MS);
+
+  it('the altar puddle and even a tread just short of full depth are still shallow; dry stone stays dry', () => {
+    const world = makeWorld(sources, gatherSystems());
+    const x = 0.05, z = -43.9;
+    const y = floorAt(world.ground, x, z)!;
+    const floor = floorUnder(world.ground.floors, x, z, y, 1e-9)!;
+    const water = world.ground.waters.filter((w) => inside(w.shape, x, z));
+    const puddle = Math.max(...water.map((w) => topOf(w.shape))) - y;
+    expect(puddle).toBeCloseTo(0.01, 12);
+    const dry = cfg.walk.walkSpeedMps, wade = cfg.walk.wadeSpeedMps;
+    const on = { ground: floor.ground, gait: 'walk' as const, at: world.table.areas[0].states[0].id };
+    for (const depthM of [puddle, full - 1e-12]) {
+      expect(speedInWaterMps(world, dry, depthM)).toBe(dry + (wade - dry) * (depthM / full));
+      expect(speedInWaterMps(world, dry, depthM)).toBeGreaterThan(wade);
+      expect(surfaceOf(world, { ...on, depthM })).toBe('skin of water');
+    }
+    expect(speedInWaterMps(world, dry, 0)).toBe(dry);
+    expect(surfaceOf(world, { ...on, depthM: 0 })).toBe(floor.ground);
+    expect(speedInWaterMps(world, dry, full + 1e-12)).toBe(wade);
+    expect(surfaceOf(world, { ...on, depthM: full + 1e-12 })).toBe('wading');
+  }, SLOW_TEST_MS);
+
+  it('both unlabelled beds have water deep enough to pick a cue without a ground kind', () => {
+    const world = makeWorld(sources, gatherSystems());
+    for (const id of ['boardwalk.fall/0/0', 'crossing.bed-under-the-crossing']) {
+      const bed = world.ground.floors.find((f) => f.id === id)!;
+      expect(bed.ground, id).toBeUndefined();
+      const [x, , z] = bed.shape.centre;
+      const water = world.ground.waters.filter((w) => inside(w.shape, x, z));
+      const depthM = Math.max(...water.map((w) => topOf(w.shape))) - topOf(bed.shape);
+      expect(depthM, id).toBeGreaterThan(full);
+      const on = { ground: bed.ground, depthM, gait: 'wade' as const, at: world.table.areas[0].states[0].id };
+      expect(stepOf(world, 0, cfg.walk.stepLengthM, on).cue?.cue, id).toBe(cueOf('wading'));
+      expect(stepOf(world, 0, cfg.walk.stepLengthM, { ...on, depthM: 0 }).cue, id).toBeNull();
+    }
+  }, SLOW_TEST_MS);
+
   it('lists every floor of the site that names no ground kind yet: on these a step has no cue', () => {
     const systems = gatherSystems();
     const world = makeWorld(sources, systems);

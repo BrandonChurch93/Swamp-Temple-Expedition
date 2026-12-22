@@ -83,6 +83,12 @@ export function waterNext(world: World, surfaceYM: number, eyesYM: number, gaine
   return Math.max(surfaceYM, Math.min(risen, Math.min(eyesYM, eyesAheadYM) - below));
 }
 
+/** A metre-scale subtraction can put a full tread just below the threshold (-1.2 minus -1.4).
+ * Allow only roundoff here, for speed and footsteps alike. Do not round the depth itself. */
+export function atWadingDepth(depthM: number, fullM: number): boolean {
+  return depthM > 0 && fullM - depthM <= Number.EPSILON;
+}
+
 /**
  * The speed of the feet in water, in metres a second: the wading speed comes in with the water's depth at his
  * feet (the lead's ruling of Dec 3, 2026, 10:04 AM MT). At dry feet it is the speed his inputs ask for on dry
@@ -99,7 +105,7 @@ export function speedInWaterMps(world: World, dryMps: number, depthM: number): n
   const wadeMps = world.sources.config.walk.wadeSpeedMps;
   // The two ends are the config's own numbers, to the last bit: dry ground and deep water are as they were.
   if (!(depthM > 0)) return dryMps;
-  if (depthM >= full) return wadeMps;
+  if (atWadingDepth(depthM, full)) return wadeMps;
   return dryMps + (wadeMps - dryMps) * (depthM / full);
 }
 

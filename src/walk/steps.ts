@@ -12,6 +12,7 @@
 // A cue is named by its name in the sound list and looked up in the table's own rows: an id is never written here.
 import type { Floor, GroundKind, WalkerPart, World } from './contract.ts';
 import { inside, topOf } from './geometry.ts';
+import { atWadingDepth } from './timing.ts';
 
 /** The verb of the row of the steps, and of the two rows of the head (./everywhere.ts writes them; a cue names its row). */
 export const STEP_VERB = 'step';
@@ -103,7 +104,7 @@ export function floorUnder(floors: readonly Floor[], x: number, z: number, y: nu
  */
 export function surfaceOf(world: World, on: { ground: GroundKind | undefined; depthM: number; gait: WalkerPart['gait']; at: string }): Surface | null {
   const inEscape = indexOf(world).escape.has(on.at);
-  if (on.depthM >= world.sources.config.walk.build.wadeFullDepthM) return inEscape ? 'wading fast' : 'wading';
+  if (atWadingDepth(on.depthM, world.sources.config.walk.build.wadeFullDepthM)) return inEscape ? 'wading fast' : 'wading';
   if (on.ground === undefined) return null;
   if (STONE.includes(on.ground)) {
     if (on.depthM > 0) return 'skin of water';
