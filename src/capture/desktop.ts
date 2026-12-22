@@ -52,8 +52,8 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'C, held', does: 'crouch to go underwater. Look down a bit for dropped tools' },
   { with: 'Left mouse button', does: 'or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete' },
   { with: 'Right mouse button', does: 'or G: close or open the other hand' },
-  { with: 'E, held, and the mouse', does: 'aims the main hand: the mouse moves the hand and not the view (a swing of the machete)' },
-  { with: 'Q, held, and the mouse', does: 'aims the other hand (the lantern held up)' },
+  { with: 'E, held, and the mouse', does: 'aims the main hand. Or hold E, then J (left) or L (right) to swing the machete. Release J or L between swings' },
+  { with: 'Q, held, and the mouse', does: 'aims the other hand. Or hold Q, then J or L to swing it' },
   { with: 'Mouse wheel', does: 'adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer' },
   { with: 'R', does: 'resets hands. Stand, look fully down. G: stow/take lantern' },
   { with: 'H', does: 'shows or hides this list' },
@@ -78,20 +78,32 @@ const LOWER_KEY = 'KeyC';
 const AIM_KEYS: Record<string, HandName> = { KeyE: 'main', KeyQ: 'other' };
 const isHandKey = (code: string) => code === 'KeyF' || code === 'KeyG' || code === 'KeyN' || code === 'KeyM';
 const REST_KEY = 'KeyR';
+const sweepKey = (code: string) => code === 'KeyJ' || code === 'KeyL';
 /** The key that shows or hides the list of keys on the page. It never reaches the state. */
 export const LIST_KEY = 'KeyH';
 
 const PAGE_CONTROLS = 'input, textarea, select, [role="textbox"], button, a[href], [role="button"], [role="link"], [contenteditable]:not([contenteditable="false"])';
 
-/** Whether the walk may take this event, before any listener acts on it or cancels its default. */
+/** A field, link or button owns its descendants' keys too. Use the same test on focus and on a press. */
+function pageControl(node: EventTarget | null): boolean {
+  const target = node as HTMLElement | null;
+  return !!(target?.isContentEditable || target?.parentElement?.isContentEditable ||
+    target?.matches?.(PAGE_CONTROLS) || target?.closest?.(PAGE_CONTROLS));
+}
+
+/** A field can become editable without a new focus event. Distinguish that change of
+ * owner from the browser reserving just one key, for instance for a shortcut. */
+function keyboardUse(e: KeyboardEvent, doc: Document): 'page' | 'reserved' | 'walk' {
+  if (doc.hidden || doc.hasFocus?.() === false || pageControl(e.target)) return 'page';
+  if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.key === 'Process') return 'reserved';
+  if (e.ctrlKey || e.metaKey || (e.altKey && e.code !== LIST_KEY)) return 'reserved';
+  if (e.repeat && (e.code === 'KeyP' || e.code === 'Enter')) return 'reserved';
+  return doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED) ? 'reserved' : 'walk';
+}
+
+/** Pause and restart ask the same question as the desktop listener, without taking a key. */
 export function desktopKeyAllowed(e: KeyboardEvent, doc: Document): boolean {
-  if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.key === 'Process' || doc.hasFocus?.() === false) return false;
-  if (e.ctrlKey || e.metaKey || (e.altKey && e.code !== LIST_KEY)) return false;
-  if (e.repeat && (e.code === 'KeyP' || e.code === 'Enter')) return false;
-  const target = e.target as HTMLElement | null;
-  if (target?.isContentEditable || target?.parentElement?.isContentEditable ||
-      target?.matches?.(PAGE_CONTROLS) || target?.closest?.(PAGE_CONTROLS)) return false;
-  return !doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);
+  return keyboardUse(e, doc) === 'walk';
 }
 
 /** The mouse buttons, by MouseEvent.button: the left one is the main hand, the right one the other. */
@@ -121,6 +133,12 @@ export class DesktopDevice {
   /** True while the mouse and the wheel have not moved a hand since it was last laid to rest: it lies where `handResting` puts it, and no reach reads that place. */
   private readonly rests: Record<HandName, boolean> = { main: true, other: true };
   private aimedLast: HandName = 'main';
+  private sweep: { hand: HandName; sign: number; started: boolean } | null = null;
+  private readonly lastSweep: Record<HandName, Vec3 | null> = { main: null, other: null };
+  private sweepReady = false;
+  private readonly offset: Record<HandName, Vec3 | null> = { main: null, other: null };
+  private readonly swept: Record<HandName, Pose | null> = { main: null, other: null };
+  private readonly returning: Record<HandName, boolean> = { main: false, other: false };
   /** True once a key or the mouse was used: from then on the device makes the ticks. */
   touched = false;
   /**
@@ -129,7 +147,12 @@ export class DesktopDevice {
    * meanwhile is laid into the first tick after. The keys are still followed, so that a key let go while held
    * is not taken as down afterwards.
    */
-  held = false;
+  private paused = false;
+  get held(): boolean { return this.paused; }
+  set held(value: boolean) {
+    this.paused = value;
+    if (value) this.cancelSweep();
+  }
 
   constructor(numbers: DesktopNumbers) {
     this.n = numbers;
@@ -143,7 +166,13 @@ export class DesktopDevice {
     return { yawDeg: 0, pitchDeg: 0, reachM: this.n.handNearM };
   }
 
-  private restHands(): void {
+  private restHands(byKey = false): void {
+    this.cancelSweep();
+    for (const name of ['main', 'other'] as const) {
+      this.offset[name] = null;
+      this.returning[name] = byKey && this.closed[name] && !!this.swept[name];
+      if (!this.returning[name]) this.swept[name] = null;
+    }
     this.aim.main = this.rest();
     this.aim.other = this.rest();
     this.rests.main = true;
@@ -152,6 +181,7 @@ export class DesktopDevice {
 
   /** Start the next walk on the same page. The page still owns the hold and the mouse. */
   restart(): void {
+    this.lastSweep.main = this.lastSweep.other = null;
     this.letGoOfKeys();
     this.turnDeg = 0;
     this.pitchDeg = 0;
@@ -171,15 +201,42 @@ export class DesktopDevice {
     }
   }
 
+  private readonly keyListeners = new Set<(down: boolean) => void>();
+  get hasKeysDown(): boolean { return this.down.size !== 0; }
+
+  /** Only the first press and the last release matter to the page. A restart counts as a release. */
+  onKeysDown(hear: (down: boolean) => void): () => void {
+    this.keyListeners.add(hear);
+    if (this.hasKeysDown) hear(true);
+    return () => { this.keyListeners.delete(hear); };
+  }
+
+  private rememberKey(code: string): void {
+    const first = !this.hasKeysDown;
+    this.down.add(code);
+    if (first) for (const hear of this.keyListeners) hear(true);
+  }
+
   /** A key went down or came up. Answers whether the key is one of the desktop's own. */
   key(code: string, isDown: boolean, repeat = false): boolean {
     // Neither a release nor a repeat left over from the previous walk is a first press.
-    if (!isDown) return this.down.delete(code);
+    if (!isDown) return this.letGoOfKey(code);
     if (repeat && !this.down.has(code)) return false;
+    if (sweepKey(code)) {
+      if (this.held) return false;
+      if (this.down.has(code)) return true;
+      const clear = !this.down.has('KeyJ') && !this.down.has('KeyL');
+      this.rememberKey(code);
+      const hand = this.aiming();
+      const one = this.down.has('KeyE') !== this.down.has('KeyQ');
+      this.sweep = clear && hand && one && this.sweepReady && !this.returning[hand] && !this.down.has(REST_KEY)
+        ? { hand, sign: code === 'KeyJ' ? 1 : -1, started: false } : null;
+      return true;
+    }
     // These are presses, not continuous controls. Track the edge even under a hold, but never queue it.
     if (isHandKey(code)) {
       if (this.down.has(code)) return true;
-      this.down.add(code);
+      this.rememberKey(code);
       if (this.held) return false;
       if (code === 'KeyF' || code === 'KeyG') return this.press(code === 'KeyF' ? 0 : 2);
       this.wheel(code === 'KeyN' ? 1 : -1);
@@ -187,11 +244,15 @@ export class DesktopDevice {
     }
     const handPose = code in AIM_KEYS || code === REST_KEY;
     if (handPose && this.held) return false;
+    if (code in AIM_KEYS && !this.down.has(code)) {
+      this.sweep = null;
+      this.sweepReady = true;
+    }
     const own = code in WALK_KEYS || code === TURN_LEFT_KEY || code === TURN_RIGHT_KEY || code === LOOK_UP_KEY || code === LOOK_DOWN_KEY || RUN_KEYS.includes(code) || code === LOWER_KEY || handPose;
     if (!own) return false;
     this.touched = true;
-    this.down.add(code);
-    if (code === REST_KEY) this.restHands();
+    this.rememberKey(code);
+    if (code === REST_KEY) this.restHands(true);
     if (code in AIM_KEYS) this.aimedLast = AIM_KEYS[code];
     return true;
   }
@@ -210,6 +271,9 @@ export class DesktopDevice {
     const hand = this.aiming();
     if (hand) {
       const a = this.aim[hand];
+      // The mouse takes the hand. A key still down can't restart on its next repeat.
+      // During a reset the new aim changes the destination, never the speed limit.
+      if (this.sweep?.hand === hand) this.sweep = null;
       this.rests[hand] = false;
       a.yawDeg = clamp(a.yawDeg + left, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
       a.pitchDeg = clamp(a.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
@@ -233,18 +297,106 @@ export class DesktopDevice {
     if (this.held || !Number.isFinite(deltaY) || deltaY === 0) return;
     this.touched = true;
     const a = this.aim[this.aimedLast];
+    // A reach interrupts an active stroke. A pending reversal still needs a quiet sample.
+    if (this.sweep?.hand === this.aimedLast && this.sweep.started) this.sweep = null;
     this.rests[this.aimedLast] = false;
     a.reachM = clamp(a.reachM - Math.sign(deltaY) * this.n.handWheelStepM, this.n.handNearM, this.n.handFarM);
   }
 
   /** A shortcut took the key. Forget its press without counting the shortcut as use of the device. */
-  letGoOfKey(code: string): void {
-    this.down.delete(code);
+  letGoOfKey(code: string): boolean {
+    const wasDown = this.down.delete(code);
+    if (wasDown && (sweepKey(code) || code in AIM_KEYS)) this.sweep = null;
+    if (wasDown && !this.hasKeysDown) for (const hear of this.keyListeners) hear(false);
+    return wasDown;
   }
 
   /** The page lost the keyboard: every key counts as let go, so that no key stays held behind the page's back. */
   letGoOfKeys(): void {
-    this.down.clear();
+    this.cancelSweep();
+    for (const code of this.down) this.letGoOfKey(code);
+  }
+
+  /** Drop the chord, not the aim, the wheel, or the grip. Never queue a tap. */
+  cancelSweep(): void {
+    this.sweep = null;
+    this.sweepReady = false;
+    this.letGoOfKey('KeyJ');
+    this.letGoOfKey('KeyL');
+  }
+
+  /** A partly completed move from the visible rest stays exactly where the hand stopped.
+   * A wheel movement still moves the underlying reach by its own notch. At full extension
+   * there's no room left for an offset: the extra distance must not extend the arm. */
+  private shifted(hand: HandName, pose: Pose): Pose {
+    const gap = this.offset[hand];
+    if (!gap) return pose;
+    const span = Math.hypot(...gap);
+    const room = Math.max(0, this.n.handFarM - this.aim[hand].reachM);
+    const scale = span > room ? room / span : 1;
+    return { p: pose.p.map((x, i) => x + gap[i] * scale) as Vec3, q: pose.q };
+  }
+
+  /** One notch of travel at a level aim. On entry we may be at a different rest:
+   * take only this tick's share of the distance AND turn. No delayed follow-through. */
+  private stepSweep(head: Vec3): void {
+    const stroke = this.sweep;
+    if (!stroke || this.held || (!stroke.started && this.lastSweep[stroke.hand])) return;
+    const hand = stroke.hand, aim = this.aim[hand], step = this.n.handWheelStepM;
+    if (!(aim.reachM > 0 && step > 0)) return;
+    const start = this.hand(hand, head).p;
+    const before = aim.yawDeg, limit = this.n.pitchLimitDegrees;
+    const degrees = 2 * Math.asin(Math.min(1, step / (2 * aim.reachM))) * 180 / Math.PI;
+    this.rests[hand] = false;
+    this.offset[hand] = null;
+    aim.yawDeg = clamp(before + stroke.sign * degrees, -limit, limit);
+    const end = this.hand(hand, head).p;
+    const distance = Math.hypot(...end.map((x, i) => x - start[i]));
+    if (distance > step + 1e-12) {
+      const share = step / distance;
+      aim.yawDeg = before + share * (aim.yawDeg - before);
+      const next = this.hand(hand, head).p;
+      this.offset[hand] = start.map((x, i) => x + share * (end[i] - x) - next[i]) as Vec3;
+    }
+    stroke.started = true;
+  }
+
+  /** Only R after a keyboard stroke with a closed hand needs a gentle return.
+   * Limit the turn as well as the hand's travel: the tip turns beyond the hand.
+   * Releasing a swing key alone never starts this movement. */
+  private onReturn(hand: HandName, target: Pose): Pose {
+    const from = this.swept[hand];
+    if (!from || !this.returning[hand]) return target;
+    if (this.held) return from;
+    const sign = target.q.reduce((s, x, i) => s + x * from.q[i], 0) < 0 ? -1 : 1;
+    const dp = target.p.map((x, i) => x - from.p[i]);
+    const dq = target.q.map((x, i) => x * sign - from.q[i]);
+    const span = Math.max(Math.hypot(...dp), this.n.handFarM * Math.hypot(...dq));
+    const step = this.n.handWheelStepM / 4;
+    if (span <= step) {
+      this.returning[hand] = false;
+      this.swept[hand] = null;
+      return target;
+    }
+    const share = step / span;
+    const p = from.p.map((x, i) => x + share * dp[i]) as Vec3;
+    const q = from.q.map((x, i) => x + share * dq[i]);
+    const length = Math.hypot(...q);
+    return { p, q: q.map(x => x / length) as Pose['q'] };
+  }
+
+  /** Wait for a still point on the reversing hand only. The other hand can move immediately. */
+  private sampleSweep(hands: TickInputs['hands']): void {
+    const active = this.sweep?.started ? this.sweep.hand : null;
+    for (const name of ['main', 'other'] as const) {
+      if (name !== active && !this.swept[name] && !this.lastSweep[name]) continue;
+      const now = this.onReturn(name, hands[name]);
+      hands[name] = now;
+      if (name === active || this.swept[name]) this.swept[name] = { p: [...now.p], q: [...now.q] };
+      const previous = this.lastSweep[name];
+      if (name === active) this.lastSweep[name] = [...now.p];
+      else if (previous) this.lastSweep[name] = now.p.every((x, i) => x === previous[i]) ? null : [...now.p];
+    }
   }
 
   /**
@@ -257,7 +409,7 @@ export class DesktopDevice {
     const pitchDeg = clamp(this.pitchDeg + a.pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
     // In the rig's frame the walker faces ahead: the rig turns, and the head only tilts.
     if (this.rests[name] && this.restingKeys) return handResting(name, { p: head, q: turnOf(0, pitchDeg) }, this.restingKeys);
-    return handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM });
+    return this.shifted(name, handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM }));
   }
 
   /** The inputs of the tick that is made now. The turn gathered since the last tick goes into this tick and is gone. */
@@ -279,9 +431,12 @@ export class DesktopDevice {
     const up = ((this.down.has(LOOK_UP_KEY) ? 1 : 0) - (this.down.has(LOOK_DOWN_KEY) ? 1 : 0)) * perTick;
     if (up !== 0) this.pitchDeg = clamp(this.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
     const head: Vec3 = [0, this.down.has(LOWER_KEY) ? this.n.loweredHeadM : this.n.eyeHeightM, 0];
+    this.stepSweep(head);
+    const hands = { main: this.hand('main', head), other: this.hand('other', head) };
+    this.sampleSweep(hands);
     return {
       head: { p: head, q: turnOf(0, this.pitchDeg) },
-      hands: { main: this.hand('main', head), other: this.hand('other', head) },
+      hands,
       grip: { main: this.closed.main, other: this.closed.other },
       move: { forward: clamp(forward, -1, 1), right: clamp(right, -1, 1), run: RUN_KEYS.some((code) => this.down.has(code)) },
       turnDeg,
@@ -316,29 +471,68 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   const hold = options.hold ?? mouseHold;
   let free = options.free || !hold.holds;
   const held = () => hold.isHeld(canvas);
+  // Ownership can change without a window blur, even before the second key of a chord.
+  // Listen only while the device has keys. It knows about latches pressed during a pause too.
+  // A field can stop propagation. Capture only releases and changes of owner; starting
+  // a walk, clicking a grip and preventing defaults are still the window's decisions.
+  const captured = new WeakMap<KeyboardEvent, 'page' | 'released' | 'unowned'>();
+  const capture = { capture: true };
+  const unwatch = device.onKeysDown(down => {
+    if (down) {
+      doc.addEventListener('focusin', focus, capture);
+      doc.addEventListener('visibilitychange', visibility, capture);
+      doc.addEventListener('keydown', seePress, capture);
+      doc.addEventListener('keyup', seeRelease, capture);
+    } else {
+      doc.removeEventListener('focusin', focus, capture);
+      doc.removeEventListener('visibilitychange', visibility, capture);
+      doc.removeEventListener('keydown', seePress, capture);
+      doc.removeEventListener('keyup', seeRelease, capture);
+    }
+  });
+  function blur() { device.letGoOfKeys(); }
+  function focus(event: Event) { if (pageControl(event.target)) blur(); }
+  function visibility() { if (doc.hidden) blur(); }
+  function passPress(e: KeyboardEvent, use: ReturnType<typeof keyboardUse>) {
+    if (use === 'page') blur();
+    else if (e.ctrlKey || e.metaKey || e.altKey) device.letGoOfKey(e.code);
+  }
+  function seePress(e: KeyboardEvent) {
+    const use = keyboardUse(e, doc);
+    if (use === 'walk') return;
+    captured.set(e, 'page');
+    passPress(e, use);
+  }
+  function seeRelease(e: KeyboardEvent) {
+    // End just this press, even on pause. Do not release a second, fresh press
+    // if a target handler makes one before this event bubbles back to the window.
+    const ours = device.letGoOfKey(e.code);
+    if (keyboardUse(e, doc) !== 'walk') captured.set(e, 'page');
+    else if (ours) captured.set(e, 'released');
+    // A shortcut may already have ended this key. Its later release is not a new press's release.
+    else if (e.code !== LIST_KEY) captured.set(e, 'unowned');
+  }
   const onKey = (isDown: boolean) => (e: KeyboardEvent) => {
-    if (!desktopKeyAllowed(e, doc)) {
-      if (!isDown) device.letGoOfKey(e.code);
+    const seen = captured.get(e);
+    if (seen) {
+      captured.delete(e);
+      if (seen === 'released' && !isHandKey(e.code) && keyboardUse(e, doc) === 'walk') e.preventDefault();
       return;
     }
-    if (isHandKey(e.code)) {
-      // Always release the latch, even if a shortcut or a text field took the key after the press.
-      if (!isDown) {
-        device.key(e.code, false);
-        return;
-      }
-      const target = e.target as HTMLElement | null;
-      if (e.repeat || e.defaultPrevented || e.isComposing || e.keyCode === 229 || doc.hasFocus?.() === false ||
-          target?.isContentEditable || target?.matches?.('input, textarea, select, [role="textbox"]')) return;
-      // The cover can already be up before the first display frame sets the device's loading hold.
-      if (doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED)) return;
+    // Events sent straight to the window have no document capture phase.
+    const use = keyboardUse(e, doc);
+    if (use !== 'walk') {
+      if (isDown) passPress(e, use);
+      else device.letGoOfKey(e.code);
+      return;
     }
     if (e.code === LIST_KEY) {
       if (isDown && !e.repeat) options.onList();
       e.preventDefault();
       return;
     }
-    if (e.ctrlKey || e.metaKey || e.altKey) {
+    // A hand action is a press, not a held control. Never consume its repeat or release.
+    if (isHandKey(e.code) && (e.repeat || !isDown)) {
       if (!isDown) device.letGoOfKey(e.code);
       return;
     }
@@ -354,23 +548,30 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   let away = false;
   const left = () => { away = true; };
   // The stage can be covered before the first frame sets the device's loading hold.
-  const mouseBlocked = (e: MouseEvent) => e.defaultPrevented || doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);
+  // The pointer leaving alone says nothing about the keyboard. A lost document focus does.
+  function mouseElsewhere() {
+    const lost = doc.hidden || doc.hasFocus?.() === false;
+    if (lost && device.hasKeysDown) blur();
+    return lost;
+  }
+  const mouseBlocked = (e: MouseEvent) => doc.hidden || e.defaultPrevented || doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);
   const move = (e: MouseEvent) => {
+    const lostFocus = mouseElsewhere();
     if (away) {
       away = false;
       return;
     }
-    if (mouseBlocked(e) || doc.hasFocus?.() === false) return;
+    if (lostFocus || mouseBlocked(e)) return;
     if (held() || free) device.mouseMove(e.movementX, e.movementY);
   };
   const refused = () => { free = true; };
   const press = (e: MouseEvent) => {
+    const unfocused = mouseElsewhere();
     if (mouseBlocked(e)) return;
     // A press on the picture gives the page the keyboard. A page inside a frame has it only once the frame has
     // the focus, which the browser gives by the default of a press: so where the document has no focus the press
     // takes it, its default is left alone, and it closes no hand. A document that has the focus, or cannot say,
     // is pressed as before.
-    const unfocused = doc.hasFocus?.() === false;
     if (unfocused) win.focus?.();
     // The first click only hands the mouse to the page; it closes no hand.
     if (!held() && !free) {
@@ -381,14 +582,13 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     if (device.press(e.button)) e.preventDefault();
   };
   const wheel = (e: WheelEvent) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || mouseBlocked(e) || doc.hasFocus?.() === false) return;
+    if (mouseElsewhere() || e.ctrlKey || e.metaKey || e.altKey || mouseBlocked(e)) return;
     if (held() || free) {
       device.wheel(e.deltaY);
       e.preventDefault();
     }
   };
-  const menu = (e: Event) => e.preventDefault();
-  const blur = () => device.letGoOfKeys();
+  const menu = (e: Event) => { if (!mouseElsewhere()) e.preventDefault(); };
   win.addEventListener('keydown', keyDown);
   win.addEventListener('keyup', keyUp);
   win.addEventListener('blur', blur);
@@ -402,6 +602,8 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     win.removeEventListener('keydown', keyDown);
     win.removeEventListener('keyup', keyUp);
     win.removeEventListener('blur', blur);
+    blur();
+    unwatch();
     doc.removeEventListener('mousemove', move);
     root?.removeEventListener('mouseleave', left);
     unhear();

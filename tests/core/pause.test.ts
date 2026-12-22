@@ -174,4 +174,140 @@ describe('a pause drops what the mouse did while it held', () => {
     expect(pause.press(PAUSE_KEY, clock)).toBe(PAUSED_WORDS);
     expect(pause.press(PAUSE_KEY, clock)).toBeNull();
   });
+
+  it('redraws the held tick with both grips, then takes fresh forward input exactly once', () => {
+    const { clock } = pageClock();
+    const pause = new Pause();
+    const device = new DesktopDevice(deviceNumbers);
+    expect(device.press(0)).toBe(true);
+    expect(device.press(2)).toBe(true);
+    const before = device.take();
+    expect(before.grip).toEqual({ main: true, other: true });
+    clock.step(1615);
+    clock.resume();
+    const samples: ReturnType<DesktopDevice['take']>[] = [];
+    clock.onTick(() => samples.push(device.take()));
+    expect(pause.pressFlat(PAUSE_KEY, clock, device)).toBe(PAUSED_WORDS);
+    expect(clock.follow(pause.flatSeconds(1.16))).toBe(0);
+    expect(pause.pressFlat(PAUSE_KEY, clock, device)).toBeNull();
+    expect(clock.follow(pause.flatSeconds(FRAME))).toBe(0);
+    expect(clock.tick).toBe(1615);
+    expect(samples).toEqual([]);
+    expect(device.take()).toEqual(before);
+    expect(device.key('KeyW', true)).toBe(true);
+    expect(clock.follow(pause.flatSeconds(FRAME))).toBe(1);
+    expect(clock.tick).toBe(1616);
+    expect(samples).toEqual([{ ...before, move: { ...before.move, forward: 1 } }]);
+    expect(device.key('KeyW', false)).toBe(true);
+    expect(clock.follow(pause.flatSeconds(FRAME))).toBe(1);
+    expect(samples[1]).toEqual(before);
+  });
+});
+
+// The browser may stop calling the display loop while the visitor has paused the walk.
+// Drive the real loop with chosen timestamps; no wall clock, canvas or page is needed.
+import { readFileSync } from 'node:fs';
+import { vi } from 'vitest';
+import { graphicsFrame, shownFrameTimer } from '../../src/capture/frame-times.ts';
+import { followDisplay } from '../../src/capture/realtime.ts';
+
+describe('resuming the flat walk after a gap in display frames', () => {
+  it.each([
+    { during: false, most: 4 },
+    { during: true, most: 600 },
+  ])('does not spend held time on ticks (a frame during the pause: $during)', ({ during, most }) => {
+    const { clock, ticks } = pageClock();
+    const pause = new Pause();
+    const timer = shownFrameTimer();
+    let frame: (ms: number) => void = () => { throw new Error('No display callback requested'); };
+    let ran = -1;
+    let shown: number | null = null;
+    vi.stubGlobal('requestAnimationFrame', (next: typeof frame) => { frame = next; return 1; });
+    vi.stubGlobal('cancelAnimationFrame', () => {});
+    try {
+      const stop = followDisplay((elapsed) => {
+        timer.passed(elapsed);
+        ran = clock.follow(pause.flatSeconds(elapsed), most);
+        if (clock.followsRealTime) shown = timer.shown().seconds;
+      });
+      frame(0);
+      frame(20);
+      expect(ticks).toEqual([1]);
+      expect(pause.pressFlat(PAUSE_KEY, clock)).toBe(PAUSED_WORDS);
+      if (during) frame(1020);
+      expect(ticks).toEqual([1]);
+      expect(pause.pressFlat(PAUSE_KEY, clock)).toBeNull();
+      expect(pause.pressFlat('KeyW', clock)).toBeUndefined();
+      frame(12020);
+      expect(shown).toBe(12);
+      expect(ran).toBe(0);
+      expect(ticks).toEqual([1]);
+      frame(12040);
+      expect(ticks).toEqual([1, 2]);
+      frame(12140); // a slow frame, not a second pause
+      expect(ran).toBe(Math.min(6, most));
+      stop();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('never charges a headset release or a superseded page release to a later flat frame', () => {
+    const { clock } = pageClock();
+    const pause = new Pause();
+    pause.press(PAUSE_KEY, clock);
+    pause.press(PAUSE_KEY, clock);
+    expect(pause.flatSeconds(FRAME)).toBe(FRAME);
+    pause.pressFlat(PAUSE_KEY, clock);
+    pause.pressFlat(PAUSE_KEY, clock);
+    pause.clearFlatResume(); // session took over
+    expect(pause.flatSeconds(FRAME)).toBe(FRAME);
+    expect(clock.follow(FRAME)).toBe(1);
+  });
+
+  it.each([true, false])('keeps only a fresh recovery interval (release before lost callback: %s)', (beforeLoss) => {
+    const { clock } = pageClock();
+    const pause = new Pause();
+    const flat = { session: false, lost: false, givenBacks: 0 };
+    const dark = { ...flat, lost: true };
+    const back = { ...flat, givenBacks: 1 };
+    pause.pressFlat(PAUSE_KEY, clock);
+    if (beforeLoss) pause.pressFlat(PAUSE_KEY, clock);
+    const lost = graphicsFrame(flat, dark, 12, FRAME);
+    expect(lost.elapsed).toBeNull();
+    pause.clearFlatResume();
+    if (!beforeLoss) pause.pressFlat(PAUSE_KEY, clock);
+    const restored = graphicsFrame(dark, back, FRAME, FRAME);
+    expect(restored.elapsed).toBe(FRAME);
+    // A release during the final interval still has to discard that interval.
+    expect(clock.follow(pause.flatSeconds(restored.elapsed!))).toBe(beforeLoss ? 1 : 0);
+    expect(clock.follow(pause.flatSeconds(FRAME))).toBe(1);
+  });
+
+  it('spends the release once even after two quick toggles or a covered frame', () => {
+    const { clock } = pageClock();
+    const pause = new Pause();
+    for (let i = 0; i < 4; i++) pause.pressFlat(PAUSE_KEY, clock);
+    expect(pause.flatSeconds(12)).toBe(0);
+    expect(pause.flatSeconds(FRAME)).toBe(FRAME);
+    pause.pressFlat(PAUSE_KEY, clock);
+    pause.pressFlat(PAUSE_KEY, clock);
+    expect(pause.flatSeconds(0)).toBe(0);
+    expect(pause.flatSeconds(FRAME)).toBe(FRAME);
+  });
+
+  it('keeps the raw interval for statistics and discards the pause gap only at the flat clock', () => {
+    const page = readFileSync(resolve(__dirname, '..', '..', 'src', 'capture', 'interface.ts'), 'utf8');
+    expect(page).toContain('const words = pause.pressFlat(e.code, clock, desktop);');
+    expect(page).toContain('if (!inSession && current.lost) pause.clearFlatResume();');
+    expect(page).toMatch(/if \(!active\) return sessionLeft\(\);\s+if \(!handed\.loaded && run\?\.inputCount === 0\) reachCue\?\.entered\(\);\s+pause\.clearFlatResume\(\);/);
+    const loop = page.slice(page.indexOf('const stop = followDisplay('));
+    let last = -1;
+    for (const part of ['if (session) return;', 'if (seconds === null) return;', 'shownTimer.passed(elapsed);',
+      'elapsed = waits ? 0 : seconds;', 'elapsed = pause.flatSeconds(elapsed);', 'clock.follow(elapsed, catchUp.most)']) {
+      const at = loop.indexOf(part);
+      expect(at, part).toBeGreaterThan(last);
+      last = at;
+    }
+  });
 });

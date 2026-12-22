@@ -75,8 +75,8 @@ Once the walk starts, press H for the controls. If the list is long, use Page Up
 | C, held | Crouch to go underwater. Look down a bit for dropped tools. |
 | Left mouse button | Or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete. |
 | Right mouse button | Or G: close or open the left hand. |
-| E, held, and the mouse | Move the main hand instead of the view, for example to swing the machete through vines. |
-| Q, held, and the mouse | Move the other hand, for example to raise the lantern. |
+| E, held, and the mouse | Aims the main hand. Or hold E, then J (left) or L (right) to swing the machete. Release J or L between swings. |
+| Q, held, and the mouse | Aims the other hand. Or hold Q, then J or L to swing it. |
 | Mouse wheel | Adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer. |
 | R | Resets hands. Stand, look fully down. G: stow/take lantern. |
 | H | Shows or hides the list. |
@@ -84,6 +84,12 @@ Once the walk starts, press H for the controls. If the list is long, use Page Up
 | Enter | Only after the expedition is over: start again. |
 
 The mouse wheel adjusts the reach of the last hand you aimed. For keyboard control, tap E or Q and release it. Tap M or N once per step. Holding either key does not repeat the movement.
+
+Face the vines and stand close with the machete in hand. Hold E for the main hand or Q for the other. Hold J to swing left. Release J, let the hand stop, then hold L to swing right. Alternate directions: three separate swings at the Boardwalk, four each at the Causeway and Gate. A held key stops at the edge. Release the key to stop anywhere. Moving the mouse to aim takes over from a swing; release J or L before starting another.
+
+To reset, release both keys, tap R and let the hand settle before you swing again. If you adjust your reach during the return, the hand moves gradually to the new position. After a pause or a hand change, release both keys and start again.
+
+If you switch tabs or move to a page button or text field, walking and aiming stop. You keep your grip and the position of each hand. Click back into the view if needed, then press the keys again.
 
 ### At your belt or on the ground?
 

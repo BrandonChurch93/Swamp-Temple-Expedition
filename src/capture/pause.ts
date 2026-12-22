@@ -31,10 +31,30 @@ export interface HeldDevice {
 
 export class Pause {
   private holds = false;
+  private resumePending = false;
 
   /** True while the walk is held. */
   get held(): boolean {
     return this.holds;
+  }
+
+  /** Only a release by the flat page's key breaks the display interval. */
+  pressFlat(code: string, clock: HeldClock, device?: HeldDevice | null): string | null | undefined {
+    const words = this.press(code, clock, device);
+    if (words === null) this.resumePending = true;
+    return words;
+  }
+
+  /** A session or a lost display has its own time baseline on return. */
+  clearFlatResume(): void {
+    this.resumePending = false;
+  }
+
+  /** The first callback after release can reach back before the pause. Only the walk drops that interval. */
+  flatSeconds(seconds: number): number {
+    if (!this.resumePending) return seconds;
+    this.resumePending = false;
+    return 0;
   }
 
   /**
