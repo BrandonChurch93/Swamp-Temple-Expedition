@@ -1089,4 +1089,80 @@ describe('turning a fitted disc on the flat page', () => {
     expect(d.take().hands).not.toEqual(moved.hands);
     d.key('KeyT', false);
   });
+
+  function missedSocket() {
+    const tools = { disc: 'done', machete: 'rides', lantern: 'rides' };
+    const table = { at: 'gate.fitted', tools, lies: {} };
+    const gate = { disc: 'fitted', turnedDeg: 0, handsDeg: null, turning: false, closing: 'no', rolledTicks: 0 };
+    const main = { closed: true, holds: null }, other = { ...main };
+    const things = { disc: { place: 'done', pose: null }, machete: { place: 'rides' }, lantern: { place: 'rides' } };
+    const hands = { hands: { main, other }, things, blade: null, light: null };
+    return { walker: { table }, slots: { gate, hands } };
+  }
+
+  it('helps two fists that missed the fitted disc, only after the wait on a visible desktop', () => {
+    const state = missedSocket(), { gate, hands } = state.slots;
+    const watch = new HintWatch(), hz = rates.clock.tickHz, due = hz * HINTS.afterSeconds;
+    const ordinary = 'Turn the disc with both hands.';
+    const missed = 'Open both hands and stand close. Face the disc, look level, tap R, F, G.';
+    let reads = 0;
+    const cue = () => { reads++; return 'turn' as const; };
+    const show = (t: number) => watch.shown(state, t, hz, false, null, cue);
+    expect(show(0)).toBeNull();
+    expect(show(due - 1)).toBeNull();
+    expect(watch.shown(state, due, hz, true, null, cue)).toBe(ordinary);
+    expect(watch.shown(state, due, hz)).toBe(ordinary);
+    expect(show(due)).toBe(missed);
+    expect(state).toEqual(missedSocket());
+    hands.hands.main.closed = false;
+    expect(show(due + 1)).toBe(ordinary);
+    hands.hands.main.closed = true;
+    expect(show(due + 2)).toBe(missed);
+    for (const sign of [-1, 1]) {
+      gate.turnedDeg = sign * 20;
+      expect(show(due + 3)).toBe('Regrip and turn the same way.');
+    }
+    expect(reads).toBe(0);
+    const touching = { ...state, slots: { ...state.slots, gate: { ...gate, handsDeg: 0 } } };
+    expect(watch.shown(touching, due + 4, hz, false, null, cue)).toBe('Hold T to turn. If stuck, release T and hold it again.');
+    expect(reads).toBe(1);
+    expect(show(0)).toBeNull();
+  });
+
+  it('keeps prop, tool and incomplete Gate states out of the empty-fist advice', () => {
+    const { walker: { table }, slots: { gate, hands } } = missedSocket();
+    const { main, other } = hands.hands;
+    const ordinary = 'Turn the disc with both hands.';
+    const afterWait = (slot: unknown, door: unknown = gate, facts: unknown = table, hints = HINTS) => {
+      const watch = new HintWatch(hints), hz = rates.clock.tickHz;
+      const s = { walker: { table: facts }, slots: { gate: door, hands: slot } };
+      const noTurn = () => { throw new Error('No turn should be sampled before contact'); };
+      expect(watch.shown(s, 0, hz, false, null, noTurn)).toBeNull();
+      return watch.shown(s, hz * hints.afterSeconds, hz, false, null, noTurn);
+    };
+    for (const change of [
+      { hands: { main } }, { hands: { main, other: { ...other, closed: false } } },
+      { hands: { main: { ...main, holds: 'idol' }, other } }, { things: {} },
+      { journal: { hand: 'main' } }, { spanner: { hand: 'other' } },
+      { stones: { stones: [{ is: 'held', hand: 'main' }] } }, { stones: {} },
+      { light: { hand: 'other' } }, { blade: { hand: 'main' } },
+      { things: { ...hands.things, disc: { place: 'done', pose: {} } } },
+      { things: { ...hands.things, lantern: { place: 'down' } } },
+      { things: { ...hands.things, idol: { place: 'hand' } } },
+    ]) expect(afterWait({ ...hands, ...change })).toBe(ordinary);
+    for (const change of [{ turning: true }, { closing: 'follows' }, { rolledTicks: 1 }, { disc: 'home' },
+      { turnedDeg: NaN }, { handsDeg: undefined }]) expect(afterWait(hands, { ...gate, ...change })).toBe(ordinary);
+    expect(afterWait(undefined)).toBe(ordinary);
+    expect(afterWait(hands, gate, { ...table, lies: undefined })).toBe(ordinary);
+    expect(afterWait(hands, gate, { ...table, lies: { disc: 'gate.socket' } })).toBe(ordinary);
+    expect(afterWait(hands, gate, { ...table, tools: { ...table.tools, idol: 'hand' } })).toBe(ordinary);
+    const holding = { ...hands, hands: { main: { ...main, holds: 'machete' }, other }, blade: { hand: 'main' },
+      things: { ...hands.things, machete: { place: 'hand' } } };
+    expect(afterWait(holding, gate, { ...table, tools: { ...table.tools, machete: 'hand' } })).toBe('Stow the machete.');
+    const down = { ...hands, things: { ...hands.things, lantern: { place: 'down', pose: { p: [0, 0, 1] } } } };
+    expect(afterWait(down, gate, { ...table, tools: { ...table.tools, lantern: 'down' },
+      lies: { lantern: 'gate.socket' } })).toBe(HINTS.toolRecovery!.lantern!.down);
+    const blank = HINTS.rows.map(r => r.desktopTurn ? { ...r, desktopTurn: { ...r.desktopTurn, missed: '  ' } } : r);
+    expect(afterWait(hands, gate, table, { ...HINTS, rows: blank })).toBe(ordinary);
+  });
 });

@@ -25,7 +25,7 @@ export interface HintRow {
   standIn: boolean;
   /** Display only, in place of an already owed disc gesture. */
   recovery?: { words: string; standIn: boolean };
-  desktopTurn?: { turn: string; reset: string; standIn: boolean };
+  desktopTurn?: { turn: string; reset: string; missed?: string; standIn: boolean };
   pickupRecovery?: { desktop: string; loweredDesktop?: string; headset: string; approach: string; standIn: boolean };
   /** Show the way past the still logs before the door reaches its last gap. */
   beforeGap?: { words: string; standIn: boolean };
@@ -211,7 +211,7 @@ function clearOfProps(slot: HandsSlot): boolean {
 }
 
 /** A fitted disc cannot move until both tools ride. A blocked stroke can leave the angle at zero. */
-function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>): string | null {
+function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, missed?: string): string | null {
   const { tools, lies } = table;
   const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
   const gate = slots?.gate, slot = slots?.hands;
@@ -240,6 +240,12 @@ function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnT
 
   const held = ids.find(id => tools[id] === 'hand');
   const down = ids.find(id => tools[id] === 'down');
+  // Stowed tools and two empty fists are not proof of socket contact. Only a live desktop
+  // can supply the reset instructions. Never replace a partial turn or a tool instruction.
+  if (!held && !down && gate.turnedDeg === 0 && main.closed && other.closed &&
+      typeof missed === 'string' && missed.trim() && lies && typeof lies === 'object' && !Array.isArray(lies) &&
+      slot.things.disc.pose === null && !Object.values(tools).includes('hand') &&
+      Object.values(slot.things).every(thing => thing?.place && thing.place !== 'hand')) return missed;
   const words = held ? hints.rows.find(r => r.act === 'stow ' + held && r.verb === 'stow' && r.thing === held)?.words
     : down ? hints.toolRecovery?.[down]?.down : undefined;
   return typeof words === 'string' && words.trim() ? words : null;
@@ -262,6 +268,9 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
   const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
   if (!turning) return missedDisc(slots?.hands, tools) ? words : owed;
   const gate = slots?.gate;
+  if (cue && row?.desktopTurn?.missed && gate?.handsDeg === null && gate.turnedDeg === 0) {
+    return gearBeforeTurn(hints, state, table, row.desktopTurn.missed) ?? owed;
+  }
   if (cue && row?.desktopTurn && gate?.disc === 'fitted' && Number.isFinite(gate.handsDeg) &&
       Number.isFinite(gate.turnedDeg) && tools.disc === 'done' && tools.machete === 'rides' && tools.lantern === 'rides') {
     const next = cue();

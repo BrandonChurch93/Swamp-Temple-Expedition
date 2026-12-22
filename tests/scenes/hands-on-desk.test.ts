@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { DesktopDevice, keyTurnPerTick } from '../../src/capture/desktop.ts';
 import { walkSeam } from '../../src/capture/walked.ts';
+import { HINTS, HintWatch } from '../../src/core/hint-line.ts';
 import { tick } from './checks.ts';
 import { buildOf, thingOf } from '../../src/scenes/area.ts';
 import type { GateBuild } from '../../src/scenes/gate/system.ts';
@@ -233,4 +234,72 @@ describe('the near half of the route, with the hands: from a desktop', () => {
       expect(refusedIn(walk.events)).toEqual([]);
     });
   }
+
+  it('recovers at the actual socket after one closed hand aimed too high to turn', () => {
+    const walk = new Walk({ page: true, desk: true });
+    const { turn } = discRows(walk.of), { config } = walk.of.sources;
+    const e = config.engine as unknown as Record<string, number>, hz = config.clock.tickHz;
+    const seam = walkSeam(walk.of, [], { roundSides: e.standInRoundSidesCount });
+    const direction = () => seam.discTurn!(walk.now);
+    const d = new DesktopDevice({
+      eyeHeightM: config.walk.eyeHeightM, mouseDegreesPerPixel: e.desktopMouseDegreesPerPixel,
+      pitchLimitDegrees: e.desktopPitchLimitDegrees, loweredHeadM: e.desktopLoweredHeadM,
+      handSideM: e.desktopHandSideM, handDownM: e.desktopHandDownM, handNearM: e.desktopHandNearM,
+      handFarM: e.desktopHandFarM, handWheelStepM: e.desktopHandWheelStepM,
+      handRestDownM: e.desktopHandRestDownM, handRestNearM: e.desktopHandRestNearM,
+      keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, hz),
+    }, direction);
+    const watch = new HintWatch();
+    const tap = (key: string) => { d.key(key, true); d.key(key, false); };
+    const beat = () => {
+      walk.now = tick(walk.now, d.take(), walk.events, walk.of);
+      return watch.shown(walk.now, walk.now.tick, hz, false, null, () => d.discCue());
+    };
+    expect(walk.along(route(), () => walk.at === turn.from)).toBeNull();
+    expect(walk.at).toBe(turn.from);
+    // Keep the view level. Raise just the main hand, using ordinary aim and wheel travel.
+    d.key('KeyE', true);
+    d.mouseMove(0, -e.desktopPitchLimitDegrees / e.desktopMouseDegreesPerPixel);
+    const steps = Math.ceil((e.desktopHandFarM - e.desktopHandNearM) / e.desktopHandWheelStepM);
+    for (let i = 0; i < steps; i++) d.wheel(-1);
+    d.key('KeyE', false);
+    tap('KeyF');
+    tap('KeyG');
+    expect(beat()).toBeNull();
+    expect(walk.now.walker.grip).toMatchObject({ main: true, other: true });
+    expect(direction()).toBe(0);
+    expect(d.key('KeyT', true)).toBe(false);
+    d.key('KeyT', false);
+    for (let t = 1; t < hz * HINTS.afterSeconds; t++) expect(beat()).toBeNull();
+    const missed = 'Open both hands and stand close. Face the disc, look level, tap R, F, G.';
+    expect(beat()).toBe(missed);
+    expect(walk.now.slots[GATE]).toMatchObject({ disc: 'fitted', handsDeg: null, turnedDeg: 0 });
+    // Resetting while still crouched leaves both palms below the hole. Keep the
+    // two grips closed on the miss and check that the turn is still refused.
+    expect(d.key('KeyC', true)).toBe(true);
+    tap('KeyR');
+    expect(beat()).toBe(missed);
+    expect(direction()).toBe(0);
+    expect(d.key('KeyT', true)).toBe(false);
+    d.key('KeyT', false);
+    tap('KeyF');
+    expect(beat()).toBe('Turn the disc with both hands.');
+    tap('KeyG');
+    expect(beat()).toBe('Turn the disc with both hands.');
+    d.key('KeyC', false);
+    beat();
+    tap('KeyR');
+    beat();
+    tap('KeyF');
+    expect(beat()).toBe('Turn the disc with both hands.');
+    expect(direction()).toBe(0);
+    tap('KeyG');
+    expect(beat()).toBe('Hold T to turn. If stuck, release T and hold it again.');
+    expect(direction()).toBe(1);
+    expect(d.key('KeyT', true)).toBe(true);
+    beat();
+    d.key('KeyT', false);
+    expect((walk.now.slots[GATE] as GateSlot).turnedDeg).toBeGreaterThan(0);
+    expect(refusedIn(walk.events)).toEqual([]);
+  });
 });
