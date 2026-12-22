@@ -12,6 +12,7 @@ import { resolve } from 'node:path';
 import { markFaultsOf, type WaterMark } from '../core/draw.ts';
 import { buildOf } from '../perform/numbers.ts';
 import { perform } from '../perform/take.ts';
+import type { TimedEvent } from './play.ts';
 import type { Moving, System, TickInputs, Vec3, World, WorldState } from './contract.ts';
 import { drawing } from './draw.ts';
 import { ringKeepTicks, WALKER_PART, WALKER_SLOT, type WalkerRing, type WalkerWater } from './marks.ts';
@@ -79,6 +80,92 @@ function ticksFor(world: World, steps: number): number {
   while (Math.hypot(state.walker.feet[0] - x0, state.walker.feet[2] - z0) < steps * STEP_M) { state = stepState(world, state, forward(still)).state; ticks += 1; }
   return ticks + 1;
 }
+
+// HR-1, HR-3 and HR-9: a hand can leave the only ripple. The state holds all
+// of them, even when only the newest few will be drawn. Check the act log
+// independently: do not use the walk's own handActsIn or handRingsOf here.
+type WaterSample = {
+  tick: number;
+  state: string;
+  present: boolean;
+  body: boolean;
+  hands?: readonly WalkerRing[];
+};
+
+function waterTrail(world: World, frames: readonly WaterSample[], events: readonly TimedEvent[]) {
+  const rows = world.table.free.filter((f) => f.verb === 'hand through' && f.thing === 'water');
+  expect(rows).toHaveLength(1);
+  const row = rows[0].id;
+  const units = new Map(world.table.areas.flatMap((a) => a.states.map((s) => [s.id, s.unit] as const)));
+  let cursor = 0, births = 0, alone = 0, firstAlone: number | undefined;
+  const live: WalkerRing[] = [];
+  for (const [i, frame] of frames.entries()) {
+    const { tick, state, present, body, hands } = frame;
+    const where = 'tick ' + tick + ', ' + state;
+    if (tick !== i + 1) throw new Error(where + ': missing or duplicate observation');
+    const unit = units.get(state);
+    if (unit === undefined) throw new Error(where + ': unknown state');
+    while (live.length && live[0].bornTick < tick - KEEP) live.shift();
+
+    const begin = cursor;
+    while (cursor < events.length && events[cursor].tick === tick) cursor++;
+    const now = events.slice(begin, cursor);
+    if (!now.some((e) => e.kind === 'setBack')) {
+      // A table event starts a new group. A sound on its own is not an act.
+      for (let j = 0; j < now.length; j++) {
+        const act = now[j];
+        if (act.kind !== 'table' || act.act !== row || act.event.kind !== 'free') continue;
+        for (let k = j + 1; k < now.length; k++) {
+          const e = now[k];
+          if (e.kind === 'table') break;
+          if (e.kind !== 'cue' || e.from !== row || e.p === undefined) continue;
+          live.push({ at: [...e.p], bornTick: tick, unit, strength: cfg.walk.handRingStrength });
+          births++;
+          break;
+        }
+      }
+    }
+    // Occupancy follows independently expected hands, not a flag from the slot.
+    if (present !== (body || live.length > 0)) throw new Error(where + ': wrong water slot occupancy');
+    if (hands !== undefined || live.length) expect(hands, where + ': hand ripples').toStrictEqual(live.length ? live : undefined);
+    if (!body && live.length) {
+      firstAlone ??= tick;
+      alone++;
+    }
+  }
+  expect(cursor, 'the event stream ends with the take').toBe(events.length);
+  return { births, alone, firstAlone };
+}
+
+describe('the water history check', () => {
+  it('requires an act, a place and the right hand history, even with dry feet or a body mark', () => {
+    const world = makeWorld(sources, gatherSystems());
+    const first = world.table.areas[0].states[0];
+    const row = world.table.free.find((f) => f.verb === 'hand through' && f.thing === 'water')!;
+    const act: TimedEvent = { tick: 1, kind: 'table', act: row.id, event: { kind: 'free', id: row.id, cues: row.cues } };
+    const cue: TimedEvent = { tick: 1, kind: 'cue', cue: row.cues[0], from: row.id, p: [1, 2, 3] };
+    const a: WalkerRing = { bornTick: 1, at: [1, 2, 3], unit: first.unit, strength: cfg.walk.handRingStrength };
+    const b: WalkerRing = { ...a, at: [4, 5, 6] };
+    const frame: WaterSample = { tick: 1, state: first.id, present: true, body: false, hands: [a] };
+    const two = [act, { ...cue, p: undefined }, cue, { ...cue, p: b.at }, act, { ...cue, p: b.at }];
+    expect(waterTrail(world, [{ ...frame, hands: [a, b] }], two)).toEqual({ births: 2, alone: 1, firstAlone: 1 });
+    expect(() => waterTrail(world, [{ ...frame, hands: [b, a] }], two)).toThrow(/hand ripples/);
+    for (const hands of [undefined, [], [b], [a, a], [{ ...a, strength: a.strength + 1 }], [{ ...a, unit: '' }]]) {
+      expect(() => waterTrail(world, [{ ...frame, body: true, hands }], [act, cue])).toThrow(/hand ripples/);
+    }
+    for (const list of [[], [act], [cue], [cue, act], [act, { ...cue, from: '' }]]) {
+      expect(() => waterTrail(world, [frame], list)).toThrow(/occupancy/);
+    }
+    expect(() => waterTrail(world, [{ ...frame, hands: undefined }], [])).toThrow(/occupancy/);
+    const back: TimedEvent = { tick: 2, kind: 'setBack', id: 'test', by: 'test', cause: 0, point: [0, 0, 0], flashSeconds: 0, flashTicks: 0 };
+    const events = [act, cue, { ...act, tick: 2 }, { ...cue, tick: 2 }, back];
+    const kept = Array.from({ length: KEEP + 1 }, (_, i) => ({ ...frame, tick: i + 1 }));
+    const expired = { ...frame, tick: KEEP + 2, hands: undefined, present: false };
+    expect(waterTrail(world, [...kept, expired], events)).toEqual({ births: 1, alone: KEEP + 1, firstAlone: 1 });
+    expect(() => waterTrail(world, [...kept, { ...frame, tick: expired.tick }], events)).toThrow(/occupancy/);
+    expect(() => waterTrail(world, [...kept.slice(0, -1), { ...expired, tick: KEEP + 1 }], events)).toThrow(/occupancy/);
+  });
+});
 
 describe('the rings the walker leaves behind', () => {
   it('one is born as he is put into the water, and one at each step of his that falls in it, at the surface over his feet, with his mark\'s strength and no heading or speed', () => {
@@ -238,11 +325,20 @@ describe('the rings the walker leaves behind', () => {
     let born = 0;
     let ticks = 0;
     let withRings = 0;
+    // The performer appends the current events after calling this watch.
+    const waterFrames: WaterSample[] = [];
+    const run =
     perform(world, buildOf(world).wholeTake, cfg.seed, (_was, _inputs, state) => {
       ticks += 1;
       const water = waterOf(state);
       const rings = water?.rings ?? [];
-      if (water !== undefined) expect(water.mark !== undefined || rings.length > 0).toBe(true);
+      if (water?.rings !== undefined) expect(rings.length).toBeGreaterThan(0);
+      // A body ring still requires a mark on its birth tick. A hand does not.
+      waterFrames.push({
+        tick: state.tick, state: state.walker.table.at, present: water !== undefined,
+        body: water?.mark !== undefined || rings.length > 0,
+        hands: water?.handRings?.map((r) => ({ ...r, at: [...r.at] as Vec3 })),
+      });
       if (rings.length > 0) withRings += 1;
       for (const r of rings) {
         if (state.tick - r.bornTick > KEEP) throw new Error(`tick ${state.tick}: a ring born at ${r.bornTick} is older than the config keeps it.`);
@@ -256,6 +352,12 @@ describe('the rings the walker leaves behind', () => {
       }
       if (rings.length > greatest) { greatest = rings.length; greatestAt = state.tick; }
     });
+    expect(run.told?.stoppedAt).toBeNull();
+    expect(ticks).toBe(run.played.ticks);
+    const hands = waterTrail(world, waterFrames, run.played.events);
+    expect(hands.births).toBeGreaterThan(0);
+    expect(hands.alone).toBeGreaterThan(0);
+    console.log('HAND RIPPLES: births ' + hands.births + '; alone ' + hands.alone + '; first alone ' + hands.firstAlone);
     console.log(`RINGS over the performer's whole take: ${ticks} ticks; ${born} rings born; ${withRings} ticks with a ring in the list; the list's greatest length ${greatest}, first at tick ${greatestAt}; kept ${KEEP} ticks (${cfg.walk.ringKeepSeconds} s)`);
     expect(born).toBeGreaterThan(0);
     expect(greatest).toBeGreaterThan(1);
