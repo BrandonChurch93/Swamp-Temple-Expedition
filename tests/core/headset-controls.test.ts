@@ -1647,6 +1647,16 @@ describe('what the pickup line can read of a grip', () => {
   it('passes the device to the existing live hint only in session', () => {
     const page = read('src/capture/interface.ts');
     expect(page).toContain("if (hint || (headset && mode === 'live'))");
-    expect(page).toContain('watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, session !== null ? headset : null)');
+    // Check both readers on the same tick. A hidden keyboard panel must not offer a desktop cue in VR.
+    expect(page.match(/\bwatch\s*\.\s*shown\s*\(/g)).toHaveLength(1);
+    const wiring = page.replace(/\s+/g, ' ');
+    expect(wiring.match(/const discCue = [^;]+; clock\.onTick\(\(\) => \{ const onPage = [^;]+; const words = [^;]+;/g)).toEqual([
+      'const discCue = desktop ? () => desktop.discCue() : undefined; ' +
+      'clock.onTick(() => { ' +
+      "const onPage = session === null && hint !== null && document.getElementById('keys')?.hidden === false; " +
+      'const words = handed.loaded || run === null || !(onPage || session !== null) ? null : ' +
+      'watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, ' +
+      'session !== null ? headset : null, onPage ? discCue : undefined);',
+    ]);
   });
 });
