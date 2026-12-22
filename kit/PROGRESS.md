@@ -53,6 +53,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 1:15 PM MT. Verify unaided play through restart. Check right-wall pulls, journal reading, reopening an empty fist, taking the idol, passing the gap and recovering beside the boat. Separate hosted and headset results.
 - Open step: Dec 22, 1:51 PM MT. Verify unaided play from Begin through restart. Then check tracking loss while walking, paused and restarting. Distinguish buttons held on return from fresh presses and missing button reports.
 - Open step: Dec 22, 2:46 PM MT. After the unaided route, check incomplete button readings, controller replacement and the first frame after resuming. Separately try the optional stones and wrench without drawing a belt tool.
+- Open step: Dec 22, 3:45 PM MT. First verify unaided play from Begin through restart. Then check distant disc reminders, hands full when the idol returns, pausing twice near the ending and releasing a trigger between ticks.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -404,6 +405,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 1:15 PM MT. Earlier unmarked Boardwalk and open Gate, silent stepped Preview 06 with stand-ins. No new captures. Both field guides now cover boarding from the middle of the stairs and recovering a dropped idol.
 - Dec 22, 1:51 PM MT. Earlier unmarked Boardwalk and open Gate stills and silent, stepped Preview 06 with stand-ins. No new capture. The Headset Field Guide covers tracking loss, carrying tools, resuming and restarting.
 - Dec 22, 2:46 PM MT. Earlier unmarked Boardwalk and open Gate stills, silent stepped Preview 06 with stand-ins. No new capture. The Desktop Field Guide adds the optional stones and wrench, marked as layout guidance.
+- Dec 22, 3:45 PM MT. Earlier unmarked Boardwalk and open Gate stills, earlier silent stepped Preview 06 with stand-ins. No new capture. Both field guides explain leaving the idol ashore, waiting aboard and checking the open palm.
 
 ## Clock
 
@@ -1585,6 +1587,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 1:15 PM MT. On eaf16afae4, 345 quick and 86 slow suites remain unverified, including 12 movement. Hold the join. No inherited credit or repeat of stopped work. Live revision, earlier GPU shutdown and charges UNKNOWN.
 - Dec 22, 1:51 PM MT. On 0d0dbfd00b all 401 quick and 95 slow suites remain unrun, including 18 movement. Hold the join. No inherited credit, repeat, replacement or further cleanup.
 - Dec 22, 2:46 PM MT. No change in unrun suites on 0d0dbfd00b. Keep the controller and resume draft separate. Visitor, held-button, first movement and optional pickup behavior remain unverified.
+- Dec 22, 3:45 PM MT. On 0d0dbfd00b, 401 quick and 95 slow suites still owed, including 18 movement. Keep private proposals out of the join. No verified visitor environment, hosted revision or physical headset result.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1678,6 +1681,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 1:15 PM MT. Four assignments closed. No new GPU job, render, purchase, deployment or gameplay merge. Wake every 15 minutes. Earlier process exit unconfirmed. No restart. Earlier GPU charges may continue.
 - Dec 22, 1:51 PM MT. No active assignments. No new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. No restart of earlier jobs. Wake every 15 minutes.
 - Dec 22, 2:46 PM MT. Both text reviews returned. No outstanding assignments or new GPU job, render, purchase, deployment or gameplay merge. Earlier process exit, GPU shutdown and charges UNKNOWN. No restart. Wake every 15 minutes.
+- Dec 22, 3:45 PM MT. No outstanding assignments. No new gameplay run, GPU order, render, purchase, deployment or gameplay merge. Preserve previous stops. Earlier GPU shutdown and charges UNKNOWN. Wake every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1929,6 +1933,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 22, 1:51 PM MT | agent/headset-viewer-recovery | Separate. Type-checked and modeled only. Verify ordinary play and controller samples. |
 | willow_guide_runner | Dec 22, 1:38 PM MT | Offline supply | Idle. Disk reserve prevents supply. No release or substitute. |
 | Lead | Dec 22, 2:46 PM MT | agent/headset-viewer-recovery | Unmerged and unrun. Keep the subsequent controller and timing draft private pending real play. |
+| Lead | Dec 22, 3:45 PM MT | agent/headset-viewer-recovery | Keep separate. The private hand and controller proposals still need an independent visit and runtime checks. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5441,6 +5446,19 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 3:45 PM MT · Getting the idol back on the boat
+
+- No unaided visit yet. An independently verified environment for that playthrough remains unavailable. The previous guided ending on eaf16afae4 does not count. No new game execution, merge of gameplay or change to the private address.
+- Two readers examined separate hand rules. One found a distant disc reminder could vanish while cutting vines. The second found no duplicate idol but used an older comparison outside the brief. Excluded that comparison. No runtime credit.
+- MEASURED in the model: 90 mismatches in 216 disc examples. Guarding only the delay left 48, only the reset left 84, guarding both left none. The rule compares named drop places, not metres.
+- MEASURED in the hand model: 60 mismatches in 210 stable combinations, none with the proposal. Another 32 examples use the hand after a pickup or release on the setback tick. These are synthetic combinations, not counts from play.
+- A displaced stone should drop, not inherit a throw. Among 240 modeled releases, 54 forced and 186 voluntary, the draft reduced mismatches from 36 to zero. Do not stack the alternative drafts.
+- MEASURED from layout and timing only: the stopped deck lies inside the ending area by at least 0.15 m. In the single-drop example the next finish check leaves 6.48 seconds of travel. This does not prove boarding or recovery.
+- MEASURED in 100 conditional pause examples: earlier timing allowed 25 idol returns and 12 endings on the resume frame. The combined proposals allowed neither on that frame. Not an observation of live play.
+- MEASURED: both draft orders and independent reversals matched. Strict TypeScript 5.9.3 found no diagnostics including six new two-pause cases, 276 roots and 1,108 inputs. All 240 proposed cases remain unrun. Neither proposal was applied.
+- Both field guides explain waiting aboard for the idol and checking both palms before squeezing. Attached with the earlier unmarked stills and silent Preview 06. Handoff in out/work/dec19-0905-instruments/resume4219.md.
+- Fetched and merged fast-forward only at 4e9a2733f7. Main changes only this log. Clock resting at 95.955078 of 156 hours, 60.044922 left. Verified 69 kept entries and 1,937 of 3,000 credits. No new spend, scoring, film or completion.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
