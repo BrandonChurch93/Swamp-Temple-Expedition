@@ -24,7 +24,7 @@ export interface HintRow {
   words: string;
   standIn: boolean;
   /** Display only, in place of an already owed disc gesture. */
-  recovery?: { words: string; standIn: boolean };
+  recovery?: { words: string; desktop?: string; standIn: boolean };
   desktopTurn?: { turn: string; reset: string; missed?: string; standIn: boolean };
   pickupRecovery?: { desktop: string; loweredDesktop?: string; headset: string; approach: string; standIn: boolean };
   /** Show the way past the still logs before the door reaches its last gap. */
@@ -266,7 +266,24 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
   const words = row?.recovery?.words;
   if (typeof words !== 'string' || !words.trim()) return owed;
   const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
-  if (!turning) return missedDisc(slots?.hands, tools) ? words : owed;
+  if (!turning) {
+    const slot = slots?.hands;
+    if (!slot || !missedDisc(slot, tools)) return owed;
+    // The stone is still on its original bed. A dropped stone needs a different angle.
+    // A visible desktop supplies the turn reader; there is no turn to sample here.
+    const keys = row?.recovery?.desktop;
+    if (!cue || typeof keys !== 'string' || !keys.trim()) return words;
+    const { lies } = table;
+    if (!lies || typeof lies !== 'object' || Array.isArray(lies) || !slot.things ||
+        slot.blade !== null || slot.light !== null || tools.machete !== 'rides' || tools.lantern !== 'rides' ||
+        !pickupPoint(slot.hands.main.pose?.p) || !pickupPoint(slot.hands.other.pose?.p) ||
+        Object.values(slot.things).some(thing => !thing?.place || thing.place === 'hand')) return words;
+    for (const id of ['disc', 'machete', 'lantern']) {
+      const thing = slot.things[id];
+      if (lies[id] !== undefined || thing?.place !== tools[id] || !pickupPoint(thing.pose?.p)) return words;
+    }
+    return keys;
+  }
   const gate = slots?.gate;
   if (cue && row?.desktopTurn?.missed && gate?.handsDeg === null && gate.turnedDeg === 0) {
     return gearBeforeTurn(hints, state, table, row.desktopTurn.missed) ?? owed;

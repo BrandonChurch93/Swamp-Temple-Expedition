@@ -19,7 +19,7 @@
       "whenUncollected": {"states": ["causeway.open"], "thing": "disc", "words": "Keep the machete for the gate.", "standIn": true}},
     {"act": "stow lantern", "verb": "stow", "thing": "lantern", "states": ["crossing.shallows", "gate.backShallows", "flooded.foot"], "words": "Stow the lantern.", "standIn": true},
     {"act": "take disc", "verb": "take", "thing": "disc", "states": ["crossing.shallows", "gate.backShallows"], "words": "Lift the disc with both hands.", "standIn": true,
-      "recovery": {"words": "Move closer and grip again.", "standIn": true}},
+      "recovery": {"words": "Move closer and grip again.", "desktop": "Open both hands. Tap R, hold C, look level and step close. Tap F then G.", "standIn": true}},
     {"act": "set down disc", "verb": "set down", "thing": "disc", "states": ["causeway.vines", "gate.vines"], "words": "Set down the stone disc.", "standIn": true},
     {"act": "hold machete", "verb": "hold", "thing": "machete", "states": ["causeway.vines", "gate.vines", "logrun.sill"], "words": "Hold the machete.", "standIn": true},
     {"act": "cut vines", "verb": "cut", "thing": "vines", "states": ["causeway.vines", "gate.vines"], "words": "Cut the vines.", "standIn": true},

@@ -1165,4 +1165,85 @@ describe('turning a fitted disc on the flat page', () => {
     const blank = HINTS.rows.map(r => r.desktopTurn ? { ...r, desktopTurn: { ...r.desktopTurn, missed: '  ' } } : r);
     expect(afterWait(hands, gate, table, { ...HINTS, rows: blank })).toBe(ordinary);
   });
+
+  describe('the first lift before fitting the disc', () => {
+    const ordinary = 'Lift the disc with both hands.';
+    const generic = 'Move closer and grip again.';
+    const retry = 'Open both hands. Tap R, hold C, look level and step close. Tap F then G.';
+    const hz = rates.clock.tickHz, due = HINTS.afterSeconds * hz;
+    const noTurn = () => { throw new Error('The disc is still in the shallows'); };
+
+    function miss(at: string) {
+      const tools = { disc: 'found', machete: 'rides', lantern: 'rides' };
+      const table = { at, tools, lies: {} };
+      const main = { closed: true, holds: null, pose: { p: [1.52, -0.7, 23.25] } };
+      const other = { ...main, pose: { p: [1.08, -0.7, 23.25] } };
+      const things = {
+        disc: { place: 'found', pose: { p: [1.3, -1.54, 23] } },
+        machete: { place: 'rides', pose: { p: [1.54, -1.2, 23.7] } },
+        lantern: { place: 'rides', pose: { p: [1.06, -1.3, 23.7] } },
+      };
+      const hands = { hands: { main, other }, things, blade: null, light: null };
+      return { walker: { table }, slots: { hands } };
+    }
+
+    for (const at of ['crossing.shallows', 'gate.backShallows']) {
+      it('gives the first-lift keys only after the desktop wait and updates on either grip in ' + at, () => {
+        const state = miss(at), watch = new HintWatch();
+        const show = (tick: number) => watch.shown(state, tick, hz, false, null, noTurn);
+        expect(show(0)).toBeNull();
+        expect(show(due - 1)).toBeNull();
+        expect(watch.shown(state, due, hz, true, null, noTurn)).toBe(generic);
+        expect(watch.shown(state, due, hz)).toBe(generic);
+        expect(show(due)).toBe(retry);
+        expect(state).toEqual(miss(at));
+        let t = due;
+        for (const palm of Object.values(state.slots.hands.hands)) {
+          palm.closed = false;
+          expect(show(++t)).toBe(ordinary);
+          palm.closed = true;
+          expect(show(++t)).toBe(retry);
+        }
+        state.walker.table.tools.lantern = 'hand';
+        expect(show(++t)).toBeNull();
+        expect(show(t + due)).toBe('Stow the lantern.');
+        expect(show(0)).toBeNull();
+      });
+    }
+
+    it('keeps incomplete, contradictory and already dropped states out of the first-lift instructions', () => {
+      const { walker: { table }, slots: { hands } } = miss('crossing.shallows');
+      const { main, other } = hands.hands, { things } = hands;
+      const afterWait = (slot: unknown, facts: unknown = table, hints = HINTS) => {
+        const watch = new HintWatch(hints);
+        const state = { walker: { table: facts }, slots: { hands: slot } };
+        expect(watch.shown(state, 0, hz, false, null, noTurn)).toBeNull();
+        return watch.shown(state, due, hz, false, null, noTurn);
+      };
+      for (const change of [
+        { hands: { main } }, { hands: { main, other: { ...other, holds: 'idol' } } },
+        { journal: { hand: 'main' } }, { spanner: { hand: 'other' } },
+        { stones: { stones: [{ is: 'held', hand: 'main' }] } },
+      ]) expect(afterWait({ ...hands, ...change })).toBe(ordinary);
+      expect(afterWait(undefined)).toBe(ordinary);
+      for (const change of [
+        { blade: { hand: 'main' } }, { light: { hand: 'other' } }, { things: undefined },
+        { hands: { main: { ...main, pose: null }, other } },
+        { hands: { main, other: { ...other, pose: { p: [1, NaN, 2] } } } },
+        { things: { ...things, disc: { place: 'found', pose: { p: [0, 1] } } } },
+        { things: { ...things, lantern: { place: 'down' } } },
+        { things: { ...things, machete: { place: 'rides', pose: null } } },
+        { things: { ...things, idol: { place: 'hand' } } },
+      ]) expect(afterWait({ ...hands, ...change })).toBe(generic);
+      for (const lies of [undefined, [], { disc: table.at }, { lantern: table.at }, { machete: table.at }]) {
+        expect(afterWait(hands, { ...table, lies })).toBe(generic);
+      }
+      const tools = { ...table.tools, disc: 'down' };
+      const dropped = { ...hands, things: { ...things, disc: { ...things.disc, place: 'down' } } };
+      expect(afterWait(dropped, { ...table, lies: { disc: table.at }, tools })).toBe('Pick up the stone disc.');
+      expect(afterWait(hands, { ...table, tools: { ...table.tools, machete: 'hand' } })).toBe('Stow the machete.');
+      const rows = HINTS.rows.map(r => r.recovery ? { ...r, recovery: { ...r.recovery, desktop: ' ' } } : r);
+      expect(afterWait(hands, table, { ...HINTS, rows })).toBe(generic);
+    });
+  });
 });
