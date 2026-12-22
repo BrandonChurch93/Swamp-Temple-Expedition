@@ -48,6 +48,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 7:29 AM MT. Check the first missed grip, recovery from crouching and a fresh turn at the fitted Gate disc. Keep the proposal separate. Prioritize visitor play through the boat and restart.
 - Open step: Dec 22, 8:28 AM MT. The Crossing test now distinguishes the last plank from the bed. Check first missed grip and wading in visitor play. Keep the proposal separate; no hosted or headset result.
 - Open step: Dec 22, 9:23 AM MT. Check the first underwater disc lift on both approaches, including a miss, recovery and carry. Verify the new desktop hint in ordinary play. Keep the proposal separate from the working address.
+- Open step: Dec 22, 10:21 AM MT. Check the first missed grip in ordinary play. Verify that desktop advice stays out of the headset. Then check both setbacks in the Hall of Roots, the boat and restart. The test change is separate and unrun.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -393,6 +394,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 7:29 AM MT. Same earlier unmarked Boardwalk and Gate, silent stepped Preview 06, and an updated Desktop Field Guide covering missed grips. No new capture. The pictures and video do not show the proposed change.
 - Dec 22, 8:28 AM MT. Latest Picture 1 and 2: earlier Boardwalk and open Gate, unmarked, 320 by 180. Preview 06 is the earlier silent stepped walk. None shows this proposal.
 - Dec 22, 9:23 AM MT. Reattached the earlier unmarked Boardwalk and Gate stills and silent stepped Preview 06. No new footage. The Desktop Field Guide now distinguishes the first lift from retrieving a dropped disc.
+- Dec 22, 10:21 AM MT. Reattached unmarked Latest Pictures 1 and 2 (Boardwalk and open Gate, 320 by 180), and the earlier silent, stepped Preview 06. No new capture. The Desktop Field Guide explains the spider after two setbacks.
 
 ## Clock
 
@@ -1569,6 +1571,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 7:29 AM MT. Lead disk 13,393,920 bytes free, below the 14,000,000 minimum for orders. No new orders, local game, checkout, install, cleanup or pruning. Keep previous holds.
 - No passes on the missed-grip parent. Dec 22, 8:28 AM MT: on its child 52f50769cf, 398 quick and 95 slow suites remain outside three reported passes, including all 18 slow movement suites. No transfer to main.
 - Dec 22, 9:23 AM MT. All 401 quick and 95 slow suites, including 18 movement suites, remain unverified on d99fec313f. No eligible test machine confirmed. Do not borrow passes, repeat stopped work or lower the space minimum.
+- Dec 22, 10:21 AM MT. On 609762d183 all 401 quick and 95 slow suites remain outstanding, including 18 movement suites. No inherited results. No repeat or replacement of stopped work. No further space release authorized.
+- Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
 - Lead free 15,036,416 bytes at 8:28 AM MT. Keep the 14,000,000 order reserve plus the full cost of each order. Preserve earlier stops. No further cleanup under the spent ruling.
 - Verify standing pickup, Boardwalk, both clues, return door and restart in ordinary play. Keep the hosted walk and physical headset separate.
@@ -1655,6 +1659,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 7:29 AM MT. No open orders or new GPU job, game deployment, gameplay merge or render. Earlier GPU shutdown and charges UNKNOWN. Wake active every 15 minutes.
 - Dec 22, 8:28 AM MT. No open orders. No deployment, gameplay merge, paid sound, new GPU work or render. Earlier GPU shutdown and cost UNKNOWN.
 - Dec 22, 9:23 AM MT. No open orders or test runs. Wake active every 15 minutes. No new GPU work, render, purchase, gameplay merge or deployment. Earlier GPU shutdown and charges UNKNOWN.
+- Dec 22, 10:21 AM MT. All test orders closed. One earlier local preparation process has not confirmed exit after its end signal. No restart. Wake active every 15 minutes. No new GPU work, render, purchase, gameplay merge or deployment. Previous GPU shutdown and charges UNKNOWN.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1894,6 +1899,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | river_steps_runner | Dec 22, 8:28 AM MT | FORD4114-R | 25 step cases reported on 52f50769cf. Idle. |
 | shore_scene_runner | Dec 22, 8:28 AM MT | LOCK4114-S | 81 desktop and 5 hand cases reported on 52f50769cf. Idle. |
 | Lead | Dec 22, 9:23 AM MT | agent/shallows-first-lift | Separate proposal, awaiting checks on its own revision. No runner assigned. |
+| Lead | Dec 22, 10:21 AM MT | agent/live-hint-inputs | Test only. No runtime result on the new revision. No open appointments. |
+| cedar_hint_runner | Dec 22, 10:21 AM MT | CEDAR4140-H | Closed on the first outdated hint expectation. Partial report on the parent only. |
+| lily_escape_runner | Dec 22, 10:21 AM MT | LILY4140-E and REEDS4149-L | First stopped on a monitoring gap, second before installation. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5406,6 +5414,21 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 10:21 AM MT · Desktop and headset hints, and the spider’s second setback
+
+- MEASURED: GitHub confirms agent/live-hint-inputs 609762d183682415921cabcc3e261d43f440a00e, child of d99fec313f7fceaf97867908d01377a544088fbf. The tree and the sole changed blob match. Only the headset-controls test changed, +11/−1. No production or grip change.
+- The old test expected five inputs. The new check requires one call on the same tick, with the device only in a session and the disc callback only on a visible desktop panel outside a session. The existing live-session guard remains.
+- MEASURED: the pinned interface matches the expectation with both original and flattened spacing. The static check record rejects 15 wrong variants. TypeScript 5.9.3 records zero diagnostics on 279 roots and 1,111 inputs before and after. No project tests executed on this child.
+- STATED on the parent only: CEDAR reported 66 cases in its first group. The following group stopped at tests/core/headset-controls.test.ts:1650:18. No credit for that group. BANK, DELTA and CREEK stopped in preparation. No retry.
+- STATED on the parent only: LILY reported 55 cases in eight groups. A guided replay reached the departing boat in 42,088 ticks through 53 states. It picked up the disc, put it down twice, picked it back up twice and fitted it. Not visitor play.
+- LILY stopped in group nine on a reported 104.434 ms gap between monitoring samples. No credit there or in the five untouched groups. No evidence of a game assertion in that interruption. No transfer to the child.
+- MEASURED: REEDS stopped at configuration before installation. The schedule contained four slow singletons and one quick pair, not six slow suites. Verified the partial record through initial status, 16 commands and 2,001 samples. None of 22 planned log and spider cases began.
+- The local schedule check accepted three valid examples and rejected nine invalid ones. Confirm each group against the two lists before any future eligible release. Do not repeat this order. All 4132–4149 appointments are closed.
+- MEASURED from pinned code, not play: after two setbacks on one visit, the spider waits for the walker to back toward the murals. It holds its rear for the step back, then waits for a hit. No third setback on this visit. Hits still count. Added visitor checks and updated the Desktop Field Guide.
+- Earlier release of verified duplicate working lists recorded in out/work/dec19-0905-instruments/2586/slip4134.md and slip4134.tsv; restoration pairs retained. The specific releases are spent. Lead free before record: 15,380,480 bytes. Preserve 14,000,000 beyond full order and return costs.
+- Fetched and merged fast-forward only at 4596c0d9c6. Only progress differs from gameplay 348483bb34. Clock paused 95.955078 of 156 hours, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits spent. No further sound approved.
+- Next: visitor conditions, then ordinary play through the return and restart. No hosted or physical headset result. Continue from out/work/dec19-0905-instruments/resume4150.md.
 
 ### Dec 22, 2026, 9:23 AM MT · The first lift in the shallows
 
