@@ -962,9 +962,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         hintLine.clear();
         if (hint) writeDesktopHint(hint, null);
       };
+      const discCue = desktop ? () => desktop.discCue() : undefined;
       clock.onTick(() => {
         const onPage = session === null && hint !== null && document.getElementById('keys')?.hidden === false;
-        const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, session !== null ? headset : null);
+        const words = handed.loaded || run === null || !(onPage || session !== null) ? null :
+          watch.shown(run.state, run.tick, config.clock.tickHz, session !== null,
+            session !== null ? headset : null, onPage ? discCue : undefined);
         const before = sessionHint;
         sessionHint = session !== null ? words : null;
         // The line's height is read from the wearer's head at the tick the line appears or says another sentence, and at no other.

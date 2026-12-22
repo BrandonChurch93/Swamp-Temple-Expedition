@@ -64,6 +64,8 @@ describe('the near half of the route, with the hands: from a desktop', () => {
     const afterFit = acts.findIndex((a) => a.id === fit.id) + 1;
     expect(afterFit).toBeGreaterThan(0);
     const extra: string[] = [];
+    const engine = walk.of.sources.config.engine as unknown as Record<string, number>;
+    const seam = walkSeam(walk.of, [], { roundSides: engine.standInRoundSidesCount });
     for (const tool of ['machete', 'lantern']) {
       expect(turn.needs?.riding).toContain(tool);
       expect(walk.tools[tool]).toBe('rides');
@@ -74,12 +76,17 @@ describe('the near half of the route, with the hands: from a desktop', () => {
         const side = (s: number) => ({ at: [x + s * r * Math.cos(a), y + s * r * Math.sin(a), z + size[2]], closed: true });
         walk.beat({ main: side(1), other: side(-1) });
         expect(gate().turnedDeg).toBe(0);
+        expect(seam.discTurn!(walk.now)).toBe(0);
       }
       expect(walk.tools[tool]).toBe('hand');
       expect(walk.at).toBe(turn.from);
       expect(gate()).toMatchObject({ disc: 'fitted', turnedDeg: 0, handsDeg: null, turning: false, rolledTicks: 0 });
+      // A stale hand angle alone must not re-enable a belt-blocked turn.
+      const stale = { ...walk.now, slots: { ...walk.now.slots, [GATE]: { ...gate(), handsDeg: 0 } } };
+      expect(seam.discTurn!(stale)).toBe(0);
       walk.stow(tool).beat({ main: { closed: false }, other: { closed: false } }).home('main', 'other');
       expect(walk.tools[tool]).toBe('rides');
+      expect(seam.discTurn!(walk.now)).toBe(0);
       extra.push(`hold ${tool}`, `stow ${tool}`);
     }
 
@@ -141,6 +148,11 @@ describe('the near half of the route, with the hands: from a desktop', () => {
       beat();
       expect(directionNow()).toBe(1);
       expect(gate().turnedDeg).toBe(0);
+      expect(d.discCue()).toBe('turn');
+      expect(d.key('KeyT', true, true)).toBe(false);
+      beat();
+      expect(gate().turnedDeg).toBe(0);
+      d.key('KeyT', false);
       if (direction < 0) {
         // Moving the right hand down starts the opposite turn. T should continue it.
         tap('KeyE');
@@ -159,17 +171,27 @@ describe('the near half of the route, with the hands: from a desktop', () => {
       beat();
       expect(gate().turnedDeg).toBeCloseTo(partial, 9);
       expect(d.key('KeyT', true)).toBe(true);
+      d.key('KeyQ', true);
+      expect(d.discCue()).toBeNull();
+      d.key('KeyQ', false);
+      expect(d.key('KeyT', true, true)).toBe(false);
+      beat();
+      expect(gate().turnedDeg).toBeCloseTo(partial, 9);
+      d.key('KeyT', false);
+      expect(d.key('KeyT', true)).toBe(true);
       d.held = true;
       d.held = false;
       expect(d.key('KeyT', true, true)).toBe(false);
       beat();
       expect(gate().turnedDeg).toBeCloseTo(partial, 9);
+      d.key('KeyT', false);
 
       // Open a hand and lose contact. A still-held key cannot resume on regrip.
       expect(d.key('KeyT', true)).toBe(true);
       tap('KeyG');
       beat();
       expect(directionNow()).toBe(0);
+      expect(d.discCue()).toBeNull();
       expect(gate().disc).toBe('fitted');
       expect(gate().rolledTicks).toBe(0);
       tap('KeyG');
@@ -178,14 +200,33 @@ describe('the near half of the route, with the hands: from a desktop', () => {
       beat();
       expect(gate().turnedDeg).toBeCloseTo(partial, 9);
       expect(directionNow()).toBe(direction);
+      d.key('KeyT', false);
+      // Follow the reset directions at the door itself. Let the world see the open hands
+      // before resetting, so returning to level cannot undo any of the partial turn.
+      tap('KeyF');
+      tap('KeyG');
+      beat();
+      expect(directionNow()).toBe(0);
+      expect(gate().turnedDeg).toBeCloseTo(partial, 9);
+      tap('KeyR');
+      beat();
+      expect(gate().turnedDeg).toBeCloseTo(partial, 9);
+      tap('KeyF');
+      tap('KeyG');
+      beat();
+      expect(directionNow()).toBe(direction);
+      expect(d.discCue()).toBe('turn');
+      expect(gate().turnedDeg).toBeCloseTo(partial, 9);
       expect(d.key('KeyT', true)).toBe(true);
       const bound = Math.ceil(home / step) + 2;
       for (let i = 0; i < bound && gate().disc === 'fitted'; i++) beat();
       expect(gate()).toMatchObject({ disc: 'home', turnedDeg: direction * home, handsDeg: null });
       expect(directionNow()).toBe(0);
+      expect(d.discCue()).toBeNull();
       beat();
       expect(gate().rolledTicks).toBe(1);
       expect(d.key('KeyT', true, true)).toBe(false);
+      d.key('KeyT', false);
       const turns = walk.log.filter(l => l.input.verb === turn.verb && l.input.thing === turn.thing);
       expect(turns).toHaveLength(1);
       expect(turns[0].ok).toBe(true);

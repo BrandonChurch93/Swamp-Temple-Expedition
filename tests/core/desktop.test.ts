@@ -1,6 +1,7 @@
 // The desktop as a device (src/capture/desktop.ts): what the mouse and the keys did, as the inputs of a tick.
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { HINTS, HintWatch } from '../../src/core/hint-line.ts';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { desktopKeyAllowed } from '../../src/capture/desktop.ts';
 import { attachDesktop, DESKTOP_KEYS, DesktopDevice, keyLines, type DesktopNumbers } from '../../src/capture/desktop.ts';
@@ -981,5 +982,111 @@ describe('turning a fitted disc on the flat page', () => {
     expect(d.key('KeyT', true)).toBe(true);
     expect(d.take()).toEqual(before);
     expect(d.key('KeyT', true, true)).toBe(false);
+  });
+
+  it('waits for the usual hint and two real grips; it never tells a headset to press a key', () => {
+    const hz = rates.clock.tickHz, due = hz * HINTS.afterSeconds;
+    const watch = new HintWatch(), d = ready();
+    const tools = { disc: 'done', machete: 'rides', lantern: 'rides' };
+    const gate: { disc: string; turnedDeg: number; handsDeg: number | null; turning: boolean } =
+      { disc: 'fitted', turnedDeg: 0, handsDeg: 0, turning: false };
+    const state = { walker: { table: { at: 'gate.fitted', tools, lies: {} } }, slots: { gate } };
+    let reads = 0;
+    const shown = (tick: number, headset = false) => watch.shown(state, tick, hz, headset, null, () => {
+      reads++;
+      return d.discCue();
+    });
+    expect(shown(0)).toBeNull();
+    expect(shown(due - 1)).toBeNull();
+    expect(shown(due, true)).toBe('Turn the disc with both hands.');
+    expect(reads).toBe(0);
+    expect(shown(due + 1)).toBe('Hold T to turn. If stuck, release T and hold it again.');
+    gate.handsDeg = null;
+    gate.turnedDeg = -20;
+    expect(shown(due + 2)).toBe('Regrip and turn the same way.');
+    expect(reads).toBe(1);
+    gate.handsDeg = -12;
+    expect(shown(due + 3)).toBe('Hold T to turn. If stuck, release T and hold it again.');
+    tools.lantern = 'hand';
+    expect(shown(due + 4)).toBeNull();
+    expect(shown(2 * due + 4)).not.toBe('Hold T to turn. If stuck, release T and hold it again.');
+    expect(reads).toBe(2);
+  });
+
+  it('keeps the contact hint read-only and respects keyboard ownership', () => {
+    let grip: -1 | 0 | 1 = 0;
+    const d = ready(() => grip);
+    const before = d.take();
+    expect(d.discCue()).toBeNull();
+    for (const sign of [-1, 1] as const) {
+      grip = sign;
+      for (const key of ['KeyQ', 'KeyE', 'KeyR', 'KeyJ', 'KeyL']) {
+        d.key(key, true);
+        expect(d.discCue()).toBeNull();
+        d.key(key, false);
+      }
+      d.held = true;
+      expect(d.discCue()).toBeNull();
+      d.held = false;
+      expect(d.discCue()).toBe('turn');
+      expect(d.hasKeysDown).toBe(false);
+      expect(d.take()).toEqual(before);
+    }
+    tap(d, 'KeyF');
+    expect(d.discCue()).toBeNull();
+  });
+
+  it('offers a reset rather than a stuck turn without moving either palm', () => {
+    const d = ready();
+    for (let i = 0; i < 20; i++) d.wheel(-1);
+    const before = d.take();
+    expect(d.discCue()).toBe('reset');
+    const watch = new HintWatch(), hz = rates.clock.tickHz, due = hz * HINTS.afterSeconds;
+    const tools = { disc: 'done', machete: 'rides', lantern: 'rides' };
+    const gate = { disc: 'fitted', turnedDeg: 20, handsDeg: 0, turning: false };
+    const state = { walker: { table: { at: 'gate.fitted', tools, lies: {} } }, slots: { gate } };
+    const shown = (t: number, vr = false) => watch.shown(state, t, hz, vr, null, () => d.discCue());
+    expect(shown(0)).toBeNull();
+    expect(shown(due - 1)).toBeNull();
+    expect(shown(due)).toBe('Release T. Open both hands, look level, tap R, then tap F and G.');
+    expect(shown(due + 1, true)).toBe('Turn the disc with both hands.');
+    expect(d.take()).toEqual(before);
+    expect(d.key('KeyT', true)).toBe(true);
+    expect(d.take()).toEqual(before);
+    expect(d.discCue()).toBe('reset');
+    expect(d.key('KeyT', true, true)).toBe(false);
+    d.key('KeyT', false);
+    tap(d, 'KeyF');
+    tap(d, 'KeyG');
+    tap(d, 'KeyR');
+    tap(d, 'KeyF');
+    tap(d, 'KeyG');
+    expect(d.discCue()).toBe('turn');
+    expect(shown(due + 2)).toBe('Hold T to turn. If stuck, release T and hold it again.');
+  });
+
+  it('requires a fresh T after an early hold or a change to manual aim', () => {
+    let touching = false;
+    const d = ready(() => touching ? 1 : 0);
+    const start = d.take();
+    expect(d.key('KeyT', true)).toBe(false);
+    touching = true;
+    expect(d.key('KeyT', true, true)).toBe(false);
+    expect(d.discCue()).toBe('turn');
+    expect(d.take()).toEqual(start);
+    d.key('KeyT', false);
+    expect(d.key('KeyT', true)).toBe(true);
+    const moved = d.take();
+    expect(moved.hands).not.toEqual(start.hands);
+    d.key('KeyQ', true);
+    expect(d.discCue()).toBeNull();
+    d.key('KeyQ', false);
+    expect(d.key('KeyT', true, true)).toBe(false);
+    expect(d.discCue()).toBe('turn');
+    expect(d.take()).toEqual(moved);
+    d.key('KeyT', false);
+    expect(d.key('KeyT', true)).toBe(true);
+    expect(d.take().hands).not.toEqual(moved.hands);
+    d.key('KeyT', false);
   });
 });

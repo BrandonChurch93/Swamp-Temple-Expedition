@@ -226,10 +226,7 @@ export class DesktopDevice {
     if (code === DISC_KEY) {
       if (this.down.has(code)) return true;
       // A press before both hands register must never start a later turn.
-      if (this.held || !this.closed.main || !this.closed.other || this.aiming() ||
-        !((this.n.keyTurnDegreesPerTick ?? 0) > 0) ||
-        this.down.has(REST_KEY) || this.down.has('KeyJ') || this.down.has('KeyL') ||
-        this.returning.main || this.returning.other || !this.discTurn?.()) return false;
+      if (!this.discDirection()) return false;
       this.touched = true;
       this.rememberKey(code);
       return true;
@@ -342,6 +339,22 @@ export class DesktopDevice {
     this.letGoOfKey('KeyL');
   }
 
+  private discDirection(): -1 | 0 | 1 {
+    if (this.held || !this.closed.main || !this.closed.other || this.aiming() ||
+      !((this.n.keyTurnDegreesPerTick ?? 0) > 0) ||
+      this.down.has(REST_KEY) || this.down.has('KeyJ') || this.down.has('KeyL') ||
+      this.returning.main || this.returning.other) return 0;
+    return this.discTurn?.() ?? 0;
+  }
+
+  /** Preview one step without moving a hand, starting a turn or consuming a key. */
+  discCue(): 'turn' | 'reset' | null {
+    const direction = this.discDirection();
+    if (!direction) return null;
+    const head: Vec3 = [0, this.down.has(LOWER_KEY) ? this.n.loweredHeadM : this.n.eyeHeightM, 0];
+    return this.discAims(head, direction, this.n.keyTurnDegreesPerTick ?? 0) ? 'turn' : 'reset';
+  }
+
   /** Roll the two existing grips about their midpoint. The Gate, not the keyboard,
    * measures the turn, checks contact on the next tick and decides when to open. */
   private stepDisc(head: Vec3): void {
@@ -352,6 +365,18 @@ export class DesktopDevice {
       this.letGoOfKey(DISC_KEY);
       return;
     }
+    const aims = this.discAims(head, direction, degrees);
+    if (!aims) {
+      this.letGoOfKey(DISC_KEY);
+      return;
+    }
+    this.aim.main = aims.main;
+    this.aim.other = aims.other;
+    this.offset.main = this.offset.other = null;
+    this.rests.main = this.rests.other = false;
+  }
+
+  private discAims(head: Vec3, direction: -1 | 1, degrees: number) {
     const main = this.hand('main', head).p, other = this.hand('other', head).p;
     const cx = (main[0] + other[0]) / 2, cy = (main[1] + other[1]) / 2;
     const rad = Math.PI / 180, angle = direction * degrees * rad;
@@ -371,14 +396,8 @@ export class DesktopDevice {
       return { yawDeg, pitchDeg, reachM };
     };
     const a = rotate('main', main), b = rotate('other', other);
-    if (!a || !b || (main[0] === other[0] && main[1] === other[1])) {
-      this.letGoOfKey(DISC_KEY);
-      return;
-    }
-    this.aim.main = a;
-    this.aim.other = b;
-    this.offset.main = this.offset.other = null;
-    this.rests.main = this.rests.other = false;
+    if (!a || !b || (main[0] === other[0] && main[1] === other[1])) return null;
+    return { main: a, other: b };
   }
 
   /** A partly completed move from the visible rest stays exactly where the hand stopped.

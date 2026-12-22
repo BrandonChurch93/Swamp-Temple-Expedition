@@ -13,7 +13,7 @@ import { allActs, allStates } from '../walk/table.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { flashStrength } from './flash.ts';
 import { batsAt, system as roots } from '../scenes/roots/system.ts';
-import { UNIT as GATE, type GateSlot } from '../scenes/gate/system.ts';
+import { discRows, UNIT as GATE, type GateSlot } from '../scenes/gate/system.ts';
 import { wildCues } from './wild-cues.ts';
 import { riverCues } from './river-cues.ts';
 import { START_PRESET } from './presets.ts';
@@ -338,6 +338,11 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       // Continue the visitor's partial turn, including one begun with the mouse.
       const gate = state.slots[GATE] as GateSlot | undefined;
       if (gate?.disc !== 'fitted' || !Number.isFinite(gate.handsDeg) || !Number.isFinite(gate.turnedDeg)) return 0;
+      // A restored grip must still belong to this turn, with both belt tools stowed.
+      const { at, tools } = state.walker.table;
+      const { turn } = discRows(world);
+      if (at !== turn.from || turn.thing === undefined || tools[turn.thing] !== 'done' ||
+          turn.needs?.riding?.some(tool => tools[tool] !== 'rides')) return 0;
       return gate.turnedDeg < 0 ? -1 : 1;
     },
     // The end is the table's own: a state that no act of the table leaves for another (the last look back done).

@@ -25,6 +25,7 @@ export interface HintRow {
   standIn: boolean;
   /** Display only, in place of an already owed disc gesture. */
   recovery?: { words: string; standIn: boolean };
+  desktopTurn?: { turn: string; reset: string; standIn: boolean };
   pickupRecovery?: { desktop: string; loweredDesktop?: string; headset: string; approach: string; standIn: boolean };
   /** Show the way past the still logs before the door reaches its last gap. */
   beforeGap?: { words: string; standIn: boolean };
@@ -244,8 +245,10 @@ function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnT
   return typeof words === 'string' && words.trim() ? words : null;
 }
 
+type DiscCue = () => 'turn' | 'reset' | null;
+
 /** Use the current grip, not a remembered attempt: releasing or closing again need not change the table. */
-function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string): string | null {
+function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, cue?: DiscCue): string | null {
   const { at, tools } = table;
   const turning = at === 'gate.fitted';
   if (!turning && at !== 'crossing.shallows' && at !== 'gate.backShallows') return owed;
@@ -259,6 +262,12 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
   const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
   if (!turning) return missedDisc(slots?.hands, tools) ? words : owed;
   const gate = slots?.gate;
+  if (cue && row?.desktopTurn && gate?.disc === 'fitted' && Number.isFinite(gate.handsDeg) &&
+      Number.isFinite(gate.turnedDeg) && tools.disc === 'done' && tools.machete === 'rides' && tools.lantern === 'rides') {
+    const next = cue();
+    const line = next && row.desktopTurn[next];
+    if (typeof line === 'string' && line.trim()) return line;
+  }
   return gate?.disc === 'fitted' && Number.isFinite(gate.turnedDeg) && gate.turnedDeg !== 0 &&
     gate.turning === false && gate.handsDeg === null ? words : owed;
 }
@@ -416,7 +425,7 @@ export class HintWatch {
    * A sentence said once is given in one telling and no more while the table stands in the row's state
    * (tests/core/hint-once.test.ts); once the table has left that state it is told again on coming back.
    */
-  shown(state: unknown, tick: number, tickHz: number, inHeadset = false, reader?: PickupReader | null): string | null {
+  shown(state: unknown, tick: number, tickHz: number, inHeadset = false, reader?: PickupReader | null, cue?: DiscCue): string | null {
     let owed = this.after(state, tick, tickHz);
     // A tick before the last one shown: the walk was started again, and what was told is forgotten.
     if (tick < this.shownTick) this.toldAt.clear();
@@ -449,7 +458,7 @@ export class HintWatch {
         if (look) owed = m >= 3.25 && m < 7.8 && facesAway(ride.walker?.head?.q) ? look.words : null;
       }
     }
-    if (owed !== null && table) owed = discWords(this.hints, state, table, owed);
+    if (owed !== null && table) owed = discWords(this.hints, state, table, owed, inHeadset ? undefined : cue);
     if (owed !== null && table) owed = droppedDiscWords(this.hints, state, table, owed, inHeadset, this.readDistanceM, this.desktopLoweredHeadM);
     if (at === 'escape.logrun' && owed !== null) {
       // The door follows the walk, never the clock. At its last gap it stays there even if the walker backs up.
