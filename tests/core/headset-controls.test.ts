@@ -1070,6 +1070,96 @@ describe('session entry and teardown', () => {
     }
   };
 
+  for (const main of ['left', 'right'] as const) {
+    it('needs a fresh release on each upper button after losing the viewer, main ' + main, async () => {
+      const { device, state, times, enter } = fixture();
+      await withXR(async () => state.session, async () => {
+        const visit = await enter(main);
+        const send = state.loop!;
+        device.setTurn('snap');
+        const other = sidesFor(main).other;
+        const f = webFrame({});
+        const sources = Array.from(f.session.inputSources);
+        const upper = (side: Side, pressed: boolean) => {
+          const pad = sources.find(s => s.handedness === side)![PAD_OF_SOURCE]!;
+          Object.assign(pad.buttons[5], { pressed, value: pressed ? 1 : 0 });
+        };
+        const gap: FrameLike = {
+          getViewerPose: () => null,
+          getPose(): never { throw new Error('Hand read without a viewer'); },
+          get session(): never { throw new Error('Buttons read without a viewer'); },
+        };
+        const none = { rest: 0, turn: 0 };
+        send(0, f); // Both buttons are up. Neither observation survives the gap.
+        send(5, gap);
+        send(500, gap);
+        upper(main, true);
+        upper(other, true);
+        send(505, f);
+        expect([times, device.frames]).toEqual([[0, 0], 2]);
+        expect([device.presses(), device.turn]).toEqual([none, 'snap']);
+        send(506, f);
+        expect(device.presses()).toEqual(none);
+
+        // The triggers stay up throughout. Each button re-arms independently, without a tick.
+        upper(other, false);
+        send(507, f);
+        upper(other, true);
+        send(508, f);
+        send(509, f);
+        expect([device.presses(), device.turn]).toEqual([{ rest: 1, turn: 0 }, 'snap']);
+        upper(main, false);
+        send(510, f);
+        upper(main, true);
+        send(511, f);
+        send(512, f);
+        expect([device.presses(), device.turn]).toEqual([{ rest: 0, turn: 1 }, 'smooth']);
+
+        // A release visible on the very first frame back is enough.
+        send(513, gap);
+        upper(main, false);
+        upper(other, false);
+        send(514, f);
+        expect([device.presses(), device.turn]).toEqual([none, 'smooth']);
+        upper(main, true);
+        upper(other, true);
+        send(515, f);
+        expect([device.presses(), device.turn]).toEqual([{ rest: 1, turn: 1 }, 'snap']);
+        await visit.leave();
+      });
+    });
+  }
+
+  it('does not center a spent snap or drop a continuing squeeze when the viewer goes missing', async () => {
+    const { device, state, enter } = fixture();
+    await withXR(async () => state.session, async () => {
+      const visit = await enter('right');
+      const send = state.loop!;
+      device.setTurn('snap');
+      const f = webFrame({ right: [1] });
+      const source = Array.from(f.session.inputSources).find(s => s.handedness === 'right')!;
+      const axes = [0, 0, 1, 0];
+      source[PAD_OF_SOURCE] = { ...source[PAD_OF_SOURCE]!, axes };
+      send(0, f);
+      const first = device.take(STILL);
+      expect([first.grip.main, first.turnDeg]).toEqual([true, -plain().snapDegrees]);
+      send(20, { ...f, getViewerPose: () => null });
+      send(1400, { ...f, getPose: () => null });
+      expect(device.hands()).toEqual({});
+      const kept = device.take(STILL);
+      expect([kept.grip.main, kept.hands.main]).toEqual([true, first.hands.main]);
+      send(1420, f);
+      expect(device.take(STILL).turnDeg).toBe(0);
+      axes[2] = 0;
+      send(1440, f);
+      expect(device.take(STILL).turnDeg).toBe(0);
+      axes[2] = 1;
+      send(1460, f);
+      expect(device.take(STILL).turnDeg).toBe(-plain().snapDegrees);
+      await visit.leave();
+    });
+  });
+
   for (const where of ['floor', 'pose', 'device', 'triggers', 'draw'] as const) {
     it(`notifies the page on a failed ${where} read or draw without replacing the frame error`, async () => {
       const { device, manager, state, times } = fixture();

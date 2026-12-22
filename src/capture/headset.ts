@@ -347,6 +347,12 @@ export class HeadsetDevice {
     if (!this.pairDown()) this.breakTriggerHold();
   }
 
+  /** Neither controller was sampled. A button held on return is not a new press. */
+  lostViewer(): void {
+    this.upperWas = {};
+    this.breakTriggerHold();
+  }
+
   breakTriggerHold(): void {
     this.triggerBreak = true;
   }
@@ -629,7 +635,7 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
       try {
         const tracked = readTracked(frame, manager.getReferenceSpace());
         if (tracked === null) {
-          device.breakTriggerHold();
+          device.lostViewer();
           last = null;
           return;
         }
