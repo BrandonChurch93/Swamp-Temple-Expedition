@@ -38,7 +38,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 21, 6:49 PM MT. Fix three red checks on agent/perform-reading. Inspect the right and left hand lowering at the picture stop and the low roof at the reading stop. Keep those assertions and the exact coarse follower reference. Keep agent/flat-resume separate. Unmerged. No transfer of passes.
 - Open step: Dec 21, 7:47 PM MT. Three cases recovered on agent/perform-reading-rest. Work now on agent/walk-clues-controls, 884815a8ba, under 024.10, not on main. First check both desktop routes and the guide there. Keep earlier reds, the setup timing discrepancy, all quick and slow work, ordinary play and browser checks. Never transfer passes.
 - Open step: Dec 21, 9:47 PM MT. Water evidence verified on e934860102 only. Boardwalk loading on 1ae2b5487a and the active headset frame fix on its child b150e11954 are separate from main. Verified 186 movement and 161 simulated headset cases on that child, not a whole or hosted run.
-- Open step: Dec 21, 10:45 PM MT. On agent/walk-wading-treads, e558710bc0, the two beds give wading cues. Corrected rounding at a 20 cm tread. Verified 662 cases including a full guided run to the boat. Branch only. Reconcile the seven returned escape groups and look-ahead results first; check the passage and side room. Gate config list review remains open. No claim of ordinary, hosted or headset play. Keep prior stops and every outstanding test.
+- Open step: Dec 21, 11:44 PM MT. Checkpoint return on agent/walk-escape-return, f1283b68fd, separate. Check SIGNPOST4015-P first. Verify ordinary disc recovery, fit and turn before changing instructions. Keep all previous holds, outstanding checks, visitor, hosted and headset play separate.
 - Open step: check whether the Boardwalk fall and the bed under the Crossing can take ordinary steps with no ground cue, or are intentionally silent. Continue disjoint eligible gameplay checks on b150e11954. The guided tests there did not start. Preserve all earlier stops and the desktop key route with no verdict. No repeated order or attempted workaround.
 - Open step: prove in ordinary play that slow loading never hides the blocked Boardwalk curtain, that the third strike clears the way and that the cut wood is visible during the 72 ticks of fall. Do not infer a displayed change from type checking or simulation.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
@@ -371,6 +371,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 21, 8:44 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860. Both 320 by 180. Preview 06, Whole Experience, silent, 960 by 540, 685.87 seconds. Same prior stepped replay with stand-ins. No newer verified picture or recording of these controls.
 - Dec 21, 9:42 PM MT. Latest Picture 1, Boardwalk at 4440, and Latest Picture 2, Gate at 13860, both 320 by 180. Preview 06, Whole Experience, 960 by 540, 685.87 seconds, silent. These are the previous unmarked views and stepped replay with stand-ins. No new recording or verified picture of these changes.
 - Dec 21, 10:45 PM MT. Latest Picture 1 (Boardwalk, tick 4440) and Latest Picture 2 (Gate, tick 13860), 320 by 180 each. Preview 06, Whole Experience, 960 by 540, silent 685.87 seconds. Same older unmarked views and replay with stand-ins. Not the new control or wading changes.
+- Dec 21, 11:44 PM MT. Same unmarked Boardwalk and Gate views, Latest Pictures 1 and 2, 320 by 180. Preview 06, Whole Experience, 960 by 540, silent 685.87 seconds. Older replay with stand-ins, not the checkpoint change.
 
 ## Clock
 
@@ -1532,8 +1533,9 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Disk: 207,941,632 bytes free Dec 21, 7:47 PM MT. Below reserve. Same protections. Keep the 141-case gameplay result separate from the failed setup timestamp check. The combined revision owes fresh evidence: 401 quick and 95 slow including 18 movement, plus ordinary play. No game change on main this turn.
 - Disk: 200,019,968 bytes free Dec 21, 8:44 PM MT. Same protections. Preserve all previous stops. On e934860102 keep the 401 quick and 95 slow including 18 movement. Hold the join, the interrupted desktop check and the refused scope. Keep the extra camera inputs and all exclusions. Live version and earlier GPU shutdown and charges UNKNOWN. The latter could still incur cost.
 - Disk: 182,505,472 bytes free Dec 21, 9:44 PM MT. Preserve modified parent, protected processes and all earlier holds. No lead checkout, project launch, install, pruning, shared memory, incoming execution or cleanup. The earlier GPU shutdown and cost remain UNKNOWN and it could still incur charges. No new GPU launch.
-- Disk: 147,660,800 bytes free Dec 21, 10:45 PM MT. Preserve prior holds, modified parent, protected processes, no cleanup, lead install or project run. Old GPU shutdown and cost UNKNOWN; possible continuing spend. No new GPU launch.
-- e558710bc0: 51 of 401 quick, 6 of 95 slow (including 1 of 18 movement) verified. Outstanding: 350 quick and 89 slow including 17 movement. No join. Verify returned evidence before counting. Keep interrupted recorder groups, withheld paths and unstarted selections separate. No replacement of an unsuccessful test. Ordinary desktop play, pause, cuts, the mural, journal, exit, restart, private update, hosted trip and real headset remain separate.
+- Disk: 113,348,608 bytes free Dec 21, 11:44 PM MT. Preserve modified parent, protected processes and previous stops. No cleanup, lead checkout, install or project run. Earlier GPU shutdown and charges UNKNOWN, possibly continuing.
+- f1283b68fd: 49 of 401 quick and 11 of 95 slow verified, including 4 of 18 movement. Owed: 352 quick and 84 slow including 14 movement. No join. No test substitutions or transfer from the parent.
+- Verify recovery, both hands at the Gate, release and regrip, free movement, mural, journal, pause, exit and restart. Distinguish simulated limits from ordinary play. Private update, whole hosted walk and physical headset remain open.
 - At b150e11954: 30 of 401 quick suites verified, 371 outstanding. All 95 slow including 18 movement remain required. No join or private update. Keep separate the failed setup checks, interrupted sampling, old red cases, unstarted tests, missing camera inputs, held paths and unknown clone drain. No new run of a stopped step. Use complete pinned input bytes, never a shortened text preview, in review.
 - The recorded walk missed the mural and closed the journal early. Seven new checks on the separate guided route. Check the whole run, reach, the returned view of the ring order and both ends of the page after the turn. Visible reading, recovery and ending remain unverified.
 - On the pause fix: 118 of 401 quick suites and 17 of 18 movement suites green before the active orders. Camera needs the correct tracked light-scene.ts. Edges lacks a verdict. Retain the 95 required slow suites, including movement, all earlier failures and 33 exclusions.
@@ -1603,7 +1605,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 21, 10:45 PM MT. DELVE3995-E returned; verification open. LOTUS3996-A look-ahead list, until Dec 22, 12:18 AM MT. GROTTO3998-G, passage and side room, until 12:28 AM MT. Both end earlier on first issue. No Gate launch. No retries or substitutions.
+- Dec 21, 11:45 PM MT. No active test orders. SIGNPOST4015-P returned; independent checks pending. No duplicate, project launch on the lead, host probe or new GPU work.
 - Dec 21, 9:47 PM MT. No open test orders. BASIN3984-H verified: seven headset suites completed in the first test command after verified continuity. OXBOW3985-G stopped before install at the review reader's size limit. Eight guided suites unstarted. Prior failures preserved. No result transferred.
 - Dec 21, 9:43 PM MT. MANGROVE3982-W closed and verified on b150e11954. Three groups of 7, 8 and 8 quick movement suites. BAYOU3982-G closed at review before install, eight slow suites not started.
 - Dec 21, 9:41 PM MT. HERON3967-G closed, independently checked. PALM3974-P and CYPRESS3974-C ended at setup. BEND3975-P and REED3975-C stopped, neither certified. WALK3974-W stopped at checkout. GUIDES3974-G reported stalled clone, drain UNKNOWN, not an open assignment. PALMETTO3980-H stopped before install. No new attempt or inspection of stalled processes.
@@ -1781,9 +1783,6 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | heron_path_runner, osprey_headset_runner | Dec 21 | FLOCK3993-G, FERNS3995-H | First groups verified, second groups interrupted in their recorders. No later groups launched. |
 | marsh_tread_runner, balsa_route_runner | Dec 21 | REEDS3995-P, MOSS3995-L | Closed. Verified 80 and 28 respectively on e558710bc0. |
 | wetland_guide_runner, canoe_desktop_runner | Dec 21 | DELTA3991-R, CANOE3991-D | Stopped before checkout. No tests. |
-| cedar_crossing_runner | Dec 21 | DELVE3995-E | Returned 7 individual escape suites. Pending lead checks. |
-| wetland_guide_runner | Dec 21 | LOTUS3996-A | Look-ahead against the packed models, read only. Until 12:18 AM MT. |
-| heron_path_runner | Dec 21 | GROTTO3998-G | Four quick suites and one slow passage suite, new scope. Until 12:28 AM MT. |
 | perform_builder | Dec 21 | REED3928-P | Guided hand rest and reading stand. Text patch only through 8:31 PM MT. |
 | walk_builder | Dec 21 | SHALLOWS3930-S | Coarse desktop and exact follower reference. Text proposal only through 8:25 PM MT. |
 | inlet_numerical_host | Dec 21 | RILL3934-A | Baseline telemetry only through 7:44 PM MT. |
@@ -5303,6 +5302,25 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 21, 2026, 11:44 PM MT · Checkpoint recovery and the Gate
+
+- MEASURED on f1283b68fdd6c979ade49785f1016068af7fdf90 only. Restore a missing idol even on the checkpoint itself. Respect current holds, use the free hand first and stow only the blocking tool if both hands are busy. Six new cases.
+- MEASURED: 731 cases verified in 60 suites. Quick 497, slow 234, including 168 movement. Checked 453 commands, 461 successful waits, 307151 samples. No credit for interrupted evidence or other revisions.
+- MEASURED: 42088 ticks to escape.away, 11.69 minutes simulated, zero motion faults. All 455 sideways walks got through; disabling that guidance missed 149. Boat ride measured 33.791 m.
+- MEASURED: two guided simulations allowing crouching or ducking made all 190 actions without setbacks. Upright only made 46. First missed action: fit disc at the Gate, tick 13257. No conclusion on free play.
+- The instructions cover recovery, centring, releasing, gripping again and changing hand angle. The socket checks the midpoint on release and both grips during a turn. Compare actual player input before deciding on a hint.
+- PASSAGE4013-G closed: 10 arrival, 12 walk, five person cases. RIVULET4013-R could not start a command; four groups unstarted. CANOPY4005-X stopped during checkout, drain unknown. No inspection, retry or substitution.
+- Main fetched and merged fast-forward only at 907242cd36. Progress only on main. Clock paused, 95.955078 of 156 hours. Ledger reconciled at 1937 of 3000. No purchase, render, scoring, deployment, manager contact or completion. Handoff: out/work/dec19-0905-instruments/resume4016.md.
+- At 11:45 PM MT SIGNPOST4015-P returned. The archive and member hashes match, 12 simulated loading, 25 help text and 23 world cases printed. Full verification pending. Not counted in the 731. All assignments closed.
+- Previous revision e558710bc0 only: escape, look-ahead, model coverage and four short passage checks returned. The long passage printed 22 passes and two expected failures; no final verification, so zero credit.
+
+Previous assignments, all closed:
+
+| glade_desktop_runner | Dec 21 | SIGNPOST4015-P | Released at 11:43 PM MT. Single separate run, no network during tests. Through 12:54 AM MT or first issue. |
+| cedar_crossing_runner | Dec 21 | DELVE3995-E | Returned 7 individual escape suites. Pending lead checks. |
+| wetland_guide_runner | Dec 21 | LOTUS3996-A | Look-ahead against the packed models, read only. Until 12:18 AM MT. |
+| heron_path_runner | Dec 21 | GROTTO3998-G | Four quick suites and one slow passage suite, new scope. Until 12:28 AM MT. |
 
 Earlier entries preserved:
 
