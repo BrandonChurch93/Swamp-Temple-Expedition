@@ -243,6 +243,8 @@ export const system: System<FloodedSlot> = {
       const next = mechanism.on(slot, row, tick.world);
       slot = { ...next, at: row.to };
       if (hand) {
+        // Only an accepted pull spends the grip, even when the ring was out of turn.
+        if (tick.claimedGrip) tick.claimedGrip[hand] = true;
         slot.pulls = { ...next.pulls, [hand]: reach.id };
         slot.pullSources = { ...next.pullSources, [hand]: { from: row.id, tick: tick.tick } };
       }

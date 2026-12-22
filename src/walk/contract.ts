@@ -281,6 +281,9 @@ export interface TickContext {
   /** True at the one tick a hand closes, and at the one tick it opens. */
   gripped: Record<HandName, boolean>;
   letGo: Record<HandName, boolean>;
+  /** A scene marks the hand whose grip an accepted act used. Shared for this tick only;
+   * the hands still see the original closing and opening edges. */
+  readonly claimedGrip?: Partial<Record<HandName, true>>;
   /** The state of the table now: the acts taken earlier in this tick are in it. */
   table(): Walker;
   /** A stream of this system's own, new for this tick. `part` names a second one under it. */

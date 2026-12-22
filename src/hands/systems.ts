@@ -40,7 +40,9 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<st
     const gap = gapToThing(world, tool, pose, at);
     if (gap > n.reachM) continue;
     // A thing for both hands wants both closed on it, and both empty.
-    if (tool.hands > 1 && (slot.journal || !HAND_NAMES.every((h) => tick.walker.grip[h] && slot.hands[h].holds === null && gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM))) continue;
+    if (tool.hands > 1 && (slot.journal || !HAND_NAMES.every((h) =>
+      tick.walker.grip[h] && !tick.claimedGrip?.[h] && slot.hands[h].holds === null &&
+      gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM))) continue;
     near.push({ tool, gap });
   }
   near.sort((a, b) => a.gap - b.gap);
@@ -193,7 +195,7 @@ const hands: System<HandsSlot> = {
       if (tick.gripped[hand]) {
         // A hand that closes on what it already holds has gripped it: from now it lets go as any hand does.
         if (held !== null) slot = { ...slot, things: { ...slot.things, [held]: { ...slot.things[held], loose: false } } };
-        else {
+        else if (!tick.claimedGrip?.[hand]) {
           slot = close(slot, hand, tick, asked);
           // A hand that closed on no thing of the table, with none within its reach, takes a stone that lies within reach.
           if (stones !== undefined && slot.hands[hand].holds === null && !stoneIn(stones, hand) && !thingWithinReach(slot, hand, tick)) stones = pickUp(stones, hand, tick);

@@ -968,9 +968,10 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   let asked: { system: string; by: string } | null = null;
   const slots: WorldState['slots'] = {};
   const gripped = { main: inputs.grip.main && !before.walker.grip.main, other: inputs.grip.other && !before.walker.grip.other };
+  const claimedGrip: Partial<Record<HandName, true>> = {};
   for (const s of world.systems) {
     const ctx: TickContext = {
-      world, seed: before.seed, tick, inputs, before, walker, gripped, letGo,
+      world, seed: before.seed, tick, inputs, before, walker, gripped, letGo, claimedGrip,
       table: () => table,
       stream: streamOf(before.seed, s.name, `tick/${tick}`),
       act(input: Input, where?: { p?: Vec3; met?: string }): StepResult {

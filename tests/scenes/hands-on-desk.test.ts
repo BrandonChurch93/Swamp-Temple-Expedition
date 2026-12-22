@@ -13,6 +13,11 @@ import { allActs } from '../../src/walk/table.ts';
 import { NAME as WATERS } from '../../src/scenes/water.ts';
 import { refusedIn } from './checks.ts';
 import { DESK_MISS_M, isNear, outline, route, Walk } from './hands-walk.ts';
+import { farFrom, pathOf, stateIn, tableIn } from './checks.ts';
+import { step } from '../../src/walk/step.ts';
+import { headingOf } from '../../src/walk/geometry.ts';
+import { gapToThing } from '../../src/hands/places.ts';
+import { ringsOf, type FloodedSlot } from '../../src/scenes/flooded/system.ts';
 
 describe('the near half of the route, with the hands: from a desktop', () => {
   it('can be done from a desktop: the mouse, the keys, the wheel and the buttons of the page take the walker from the boat through the round door', () => {
@@ -300,6 +305,131 @@ describe('the near half of the route, with the hands: from a desktop', () => {
     beat();
     d.key('KeyT', false);
     expect((walk.now.slots[GATE] as GateSlot).turnedDeg).toBeGreaterThan(0);
+    expect(refusedIn(walk.events)).toEqual([]);
+  });
+});
+
+describe('the right wall of the flooded room, with the desktop controls', () => {
+  function besideRing(at: 'flooded.catch1' | 'flooded.open', both = false, yaw = 0) {
+    const walk = new Walk({ page: true, desk: true });
+    const { of, events } = walk, { config } = of.sources;
+    const e = config.engine as unknown as Record<string, number>;
+    const d = new DesktopDevice({
+      eyeHeightM: config.walk.eyeHeightM, mouseDegreesPerPixel: e.desktopMouseDegreesPerPixel,
+      pitchLimitDegrees: e.desktopPitchLimitDegrees, loweredHeadM: e.desktopLoweredHeadM,
+      handSideM: e.desktopHandSideM, handDownM: e.desktopHandDownM, handNearM: e.desktopHandNearM,
+      handFarM: e.desktopHandFarM, handWheelStepM: e.desktopHandWheelStepM,
+      handRestDownM: e.desktopHandRestDownM, handRestNearM: e.desktopHandRestNearM,
+      keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
+    });
+    // Stow the blade through the table. After setup every tick comes from the device.
+    const stowed = step(of.table, tableIn(at), { verb: 'stow', thing: 'machete' });
+    expect(stowed.ok).toBe(true);
+    walk.now = stateIn('flooded', stowed.walker, of);
+    const beat = () => { walk.now = tick(walk.now, d.take(), events, of); };
+    const face = (degrees: number) => d.mouseMove((walk.now.walker.rig.yawDeg - degrees) / e.desktopMouseDegreesPerPixel, 0);
+    const tap = (key: string) => { expect(d.key(key, true)).toBe(true); d.key(key, false); };
+    const path = pathOf('flooded');
+    const [x, y, z] = path[5];
+    // For simultaneous grips, stand a little farther from the wall so that
+    // the inside palm misses the ring altogether, in either direction.
+    const stride = config.walk.wadeSpeedMps * of.tickSeconds;
+    d.key('KeyW', true);
+    for (const p of [path[2], path[3], path[4], [both ? path[4][0] : x, y, z]]) {
+      for (let i = 0; i < 8 * config.clock.tickHz && farFrom(walk.now, p) > stride; i++) {
+        const [fx, , fz] = walk.now.walker.feet;
+        face(headingOf(p[0] - fx, p[2] - fz));
+        beat();
+      }
+      expect(farFrom(walk.now, p)).toBeLessThanOrEqual(stride);
+    }
+    d.key('KeyW', false);
+    const room = () => walk.now.slots.flooded as FloodedSlot;
+    const acts = () => walk.log.filter(l => l.tick === walk.now.tick && (l.by === 'hands' || l.input.verb === 'pull'))
+      .map(l => [l.by, l.input.verb, l.input.thing, l.ok]);
+    const ring = ringsOf(of.sources, of.table).find(r => r.thing === 'ring 2')!.part.part;
+    face(yaw);
+    tap('KeyR');
+    d.key('KeyK', true);
+    for (let i = 0; i < config.clock.tickHz; i++) beat();
+    d.key('KeyK', false);
+    expect(walk.now.walker.rig.yawDeg).toBeCloseTo(yaw, 8);
+    expect(walk.at).toBe(at);
+    expect(walk.tools).toMatchObject({ machete: 'rides', lantern: 'rides' });
+    expect(walk.now.walker.grip).toEqual({ main: false, other: false });
+    // Prove the ambiguity with the very distance the hands use to draw.
+    for (const [h, id] of [['main', 'machete'], ['other', 'lantern']] as const) {
+      const tool = of.table.tools.find(t => t.id === id)!;
+      const pose = walk.hands.things[id].pose!;
+      expect(gapToThing(of, tool, pose, walk.now.walker.hands[h].p)).toBeLessThan(handNumbers(of).reachM);
+    }
+    return { walk, d, room, beat, tap, acts, ring };
+  }
+
+  it('spends each accepted grip once, even on a wrong pull, then draws away from the ring', () => {
+    const { walk, d, room, beat, tap, acts, ring } = besideRing('flooded.catch1');
+    for (const next of ['flooded.catch2', 'flooded.foot']) {
+      const row = allActs(walk.of.table).find(r => r.from === walk.at && r.verb === 'pull' && r.thing === 'ring 2')!;
+      tap('KeyF');
+      beat();
+      expect(acts()).toEqual([['flooded', 'pull', 'ring 2', true]]);
+      expect(walk.at).toBe(next);
+      expect(room().pulls).toEqual({ main: ring });
+      expect(room().pullSources).toEqual({ main: { from: row.id, tick: walk.now.tick } });
+      expect(walk.now.walker.grip.main).toBe(true);
+      expect(walk.hands.hands.main.holds).toBeNull();
+      expect(walk.tools.machete).toBe('rides');
+      beat();
+      expect(acts()).toEqual([]);
+      expect(room().pulls).toEqual({ main: ring });
+      tap('KeyF');
+      beat();
+      expect(acts()).toEqual([]);
+      expect(room().pulls).toBeUndefined();
+      expect(room().returns).toEqual([{ hand: 'main', part: ring, from: row.id, tick: walk.now.tick }]);
+      expect(walk.at).toBe(next);
+      expect(walk.now.walker.flashTicks).toBe(0);
+      beat();
+      expect(room().returns).toBeUndefined();
+    }
+    const start = walk.now.walker.feet[2];
+    d.key('KeyS', true);
+    for (let i = 0; i < walk.of.sources.config.clock.tickHz; i++) beat();
+    d.key('KeyS', false);
+    expect(walk.now.walker.feet[2] - start).toBeGreaterThan(0.5);
+    tap('KeyF');
+    beat();
+    expect(acts()).toEqual([['hands', 'hold', 'machete', true]]);
+    expect(walk.hands.hands.main.holds).toBe('machete');
+    expect(walk.tools.machete).toBe('hand');
+    expect(room().pulls).toBeUndefined();
+    expect(refusedIn(walk.events)).toEqual([]);
+  });
+
+  for (const [owner, free, tool, yaw] of [['main', 'other', 'lantern', 0], ['other', 'main', 'machete', 180]] as const) {
+    it('leaves the ' + free + ' hand free to draw on the very tick of a pull', () => {
+      const { walk, room, beat, tap, acts, ring } = besideRing('flooded.catch1', true, yaw);
+      tap('KeyF');
+      tap('KeyG');
+      beat();
+      expect(acts()).toEqual([['flooded', 'pull', 'ring 2', true], ['hands', 'hold', tool, true]]);
+      expect(walk.at).toBe('flooded.catch2');
+      expect(room().pulls).toEqual({ [owner]: ring });
+      expect(walk.hands.hands[owner].holds).toBeNull();
+      expect(walk.hands.hands[free].holds).toBe(tool);
+      expect(walk.tools[tool]).toBe('hand');
+      expect(refusedIn(walk.events)).toEqual([]);
+    });
+  }
+
+  it('does not reserve a hand just for contact when the door is already open', () => {
+    const { walk, room, beat, tap, acts } = besideRing('flooded.open');
+    tap('KeyF');
+    beat();
+    expect(acts()).toEqual([['hands', 'hold', 'machete', true]]);
+    expect(walk.at).toBe('flooded.open');
+    expect(walk.hands.hands.main.holds).toBe('machete');
+    expect(room().pulls).toBeUndefined();
     expect(refusedIn(walk.events)).toEqual([]);
   });
 });
