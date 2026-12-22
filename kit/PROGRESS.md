@@ -37,6 +37,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
 - Open step: Dec 21, 6:49 PM MT. Fix three red checks on agent/perform-reading. Inspect the right and left hand lowering at the picture stop and the low roof at the reading stop. Keep those assertions and the exact coarse follower reference. Keep agent/flat-resume separate. Unmerged. No transfer of passes.
 - Open step: Dec 21, 7:47 PM MT. Three cases recovered on agent/perform-reading-rest. Work now on agent/walk-clues-controls, 884815a8ba, under 024.10, not on main. First check both desktop routes and the guide there. Keep earlier reds, the setup timing discrepancy, all quick and slow work, ordinary play and browser checks. Never transfer passes.
+- Open step: Dec 21, 8:46 PM MT. The combined guide and pause revision passed the whole route in simulation. Water failed. Keep the exact failing evidence. On agent/walk-water-history e934860102, check the runner's saved evidence for the revised water assertion and the follow-on groups. No production change since 884815a8ba. The desktop key route has no verdict. No repeat or cross-revision credit.
+- Open step: make the Boardwalk curtain stay visible on a slow load only while the path is blocked. Prepare the cut pieces and their three wood maps behind visible requests. Keep the third strike, 72 ticks of fall, pause, journal and mural behavior. Candidate only; no displayed frame yet.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: test ordinary play from entry through both pickups, Boardwalk, focus, pause over one second, the first resumed frame, fresh movement, three visible cuts, settled fall and walking through. Preserve previous failures.
 - Open step: compare each first displayed cut with the same stroke later. Distinguish shape loading and the three cut wood maps from visible motion. No repeat of an earlier job, retrieval or probe.
@@ -364,6 +366,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 21, 5:48 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Previous unmarked replay with stand-ins. No new rendered walk.
 - Dec 21, 6:45 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Earlier unmarked replay, not a recording of the revised guide or controls. No new whole frame verified.
 - Dec 21, 7:47 PM MT. Same unmarked Boardwalk and Gate views, silent Preview 06, Whole Experience. Earlier replay with stand-ins, not the new combined revision. No newer complete picture verified.
+- Dec 21, 8:44 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860. Both 320 by 180. Preview 06, Whole Experience, silent, 960 by 540, 685.87 seconds. Same prior stepped replay with stand-ins. No newer verified picture or recording of these controls.
 
 ## Clock
 
@@ -1523,6 +1526,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
 - Disk: 249,356,288 bytes free Dec 21, 6:45 PM MT. Below reserve. Preserve modified parent and all holds. No lead project launch, incoming execution, install, checkout, shared memory or pruning.
 - Disk: 207,941,632 bytes free Dec 21, 7:47 PM MT. Below reserve. Same protections. Keep the 141-case gameplay result separate from the failed setup timestamp check. The combined revision owes fresh evidence: 401 quick and 95 slow including 18 movement, plus ordinary play. No game change on main this turn.
+- Disk: 200,019,968 bytes free Dec 21, 8:44 PM MT. Same protections. Preserve all previous stops. On e934860102 keep the 401 quick and 95 slow including 18 movement. Hold the join, the interrupted desktop check and the refused scope. Keep the extra camera inputs and all exclusions. Live version and earlier GPU shutdown and charges UNKNOWN. The latter could still incur cost.
 - The recorded walk missed the mural and closed the journal early. Seven new checks on the separate guided route. Check the whole run, reach, the returned view of the ring order and both ends of the page after the turn. Visible reading, recovery and ending remain unverified.
 - On the pause fix: 118 of 401 quick suites and 17 of 18 movement suites green before the active orders. Camera needs the correct tracked light-scene.ts. Edges lacks a verdict. Retain the 95 required slow suites, including movement, all earlier failures and 33 exclusions.
 - The rendered visitor check failed. No verified frame or cause. No more reads or retries of that job. Keep the first displayed frame after resume and three visible swings separate from the undrawn controls check.
@@ -1591,6 +1595,9 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
+- Dec 21, 8:44 PM MT. HERON3967-G assigned to willow_guide_runner only through 10:24 PM MT or first issue. Same separate machine, new workspace, prior work retained. Runner reports preflight passed. First the revised water check alone, then four other slow groups and three quick groups. No result credited before receipt verification.
+- Dec 21, before 8:44 PM MT. WEIR3954-X interrupted, no verdict. Setup stops on RIVER3955-C, RAPID3955-W, DELTA3957-X and CHANNEL3958-W. WILLOW3959-G stopped after edges. CYPRESS3961-G stopped on water. RAPIDS3960-C stopped in preflight: expected the digest of a different receipt, no tests launched. SHOAL3962-C stopped at its own guard. All these orders closed; no reissue.
+- Dec 21, 7:48 PM MT. SLUICE3952-X returned before checkout. No install or tests. The check sorted expected rows by object ID instead of path. Saved raw Git output matches both rows exactly by path. Retain the stop and verify custody before any new scope. No active order.
 - Dec 21, 7:47 PM MT. BROOK3941-A and INLET3943-G returned. New order SLUICE3952-X to bayou_motion_runner on combined revision 884815a8ba only: person-route-keys, person-coarse, whole, each alone, stop on first nonpass or by 9:32 PM MT. Assignment, not evidence of launch. No other new order.
 - Dec 21, 7:28 PM MT. WATERLINE3940-G stopped in archive setup, before install and before tests. INLET3943-G assigned only the unstarted offline install and the unchanged whole walk on this revision, through 8:26 PM MT. Use separate previously verified lock-pinned content, never the failed cache. BROOK3941-A still separate. No gameplay join.
 - Dec 21, 7:25 PM MT. TRIBUTARY3936-C returned. RIPPLE3939-A declined on age of appointment, before file access, no commands or sample. WATERLINE3940-G on agent/perform-reading-rest only, expect 20 minutes, through 9:16 PM MT at most. BROOK3941-A, first numerical observation of this changed route with the baseline observer, expect 10 minutes, by 8:12 PM MT. Both stop on first issue. No other launch.
@@ -1748,6 +1755,11 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | inlet_numerical_host | Dec 21 | BROOK3941-A | Changed walk telemetry only through 8:12 PM MT. |
 | inlet_numerical_host, bayou_motion_runner | Dec 21 | BROOK and INLET | Both returned. Those orders closed. |
 | bayou_motion_runner | Dec 21 | SLUICE3952-X | Combined controls and clues only, three suites in order, through 9:32 PM MT or first issue. |
+| bayou_motion_runner | Dec 21 | SLUICE3952-X | Returned before checkout. Idle. |
+| bayou_motion_runner | Dec 21 | WEIR3954-X, DELTA3957-X, RAPIDS3960-C, SHOAL3962-C | All ended, no green verdict for keys or refused quick scope. Idle. |
+| cattail_controls_runner, rapids_motion_runner | Dec 21 | 3955, CHANNEL3958-W | No tests on these orders. Closed. |
+| willow_guide_runner | Dec 21 | WILLOW3959-G, CYPRESS3961-G | Both ended. Combined head results only. |
+| willow_guide_runner | Dec 21 | HERON3967-G | Separate water test revision only until 10:24 PM MT or first issue. No other open assignment. |
 | perform_builder | Dec 21 | REED3928-P | Guided hand rest and reading stand. Text patch only through 8:31 PM MT. |
 | walk_builder | Dec 21 | SHALLOWS3930-S | Coarse desktop and exact follower reference. Text proposal only through 8:25 PM MT. |
 | inlet_numerical_host | Dec 21 | RILL3934-A | Baseline telemetry only through 7:44 PM MT. |
@@ -1867,6 +1879,7 @@ none
 - Dec 21, 2026, 7:13 AM MT. Fetched and checked merge at 90109a2bb5. Progress only. Verify remote after pushing.
 - Dec 21, 2026, 8:08 AM MT. Fetched and checked merge at 1f95f815ae. Progress only. Verify remote after pushing.
 - Dec 21, 2026, 7:47 PM MT. Confirmed ead010c757 on agent/perform-reading-rest. New merge 069a2c12ee and regression commit 884815a8ba on agent/walk-clues-controls only. Verified remote head, parents and changed test blobs. Main fetched and merged at 6785208bf8, records only.
+- Dec 21, 2026, 8:44 PM MT. Main fetched and merged at bf61976424. Records only. Verified remote agent/walk-water-history at e934860102, tree 4bc2b4bd62, sole parent 884815a8ba, one water test changed. No game change merged to main.
 
 ## Session log
 
@@ -5235,6 +5248,16 @@ Earlier entries preserved:
 - Kept the two parent lines isolated from main. Combined tree 23aa2f7826 then 4791c672f4 with 23 keyboard and 67 coarse-test lines added, none removed. Preserved key sequence, old references and negative controls. Rechecked forward and reverse patches. TypeScript: 1,562 inputs, zero diagnostics on each side. Requested the first three combined runs. No credit from parent runs.
 - The previous controls line has reached 189 distinct starts, 152 quick and 37 slow. Edges and camera still open. Keep exclusions. Actual displayed resume, swings, reading, boat, restart, private revision and physical headset unverified. No retry of the GPU job. Older GPU stop and charges unknown.
 - No paid call, clock start, new score, render, upload, manager mail or completion. Quality paused at 95.955078 of 156 hours, 60.044922 left. Rechecked the ledger: 69 kept, 1,937 of 3,000 credits. Handoff out/work/dec19-0905-instruments/resume3953.md.
+
+### Dec 21, 2026, 8:44 PM MT · Guided walk, water history and late Boardwalk loads
+
+- Dec 21, 8:46 PM MT. STATED by HERON3967-G for e934860102: 9 of 9 water checks passed in isolation. 36 hand births; one hand-only frame at tick 29885. Pending independent review. This does not identify the first failure tick of the prior commit. Next group in progress at last report.
+- MEASURED for the Boardwalk draft only: checked the changes in both directions and included the test fixtures in the type check. TypeScript 5.9.3, 278 roots, 1,109 inputs before and 1,110 after. Both returned zero diagnostics. No runtime or display verdict. Review warm-up failures, cancellation, priority of the visible pieces and crossing after the third hit before integration.
+- MEASURED at 884815a8ba: the saved whole run passed 141 of 141, with zero motion faults in 42,088 ticks. Arrival passed 10 of 10 and walk 12 of 12. The guide is simulated, not drawn. The earlier 30 positive edge cases do not turn the stopped controller into a clean order. No credit from the separate guide or controls parents.
+- Rechecked the saved CYPRESS receipts as data. Before the failure: 45 commands, 45 zero waits, 105,586 disk samples, largest gap 60.020 ms rounded up. Water: 7 of 8, exit 1, 4,890 samples, largest gap 24.153 ms rounded up. The old assertion in src/walk/rings.test.ts:245 rejected an occupied water slot without foot marks or foot rings. The first failing tick was not printed. The stop state is not a full postflight.
+- HR-10: allow a hand-only slot only if independent positioned hand events predict the entire ripple trail. Keep foot births, positions and expiry. Reject a stale or absent hand ripple and require observed hand-only coverage. No change to water behavior. Checked both directions of the edit and the remote revision. TypeScript 5.9.3, 273 roots and 1,104 inputs with zero diagnostics on both sides. Runtime result separate.
+- The desktop key run was interrupted on a 106.821385 ms sampling gap. No verdict. The guard on the separate quick check stopped before tests. No reissue, investigation of held material or weaker rule. Retain the controls, guide and earlier GPU stops. Ordinary play, correct first resumed frame, three visible strikes, fall, reading, boat, restart, private update, hosted walk and headset still open.
+- Started a separate draft to keep the previously placed whole vines while blocked and prepare the new cut surfaces after the first uncovered live draw. No claim of rendered improvement. No clock start, new score, paid audio, film, update to the hosted build, manager mail or completion. Paused at 95.955078 of 156 hours, 60.044922 left. Ledger unchanged: 69 kept, 1,937 of 3,000 credits. Private handoff out/work/dec19-0905-instruments/resume3968.md.
 
 Earlier entries preserved:
 
