@@ -1,6 +1,9 @@
 // The near half with the hands, done from a desktop (tests/scenes/hands-walk.ts): every input of every tick is
 // what the page's own device (src/capture/desktop.ts) makes of a mouse, the keys, the wheel and the buttons.
 import { describe, expect, it } from 'vitest';
+import { DesktopDevice, keyTurnPerTick } from '../../src/capture/desktop.ts';
+import { walkSeam } from '../../src/capture/walked.ts';
+import { tick } from './checks.ts';
 import { buildOf, thingOf } from '../../src/scenes/area.ts';
 import type { GateBuild } from '../../src/scenes/gate/system.ts';
 import { discRows, UNIT as GATE, type GateSlot } from '../../src/scenes/gate/system.ts';
@@ -93,4 +96,100 @@ describe('the near half of the route, with the hands: from a desktop', () => {
     expect(walk.log.map(({ input }) => `${input.verb} ${input.thing}`)).toEqual(expected);
     expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
   });
+
+  for (const direction of [1, -1] as const) {
+    it('turns the fitted disc with T after a real approach, pause and regrip in direction ' + direction, () => {
+      const walk = new Walk({ page: true, desk: true });
+      const { turn } = discRows(walk.of);
+      const gate = () => walk.now.slots[GATE] as GateSlot;
+      const { config } = walk.of.sources;
+      const engine = config.engine as unknown as Record<string, number>;
+      const seam = walkSeam(walk.of, [], { roundSides: engine.standInRoundSidesCount });
+      const directionNow = () => seam.discTurn!(walk.now);
+      const step = keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz);
+      const home = buildOf<GateBuild>(walk.of.sources, GATE).disc.turnHomeDeg;
+      const d = new DesktopDevice({
+        eyeHeightM: config.walk.eyeHeightM,
+        mouseDegreesPerPixel: engine.desktopMouseDegreesPerPixel,
+        pitchLimitDegrees: engine.desktopPitchLimitDegrees,
+        loweredHeadM: engine.desktopLoweredHeadM,
+        handSideM: engine.desktopHandSideM,
+        handDownM: engine.desktopHandDownM,
+        handNearM: engine.desktopHandNearM,
+        handFarM: engine.desktopHandFarM,
+        handWheelStepM: engine.desktopHandWheelStepM,
+        handRestDownM: engine.desktopHandRestDownM,
+        handRestNearM: engine.desktopHandRestNearM,
+        keyTurnDegreesPerTick: step,
+      }, directionNow);
+      const tap = (code: string) => { d.key(code, true); d.key(code, false); };
+      const beat = () => { walk.now = tick(walk.now, d.take(), walk.events, walk.of); };
+      expect(directionNow()).toBe(0);
+      expect(walk.along(route(), () => walk.at === turn.from)).toBeNull();
+      expect(walk.at).toBe(turn.from);
+      expect(gate()).toMatchObject({ disc: 'fitted', turnedDeg: 0, handsDeg: null });
+      expect(directionNow()).toBe(0);
+
+      // Take over with the page's visible rest, not with hand positions supplied by the test.
+      tap('KeyR');
+      beat();
+      tap('KeyF');
+      beat();
+      expect(directionNow()).toBe(0);
+      expect(d.key('KeyT', true)).toBe(false);
+      tap('KeyG');
+      beat();
+      expect(directionNow()).toBe(1);
+      expect(gate().turnedDeg).toBe(0);
+      if (direction < 0) {
+        // Moving the right hand down starts the opposite turn. T should continue it.
+        tap('KeyE');
+        tap('KeyN');
+        beat();
+        expect(gate().turnedDeg).toBeLessThan(0);
+      }
+      expect(directionNow()).toBe(direction);
+      const first = gate().turnedDeg;
+      expect(d.key('KeyT', true)).toBe(true);
+      for (let i = 0; i < 8; i++) beat();
+      const partial = gate().turnedDeg;
+      expect((partial - first) * direction).toBeGreaterThan(0);
+      expect(Math.abs(partial)).toBeLessThan(home);
+      d.key('KeyT', false);
+      beat();
+      expect(gate().turnedDeg).toBeCloseTo(partial, 9);
+      expect(d.key('KeyT', true)).toBe(true);
+      d.held = true;
+      d.held = false;
+      expect(d.key('KeyT', true, true)).toBe(false);
+      beat();
+      expect(gate().turnedDeg).toBeCloseTo(partial, 9);
+
+      // Open a hand and lose contact. A still-held key cannot resume on regrip.
+      expect(d.key('KeyT', true)).toBe(true);
+      tap('KeyG');
+      beat();
+      expect(directionNow()).toBe(0);
+      expect(gate().disc).toBe('fitted');
+      expect(gate().rolledTicks).toBe(0);
+      tap('KeyG');
+      beat();
+      expect(d.key('KeyT', true, true)).toBe(false);
+      beat();
+      expect(gate().turnedDeg).toBeCloseTo(partial, 9);
+      expect(directionNow()).toBe(direction);
+      expect(d.key('KeyT', true)).toBe(true);
+      const bound = Math.ceil(home / step) + 2;
+      for (let i = 0; i < bound && gate().disc === 'fitted'; i++) beat();
+      expect(gate()).toMatchObject({ disc: 'home', turnedDeg: direction * home, handsDeg: null });
+      expect(directionNow()).toBe(0);
+      beat();
+      expect(gate().rolledTicks).toBe(1);
+      expect(d.key('KeyT', true, true)).toBe(false);
+      const turns = walk.log.filter(l => l.input.verb === turn.verb && l.input.thing === turn.thing);
+      expect(turns).toHaveLength(1);
+      expect(turns[0].ok).toBe(true);
+      expect(refusedIn(walk.events)).toEqual([]);
+    });
+  }
 });

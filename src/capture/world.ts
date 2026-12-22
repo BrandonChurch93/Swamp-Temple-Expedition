@@ -71,6 +71,8 @@ export interface WorldSeam<S = unknown, I = unknown> {
   picture(state: S, leave?: PictureLeave): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
+  /** While both hands grip the fitted disc, the direction to continue. Zero means no contact. */
+  discTurn?(state: S): -1 | 0 | 1;
   /** True where the walk has ended in this state: nothing the walker does leads on from it. Left out where the state has no end. */
   ended?(state: S): boolean;
   /** How strong the set-back's flash stands in this state, from 0 (none) to 1 (the whole picture). Left out where the state has no set-back. */

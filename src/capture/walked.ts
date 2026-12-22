@@ -13,6 +13,7 @@ import { allActs, allStates } from '../walk/table.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { flashStrength } from './flash.ts';
 import { batsAt, system as roots } from '../scenes/roots/system.ts';
+import { UNIT as GATE, type GateSlot } from '../scenes/gate/system.ts';
 import { wildCues } from './wild-cues.ts';
 import { riverCues } from './river-cues.ts';
 import { START_PRESET } from './presets.ts';
@@ -332,6 +333,13 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       };
     },
     plain: (state) => JSON.parse(JSON.stringify({ walker: state.walker, slots: state.slots })) as Record<string, unknown>,
+    discTurn(state) {
+      // Only the Gate registers a pair of free hands gripping the fitted disc.
+      // Continue the visitor's partial turn, including one begun with the mouse.
+      const gate = state.slots[GATE] as GateSlot | undefined;
+      if (gate?.disc !== 'fitted' || !Number.isFinite(gate.handsDeg) || !Number.isFinite(gate.turnedDeg)) return 0;
+      return gate.turnedDeg < 0 ? -1 : 1;
+    },
     // The end is the table's own: a state that no act of the table leaves for another (the last look back done).
     ended: (state) => lastStates.has(state.walker.table.at),
     // The set-back's flash (./flash.ts): the share of the walk's own count that is still to come.

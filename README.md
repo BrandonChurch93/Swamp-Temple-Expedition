@@ -74,7 +74,7 @@ Once the walk starts, press H for the controls. If the list is long, use Page Up
 | Shift, held | Run. |
 | C, held | Crouch to go underwater. Look down a bit for dropped tools. |
 | Left mouse button | Or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete. |
-| Right mouse button | Or G: close or open the left hand. |
+| Right mouse button | Or G: close or open the other hand. Hold T to turn the disc. |
 | E, held, and the mouse | Aims the main hand. Or hold E, then J (left) or L (right) to swing the machete. Release J or L between swings. |
 | Q, held, and the mouse | Aims the other hand. Or hold Q, then J or L to swing it. |
 | Mouse wheel | Adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer. |
@@ -99,7 +99,13 @@ If you already hold a tool, keep that hand closed until it reaches its place on 
 
 **Dropped tool:** Move close and open the hand you need. Hold C to crouch, look down a little and close the hand on the tool (F for the right hand, G for the left). If you miss, open the hand before moving closer and trying again.
 
-**Dropped stone disc:** Stow any tools first. Open both hands, hold C and look down a little. Step until the disc is between your hands, then press F and G. If you miss, stay low and open both hands before trying again. At the gate, line up the centre of the disc with the centre of the socket, then release both hands. Once the disc is seated, grip it again with both hands. Keep both grips closed and try changing the angle of the line between your hands. Hold E and move the mouse to move the right hand, then release E and hold Q while moving the mouse to move the left. Try small adjustments, one hand at a time.
+**Dropped stone disc:** Stow any tools first. Open both hands, hold C and look down a little. Step until the disc is between your hands, then press F and G. If you miss, stay low and open both hands before trying again.
+
+**Fitting the disc:** Keep both grips closed. Release C to stand up, look straight ahead and tap R. At the round door, walk close. Line up the centre of the disc with the socket, then open both hands. Check that the disc stays in the door.
+
+**Turning the fitted disc:** Face the door squarely and look straight ahead. With both tools on your belt and both hands open, tap R. Tap F and G to grip the disc. Wait for both fists to close, then hold T until the door starts to roll. Release T to stop partway. Press and hold it again to continue. If you lose contact, open both hands before resetting with R. Move closer, grip again and press T again.
+
+You can also turn it by hand. Hold E and move the mouse left and slightly up. Release E, then hold Q and move right and slightly down. If you run out of reach, open both hands, reset with R and grip again. Keep turning in the same direction.
 
 ## In a headset
 

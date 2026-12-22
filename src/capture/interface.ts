@@ -857,7 +857,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         handRestDownM: config.engine.desktopHandRestDownM,
         handRestNearM: config.engine.desktopHandRestNearM,
         keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
-      })
+      }, () => session === null && run ? seam?.discTurn?.(run.state) ?? 0 : 0)
     : null;
   if (desktop) {
     const list = document.getElementById('keys');

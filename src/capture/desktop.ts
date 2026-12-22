@@ -51,7 +51,7 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'Shift, held', does: 'run' },
   { with: 'C, held', does: 'crouch to go underwater. Look down a bit for dropped tools' },
   { with: 'Left mouse button', does: 'or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete' },
-  { with: 'Right mouse button', does: 'or G: close or open the other hand' },
+  { with: 'Right mouse button', does: 'or G: close or open the other hand. Hold T to turn the disc' },
   { with: 'E, held, and the mouse', does: 'aims the main hand. Or hold E, then J (left) or L (right) to swing the machete. Release J or L between swings' },
   { with: 'Q, held, and the mouse', does: 'aims the other hand. Or hold Q, then J or L to swing it' },
   { with: 'Mouse wheel', does: 'adjusts reach. Tap E for the main hand or Q for the other. Tap M to reach farther or N to pull the hand nearer' },
@@ -77,6 +77,7 @@ const RUN_KEYS = ['ShiftLeft', 'ShiftRight'];
 const LOWER_KEY = 'KeyC';
 const AIM_KEYS: Record<string, HandName> = { KeyE: 'main', KeyQ: 'other' };
 const isHandKey = (code: string) => code === 'KeyF' || code === 'KeyG' || code === 'KeyN' || code === 'KeyM';
+const DISC_KEY = 'KeyT';
 const REST_KEY = 'KeyR';
 const sweepKey = (code: string) => code === 'KeyJ' || code === 'KeyL';
 /** The key that shows or hides the list of keys on the page. It never reaches the state. */
@@ -154,7 +155,7 @@ export class DesktopDevice {
     if (value) this.cancelSweep();
   }
 
-  constructor(numbers: DesktopNumbers) {
+  constructor(numbers: DesktopNumbers, private readonly discTurn?: () => -1 | 0 | 1) {
     this.n = numbers;
     this.restKeys = { desktopHandSideM: numbers.handSideM, desktopHandDownM: numbers.handDownM, desktopHandNearM: numbers.handNearM };
     const [restDownM, restNearM] = [numbers.handRestDownM, numbers.handRestNearM];
@@ -222,9 +223,21 @@ export class DesktopDevice {
     // Neither a release nor a repeat left over from the previous walk is a first press.
     if (!isDown) return this.letGoOfKey(code);
     if (repeat && !this.down.has(code)) return false;
+    if (code === DISC_KEY) {
+      if (this.down.has(code)) return true;
+      // A press before both hands register must never start a later turn.
+      if (this.held || !this.closed.main || !this.closed.other || this.aiming() ||
+        !((this.n.keyTurnDegreesPerTick ?? 0) > 0) ||
+        this.down.has(REST_KEY) || this.down.has('KeyJ') || this.down.has('KeyL') ||
+        this.returning.main || this.returning.other || !this.discTurn?.()) return false;
+      this.touched = true;
+      this.rememberKey(code);
+      return true;
+    }
     if (sweepKey(code)) {
       if (this.held) return false;
       if (this.down.has(code)) return true;
+      this.letGoOfKey(DISC_KEY);
       const clear = !this.down.has('KeyJ') && !this.down.has('KeyL');
       this.rememberKey(code);
       const hand = this.aiming();
@@ -245,6 +258,7 @@ export class DesktopDevice {
     const handPose = code in AIM_KEYS || code === REST_KEY;
     if (handPose && this.held) return false;
     if (code in AIM_KEYS && !this.down.has(code)) {
+      this.letGoOfKey(DISC_KEY);
       this.sweep = null;
       this.sweepReady = true;
     }
@@ -287,6 +301,7 @@ export class DesktopDevice {
   press(button: number): boolean {
     const hand = BUTTON_HANDS[button];
     if (!hand || this.held) return false;
+    this.letGoOfKey(DISC_KEY);
     this.touched = true;
     this.closed[hand] = !this.closed[hand];
     return true;
@@ -295,6 +310,7 @@ export class DesktopDevice {
   /** The wheel turned: away from the walker reaches the hand aimed last farther out. */
   wheel(deltaY: number): void {
     if (this.held || !Number.isFinite(deltaY) || deltaY === 0) return;
+    this.letGoOfKey(DISC_KEY);
     this.touched = true;
     const a = this.aim[this.aimedLast];
     // A reach interrupts an active stroke. A pending reversal still needs a quiet sample.
@@ -319,10 +335,50 @@ export class DesktopDevice {
 
   /** Drop the chord, not the aim, the wheel, or the grip. Never queue a tap. */
   cancelSweep(): void {
+    this.letGoOfKey(DISC_KEY);
     this.sweep = null;
     this.sweepReady = false;
     this.letGoOfKey('KeyJ');
     this.letGoOfKey('KeyL');
+  }
+
+  /** Roll the two existing grips about their midpoint. The Gate, not the keyboard,
+   * measures the turn, checks contact on the next tick and decides when to open. */
+  private stepDisc(head: Vec3): void {
+    if (!this.down.has(DISC_KEY)) return;
+    const direction = this.discTurn?.();
+    const degrees = this.n.keyTurnDegreesPerTick ?? 0;
+    if (!direction || !(degrees > 0) || !this.closed.main || !this.closed.other) {
+      this.letGoOfKey(DISC_KEY);
+      return;
+    }
+    const main = this.hand('main', head).p, other = this.hand('other', head).p;
+    const cx = (main[0] + other[0]) / 2, cy = (main[1] + other[1]) / 2;
+    const rad = Math.PI / 180, angle = direction * degrees * rad;
+    const c = Math.cos(angle), s = Math.sin(angle), limit = this.n.pitchLimitDegrees;
+    // Convert each new position back to an ordinary mouse aim. Keep depth fixed.
+    // Refuse the whole step rather than pulling one hand in or extending a reach.
+    const rotate = (name: HandName, p: Vec3) => {
+      const shoulder = handHeld(name, head, 0, this.restKeys, { yawDeg: 0, pitchDeg: 0, reachM: 0 }).p;
+      const x = p[0] - cx, y = p[1] - cy;
+      const dx = cx + c * x - s * y - shoulder[0], dy = cy + s * x + c * y - shoulder[1];
+      const dz = p[2] - shoulder[2], reachM = Math.hypot(dx, dy, dz);
+      const yawDeg = Math.atan2(-dx, -dz) / rad;
+      const pitch = Math.atan2(dy, Math.hypot(dx, dz)) / rad;
+      const pitchDeg = pitch - this.pitchDeg;
+      if (!(reachM >= this.n.handNearM && reachM <= this.n.handFarM &&
+        Math.abs(yawDeg) <= limit && Math.abs(pitch) <= limit && Math.abs(pitchDeg) <= limit)) return null;
+      return { yawDeg, pitchDeg, reachM };
+    };
+    const a = rotate('main', main), b = rotate('other', other);
+    if (!a || !b || (main[0] === other[0] && main[1] === other[1])) {
+      this.letGoOfKey(DISC_KEY);
+      return;
+    }
+    this.aim.main = a;
+    this.aim.other = b;
+    this.offset.main = this.offset.other = null;
+    this.rests.main = this.rests.other = false;
   }
 
   /** A partly completed move from the visible rest stays exactly where the hand stopped.
@@ -431,6 +487,7 @@ export class DesktopDevice {
     const up = ((this.down.has(LOOK_UP_KEY) ? 1 : 0) - (this.down.has(LOOK_DOWN_KEY) ? 1 : 0)) * perTick;
     if (up !== 0) this.pitchDeg = clamp(this.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
     const head: Vec3 = [0, this.down.has(LOWER_KEY) ? this.n.loweredHeadM : this.n.eyeHeightM, 0];
+    this.stepDisc(head);
     this.stepSweep(head);
     const hands = { main: this.hand('main', head), other: this.hand('other', head) };
     this.sampleSweep(hands);

@@ -840,3 +840,146 @@ it('shows how to reach dropped tools as well as go underwater on the same C line
   expect(keyLines()[row].length).toBeLessThanOrEqual(KEY_LIST_WIDTH);
   expect(readFileSync(resolve(ROOT, 'README.md'), 'utf8')).toContain('| C, held | C' + words.slice(1) + '. |');
 });
+
+describe('turning a fitted disc on the flat page', () => {
+  const rates = readRawConfig(ROOT) as { walk: { turn: { smoothDegreesPerSecond: number } }; clock: { tickHz: number } };
+  const step = keyTurnPerTick(rates.walk.turn.smoothDegreesPerSecond, rates.clock.tickHz);
+  const settings = {
+    ...numbers,
+    handRestDownM: config.engine.desktopHandRestDownM,
+    handRestNearM: config.engine.desktopHandRestNearM,
+    keyTurnDegreesPerTick: step,
+  };
+  const tap = (d: DesktopDevice, code: string) => { d.key(code, true); d.key(code, false); };
+  const ready = (direction: () => -1 | 0 | 1 = () => 1) => {
+    const d = new DesktopDevice(settings, direction);
+    tap(d, 'KeyF');
+    tap(d, 'KeyG');
+    return d;
+  };
+
+  it('uses one existing line of help and the same instruction in the desktop guide', () => {
+    const words = 'or G: close or open the other hand. Hold T to turn the disc';
+    const row = DESKTOP_KEYS.findIndex(k => k.with === 'Right mouse button');
+    expect(DESKTOP_KEYS).toHaveLength(13);
+    expect(DESKTOP_KEYS[row].does).toBe(words);
+    expect(keyLines()[row].length).toBeLessThanOrEqual(KEY_LIST_WIDTH);
+    expect(readFileSync(resolve(ROOT, 'README.md'), 'utf8')).toContain('| Right mouse button | O' + words.slice(1) + '. |');
+  });
+
+  it('rotates the actual palms one smooth step per tick both ways, without changing their centre, depth, grip or view', () => {
+    for (const sign of [-1, 1] as const) {
+      const d = ready(() => sign);
+      const start = d.take();
+      expect(d.key('KeyT', true)).toBe(true);
+      for (let i = 1; i * step <= 90; i++) {
+        d.key('KeyT', true, true);
+        const input = d.take(), angle = sign * i * step * Math.PI / 180;
+        expect(input.head).toEqual(start.head);
+        expect(input.move).toEqual(start.move);
+        expect(input.turnDeg).toBe(0);
+        expect(input.grip).toEqual(start.grip);
+        for (const name of ['main', 'other'] as const) {
+          const [x, y, z] = start.hands[name].p;
+          const p = input.hands[name].p;
+          expect(p[0]).toBeCloseTo(x * Math.cos(angle), 11);
+          expect(p[1]).toBeCloseTo(y + x * Math.sin(angle), 11);
+          expect(p[2]).toBeCloseTo(z, 11);
+          const reach = Math.hypot(p[0] - x, p[1] - settings.eyeHeightM + settings.handDownM, p[2]);
+          expect(reach).toBeGreaterThanOrEqual(settings.handNearM);
+          expect(reach).toBeLessThanOrEqual(settings.handFarM);
+        }
+      }
+    }
+  });
+
+  it('cannot start on a repeat, a stolen key, an early tap, a single grip, or a world with no contact', () => {
+    let contact: 0 | 1 = 0;
+    const d = ready(() => contact);
+    const start = d.take();
+    expect(d.key('KeyT', true)).toBe(false);
+    contact = 1;
+    expect(d.key('KeyT', true, true)).toBe(false);
+    expect(d.take()).toEqual(start);
+    tap(d, 'KeyT');
+    expect(d.take()).toEqual(start);
+    for (const code of ['KeyF', 'KeyG']) {
+      tap(d, code);
+      expect(d.key('KeyT', true)).toBe(false);
+      tap(d, code);
+      expect(d.take()).toEqual(start);
+    }
+    const page = pageOfTheTest();
+    const off = attachDesktop(d, page.canvas, { free: true, onList: () => undefined });
+    page.send('keydown', { code: 'KeyT', target: { isContentEditable: true } });
+    page.send('keydown', { code: 'KeyT', ctrlKey: true });
+    expect(d.take()).toEqual(start);
+    page.send('keydown', { code: 'KeyT' });
+    const partial = d.take();
+    expect(partial.hands).not.toEqual(start.hands);
+    page.send('blur');
+    page.send('keydown', { code: 'KeyT', repeat: true });
+    expect(d.take()).toEqual(partial);
+    off();
+    const without = new DesktopDevice(settings);
+    tap(without, 'KeyF');
+    tap(without, 'KeyG');
+    expect(without.key('KeyT', true)).toBe(false);
+    expect(without.take()).toEqual(start);
+  });
+
+  it('keeps the angle on release, pause or lost contact, and never resumes without a fresh press', () => {
+    let contact: 0 | 1 = 1;
+    for (const stop of ['release', 'pause', 'contact', 'grip', 'aim', 'sweep']) {
+      const d = ready(() => contact);
+      const start = d.take();
+      d.key('KeyT', true);
+      const before = d.take();
+      expect(before.hands).not.toEqual(start.hands);
+      if (stop === 'release') d.key('KeyT', false);
+      if (stop === 'pause') {
+        d.held = true;
+        expect(d.key('KeyT', true)).toBe(false);
+        d.held = false;
+      }
+      if (stop === 'contact') { contact = 0; expect(d.take()).toEqual(before); contact = 1; }
+      if (stop === 'grip') { d.press(2); d.press(2); }
+      if (stop === 'aim') tap(d, 'KeyQ');
+      if (stop === 'sweep') tap(d, 'KeyJ');
+      expect(d.key('KeyT', true, true)).toBe(false);
+      expect(d.take()).toEqual(before);
+      expect(d.key('KeyT', true)).toBe(true);
+      expect(d.take().hands).not.toEqual(before.hands);
+    }
+  });
+
+  it('gives manual reach, reset, session return and a new walk priority over a held turn', () => {
+    for (const stop of ['wheel', 'reset', 'session', 'restart']) {
+      const d = ready();
+      const rest = d.take();
+      d.key('KeyT', true);
+      const partial = d.take();
+      if (stop === 'wheel') d.wheel(-1);
+      if (stop === 'reset') tap(d, 'KeyR');
+      if (stop === 'session') d.returnFromSession(rest.grip);
+      if (stop === 'restart') d.restart();
+      const final = d.take();
+      if (stop === 'wheel') {
+        expect(final.hands.main).not.toEqual(partial.hands.main);
+        expect(final.hands.other).toEqual(partial.hands.other);
+      } else expect(final.hands).toEqual(rest.hands);
+      expect(d.key('KeyT', true, true)).toBe(false);
+      expect(d.take()).toEqual(final);
+    }
+  });
+
+  it('leaves both hands untouched if even one would exceed its maximum reach', () => {
+    const d = ready();
+    for (let i = 0; i < 20; i++) d.wheel(-1);
+    const before = d.take();
+    expect(before.hands.main.p[2]).toBeCloseTo(-settings.handFarM, 12);
+    expect(d.key('KeyT', true)).toBe(true);
+    expect(d.take()).toEqual(before);
+    expect(d.key('KeyT', true, true)).toBe(false);
+  });
+});
