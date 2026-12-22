@@ -13,6 +13,7 @@ import { changeTicks } from '../walk/timing.ts';
 import { reachAt, type Reach as SceneReach } from '../scenes/reach.ts';
 import { discRows, gapPoint, UNIT as GATE, type GateBuild } from '../scenes/gate/system.ts';
 import { UNIT as LOGRUN, type LogRunSlot } from '../scenes/logrun/system.ts';
+import { UNIT as ROOTS, type RootsSlot } from '../scenes/roots/system.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { sinkingOf } from '../scenes/escape/sinking.ts';
 import { buildOf as unitBuild } from '../scenes/area.ts';
@@ -22,7 +23,8 @@ import { handsRead } from '../creatures/hands.ts';
 import { SPIDER, spiderNumbers, spiderPose, standing, type SpiderAction, type SpiderSlot } from '../creatures/spider/rig.ts';
 import { glide, toward as easedTo, wrap } from './motion.ts';
 import { HANDS, buildOf as handsBuild } from '../hands/numbers.ts';
-import type { HandsSlot } from '../hands/slot.ts';
+import { onBody } from '../hands/places.ts';
+import { folioAt, type HandsSlot } from '../hands/slot.ts';
 import { apart, clearOf, DUCK_SETTLE_TIMES, HAND_NAMES, plus, type Performer, type WalkAsk } from './performer.ts';
 import { buildOf } from './numbers.ts';
 import type { PassRow } from './numbers.ts';
@@ -330,7 +332,7 @@ function viewFrom(area: unknown, point: unknown, unit: string, withinM: number):
  * the picture of the side room was taken at 1.25 m over the landing, under a roof that stands 1.5 m over it, and
  * a standing head (walk.eyeHeightM) would stand inside that roof and see nothing of the room.
  */
-function viewFirst(p: Performer, r: Route): void {
+function viewFirst(p: Performer, r: Route, book = false): void {
   if (afterHim(p) !== null || aboard(p) !== null) return;
   const unit = p.state.walker.table.at.split('.')[0];
   const i = r.views.findIndex((view, k) => view !== null && view.unit === unit && !r.looked[k]);
@@ -352,12 +354,12 @@ function viewFirst(p: Performer, r: Route): void {
     p.until(() => !p.walking || p.flatTo(r.points[i]) <= byM(p), p.n.comeSeconds);
     p.duckM = Math.max(p.duckM, lower);
     r.roofBase = Math.max(r.roofBase, lower);
-    if (right !== undefined) askLow(p, r, right);
+    if (right !== undefined) askForBook(p, r, right, book);
     p.until(() => !p.walking, p.n.comeSeconds);
   }
   p.duckM = Math.max(p.duckM, lower);
   r.roofBase = Math.max(r.roofBase, lower);
-  if (right !== undefined) askLow(p, r, right);
+  if (right !== undefined) askForBook(p, r, right, book);
   halt(p);
   p.gaze = view.to;
   p.wait(lowLeft(p, r) + p.n.aimEaseSeconds + p.n.headSettleSeconds + p.n.lookSeconds[1]);
@@ -565,7 +567,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { backBy?: [number, number][]; actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; kept?: { hand: HandName; from: number; until: number | null; was: number; at: Vec3 } | null; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { backBy?: [number, number][]; actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; kept?: { hand: HandName; from: number; until: number | null; was: number; at: Vec3 } | null; low: { hand: HandName; from: number; until: number | null; down?: boolean; book?: true; both?: number; wet?: boolean; fight?: true; shown?: true; murals?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -1092,13 +1094,18 @@ function lowTick(p: Performer, r: Route): void {
   // With his head under the water his hands hang near the floor already: the rest goes no lower than the blade's
   // width over his feet (`hangTo` lays the blade there), never under the ground he stands on.
   const room = low.wet === true ? Math.max(0, p.state.walker.hands[low.hand].p[1] + p.lowered[low.hand] - p.feet[1] - handsBuild(p.world).macheteBladeM[0]) : Infinity;
-  p.lowered[low.hand] = Math.min(p.n.readCarryLowerM * share, room);
+  // The wall is upright. Hanging the tool as low as for the journal would straighten the arm.
+  const byBook = low.book === true && !low.wet;
+  const drop = low.murals === true ? p.n.glanceCarryLowerM : byBook ? 0.28 : p.n.readCarryLowerM;
+  p.lowered[low.hand] = Math.min(drop * share, room);
+  if (low.book) for (const h of HAND_NAMES) p.nearer[h] = byBook ? 0.14 * share : 0;
   // What the hand carries hangs with it (`hangTo`) for as long as the hand is asked down, so that the blade does
   // not reach up into the frame of a head bent over the slab (the weakest look of this folder beside S11, the
   // lead's note n2810, point 1), and turns as the arm does again as the hand comes up.
   if (low.until === null && low.down === undefined) {
     low.down = true;
-    p.pointTo(low.hand, () => hangTo(p, low.hand), p.n.handSettleSeconds);
+    p.pointTo(low.hand, () => low.book && !low.wet ?
+      bookAim(p, low.hand, 0.48, handsBuild(p.world).macheteBladeM[0]) : hangTo(p, low.hand), p.n.handSettleSeconds);
   }
   if (low.until !== null && low.down === true) { low.down = false; p.pointTo(low.hand, null); }
   // The hand at his left goes down with it for as long as it holds nothing: its fingers stood in the lower left of
@@ -1544,7 +1551,7 @@ function ridesOn(p: Performer): void {
 }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string; stays?: boolean; still?: boolean; bared?: Shape; reads?: boolean }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string; stays?: boolean; still?: boolean; bared?: Shape; reads?: boolean; bookRest?: BookRest }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -2698,7 +2705,7 @@ function thingFor(c: Ctx, act: Input, ahead: readonly Input[] | undefined = c.ah
  * turned, at the hall's mouth, 2.8 m from the painted wall and at a flat angle to it, with plain walls in his
  * frame (MEASURED Dec 7, 2026, 11:39 AM MT). Says whether he stands on such a stop now.
  */
-function toActStop(c: Ctx): boolean {
+function toActStop(c: Ctx, precise = false): boolean {
   const { p, r } = c;
   if (c.stays !== true || afterHim(p) !== null || aboard(p) !== null) return false;
   const here = p.state.walker.table.at;
@@ -2713,7 +2720,8 @@ function toActStop(c: Ctx): boolean {
   // The stop he stands by is stood out before he leaves it for a further one.
   if (stop > first) standOut(p, r, first, false);
   const at = r.points[stop];
-  if (p.flatTo(at) > p.n.passWithinM) {
+  // Passing by a stop is not arrival for a return to a narrow reading position.
+  if (p.flatTo(at) > (precise ? p.n.arriveWithinM : p.n.passWithinM)) {
     p.gaze = null;
     p.walk(stop > first ? r.points.slice(r.next, stop + 1) : [at], { stop: true });
     r.goal = at;
@@ -2725,6 +2733,61 @@ function toActStop(c: Ctx): boolean {
   return true;
 }
 
+/** The table never moves at this act. Bring the light to the panel, then read it from the layout's stop. */
+function lightMurals(c: Ctx, hand: HandName, shape: Shape, done: () => boolean): Vec3 {
+  const { p, r } = c;
+  const i = r.actedAt?.at(-1);
+  const stop = i === undefined ? undefined : r.points[i];
+  const other = HAND_NAMES.find((name) => name !== hand);
+  if (!stop || !other || !p.feetStill || p.flatTo(stop) > p.n.arriveWithinM) throw new Missed('not at the reading stop');
+  if (shape.kind !== 'box' || shape.turnYDeg !== 0) throw new Missed('the murals have no flat wall to approach');
+  const centre = onFace(p, shape, 0, 0);
+  const below = onFace(p, shape, 0.05, -0.2);
+  if (apart(centre, below) <= p.n.arriveWithinM || !faceSeen(p, below) || !faceSeen(p, centre)) throw new Missed('no clear look at the murals');
+  // Keep what the other hand holds hanging down while he comes close to the wall.
+  p.gaze = below;
+  // Let any earlier look finish before changing the depth, so the hand never jumps between two rests.
+  if (r.low?.wet || r.low?.fight) throw new Missed('the other hand is busy at the murals');
+  if (r.low?.until === null) r.low.until = p.state.tick;
+  if (!p.until(() => r.low === null, p.n.headActSeconds)) throw new Missed('the previous look did not finish');
+  const low: NonNullable<Route['low']> = { hand: other, from: p.state.tick, until: null, murals: true };
+  r.low = low;
+  p.wait(lowLeft(p, r));
+  if (r.low?.hand !== other || r.low.until !== null) throw new Missed('the other hand is not lowered at the murals');
+  const { arm, lanternBodyM } = handsBuild(p.world);
+  const radius = Math.max(lanternBodyM[0], lanternBodyM[2]) / 2;
+  const gap = p.n.standOffM - radius;
+  if (!(gap > radius && p.flatTo(pointIn(p, shape, 0)) > gap)) throw new Missed('the reading stop leaves no step to the murals');
+  const stepTo = (place: Vec3, back: boolean): void => {
+    p.walk([place], { stop: true, share: 0.5, look: false, back });
+    if (!p.arrive(p.n.comeSeconds)) throw new Missed('the step by the murals did not finish');
+    halt(p);
+    if (!p.feetStill || p.flatTo(place) > p.n.arriveWithinM) throw new Missed('he stopped short by the murals');
+  };
+  stepTo(pointIn(p, shape, -gap), false);
+  // Reach beside his shoulder, not across his chest. Half the lantern radius overlaps the scene's reach.
+  const body = handsOf(p).body;
+  const shoulder = onBody(body, hand, [arm.shoulderToSideM, body.eyesUpM - arm.shoulderBelowEyesM, arm.shoulderBehindM]);
+  const target = pointIn(p, shape, -radius / 2);
+  const along = shape.size[0] < shape.size[2] ? 2 : 0;
+  target[along] = shoulder[along];
+  target[1] = shoulder[1];
+  if (apart(shoulder, target) > p.n.armReachM || gapTo(shape, target[0], target[2]) >= radius) throw new Missed('the murals are beyond his arm');
+  const s = p.stream('murals');
+  p.reach(hand, target, { slow: 1.3, bow: bowToHim(p, hand, target, s) });
+  // The scene reads the previous hands. Wait for its actual acceptance, not just the pose.
+  const met = (): boolean => apart(p.handAt(hand), target) <= p.n.arriveWithinM && handsOf(p).light?.up === true && done();
+  if (!p.settled(hand) || !p.until(met, p.n.headActSeconds)) throw new Missed('the lantern did not light the murals');
+  p.reach(hand, null, { slow: 1.3, bow: bowToHim(p, hand, null, s) });
+  if (!p.settled(hand)) throw new Missed('the lantern has not come back from the murals');
+  p.gaze = centre;
+  stepTo(stop, true);
+  if (r.low !== low || low.until !== null) throw new Missed('the other hand left its rest at the wall');
+  low.until = p.state.tick;
+  if (!p.until(() => r.low === null, p.n.headActSeconds)) throw new Missed('the hand did not return before reading');
+  return centre;
+}
+
 /** An act done with a tool in the hand at a thing of a scene: the blade swings into it, the light is held up to it. */
 function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   const p = c.p;
@@ -2734,7 +2797,13 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   // An act that leaves the table where it stands (the murals lit) is not done before he has come to the thing: the
   // table has "the act" from the first tick, and his coming ended on it at once.
   const stands = c.still === true;
-  const atStop = toActStop(c);
+  const panel = stands && found.unit === ROOTS && act.verb === 'light' && act.thing === 'murals';
+  const atStop = toActStop(c, panel);
+  let reading: Vec3 | undefined;
+  if (panel) {
+    if (!atStop || handsOf(p).light?.hand !== hand) throw new Missed('he needs the lantern at the reading stop');
+    reading = lightMurals(c, hand, found.shape, done);
+  }
   // The light is held up from the stop the layout has for it; the blade goes on to the thing.
   if (!atStop || handsOf(p).blade?.hand === hand) approach(p, found.shape, 0.5, stands ? () => false : done);
   const away = backsAway(p, c.r, found.shape);
@@ -2756,7 +2825,7 @@ function withTool(c: Ctx, act: Input, tool: string, done: () => boolean): void {
   }
   const s = p.stream('tool');
   // A thing that stands after the act (the murals) is looked at in its middle; one that is cut, where the blade goes in.
-  const at = stands ? onFace(p, found.shape, 0, 0) : pointIn(p, found.shape, 0.1);
+  const at = reading ?? (stands ? onFace(p, found.shape, 0, 0) : pointIn(p, found.shape, 0.1));
   // What waits over it holds his look: he sees it strain as he cuts.
   lookAt(p, over ?? at, 0.6);
   if (handsOf(p).blade?.hand === hand) {
@@ -2960,6 +3029,146 @@ function backOut(p: Performer, r: Route, run: boolean): void {
   p.until(() => !p.walking, p.n.wayOnSeconds);
 }
 
+// The lifted journal shares the old path through the cell, the stand, and all
+// twelve looks. Change only the hands at the stand and the first bend. The
+// normal lowered rest follows the eyes so far down that it can enter the stone.
+const BOOK_DUCK_M = 0.64;
+const BOOK_TOOL_M: Vec3 = [0.145, 0.287, -0.182];
+const BOOK_FREE_M: Vec3 = [0.214, 0.382, -0.160];
+const BOOK_PICKUP_M = 0.375;
+const BOOK_LIFT_M = 0.43;
+const BOOK_SIDE_DEG = 120;
+interface BookRest { tool: HandName; guard: () => Vec3; rise?: number; stand?: [number, number] }
+
+// Start the turn before the bend, not after both feet have stopped. With
+// his eyes low, the normal deep rest takes both wrists beyond full extension.
+function askForBook(p: Performer, r: Route, hand: HandName, book: boolean): void {
+  askLow(p, r, hand);
+  const low = r.low;
+  if (!book || !low || low.book) return;
+  if (low.hand !== hand || low.wet || low.fight) throw new Missed('no free tool rest beside the book');
+  low.book = true;
+  // A request that was already in force can still have the old vertical aim.
+  // Replace that aim once; the reaches at the stand take it over afterwards.
+  delete low.down;
+}
+
+function bookAim(p: Performer, hand: HandName, cap: number, space: number): Vec3 {
+  const build = handsBuild(p.world);
+  const tip = build.macheteGripM[2] / 2 + build.macheteBladeM[2];
+  const at = p.handAt(hand);
+  const drop = Math.min(tip, cap, Math.max(0, at[1] - p.feet[1] - space));
+  const flat = Math.sqrt(Math.max(0, tip * tip - drop * drop));
+  const [x, z] = facing(handsOf(p).body.yawDeg - BOOK_SIDE_DEG);
+  return [at[0] + x * flat, at[1] - drop, at[2] + z * flat];
+}
+
+function restBoth(p: Performer): void {
+  if (!p.until(() => HAND_NAMES.every((h) => !p.handBusy(h) && p.handSpeed(h) < 0.08), 6)) {
+    throw new Missed('the two hands did not settle at the journal');
+  }
+}
+
+function besideBook(c: Ctx, hand: HandName): void {
+  const p = c.p, tool = HAND_NAMES.find((h) => h !== hand);
+  if (c.bookRest || !tool || hand !== p.leftHand || !p.feetStill || handsOf(p).blade?.hand !== tool ||
+      !p.state.walker.grip[tool] || c.r.low?.hand !== tool || c.r.low.until !== null ||
+      !c.r.low.book || p.n.duckM < BOOK_DUCK_M) throw new Missed('no free reading hand beside a resting tool');
+  if (!p.until(() => c.r.low?.down === true && lowLeft(p, c.r) === 0, p.n.headActSeconds)) {
+    throw new Missed('tool was not down before the bend');
+  }
+  const eye = p.world.sources.config.walk.eyeHeightM - BOOK_DUCK_M;
+  // The two reaches can ask for a target several times on one input. Take the
+  // eyes' velocity just once. Lead the hand springs through the bend and rise.
+  let stamp = p.state.tick, previous = handsOf(p).body.eyesUpM;
+  let up = Math.max(0, previous - eye - p.n.breathM);
+  const rest = (h: HandName, [x, y, z]: Vec3): Vec3 => {
+    const b = handsOf(p).body;
+    if (stamp !== p.state.tick) {
+      const speed = (b.eyesUpM - previous) / ((p.state.tick - stamp) * p.dt);
+      up = Math.max(0, b.eyesUpM - eye - p.n.breathM) + Math.max(-0.136, Math.min(0.136, speed * 0.08));
+      previous = b.eyesUpM;
+      stamp = p.state.tick;
+    }
+    return onBody(b, h, [x, y + up, z]);
+  };
+  const book: BookRest = { tool, guard: () => rest(hand, BOOK_FREE_M) };
+  c.bookRest = book;
+  let folded = false;
+  p.pointTo(tool, () => {
+    const low = folded && (book.rise === undefined || p.state.tick - book.rise < 17);
+    const ahead = Math.min(0.13, Math.max(0, p.handSpeed(tool) - 0.01) * p.n.handSettleSeconds / 2);
+    return bookAim(p, tool, !folded ? 0.40 : low ? 0.29 : 0.518, 0.06 + ahead);
+  });
+  p.reach(tool, () => rest(tool, BOOK_TOOL_M), { slow: 1.2, bow: [0, 0.050, 0] });
+  p.reach(hand, book.guard, { slow: 1.2, bow: [0, 0.042, 0] });
+  restBoth(p);
+  folded = true;
+  p.wait(4 * p.dt);
+}
+
+// Stand after the first look. The rest of his looks are still part of
+// the reading, even though the turned page has gone back to the stone.
+function standFromBook(c: Ctx): void {
+  const book = c.bookRest, p = c.p;
+  if (!book || book.rise !== undefined) return;
+  p.duckM = 0;
+  lowerLook(p, false);
+  book.rise = p.state.tick;
+  const high = p.world.sources.config.walk.eyeHeightM - p.n.breathM - p.n.clearWorldM;
+  if (!p.until(() => handsOf(p).body.eyesUpM >= high, p.n.headActSeconds)) throw new Missed('still bent over the journal');
+}
+
+function afterReading(c: Ctx): void {
+  const book = c.bookRest, p = c.p;
+  if (!book || book.stand) return;
+  standFromBook(c);
+  if (!p.feetStill || handsOf(p).journal) throw new Missed('not standing free of the journal');
+  book.stand = [p.feet[0], p.feet[2]];
+}
+
+// The stop can start a walk before the usual step back. A turn of the head
+// is not a step, and leaving the room in the table can be several seconds late.
+// Called after the observer, on the new feet. Start the reaches once, without
+// waiting or ticking inside the tick. lowTick releases the aim on its next call.
+function bookStep(c: Ctx): void {
+  const book = c.bookRest, p = c.p;
+  if (!book) return;
+  const low = c.r.low;
+  if (low?.hand !== book.tool || low.down !== true || low.until !== null) throw new Missed('the low hand ended during the reading');
+  if (!book.stand || (p.feet[0] === book.stand[0] && p.feet[2] === book.stand[1])) return;
+  low.until = p.state.tick;
+  delete c.bookRest;
+  p.reach(book.tool, null, { slow: 1.2 });
+  p.reach(p.leftHand, null, { slow: 1.2 });
+}
+
+/** Only for the journal. The table accepts the pickup, not the completion of the page turn. */
+function readInHand(p: Performer, hand: HandName): void {
+  p.tick(); // grip takes effect on the next input; use that pickup, not the start of the reach.
+  const held = handsOf(p).journal;
+  if (!held || held.hand !== hand || held.startTick !== p.state.tick) throw new Missed('the journal never came into the reading hand');
+  const { arm, journal, handSizeM } = handsBuild(p.world);
+  // Put the supporting palm under its own shoulder, one grip-to-centre distance forward.
+  const to = onBody(handsOf(p).body, hand, [arm.shoulderToSideM, BOOK_LIFT_M, -journal.depthM / 2 - journal.overhangM]);
+  const bow = handSizeM[1] * (1 + p.n.reachVary01 * (2 * p.stream('grip').next() - 1));
+  p.reach(hand, to, { slow: 1.3, bow: [0, bow, 0] });
+  if (!p.settled(hand)) throw new Missed('the journal never settled for reading');
+  // A single, uninterrupted long look AFTER the last leaf lands. Tick differences,
+  // not calls of the predicate, measure the hold. A replacement grip cannot finish it.
+  const need = Math.ceil(p.n.lookSeconds[1] / p.dt);
+  let first: number | undefined;
+  const read = p.until(() => {
+    const now = handsOf(p).journal;
+    if (now?.hand !== hand || now.startTick !== held.startTick || !p.state.walker.grip[hand] ||
+        p.state.walker.table.at !== 'sideroom.read' || !p.feetStill) throw new Missed('the journal was lost before the warning was read');
+    if (folioAt(now, p.state.tick, p.world).turn01 !== 1) { first = undefined; return false; }
+    first ??= p.state.tick;
+    return p.state.tick - first + 1 >= need;
+  }, journal.readSeconds + journal.turnSeconds + p.n.lookSeconds[1]);
+  if (!read) throw new Missed('the last page never stayed open for a full look');
+}
+
 function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   const p = c.p;
   const r = c.r;
@@ -2991,7 +3200,10 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   const at = pointIn(p, found.shape, 0.1);
   // A head that is under the water as he comes (the act before put it there) stays under until the grip is done.
   const under = p.duckM;
-  bendFor(p, at[1]);
+  const reading = act.verb === 'read' && act.thing === 'journal';
+  if (reading && stand === null) throw new Missed('missing the place to read the journal');
+  if (reading) { besideBook(c, hand); p.duckM = BOOK_DUCK_M; }
+  else bendFor(p, at[1]);
   p.duckM = Math.max(p.duckM, under);
   // Bent down over the thing he reads from that stand his look goes further down (`READ_LOOK_LOWER_DEG`; n3413),
   // until he rises from it at the end of his first look of the stay (`stay`).
@@ -3014,20 +3226,29 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
     return [(lay[0] + to[0]) / 2, (lay[1] + to[1]) / 2, (lay[2] + to[2]) / 2];
   };
   lookAt(p, surface !== null && p.state.walker.head.p[1] < surface ? middle : at, 0.7);
-  handTo(p, hand, at, 0.07, 1.2);
+  if (reading) {
+    // Take the near edge to the left of the gaze, still inside the real grip shape.
+    const take: Vec3 = [at[0] - handsBuild(p.world).arm.shoulderToSideM / 2, p.feet[1] + BOOK_PICKUP_M, at[2]];
+    handTo(p, hand, take, p.n.clearWorldM, 1.2);
+  } else handTo(p, hand, at, 0.07, 1.2);
   p.grip(hand, true);
-  p.wait(0.35);
-  p.reach(hand, drawn, { slow: 2 });
-  p.settled(hand, 6);
-  p.wait(0.5 + 0.4 * p.stream('grip').next());
+  if (reading) readInHand(p, hand);
+  else {
+    p.wait(0.35);
+    p.reach(hand, drawn, { slow: 2 });
+    p.settled(hand, 6);
+    p.wait(0.5 + 0.4 * p.stream('grip').next());
+  }
   if (!done()) throw new Missed('the hand closed on it and the table does not have the act');
   // For his brief look after letting go, hold the midpoint measured while he still has the ring.
   // Otherwise his eyes follow it home and then aim where he guessed the first pull would end.
   if (p.gaze === middle) p.gaze = middle();
   p.grip(hand, false);
   p.wait(0.25);
-  p.duckM = under;
-  p.reach(hand, null, { slow: 1.2 });
+  if (reading && handsOf(p).journal) throw new Missed('the journal stayed in the hand after release');
+  if (!reading) p.duckM = under;
+  if (reading && !c.bookRest) throw new Missed('no place for the hand after closing the journal');
+  p.reach(hand, reading ? c.bookRest!.guard : null, { slow: 1.2 });
   p.wait(0.6);
   p.gaze = null;
 }
@@ -3669,7 +3890,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       // Not while he reads (the lead's note n2930, point 3 (1)): over a thing that lies low and that his hands take
       // without a tool the hand at his left stays down, the lantern where he carries it, so that it does not stand
       // over what the picture of the place shows beside the slab. At his other stays the raise holds.
-      if (i === 0) { if (!reads) took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); bendFor(p, at[1]); }
+      if (i === 0) { if (!reads) took = lanternUp(p, c.r, `stay ${p.state.walker.table.at}`, p.n.lookSeconds[1] * times); if (!c.bookRest) bendFor(p, at[1]); }
       // A look at the thing itself that goes down to it, lower than his look on his way
       // (performer.build.walkLookDownDeg): the hand at his right goes down for it and the blade hangs (`lowTick`),
       // as at his looks about him that go down to a thing (below) and at a picture's look (n3030, point 3: "hands
@@ -3686,6 +3907,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       if (close !== null && nearby !== undefined) { at = [nearby.centre[0], nearby.centre[1], nearby.centre[2]]; p.duckM = closeLowerM(p, nearby, at, close.eyeY); if (rightHand !== undefined) askLow(p, c.r, rightHand); }
       lookAt(p, at, times);
       if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; lowerLook(p, false); }
+      if (i === 0 && c.bookRest) standFromBook(c);
     }
     else {
       const [least, most] = p.n.lookSeconds;
@@ -3704,7 +3926,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   }
   // The hand at his right comes up again as he turns from it.
   // The hand stays down where what it holds is put away next (`goesAwayNext`).
-  if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
+  if (!c.bookRest && c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
   // He rises from the look from close by as he turns from the thing.
   if (close !== null) p.duckM = 0;
   lanternBack(p, c.r, took);
@@ -4051,7 +4273,7 @@ export function wholeRoute(p: Performer): Told {
     },
     stow: () => extra(c, { verb: STOW, thing: lightThing }),
   };
-  p.each = () => { counts(p, c.r); lanternTick(p, c.r); backLookTick(p, c.r); lowTick(p, c.r); roofTick(p, c.r); };
+  p.each = () => { counts(p, c.r); lanternTick(p, c.r); backLookTick(p, c.r); lowTick(p, c.r); bookStep(c); roofTick(p, c.r); };
   let n = 0;
   // A take that begins later begins with what its hands hold held.
   for (const hand of HAND_NAMES) if (typeof handsOf(p).hands[hand].holds === 'string') p.grip(hand, true);
@@ -4078,7 +4300,17 @@ export function wholeRoute(p: Performer): Told {
       // An act of the fight that the outline has for a creature that may be down by then is passed over.
       if (!next.ok && act.ifHere) { passedOver.push(`${nameOf(act)} (the table has no such act there by then)`); continue; }
       if (!next.ok) throw new Missed(`the table refuses it on the outline: ${next.why ?? ''}`);
-      const done = (): boolean => { const now = step(table, c.want, act); return now.ok && same(now.walker); };
+      // A step from the murals to the murals leaves the table and tools unchanged even before the act.
+      const murals = c.want.at === 'roots.murals' && act.verb === 'light' && act.thing === 'murals';
+      const fromEvent = p.events.length;
+      const done = (): boolean => {
+        const now = step(table, c.want, act);
+        if (!now.ok || !same(now.walker)) return false;
+        if (!murals) return true;
+        return slotOf<RootsSlot>(p.state, ROOTS).lit === true && p.events.slice(fromEvent).some((e) =>
+          e.kind === 'table' && e.act === 'roots.murals:light:murals' && e.event.kind === 'beat' &&
+          e.event.creature === 'insects' && e.event.does === -1);
+      };
       const after = acts[n + 1];
       const linger = lingers.stays.find((x) => x.from === c.want.at && x.act === nameOf(act));
       const row = rowOf(p, act);
@@ -4094,12 +4326,14 @@ export function wholeRoute(p: Performer): Told {
       const bared = under === undefined ? undefined : shapesFor(p, under)[0]?.shape;
       c.bared = bared !== undefined && seen !== undefined && meet(seen, bared) ? bared : undefined;
       // First the look from where the picture of the place was taken, where the way has such a point in the area he is in.
-      viewFirst(p, c.r);
+      const book = act.verb === 'read' && act.thing === 'journal';
+      viewFirst(p, c.r, book);
       // Where he stays over a thing that lies low and that his hands take without a tool (the journal on its slab), the
       // hand at his right goes lower as he comes to it, out of its way, until he turns from it (n2650, point 2).
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
       const reads = seen !== undefined && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM;
-      if (reads && right !== undefined && c.r.low === null) c.r.low = { hand: right, from: p.state.tick, until: null };
+      if (book && reads && right !== undefined) askForBook(p, c.r, right, true);
+      else if (reads && right !== undefined && c.r.low === null) c.r.low = { hand: right, from: p.state.tick, until: null };
       c.reads = reads;
       c.r.hands = act.thing !== undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
@@ -4113,8 +4347,9 @@ export function wholeRoute(p: Performer): Told {
       const waits = opensFor(p, acts.slice(n + 1));
       if (waits !== null) c.opened = waits;
       else if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
+      if (c.bookRest) afterReading(c);
       lowerLook(p, false);
-      if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
+      if (!c.bookRest && c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {
       if (!(fault instanceof Missed)) throw fault;

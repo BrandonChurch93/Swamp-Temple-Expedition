@@ -17,9 +17,19 @@ import { SPIDER, spiderNumbers, spiderPose, type SpiderSlot } from '../creatures
 import { HANDS, HAND_NAMES, buildOf as handsBuildOf } from '../hands/numbers.ts';
 import { bladeEnds, sizeOf } from '../hands/places.ts';
 import type { HandsSlot } from '../hands/slot.ts';
+import { folioAt, tuckJournal } from '../hands/slot.ts';
+import { bendOf, shoulderOf } from '../hands/rig.ts';
+import { quatTimes } from '../walk/geometry.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
 import { reachAt } from '../scenes/reach.ts';
+import { UNIT as ROOTS, type RootsSlot } from '../scenes/roots/system.ts';
+import { drawing as hallDrawing, orderPart } from '../scenes/roots/draw.ts';
+import { turnOf } from '../capture/hand-rest.ts';
+import { type Words, wordsForEyes } from '../core/draw.ts';
+import { facing as lineFacing } from '../core/letters.ts';
+import { lineLengthM } from '../core/words-length.ts';
+import { letterHeightOf } from '../hands/numbers.ts';
 import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf, turnedBy } from '../walk/geometry.ts';
 import { gapTo } from '../walk/geometry.ts';
@@ -2286,12 +2296,232 @@ function doorLook(one: (typeof carry.downs)[number], door: { at: Vec3; ends: Vec
   const mid = its[Math.floor(its.length / 2)];
   return { ticks: its.length, farM: mid === undefined ? NaN : Math.hypot(mid.head.p[0] - door.at[0], mid.head.p[2] - door.at[2]) };
 }
+
+// Do not infer this self-loop from the table state, the pose, the duration, or the later ring pulls.
+const muralChanges: { tick: number; from: string; to: string; up: boolean; before: RootsSlot; reach: number; bend: number; held: HandsSlot; incoming: WorldState }[] = [];
+const muralReading: { tick: number; part: RootsSlot; head: Pose }[] = [];
+let beforeMural: { tick: number; part: RootsSlot } | undefined;
+const orderAt = (part: RootsSlot, tick: number) => hallDrawing.draw(part, tick, world).flatMap((thing) =>
+  thing.is === 'words' && thing.id === orderPart.part ? [thing] : []);
+
+// The middle of a long line can be in view without the first or last turn. Size the original line for
+// these eyes each tick. A capital past each end and two above and below the middle allow for descenders
+// and shadow (this line's present sheet: 1648/96 by 168/96 capitals either side of the middle).
+// A test of framing, not a claim about occlusion or the contrast of the drawn letters.
+function wholeOrder(head: Pose, original: Words): boolean {
+  if (!inFrame(framed(world, head, original.at), 1 / 2)) return false;
+  const want = world.sources.config.messages.readDistanceM;
+  const distance = Math.hypot(...original.at.map((v, k) => v - head.p[k]));
+  if (!Number.isFinite(distance) || original.capNearM !== want || original.letterHeightM !== letterHeightOf(world) ||
+      Math.abs(distance - want) > n.arriveWithinM + n.breathM) return false;
+  const { at, text, letterHeightM: h } = wordsForEyes(original, head.p);
+  const { right, up } = lineFacing(at, head.p);
+  const half = lineLengthM(text, h) / 2 + h;
+  for (const end of [-half, half]) for (const edge of [-2 * h, 2 * h]) {
+    const corner = at.map((v, k) => v + right[k] * end + up[k] * edge) as Vec3;
+    if (!inFrame(framed(world, head, corner))) return false;
+  }
+  return true;
+}
+
+
+// Observe the one real take at the grip, during every page sample, and on release.
+// A room label by itself is not a grip. Its value remains unchanged even after P08.
+interface JournalSample {
+  tick: number; start: number; held: boolean; stationary: boolean; correct: boolean;
+  turn: number; palm: boolean; idol: boolean; clear: boolean; inReach: boolean;
+  where: Vec3; offset: Vec3; back: Pose['q']; tilt: Pose['q'];
+}
+const journalSamples: JournalSample[] = [];
+function watchJournal(was: WorldState, state: WorldState): void {
+  const before = (was.slots[HANDS] as HandsSlot | undefined)?.journal;
+  const slot = state.slots[HANDS] as HandsSlot | undefined;
+  const grip = slot?.journal;
+  const current = grip ?? before;
+  if (!current || !slot) return;
+  const w = state.walker, hand = current.hand;
+  const build = handsBuildOf(world);
+  const stationary = w.feet.every((v, i) => v === was.walker.feet[i]);
+  const correct = w.table.at === 'sideroom.read' && hand === pictured.left &&
+    w.grip[hand] === !!grip && slot.hands[hand].holds === null && w.grip[pictured.right] &&
+    slot.blade?.hand === pictured.right && slot.hands[pictured.right].holds === build.bladeThing;
+  const turn = grip ? folioAt(grip, state.tick, world).turn01 : 0;
+  const carried = tuckJournal(world, slot, turn);
+  const palm = carried.hands[hand].pose;
+  const delta = quatTimes(palm.q, current.back), spread = quatTimes(delta, current.tilt);
+  const offset = turnedBy(current.offset, delta), up = turnedBy([0, 1, 0], spread);
+  // Conservative projection of the two print bounds. This is not proof that
+  // the renderer emitted either silhouette or that the ink is unobstructed.
+  // Both heights enclose the resting leaf. Account for the DRAWN palm and the original grip's rotation.
+  const insidePrint = (xs: number[], zs: number[]): boolean => {
+    for (const x of xs) for (const z of zs) for (const y of [0.038, 0.054]) {
+      const local = turnedBy([x, y + build.journal.inkLiftM, z], spread);
+      const at = palm.p.map((v, i) => v + offset[i] + local[i]) as Vec3;
+      const forward = turnedBy([0, 0, -1], w.head.q);
+      const depth = forward.reduce((s, v, i) => s + v * (at[i] - w.head.p[i]), 0);
+      const near = (world.sources.config.engine as unknown as { cameraNearM: number }).cameraNearM;
+      if (!(depth > near) || !inFrame(framed(world, w.head, at)) ||
+          !(up.reduce((s, v, i) => s + v * (w.head.p[i] - at[i]), 0) > 0)) return false;
+    }
+    return true;
+  };
+  const other = carried.hands[pictured.right].pose;
+  const clear = !toolPoints(other).some((v) => inFrame(framed(world, w.head, v))) &&
+    palm.p[1] <= other.p[1] + build.handSizeM[2] && (slot.blade?.tip[1] ?? -Infinity) > w.feet[1];
+  const inReach = HAND_NAMES.every((h) => {
+    const shoulder = shoulderOf(world, carried, h), at = carried.hands[h].pose.p;
+    return Math.hypot(...at.map((v, k) => v - shoulder[k])) <= n.armReachM && bendOf(world, carried, h) > 0;
+  });
+  journalSamples.push({ tick: state.tick, start: current.startTick, held: !!grip, stationary, correct, turn,
+    where: [...w.hands[hand].p], offset: [...current.offset], back: [...current.back], tilt: [...current.tilt],
+    palm: insidePrint([0.060, 0.141], [-0.108, 0.005]), idol: insidePrint([0.086, 0.130], [0.027, 0.095]), clear, inReach });
+}
+function journalFault(rows: JournalSample[]): string | null {
+  const start = rows[0]?.tick;
+  if (rows.length < 2 || rows[0].turn !== 0) return 'pickup';
+  const first = rows[0], { readSeconds, turnSeconds } = handsBuildOf(world).journal;
+  const same = (a: number[], b: number[]) => a.length === b.length && a.every((x, i) => Number.isFinite(x) && x === b[i]);
+  let open = 0;
+  for (let i = 0; i < rows.length; i += 1) {
+    const row = rows[i];
+    if (row.tick !== start + i || row.start !== start || !row.correct || row.held !== (i < rows.length - 1)) return 'grip';
+    if (!same(row.offset, first.offset) || !same(row.back, first.back) || !same(row.tilt, first.tilt)) return 'grip';
+    if (!row.stationary) return 'moved';
+    if (!row.clear) return 'tool';
+    if (!row.inReach) return 'arm';
+    if (!row.held) break;
+    const u = Math.max(0, Math.min(1, (i * world.tickSeconds - readSeconds) / turnSeconds));
+    const expected = 3 * u ** 2 - 2 * u ** 3;
+    if (row.turn !== 1 && open > 0) return 'interrupted';
+    if (!(Math.abs(row.turn - expected) < 1e-10) || row.turn < 0 || row.turn > 1 ||
+        (row.turn === 1) !== (u === 1)) return 'turn';
+    if (row.turn !== 1) {
+      continue;
+    }
+    if (!(Math.hypot(...row.where.map((x, k) => x - first.where[k])) > 0.08) || !(row.where[1] - first.where[1] > 0.03)) return 'lift';
+    if (!row.palm || !row.idol) return 'warning';
+    open += 1;
+  }
+  return open >= Math.ceil(n.lookSeconds[1] / world.tickSeconds) ? null : 'early close';
+}
+
+// A separate record starting with the actual close, through the first step.
+// Do not extend the grip, count a room event as motion, or skip a missing tick.
+interface FromBook {
+  tick: number; x: number; z: number; eyes: number; clear: boolean;
+  right: number; left: number; rightBend: number; leftBend: number;
+}
+const fromBook: FromBook[] = [];
+function movedFromBook(a: FromBook, b: FromBook): boolean {
+  return a.x !== b.x || a.z !== b.z;
+}
+function watchFromBook(state: WorldState): void {
+  const close = journalSamples[journalSamples.length - 1];
+  if (!close || close.held || (fromBook.length && movedFromBook(fromBook[0], fromBook[fromBook.length - 1]))) return;
+  const slot = state.slots[HANDS] as HandsSlot | undefined;
+  if (!slot) return;
+  const w = state.walker, { right, left } = pictured, build = handsBuildOf(world);
+  const tool = slot.hands[right], free = slot.hands[left];
+  const reach = (h: keyof HandsSlot['hands']): number => {
+    const shoulder = shoulderOf(world, slot, h);
+    return Math.hypot(...slot.hands[h].pose.p.map((v, k) => v - shoulder[k]));
+  };
+  const clear = !slot.journal && !w.grip[left] && free.holds === null && w.grip[right] &&
+    tool.holds === build.bladeThing && slot.blade?.hand === right && slot.blade.tip[1] > w.feet[1] &&
+    free.pose.p[1] <= tool.pose.p[1] + build.handSizeM[2] &&
+    !toolPoints(tool.pose).some((v) => inFrame(framed(world, w.head, v)));
+  fromBook.push({ tick: state.tick, x: w.feet[0], z: w.feet[2], eyes: w.head.p[1] - w.feet[1], clear,
+    right: reach(right), left: reach(left), rightBend: bendOf(world, slot, right), leftBend: bendOf(world, slot, left) });
+}
+function departureFault(rows: FromBook[], close: number): string | null {
+  if (rows.length < 2 || rows[0].tick !== close) return 'close';
+  const high = world.sources.config.walk.eyeHeightM - n.breathM - n.clearWorldM;
+  if (!(rows[0].eyes < high - 0.3)) return 'bend';
+  let stood = false;
+  for (let i = 0; i < rows.length; i += 1) {
+    const r = rows[i], last = i === rows.length - 1;
+    if (r.tick !== close + i || ![r.x, r.z, r.eyes].every(Number.isFinite)) return 'gap';
+    if (movedFromBook(rows[0], r) !== last) return 'step';
+    if (!r.clear) return 'tool';
+    if (![r.right, r.left].every((d) => d > 0 && d <= n.armReachM) ||
+        ![r.rightBend, r.leftBend].every((b) => Number.isFinite(b) && b > 0)) return 'arm';
+    if (!last && r.eyes >= high) stood = true;
+  }
+  return stood && rows[rows.length - 1].eyes >= high - n.clearWorldM ? null : 'rise';
+}
+
+// Cover the approach too. Use the standing interval of the existing read
+// test rather than the later pickup or the entry event for the whole room.
+interface ToBook {
+  tick: number; reach: boolean; clear: boolean; from: Vec3; tip: Vec3; floor: number;
+}
+const toBook: ToBook[] = [];
+function watchApproach(state: WorldState): void {
+  const w = state.walker;
+  if (w.table.at !== 'sideroom.cell' || journalSamples.length) return;
+  const slot = state.slots[HANDS] as HandsSlot | undefined;
+  if (!slot || !slot.blade) return;
+  const { left, right } = pictured;
+  const reach = HAND_NAMES.every((h) => {
+    const shoulder = shoulderOf(world, slot, h), at = slot.hands[h].pose.p;
+    return Math.hypot(...at.map((v, k) => v - shoulder[k])) <= n.armReachM && bendOf(world, slot, h) > 0;
+  });
+  const clear = !w.grip[left] && !slot.journal && w.grip[right] &&
+    slot.hands[left].holds === null && slot.blade.hand === right &&
+    !toolPoints(slot.hands[right].pose).some((v) => inFrame(framed(world, w.head, v)));
+  const { from, tip } = bladeEnds(world, slot.hands[right].pose);
+  toBook.push({ tick: state.tick, reach, clear, from: [...from], tip: [...tip], floor: w.feet[1] });
+}
+function approachFault(rows: ToBook[], first: number, pickup: number, top: number, front: number): string | null {
+  if (rows.length === 0 || first >= pickup || rows.length !== pickup - first) return 'span';
+  for (let i = 0; i < rows.length; i += 1) {
+    const r = rows[i];
+    if (r.tick !== first + i) return 'gap';
+    if (!r.reach) return 'reach';
+    if (!r.clear) return 'tool';
+    const ends = [r.from, r.tip];
+    if (!ends.every((p) => p.every(Number.isFinite) && p[1] > r.floor)) return 'floor';
+    // Require a common separating plane for the whole centre line. Endpoints
+    // separately outside two different faces can still straddle the stone.
+    if (!(ends.every((p) => p[1] > top) || ends.every((p) => p[2] > front) ||
+          ends.every((p) => p[1] + p[2] > top + front))) return 'stone';
+  }
+  return null;
+}
+
 beforeAll(() => {
   const halfM = Math.hypot(gapInside[0] - gapMiddle[0], gapInside[2] - gapMiddle[2]);
   const [ux, uz] = [(gapInside[0] - gapMiddle[0]) / halfM, (gapInside[2] - gapMiddle[2]) / halfM];
   const atGap = shutRows(world).follows;
   const carried = boarding(world.sources, world.table).carried;
   run = perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+    const oldHall = was.slots[ROOTS] as RootsSlot | undefined;
+    const hall = state.slots[ROOTS] as RootsSlot | undefined;
+    if (oldHall && !oldHall.lit && hall?.lit) {
+      // report() reads the PREVIOUS hands. Events for this step are appended after this callback.
+      const held = was.slots[HANDS] as HandsSlot;
+      const light = held.light;
+      const a = light && shoulderOf(world, held, light.hand);
+      const b = light && held.hands[light.hand].pose.p;
+      const reach = a && b ? Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) : Infinity;
+      const bend = light ? bendOf(world, held, light.hand) : 0;
+      muralChanges.push({ tick: state.tick, from: was.walker.table.at, to: state.walker.table.at, up: light?.up === true, before: oldHall, reach, bend, held, incoming: was });
+    }
+    if (hall?.at === 'roots.murals' && state.walker.table.at === hall.at) {
+      const point = stays.stands.find((s) => s.id === 'roots.murals:light:murals')?.stop;
+      const light = (state.slots[HANDS] as HandsSlot | undefined)?.light;
+      const feet = state.walker.feet;
+      const still = feet[0] === was.walker.feet[0] && feet[2] === was.walker.feet[2];
+      if (point && still && Math.hypot(feet[0] - point[0], feet[2] - point[2]) <= n.arriveWithinM) {
+        if (!hall.lit) beforeMural ??= { tick: state.tick, part: hall };
+        else if (light?.up && (lantern.performer?.raised[light.hand] ?? 0) > 0.5) {
+          muralReading.push({ tick: state.tick, part: hall, head: state.walker.head });
+        }
+      }
+    }
+    watchJournal(was, state);
+    watchFromBook(state);
+    watchApproach(state);
     back.see(was, inputs, state);
     closeBy.see(was, inputs, state);
     { const him = lantern.performer as { gaze: Vec3 | (() => Vec3) | null; raised: Record<'main' | 'other', number> } | null; const gaze = him?.gaze ?? null; stays.see(was, inputs, state, typeof gaze === 'function' ? gaze() : gaze, him === null ? 0 : Math.max(him.raised.main, him.raised.other)); }
@@ -2363,6 +2593,201 @@ beforeAll(() => {
 }, NO_CLOCK);
 
 describe('the first whole take', () => {
+  it('lights the uncovered murals with a raised lantern before leaving, without moving the table', () => {
+    expect(muralChanges).toHaveLength(1);
+    const change = muralChanges[0];
+    expect([change.from, change.to, change.up]).toEqual(['roots.murals', 'roots.murals', true]);
+    expect(change.reach).toBeLessThanOrEqual(n.armReachM);
+    expect(change.bend).toBeGreaterThan(0);
+    // Check the SAME incoming pair: the other hand keeps its own grip and hangs without a swing.
+    const { held } = change;
+    const blade = held.blade;
+    expect(blade).not.toBeNull();
+    if (!blade) throw new Error('the carried tool is missing at the murals');
+    expect(blade.hand).not.toBe(held.light?.hand);
+    expect(blade.swings).toBe(false);
+    expect(blade.tip[1]).toBeLessThan(blade.from[1]);
+    expect(blade.tip[1]).toBeGreaterThan(held.body.feet[1]);
+    const shoulder = shoulderOf(world, held, blade.hand);
+    const grip = held.hands[blade.hand].pose.p;
+    expect(Math.hypot(...grip.map((v, k) => v - shoulder[k]))).toBeLessThanOrEqual(n.armReachM);
+    expect(bendOf(world, held, blade.hand)).toBeGreaterThan(0);
+    const events = run.performer.events.filter((e) => e.kind === 'table' && e.act === 'roots.murals:light:murals');
+    const beats = events.filter((e) => e.kind === 'table' && e.event.kind === 'beat' && e.event.creature === 'insects' && e.event.does === -1);
+    expect(beats.map((e) => e.tick)).toEqual([change.tick]);
+    const light = held.light;
+    if (!light?.up) throw new Error('no raised lantern at the first contact');
+    const size = handsBuildOf(world).lanternBodyM;
+    const radius = Math.max(size[0], size[2]) / 2;
+    const panel = reachAt(world, change.incoming).find((r) =>
+      r.unit === ROOTS && r.verb === 'light' && r.thing === 'murals');
+    if (!panel) throw new Error('the murals were not reachable on the incoming tick');
+    expect(gapTo(panel.shape, light.at[0], light.at[2])).toBeLessThanOrEqual(radius);
+    expect(light.at[1] + size[1] / 2).toBeGreaterThanOrEqual(bottomOf(panel.shape));
+    expect(light.at[1] - size[1] / 2).toBeLessThanOrEqual(topOf(panel.shape));
+    expect(events.some((e) => e.kind === 'table' && e.event.kind === 'moved')).toBe(false);
+    expect((run.performer.state.slots[ROOTS] as RootsSlot).lit).toBe(true);
+  });
+
+  it('offers the ring order only after contact, back on the reading stop with the lantern raised', () => {
+    expect(muralChanges).toHaveLength(1);
+    const change = muralChanges[0];
+    expect(beforeMural).toBeDefined();
+    expect(beforeMural!.tick).toBeLessThan(change.tick);
+    expect(orderAt(beforeMural!.part, beforeMural!.tick)).toEqual([]);
+    expect(change.before.at).toBe('roots.murals');
+    expect(orderAt(change.before, change.tick - 1)).toEqual([]);
+    // The stand-in line checked by roots/lit.test.ts, this time from the real take, not a preset.
+    const expected = '1 under, 2 right wall far, 3 back right, 4 back left';
+    let last = -1; let streak = 0; let longest = 0;
+    for (const read of muralReading) {
+      const words = orderAt(read.part, read.tick);
+      if (words.length !== 1 || words[0].text !== expected || read.tick <= change.tick ||
+          !wholeOrder(read.head, words[0])) continue;
+      streak = read.tick === last + 1 ? streak + 1 : 1;
+      longest = Math.max(longest, streak);
+      last = read.tick;
+    }
+    expect(longest * world.tickSeconds).toBeGreaterThanOrEqual(n.lookSeconds[0]);
+    // A genuine clue must precede the normal departure, thin roots and the web.
+    // Do not impose the tick numbers of the old, unlit recording.
+    let previous = last;
+    for (const [act, to] of [['roots.murals:walk', 'roots.thin'], ['roots.thin:cut:thin roots', 'roots.webs'], ['roots.webs:cut:webs', 'roots.cutWebs']]) {
+      const steps = run.played.events.filter((e) => e.kind === 'table' && e.act === act &&
+        e.event.kind === 'moved' && e.event.to === to);
+      expect(steps).toHaveLength(1);
+      expect(steps[0].tick).toBeGreaterThan(previous);
+      previous = steps[0].tick;
+    }
+  });
+
+  it('rejects losing either end of the order even if its middle still passes', () => {
+    expect(muralReading.length).toBeGreaterThan(0);
+    const read = muralReading[Math.floor(muralReading.length / 2)];
+    const words = orderAt(read.part, read.tick);
+    expect(words).toHaveLength(1);
+    const line = words[0];
+    const p = read.head.p;
+    const [x, y, z] = line.at.map((v, i) => v - p[i]);
+    const deg = 180 / Math.PI;
+    const yaw = deg * Math.atan2(-x, -z);
+    const pitch = deg * Math.atan2(y, Math.hypot(x, z));
+    const turn = deg * Math.atan(viewOf(world).halfWide) / 2;
+    const scaled = wordsForEyes(line, p);
+    const { right } = lineFacing(scaled.at, p);
+    const half = lineLengthM(scaled.text, scaled.letterHeightM) / 2;
+    const end = (sign: number) => scaled.at.map((v, k) => v + sign * half * right[k]) as Vec3;
+    expect(wholeOrder({ p, q: turnOf(yaw, pitch) }, line)).toBe(true);
+    for (const side of [-1, 1]) {
+      const head = { p, q: turnOf(yaw + side * turn, pitch) };
+      expect(inFrame(framed(world, head, line.at), 1 / 2)).toBe(true);
+      // Prove the expected end actually crosses the edge, not just the shadow allowance.
+      const lost = framed(world, head, end(side));
+      expect(lost.ahead).toBe(true);
+      expect(Math.abs(lost.y)).toBeLessThan(1);
+      expect(side * lost.x).toBeGreaterThan(1);
+      expect(inFrame(framed(world, head, end(-side)))).toBe(true);
+      expect(wholeOrder(head, line)).toBe(false);
+    }
+  });
+
+  it('keeps both warning bounds in frame for a full look after the turn and closes before walking', () => {
+    const { readSeconds, turnSeconds } = handsBuildOf(world).journal;
+    expect([readSeconds, turnSeconds]).toEqual([1.2, 1.4]);
+    expect(journalFault(journalSamples)).toBeNull();
+    const start = journalSamples[0].tick, close = journalSamples[journalSamples.length - 1].tick;
+    const events = run.played.events;
+    expect(events.filter((e) => e.kind === 'table' && e.act === 'sideroom.cell:read:journal' &&
+      e.event.kind === 'moved' && e.event.to === 'sideroom.read').map((e) => e.tick)).toEqual([start]);
+    expect(events.filter((e) => e.kind === 'table' && e.act === 'free:close:journal' &&
+      e.event.kind === 'free' && e.event.cues.includes('P08')).map((e) => e.tick)).toEqual([close]);
+    expect(events.filter((e) => e.kind === 'cue' && e.from === 'free:close:journal' && e.cue === 'P08').map((e) => e.tick)).toEqual([close]);
+    const leave = events.find((e) => e.kind === 'table' && e.event.kind === 'moved' && e.event.from === 'sideroom.read');
+    expect(leave?.tick ?? -1).toBeGreaterThan(close);
+  });
+
+  it('rejects early release in the read state, a short look, a missing tick, movement, a changed grip or a clipped warning', () => {
+    const rows = journalSamples, at = rows.findIndex((r) => r.turn === 1);
+    expect(at).toBeGreaterThan(0);
+    const broken = (change: Partial<JournalSample>) => rows.map((r, i) => i === at ? { ...r, ...change } : r);
+    const close = (i: number) => [...rows.slice(0, i), { ...rows[rows.length - 1], tick: rows[i].tick }];
+    expect(journalFault(close(at - 1))).toBe('early close');
+    expect(journalFault(close(at + Math.ceil(n.lookSeconds[1] / world.tickSeconds) - 1))).toBe('early close');
+    expect(journalFault(rows.filter((_, i) => i !== at))).toBe('grip');
+    expect(journalFault(broken({ start: rows[at].tick }))).toBe('grip');
+    expect(journalFault(broken({ stationary: false }))).toBe('moved');
+    expect(journalFault(broken({ clear: false }))).toBe('tool');
+    expect(journalFault(broken({ palm: false }))).toBe('warning');
+    expect(journalFault(broken({ idol: false }))).toBe('warning');
+    expect(journalFault(broken({ inReach: false }))).toBe('arm');
+    expect(journalFault(rows.map((r, i) => i === 0 ? { ...r, inReach: false } : r))).toBe('arm');
+    expect(journalFault(rows.map((r, i) => i === at + 1 ? { ...r, turn: 0 } : r))).toBe('interrupted');
+    const last = rows.length - 1;
+    const change = (index: number, edit: Partial<JournalSample>) =>
+      rows.map((r, i) => i === index ? { ...r, ...edit } : r);
+    expect(journalFault(change(last, { inReach: false }))).toBe('arm');
+    expect(journalFault(change(last, { clear: false }))).toBe('tool');
+    expect(journalFault(change(at - 1, { turn: 1 }))).toBe('turn');
+    expect(journalFault(change(at - 1, { turn: rows[at - 2].turn }))).toBe('turn');
+    expect(journalFault(change(1, { turn: 0.01 }))).toBe('turn');
+    expect(journalFault(change(at - 1, { turn: NaN }))).toBe('turn');
+    // Mutate measured coordinates, not a pass flag. A frozen palm cannot lift
+    // the warning into view by simply advancing the clock, even for a full look.
+    const frozen = rows.map((r) => ({ ...r, where: rows[0].where }));
+    expect(journalFault(frozen)).toBe('lift');
+    expect(journalFault(broken({ where: rows[0].where }))).toBe('lift');
+    const [x, y, z] = rows[0].where;
+    expect(journalFault(broken({ where: [x + 0.1, y + 0.001, z] }))).toBe('lift');
+    expect(journalFault(broken({ where: [x, y + 0.05, z] }))).toBe('lift');
+    const { offset, back, tilt } = rows[at];
+    expect(journalFault(broken({ offset: [offset[0] + 0.01, offset[1], offset[2]] }))).toBe('grip');
+    expect(journalFault(broken({ back: [back[0], back[1], back[2], back[3] - 0.01] }))).toBe('grip');
+    expect(journalFault(broken({ tilt: [tilt[0] + 0.01, tilt[1], tilt[2], tilt[3]] }))).toBe('grip');
+    expect(journalFault(change(last, { offset: [NaN, 0, 0] }))).toBe('grip');
+  });
+
+  it('stands up after closing, keeping the tool clear and both elbows bent until his first step', () => {
+    const close = journalSamples[journalSamples.length - 1].tick;
+    expect(departureFault(fromBook, close)).toBeNull();
+    const change = (index: number, edit: Partial<FromBook>) =>
+      fromBook.map((r, i) => i === index ? { ...r, ...edit } : r);
+    const end = fromBook.length - 1;
+    const leave = run.played.events.find((e) => e.kind === 'table' && e.event.kind === 'moved' && e.event.from === 'sideroom.read');
+    expect(fromBook[end].tick).toBeLessThanOrEqual(leave?.tick ?? -1);
+    expect(departureFault(fromBook.slice(1), close)).toBe('close');
+    expect(departureFault(fromBook.slice(0, end), close)).toBe('step');
+    expect(departureFault(change(1, { tick: close + 2 }), close)).toBe('gap');
+    expect(departureFault(change(1, { z: fromBook[0].z + 0.001 }), close)).toBe('step');
+    expect(departureFault(change(end, { x: NaN }), close)).toBe('gap');
+    expect(departureFault(change(end, { clear: false }), close)).toBe('tool');
+    expect(departureFault(change(1, { right: n.armReachM + 0.001 }), close)).toBe('arm');
+    expect(departureFault(change(end, { left: n.armReachM + 0.001 }), close)).toBe('arm');
+    expect(departureFault(change(1, { rightBend: 0 }), close)).toBe('arm');
+    expect(departureFault(change(end, { leftBend: 0 }), close)).toBe('arm');
+    expect(departureFault(change(0, { eyes: world.sources.config.walk.eyeHeightM }), close)).toBe('bend');
+    expect(departureFault(fromBook.map((r) => ({ ...r, eyes: fromBook[0].eyes })), close)).toBe('rise');
+  });
+
+  it('has both elbows bent and the tool clear from the first stationary input before taking the book', () => {
+    const room = pictured.places.find((p) => p.unit === 'sideroom');
+    const slab = room?.blocks.find((b) => b.name === 'Raised slab');
+    if (!room || !slab || slab.turnDeg !== 0) throw new Error('missing the box at the book');
+    const start = readSpan(room, pictured.reads, pictured.carried)[0].tick;
+    const take = journalSamples[0].tick;
+    const rows = toBook.filter((r) => r.tick >= start && r.tick < take);
+    const top = slab.centre[1] + slab.size[1] / 2, front = slab.centre[2] + slab.size[2] / 2;
+    const fault = (a: ToBook[]) => approachFault(a, start, take, top, front);
+    expect(fault(rows)).toBeNull();
+    const changed = (edit: Partial<ToBook>) => [{ ...rows[0], ...edit }, ...rows.slice(1)];
+    expect(fault(rows.slice(1))).toBe('span');
+    expect(fault(changed({ tick: start + 1 }))).toBe('gap');
+    expect(fault(changed({ reach: false }))).toBe('reach');
+    expect(fault(changed({ clear: false }))).toBe('tool');
+    expect(fault(changed({ tip: [0, rows[0].floor, 0] }))).toBe('floor');
+    const x = slab.centre[0];
+    expect(fault(changed({ from: [x, top + 0.01, front - 0.08], tip: [x, top - 0.08, front + 0.01] }))).toBe('stone');
+  });
+
   it('plays every act of the outline, from the first area to the end of the table', () => {
     expect(run.take.format).toBe(TAKE_FORMAT);
     expect(run.told?.why ?? null).toBeNull();
