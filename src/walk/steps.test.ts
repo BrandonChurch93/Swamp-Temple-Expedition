@@ -17,6 +17,7 @@ import { floorAt } from './state.ts';
 import { floorUnder, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
 import { awayFrom, moveToward, REACHED_M } from './drive.ts';
+import { buildOf } from '../scenes/area.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const cfg = sources.config;
@@ -349,7 +350,23 @@ describe('the floors of the site and their ground kinds', () => {
     const still = stillInputs(world);
     let state = makeState(world, cfg.seed, 'crossing');
     expect(path.length).toBeGreaterThan(1);
-    path[0].p.forEach((m, i) => expect(state.walker.feet[i]).toBeCloseTo(m, 9));
+    // The waypoint gives the bed height, but its exact edge is on the last submerged plank.
+    // Measure the one remaining rise from the layout, not from the floor the walker chose.
+    const [startX, bedY, startZ] = path[0].p;
+    const deck = sources.layout.areas.find((a) => a.unit === 'boardwalk')!.path;
+    const { rises, path: span } = buildOf(sources, 'crossing').stairs.climb;
+    expect(span).toEqual([-1, 0]);
+    const rise = (deck[deck.length - 1].p[1] - bedY) / rises;
+    expect(rise).toBeGreaterThan(0);
+    expect(rise).toBeLessThanOrEqual(cfg.walk.build.stepRiseM);
+    expect(state.walker.feet[0]).toBe(startX);
+    expect(state.walker.feet[2]).toBe(startZ);
+    expect(state.walker.feet[1]).toBeCloseTo(bedY + rise, 9);
+    expect(floorUnder(world.ground.floors, startX, startZ, state.walker.feet[1], 1e-9)).toMatchObject({
+      id: 'crossing.climb/' + (rises - 1), ground: 'planks',
+    });
+    const bed = floorUnder(world.ground.floors, startX, startZ, bedY, 1e-9)!;
+    expect(topOf(bed.shape)).toBeCloseTo(bedY, 9);
     const length = cfg.walk.stepLengthM;
     const row = stepRow(world);
     const wading = cueOf('wading');
@@ -394,6 +411,7 @@ describe('the floors of the site and their ground kinds', () => {
     // right below the broken boards, then take the layout's route to the disc.
     const [x, , z] = path[0].p;
     go([x, z - 0.34]);
+    expect(state.walker.feet[1]).toBeCloseTo(bedY, 9);
     go([x + 0.72, z - 0.34]);
     expect([...beds]).toEqual(['boardwalk.fall/0/0']);
     const atRest = state.walker;
