@@ -16,6 +16,7 @@ import { inside, topOf } from './geometry.ts';
 import { floorAt } from './state.ts';
 import { floorUnder, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
+import { awayFrom, moveToward, REACHED_M } from './drive.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const cfg = sources.config;
@@ -342,6 +343,71 @@ describe('the floors of the site and their ground kinds', () => {
     }
   }, SLOW_TEST_MS);
 
+  it('wades across both unlabelled beds with one cue per stride, keeping a part-stride through a rest', () => {
+    const world = makeWorld(sources, gatherSystems());
+    const path = sources.layout.areas.find((a) => a.unit === 'crossing')!.path;
+    const still = stillInputs(world);
+    let state = makeState(world, cfg.seed, 'crossing');
+    expect(path.length).toBeGreaterThan(1);
+    path[0].p.forEach((m, i) => expect(state.walker.feet[i]).toBeCloseTo(m, 9));
+    const length = cfg.walk.stepLengthM;
+    const row = stepRow(world);
+    const wading = cueOf('wading');
+    const surfaces = new Set(SURFACES.map((s) => cue(s.cue)));
+    const beds = new Set<string>();
+    let distance = 0;
+    let strides = 0;
+
+    // Measure at the feet, independently of the walker's stride counter. Look for a duplicate
+    // given by an act of the table too, not only for a second cue from the row of the steps.
+    function tick(move: typeof still.move): void {
+      const before = state.walker.feet;
+      const next = stepState(world, state, { ...still, move });
+      state = next.state;
+      const { feet, depthM, trodM } = state.walker;
+      const where = 'crossing tick ' + state.tick;
+      expect(next.events.some((e) => e.kind === 'setBack'), where).toBe(false);
+      expect(depthM, where).toBeGreaterThan(full);
+      distance += Math.hypot(feet[0] - before[0], feet[2] - before[2]);
+      const steps = next.events.filter((e): e is Cue => e.kind === 'cue' && (e.from === row || surfaces.has(e.cue)));
+      const due = Math.floor((distance + 1e-9) / length);
+      expect(due - strides, where).toBeLessThanOrEqual(1);
+      expect(steps, where).toEqual(due === strides ? [] : [{ kind: 'cue', cue: wading, from: row, p: feet }]);
+      if (due !== strides) {
+        const floor = floorUnder(world.ground.floors, feet[0], feet[2], feet[1], 1e-9)!;
+        expect(floor.ground, where).toBeUndefined();
+        beds.add(floor.id);
+        strides += 1;
+      }
+      expect(trodM ?? 0, where).toBeCloseTo(distance - strides * length, 9);
+    }
+
+    function go(target: readonly [number, number]): void {
+      const limit = Math.ceil(awayFrom(state, target) / cfg.walk.wadeSpeedMps * hz) + hz;
+      for (let i = 0; i < limit && awayFrom(state, target) > REACHED_M; i += 1) {
+        tick(moveToward(world, state, still, target));
+      }
+      expect(awayFrom(state, target), 'wade to ' + target.join(', ')).toBeLessThanOrEqual(REACHED_M);
+    }
+
+    // Straight ahead the overlap of the beds ends before the first stride. Step to the
+    // right below the broken boards, then take the layout's route to the disc.
+    const [x, , z] = path[0].p;
+    go([x, z - 0.34]);
+    go([x + 0.72, z - 0.34]);
+    expect([...beds]).toEqual(['boardwalk.fall/0/0']);
+    const atRest = state.walker;
+    expect(atRest.trodM).toBeGreaterThan(length / 4);
+    expect(atRest.trodM).toBeLessThan(3 * length / 4);
+    for (let t = 0; t < 2 * hz; t += 1) tick(still.move);
+    expect(state.walker.feet).toEqual(atRest.feet);
+    expect(state.walker.trodM).toBe(atRest.trodM);
+    for (const { p } of path.slice(1)) go([p[0], p[2]]);
+    expect([...beds]).toEqual(['boardwalk.fall/0/0', 'crossing.bed-under-the-crossing']);
+    expect(strides).toBeGreaterThan(1);
+  }, SLOW_TEST_MS);
+
+  // This inventory is of the dry floor kinds. At wading depth the water supplies the cue instead.
   it('lists every floor of the site that names no ground kind yet: on these a step has no cue', () => {
     const systems = gatherSystems();
     const world = makeWorld(sources, systems);
