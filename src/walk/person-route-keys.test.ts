@@ -19,6 +19,7 @@ import { SLOW_TEST_MS } from './testworld.ts';
 import { DesktopDevice, attachDesktop } from '../capture/desktop.ts';
 import { mouseHold as freeMouse } from '../capture/mouse-free.ts';
 import { makeState, stepState } from './state.ts';
+import { folioAt, type HandsSlot } from '../hands/slot.ts';
 
 // No test of this file fails by the machine's time alone (./testworld.ts): it steps the world tick by tick.
 vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
@@ -312,6 +313,9 @@ describe('a whole walk using only key presses, releases and natural repeats', ()
     const strokes: [number, number][] = [], reading: number[] = [], ride: number[] = [];
     const changes: [number, string][] = [];
     const area = new Set<string>(), lit: number[] = [];
+    // Observe this walker, not the guide. A held book alone does not prove the page finished turning.
+    const illuminated: number[] = [], opened: number[] = [], turned: number[] = [];
+    const closed: number[] = [], shutCue: number[] = [];
     const steps: { feet: number[]; at: string; tools: (string | null)[]; forward: number; held: boolean }[] = [];
     let atRest: number[] | undefined, midLook = 0;
     try {
@@ -327,6 +331,14 @@ describe('a whole walk using only key presses, releases and natural repeats', ()
         if (at !== before.walker.table.at) visits.push([t, at]);
         for (const e of frame.events) {
           if (e.kind === 'refused' || e.kind === 'setBack') faults.push([t, e.kind]);
+          if (e.kind === 'table') {
+            if (e.act === 'roots.murals:light:murals' && e.event.kind === 'beat' &&
+                e.event.creature === 'insects' && e.event.does === -1 &&
+                !(before.slots.roots as { lit?: boolean }).lit && (s.slots.roots as { lit?: boolean }).lit) illuminated.push(t);
+            if (e.act === 'sideroom.cell:read:journal' && e.event.kind === 'moved' && e.event.to === 'sideroom.read') opened.push(t);
+            if (e.act === 'free:close:journal' && e.event.kind === 'free' && e.event.cues.includes('P08')) closed.push(t);
+          }
+          if (e.kind === 'cue' && e.from === 'free:close:journal' && e.cue === 'P08') shutCue.push(t);
           if (e.kind === 'table' && e.event.kind === 'moved' && e.act) changes.push([t, e.act]);
         }
         if (t === 726) expect(tools(s)).toEqual(['machete', 'lantern']);
@@ -346,6 +358,9 @@ describe('a whole walk using only key presses, releases and natural repeats', ()
             throw new Error('lost the journal at ' + t);
           }
           reading.push(t);
+          const page = (s.slots.hands as HandsSlot).journal;
+          if (!page) throw new Error('missing page at ' + t);
+          if (folioAt(page, t, world).turn01 === 1) turned.push(t);
         }
         if (t === 14573 || t === 19636 || t === endOfWalk) expect(tools(s)).toEqual(['idol', 'lantern']);
         if (t === 20314) midLook = boatM(s);
@@ -357,6 +372,7 @@ describe('a whole walk using only key presses, releases and natural repeats', ()
       }
       expect(menus).toBe(0);
       return { s, visits, faults, strokes, changes, area: [...area], lit, reading, ride, atRest, midLook,
+        illuminated, opened, turned, closed, shutCue,
         steps, stale, edges, repeats, row, down: [...held.keys()], deviceHeld: d.hasKeysDown };
     } finally {
       off();
@@ -381,6 +397,13 @@ describe('a whole walk using only key presses, releases and natural repeats', ()
       [12006, 'flooded.catch2:pull:ring 3'], [12216, 'flooded.catch3:pull:ring 4'],
     ]);
     expect(r.reading).toEqual(Array.from({ length: 300 }, (_, i) => i + 12848));
+    expect(r.illuminated).toEqual(r.lit);
+    expect(r.s.slots.roots).toMatchObject({ lit: true });
+    expect(r.opened).toEqual([12848]);
+    // The last 144 ticks belong to the fully turned page, followed by a single real release.
+    expect(r.turned).toEqual(Array.from({ length: 144 }, (_, i) => i + 13004));
+    expect(r.closed).toEqual([13148]);
+    expect(r.shutCue).toEqual(r.closed);
     expect(r.visits.slice(-2)).toEqual([[19636, 'escape.boat'], [20314, 'escape.away']]);
     expect(r.midLook).toBeGreaterThan(0);
     expect(r.midLook).toBeLessThan(distance);

@@ -18,6 +18,7 @@ import { readWalkSources } from './sources-node.ts';
 import { makeWorld } from './state.ts';
 import { gatherSystems } from './systems.ts';
 import { SLOW_TEST_MS } from './testworld.ts';
+import { folioAt, type HandsSlot } from '../hands/slot.ts';
 
 // No test of this file fails by the machine's time alone (./testworld.ts): it steps the world tick by tick.
 vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
@@ -34,6 +35,17 @@ const IDLE_TICKS = 30;
  * (main e7569ee2e). Each sum hashes one unrounded JSON value per tick, in order, with no separator.
  */
 const AS_HE_WAS = {
+  // Dec 21: on ead010c75 the guide actually lights the mural and waits for the page to turn.
+  // Only the guide changed in these measurements. No fallback to the earlier sums.
+  ticks: 42088,
+  inputs: '4ab8c640ce4573265343662404c482e5f059adfd1c8f83c60e2a06e7d5631018',
+  calls: 'cdea188e30b1dcb5ac214d900851ed79fca5d2f92c7c01739dae1aa4fbd94867',
+  stood: 'faddcaa715af8a11b15a11a32ebc6d3f8c829a3aa4d10a1019a9ecb9dc349fe2',
+  yawAndState: '5f34d1f7c66113a53f326fbea7bae436764954bf3cce165ddd9263614b4832fd',
+} as const;
+
+// Measured on 348483bb3, then measured again before comparing the new take tick by tick.
+const BEFORE_CLUES = {
   ticks: 41394,
   // The three sums below were first taken before the number was there. They were taken afresh at join 34 of train 7
   // (8b53d72a0), with no number given, after the step of the escape's water changed at join 1 of train 4 (c6b7b0bed,
@@ -55,13 +67,62 @@ function sumsOf(inputs: readonly TickInputs[], preset: string, way: PersonLacks 
   const [his, calls, stood] = [createHash('sha256'), createHash('sha256'), createHash('sha256')];
   const yawAndState = createHash('sha256');
   let ticks = 0;
+  // Watch only the follower. His own light comes on four ticks ahead of the guide.
+  const whole = inputs.length === AS_HE_WAS.ticks;
+  const lit: number[] = [], beats: number[] = [], open: number[] = [], close: number[] = [], cue: number[] = [];
+  const held: number[] = [], turned: number[] = [], aboard: number[] = [];
+  let wasLit = false;
+  const run =
   personFollows(world, cfg.seed, preset, inputs, way, (_take, stepped, _given, hisInputs, done) => {
     ticks += 1;
     his.update(JSON.stringify(hisInputs));
     calls.update(JSON.stringify(done));
     stood.update(JSON.stringify([stepped.state.walker.feet, stepped.state.walker.rig.yawDeg, stepped.state.walker.table.at]));
     yawAndState.update(JSON.stringify([stepped.state.walker.rig.yawDeg, stepped.state.walker.table.at]));
+    if (!whole) return;
+    // Although the guide changes at 17557, all four follower streams match the old take through 17559.
+    if (ticks === 17559) {
+      expect({ inputs: his.copy().digest('hex'), calls: calls.copy().digest('hex'),
+        stood: stood.copy().digest('hex'), yawAndState: yawAndState.copy().digest('hex') }).toEqual({
+        inputs: 'b1e7f1e2bd8830d1eb5a20592df647312edca1e58af433c7fbdd940db3f78f85',
+        calls: '7fd56b548b73fc86605dd132b36cc0908fe30a75d110232dd56e658be1b5ce0d',
+        stood: '10d08c53a15405c6ad0e7e425db71aa0aef228aebe7b823a04b4c28dcb6f8dc0',
+        yawAndState: 'fb5748af3ae6144fd300fa9de5e634d38923ae742875a5fb1a23f7f874d16f32',
+      });
+    }
+    const { slots, tick, walker } = stepped.state;
+    const on = !!(slots.roots as { lit?: boolean } | undefined)?.lit;
+    if (on !== wasLit) lit.push(on && walker.table.at === 'roots.murals' ? tick : -tick);
+    wasLit = on;
+    if (walker.table.at === 'escape.away' && !aboard.length) aboard.push(tick);
+    const page = (slots.hands as HandsSlot).journal;
+    if (page) {
+      if (page.hand !== 'other' || page.startTick !== 29475) throw new Error('wrong journal grip at ' + tick);
+      held.push(tick);
+      if (folioAt(page, tick, world).turn01 === 1) turned.push(tick);
+    }
+    for (const e of stepped.events) {
+      if (e.kind === 'cue' && e.from === 'free:close:journal' && e.cue === 'P08') cue.push(tick);
+      if (e.kind !== 'table') continue;
+      if (e.act === 'roots.murals:light:murals' && e.event.kind === 'beat' &&
+          e.event.creature === 'insects' && e.event.does === -1) beats.push(tick);
+      if (e.act === 'sideroom.cell:read:journal' && e.event.kind === 'moved' && e.event.to === 'sideroom.read') open.push(tick);
+      if (e.act === 'free:close:journal' && e.event.kind === 'free' && e.event.cues.includes('P08')) close.push(tick);
+    }
   });
+  if (whole) {
+    expect(lit).toEqual([17750]);
+    expect(beats).toEqual([17750, 17759, 17783]);
+    expect(open).toEqual([29475]);
+    expect(held).toEqual(Array.from({ length: 300 }, (_, i) => 29475 + i));
+    expect(turned).toEqual(Array.from({ length: 144 }, (_, i) => 29631 + i));
+    expect(close).toEqual([29775]);
+    expect(cue).toEqual(close);
+    expect(aboard).toEqual([41418]);
+    expect(run).toMatchObject({ endedIn: 'escape.away', takeEndedIn: 'escape.away', refused: 0,
+      setBeside: 0, setBacksBoth: 0, setBacks: [], notSetBack: [], astray: [] });
+    expect(run.states.filter(s => s.personTick === null)).toEqual([]);
+  }
   return { ticks, inputs: his.digest('hex'), calls: calls.digest('hex'), stood: stood.digest('hex'), yawAndState: yawAndState.digest('hex') };
 }
 
@@ -81,12 +142,15 @@ describe('a coarse person at the desktop, who looks and presses once in so many 
     expect(run.stoppedBy).toBeNull();
     // He looked once in 12 ticks and not oftener.
     expect(run.looks * 12).toBe(run.ticks);
+    expect(run).toMatchObject({ ticks: 47184, endedIn: 'escape.away', refused: 0, offRoute: [] });
+    expect(run.setBacks.map(x => x.id)).toEqual(['The spiked logs', 'The spiked logs', 'The spider', 'The spider']);
     expect(run.offRoute.filter((id) => !run.setBacks.some((s) => s.inState === id || s.to === id))).toEqual([]);
   });
 
   it('a broken copy fails: at 20 ticks a look he does not come to the last state of the take', () => {
     const run = coarsePersonFollows(world, cfg.seed, preset, inputs, { every: 20, pace: 1, slow: 'all' }, IDLE_TICKS);
     expect(run.endedIn).not.toBe(run.takeEndedIn);
+    expect(run).toMatchObject({ ticks: 70320, endedIn: 'causeway.vines', takeEndedIn: 'escape.away' });
     expect(run.never.length).toBeGreaterThan(0);
   });
 
@@ -108,6 +172,8 @@ describe('the follower as he was, beside the whole take, with no number given', 
   });
 
   it('gives the same inputs, the same calls at the device and stands in the same places as before the number was there', () => {
+    expect(inputs.length).toBe(BEFORE_CLUES.ticks + 694);
+    expect(inputs.length).toBe(AS_HE_WAS.ticks);
     expect(sumsOf(inputs, preset, {})).toEqual(AS_HE_WAS);
   });
 
@@ -119,5 +185,6 @@ describe('the follower as he was, beside the whole take, with no number given', 
     expect(two.inputs).not.toBe(none.inputs);
     expect(two.calls).not.toBe(none.calls);
     expect(two.stood).not.toBe(none.stood);
+    expect(two.yawAndState).not.toBe(none.yawAndState);
   });
 });
