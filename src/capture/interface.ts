@@ -1287,7 +1287,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
     // The savings count the session's frames from its first, which draws the sun's shadow map.
     spare.begin();
-    return enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, frame, ended, side);
+    return enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, frame, ended, side, () => grey?.stopAhead());
   }, sessionFrame, mainSideAsked, active => {
     // The first frame on the other display may draw before the next tick.
     clearVisitHint();

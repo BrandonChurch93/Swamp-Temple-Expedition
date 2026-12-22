@@ -1070,6 +1070,89 @@ describe('session entry and teardown', () => {
     }
   };
 
+  for (const where of ['floor', 'pose', 'device', 'triggers', 'draw'] as const) {
+    it(`notifies the page on a failed ${where} read or draw without replacing the frame error`, async () => {
+      const { device, manager, state, times } = fixture();
+      const fault = Object.freeze({ where });
+      let fail = false;
+      let notices = 0;
+      const pull = device.pull.bind(device);
+      device.pull = values => {
+        if (fail && where === 'triggers') throw fault;
+        pull(values);
+      };
+      let visit!: Awaited<ReturnType<typeof enterSession>>;
+      await withXR(async () => state.session, async () => {
+        visit = await enterSession(device, manager, seconds => {
+          if (fail && where === 'draw') throw fault;
+          times.push(seconds);
+        }, () => { state.ended++; }, MAIN_HAND_SIDE, () => {
+          notices++;
+          throw new Error('Secondary error during cleanup.');
+        });
+      });
+
+      const send = state.loop!;
+      send(50, held);
+      send(150, held);
+      expect([times, notices]).toEqual([[0, 0.1], 0]);
+      const raise = (): never => { throw fault; };
+      fail = true;
+      if (where === 'floor') manager.getReferenceSpace = raise;
+      if (where === 'device') device.read = raise;
+      let caught: unknown;
+      try { send(250, where === 'pose' ? { ...held, getViewerPose: raise } : held); }
+      catch (error) { caught = error; }
+      expect(caught).toBe(fault);
+      expect([notices, times, state.ended, state.clears]).toEqual([1, [0, 0.1], 0, 0]);
+      fail = false;
+      await visit.leave();
+      send(350, { ...held, getViewerPose: raise });
+      expect([notices, state.ended, state.clears, state.session.ends]).toEqual([1, 1, 1, 1]);
+    });
+  }
+
+  it('does not retire upcoming scenery on refusal, a tracking gap, recovery or normal exit', async () => {
+    const { device, manager, state, times } = fixture();
+    let notices = 0;
+    const start = () => enterSession(device, manager, seconds => times.push(seconds),
+      () => { state.ended++; }, MAIN_HAND_SIDE, () => { notices++; });
+    const denied = new Error('No session.');
+    await withXR(async () => { throw denied; }, async () => {
+      await expect(start()).rejects.toBe(denied);
+    });
+    await withXR(async () => state.session, async () => {
+      const visit = await start();
+      const send = state.loop!;
+      send(0, held);
+      send(150, { ...held, getViewerPose: () => null });
+      send(2000, held);
+      send(2100, held);
+      await visit.leave();
+      send(2200, held);
+    });
+    expect([times, notices, state.ended, state.clears]).toEqual([[0, 0, 0.1], 0, 1, 1]);
+  });
+
+  it('does not notify for a frame whose session already ended inside the draw', async () => {
+    const { device, manager, state } = fixture();
+    let notices = 0;
+    await withXR(async () => state.session, async () => {
+      const visit = await enterSession(device, manager, () => {
+        state.session.finish();
+        throw new Error('Old frame.');
+      }, () => { state.ended++; }, MAIN_HAND_SIDE, () => { notices++; });
+      expect(() => state.loop!(0, held)).toThrow('Old frame.');
+      await visit.leave();
+    });
+    expect([notices, state.ended, state.clears, state.session.ends]).toEqual([0, 1, 1, 0]);
+  });
+
+  it('connects the frame error to the same queue as the flat draw', () => {
+    const page = read('src/capture/interface.ts');
+    expect(page).toContain('frame, ended, side, () => grey?.stopAhead());');
+  });
+
   it('does not touch the device or renderer without XR or when the request is denied', async () => {
     const { device, state, enter } = fixture();
     const denial = new Error('denied');

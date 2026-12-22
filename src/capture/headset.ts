@@ -586,8 +586,10 @@ export async function sessionOffered(allowed: boolean | null = null): Promise<bo
  * `each` are zero on the first such frame and on the first frame back after losing the viewer pose.
  * `mainSide` is the side of the walker's main hand, read once, here: the constant of ./hand-side.ts where no
  * control has given another. Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
+ * An error escaping an active frame can stop the display loop. Notify the caller before rethrowing;
+ * a missing pose is a normal gap, not a failure, and a session that has ended no longer owns the display.
  */
-export async function enterSession(device: HeadsetDevice, manager: SessionManagerLike, each: (elapsedSeconds: number) => void, ended: () => void, mainSide: Side = MAIN_HAND_SIDE): Promise<{ leave(): Promise<void> }> {
+export async function enterSession(device: HeadsetDevice, manager: SessionManagerLike, each: (elapsedSeconds: number) => void, ended: () => void, mainSide: Side = MAIN_HAND_SIDE, onFrameFailure?: () => void): Promise<{ leave(): Promise<void> }> {
   const xr = xrOfBrowser();
   if (!xr) throw new Error('This browser has no WebXR (navigator.xr): no session can be entered.');
   const session = await xr.requestSession(SESSION_MODE, { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
@@ -624,17 +626,24 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
     installingLoop = true;
     manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
       if (!started || stopped) return;
-      const tracked = readTracked(frame, manager.getReferenceSpace());
-      if (tracked === null) {
-        device.breakTriggerHold();
-        last = null;
-        return;
+      try {
+        const tracked = readTracked(frame, manager.getReferenceSpace());
+        if (tracked === null) {
+          device.breakTriggerHold();
+          last = null;
+          return;
+        }
+        device.read(tracked);
+        device.pull(readTriggers(frame));
+        const elapsed = last === null ? 0 : (timeMs - last) / 1000;
+        last = timeMs;
+        each(elapsed);
+      } catch (error) {
+        if (!stopped) {
+          try { onFrameFailure?.(); } catch { /* Preserve the frame error. */ }
+        }
+        throw error;
       }
-      device.read(tracked);
-      device.pull(readTriggers(frame));
-      const elapsed = last === null ? 0 : (timeMs - last) / 1000;
-      last = timeMs;
-      each(elapsed);
     });
     check();
     started = true;
