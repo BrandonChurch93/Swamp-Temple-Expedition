@@ -7,6 +7,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+import { HINTS, HintWatch, type Hints } from '../../core/hint-line.ts';
+import { settle } from '../../hands/slot.ts';
 import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { PIECES } from '../boardwalk/models.ts';
@@ -601,4 +603,133 @@ describe('the gate', () => {
     expect(new Set(a).size).toBeGreaterThan(rollTicks(world));
     expect(a[a.length - 1]).toEqual(a[a.length - 2]);
   });
+});
+
+describe('freeing both hands for the fitted disc, on display only', () => {
+  const tickHz = 1 / world.tickSeconds;
+  const first = 'Turn the disc with both hands.';
+  const again = 'Regrip and turn the same way.';
+  function view(machete: string, lantern: string, turnedDeg = 0, where = 'gate.fitted') {
+    const tools = { disc: 'done', machete, lantern };
+    const lies = Object.fromEntries(Object.entries(tools).filter(([, place]) => place === 'down').map(([id]) => [id, where]));
+    const tool = (place: string) => ({ place, pose: { p: [1, 0, -2] } });
+    const palm = (id: string, place: string) => ({ closed: place === 'hand', holds: place === 'hand' ? id : null });
+    const hands = {
+      things: { disc: { place: 'done' }, machete: tool(machete), lantern: tool(lantern) },
+      hands: { main: palm('machete', machete), other: palm('lantern', lantern) },
+      blade: machete === 'hand' ? { hand: 'main' } : null, light: lantern === 'hand' ? { hand: 'other' } : null,
+    };
+    const gate = { disc: 'fitted', turnedDeg, handsDeg: null, turning: false, rolledTicks: 0, closing: 'no' };
+    return { walker: { table: { at: 'gate.fitted', tools, lies } }, slots: { hands, gate } };
+  }
+  for (const headset of [false, true]) {
+    function delayed(state: unknown, hints: Hints = HINTS) {
+      const watch = new HintWatch(hints), wait = HINTS.afterSeconds * tickHz;
+      watch.shown(state, 0, tickHz, headset);
+      return watch.shown(state, wait, tickHz, headset);
+    }
+    it(`stows what is in hand first, including before any movement (headset: ${headset})`, () => {
+      for (const angle of [0, 19, -23]) {
+        expect(delayed(view('hand', 'rides', angle))).toBe('Stow the machete.');
+        expect(delayed(view('down', 'hand', angle))).toBe('Stow the lantern.');
+        expect(delayed(view('hand', 'hand', angle))).toBe('Stow the machete.');
+        expect(delayed(view('down', 'down', angle))).toBe('Pick up your machete.');
+        expect(delayed(view('rides', 'rides', angle))).toBe(angle === 0 ? first : again);
+        for (const place of ['gate.vines', 'gate.socket', 'gate.fitted']) {
+          expect(delayed(view('rides', 'down', angle, place))).toBe('Pick up your lantern.');
+        }
+      }
+      const switched = view('hand', 'rides').slots.hands;
+      const { main, other } = switched.hands;
+      const hands = { ...switched, hands: { main: other, other: main }, blade: { hand: 'other' } };
+      const state = view('hand', 'rides');
+      expect(delayed({ ...state, slots: { ...state.slots, hands } })).toBe('Stow the machete.');
+    });
+
+    it(`tracks the table through drop, pickup, stow and turn without changing the wait (headset: ${headset})`, () => {
+      // Use the gate's own released angle and settle each grasp against the resulting table.
+      const partial = turnDisc(stateIn(UNIT, tableBefore(turn.id)), -20, []);
+      const gate = slotOf(partial);
+      expect(gate.turnedDeg).toBeCloseTo(-20, 6);
+      expect(gate).toMatchObject({ disc: 'fitted', turning: false, handsDeg: null });
+      let walker = partial.walker.table;
+      expect(walker.at).toBe('gate.fitted');
+      let hands = settle(world, null, partial.walker, walker, true);
+      const watch = new HintWatch(), wait = HINTS.afterSeconds * tickHz;
+      expect(wait).toBe(12 * tickHz);
+      let time = partial.tick;
+      for (const [verb, words] of [['hold', 'Stow the lantern.'], ['set down', 'Pick up your lantern.'],
+        ['pick up', 'Stow the lantern.'], ['stow', again]] as const) {
+        const next = moveTool(world.table, walker, { verb, thing: 'lantern' });
+        expect(next.ok, next.why).toBe(true);
+        walker = next.walker;
+        const body = { ...partial.walker, table: walker, grip: { main: false, other: walker.tools.lantern === 'hand' } };
+        hands = settle(world, hands, body, walker, false);
+        const state = { walker: body, slots: { hands, gate } };
+        const before = JSON.stringify(state);
+        expect(watch.shown(state, time, tickHz, headset)).toBeNull();
+        expect(watch.shown(state, time + wait - 1, tickHz, headset)).toBeNull();
+        expect(watch.shown(state, time + wait, tickHz, headset)).toBe(words);
+        expect(watch.after(state, time + wait, tickHz)).toBe(first);
+        expect(JSON.stringify(state)).toBe(before);
+        expect(moveTool(world.table, walker, { verb: turn.verb, thing: turn.thing }).ok).toBe(verb === 'stow');
+        time += wait + 1;
+      }
+      const events: TickEvent[] = [];
+      const finished = turnDisc({ ...partial, walker: { ...partial.walker, table: walker } }, -95, events);
+      expect(actsIn(events)).toEqual([turn.id]);
+      expect(refusedIn(events)).toEqual([]);
+      expect(slotOf(finished).disc).toBe('home');
+      expect(finished.walker.table.at).toBe(turn.to);
+      expect(watch.shown(finished, time, tickHz, headset)).not.toBe(again);
+    });
+
+    it(`never prescribes an unproved action and reads the current grip (headset: ${headset})`, () => {
+      const state = view('rides', 'down', -14), { gate, hands } = state.slots;
+      for (const slots of [undefined, { gate }, { hands }, { gate, hands: { ...hands, light: { hand: 'other' } } },
+        { gate: { ...gate, disc: 'home' }, hands }, { gate: { ...gate, turnedDeg: NaN }, hands },
+        { gate: { ...gate, handsDeg: 0 }, hands }, { gate: { ...gate, turning: true }, hands },
+        { gate, hands: { ...hands, journal: {} } }, { gate, hands: { ...hands, spanner: { hand: 'main' } } },
+        { gate, hands: { ...hands, stones: { stones: [{ is: 'held', hand: 'other' }] } } },
+        { gate, hands: { ...hands, hands: { main: hands.hands.main } } }]) {
+        expect(delayed({ ...state, slots })).toBeNull();
+      }
+      const badDrop = view('down', 'rides');
+      badDrop.slots.hands.things.machete.pose.p[1] = Infinity;
+      expect(delayed(badDrop)).toBeNull();
+      const stale = view('rides', 'hand');
+      stale.slots.hands.things.lantern.place = 'rides';
+      expect(delayed(stale)).toBeNull();
+      const absent = view('hand', 'rides');
+      absent.walker.table.tools.disc = 'down';
+      expect(delayed(absent)).toBeNull();
+      expect(delayed(view('down', 'rides', 0, 'causeway.open'))).toBeNull();
+      for (const place of ['lost', 'found', 'other']) expect(delayed(view(place, 'rides'))).toBeNull();
+      const watch = new HintWatch(), wait = HINTS.afterSeconds * tickHz, held = view('hand', 'rides');
+      watch.shown(held, 0, tickHz, headset);
+      expect(watch.shown(held, wait, tickHz, headset)).toBe('Stow the machete.');
+      held.slots.hands.hands.main.closed = false;
+      expect(watch.shown(held, wait, tickHz, headset)).toBeNull();
+      held.slots.hands.hands.main.closed = true;
+      expect(watch.shown(held, wait, tickHz, headset)).toBe('Stow the machete.');
+      expect(watch.shown(held, 0, tickHz, headset)).toBeNull();
+      expect(watch.shown(held, wait - 1, tickHz, headset)).toBeNull();
+      expect(watch.shown(held, wait, tickHz, headset)).toBe('Stow the machete.');
+    });
+
+    it(`uses supplied words only and keeps tell priority (headset: ${headset})`, () => {
+      const held = view('rides', 'hand'), down = view('down', 'rides');
+      const rows = HINTS.rows.filter(r => r.act !== 'stow lantern');
+      expect(delayed(held, { ...HINTS, rows })).toBeNull();
+      expect(delayed(down, { ...HINTS, toolRecovery: undefined })).toBeNull();
+      const custom = HINTS.rows.map(r => r.act === 'stow lantern' ? { ...r, words: 'Hook the lamp.' } : r);
+      expect(delayed(held, { ...HINTS, rows: custom })).toBe('Hook the lamp.');
+      const plain = HINTS.rows.map(r => r.act === 'turn disc' ? { ...r, recovery: undefined } : r);
+      expect(delayed(held, { ...HINTS, rows: plain })).toBe('Stow the lantern.');
+      expect(delayed(view('rides', 'rides', 24), { ...HINTS, rows: plain })).toBe(first);
+      const tells = [{ tell: 'first', states: ['gate.fitted'], words: 'First.', standIn: true }];
+      expect(delayed(held, { ...HINTS, tells })).toBe('First.');
+      expect(delayed(down, { ...HINTS, tells })).toBe('First.');
+    });
+  }
 });

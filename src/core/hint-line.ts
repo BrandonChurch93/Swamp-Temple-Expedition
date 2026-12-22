@@ -199,20 +199,61 @@ function missedDisc(slot: HandsSlot | undefined, tools: Record<string, string>, 
   if (!slot || tools.disc !== place || Object.values(tools).includes('hand')) return false;
   const { main, other } = slot.hands ?? {};
   if (main?.closed !== true || main.holds !== null || other?.closed !== true || other.holds !== null) return false;
+  return clearOfProps(slot);
+}
+
+function clearOfProps(slot: HandsSlot): boolean {
   if (slot.journal !== undefined || (slot.spanner !== undefined && slot.spanner?.hand !== null)) return false;
   const stones = slot.stones?.stones;
   return slot.stones === undefined || (Array.isArray(stones) &&
     stones.every(stone => stone?.is === 'lies' || stone?.is === 'flies' || stone?.is === 'gone'));
 }
 
+/** A fitted disc cannot move until both tools ride. A blocked stroke can leave the angle at zero. */
+function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>): string | null {
+  const { tools, lies } = table;
+  const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
+  const gate = slots?.gate, slot = slots?.hands;
+  if (tools.disc !== 'done' || slot?.things?.disc?.place !== 'done' || lies?.disc !== undefined ||
+      gate?.disc !== 'fitted' || !Number.isFinite(gate.turnedDeg) || gate.handsDeg !== null ||
+      gate.turning !== false || gate.rolledTicks !== 0 || gate.closing !== 'no' || !clearOfProps(slot)) return null;
+
+  const main = slot.hands?.main, other = slot.hands?.other;
+  for (const palm of [main, other]) {
+    if (typeof palm?.closed !== 'boolean' || (palm.holds !== null &&
+        (!palm.closed || (palm.holds !== 'machete' && palm.holds !== 'lantern')))) return null;
+  }
+  const ids = ['machete', 'lantern'] as const;
+  for (const id of ids) {
+    const place = tools[id], thing = slot.things[id];
+    // A lost tool returns on its own. Do not send the walker after it or guess from partial state.
+    if ((place !== 'hand' && place !== 'rides' && place !== 'down') || thing?.place !== place) return null;
+    const grip = id === 'machete' ? slot.blade : slot.light;
+    const count = Number(main.holds === id) + Number(other.holds === id);
+    if (place === 'hand' ? count !== 1 || grip?.hand !== (main.holds === id ? 'main' : 'other')
+      : count !== 0 || grip !== null) return null;
+    // All three states share the forecourt (04-gate.ts). Do not suggest a pickup elsewhere.
+    if (place === 'down' ? !['gate.vines', 'gate.socket', 'gate.fitted'].includes(lies?.[id] ?? '') ||
+        !pickupPoint(thing.pose?.p) : lies?.[id] !== undefined) return null;
+  }
+
+  const held = ids.find(id => tools[id] === 'hand');
+  const down = ids.find(id => tools[id] === 'down');
+  const words = held ? hints.rows.find(r => r.act === 'stow ' + held && r.verb === 'stow' && r.thing === held)?.words
+    : down ? hints.toolRecovery?.[down]?.down : undefined;
+  return typeof words === 'string' && words.trim() ? words : null;
+}
+
 /** Use the current grip, not a remembered attempt: releasing or closing again need not change the table. */
-function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string): string {
+function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string): string | null {
   const { at, tools } = table;
   const turning = at === 'gate.fitted';
   if (!turning && at !== 'crossing.shallows' && at !== 'gate.backShallows') return owed;
   const verb = turning ? 'turn' : 'take';
   const row = hints.rows.find(r => r.act === verb + ' disc' && r.verb === verb && r.thing === 'disc' &&
     r.states.includes(at) && r.words === owed);
+  if (row && turning && ((tools.machete !== undefined && tools.machete !== 'rides') ||
+      (tools.lantern !== undefined && tools.lantern !== 'rides'))) return gearBeforeTurn(hints, state, table);
   const words = row?.recovery?.words;
   if (typeof words !== 'string' || !words.trim()) return owed;
   const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
