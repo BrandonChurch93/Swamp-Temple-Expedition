@@ -42,6 +42,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 12:44 AM MT. Verify Gate turn recovery after stowing a held or dropped tool. LATCH4024 is a reversible local proposal, not on f1283b68fd. Compare both directions, both tools and the visitor route. No transfer.
 - Open step: Dec 22, 1:39 AM MT. On 37ab22c1ea, interrupted turns recover in both directions. Verify ordinary pickup separately from fitting and turning. Trace the first difference in the upright replay before changing reach. Keep real play separate.
 - Open step: Dec 22, 2:40 AM MT. Gate branch only: 952 cases verified. Check the first lost disc grip against the guide and test wading across both submerged beds. Both test proposals type-check; neither ran. Do not change reach on speculation.
+- Open step: Dec 22, 3:41 AM MT. Check all eight new Gate tool hints on 0abfe79664. Verify supply and closure records for the separate desktop run. Prioritize ordinary visitor play. Keep older results separate. No repeat of stopped work.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: check whether the Boardwalk fall and the bed under the Crossing can take ordinary steps with no ground cue, or are intentionally silent. Continue disjoint eligible gameplay checks on b150e11954. The guided tests there did not start. Preserve all earlier stops and the desktop key route with no verdict. No repeated order or attempted workaround.
@@ -380,6 +381,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 12:44 AM MT. Same older unmarked Boardwalk and Gate views. Preview 06, Whole Experience, 960 by 540, silent 685.87 seconds. Neither shows the proposed fix. Updated Desktop Field Guide with disc recovery, fitting and turning.
 - Dec 22, 1:39 AM MT. Latest Pictures 1 and 2: earlier Boardwalk and Gate, 320 by 180. Preview 06, Whole Experience: earlier silent stepped replay with stand-ins, 960 by 540, 685.87 seconds. No new footage of the change.
 - Dec 22, 2:40 AM MT. Same earlier unmarked Boardwalk and Gate stills, Latest Pictures 1 and 2, 320 by 180. Preview 06, Whole Experience: silent stepped replay, 960 by 540, 685.87 seconds. Not a recording of the Gate branch.
+- Dec 22, 3:41 AM MT. Reattached earlier unmarked Boardwalk and Gate, 320 by 180, and silent stepped Preview 06 with stand-ins, 960 by 540. No new recording or hosted change.
 
 ## Clock
 
@@ -1549,6 +1551,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 12:44 AM MT. Disk: 106,270,720 bytes free. Preserve prior stops and processes. No lead checkout, install, cleanup or game launch. Earlier GPU shutdown and cost unknown, possibly continuing.
 - Dec 22, 1:39 AM MT. Disk: 80,453,632 bytes free at 1:38 AM. Same protections. No new GPU order. Shutdown and cost of the earlier application remain unknown and charges may continue.
 - Dec 22, 2:40 AM MT. Disk: 75,706,368 bytes free. Keep previous process and access protections. No new GPU order. Earlier shutdown and charges remain unknown.
+- Dec 22, 3:41 AM MT. Three runs never started. Supply needed 250,445,085 bytes above reserve, short by 44,479,261. Lead disk 62,648,320 available. All earlier holds remain. No cleanup, substitute or retry.
+- Compare the first different grip before changing anything about reach. The standing disc and wading tests are separate proposals, not results. A hosted walk and physical headset play remain unverified.
 - At 37ab22c1ea, 332 quick and 83 slow suites remain, including 14 movement. The three scene suites stopped before installation. Do not retry a stopped order. No checks carried to main.
 - No private update this turn. Ordinary play, the whole hosted walk, headset play, upright grip trace and both submerged beds in motion remain unverified. Keep unrun checks separate from completed tests.
 - At 37ab22c1ea: 336 quick and 83 slow suites remain, including 14 movement. No pass carried between revisions. Preserve stopped setup, process and access checks. No join. Export did not start.
@@ -1625,6 +1629,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 ## Running jobs
 
 - Dec 22, 2:40 AM MT. Orders closed. FERN4037-D independently verified. SHORE4040-S stopped in preparation, before installation. No retry. Both proposed tests checked statically only. No launch on the lead.
+- Dec 22, 3:41 AM MT. No open orders. Desktop evidence preserved. No lead launch, new GPU job or service update. Earlier GPU shutdown and charges unknown.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1841,6 +1846,11 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | glade_desktop_runner, jungle_hands_runner, canoe_desktop_runner, willow_passage_runner | Dec 22, 1:39 AM MT | Supply, OAR and ECHO | Closed. No tests credited. |
 | glade_ripple_runner | Dec 22, 2:40 AM MT | FERN4037-D | 35 verified on the separate Gate revision. Idle. |
 | shore_scene_runner | Dec 22, 2:40 AM MT | SHORE4040-S | Supply state stopped before installation. All three suites unstarted. Idle. |
+| alder_action_runner | Dec 22, 3:41 AM MT | HOLLY4052-D | Six desktop groups returned. Raw checks passed. Final audit open. Idle. |
+| willow_guide_runner | Dec 22, 3:41 AM MT | FIRBANK4053-S | Stopped before delivery. No retry. |
+| alpine_path_runner | Dec 22, 3:41 AM MT | ALPINE4053-P | Supply unavailable. Unstarted. Idle. |
+| garden_entry_runner | Dec 22, 3:41 AM MT | GARDEN4053-B | Supply unavailable. Unstarted. Idle. |
+| larch_boat_runner | Dec 22, 3:41 AM MT | LARCH4053-T | Supply unavailable. Unstarted. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5353,6 +5363,15 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 3:41 AM MT · Help at the round door
+
+- MEASURED. On agent/gate-grip-recovery only, 37ab22c1ea: 969 cases in 84 suites. Added 17 around accidental cuts, hands and animal cues. Quick 731 in 72. Slow 238 in 12, including 168 movement checks in four.
+- BANYAN4047-B recorder stopped during clone, outcome unknown. EGRET4047-E misread a comment as an import, stopped before npm. Neither counts. No repeat.
+- Separate agent/gate-tool-prompts at 0abfe79664614a2a34f43ab63048920ec5e38efb. After twelve seconds, tell the walker to put away or retrieve a tool before turning the fitted disc. Immediate messages unchanged. Type checks clear. Eight new cases unrun.
+- HOLLY4052-D on that change: independently matched 29, 4, 40, 134, 66 and 73 raw passes across 35 suites. Checked commands, 123 waits, 14906 samples and snapshots. Not the eight new cases. Finish supply and closure review before formal credit.
+- COVE4050-G stopped before checkout for disk space. JUNIPER, ORCHARD and WILLOWBANK4051 ended at preparation. Boardwalk inputs corrected before sealing the 4053 plans. FIRBANK4053-S declined for space; all three runners confirmed no launch.
+- No gameplay merge, trial draw, render, private update or new sound. Quality paused: 95.955078 of 156 hours. Ledger 1937 of 3000. Compaction during records. Continue from out/work/dec19-0905-instruments/resume4054.md.
 
 ### Dec 22, 2026, 2:40 AM MT · Walking with tools, wading and picking the disc up again
 
