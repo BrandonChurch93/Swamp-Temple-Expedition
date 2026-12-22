@@ -433,3 +433,95 @@ describe('the right wall of the flooded room, with the desktop controls', () => 
     expect(refusedIn(walk.events)).toEqual([]);
   });
 });
+
+describe('the freed idol, with the desktop controls', () => {
+  it('needs a fresh grip after a miss, even if an empty fist moves into reach', () => {
+    const walk = new Walk({ page: true, desk: true });
+    const { of, events } = walk, { config } = of.sources, hz = config.clock.tickHz;
+    const e = config.engine as unknown as Record<string, number>;
+    const d = new DesktopDevice({
+      eyeHeightM: config.walk.eyeHeightM, mouseDegreesPerPixel: e.desktopMouseDegreesPerPixel,
+      pitchLimitDegrees: e.desktopPitchLimitDegrees, loweredHeadM: e.desktopLoweredHeadM,
+      handSideM: e.desktopHandSideM, handDownM: e.desktopHandDownM, handNearM: e.desktopHandNearM,
+      handFarM: e.desktopHandFarM, handWheelStepM: e.desktopHandWheelStepM,
+      handRestDownM: e.desktopHandRestDownM, handRestNearM: e.desktopHandRestNearM,
+      keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, hz),
+    });
+    // Set up the completed cut and stow the tools through the table. From the
+    // chamber entrance on, the same keys and mouse as the page drive every tick.
+    let table = tableIn('heart.freed');
+    for (const thing of ['machete', 'lantern']) {
+      if (table.tools[thing] !== 'hand') continue;
+      const stowed = step(of.table, table, { verb: 'stow', thing });
+      expect(stowed.ok).toBe(true);
+      table = stowed.walker;
+    }
+    walk.now = stateIn('heart', table, of);
+    const frame = () => { walk.now = tick(walk.now, d.take(), events, of); };
+    const face = (yaw: number) => d.mouseMove((walk.now.walker.rig.yawDeg - yaw) / e.desktopMouseDegreesPerPixel, 0);
+    const tap = (key: string) => { expect(d.key(key, true)).toBe(true); d.key(key, false); };
+    const path = pathOf('heart'), [x, y, z] = path[path.length - 1];
+    const stride = config.walk.walkSpeedMps * of.tickSeconds;
+    d.key('KeyW', true);
+    for (const p of [...path.slice(1, -1), [x - e.desktopHandSideM, y, z]]) {
+      for (let i = 0; i < 8 * hz && farFrom(walk.now, p) > stride; i++) {
+        const [fx, , fz] = walk.now.walker.feet;
+        face(headingOf(p[0] - fx, p[2] - fz));
+        frame();
+      }
+      expect(farFrom(walk.now, p)).toBeLessThanOrEqual(stride);
+    }
+    d.key('KeyW', false);
+    face(0);
+    tap('KeyR');
+    frame();
+    expect(walk.at).toBe('heart.freed');
+    expect(walk.tools).toMatchObject({ idol: 'found', machete: 'rides', lantern: 'rides', disc: 'done' });
+    const tool = of.table.tools.find(t => t.id === 'idol')!;
+    const gap = () => gapToThing(of, tool, walk.hands.things.idol.pose!, walk.hands.hands.main.pose.p);
+    const takes = () => walk.log.filter(l => l.input.thing === 'idol');
+    const water = () => (walk.now.slots.escape as { water: number }).water;
+    expect(gap()).toBeGreaterThan(handNumbers(of).reachM);
+    const watch = new HintWatch();
+    const beat = () => {
+      frame();
+      return watch.shown(walk.now, walk.now.tick, hz, false, null, () => d.discCue());
+    };
+    const retry = 'F: open. Stand close, just left of the idol. Look level. Tap R then E. Tap M 12 times. F: grip.';
+    const ordinary = 'Take the jade idol.';
+    tap('KeyF');
+    for (let i = 0; i < hz * HINTS.afterSeconds; i++) expect(beat()).toBeNull();
+    expect(beat()).toBe(retry);
+    expect(walk.hands.hands.main).toMatchObject({ closed: true, holds: null });
+    const reach = (words: string) => {
+      tap('KeyR');
+      expect(beat()).toBe(words);
+      tap('KeyE');
+      expect(beat()).toBe(words);
+      for (let i = 0; i < 12; i++) {
+        tap('KeyM');
+        expect(beat()).toBe(words);
+      }
+      expect(gap()).toBeLessThan(handNumbers(of).reachM);
+      expect(walk.at).toBe('heart.freed');
+      expect(walk.tools.idol).toBe('found');
+      expect(takes()).toEqual([]);
+      expect(water()).toBe(-1);
+    };
+    reach(retry);
+    expect(walk.hands.hands.main).toMatchObject({ closed: true, holds: null });
+    tap('KeyF');
+    expect(beat()).toBe(ordinary);
+    reach(ordinary);
+    tap('KeyF');
+    expect(beat()).toBeNull();
+    expect(takes()).toMatchObject([{ by: 'hands', input: { verb: 'take', thing: 'idol' }, ok: true }]);
+    expect(walk.at).toBe('escape.altar');
+    expect(walk.tools.idol).toBe('hand');
+    expect(walk.hands.hands.main).toMatchObject({ closed: true, holds: 'idol' });
+    expect(beat()).toBeNull();
+    expect(water()).toBeGreaterThanOrEqual(0);
+    expect(takes()).toHaveLength(1);
+    expect(refusedIn(events)).toEqual([]);
+  });
+});

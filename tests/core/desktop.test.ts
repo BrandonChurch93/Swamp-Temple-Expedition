@@ -1247,3 +1247,115 @@ describe('turning a fitted disc on the flat page', () => {
     });
   });
 });
+
+describe('the desktop after the last root is cut', () => {
+  const hz = (readRawConfig(ROOT) as { clock: { tickHz: number } }).clock.tickHz;
+  const due = HINTS.afterSeconds * hz;
+  const ordinary = 'Take the jade idol.';
+  const retry = 'F: open. Stand close, just left of the idol. Look level. Tap R then E. Tap M 12 times. F: grip.';
+  const noTurn = () => { throw new Error('No disc turn at the altar'); };
+
+  function miss(carry = false) {
+    const tools = { idol: 'found', disc: 'done', machete: 'rides', lantern: carry ? 'hand' : 'rides' };
+    const table = { at: 'heart.freed', tools, lies: {} };
+    const main = { closed: true, holds: null, pose: { p: [-0.1, 0.5, -46.35] } };
+    const other = { closed: carry, holds: carry ? 'lantern' : null, pose: { p: [-0.54, 0.5, -46.35] } };
+    const things = {
+      idol: { place: 'found', pose: { p: [-0.1, 0.25, -46.9] } },
+      machete: { place: 'rides', pose: { p: [-0.12, -0.05, -45.9] } },
+      lantern: { place: tools.lantern, pose: { p: [-0.54, 0, -45.9] } },
+      disc: { place: 'done', pose: null },
+    };
+    const hands = { hands: { main, other }, things, blade: null, light: carry ? { hand: 'other' } : null };
+    return { walker: { table }, slots: { hands } };
+  }
+
+  it('waits for the normal delay and retires the keys on opening, in a session or off the live page', () => {
+    expect(HINTS.afterSeconds).toBe(12);
+    expect(due).toBe(720);
+    expect(retry.length).toBeLessThanOrEqual(KEY_LIST_WIDTH);
+    const { handNearM, handFarM, handWheelStepM } = numbers;
+    expect(handNearM + 11 * handWheelStepM).toBeLessThan(handFarM);
+    expect(handNearM + 12 * handWheelStepM).toBeCloseTo(handFarM, 10);
+    for (const carry of [false, true]) {
+      const state = miss(carry), watch = new HintWatch();
+      const show = (t: number) => watch.shown(state, t, hz, false, null, noTurn);
+      expect(show(0)).toBeNull();
+      expect(show(due - 1)).toBeNull();
+      expect(watch.after(state, due, hz)).toBe(ordinary);
+      expect(watch.shown(state, due, hz, true, null, noTurn)).toBe(ordinary);
+      expect(watch.shown(state, due, hz)).toBe(ordinary);
+      expect(show(due)).toBe(retry);
+      expect(state).toEqual(miss(carry));
+      state.slots.hands.hands.main.closed = false;
+      expect(show(due + 1)).toBe(ordinary);
+      state.slots.hands.hands.main.closed = true;
+      expect(show(due + 2)).toBe(retry);
+      expect(show(0)).toBeNull();
+    }
+  });
+
+  it('keeps stowing and tells first, resets on tool changes and stops at the start of the escape', () => {
+    const state = miss(), table = state.walker.table, watch = new HintWatch();
+    const show = (t: number) => watch.shown(state, t, hz, false, null, noTurn);
+    table.tools.machete = 'hand';
+    expect(show(0)).toBeNull();
+    expect(show(due)).toBe('Stow the machete.');
+    table.tools.machete = 'rides';
+    expect(show(due + 1)).toBeNull();
+    expect(show(2 * due)).toBeNull();
+    expect(show(2 * due + 1)).toBe(retry);
+    const tell = { tell: 'at the altar', states: [table.at], words: 'Wait here.', standIn: true };
+    const message = new HintWatch({ ...HINTS, tells: [tell] });
+    expect(message.shown(state, 0, hz, false, null, noTurn)).toBe(tell.words);
+    expect(message.shown(state, due, hz, false, null, noTurn)).toBe(tell.words);
+    table.at = 'escape.altar';
+    table.tools.idol = 'hand';
+    expect(show(2 * due + 2)).toBeNull();
+    expect(show(3 * due + 2)).toBeNull();
+    table.at = 'heart.freed';
+    table.tools.idol = 'found';
+    expect(show(3 * due + 3)).toBeNull();
+    expect(show(4 * due + 2)).toBeNull();
+    expect(show(4 * due + 3)).toBe(retry);
+  });
+
+  it('does not mistake an occupied hand, an incomplete pose or a misplaced tool for a miss', () => {
+    const { walker: { table }, slots: { hands } } = miss();
+    const { main, other } = hands.hands, { things } = hands;
+    const line = (slot: unknown, facts: unknown = table, hints = HINTS) => {
+      const w = new HintWatch(hints), state = { walker: { table: facts }, slots: { hands: slot } };
+      w.shown(state, 0, hz, false, null, noTurn);
+      return w.shown(state, due, hz, false, null, noTurn);
+    };
+    expect(line(undefined)).toBe(ordinary);
+    for (const change of [
+      { hands: { main } }, { hands: { main: { ...main, holds: 'machete' }, other } },
+      { hands: { main: { ...main, pose: null }, other } }, { hands: { main, other: { ...other, holds: 'lantern' } } },
+      { blade: { hand: 'main' } }, { light: { hand: 'other' } }, { journal: { hand: 'main' } },
+      { spanner: { hand: 'main' } }, { stones: { stones: [{ is: 'held', hand: 'main' }] } },
+      { things: undefined }, { things: { ...things, idol: { ...things.idol, pose: { p: [0, NaN, 2] } } } },
+      { things: { ...things, disc: { place: 'hand' } } }, { things: { ...things, machete: { place: 'down' } } },
+      { things: { ...things, lantern: { place: 'rides', pose: null } } },
+    ]) expect(line({ ...hands, ...change })).toBe(ordinary);
+    for (const lies of [undefined, [], { idol: table.at }, { lantern: table.at }, { machete: table.at }]) {
+      expect(line(hands, { ...table, lies })).toBe(ordinary);
+    }
+    for (const change of [{ machete: 'down' }, { lantern: 'hand' }, { lantern: 'lost' }, { disc: 'found' }]) {
+      expect(line(hands, { ...table, tools: { ...table.tools, ...change } })).toBe(ordinary);
+    }
+    const carried = miss(true);
+    carried.slots.hands.hands.other.closed = false;
+    expect(line(carried.slots.hands, carried.walker.table)).toBe(ordinary);
+    expect(line(hands, { ...table, tools: { ...table.tools, idol: 'hand' } })).toBeNull();
+    const rows = HINTS.rows.map(r => r.desktopMiss ? { ...r, desktopMiss: { ...r.desktopMiss, words: ' ' } } : r);
+    expect(line(hands, table, { ...HINTS, rows })).toBe(ordinary);
+    // A "hold" is only owed from the belt: the ordinary rules suppress that row entirely.
+    const belt = HINTS.rows.map(r => r.desktopMiss ? { ...r, verb: 'hold' } : r);
+    expect(line(hands, table, { ...HINTS, rows: belt })).toBeNull();
+    for (const wrong of [{ act: 'take blade' }, { verb: 'cut' }, { thing: 'other' }]) {
+      const rows = HINTS.rows.map(r => r.desktopMiss ? { ...r, ...wrong } : r);
+      expect(line(hands, table, { ...HINTS, rows })).toBe(ordinary);
+    }
+  });
+});

@@ -26,6 +26,8 @@ export interface HintRow {
   /** Display only, in place of an already owed disc gesture. */
   recovery?: { words: string; desktop?: string; standIn: boolean };
   desktopTurn?: { turn: string; reset: string; missed?: string; standIn: boolean };
+  /** Replaces only the owed pickup line on the live desktop, never in a session. */
+  desktopMiss?: { words: string; standIn: boolean };
   pickupRecovery?: { desktop: string; loweredDesktop?: string; headset: string; approach: string; standIn: boolean };
   /** Show the way past the still logs before the door reaches its last gap. */
   beforeGap?: { words: string; standIn: boolean };
@@ -208,6 +210,31 @@ function clearOfProps(slot: HandsSlot): boolean {
   const stones = slot.stones?.stones;
   return slot.stones === undefined || (Array.isArray(stones) &&
     stones.every(stone => stone?.is === 'lies' || stone?.is === 'flies' || stone?.is === 'gone'));
+}
+
+/** A miss at the altar is a closed, empty main palm, not just a long wait.
+ * Leave the other hand free to carry the light. Never infer a miss from a
+ * missing pose, a tool on the floor or contradictory inventory. */
+function missedIdol(state: unknown, table: NonNullable<ReturnType<typeof tableOf>>): boolean {
+  const { tools, lies } = table;
+  if (tools.idol !== 'found' || tools.machete !== 'rides' || tools.disc !== 'done' ||
+      (tools.lantern !== 'rides' && tools.lantern !== 'hand') ||
+      !lies || typeof lies !== 'object' || Array.isArray(lies) || Object.keys(lies).length) return false;
+  const slot = (state as { slots?: { hands?: HandsSlot } }).slots?.hands;
+  if (!slot || slot.blade !== null || !clearOfProps(slot) ||
+      slot.things?.disc?.place !== 'done' || slot.things.disc.pose !== null) return false;
+  const { main, other } = slot.hands ?? {};
+  if (main?.closed !== true || main.holds !== null || typeof other?.closed !== 'boolean' ||
+      !pickupPoint(main.pose?.p) || !pickupPoint(other.pose?.p)) return false;
+  if (tools.lantern === 'hand'
+    ? !other.closed || other.holds !== 'lantern' || slot.light?.hand !== 'other'
+    : other.holds !== null || slot.light !== null) return false;
+  for (const id of ['idol', 'machete', 'lantern']) {
+    const thing = slot.things[id];
+    if (thing?.place !== tools[id] || !pickupPoint(thing.pose?.p)) return false;
+  }
+  return Object.keys(tools).every(id => id === 'lantern' || tools[id] !== 'hand') &&
+    Object.entries(slot.things).every(([id, thing]) => thing?.place && thing.place === tools[id]);
 }
 
 /** A fitted disc cannot move until both tools ride. A blocked stroke can leave the angle at zero. */
@@ -497,6 +524,13 @@ export class HintWatch {
         const words = row?.beforeGap?.words;
         if (typeof words === 'string' && words.trim()) owed = words;
       }
+    }
+    if (!inHeadset && cue && owed !== null && table && at === 'heart.freed') {
+      // Only a live desktop supplies the disc reader. Do not sample it at the altar.
+      const row = this.hints.rows.find(r => r.act === 'take idol' && r.verb === 'take' &&
+        r.thing === 'idol' && r.states.includes(at) && r.words === owed);
+      const words = row?.desktopMiss?.words;
+      if (typeof words === 'string' && words.trim() && missedIdol(state, table)) owed = words;
     }
     return tellLine(this.hints, state, inHeadset) ?? owed;
   }
