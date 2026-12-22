@@ -47,6 +47,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 6:33 AM MT. On the separate desktop guidance revision, check the first lost grip in ordinary play, then the return door and restart. Keep the two-hand integration, Crossing, Boardwalk, hosted walk and physical headset checks open. No change to reach or transfer of results.
 - Open step: Dec 22, 7:29 AM MT. Check the first missed grip, recovery from crouching and a fresh turn at the fitted Gate disc. Keep the proposal separate. Prioritize visitor play through the boat and restart.
 - Open step: Dec 22, 8:28 AM MT. The Crossing test now distinguishes the last plank from the bed. Check first missed grip and wading in visitor play. Keep the proposal separate; no hosted or headset result.
+- Open step: Dec 22, 9:23 AM MT. Check the first underwater disc lift on both approaches, including a miss, recovery and carry. Verify the new desktop hint in ordinary play. Keep the proposal separate from the working address.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -391,6 +392,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 6:33 AM MT. Earlier unmarked Boardwalk and Gate, 320 by 180. Earlier silent Preview 06, Whole Experience, 960 by 540, 685.87 seconds, stepped with stand-ins. Not footage of this change. Both field guides now explain leaving the corner on the way back.
 - Dec 22, 7:29 AM MT. Same earlier unmarked Boardwalk and Gate, silent stepped Preview 06, and an updated Desktop Field Guide covering missed grips. No new capture. The pictures and video do not show the proposed change.
 - Dec 22, 8:28 AM MT. Latest Picture 1 and 2: earlier Boardwalk and open Gate, unmarked, 320 by 180. Preview 06 is the earlier silent stepped walk. None shows this proposal.
+- Dec 22, 9:23 AM MT. Reattached the earlier unmarked Boardwalk and Gate stills and silent stepped Preview 06. No new footage. The Desktop Field Guide now distinguishes the first lift from retrieving a dropped disc.
 
 ## Clock
 
@@ -1566,6 +1568,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 6:33 AM MT. Lead free 16,678,912 bytes at 6:32. No lead checkout, install, game, cleanup or pruning. Separate guidance revision: 356 quick and 88 slow suites, including all 18 movement suites, remain outside the reported passes. Boardwalk lacks its final unchanged-build check. Keep previous stops.
 - Dec 22, 7:29 AM MT. Lead disk 13,393,920 bytes free, below the 14,000,000 minimum for orders. No new orders, local game, checkout, install, cleanup or pruning. Keep previous holds.
 - No passes on the missed-grip parent. Dec 22, 8:28 AM MT: on its child 52f50769cf, 398 quick and 95 slow suites remain outside three reported passes, including all 18 slow movement suites. No transfer to main.
+- Dec 22, 9:23 AM MT. All 401 quick and 95 slow suites, including 18 movement suites, remain unverified on d99fec313f. No eligible test machine confirmed. Do not borrow passes, repeat stopped work or lower the space minimum.
+- Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
 - Lead free 15,036,416 bytes at 8:28 AM MT. Keep the 14,000,000 order reserve plus the full cost of each order. Preserve earlier stops. No further cleanup under the spent ruling.
 - Verify standing pickup, Boardwalk, both clues, return door and restart in ordinary play. Keep the hosted walk and physical headset separate.
 - Compare the first different grip before changing anything about reach. The standing disc and wading tests are separate proposals, not results. A hosted walk and physical headset play remain unverified.
@@ -1650,6 +1654,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 6:33 AM MT. All eight orders closed. No new GPU job, render, upload or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. The wake-up remains active every 15 minutes.
 - Dec 22, 7:29 AM MT. No open orders or new GPU job, game deployment, gameplay merge or render. Earlier GPU shutdown and charges UNKNOWN. Wake active every 15 minutes.
 - Dec 22, 8:28 AM MT. No open orders. No deployment, gameplay merge, paid sound, new GPU work or render. Earlier GPU shutdown and cost UNKNOWN.
+- Dec 22, 9:23 AM MT. No open orders or test runs. Wake active every 15 minutes. No new GPU work, render, purchase, gameplay merge or deployment. Earlier GPU shutdown and charges UNKNOWN.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1888,6 +1893,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | willow_passage_runner | Dec 22, 8:10 AM MT | ESTUARY4106-W | Initial Crossing height assertion failed on parent. No credit. Closed. |
 | river_steps_runner | Dec 22, 8:28 AM MT | FORD4114-R | 25 step cases reported on 52f50769cf. Idle. |
 | shore_scene_runner | Dec 22, 8:28 AM MT | LOCK4114-S | 81 desktop and 5 hand cases reported on 52f50769cf. Idle. |
+| Lead | Dec 22, 9:23 AM MT | agent/shallows-first-lift | Separate proposal, awaiting checks on its own revision. No runner assigned. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5400,6 +5406,20 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 9:23 AM MT · The first lift in the shallows
+
+- MEASURED: agent/shallows-first-lift d99fec313f7fceaf97867908d01377a544088fbf, child of 52f50769cff24a12a38f3c7a00686cd7f73befb9. The remote revision, tree and changed blobs match the manifest. TypeScript 5.9.3: 278 roots, 1,110 inputs, zero diagnostics before and after. Three new cases written, not executed.
+- The desktop hint after a miss reads: “Open both hands. Tap R, hold C, look level and step close. Tap F then G.” The existing 12-second wait remains. No change to grip distance, headset directions or the puzzle.
+- On either approach the hint requires two empty fists, stowed tools, valid positions and the disc on its original bed. A dropped disc needs a different angle. Checked against the controls, not live play.
+- MEASURED from geometry only: at the same centered position, the palm is 39.37 cm from the disc crouching level, 68.79 cm crouching at 45 degrees down, 90.36 cm standing level. Pickup limit: 55 cm.
+- Standing with both hands fully extended and looking 45 degrees down gives 23.52 cm there. The guide gives both approaches, conditional on the listed controls. No visitor, hosted or headset result.
+- STATED on the parent: VOYAGE4119-W, INLET4119-S and RIVER4119-R stopped for space before testing. No credit for 53 quick or ten slow suites, seven of them movement. The extra brief's identity on INLET remains unknown.
+- Capacity only: HANDS4130-C, WADE4130-L and DAWN4130-R unavailable. No runner with confirmed space and existing supplies for the new revision. No order outstanding. No carryover of the 111 earlier reported cases.
+- Dec 22, 8:47 AM MT: one reversible release of 68 duplicate outbound lists for 34 expired appointments. Free space rose from 14,487,552 to 19,668,992 bytes. Rechecked all retained originals, including 88 earlier ones. No further authority.
+- Restoration record: out/work/dec19-0905-instruments/2586/dock4118.md and dock4118.tsv. Lead free 17,833,984 bytes at 9:23 AM MT. Keep the 14,000,000 reserve beyond order and return costs. No further cleanup or pruning.
+- Fetched and merged fast-forward only at 7d5e0dc1dc. Only progress differs from gameplay 348483bb34. Quality paused at 95.955078 of 156 hours. Ledger rechecked: 69 kept, 1,937 of 3,000 spent, 1,063 unspent. Further sound not approved.
+- Next: verify visitor conditions before launch, then check first pickup, drop, recovery, turn and the whole walk through restart. Keep prior stops. Continue from out/work/dec19-0905-instruments/resume4131.md.
 
 ### Dec 22, 2026, 8:28 AM MT · The submerged plank and the missed grip
 
