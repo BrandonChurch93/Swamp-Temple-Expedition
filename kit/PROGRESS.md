@@ -35,7 +35,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 18, 2026, 3:00 PM MT. The packed walk is on main. Local replay events match. Check the causeway return before joining it; then check the water notices and the private working copy.
 - Open step: Dec 18, 2026, 4:14 PM MT. The causeway return is on main. The local walk reached the boat. The private update is unconfirmed. Check the room water at a second height and across the side passage.
 - Open step: Dec 18, 2026, 9:52 PM MT. Room water landed. The stepped browser walk reached the boat locally. No upload started. Check the mural clue and the return path as played. Live verification remains open.
-- Open step: keep agent/flat-resume separate. Supply verified inputs for new scene checks on this revision. No changed assertions or borrowed results. Full quick and required slow checks before joining.
+- Open step: Dec 21, 6:49 PM MT. Fix three red checks on agent/perform-reading. Inspect the right and left hand lowering at the picture stop and the low roof at the reading stop. Keep those assertions and the exact coarse follower reference. Keep agent/flat-resume separate. Unmerged. No transfer of passes.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
 - Open step: test ordinary play from entry through both pickups, Boardwalk, focus, pause over one second, the first resumed frame, fresh movement, three visible cuts, settled fall and walking through. Preserve previous failures.
 - Open step: compare each first displayed cut with the same stroke later. Distinguish shape loading and the three cut wood maps from visible motion. No repeat of an earlier job, retrieval or probe.
@@ -361,6 +361,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 21, 3:54 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Earlier unmarked replay. Both field guides updated. No new render.
 - Dec 21, 4:53 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. No newer whole pictures returned. Prior replay, not these keyboard runs.
 - Dec 21, 5:48 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Previous unmarked replay with stand-ins. No new rendered walk.
+- Dec 21, 6:45 PM MT. Latest Picture 1, Boardwalk at 4440; Latest Picture 2, Gate at 13860; silent Preview 06, Whole Experience. Earlier unmarked replay, not a recording of the revised guide or controls. No new whole frame verified.
 
 ## Clock
 
@@ -1518,10 +1519,10 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 255,148,032 bytes free Dec 21, 5:48 PM MT. Below reserve. Preserve modified parent and all holds. No lead project launch, incoming execution, install, checkout, shared memory or pruning.
-- The recorded walk missed the mural and closed the journal early. A guided alternative has numerical checks only. Visible recovery, the return and the ending still need ordinary play.
-- On the pause fix, 99 of 401 quick suites and 17 of 18 movement suites green. Camera needs the missing light-scene.ts. Edges lacks a verdict. Keep all 95 slow obligations, including movement.
-- Exclude the 33 suites without the required switch. Verify actual model and test inputs for Landing, Boardwalk, Crossing, Causeway and Gate before any new run. No empty substitutes.
+- Disk: 249,356,288 bytes free Dec 21, 6:45 PM MT. Below reserve. Preserve modified parent and all holds. No lead project launch, incoming execution, install, checkout, shared memory or pruning.
+- The recorded walk missed the mural and closed the journal early. Seven new checks on the separate guided route. Check the whole run, reach, the returned view of the ring order and both ends of the page after the turn. Visible reading, recovery and ending remain unverified.
+- On the pause fix: 118 of 401 quick suites and 17 of 18 movement suites green before the active orders. Camera needs the correct tracked light-scene.ts. Edges lacks a verdict. Retain the 95 required slow suites, including movement, all earlier failures and 33 exclusions.
+- The rendered visitor check failed. No verified frame or cause. No more reads or retries of that job. Keep the first displayed frame after resume and three visible swings separate from the undrawn controls check.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
@@ -1587,8 +1588,8 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 ## Running jobs
 
-- Dec 21, 5:48 PM MT. No open test, upload, retrieval, GPU or render order. Both preflight stops stand. No repeats. Wake every fifteen minutes, skip overlaps.
-- No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
+- Dec 21, 6:49 PM MT. SOUNDINGS3921-G returned red. BACKCHANNEL3923-W returned. RIVULET3922-C only: escape and logs through 8:32 PM MT or first nonpass. No repeats.
+- No open upload, retrieval, GPU or render order. No private update confirmed. Older GPU application stop and costs unknown. Wake every fifteen minutes, skip overlaps.
 
 ## Running agents
 
@@ -1711,7 +1712,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | start_page_builder | Dec 20 | static review | Cut wood texture timing reviewed independently. Idle. |
 | rain_loading_engineer | Dec 20 | agent/core-ahead-3093 | Eleven tests prepared. Unexpected activity before launch. Stopped. |
 | deluge_loading_runner | Dec 20 | agent/core-ahead-deluge | Run ended. Closing checks failed. Held, idle. |
-| marina_custodian | Dec 21 | MARSH3868-R and PALM3875-S | Rendered check red. Incomplete evidence. Managed read denied. No retry. Idle. |
+| marina_custodian | Dec 21 | MARSH3868-R, PALM3875-S, SPILL3908-M | Rendered check red. No usable frames confirmed. No additional reads or retry. Idle. |
 | inlet_numerical_host | Dec 21 | SWIFT3783-A, TACK3787-A, NARROWS3789-A, FOREDECK3790-A | Samples returned. First continuous run red. Revised preflight stopped, no launch. Idle. |
 | inlet_numerical_host | Dec 21 | Continuous keyboard route | Observations returned. Idle. No further order. |
 | estuary_numerical_host | Dec 21 | MOORING3815-A and CREEKSIDE3824-A | Observations returned. Idle. No continuing permission. |
@@ -1719,11 +1720,12 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | firth_sampler | Dec 21 | BANK3778-B | Text review returned. No launch or push. |
 | grove_capture_builder | Dec 21 | Disc pickup | Text review returned. Appointment ended at 7:03 AM MT. Idle. No launch or push. |
 | moss_controls_runner | Dec 21 | agent/creek3635-hints | Eligibility review returned. Local a00459cabf remains separate. Idle. |
-| spring_browser_observer | Dec 21 | SHORE3832-B, COVE3835-B, TILLER3841-B | Component records returned. No rendered play or continuing order. Idle. |
+| spring_browser_observer | Dec 21 | SHORE3832-B, COVE3835-B, TILLER3841-B, observer review | Review returned. No additional launch. Idle. |
 | estuary_types_runner | Dec 21 | BASIN3827-E, agent/capture-fairway | 0d5319b39c separate. Observer 41265b14ce separate. No continuing order. Idle. |
 | bare_site_runner | Dec 21 | DELIVERY3828-B and CYPRESS3831-B | Review returned. No site build. Idle. |
-| cattail_controls_runner | Dec 21 | agent/flat-resume | RILL, SEDGE and BULRUSH returned. Camera failure stands. Idle. |
-| rapids_motion_runner | Dec 21 | agent/flat-resume | BEND returned. RUSH and SHOALS excluded. RIVERBED and CREEKBED stopped before launch. No edges verdict. Idle. |
+| cattail_controls_runner | Dec 21 | agent/flat-resume | PIER and QUAYSIDE returned. RIVULET3922-C only through 8:32 PM MT. |
+| rapids_motion_runner | Dec 21 | agent/flat-resume | MOORING and BACKCHANNEL3923-W returned. No edges verdict. Idle. |
+| bayou_motion_runner | Dec 21 | agent/perform-reading | BAYOU preflight stopped. SOUNDINGS3921-G red. Idle. |
 | lagoon_export_runner | Dec 21 | agent/flat-resume | Silent export returned. DELTAS setup stopped. Idle. |
 | cormorant_controls_runner | Dec 21 | agent/flat-resume | Installation held. No repeat. Idle. |
 | fen_export_runner | Dec 21 | BAY3879-S | Earlier rendered attempt returned, red. Idle. |
@@ -5185,7 +5187,31 @@ Earlier entries preserved:
 - Rendered pause and vine passage on this revision remain unverified. No new pictures, merge of gameplay, site update, render, paid audio, manager mail, score or clock start. Earlier GPU application stop and charges unknown.
 - Quality paused at 95.955078 of 156 hours, 60.044922 left. Verified 69 kept entries and 1,937 of 3,000 credits. Private handoff out/work/dec19-0905-instruments/resume3902.md.
 
+### Dec 21, 2026, 6:45 PM MT · The lantern and the last journal page
+
+- Update at 6:49 PM MT. Whole guided walk: 42,088 ticks, zero motion-watch faults. Confirmed from raw output: all seven new checks passed. 138 passed, 3 failed, 0 skipped. The deliberately broken takes did not trigger the required complaints at whole.test.ts 2944, 3146 and 3989. Not proof of a fault in ordinary play. Hold the join. Check compatibility separately with the earlier 41,394-tick follower. No retry. Confirmed separately 52 passes for hands and Heart. Evidence: tideline3927.cjs under the private work folder.
+- Main fetched and merged at 40e9f8ed76. Gameplay remains 348483bb34. Checked all 26 approved inputs. Confirmed remote controls 0d5319b39c and pause fix 5a76a1d4e9. No gameplay join.
+- MEASURED on the pause revision: 4 landing boat checks, 59 Landing and Boardwalk checks and 107 Crossing, Causeway and Gate checks passed. Supplied real tracked parts and the model reader. Checked inputs, commands, process exits and results independently. 1,602 positive cases to this point, not a project pass.
+- Before active orders, 171 different suites started, 152 quick and 19 slow. PIER: 76 records, 141 exits; QUAYSIDE: 110 records, 206 exits. Both finished cleanly. The second checkout inventory reached 951 inputs. No credit for the earlier runs missing their switch.
+- Pushed agent/perform-reading 4c7d9fc41bda2ff669a4038639648aac5a552ce5 off 40e9f8ed76. Approach with the lantern, wait for contact and return to the reading spot. Hold through the journal turn, close it, then stand. Added seven whole-walk cases without removing earlier ones.
+- Combined only in memory: nine disjoint changes. Verified both directions and 1,562 compiler inputs before and after with zero diagnostics. No runtime or merge credit. BAYOU preflight ends before any project command: 18 records, 19 zero exits, 645 pinned sources.
+- Separate guided walk, escape and hand runs still to reconcile. STATED: the first six escape groups reported 31 passes by 6:43:56 PM MT. Not counted above. No new launches from that report.
+- SPILL3908-M reported a failed real-time attempt. The result did not arrive. No verified pause tick, stroke, passage or cause. No more reads or repeat. The earlier GPU application may still incur charges. No upload, hosted walk, physical headset result, paid audio, manager mail, clock start, score or film.
+- Quality paused at 95.955078 of 156 hours, 60.044922 left. 69 kept in the ledger, 1,937 of 3,000 credits. Private handoff out/work/dec19-0905-instruments/resume3926.md.
+
 Earlier entries preserved:
+
+- Open step: keep agent/flat-resume separate. Supply verified inputs for new scene checks on this revision. No changed assertions or borrowed results. Full quick and required slow checks before joining.
+- Disk: 255,148,032 bytes free Dec 21, 5:48 PM MT. Below reserve. Preserve modified parent and all holds. No lead project launch, incoming execution, install, checkout, shared memory or pruning.
+- The recorded walk missed the mural and closed the journal early. A guided alternative has numerical checks only. Visible recovery, the return and the ending still need ordinary play.
+- On the pause fix, 99 of 401 quick suites and 17 of 18 movement suites green. Camera needs the missing light-scene.ts. Edges lacks a verdict. Keep all 95 slow obligations, including movement.
+- Exclude the 33 suites without the required switch. Verify actual model and test inputs for Landing, Boardwalk, Crossing, Causeway and Gate before any new run. No empty substitutes.
+- Dec 21, 5:48 PM MT. No open test, upload, retrieval, GPU or render order. Both preflight stops stand. No repeats. Wake every fifteen minutes, skip overlaps.
+- No private update confirmed. Earlier GPU container failed. Application stop and charges unknown. No retry or bypass.
+| marina_custodian | Dec 21 | MARSH3868-R and PALM3875-S | Rendered check red. Incomplete evidence. Managed read denied. No retry. Idle. |
+| spring_browser_observer | Dec 21 | SHORE3832-B, COVE3835-B, TILLER3841-B | Component records returned. No rendered play or continuing order. Idle. |
+| cattail_controls_runner | Dec 21 | agent/flat-resume | RILL, SEDGE and BULRUSH returned. Camera failure stands. Idle. |
+| rapids_motion_runner | Dec 21 | agent/flat-resume | BEND returned. RUSH and SHOALS excluded. RIVERBED and CREEKBED stopped before launch. No edges verdict. Idle. |
 
 - Open step: Dec 21, 4:53 PM MT. Check agent/flat-resume separately. It fixes time counted across desktop pause on top of the keyboard change. No join until full project checks. No outstanding run order.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
