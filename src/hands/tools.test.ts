@@ -487,6 +487,127 @@ describe('a thing that comes back by itself (kit/03-METHOD.md, Words in the worl
     expect(w.state.tick - let_).toBe(back);
   };
 
+  // Ask after the hands have acted, either still on the point or just inside its obstacle.
+  const escapeReturn = () => {
+    let ask = false;
+    const w = new Walk({ preset: 'escape', hands: [...systems, {
+      name: 'test escape return',
+      make: () => null,
+      step(slot, tick) {
+        if (ask) expect(tick.setBack('test escape')).toBe(true);
+        return slot;
+      },
+    }] });
+    const row = w.world.table.areas.flatMap((a) => a.setBacks).find((r) => r.to === w.table.at)!;
+    const tools = carried(w).filter((t) => t.returnPlace === 'rides');
+    expect(tools).toHaveLength(HAND_NAMES.length);
+    const back = (inside: boolean, input: Parameters<Walk['tick']>[0] = {}) => {
+      const at = inside ? row.obstacle[0] : row.to;
+      expect(actsFrom(w.world.table, at).some((a) => a.by === 'danger')).toBe(inside);
+      const start = w.events.length;
+      ask = true;
+      w.told.acts.push(...wayTo(w.world, w.table.at, at));
+      w.tick(input);
+      ask = false;
+      const events = w.events.slice(start);
+      expect(events.filter((e) => e.kind === 'setBack')).toMatchObject([{ id: row.id, by: 'test escape' }]);
+      expect(w.table.at).toBe(row.to);
+      if (inside) expect(w.told.said[w.told.said.length - 1].walker.at).toBe(at);
+      return events.flatMap((e) => e.kind === 'table' && e.event.kind === 'tool' ? [e.event] : []);
+    };
+    return { w, tools, back, ...inHand(w) };
+  };
+
+  it('brings the tools and the idol back on the set-back tick even while waiting on the escape point', () => {
+    const { w, tools, back, id, hand, second } = escapeReturn();
+    for (const tool of tools) {
+      draws(w, second, tool);
+      lose(w, tool.id, second);
+    }
+    lose(w, id, hand);
+    for (const tool of tools) expect(w.table.tools[tool.id]).toBe('lost');
+    const events = back(false);
+    expect(events).toHaveLength(tools.length + 1);
+    for (const tool of tools) {
+      expect(events).toContainEqual({ kind: 'tool', tool: tool.id, place: 'rides', how: 'came back' });
+      expect(w.table.tools[tool.id]).toBe('rides');
+      expect(w.hands.things[tool.id].pose).toEqual(ridePose(w.world, tool, bodyOf(w.state.walker)));
+    }
+    expect(events).toContainEqual({ kind: 'tool', tool: id, place: 'hand', how: 'came back' });
+    expect(w.table.tools[id]).toBe('hand');
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    w.tick();
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+  });
+
+  for (const inside of [false, true]) {
+    it(`stows only what the idol hand drew on a set-back ${inside ? 'in the obstacle' : 'on its point'}`, () => {
+      for (const reverse of [false, true]) {
+        const { w, tools, back, id, hand, second } = escapeReturn();
+        const [first, other] = reverse ? [...tools].reverse() : tools;
+        lose(w, id, hand);
+        draws(w, hand, first);
+        draws(w, second, other);
+        expect(holding(w.hands)).toEqual({ [hand]: first.id, [second]: other.id });
+        expect(w.table.tools[id]).toBe('lost');
+        expect(back(inside)).toEqual([
+          { kind: 'tool', tool: first.id, place: 'rides', how: 'stowed' },
+          { kind: 'tool', tool: id, place: 'hand', how: 'came back' },
+        ]);
+        expect(w.table.tools[first.id]).toBe('rides');
+        expect(w.hands.things[first.id].pose).toEqual(ridePose(w.world, first, bodyOf(w.state.walker)));
+        expect(w.table.tools[other.id]).toBe('hand');
+        expect(w.table.tools[id]).toBe('hand');
+        expect(holding(w.hands)).toEqual({ [hand]: id, [second]: other.id });
+      }
+    });
+  }
+
+  it('returns the idol released on the set-back tick and waits for a fresh close and open', () => {
+    const { w, id, hand, back } = escapeReturn();
+    w.tick({ [hand]: { closed: true } }).tick({ [hand]: { at: noFloor(w) } });
+    expect(w.hands.things[id].loose).toBe(false);
+    expect(back(false, { [hand]: { closed: false } })).toEqual([
+      { kind: 'tool', tool: id, place: 'lost', how: 'lost' },
+      { kind: 'tool', tool: id, place: 'hand', how: 'came back' },
+    ]);
+    expect(w.hands.things[id].loose).toBe(true);
+    expect(w.table.seconds[id]).toBe(0);
+    expect(w.table.lies[id]).toBeUndefined();
+    w.tick();
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    w.tick({ [hand]: { closed: true } });
+    expect(w.hands.things[id].loose).toBe(false);
+    w.tick({ [hand]: { closed: false } });
+    expect(w.table.tools[id]).toBe('lost');
+    expect(handsWith(w.hands, id)).toEqual([]);
+  });
+
+  it('uses the spare hand without stowing anything when the first is busy at the point', () => {
+    const { w, tools, id, hand, second, back } = escapeReturn();
+    lose(w, id, hand);
+    draws(w, hand, tools[0]);
+    expect(back(false)).toEqual([{ kind: 'tool', tool: id, place: 'hand', how: 'came back' }]);
+    expect(holding(w.hands)).toEqual({ [hand]: tools[0].id, [second]: id });
+    expect(w.hands.things[id].loose).toBe(true);
+  });
+
+  it('makes room for the idol using the tool drawn on this very tick, not the previous holds', () => {
+    const { w, tools: [other, first], id, hand, second, back } = escapeReturn();
+    lose(w, id, hand);
+    draws(w, second, other);
+    w.tick({ [hand]: { at: ridePoint(w.world, first, bodyOf(w.state.walker)) as Vec3, closed: false } });
+    expect(back(true, { [hand]: { closed: true } })).toEqual([
+      { kind: 'tool', tool: first.id, place: 'hand', how: 'held' },
+      { kind: 'tool', tool: first.id, place: 'rides', how: 'stowed' },
+      { kind: 'tool', tool: id, place: 'hand', how: 'came back' },
+    ]);
+    expect(holding(w.hands)).toEqual({ [hand]: id, [second]: other.id });
+    expect(w.hands.things[id].loose).toBe(true);
+    w.tick({ [hand]: { closed: false } });
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+  });
+
   // The scenes' stand-in puts the last place under the walker only after his hands are ready.
   const atLastPlace = () => {
     const w = new Walk({ preset: 'escape' });

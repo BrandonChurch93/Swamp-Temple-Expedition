@@ -184,8 +184,10 @@ function copyOf(w: Walker): Walker {
 }
 
 /** Puts a thing into a hand that may be full: what the hands hold goes to its own place until it fits. */
-function intoHand(table: WalkTable, w: Walker, tool: ToolRow, events: WalkEvent[]): void {
-  for (const other of table.tools) {
+function intoHand(table: WalkTable, w: Walker, tool: ToolRow, events: WalkEvent[], first?: string | null): void {
+  const preferred = first == null ? undefined : indexOf(table).tools.get(first);
+  const order = preferred ? [preferred, ...table.tools.filter((t) => t.id !== first)] : table.tools;
+  for (const other of order) {
     if (handsFull(table, w, tool.id) + tool.hands <= table.numbers.hands) break;
     if (other.id === tool.id || w.tools[other.id] !== 'hand') continue;
     // What the hand holds goes to its own returnsTo, or is let fall where it has none (the pick-up messages, on a thing that comes back to a hand).
@@ -282,8 +284,35 @@ function messageChanges(table: WalkTable, before: string[], w: Walker, events: W
   for (const id of after) if (!before.includes(id)) events.push({ kind: 'message', id, change: 'shows' });
 }
 
+/** What the hand that last held a returning thing holds now, where a hands system is present. */
+type HeldInPriorHand = (thing: string) => string | null;
+
+/** Shared by a danger act and a set-back on the point itself. Only the caller's copy changes.
+ * The disc stays in hand or down; out of reach it comes back by messages.returnSeconds. */
+function restoreTools(table: WalkTable, w: Walker, events: WalkEvent[], heldInPriorHand?: HeldInPriorHand): void {
+  for (const t of table.tools) {
+    if (w.tools[t.id] !== 'down' && w.tools[t.id] !== 'lost') continue;
+    if (t.ridesAt !== null) {
+      w.tools[t.id] = 'rides';
+      w.seconds[t.id] = 0;
+      delete w.lies[t.id];
+    } else if (t.returnPlace === 'hand') intoHand(table, w, t, events, heldInPriorHand?.(t.id));
+    else continue;
+    events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: 'came back' });
+  }
+}
+
+/** Already on the point: no act, move or fight restart. Clear any words for things brought back. */
+export function restoreAtPoint(table: WalkTable, walker: Walker, heldInPriorHand?: HeldInPriorHand): StepResult {
+  const w = copyOf(walker);
+  const events: WalkEvent[] = [];
+  restoreTools(table, w, events, heldInPriorHand);
+  messageChanges(table, messagesShowing(table, walker), w, events);
+  return { ok: true, walker: w, events };
+}
+
 /** Steps the table: the walker's state and one input in; the next state and what happened out. */
-export function step(table: WalkTable, walker: Walker, input: Input): StepResult {
+export function step(table: WalkTable, walker: Walker, input: Input, heldInPriorHand?: HeldInPriorHand): StepResult {
   const ix = indexOf(table);
   if ((HAND_VERBS as readonly string[]).includes(input.verb)) return hand(table, ix, walker, input);
 
@@ -345,13 +374,7 @@ export function step(table: WalkTable, walker: Walker, input: Input): StepResult
     // and the hits to its fall are drawn anew. Every other set-back leaves both as they stand, so the count a fight
     // draws does not hang on what got the walker elsewhere (the lead's ruling of Dec 3, 2026, 5:08 AM MT).
     if (ix.fightOf.has(sb.id)) { w.hits = 0; w.fight += 1; }
-    // The tools and the idol come back with the walker. The disc is neither: in the hands it stays there, down it stays
-    // where it was set down, out of reach it comes back by messages.returnSeconds (the lead's reading, on the row of the crossing's fall).
-    for (const t of table.tools) {
-      if (w.tools[t.id] !== 'down' && w.tools[t.id] !== 'lost') continue;
-      if (t.ridesAt !== null) { w.tools[t.id] = 'rides'; w.seconds[t.id] = 0; delete w.lies[t.id]; } else if (t.returnPlace === 'hand') intoHand(table, w, t, events); else continue;
-      events.push({ kind: 'tool', tool: t.id, place: w.tools[t.id], how: 'came back' });
-    }
+    restoreTools(table, w, events, heldInPriorHand);
   }
 
   for (const m of ix.mechanismsBy.get(row.id) ?? []) events.push({ kind: 'mechanism', id: m.id, area: m.area });

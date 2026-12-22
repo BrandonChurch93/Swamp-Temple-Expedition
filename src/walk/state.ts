@@ -10,7 +10,7 @@ import { handActsIn, handRingsOf, ringBorn, ringsOf, walkerOnWater, WALKER_SLOT,
 import { lampAt, lampStep, LAMP_SLOT } from './lampstep.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, moveBasis, quatOfYaw, quatTimes, topOf, turned } from './geometry.ts';
 import type { LayoutSolid, WalkSources } from './sources.ts';
-import { actsFrom, pickUpAtGrip, play, startWalk, step as stepTable } from './step.ts';
+import { actsFrom, pickUpAtGrip, play, restoreAtPoint, startWalk, step as stepTable } from './step.ts';
 import { floorUnder, headOf, headUnder, isStepCue, stepFalls, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
@@ -1039,11 +1039,19 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       const point: Vec3 = [row.point[0], row.point[1], row.point[2]];
       // In the obstacle the table steps by its row of the danger. On the point itself it has none: the walker
       // is in the state he is put back to already, and the set-back's own cues sound.
-      const r = danger ? stepTable(world.table, table, { verb: danger.verb, ...(danger.thing === undefined ? {} : { thing: danger.thing }) }) : null;
-      if (r === null || r.ok) {
-        if (r && danger) {
-          table = r.walker;
-          for (const event of r.events) if (event.kind !== 'setBack') events.push({ kind: 'table', act: danger.id, event });
+      // Use this tick's settled holds: either hand may have changed since the tick began.
+      const settled = slots.hands as HandsSlot | undefined;
+      const heldInPriorHand = (thing: string): string | null => {
+        const hand = settled?.things?.[thing]?.lastHand;
+        return hand ? settled?.hands?.[hand]?.holds ?? null : null;
+      };
+      const r = danger
+        ? stepTable(world.table, table, { verb: danger.verb, ...(danger.thing === undefined ? {} : { thing: danger.thing }) }, heldInPriorHand)
+        : restoreAtPoint(world.table, table, heldInPriorHand);
+      if (r.ok) {
+        table = r.walker;
+        for (const event of r.events) if (event.kind !== 'setBack') events.push({ kind: 'table', ...(danger ? { act: danger.id } : {}), event });
+        if (danger) {
           for (const c of cuesOf(world, r, undefined, named)) events.push({ kind: 'cue', ...c, p: point });
         } else {
           for (const cue of row.cues) events.push({ kind: 'cue', cue, from: row.id, p: point });
