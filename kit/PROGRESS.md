@@ -39,6 +39,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 21, 7:47 PM MT. Three cases recovered on agent/perform-reading-rest. Work now on agent/walk-clues-controls, 884815a8ba, under 024.10, not on main. First check both desktop routes and the guide there. Keep earlier reds, the setup timing discrepancy, all quick and slow work, ordinary play and browser checks. Never transfer passes.
 - Open step: Dec 21, 9:47 PM MT. Water evidence verified on e934860102 only. Boardwalk loading on 1ae2b5487a and the active headset frame fix on its child b150e11954 are separate from main. Verified 186 movement and 161 simulated headset cases on that child, not a whole or hosted run.
 - Open step: Dec 21, 11:44 PM MT. Checkpoint return on agent/walk-escape-return, f1283b68fd, separate. Check SIGNPOST4015-P first. Verify ordinary disc recovery, fit and turn before changing instructions. Keep all previous holds, outstanding checks, visitor, hosted and headset play separate.
+- Open step: Dec 22, 12:44 AM MT. Verify Gate turn recovery after stowing a held or dropped tool. LATCH4024 is a reversible local proposal, not on f1283b68fd. Compare both directions, both tools and the visitor route. No transfer.
 - Open step: check whether the Boardwalk fall and the bed under the Crossing can take ordinary steps with no ground cue, or are intentionally silent. Continue disjoint eligible gameplay checks on b150e11954. The guided tests there did not start. Preserve all earlier stops and the desktop key route with no verdict. No repeated order or attempted workaround.
 - Open step: prove in ordinary play that slow loading never hides the blocked Boardwalk curtain, that the third strike clears the way and that the cut wood is visible during the 72 ticks of fall. Do not infer a displayed change from type checking or simulation.
 - Open step: routine automatic discovery on the approved existing checkout only. No direct inspection, cleanup reads, new copies or individual runs of held paths. Keep browser, loading, quick and required slow checks. No bypass.
@@ -372,6 +373,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 21, 9:42 PM MT. Latest Picture 1, Boardwalk at 4440, and Latest Picture 2, Gate at 13860, both 320 by 180. Preview 06, Whole Experience, 960 by 540, 685.87 seconds, silent. These are the previous unmarked views and stepped replay with stand-ins. No new recording or verified picture of these changes.
 - Dec 21, 10:45 PM MT. Latest Picture 1 (Boardwalk, tick 4440) and Latest Picture 2 (Gate, tick 13860), 320 by 180 each. Preview 06, Whole Experience, 960 by 540, silent 685.87 seconds. Same older unmarked views and replay with stand-ins. Not the new control or wading changes.
 - Dec 21, 11:44 PM MT. Same unmarked Boardwalk and Gate views, Latest Pictures 1 and 2, 320 by 180. Preview 06, Whole Experience, 960 by 540, silent 685.87 seconds. Older replay with stand-ins, not the checkpoint change.
+- Dec 22, 12:44 AM MT. Same older unmarked Boardwalk and Gate views. Preview 06, Whole Experience, 960 by 540, silent 685.87 seconds. Neither shows the proposed fix. Updated Desktop Field Guide with disc recovery, fitting and turning.
 
 ## Clock
 
@@ -642,6 +644,8 @@ No unit is passed on a still alone.
 none
 
 ## Decisions made by the Builder
+
+- Dec 22, 12:44 AM MT. Keep the last valid angle instead of spending a turn when either required tool is off the belt. Reuse the existing table rule. No change to the puzzle, reach or opening angle. Isolated proposal only.
 
 - Dec 2, 2026, 5:30 PM MT: the chat's title is not changed by the Builder. It read "Swamp Temple Expedition (Planning)" when Brandon pasted the opener here. The house rules give the stage mark in a chat's title to Brandon, and `kit/10-KICKOFF.md`, which names the title "(Building)", is not a file the Builder acts on. The manager made the same call at 5:34 PM MT (Calls by the manager, Later calls) and is telling him.
 - Dec 2, 2026, 5:35 PM MT: the build works in a fresh clone of `main` in a new folder of the workspace, taken at commit `2423ffb`. Nothing from the planning-era folders is copied into it, and none of them is deleted (the manager's call of 5:34 PM MT).
@@ -1534,7 +1538,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Disk: 200,019,968 bytes free Dec 21, 8:44 PM MT. Same protections. Preserve all previous stops. On e934860102 keep the 401 quick and 95 slow including 18 movement. Hold the join, the interrupted desktop check and the refused scope. Keep the extra camera inputs and all exclusions. Live version and earlier GPU shutdown and charges UNKNOWN. The latter could still incur cost.
 - Disk: 182,505,472 bytes free Dec 21, 9:44 PM MT. Preserve modified parent, protected processes and all earlier holds. No lead checkout, project launch, install, pruning, shared memory, incoming execution or cleanup. The earlier GPU shutdown and cost remain UNKNOWN and it could still incur charges. No new GPU launch.
 - Disk: 113,348,608 bytes free Dec 21, 11:44 PM MT. Preserve modified parent, protected processes and previous stops. No cleanup, lead checkout, install or project run. Earlier GPU shutdown and charges UNKNOWN, possibly continuing.
-- f1283b68fd: 49 of 401 quick and 11 of 95 slow verified, including 4 of 18 movement. Owed: 352 quick and 84 slow including 14 movement. No join. No test substitutions or transfer from the parent.
+- Dec 22, 12:44 AM MT. Disk: 106,270,720 bytes free. Preserve prior stops and processes. No lead checkout, install, cleanup or game launch. Earlier GPU shutdown and cost unknown, possibly continuing.
+- f1283b68fd: 60 of 401 quick and 12 of 95 slow verified, including 4 of 18 movement. Owed: 341 quick and 83 slow including 14 movement. No join. Do not carry passes to the Gate proposal.
 - Verify recovery, both hands at the Gate, release and regrip, free movement, mural, journal, pause, exit and restart. Distinguish simulated limits from ordinary play. Private update, whole hosted walk and physical headset remain open.
 - At b150e11954: 30 of 401 quick suites verified, 371 outstanding. All 95 slow including 18 movement remain required. No join or private update. Keep separate the failed setup checks, interrupted sampling, old red cases, unstarted tests, missing camera inputs, held paths and unknown clone drain. No new run of a stopped step. Use complete pinned input bytes, never a shortened text preview, in review.
 - The recorded walk missed the mural and closed the journal early. Seven new checks on the separate guided route. Check the whole run, reach, the returned view of the ring order and both ends of the page after the turn. Visible reading, recovery and ending remain unverified.
@@ -1604,6 +1609,8 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Log run, corrected Dec 21: batch 92 superseded the Dec 10 desktop limit. After each cut, the next rope is reachable beside the fallen log, away from the wall lane. The route without cutting is unchanged. See the Dec 11 decision, `src/scenes/logrun/system.ts` and `ropes-desk.test.ts`.
 
 ## Running jobs
+
+- Dec 22, 12:44 AM MT. All assignments closed. SIGNPOST4015-P and CROSSING4018-C verified. No other credit. Preserve prior stops, unknown process drains and access boundaries. No new GPU, publish or manager work.
 
 - Dec 21, 11:45 PM MT. No active test orders. SIGNPOST4015-P returned; independent checks pending. No duplicate, project launch on the lead, host probe or new GPU work.
 - Dec 21, 9:47 PM MT. No open test orders. BASIN3984-H verified: seven headset suites completed in the first test command after verified continuity. OXBOW3985-G stopped before install at the review reader's size limit. Eight guided suites unstarted. Prior failures preserved. No result transferred.
@@ -1790,6 +1797,10 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | lagoon_export_runner | Dec 21 | agent/flat-resume | Silent export returned. DELTAS setup stopped. Idle. |
 | cormorant_controls_runner | Dec 21 | agent/flat-resume | Installation held. No repeat. Idle. |
 | fen_export_runner | Dec 21 | BAY3879-S | Earlier rendered attempt returned, red. Idle. |
+| glade_desktop_runner, jungle_hands_runner | Dec 22 | SIGNPOST4015-P, CROSSING4018-C | Verified. Idle. |
+| glade_models_runner, balsa_route_runner | Dec 22 | CLEARING4018-P, LANYARD4020-L | Ended before tests. Idle. |
+| lagoon_asset_runner, lagoon_hand_runner | Dec 22 | LOOKOUT4022-A, PALMS4022-H | Stopped before witness. Idle. |
+| willow_surge_runner, willow_guide_runner | Dec 22 | SURGE4023-E, depot | No release. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5302,6 +5313,15 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 12:44 AM MT · Disc pickup, reach and interrupted turns
+
+- MEASURED on f1283b68fd only: 831 cases in 72 suites. Verified 560 commands, 572 waits and 320876 samples. Quick 593, slow 238 including 168 movement. SIGNPOST added 60 and CROSSING 40, including simulated desktop inputs through the Gate.
+- MEASURED from geometry: 875 centred standing combinations fit, no matching crouch fits. A level approach permits fitting at 0.80 m but the first adjustment needs 0.65 m. Looking down 30 degrees brings a dropped disc within reach.
+- Inspection: the door only accepts a turn with both tools stowed. The scene could count a refused stroke past 90 degrees. The desktop guide explains recovery. No visitor proof.
+- LATCH4024: local reversible guard and four unexecuted cases. First compiler check stopped on missing loading data. Included the exact candidate data. TypeScript 5.9.3 reported zero diagnostics before and after. Not a playtest, merge or release.
+- CLEARING stopped before installation. INLET and LANYARD below space threshold. LOOKOUT and PALMS stopped at ignore check. Depot stopped outside repository. SURGE not issued: default argument rejected. No retry or replacement.
+- Main fetched and merged fast-forward only at a01b936247. Records only. Clock resting at 95.955078 of 156 hours. Ledger 1937 of 3000. No new purchase, render, scoring, manager contact or deployment. Handoff: out/work/dec19-0905-instruments/resume4023.md.
 
 ### Dec 21, 2026, 11:44 PM MT · Checkpoint recovery and the Gate
 
