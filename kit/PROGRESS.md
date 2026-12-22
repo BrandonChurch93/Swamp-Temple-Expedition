@@ -45,6 +45,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 4:41 AM MT. Prioritize ordinary visitor play. Guidance remains separate, eight new Gate cases unrun. Verify the first different disc pickup before changing reach. Preserve prior stops.
 - Open step: Dec 22, 5:38 AM MT. Verify ordinary play through restart. Check turning both ways, release, regrip and recovery at the Gate on the desktop change. The key and hints have not shipped. Preserve prior stops.
 - Open step: Dec 22, 6:33 AM MT. On the separate desktop guidance revision, check the first lost grip in ordinary play, then the return door and restart. Keep the two-hand integration, Crossing, Boardwalk, hosted walk and physical headset checks open. No change to reach or transfer of results.
+- Open step: Dec 22, 7:29 AM MT. Check the first missed grip, recovery from crouching and a fresh turn at the fitted Gate disc. Keep the proposal separate. Prioritize visitor play through the boat and restart.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: check whether the Boardwalk fall and the bed under the Crossing can take ordinary steps with no ground cue, or are intentionally silent. Continue disjoint eligible gameplay checks on b150e11954. The guided tests there did not start. Preserve all earlier stops and the desktop key route with no verdict. No repeated order or attempted workaround.
@@ -387,6 +388,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 4:41 AM MT. Earlier unmarked Boardwalk and Gate pictures, 320 by 180. Preview 06 is the earlier silent stepped walk with stand-ins. No new footage.
 - Dec 22, 5:38 AM MT. Same unmarked Boardwalk and Gate stills and silent stepped Preview 06. No new capture. Desktop Field Guide updated with a control check, a turn using T and manual alternatives.
 - Dec 22, 6:33 AM MT. Earlier unmarked Boardwalk and Gate, 320 by 180. Earlier silent Preview 06, Whole Experience, 960 by 540, 685.87 seconds, stepped with stand-ins. Not footage of this change. Both field guides now explain leaving the corner on the way back.
+- Dec 22, 7:29 AM MT. Same earlier unmarked Boardwalk and Gate, silent stepped Preview 06, and an updated Desktop Field Guide covering missed grips. No new capture. The pictures and video do not show the proposed change.
 
 ## Clock
 
@@ -1560,6 +1562,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 4:41 AM MT. No usable private export. Cause unknown. Lead disk 32,403,456 bytes free at 4:40. Preserve processes and earlier holds; no cleanup, substitute or repeat.
 - Dec 22, 5:38 AM MT. Lead disk 26,689,536 bytes free. Desktop change owes 401 quick and 95 slow suites including 18 movement. Verify pickup, wading, visitor play, hosted walkthrough and physical headset separately. No transfer or retry.
 - Dec 22, 6:33 AM MT. Lead free 16,678,912 bytes at 6:32. No lead checkout, install, game, cleanup or pruning. Separate guidance revision: 356 quick and 88 slow suites, including all 18 movement suites, remain outside the reported passes. Boardwalk lacks its final unchanged-build check. Keep previous stops.
+- Dec 22, 7:29 AM MT. Lead disk 13,393,920 bytes free, below the 14,000,000 minimum for orders. No new orders, local game, checkout, install, cleanup or pruning. Keep previous holds.
+- Separate missed-grip revision owes all 401 quick and 95 slow suites, including 18 movement. Check standing pickup, wading, Boardwalk, both clues, return door and restart. Hosted build, real visitor and physical headset remain unverified.
 - Compare the first different grip before changing anything about reach. The standing disc and wading tests are separate proposals, not results. A hosted walk and physical headset play remain unverified.
 - At 37ab22c1ea, 332 quick and 83 slow suites remain, including 14 movement. The three scene suites stopped before installation. Do not retry a stopped order. No checks carried to main.
 - No private update this turn. Ordinary play, the whole hosted walk, headset play, upright grip trace and both submerged beds in motion remain unverified. Keep unrun checks separate from completed tests.
@@ -1640,6 +1644,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 4:41 AM MT. All orders closed. No new GPU job. Earlier GPU shutdown and cost unknown; charges may continue. No deployment.
 - Dec 22, 5:38 AM MT. No open builder orders. No gameplay merge, deployment, render or new GPU job. Earlier GPU shutdown and charges unknown. No repeat of stopped work.
 - Dec 22, 6:33 AM MT. All eight orders closed. No new GPU job, render, upload or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. The wake-up remains active every 15 minutes.
+- Dec 22, 7:29 AM MT. No open orders or new GPU job, game deployment, gameplay merge or render. Earlier GPU shutdown and charges UNKNOWN. Wake active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1870,6 +1875,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | wharf_export_builder | Dec 22, 6:33 AM MT | CHANNEL4079-W, RAPIDS4082-T | First stopped before tests. Later disjoint walk and Escape checks 231 reported. Idle. |
 | banyan_way_runner | Dec 22, 6:33 AM MT | INLET4079-B, MOSS4082-B | First preflight stopped. Boardwalk printed 60, postflight missing, none counted. Idle. |
 | jungle_controls_runner, papyrus_hand_runner | Dec 22, 6:33 AM MT | DRIFT4079-J, MOOR4082-L | Preflight or space stopped launch. No credit. Idle. |
+| wharf_export_builder | Dec 22, 7:29 AM MT | PALMS4088-W | Seven slow suites on earlier guidance, 49 reported. Idle. |
+| egret_finish_runner | Dec 22, 7:29 AM MT | MANGROVE4088-E | Incomplete record. No credit. Idle. |
+| shore_scene_runner | Dec 22, 7:29 AM MT | RIPPLES4093-S | Stopped before tests. Five groups unstarted. No credit. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5382,6 +5390,17 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 7:29 AM MT · Two closed hands can miss the fitted Gate disc
+
+- MEASURED: agent/desktop-missed-disc at 2dec6191045a4366d72b1f448d35f6bbf8d2e700, child of 1f4202b7fd. The remote tree and changed blobs match the manifest. TypeScript 5.9.3 recorded zero diagnostics before and after. Two unit cases and one integration case added, not run.
+- With controls visible, the proposed desktop hint explains how to reset after the 12-second wait. It needs stowed tools, two closed empty hands, no registered grip and no previous turn. No change to reach or headset controls.
+- Updated the Desktop Field Guide. Open both hands, release crouch, stand close and look level. Tap R, then F and G. Confirm both hands touch before holding T on versions that list it.
+- STATED: PALMS4088-W reported 49 passes, seven slow suites, on the earlier guidance revision only. Its scripted route reached escape.away at tick 42088 after recovering the disc twice. Neither a visitor nor a test of the new hint.
+- MEASURED: four earlier plans agree on the guidance revision, tree, index, listing and test lists. 45 quick and 14 slow suites do not overlap. STATED: 594 passes there. Outstanding there: 356 quick and 81 slow, including all 18 movement.
+- MANGROVE4088-E returned truncated JSON. RIPPLES4093-S reported a dependency mismatch before npm. The reader stopped at its memory limit, so the cause is unconfirmed. Neither credited. No retry, substitution or change of limit.
+- Fetched main and merged fast-forward only at 682e912377. Only the progress record changes on main. Private page revision UNKNOWN. No deployment. Quality paused 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1937 of 3000 spent, 1063 left.
+- Keep the walkthrough, boardwalk pause and resume, crossing, both clues, idol, return and restart open. No paid sound, manager mail or completion. Continue from out/work/dec19-0905-instruments/resume4096.md.
 
 ### Dec 22, 2026, 6:33 AM MT · When to turn the disc and how to leave the return corner
 
