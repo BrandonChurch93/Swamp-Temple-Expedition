@@ -10,6 +10,10 @@ import { buildOf } from './numbers.ts';
 import { worldOf } from './perform-node.ts';
 import { actsOf, everyLost, limited, personNumbers, playAsPerson, type PersonLimits, type PersonResult, type Take } from './person.ts';
 import { perform, type Performed } from './take.ts';
+import { makeState, slotOf, stepState } from '../walk/state.ts';
+import { HANDS, buildOf as handBuild } from '../hands/numbers.ts';
+import type { HandsSlot } from '../hands/slot.ts';
+import { gapToThing } from '../hands/places.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
 const world = worldOf(root);
@@ -27,6 +31,70 @@ const said = (name: string, result: PersonResult): string =>
   (result.lost === null ? 'none is lost' : `the first lost: \`${result.lost.act}\` (the take has it at tick ${result.lost.tick}, in \`${result.lost.stoodIn}\`)`) +
   `; the play ends in \`${result.endedIn}\` with ${result.setBacks} set-backs and ${result.refused} refused.` +
   (result.firstSetBack === null ? '' : ` The first set-back: \`${result.firstSetBack.id}\` by ${result.firstSetBack.by}, at tick ${result.firstSetBack.tick}, in \`${result.firstSetBack.stoodIn}\`.`);
+
+// A hand can miss a pickup without any named act being refused. Compare ticks from
+// the very start, including the shallows. The search's last play is NOT the first.
+function traceDisc(last: PersonResult, upright: PersonLimits): void {
+  const fit = take.acts.find((row) => row.act === 'gate.socket:fit:disc');
+  if (!fit) throw new Error('The guide never fitted the disc.');
+  const disc = world.table.tools.find((tool) => tool.id === 'disc');
+  if (!disc) throw new Error('No disc in the walk table.');
+  const names = ['main', 'other'] as const;
+  const labels = ['guide', 'upright', 'last search play'];
+  const plays = labels.map(() => makeState(world, take.seed, take.preset));
+  const firstDifference: (number | null)[] = [null, null, null];
+  const changes: string[] = [];
+  const guideEvents = run.played.events.flatMap((e) =>
+    e.tick <= fit.tick && e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === disc.id
+      ? [e.tick + ':' + e.event.how] : []);
+  expect(plays[0].tick).toBe(0);
+  expect(last.played.inputs.length).toBe(take.inputs.length);
+  for (let i = 0; i < fit.tick; ++i) {
+    // The state at tick t records the effect of input t-1. Use the actual last inputs,
+    // not guessed free spans, and each play's own dropped pose BEFORE a pickup.
+    const inputs = [take.inputs[i], limited(take.inputs[i], upright), last.played.inputs[i]];
+    const samples = plays.map((before, index) => {
+      const prior = slotOf<HandsSlot>(before, HANDS);
+      const { state, events } = stepState(world, before, inputs[index]);
+      plays[index] = state;
+      const now = slotOf<HandsSlot>(state, HANDS);
+      const place = state.walker.table.tools[disc.id];
+      const held = names.map((h) => now.hands[h].holds);
+      const discEvents = events.flatMap((e) =>
+        e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === disc.id ? [e.event.how] : []);
+      if (!index) for (const how of discEvents) changes.push(state.tick + ':' + how);
+      const changed = place !== before.walker.table.tools[disc.id] || discEvents.length > 0 ||
+        names.some((h) => now.hands[h].holds !== prior.hands[h].holds || state.walker.grip[h] !== before.walker.grip[h]);
+      const key = [place, ...held.map((id) => id === disc.id), ...discEvents].join(':');
+      return { before, state, now, prior, place, held, changed, key, discEvents };
+    });
+    let differs = false;
+    for (const k of [1, 2]) {
+      if (firstDifference[k] === null && samples[k].key !== samples[0].key) {
+        firstDifference[k] = i + 1;
+        differs = true;
+      }
+    }
+    if (!differs && i + 1 !== fit.tick && !samples.some((s) => s.changed)) continue;
+    const rows = samples.map(({ before, state, now, prior, place, held, discEvents }, k) => {
+      const target = before.walker.table.tools[disc.id] === 'down' ? prior.things[disc.id].pose : null;
+      const palms = names.map((h) => now.hands[h].pose.p);
+      return { play: labels[k], at: state.walker.table.at, floorY: state.walker.feet[1],
+        before: before.walker.table.tools[disc.id], place, discEvents, heldBefore: names.map((h) => prior.hands[h].holds),
+        held, grips: state.walker.grip, palms, target: target?.p ?? null,
+        gaps: target ? palms.map((p) => gapToThing(world, disc, target, p)) : null,
+        dropped: place === 'down' ? now.things[disc.id].pose?.p : null };
+    });
+    console.log('DISC ' + JSON.stringify({ tick: i + 1, input: i, rows }));
+  }
+  expect(changes).toEqual(guideEvents);
+  expect(changes.filter((s) => s.endsWith(':picked up')).length).toBeGreaterThanOrEqual(2);
+  expect(changes.at(-1)).toBe(fit.tick + ':used');
+  console.log('DISC first different hold or disc event ' + JSON.stringify({
+    upright: firstDifference[1], lastSearchPlay: firstDifference[2], palmToleranceM: handBuild(world).reachM,
+    firstLost: last.lost, guideFitTick: fit.tick,
+  }));
+}
 
 describe('the whole take held to the limits of a person', () => {
   beforeAll(() => {
@@ -85,5 +153,6 @@ describe('the whole take held to the limits of a person', () => {
     const found = everyLost(world, take, together(numbers.eyeHeightM), 4, 120);
     lostSaid(`a person who never bends (the head no lower than ${m(numbers.eyeHeightM)} m, a hand over his floor, the reach ${m(numbers.reachMostM)} m)`, found);
     expect(found.lost.length).toBeLessThanOrEqual(4);
+    traceDisc(found.last, together(numbers.eyeHeightM));
   }, NO_CLOCK);
 });
