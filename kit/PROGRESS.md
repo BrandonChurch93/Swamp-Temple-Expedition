@@ -49,6 +49,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 8:28 AM MT. The Crossing test now distinguishes the last plank from the bed. Check first missed grip and wading in visitor play. Keep the proposal separate; no hosted or headset result.
 - Open step: Dec 22, 9:23 AM MT. Check the first underwater disc lift on both approaches, including a miss, recovery and carry. Verify the new desktop hint in ordinary play. Keep the proposal separate from the working address.
 - Open step: Dec 22, 10:21 AM MT. Check the first missed grip in ordinary play. Verify that desktop advice stays out of the headset. Then check both setbacks in the Hall of Roots, the boat and restart. The test change is separate and unrun.
+- Open step: Dec 22, 11:18 AM MT. On the separate Flooded Room revision, verify that a ring pull does not also draw a tool. Check release, a wrong pull, both hands, then the open door. Ordinary play from landing to restart is still the priority.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -395,6 +396,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 8:28 AM MT. Latest Picture 1 and 2: earlier Boardwalk and open Gate, unmarked, 320 by 180. Preview 06 is the earlier silent stepped walk. None shows this proposal.
 - Dec 22, 9:23 AM MT. Reattached the earlier unmarked Boardwalk and Gate stills and silent stepped Preview 06. No new footage. The Desktop Field Guide now distinguishes the first lift from retrieving a dropped disc.
 - Dec 22, 10:21 AM MT. Reattached unmarked Latest Pictures 1 and 2 (Boardwalk and open Gate, 320 by 180), and the earlier silent, stepped Preview 06. No new capture. The Desktop Field Guide explains the spider after two setbacks.
+- Dec 22, 11:18 AM MT. Same unmarked Boardwalk and open Gate stills and earlier silent, stepped Preview 06, not footage of this change. The revised Desktop Field Guide starts with normal reach at all four rings and explains how to recover if the machete comes out.
 
 ## Clock
 
@@ -1572,6 +1574,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - No passes on the missed-grip parent. Dec 22, 8:28 AM MT: on its child 52f50769cf, 398 quick and 95 slow suites remain outside three reported passes, including all 18 slow movement suites. No transfer to main.
 - Dec 22, 9:23 AM MT. All 401 quick and 95 slow suites, including 18 movement suites, remain unverified on d99fec313f. No eligible test machine confirmed. Do not borrow passes, repeat stopped work or lower the space minimum.
 - Dec 22, 10:21 AM MT. On 609762d183 all 401 quick and 95 slow suites remain outstanding, including 18 movement suites. No inherited results. No repeat or replacement of stopped work. No further space release authorized.
+- Dec 22, 11:18 AM MT. On 9e8a992f64 all 401 quick and 95 slow suites, including 18 movement suites, remain outstanding. No inherited results. The new right-wall cases are unrun. Verify the first missed disc grip and all ring pulls in ordinary play. No repeat or substitution.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
 - Lead free 15,036,416 bytes at 8:28 AM MT. Keep the 14,000,000 order reserve plus the full cost of each order. Preserve earlier stops. No further cleanup under the spent ruling.
@@ -1660,6 +1663,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 8:28 AM MT. No open orders. No deployment, gameplay merge, paid sound, new GPU work or render. Earlier GPU shutdown and cost UNKNOWN.
 - Dec 22, 9:23 AM MT. No open orders or test runs. Wake active every 15 minutes. No new GPU work, render, purchase, gameplay merge or deployment. Earlier GPU shutdown and charges UNKNOWN.
 - Dec 22, 10:21 AM MT. All test orders closed. One earlier local preparation process has not confirmed exit after its end signal. No restart. Wake active every 15 minutes. No new GPU work, render, purchase, gameplay merge or deployment. Previous GPU shutdown and charges UNKNOWN.
+- Dec 22, 11:18 AM MT. Both new orders closed. The ring preparation process exited normally. Earlier unconfirmed exit remains separate; no restart. Wake every 15 minutes. No new GPU job, render, purchase, gameplay merge or deployment. Past GPU shutdown and charges UNKNOWN.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1902,6 +1906,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 22, 10:21 AM MT | agent/live-hint-inputs | Test only. No runtime result on the new revision. No open appointments. |
 | cedar_hint_runner | Dec 22, 10:21 AM MT | CEDAR4140-H | Closed on the first outdated hint expectation. Partial report on the parent only. |
 | lily_escape_runner | Dec 22, 10:21 AM MT | LILY4140-E and REEDS4149-L | First stopped on a monitoring gap, second before installation. Idle. |
+| lily_escape_runner | Dec 22, 11:18 AM MT | LOTUS4152-D | Closed. Reported 345 cases on 609762d183 only. Idle. |
+| cedar_hint_runner | Dec 22, 11:18 AM MT | HERON4152-H | Closed. Reported 378 cases on 609762d183 only. Idle. |
+| Lead | Dec 22, 11:18 AM MT | agent/flooded-ring-grip | Separate change, checked statically only. No outstanding assignments. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5414,6 +5421,18 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 11:18 AM MT · One grip for a Flooded Room ring
+
+- MEASURED: GitHub confirms agent/flooded-ring-grip 9e8a992f64e4d5bb404b61a530d8fa5a1d22a173, parent 609762d183682415921cabcc3e261d43f440a00e, tree a952c448a9e70fa7a93da8d2e2415176874bc954. Five changed blobs match the change record, +141/−3. No gameplay merge or deployment.
+- The second ring and stowed blade can both be within reach when looking steeply down. Only an accepted pull uses the closing hand for this tick, including a pull out of order. A nearby ring alone does not. The other hand, release and reach limits are unchanged.
+- Four desktop cases written: accepted and out-of-order pulls, release and withdrawal, both hands facing either way, and contact after the door opens. MEASURED: TypeScript 5.9.3 records zero diagnostics before and after on 279 roots and 1,111 inputs. No runtime result on this change.
+- MEASURED from the pinned layout and hand settings: all four suggested positions allow normal reach with up to 35 mm of horizontal displacement and 4.5 degrees of turn either way. At the right wall, facing along the ledge and looking 28.5 to 39 degrees down leaves at least 29 mm of ring contact margin and 51 mm beyond drawing distance. Not a navigation, visibility or play test.
+- The revised Desktop Field Guide distinguishes a missed grip from a ring that moved as the blade came out. It keeps extra reach as a fallback and explains the reset. The visitor checklist now includes the two-hand distinction.
+- STATED for 609762d183 only: LOTUS4152-D reported 345 passing cases, HERON4152-H 378, no skips. MEASURED in their two plans: 59 distinct suites, 57 quick and two slow. That would leave 344 quick and 93 slow on that parent, including all 18 movement suites. No credit carried to its child. Guided play does not prove ordinary play.
+- The one authorized release of expired duplicate outbound copies was used at 10:33 AM MT. The restoration list records 241 copies, 2,936,832 allocated bytes. Keep the originals and out/work/dec19-0905-instruments/2586/bank4151.md and bank4151.tsv. No further removal authorized. Lead free before record: 15,806,464 bytes. Preserve 14,000,000 beyond full order and return costs.
+- Fetched and merged fast-forward only at 1d54551bc7. Only progress differs from gameplay 348483bb34. Quality resting at 95.955078 of 156 hours, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No further sound approved.
+- Next: establish an independent visitor environment, then verify play from landing to restart. No hosted or physical headset result. Continue from out/work/dec19-0905-instruments/resume4160.md.
 
 ### Dec 22, 2026, 10:21 AM MT · Desktop and headset hints, and the spider’s second setback
 
