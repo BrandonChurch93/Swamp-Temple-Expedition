@@ -23,8 +23,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: owed: the spider's legs and coat; the heart's first stop; Blocked turns' last three things; E15's helper. The ten readings are point 4c; see Open items for the remaining copy work.
 - Open step: the gate of Phase 2 on `2dd1c44`: 18 of 19. Not there: the blockout played whole at the Live address; `engine_builder` played that build whole on its own machine: the lead's call.
 - Open step: the sound: buying is stopped since Dec 3, 2026, 2:46 PM MT (addendum 010); only Brandon's words lift it. Row 1's takes went to him as one listening file on Dec 14, 2026: delivered, not approved.
-- Open step: two kit indexes not yet read by the lead (`kit/01-BRIEF.md`, `kit/09-QA-GAUNTLET.md`), each before the brief that rests on it.
-- Open step: owed of `ASSETS.md` (rows as at `25ef5b5a5`): the check of what is left of the font rows (the flag of `@pmndrs/msdfonts`, row 288); the licence file of each of the 35 audiomap packages (row 350); what their wheels bundle (row 351).
+- Open step: QA 4 needs a whole hand-played desktop walk and proof of the ending. Keep the hosted walk, emulation, guided route and physical headset results separate.
+- Open step: ASSETS.md rows 288, 350 and 351. Check fonts and decoder notices in the current distribution, then the licence files and wheel contents of the 35 audiomap packages. Earlier saved output is not current proof.
 - Open step: owed: stills of four more set-back places to Brandon, drawn fresh on `main`.
 - Open step: rulings owed: none left of this row. Ruled: the dome's kind; the escape's five falls. Closed as not on record, each opens again only if a builder meets it: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane.
 - Open step: keep the hull lift at E15 stopped (row 10). Hold the three reworded state notes. The causeway camera stands as recorded under Decisions. Retain both stationary rock methods and both derived rows.
@@ -52,6 +52,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 12:18 PM MT. Verify visitor play through restart. Check right-wall pulls without drawing the blade, release, wrong order, both hands and open door. Test crouched journal pickup, turned page and standing idol recovery.
 - Open step: Dec 22, 1:15 PM MT. Verify unaided play through restart. Check right-wall pulls, journal reading, reopening an empty fist, taking the idol, passing the gap and recovering beside the boat. Separate hosted and headset results.
 - Open step: Dec 22, 1:51 PM MT. Verify unaided play from Begin through restart. Then check tracking loss while walking, paused and restarting. Distinguish buttons held on return from fresh presses and missing button reports.
+- Open step: Dec 22, 2:46 PM MT. After the unaided route, check incomplete button readings, controller replacement and the first frame after resuming. Separately try the optional stones and wrench without drawing a belt tool.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -402,6 +403,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 12:18 PM MT. Latest Pictures 1 and 2 are the earlier unmarked Boardwalk and open Gate. Preview 06 is the earlier silent, stepped walk. No new capture. The Desktop Field Guide now covers journal and idol reach.
 - Dec 22, 1:15 PM MT. Earlier unmarked Boardwalk and open Gate, silent stepped Preview 06 with stand-ins. No new captures. Both field guides now cover boarding from the middle of the stairs and recovering a dropped idol.
 - Dec 22, 1:51 PM MT. Earlier unmarked Boardwalk and open Gate stills and silent, stepped Preview 06 with stand-ins. No new capture. The Headset Field Guide covers tracking loss, carrying tools, resuming and restarting.
+- Dec 22, 2:46 PM MT. Earlier unmarked Boardwalk and open Gate stills, silent stepped Preview 06 with stand-ins. No new capture. The Desktop Field Guide adds the optional stones and wrench, marked as layout guidance.
 
 ## Clock
 
@@ -1582,6 +1584,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 12:18 PM MT. On 9e8a992f64 the reports leave 396 quick and 90 slow suites outstanding, including 17 movement suites. No inherited results. Right-wall overlap cases remain unrun. No substitution or retry.
 - Dec 22, 1:15 PM MT. On eaf16afae4, 345 quick and 86 slow suites remain unverified, including 12 movement. Hold the join. No inherited credit or repeat of stopped work. Live revision, earlier GPU shutdown and charges UNKNOWN.
 - Dec 22, 1:51 PM MT. On 0d0dbfd00b all 401 quick and 95 slow suites remain unrun, including 18 movement. Hold the join. No inherited credit, repeat, replacement or further cleanup.
+- Dec 22, 2:46 PM MT. No change in unrun suites on 0d0dbfd00b. Keep the controller and resume draft separate. Visitor, held-button, first movement and optional pickup behavior remain unverified.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1674,6 +1677,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 12:18 PM MT. All assignments closed. Earlier unconfirmed process exit remains separate; no restart. Wake every 15 minutes. No new GPU job, render, purchase, gameplay merge or deployment. Previous GPU shutdown and charges UNKNOWN.
 - Dec 22, 1:15 PM MT. Four assignments closed. No new GPU job, render, purchase, deployment or gameplay merge. Wake every 15 minutes. Earlier process exit unconfirmed. No restart. Earlier GPU charges may continue.
 - Dec 22, 1:51 PM MT. No active assignments. No new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. No restart of earlier jobs. Wake every 15 minutes.
+- Dec 22, 2:46 PM MT. Both text reviews returned. No outstanding assignments or new GPU job, render, purchase, deployment or gameplay merge. Earlier process exit, GPU shutdown and charges UNKNOWN. No restart. Wake every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1924,6 +1928,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | lily_escape_runner | Dec 22, 1:15 PM MT | COVE4177-D | Closed for space before appointment. No credit. |
 | Lead | Dec 22, 1:51 PM MT | agent/headset-viewer-recovery | Separate. Type-checked and modeled only. Verify ordinary play and controller samples. |
 | willow_guide_runner | Dec 22, 1:38 PM MT | Offline supply | Idle. Disk reserve prevents supply. No release or substitute. |
+| Lead | Dec 22, 2:46 PM MT | agent/headset-viewer-recovery | Unmerged and unrun. Keep the subsequent controller and timing draft private pending real play. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5436,6 +5441,22 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
+
+- First priority: one unaided Begin through restart. No verified isolated browser for the visit. No new play, private update or gameplay merge. The earlier guided ending on eaf16afae4 is not evidence of ordinary play.
+- MEASURED in a model of 81 consecutive report pairs on one side: two genuine presses and eight extra. Six followed incomplete readings, two a change of controller. A missing report is not a release.
+- Across 78,732 modeled combinations the proposed rule changes 12,448 outcomes: 2,592 pauses, 2,592 resumes and 7,776 changes of turning mode, with 512 overlaps. Not rates in play. Check actual controller readings separately.
+- MEASURED in timing examples: resuming after 17 milliseconds can advance one tick, after 67 milliseconds four. The draft counts no paused time toward movement in eight examples. It keeps elapsed time for measurement. No browser result.
+- Two readers identified lost controller identity on shallow copies and overbroad test descriptions. The draft keeps identity with the hands and narrows those descriptions. Grip evidence still requires the original frame.
+- MEASURED: the reversible draft against 0d0dbfd00b passed TypeScript 5.9.3 on 273 roots and 1,105 inputs, zero diagnostics. Checked 40 signatures and 42 unchanged members. Its 90 proposed cases have not run. Not applied to either branch.
+- MEASURED by layout only: crouching one step above the stair stone leaves a 35 mm reach margin. From the center two steps above, the hand falls at least 150 mm short. Actual pickup UNKNOWN.
+- Added both stones and the wrench to the Desktop Field Guide and follow-up checks. Verify no unwanted tool draw, message or blocked progress, including after leaving the Side Room. QA 11 stays open.
+- Read kit/01-BRIEF.md and kit/09-QA-GAUNTLET.md. QA 4 calls for a hand-played desktop route, a clip and the end state. Keep automated, emulated, signed-out hosted and physical headset evidence separate.
+- MEASURED by calculation: 74 hint fields and 15 other lines fit the texture limit on the separate revision. Eight hints and two other lines use reduced scale. This does not establish readability.
+- MEASURED: the earlier local bundle at 947dc1b9f7 has Literata and six matching licence texts across five packages. No match for the 57 font atlas literals or sampled fragments. No conclusion about current distribution.
+- Keep the current bundle, decoder notices and all 35 audiomap licence and wheel checks open. Fetched and merged main fast-forward only at 207d506ed0. Records only.
+- Quality resting at 95.955078 of 156 hours, 60.044922 left. Verified the running totals of 69 kept entries: 1,937 of 3,000 credits used, 1,063 unspent. No purchase, scoring or render. Handoff: out/work/dec19-0905-instruments/resume4212.md.
 
 ### Dec 22, 2026, 1:51 PM MT · Keeping pause and turning steady after a tracking gap
 
