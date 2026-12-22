@@ -42,7 +42,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 12:44 AM MT. Verify Gate turn recovery after stowing a held or dropped tool. LATCH4024 is a reversible local proposal, not on f1283b68fd. Compare both directions, both tools and the visitor route. No transfer.
 - Open step: Dec 22, 1:39 AM MT. On 37ab22c1ea, interrupted turns recover in both directions. Verify ordinary pickup separately from fitting and turning. Trace the first difference in the upright replay before changing reach. Keep real play separate.
 - Open step: Dec 22, 2:40 AM MT. Gate branch only: 952 cases verified. Check the first lost disc grip against the guide and test wading across both submerged beds. Both test proposals type-check; neither ran. Do not change reach on speculation.
-- Open step: Dec 22, 3:41 AM MT. Check all eight new Gate tool hints on 0abfe79664. Verify supply and closure records for the separate desktop run. Prioritize ordinary visitor play. Keep older results separate. No repeat of stopped work.
+- Open step: Dec 22, 4:41 AM MT. Prioritize ordinary visitor play. Guidance remains separate, eight new Gate cases unrun. Verify the first different disc pickup before changing reach. Preserve prior stops.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: check whether the Boardwalk fall and the bed under the Crossing can take ordinary steps with no ground cue, or are intentionally silent. Continue disjoint eligible gameplay checks on b150e11954. The guided tests there did not start. Preserve all earlier stops and the desktop key route with no verdict. No repeated order or attempted workaround.
@@ -382,6 +382,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 1:39 AM MT. Latest Pictures 1 and 2: earlier Boardwalk and Gate, 320 by 180. Preview 06, Whole Experience: earlier silent stepped replay with stand-ins, 960 by 540, 685.87 seconds. No new footage of the change.
 - Dec 22, 2:40 AM MT. Same earlier unmarked Boardwalk and Gate stills, Latest Pictures 1 and 2, 320 by 180. Preview 06, Whole Experience: silent stepped replay, 960 by 540, 685.87 seconds. Not a recording of the Gate branch.
 - Dec 22, 3:41 AM MT. Reattached earlier unmarked Boardwalk and Gate, 320 by 180, and silent stepped Preview 06 with stand-ins, 960 by 540. No new recording or hosted change.
+- Dec 22, 4:41 AM MT. Earlier unmarked Boardwalk and Gate pictures, 320 by 180. Preview 06 is the earlier silent stepped walk with stand-ins. No new footage.
 
 ## Clock
 
@@ -1552,6 +1553,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 1:39 AM MT. Disk: 80,453,632 bytes free at 1:38 AM. Same protections. No new GPU order. Shutdown and cost of the earlier application remain unknown and charges may continue.
 - Dec 22, 2:40 AM MT. Disk: 75,706,368 bytes free. Keep previous process and access protections. No new GPU order. Earlier shutdown and charges remain unknown.
 - Dec 22, 3:41 AM MT. Three runs never started. Supply needed 250,445,085 bytes above reserve, short by 44,479,261. Lead disk 62,648,320 available. All earlier holds remain. No cleanup, substitute or retry.
+- Dec 22, 4:41 AM MT. No usable private export. Cause unknown. Lead disk 32,403,456 bytes free at 4:40. Preserve processes and earlier holds; no cleanup, substitute or repeat.
 - Compare the first different grip before changing anything about reach. The standing disc and wading tests are separate proposals, not results. A hosted walk and physical headset play remain unverified.
 - At 37ab22c1ea, 332 quick and 83 slow suites remain, including 14 movement. The three scene suites stopped before installation. Do not retry a stopped order. No checks carried to main.
 - No private update this turn. Ordinary play, the whole hosted walk, headset play, upright grip trace and both submerged beds in motion remain unverified. Keep unrun checks separate from completed tests.
@@ -1629,7 +1631,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 ## Running jobs
 
 - Dec 22, 2:40 AM MT. Orders closed. FERN4037-D independently verified. SHORE4040-S stopped in preparation, before installation. No retry. Both proposed tests checked statically only. No launch on the lead.
-- Dec 22, 3:41 AM MT. No open orders. Desktop evidence preserved. No lead launch, new GPU job or service update. Earlier GPU shutdown and charges unknown.
+- Dec 22, 4:41 AM MT. All orders closed. No new GPU job. Earlier GPU shutdown and cost unknown; charges may continue. No deployment.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1851,6 +1853,7 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | alpine_path_runner | Dec 22, 3:41 AM MT | ALPINE4053-P | Supply unavailable. Unstarted. Idle. |
 | garden_entry_runner | Dec 22, 3:41 AM MT | GARDEN4053-B | Supply unavailable. Unstarted. Idle. |
 | larch_boat_runner | Dec 22, 3:41 AM MT | LARCH4053-T | Supply unavailable. Unstarted. Idle. |
+| kestrel_return_runner, papyrus_hand_runner | Dec 22, 4:41 AM MT | COURT4061-B, RATTLE4061-E | Verified recovery and Escape cues on the separate revision. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5363,6 +5366,16 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 4:41 AM MT · Finding the way back
+
+- MEASURED on agent/gate-tool-prompts 0abfe79664614a2a34f43ab63048920ec5e38efb only. Independently verified 727 cases in 71 distinct suites, including the earlier desktop return. Quick 580 across 53. Slow 147 across 18, including 39 movement cases across four.
+- Remaining 348 quick and 77 slow suites, including 14 movement. Eight new Gate cases unrun. No transfer from the earlier change. No gameplay merge.
+- SWITCHBACK: 208 wrong turns, 36 continued, 160 regained the route, 12 set back. COURT: 144 interior walks, 142 able to sidestep away, two set back. None trapped. Deliberately broken examples detected.
+- RATTLE: 25 Escape cases. Shudder, falling debris and roots appear only where called for. Movement and events match with cues on and off. This tests timing, not sound or actual play.
+- HOLLY, RAFT, GRASP, MIST, HERON and TAMARACK: 695 passes. SWITCHBACK three, COURT four, RATTLE 25. Nine returns, 744 commands, 762 waits and 218768 samples. Verified separate empty map and list records without rerunning tests.
+- PARCHMENT stopped on a copy import. REACH stopped during setup. MAPLE and CAPACITY closed. No repeat. PONTOON export stopped after 249 modules. First nonzero child status 256, direct process status 9 later. Cause unknown.
+- Main fetched and merged at 6ee1c1f7d4. Records only. Clock paused 95.955078 of 156 hours, 60.044922 left. Ledger checked: 1937 of 3000 credits. No spending, new render, score or hosted update. Continue from out/work/dec19-0905-instruments/resume4062.md.
 
 ### Dec 22, 2026, 3:41 AM MT · Help at the round door
 
