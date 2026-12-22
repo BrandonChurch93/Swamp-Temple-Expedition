@@ -43,6 +43,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 1:39 AM MT. On 37ab22c1ea, interrupted turns recover in both directions. Verify ordinary pickup separately from fitting and turning. Trace the first difference in the upright replay before changing reach. Keep real play separate.
 - Open step: Dec 22, 2:40 AM MT. Gate branch only: 952 cases verified. Check the first lost disc grip against the guide and test wading across both submerged beds. Both test proposals type-check; neither ran. Do not change reach on speculation.
 - Open step: Dec 22, 4:41 AM MT. Prioritize ordinary visitor play. Guidance remains separate, eight new Gate cases unrun. Verify the first different disc pickup before changing reach. Preserve prior stops.
+- Open step: Dec 22, 5:38 AM MT. Verify ordinary play through restart. Check turning both ways, release, regrip and recovery at the Gate on the desktop change. The key and hints have not shipped. Preserve prior stops.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: check whether the Boardwalk fall and the bed under the Crossing can take ordinary steps with no ground cue, or are intentionally silent. Continue disjoint eligible gameplay checks on b150e11954. The guided tests there did not start. Preserve all earlier stops and the desktop key route with no verdict. No repeated order or attempted workaround.
@@ -383,6 +384,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 2:40 AM MT. Same earlier unmarked Boardwalk and Gate stills, Latest Pictures 1 and 2, 320 by 180. Preview 06, Whole Experience: silent stepped replay, 960 by 540, 685.87 seconds. Not a recording of the Gate branch.
 - Dec 22, 3:41 AM MT. Reattached earlier unmarked Boardwalk and Gate, 320 by 180, and silent stepped Preview 06 with stand-ins, 960 by 540. No new recording or hosted change.
 - Dec 22, 4:41 AM MT. Earlier unmarked Boardwalk and Gate pictures, 320 by 180. Preview 06 is the earlier silent stepped walk with stand-ins. No new footage.
+- Dec 22, 5:38 AM MT. Same unmarked Boardwalk and Gate stills and silent stepped Preview 06. No new capture. Desktop Field Guide updated with a control check, a turn using T and manual alternatives.
 
 ## Clock
 
@@ -1554,6 +1556,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 2:40 AM MT. Disk: 75,706,368 bytes free. Keep previous process and access protections. No new GPU order. Earlier shutdown and charges remain unknown.
 - Dec 22, 3:41 AM MT. Three runs never started. Supply needed 250,445,085 bytes above reserve, short by 44,479,261. Lead disk 62,648,320 available. All earlier holds remain. No cleanup, substitute or retry.
 - Dec 22, 4:41 AM MT. No usable private export. Cause unknown. Lead disk 32,403,456 bytes free at 4:40. Preserve processes and earlier holds; no cleanup, substitute or repeat.
+- Dec 22, 5:38 AM MT. Lead disk 26,689,536 bytes free. Desktop change owes 401 quick and 95 slow suites including 18 movement. Verify pickup, wading, visitor play, hosted walkthrough and physical headset separately. No transfer or retry.
 - Compare the first different grip before changing anything about reach. The standing disc and wading tests are separate proposals, not results. A hosted walk and physical headset play remain unverified.
 - At 37ab22c1ea, 332 quick and 83 slow suites remain, including 14 movement. The three scene suites stopped before installation. Do not retry a stopped order. No checks carried to main.
 - No private update this turn. Ordinary play, the whole hosted walk, headset play, upright grip trace and both submerged beds in motion remain unverified. Keep unrun checks separate from completed tests.
@@ -1632,6 +1635,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 
 - Dec 22, 2:40 AM MT. Orders closed. FERN4037-D independently verified. SHORE4040-S stopped in preparation, before installation. No retry. Both proposed tests checked statically only. No launch on the lead.
 - Dec 22, 4:41 AM MT. All orders closed. No new GPU job. Earlier GPU shutdown and cost unknown; charges may continue. No deployment.
+- Dec 22, 5:38 AM MT. No open builder orders. No gameplay merge, deployment, render or new GPU job. Earlier GPU shutdown and charges unknown. No repeat of stopped work.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1854,6 +1858,10 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | garden_entry_runner | Dec 22, 3:41 AM MT | GARDEN4053-B | Supply unavailable. Unstarted. Idle. |
 | larch_boat_runner | Dec 22, 3:41 AM MT | LARCH4053-T | Supply unavailable. Unstarted. Idle. |
 | kestrel_return_runner, papyrus_hand_runner | Dec 22, 4:41 AM MT | COURT4061-B, RATTLE4061-E | Verified recovery and Escape cues on the separate revision. Idle. |
+| cypress_disc_runner | Dec 22, 5:38 AM MT | BERM4066-C | Gate 31 of 31 on the parent only. Idle. |
+| egret_finish_runner, river_steps_runner | Dec 22, 5:38 AM MT | SPAN4066-E, REEDS4066-R | No verified result. Idle. |
+| pebble_turn_runner, birch_pickup_runner, ripple_stride_runner | Dec 22, 5:38 AM MT | PEBBLE4070-D, BIRCH4070-P, RIPPLE4070-S | Did not start. Idle. |
+| shore_scene_runner | Dec 22, 5:38 AM MT | ESTUARY4073-A | Monitor stopped before starting the checkout. No runs. Idle. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5366,6 +5374,15 @@ Earlier entries preserved:
 - MEASURED: the guided take ended at escape.away, 42,088 ticks, 11.69 minutes of simulation, zero motion faults, 199 allowed contact ticks. Separate ending checks found the final state from tick 41,429 on. Flash check: zero ticks with a flash. No proof of free play, performance, picture or sound.
 - MEASURED: for two further commands the recorders rejected indented passing case times. Ten arrival cases and one hand-order case printed, neither group had postflight. No credit. Two other orders stopped on a lookup for an unrelated unselected test before clone. Keep all four stops. DELVE reported 66; raw archive hash, member sums, plan pins and individual counts checked, not admitted yet.
 - Fetched main and merged fast-forward only at 4a089f82ac. Only the progress record changes on main. Quality paused 95.955078 of 156 hours, 60.044922 left. Rechecked running totals of 69 kept rows, 1,937 of 3,000 credits, 1,063 left. No purchase, new render, scoring, private update, manager mail or completion. Handoff out/work/dec19-0905-instruments/resume3997.md.
+
+### Dec 22, 2026, 5:38 AM MT · Turning the fitted disc on desktop
+
+- MEASURED: all 31 Gate tests passed on 0712879e0f845369173be31a00d91978ee3ffe9a. This verifies earlier Gate guidance, not the new key. The separate tests for picking the disc back up and wading remain unverified.
+- MEASURED: agent/desktop-disc-turn at 602e3e751d4fa1adad62b0ffe6591b85d14cf69c. Holding T rotates the existing grips together. It requires the fitted disc, both tools stowed and registered contact. Reach unchanged. Six desktop and two integration cases added, not run.
+- MEASURED geometry only: 875 standing rest poses reached 90 degrees in 60 steps. No crouched rest pose fitted. After pulling either hand in, looking up three or six degrees blocked 350 of 875 starts per hand.
+- The guide explains how to check for T, reset open hands and turn manually. A separate draft uses the turn's reach calculation to suggest T or a reset. No keyboard advice in VR.
+- TypeScript 5.9.3: 277 roots, 1109 inputs, zero diagnostics on the desktop change and local draft. Not a runtime pass. No visitor proof. Supply stopped; the separate scene monitor reported an undefined free function before launching anything.
+- Fetched main and merged fast-forward only at 3ee76c4ce2. Records only. Quality paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1937 of 3000 credits spent, 1063 left. No purchase. Continue from out/work/dec19-0905-instruments/resume4075.md.
 
 ### Dec 22, 2026, 4:41 AM MT · Finding the way back
 
