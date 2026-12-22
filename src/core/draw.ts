@@ -217,6 +217,8 @@ export interface BuiltModel {
   standIn: boolean;
   /** A label of the scene's own beside the part (one part in two files, "whole" and "cut"). It names nothing in the file. */
   piece?: string;
+  /** Once per replacement file: retain this previously placed piece of the same part and unit until loaded, even on file failure. */
+  keepPieceWhileLoading?: string;
   /**
    * Where it is given, the name of one node of the file: that node alone is drawn at the pose, and its rest
    * place in the file is not read (a body in parts on pivots, each part placed by a rig). A name the file does

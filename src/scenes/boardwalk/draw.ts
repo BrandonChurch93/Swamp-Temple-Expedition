@@ -6,10 +6,10 @@ import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type
 // `models.test.ts` holds this line to the path the config names (`units.boardwalk.build.models`).
 import table from '../../../public/models/boardwalk/models.json';
 import type { World } from '../../walk/contract.ts';
-import { buildOf, thingOf, type UnitBuild } from '../area.ts';
+import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
 import { CUT, acrossOf, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
-import { builtModels, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable } from './models.ts';
+import { PIECES, builtModels, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable } from './models.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
 
 // A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
@@ -42,9 +42,16 @@ export function curtainModels(models: readonly BuiltModel[], curtain: CutSlot, t
   const vines = thingOf(world.sources, UNIT, CUT);
   const taken = takenBy(strandsOf(cutNodes(table as ModelTable), (p) => acrossOf(vines, p)), passes, cutBuildOf(world.sources, UNIT).swings);
   const untaken = curtain.cut ? curtain.fallenTicks / total : 0;
-  return cutModels(models, table as ModelTable, (node) => {
+  const pieces = cutModels(models, table as ModelTable, (node) => {
     const strand = strandOf(node.node);
     const by = strand === null ? undefined : taken.get(strand);
     return by === undefined ? untaken : Math.min(1, Math.max(0, (tick - passes[by].tick) / total));
   });
+  if (!curtain.cut) {
+    // All curtain nodes share one cut file. Only the first reserves a place for the still-solid whole.
+    const part = partOf(UNIT, vines.name);
+    const first = pieces.findIndex((piece) => piece.part === part && piece.node !== undefined);
+    if (first >= 0) pieces[first] = { ...pieces[first]!, keepPieceWhileLoading: PIECES.whole };
+  }
+  return pieces;
 }

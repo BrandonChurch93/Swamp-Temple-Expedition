@@ -44,6 +44,335 @@ describe('the order in which a visitor\'s page asks for the files of the models'
   };
   const soon = () => new Promise((resolve) => setTimeout(resolve, 0));
 
+  // The real loader also accepts a self-contained glTF JSON buffer. Hold each read separately.
+  function releaseLine() {
+    const names: string[] = [], arrivals: (() => void)[] = [];
+    const read = (address: string) => new Promise<ArrayBuffer>(resolve => {
+      names.push(nameOf(address));
+      arrivals.push(() => resolve(new TextEncoder().encode(JSON.stringify({
+        asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ name: 'here' }],
+      })).buffer));
+    });
+    const drawer = new ModelsDrawer('http://site.test/', read, null, () => 'rough', () => null);
+    const show = (...things: BuiltModel[]) => drawer.show(things, undefined, [0, 0, 0]);
+    const x = at('later', 'x', -5), y = at('later', 'y', -6);
+    show();
+    drawer.askAhead([x, y]);
+    show(x);
+    let settled = false;
+    const wait = drawer.settled().then(() => { settled = true; });
+    return { drawer, x, y, names, arrivals, show, wait, done: () => settled };
+  }
+
+  it('walk draw release: a terminal stop retires queued reads, not the in-flight file or visible demand', async () => {
+    const { drawer, x, y, names, arrivals, show, wait, done } = releaseLine();
+    expect(names).toEqual(['later/x']);
+    drawer.stopAhead();
+    drawer.askAhead([y]);
+    await Promise.resolve();
+    expect(done()).toBe(false);
+    expect(drawer.loading).toBe(true);
+    arrivals[0]();
+    await wait;
+    expect(names).toEqual(['later/x']);
+    show(x);
+    expect(drawer.rootsOf(x.part)).toHaveLength(1);
+    show(y);
+    expect(names).toEqual(['later/x', 'later/y']);
+    arrivals[1]();
+    await drawer.settled();
+    expect(drawer.fileCounts()).toEqual({ files: 1, loading: 0, failed: 0 });
+  });
+
+  it('promoted wait control: a pending wait follows the replacement, not the displaced spare', async () => {
+    const { drawer, names, arrivals, show, wait, done } = releaseLine();
+    expect(drawer.loading).toBe(true);
+    await Promise.resolve();
+    expect(done()).toBe(false);
+    show(at('new', 'a', -2));
+    expect(names).toEqual(['later/x', 'new/a']);
+    await Promise.resolve();
+    expect(done()).toBe(false);
+    arrivals[1]();
+    await wait;
+    expect(drawer.fileCounts()).toEqual({ files: 1, loading: 0, failed: 0 });
+    expect(names).toEqual(['later/x', 'new/a']);
+    arrivals[0]();
+    await drawer['files'].get('public/models/later/x.glb')!.done;
+    expect(names).toEqual(['later/x', 'new/a', 'later/y']);
+    arrivals[2]();
+    await drawer['files'].get('public/models/later/y.glb')!.done;
+  });
+
+  describe('post-Begin models', () => {
+    const x = at('later', 'x', -5), y = at('later', 'y', -6);
+    const near: Vec3 = [0, 0, 0];
+    // A self-contained binary glTF with one named node. Parse and clone it with the real loader;
+    // no file, image, network or substitute parser is involved.
+    function modelBytes(): ArrayBuffer {
+      const json = new TextEncoder().encode(JSON.stringify({
+        asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ name: 'arrived' }],
+      }));
+      const padded = Math.ceil(json.length / 4) * 4;
+      const bytes = new ArrayBuffer(20 + padded);
+      const view = new DataView(bytes);
+      [0x46546c67, 2, bytes.byteLength, padded, 0x4e4f534a].forEach((value, i) => view.setUint32(i * 4, value, true));
+      new Uint8Array(bytes, 20).fill(32).set(json);
+      return bytes;
+    }
+
+    function line(tier = () => 'rough', set: () => string | null = () => null) {
+      const reads: { name: string; arrive(): Promise<void>; fail(reason: string): Promise<void> }[] = [];
+      const read = (address: string): Promise<ArrayBuffer> => new Promise((resolve, reject) => {
+        const file = PUBLIC_DIR + new URL(address).pathname;
+        // Capture this exact load before releasing the reader: a failed spare can be replaced
+        // by a foreground read of the same file. The drawer already registered its next wave
+        // on done, before this continuation. Observe the cache only; never drive the scheduler.
+        const finish = async (release: () => void) => {
+          const files: ReadonlyMap<string, { readonly done: Promise<void> }> = drawer['files'];
+          const entry = files.get(file);
+          if (!entry) throw new Error('No current model read for ' + file);
+          const { done } = entry;
+          release();
+          await done;
+        };
+        reads.push({
+          name: nameOf(address),
+          arrive: () => finish(() => resolve(modelBytes())),
+          fail: why => finish(() => reject(new Error(why))),
+        });
+      });
+      const drawer = new ModelsDrawer('http://site.test/', read, null, tier, () => null, set);
+      const show = (...things: BuiltModel[]) => drawer.show(things, undefined, near);
+      show();
+      return { drawer, reads, show, names: () => reads.map(entry => entry.name) };
+    }
+
+    it('prepares the selected file, not its default, without holding placement or starting a second model wave', async () => {
+      const { drawer, reads, show, names } = line();
+      const picked = { ...x, files: { rough: 'public/models/later/small.glb' } };
+      const seen: [string, string | undefined][] = [];
+      let finish!: () => void;
+      const late = new Promise<void>((resolve) => { finish = resolve; });
+      drawer.askAhead([picked, y], (file, source) => {
+        seen.push([file, source.getObjectByName('arrived')?.name]);
+        return late;
+      });
+      expect(seen).toEqual([]);
+      expect(names()).toEqual(['later/small']);
+      await reads[0].arrive();
+      expect(names()).toEqual(['later/small', 'later/y']);
+      expect(seen).toEqual([[picked.files.rough, 'arrived']]);
+      expect(drawer.rootsOf(x.part)).toEqual([]);
+      show(picked);
+      await drawer.settled();
+      expect(drawer.rootsOf(x.part)).toHaveLength(1);
+      show();
+      finish();
+      await reads[1].fail('a missing spare');
+      expect(drawer.rootsOf(x.part)).toEqual([]);
+      expect(seen).toHaveLength(1);
+      expect(drawer.aheadFailures()).toEqual([{ file: y.file, why: 'a missing spare' }]);
+    });
+
+    it('cancels pending preparation at a drawing fault and never starts more from a late arrival', async () => {
+      const { drawer, reads, show } = line();
+      const signals: AbortSignal[] = [];
+      drawer.askAhead([x, y], (_file, _source, signal) => { signals.push(signal); });
+      await reads[0].arrive();
+      expect(signals.map((s) => s.aborted)).toEqual([false]);
+      drawer.stopAhead();
+      await reads[1].arrive();
+      expect(signals.map((s) => s.aborted)).toEqual([true]);
+      show(y);
+      expect(drawer.rootsOf(y.part)).toHaveLength(1);
+      expect(drawer.aheadFailures()).toEqual([]);
+    });
+
+    it('keeps both parsed spares available even if one material helper throws and another rejects', async () => {
+      const { drawer, reads, show, names } = line();
+      const touched: string[] = [];
+      drawer.askAhead([x, y], (file) => {
+        touched.push(file);
+        if (file === x.file) throw new Error('unusable table');
+        return Promise.reject(new Error('unusable sheet'));
+      });
+      await reads[0].arrive();
+      await reads[1].arrive();
+      expect(touched).toEqual([x.file, y.file]);
+      show(x, y);
+      await drawer.settled();
+      expect(drawer.describe()).toMatchObject({ named: 2, drawn: 2, loading: 0, failed: [] });
+      expect(drawer.aheadFailures()).toEqual([]);
+      expect(names()).toEqual(['later/x', 'later/y']);
+    });
+
+    it('waits behind all visible waves, runs one spare read, and reuses a parsed model without placing it early', async () => {
+      const { drawer, reads, names, show } = line();
+      show(...list);
+      drawer.askAhead([x, x, y, list[0]]);
+      expect(names()).toEqual(['first/a', 'first/b']);
+      const wait = drawer.settled();
+      await reads[0].arrive();
+      expect(names()).toEqual(['first/a', 'first/b']);
+      await reads[1].arrive();
+      expect(names()).toEqual(['first/a', 'first/b', 'next/a']);
+      await reads[2].arrive();
+      const visible = ['first/a', 'first/b', 'next/a', 'far/a', 'far/b'];
+      expect(names()).toEqual(visible);
+      await reads[3].arrive();
+      await reads[4].arrive();
+      await wait;
+      expect(names()).toEqual([...visible, 'later/x']);
+      show(...list);
+      const before = [drawer.describe(), drawer.fileCounts(), drawer.stillMark, drawer.group.children.length];
+      await reads[5].arrive();
+      expect(names()).toEqual([...visible, 'later/x', 'later/y']);
+      expect([drawer.describe(), drawer.fileCounts(), drawer.stillMark, drawer.group.children.length]).toEqual(before);
+      expect(drawer.rootsOf(x.part)).toEqual([]);
+      expect(drawer.loading).toBe(false);
+      show(x);
+      expect(drawer.rootsOf(x.part)[0].getObjectByName('arrived')).toBeDefined();
+      expect(drawer.describe()).toMatchObject({ named: 1, drawn: 1, loading: 0, failed: [] });
+      await reads[6].arrive();
+      drawer.askAhead([x, y]);
+      expect(names()).toEqual([...visible, 'later/x', 'later/y']);
+    });
+
+    it('starts a newly visible unit alongside a now-visible spare read, keeping foreground waves serial', async () => {
+      const { drawer, reads, names, show } = line();
+      drawer.askAhead([x, y]);
+      show(x, at('far', 'a', -40), at('new', 'a', -2), at('new', 'b', -3));
+      expect(names()).toEqual(['later/x', 'new/a', 'new/b']);
+      expect(drawer.fileCounts()).toEqual({ files: 4, loading: 4, failed: 0 });
+      let done = false;
+      const wait = drawer.settled().then(() => { done = true; });
+      await reads[1].arrive();
+      expect(names()).toHaveLength(3);
+      await reads[2].arrive();
+      expect(names()).toEqual(['later/x', 'new/a', 'new/b', 'far/a']);
+      await reads[3].arrive();
+      expect(done).toBe(false);
+      expect(drawer.loading).toBe(true);
+      expect(names()).toHaveLength(4);
+      await reads[0].arrive();
+      await wait;
+      expect(names()).toEqual(['later/x', 'new/a', 'new/b', 'far/a', 'later/y']);
+      expect(drawer.loading).toBe(false);
+      await reads[4].arrive();
+    });
+
+    it('settles a replacement list without waiting for unrelated spare work or skipping the previous visible wave', async () => {
+      const { drawer, reads, names, show } = line();
+      drawer.askAhead([x, y]);
+      show(at('old', 'a', -7));
+      show(at('new', 'a', -2));
+      let done = false;
+      const wait = drawer.settled().then(() => { done = true; });
+      expect(names()).toEqual(['later/x', 'old/a']);
+      expect(done).toBe(false);
+      await reads[1].arrive();
+      expect(names()).toEqual(['later/x', 'old/a', 'new/a']);
+      expect(done).toBe(false);
+      await reads[2].arrive();
+      await wait;
+      expect(done).toBe(true);
+      expect(drawer.fileCounts()).toEqual({ files: 1, loading: 0, failed: 0 });
+      await reads[0].arrive();
+      expect(names()).toEqual(['later/x', 'old/a', 'new/a', 'later/y']);
+      await reads[3].arrive();
+    });
+
+    it('records a speculative failure, advances once, and gives later demand its own chance', async () => {
+      const { drawer, reads, names, show } = line();
+      drawer.askAhead([x, y]);
+      await reads[0].fail('spare refused');
+      expect(names()).toEqual(['later/x', 'later/y']);
+      expect(drawer.aheadFailures()).toEqual([{ file: x.file, why: 'spare refused' }]);
+      expect(drawer.describe().failed).toEqual([]);
+      show();
+      drawer.askAhead([x]);
+      expect(names()).toHaveLength(2);
+      show(x);
+      show(x);
+      expect(names()).toEqual(['later/x', 'later/y', 'later/x']);
+      await reads[2].arrive();
+      await drawer.settled();
+      show(x);
+      expect(drawer.describe()).toMatchObject({ drawn: 1, failed: [], loading: 0 });
+      await reads[1].arrive();
+      expect(names()).toHaveLength(3);
+    });
+
+    it('retries a promoted spare failure as demand once and does not hide the demand failure', async () => {
+      const { drawer, reads, names, show } = line();
+      drawer.askAhead([x]);
+      show(x);
+      let done = false;
+      const wait = drawer.settled().then(() => { done = true; });
+      await reads[0].fail('speculative');
+      expect(names()).toEqual(['later/x', 'later/x']);
+      expect(done).toBe(false);
+      expect(drawer.loading).toBe(true);
+      await reads[1].fail('visible');
+      await wait;
+      show(x);
+      drawer.askAhead([x]);
+      expect(drawer.describe().failed).toEqual([{ file: x.file, why: 'visible' }]);
+      expect(drawer.fileCounts()).toEqual({ files: 1, loading: 0, failed: 1 });
+      expect(names()).toHaveLength(2);
+    });
+
+    it('never retries or relabels a file requested by the visible list first', async () => {
+      const { drawer, reads, names, show } = line();
+      show(x);
+      drawer.askAhead([x, y]);
+      await reads[0].fail('foreground');
+      expect(names()).toEqual(['later/x', 'later/y']);
+      show(x);
+      expect(drawer.aheadFailures()).toEqual([]);
+      expect(drawer.describe().failed).toEqual([{ file: x.file, why: 'foreground' }]);
+      await reads[1].arrive();
+      expect(names()).toHaveLength(2);
+    });
+
+    it('resolves each queued file at the current set, tier or default and shares only the matching path', async () => {
+      let tier = 'rough', set: string | null = null;
+      const { drawer, reads, names, show } = line(() => tier, () => set);
+      const variants = { ...y, files: { rough: at('rough', 'y', 0).file, session: at('session', 'y', 0).file } };
+      drawer.askAhead([x, variants]);
+      set = 'session';
+      await reads[0].arrive();
+      expect(names()).toEqual(['later/x', 'session/y']);
+      await reads[1].arrive();
+      show(variants);
+      expect(drawer.describe().drawn).toBe(1);
+      set = null;
+      show(variants);
+      expect(names()).toEqual(['later/x', 'session/y', 'rough/y']);
+      await reads[2].arrive();
+      await drawer.settled();
+      tier = 'preview';
+      show(variants);
+      expect(names()).toEqual(['later/x', 'session/y', 'rough/y', 'later/y']);
+      await reads[3].arrive();
+      await drawer.settled();
+      show(variants);
+      expect(drawer.describe().drawn).toBe(1);
+    });
+
+    it('takes no spare work on a helper or without a viewpoint', async () => {
+      for (const waves of [false, true]) {
+        const helper = reader();
+        const drawer = new ModelsDrawer('http://site.test/', helper.read, null, null, waves ? () => null : null);
+        drawer.show([], undefined, waves ? null : near);
+        drawer.askAhead([x, y]);
+        await drawer.settled();
+        expect(helper.names()).toEqual([]);
+      }
+    });
+  });
+
   it('asks for the nearest unit first, and for the next one only once nothing it asked for is still on its way', async () => {
     const { ModelsDrawer } = await import('./models.ts');
     const { asked, read, names } = reader();
@@ -272,4 +601,202 @@ it('turns the real two journal files without moving or damaging the shared paper
   drawer.show([], undefined);
   expect(drawer.rootsOf(part)).toEqual([]);
   expect(reads).toBe(2);
+});
+
+describe('Boardwalk curtain: keep the whole mesh only while a partial cut still blocks', () => {
+  // Valid glTF 2 GLB: one shared non-indexed triangle, no URI, images or renderer.
+  const glb = (names: string[]): ArrayBuffer => {
+    const json = new TextEncoder().encode(JSON.stringify({
+      asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: names.map((_, i) => i) }],
+      nodes: names.map((name) => ({ name, mesh: 0 })), meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+      buffers: [{ byteLength: 36 }], bufferViews: [{ buffer: 0, byteLength: 36, target: 34962 }],
+      accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 0] }],
+    }));
+    const size = Math.ceil(json.length / 4) * 4;
+    const bytes = new ArrayBuffer(28 + size + 36), view = new DataView(bytes);
+    const word = (at: number, value: number) => view.setUint32(at, value, true);
+    word(0, 0x46546c67); word(4, 2); word(8, bytes.byteLength);
+    word(12, size); word(16, 0x4e4f534a);
+    new Uint8Array(bytes, 20, size).fill(0x20).set(json);
+    word(20 + size, 36); word(24 + size, 0x004e4942);
+    [0, 0, 0, 1, 0, 0, 0, 1, 0].forEach((v, i) => view.setFloat32(28 + size + 4 * i, v, true));
+    return bytes;
+  };
+  const stem = 'vine-curtain-across-the-boardwalk', part = 'boardwalk.' + stem;
+  const path = 'models/boardwalk/' + stem, base = 'http://site.test/';
+  const reads = [base + path + '.whole.glb', base + path + '.cut.glb'];
+  const cut = PUBLIC_DIR + '/' + path + '.cut.glb';
+  const whole: BuiltModel = {
+    is: 'model', unit: 'boardwalk', part, piece: 'whole', standIn: false,
+    file: PUBLIC_DIR + '/' + path + '.whole.glb', pose: { p: [0, 0, 0], q: [0, 0, 0, 1] },
+  };
+  const nodes = ['hang-00', 'hang-01'];
+  const pieces = (blocked: boolean, x = 0) => {
+    const list = nodes.map((node, i): BuiltModel => ({
+      ...whole, piece: 'cut:' + node, node, file: cut, pose: { p: [x + i, 0, 0], q: [0, 0, 0, 1] },
+    }));
+    // Structural assignment: only one request carries the new field, even against the old type.
+    const tagged = { ...list[0], keepPieceWhileLoading: 'whole' };
+    if (blocked) list[0] = tagged;
+    return list;
+  };
+  const start = async () => {
+    const asked: string[] = [];
+    let deliver!: (bytes: ArrayBuffer) => void;
+    const pending = new Promise<ArrayBuffer>((resolve) => { deliver = resolve; });
+    const drawer = new ModelsDrawer(base, async (address) => {
+      asked.push(address);
+      if (address === reads[0]) return glb(['intact']);
+      if (address === reads[1]) return pending;
+      throw new Error('Unexpected model address: ' + address);
+    }, null, null, () => null);
+    // A distance callback plus the eye select the live nearest-unit queue.
+    const show = (list: BuiltModel[]) => drawer.show(list, undefined, [0, 1, 2]);
+    const visible = () => {
+      const names: string[] = [];
+      drawer.group.traverseVisible((object) => {
+        const mesh = object as THREE.Mesh;
+        if (mesh.isMesh && mesh.geometry.getAttribute('position').count >= 3 &&
+            [mesh.material].flat().some((m) => m.visible && m.opacity > 0)) names.push(String(mesh.userData.name ?? mesh.name));
+      });
+      return names.sort();
+    };
+    show([whole]);
+    await drawer.settled();
+    show([whole]);
+    expect(visible()).toEqual(['intact']);
+    expect(asked).toEqual([reads[0]]);
+    show(pieces(true));
+    // Start waiting while the file is still named. After reset/removal settled() alone could miss it.
+    const arrival = drawer.settled();
+    const release = async (bytes = glb(nodes)) => { deliver(bytes); await arrival; };
+    return { drawer, show, visible, asked, release };
+  };
+
+  it('keeps exactly the intact curtain for two pending shows, then uses the latest poses and resets', async () => {
+    const { drawer, show, visible, asked, release } = await start();
+    const snapshot = () => ({ meshes: visible(), files: drawer.fileCounts(), status: drawer.describe(), reads: asked.slice() });
+    const first = snapshot();
+    show(pieces(true, 2));
+    const second = snapshot();
+    await release();
+    show(pieces(true, 4));
+    expect(visible()).toEqual(nodes);
+    expect(drawer.rootsOf(part).map((r) => [r.userData.piece, r.position.x]).sort()).toEqual([['cut:hang-00', 4], ['cut:hang-01', 5]]);
+    expect(drawer.describe()).toMatchObject({ named: 2, drawn: 2, loading: 0, failed: [] });
+    show([whole]);
+    expect(visible()).toEqual(['intact']);
+    expect(drawer.rootsOf(part).map((r) => r.userData.piece)).toEqual(['whole']);
+    show([]);
+    expect(drawer.rootsOf(part)).toEqual([]);
+    expect(visible()).toEqual([]);
+    expect(asked).toEqual(reads);
+    for (const s of [first, second]) {
+      expect(s.files).toEqual({ files: 1, loading: 1, failed: 0 });
+      expect(s.status).toMatchObject({ named: 2, drawn: 0, loading: 1, failed: [] });
+      expect(s.reads).toEqual(reads);
+      expect(s.meshes).toEqual(['intact']);
+    }
+  });
+
+  it.each(['opened', 'removed', 'reset'])('does not resurrect a stale fallback after %s while pending', async (action) => {
+    const { drawer, show, visible, asked, release } = await start();
+    const before = visible();
+    const next = action === 'opened' ? pieces(false) : action === 'reset' ? [whole] : [];
+    const untilArrival = action === 'reset' ? ['intact'] : [];
+    show(next);
+    const immediately = visible();
+    const counts = drawer.fileCounts();
+    await release();
+    expect(visible()).toEqual(untilArrival);
+    show(next);
+    expect(visible()).toEqual(action === 'opened' ? nodes : untilArrival);
+    expect(drawer.describe().failed).toEqual([]);
+    expect(counts).toEqual({ files: action === 'removed' ? 0 : 1, loading: action === 'opened' ? 1 : 0, failed: 0 });
+    expect(asked).toEqual(reads);
+    expect(immediately).toEqual(untilArrival);
+    expect(before).toEqual(['intact']);
+  });
+
+  it('reports one invalid cut file in both states; opening removes the intact fallback', async () => {
+    const { drawer, show, visible, asked, release } = await start();
+    await release(new ArrayBuffer(0));
+    for (const blocked of [true, false]) {
+      show(pieces(blocked));
+      expect(drawer.fileCounts()).toEqual({ files: 1, loading: 0, failed: 1 });
+      expect(drawer.describe()).toMatchObject({ named: 2, drawn: 0, loading: 0, failed: [{ file: cut, why: expect.stringMatching(/.+/) }] });
+      expect(visible()).toEqual(blocked ? ['intact'] : []);
+      expect(asked).toEqual(reads);
+    }
+  });
+
+  it('ranks the same curtain once across an unasked wave, a pending cut and the handoff', async () => {
+    const { rankOf } = await import('./draw-order.ts');
+    const post: BuiltModel = { ...whole, part: 'boardwalk.post', file: PUBLIC_DIR + '/models/boardwalk/post.glb' };
+    const busy: BuiltModel = { ...whole, unit: 'other', part: 'other.wave', file: PUBLIC_DIR + '/models/other/wave.glb' };
+    const postUrl = base + 'models/boardwalk/post.glb', waveUrl = base + 'models/other/wave.glb';
+    const asked: string[] = [];
+    let endWave!: () => void, requested!: () => void, release!: () => void;
+    const wave = new Promise<void>((resolve) => { endWave = resolve; });
+    const cutAsked = new Promise<void>((resolve) => { requested = resolve; });
+    const cutBytes = new Promise<void>((resolve) => { release = resolve; });
+    const drawer = new ModelsDrawer(base, async (url) => {
+      asked.push(url);
+      if (url === reads[0]) return glb(['intact']);
+      if (url === postUrl) return glb(['post']);
+      if (url === waveUrl) { await wave; return glb(['wave']); }
+      if (url === reads[1]) { requested(); await cutBytes; return glb(nodes); }
+      throw new Error('Unexpected address: ' + url);
+    }, null, null, () => null);
+    const show = (list: BuiltModel[]) => drawer.show(list, undefined, [0, 1, 2]);
+    const tagged = pieces(true);
+    show([whole, post]);
+    await drawer.settled();
+    show([whole, post, busy]);
+    const root = drawer.rootsOf(part)[0], intact = root.getObjectByName('intact')!;
+    const pole = drawer.rootsOf(post.part)[0].getObjectByName('post')!;
+    const ranked = (shape: object, index: number, material = index) =>
+      expect(rankOf(shape)).toMatchObject({ shape: index, material });
+    const retained = (index: number) => {
+      expect(root.parent).toBe(drawer.group);
+      expect(drawer.group.getObjectByName('intact')).toBe(intact);
+      expect(drawer.rootsOf(part)).toHaveLength(1);
+      ranked(intact, index);
+    };
+    try {
+      retained(0);
+      ranked(pole, 1);
+      // Removing the earlier unit from the list does not finish its outstanding read.
+      show([post, ...tagged]);
+      expect(asked).toEqual([reads[0], postUrl, waveUrl]);
+      expect(drawer.fileCounts()).toEqual({ files: 2, loading: 1, failed: 0 });
+      retained(1);
+      ranked(pole, 0);
+      endWave();
+      await cutAsked;
+      show([...tagged, post]);
+      expect(asked).toEqual([reads[0], postUrl, waveUrl, reads[1]]);
+      expect(drawer.fileCounts()).toEqual({ files: 2, loading: 1, failed: 0 });
+      retained(0);
+      ranked(pole, 1);
+      // The other part's piece also says 'whole'. It must not be kept by this tag.
+      show(tagged);
+      retained(0);
+      expect(drawer.rootsOf(post.part)).toEqual([]);
+      expect(rankOf(pole)).toBeUndefined();
+    } finally {
+      endWave();
+      release();
+    }
+    await drawer.settled();
+    show(tagged);
+    expect(root.parent).toBeNull();
+    expect(rankOf(intact)).toBeUndefined();
+    expect(drawer.describe()).toMatchObject({ named: 2, drawn: 2, loading: 0, failed: [] });
+    const shapes = nodes.map((name) => drawer.group.getObjectByName(name)!);
+    shapes.forEach((shape, i) => ranked(shape, i, 0)); // both nodes share the GLB mesh material
+    show([]);
+    for (const shape of shapes) expect(rankOf(shape)).toBeUndefined();
+    expect(asked).toEqual([reads[0], postUrl, waveUrl, reads[1]]);
+  });
 });

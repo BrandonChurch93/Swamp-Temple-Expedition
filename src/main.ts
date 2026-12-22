@@ -40,6 +40,7 @@ function firstViewOf(): FirstView | null {
       uncover: () => {
         filesGo();
         document.getElementById(STAGE_ID)?.classList.remove(COVERED);
+        walkUncovered?.();
       },
       // The door that exists (./capture/interface.ts, enterHeadset), asked inside the press. Refused or failed, the
       // notice says so (./capture/refused-press.ts) and the console as before; the first view stands and the walk waits.
@@ -132,6 +133,8 @@ if (first && host) void late.then((said) => {
 if (first) void offered.then((yes) => first.sessionOffered(yes));
 /** True once the world is ready: the loading line that goes after it leaves a walk to begin, the one that goes without it a failed start. */
 let worldCame = false;
+// Arm the next visible draw, not the ready promise or the press that requests a session.
+let walkUncovered: (() => void) | undefined;
 
 /**
  * The count of the world's model files beside the loading line (index.html, `#loadingFiles`; ./capture/loading.ts,
@@ -247,6 +250,7 @@ function loaded(): void {
   }
   filesGo();
   document.getElementById(STAGE_ID)?.classList.remove(COVERED);
+  if (!first && worldCame) walkUncovered?.();
 }
 if (!loadingShown(location.search)) loaded();
 // Where no first view stands and the line stays (mode=live), the walk starts by itself, and the line says so.
@@ -301,6 +305,8 @@ async function start(): Promise<void> {
     },
     // The walk holds its start while the cover of the loading line stands (./capture/loading.ts, StartHold).
     covered: () => document.getElementById(STAGE_ID)?.classList.contains(COVERED) === true,
+    walkStart: () => ({ ready: worldCame, first: first?.state ?? null }),
+    onWalkUncovered: (arm) => { walkUncovered = arm; },
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
       const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');

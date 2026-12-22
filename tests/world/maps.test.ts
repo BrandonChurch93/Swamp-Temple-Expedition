@@ -529,3 +529,178 @@ describe('a second set of sheets for one surface', () => {
     expect(hide.normalMap).toBe(loader.sheets.get(`${folder}hide.normal.png`));
   });
 });
+
+describe('sheets of a later walk model', () => {
+  const spare = 'public/' + folder + 'rough/cut.glb';
+  const name = 'cut-vine-wood';
+  const meshOf = (label: string) => {
+    const own = new THREE.MeshStandardMaterial();
+    own.name = label;
+    return new THREE.Mesh(new THREE.BoxGeometry(), own);
+  };
+  const fileTable = {
+    maps: { [name]: { colour: 'wrong.png' }, [bark]: { colour: 'bark.png' }, [wood]: { colour: 'unused.png' } },
+    [MAPS_BY_FILE]: { 'cut.glb': { [name]: {
+      colour: 'cut.png', normal: 'normal.png', height: 'height.png', alpha: true,
+      tileM: [0.1, 0.2], second: { colour: 'flank.png' },
+    } } },
+  };
+  const primed = async (loader: SheetLoader) => {
+    const sheets = new Sheets(loader, numbers, [unitTable]);
+    sheets.dress(file, surface(bark));
+    await sheets.settled();
+    return sheets;
+  };
+  const deferred = <T>() => {
+    let give!: (value: T) => void, fail!: (why: Error) => void;
+    const promise = new Promise<T>((resolve, reject) => { give = resolve; fail = reject; });
+    return { promise, give, fail };
+  };
+
+  it('finds the three new cut-end maps in the Boardwalk table and lays them on the very first dressed frame', async () => {
+    const facts = { config, layout: read(config.world.layout.path), inventory: null, lookFile };
+    const tablePath = 'public/models/boardwalk/models.json';
+    expect(unitTablesOf(config)).toContain(tablePath);
+    const table = read(tablePath) as { parts: { piece?: string; file: string; materials: string[] }[] };
+    const whole = table.parts.find((row) => row.piece === 'whole')!;
+    const cut = table.parts.find((row) => row.piece === 'cut')!;
+    expect(cut.materials.filter((label) => !whole.materials.includes(label))).toEqual([name]);
+    const loader = memory(table);
+    const made = makeLook(facts, loader);
+    const base = 'public/models/boardwalk/';
+    const thing = (path: string) => ({ is: 'model', unit: 'boardwalk', file: base + path });
+    const prior = new THREE.Group().add(...whole.materials.map(meshOf));
+    made.dressModel(thing(whole.file), prior);
+    await made.settled();
+    const before = loader.asked.slice();
+    const next = new THREE.Group().add(...cut.materials.map(meshOf), meshOf(name));
+    const originals = next.children.map((child) => (child as THREE.Mesh).material);
+    await made.prepareModel(base + cut.file, next);
+    const paths = ['colour', 'normal', 'height'].map((kind) => 'models/boardwalk/' + name + '.' + kind + '.png');
+    expect(loader.asked.slice(before.length)).toEqual(paths);
+    next.children.forEach((child, i) => expect((child as THREE.Mesh).material).toBe(originals[i]));
+    const visible = meshOf(name);
+    made.dressModel(thing(cut.file), visible);
+    // No await here: this is precisely the render that used to be missing its new sheets.
+    const mat = visible.material;
+    expect([mat.map, mat.normalMap, mat.bumpMap]).toEqual(paths.map((path) => loader.sheets.get(path)));
+    expect(mat.userData.texelsTileM).toEqual([0.1, 0.1]);
+    await made.settled();
+    expect(loader.asked).toEqual([...before, ...paths]);
+    expect(made.without).toEqual([]);
+  });
+
+  it('never opens a hidden table and only reads the actual file override, shared maps and a present field', async () => {
+    const loader = memory(fileTable);
+    const sheets = new Sheets(loader, numbers, [unitTable]);
+    const plain = meshOf(name), shared = meshOf(bark).material;
+    const source = new THREE.Group().add(plain, new THREE.Mesh(new THREE.BoxGeometry(), [plain.material, shared]));
+    await sheets.warm(spare, source);
+    await sheets.warm('public/models/other/absent.glb', source);
+    expect(loader.asked).toEqual([]);
+    sheets.dress(file, surface(bark));
+    await sheets.settled();
+    await Promise.all([sheets.warm(spare, source), sheets.warm(spare, source)]);
+    const requested = [tableName, 'bark.png', 'cut.png', 'normal.png', 'height.png'].map((n) => folder + n);
+    expect(loader.asked).toEqual(requested);
+    const visible = surface(bark);
+    sheets.dress(spare, visible, name);
+    expect(visible.map).toBe(loader.sheets.get(folder + 'cut.png'));
+    expect(visible.alphaTest).toBe(numbers.alphaCut01);
+    expect(visible.userData.texelsTileM).toEqual([0.1, 0.2]);
+    const field = meshOf(name);
+    field.geometry.setAttribute('_field', new THREE.BufferAttribute(new Float32Array(24), 1));
+    source.add(field, meshOf(name));
+    await sheets.warm(spare, source);
+    expect(loader.asked).toEqual([...requested, folder + 'flank.png']);
+    const blend = surfaceMaterial(bark, look, { seed: config.seed, waterY: 0, pass }, 'up', null, false, false, true);
+    sheets.dress(spare, blend, name);
+    expect(secondOf(blend)!.colour.value).toBe(loader.sheets.get(folder + 'flank.png'));
+    await sheets.settled();
+    expect(sheets.without).toEqual([]);
+  });
+
+  it('leaves visible settlement free until demand, then shares the slow read across the two visible ends', async () => {
+    const slow = deferred<THREE.Texture>(), began = deferred<string>();
+    const loader = memory({ maps: { [name]: { colour: 'slow.png' } } });
+    const attempts: string[] = [];
+    loader.picture = (address) => { attempts.push(address); began.give(address); return slow.promise; };
+    const sheets = await primed(loader);
+    const warm = sheets.warm(spare, meshOf(name));
+    expect(await began.promise).toBe(folder + 'slow.png');
+    await sheets.settled();
+    const a = surface(bark), b = surface(bark);
+    sheets.dress(spare, a, name);
+    sheets.dress(spare, b, name);
+    let bound = false;
+    const done = sheets.settled().then(() => { bound = true; });
+    await Promise.resolve();
+    expect(bound).toBe(false);
+    expect(a.map).toBeNull();
+    const sheet = new THREE.Texture();
+    slow.give(sheet);
+    await Promise.all([warm, done]);
+    expect(attempts).toEqual([folder + 'slow.png']);
+    expect(a.map).toBe(sheet);
+    expect(b.map).toBe(sheet);
+    expect(sheets.without).toEqual([]);
+  });
+
+  it('gives a failed spare exactly one visible chance, even if both ends already need it', async () => {
+    for (const visibleFirst of [true, false]) for (const succeeds of [true, false]) {
+      const slow = deferred<THREE.Texture>(), began = deferred<string>();
+      const loader = memory({ maps: { [name]: { colour: 'late.png' } } });
+      const attempts: string[] = [], sheet = new THREE.Texture();
+      loader.picture = (address) => {
+        attempts.push(address);
+        if (attempts.length === 1) { began.give(address); return slow.promise; }
+        if (!succeeds) throw new Error('demand failed');
+        return Promise.resolve(sheet);
+      };
+      const sheets = await primed(loader), source = meshOf(name);
+      const warm = sheets.warm(spare, source);
+      const path = await began.promise;
+      const a = surface(bark), b = surface(bark);
+      if (visibleFirst) sheets.dress(spare, a, name);
+      slow.fail(new Error('missed spare'));
+      await warm;
+      if (!visibleFirst) {
+        await sheets.warm(spare, source);
+        expect(sheets.without).toEqual([]);
+        expect(attempts).toEqual([path]);
+        sheets.dress(spare, a, name);
+      }
+      sheets.dress(spare, b, name);
+      await sheets.settled();
+      expect(attempts).toEqual([path, path]);
+      expect(a.map).toBe(succeeds ? sheet : null);
+      expect(b.map).toBe(a.map);
+      expect(sheets.without).toEqual(succeeds ? [] : [{ file: path, why: 'demand failed' }]);
+    }
+  });
+
+  it('does not request sheets when the visit stops before the shared table arrives', async () => {
+    const reading = deferred<unknown>(), stop = new AbortController();
+    const loader = memory(fileTable);
+    loader.table = () => reading.promise;
+    const sheets = new Sheets(loader, numbers, [unitTable]);
+    sheets.dress(file, surface(bark));
+    const warm = sheets.warm(spare, meshOf(name), stop.signal);
+    stop.abort();
+    reading.give(fileTable);
+    await Promise.all([warm, sheets.settled()]);
+    expect(loader.asked).toEqual([folder + 'bark.png']);
+    expect(sheets.without).toEqual([]);
+  });
+
+  it('keeps malformed entries out of the visible report until they are actually needed', async () => {
+    const loader = memory({ maps: { [name]: { colour: '../outside.png' } } });
+    const sheets = await primed(loader);
+    await sheets.warm(spare, meshOf(name));
+    expect(sheets.without).toEqual([]);
+    sheets.dress(spare, surface(bark), name);
+    await sheets.settled();
+    expect(loader.asked).toEqual([folder + tableName]);
+    expect(sheets.without).toEqual([{ file: folder + tableName, why: expect.stringContaining('no plain file name') }]);
+  });
+});

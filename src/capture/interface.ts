@@ -49,6 +49,8 @@ import type { Standing, Vec3 } from '../core/draw.ts';
 import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
 import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type PictureLeave, type WorldSeam, type WrittenInput } from './world.ts';
 import { visitorTicks } from './wild-cues.ts';
+import type { FirstViewState } from './first-view.ts';
+import keptAhead from './things-ahead.json';
 
 /** The devices the address can ask for (`device`). */
 const DEVICES: readonly string[] = ['desktop', 'headset'];
@@ -212,10 +214,44 @@ export interface StartOptions {
    * mouse. Where the page gives none, the walk begins with the display's first frame, as it did.
    */
   covered?(): boolean;
+  /** Null first view means the page starts itself. A missing reader gives no permission to read ahead. */
+  walkStart?(): { ready: boolean; first: FirstViewState | null };
+  onWalkUncovered?(arm: () => void): void;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
   loadWorld?(): Promise<WorldSeam | null>;
+}
+
+/** Take the kept rows in walk order, leaving the order within each unit and all file choices intact. */
+export function aheadFor(mode: Mode, drawsWorld: boolean, page: Pick<StartOptions, 'walkStart' | 'covered'>) {
+  if (mode !== 'live' || !drawsWorld) return [];
+  const start = page.walkStart?.();
+  if (!start?.ready || (start.first !== null && start.first !== 'begun') || page.covered?.()) return [];
+  return ['boardwalk', 'causeway', 'gate', 'heart', 'escape'].flatMap(unit =>
+    keptAhead.things.filter(row => row.unit === unit));
+}
+
+/** The first normal picture after uncover can be on either display, even before a tick has run. */
+export function walkDrawGate(
+  mode: Mode, drawsWorld: boolean, partAsked: string | null,
+  o: Pick<StartOptions, 'walkStart' | 'covered' | 'onWalkUncovered'>,
+  status: () => { diagnostic: string | null; lost: boolean; stopped: boolean },
+  send: (rows: ReturnType<typeof aheadFor>) => void,
+): () => void {
+  let phase: 'waiting' | 'armed' | 'started' = 'waiting';
+  if (mode === 'live' && drawsWorld && partAsked === null) {
+    o.onWalkUncovered?.(() => { if (phase === 'waiting') phase = 'armed'; });
+  }
+  return () => {
+    if (phase !== 'armed') return;
+    const { diagnostic, lost, stopped } = status();
+    if (diagnostic !== null || lost || stopped) return;
+    const rows = aheadFor(mode, drawsWorld, o);
+    if (!rows.length) return;
+    phase = 'started';
+    send(rows);
+  };
 }
 
 /** The scenes the address can ask for. */
@@ -349,7 +385,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         tickHz: config.clock.tickHz,
       // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
-        // A model's file is a file of the site itself, read once.
+        // A file of the site itself. A failed spare read does not use up the visible list's one chance.
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();
@@ -542,6 +578,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       : { words: (e as Error).message, tick, part: null, parts: [], slot: null };
   /** The fault that stopped the page's own drawing (live, autopilot): it stands from then on. */
   let stoppedBy: DrawingFault | null = null;
+  const askAheadAfterDraw = walkDrawGate(mode, drawsWorld, partAsked, o,
+    () => ({ diagnostic, lost: renderer!.lost, stopped: stoppedBy !== null }),
+    rows => grey!.askAhead(rows));
   /**
    * The fault of the drawing at the tick the run is at, or null where the list is whole. The state is the walk's
    * and is made whatever the folders draw of it; a list the contract refuses is no reason to hide the state, and
@@ -1241,6 +1280,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     } finally {
       three.xr.enabled = false;
     }
+    askAheadAfterDraw();
   };
   // A session can change without a change of size or cover. Publish only the current visit.
   const door = headsetDoor((frame, ended, side) => {
@@ -1935,11 +1975,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // What was drawn last stays on the canvas under the notice; state() names the fault from here on.
         stop();
         stoppedBy = faultOf(e, tickNow());
+        grey?.stopAhead();
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
         if (!drawing) return;
       }
       countShown();
       const sinceShown = shownTimer.shown();
+      askAheadAfterDraw();
       // The time given is the display's own: from the frame shown before this one to this one. Timing the
       // call that hands a frame over would read a few milliseconds also where the drawing takes seconds.
       if (stats) say(`${mode} · tick ${tickNow()} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${shownFrameText(sinceShown)} · ${drawsWorld ? `the world, grey: ${grey!.standInParts().length} stand-in parts` : 'stand-in scene'}${handed.file === null ? '' : ` · ${handedText(handed, tickNow())}`}`);

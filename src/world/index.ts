@@ -125,6 +125,8 @@ export interface LookOut {
   beginFrame(frame: FrameRenderer, seconds: number, tierSamples: number, tier?: string): void;
   drawSample(ctx: SampleContext, scene: LookSceneIn): void;
   dressModel(thing: unknown, object: THREE.Object3D): void;
+  /** Warm sheets for a parsed spare, without changing or placing its meshes. */
+  prepareModel(file: string, source: THREE.Object3D, signal?: AbortSignal): void | Promise<void>;
   /** Resolves once no sheet of a dressed model is on its way (./maps.ts). It never rejects. */
   settled(): Promise<void>;
   /**
@@ -696,6 +698,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       const unit = isRecord(thing) && typeof thing.unit === 'string' ? thing.unit : null;
       const wear = unit !== null && Object.hasOwn(look.surfaces.wearByUnit, unit) ? look.surfaces.wearByUnit[unit] : null;
       outside.dressModel(object, sheets && file !== null ? { dress: (material, named) => sheets.dress(file, material, named) } : null, wear);
+    },
+    prepareModel(file, source, signal) {
+      return sheets?.warm(file, source, signal);
     },
     settled(): Promise<void> {
       return sheets ? sheets.settled() : Promise.resolve();

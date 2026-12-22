@@ -116,7 +116,7 @@ const written = (rows: Row[]): string => `${JSON.stringify({
   what: 'The things ahead: every thing whose model file the list the page draws first names after the start of a walk, one row for each. A row holds the part and its unit, the scene\'s own label of the file where it has one, the file, and the files by tier as the thing hands them (at a tier that is not named there the drawer draws `file`).',
   source: 'The performer\'s whole take, played once in node; not the scenes\' tables. The tables under public/models are of several shapes, and the tier and the form of a file are told by each scene\'s own code. So this list holds the performer\'s way through the walk. tests/core/things-ahead.test.ts holds it to the take row for row, and holds it whole against the tree: the model files the start names and the files of these rows are together every model file under public/models.',
   writtenBy: 'THINGS_AHEAD=write npx vitest run tests/core/things-ahead.test.ts',
-  readBy: 'No code of the page yet. A later step hands these rows to the drawer of built models before the walk begins.',
+  readBy: 'After the walk begins, the first uncovered live draw hands these rows to the model drawer in walk order. It reads one file at a time behind the visible list.',
   tiers: TIERS,
   things: rows,
 }, null, 1)}\n`;

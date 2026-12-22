@@ -182,11 +182,20 @@ function withoutMaskAsColour(scene: THREE.Object3D): void {
 /** Reads the bytes of a model's file from its address under the site's root. */
 export type ModelReader = (address: string) => Promise<ArrayBuffer>;
 
+/** Enough to select a file, not enough to place anything in the scene. */
+export type ModelFile = { file: string; files?: Readonly<Partial<Record<string, string>>> };
+
 export class ModelsDrawer {
   /** What the scene of the world draws: the models, and the lights they stand under. */
   readonly group = new THREE.Group();
   private readonly lights = new THREE.Group();
   private readonly files = new Map<string, Loaded>();
+  private ahead: ModelFile[] | null = null;
+  private spare: Loaded | null = null;
+  private prepareAhead?: (file: string, source: THREE.Object3D, signal: AbortSignal) => void | Promise<void>;
+  private preparation?: AbortController;
+  private readonly missed = new Map<string, string>();
+  private readonly waiting = new Set<() => void>();
   private readonly placed = new Map<string, Placed>();
   /** What moved by itself since the frame renderer asked last (./moved.ts). */
   private readonly moved = new Moved();
@@ -241,37 +250,78 @@ export class ModelsDrawer {
   }
 
   /** The file a thing is drawn from now: the one it names for the set that goes before the tier's, where the page names such a set; else the one it names for the page's tier; else its `file`. */
-  private fileOf(thing: BuiltModel): string {
+  private fileOf(thing: ModelFile): string {
     const set = this.setOf === null ? null : this.setOf();
-    if (set !== null && thing.files !== undefined && Object.hasOwn(thing.files, set)) return thing.files[set];
+    const files = thing.files;
+    if (set !== null && files && Object.hasOwn(files, set) && files[set] !== undefined) return files[set];
     const tier = this.tierOf === null ? null : this.tierOf();
-    return tier !== null && thing.files !== undefined && Object.hasOwn(thing.files, tier) ? thing.files[tier] : thing.file;
+    return tier !== null && files && Object.hasOwn(files, tier) && files[tier] !== undefined ? files[tier] : thing.file;
   }
 
-  private load(file: string): Loaded {
+  /** One list per visit. Resolve each path only as its turn comes, including a change to a headset's set. */
+  askAhead(rows: readonly ModelFile[], prepare?: (file: string, source: THREE.Object3D, signal: AbortSignal) => void | Promise<void>): void {
+    if (this.distanceOf === null || this.near === null || this.ahead !== null) return;
+    this.prepareAhead = prepare;
+    if (prepare) this.preparation = new AbortController();
+    this.ahead = [...rows];
+    this.advance();
+  }
+
+  /** A terminal drawing fault retires the queue for this visit, never a read already under way. */
+  stopAhead(): void {
+    this.preparation?.abort();
+    this.prepareAhead = undefined;
+    this.ahead = [];
+  }
+
+  aheadFailures(): { file: string; why: string }[] {
+    return Array.from(this.missed, ([file, why]) => ({ file, why }));
+  }
+
+  private load(file: string, spare = false): Loaded {
     const have = this.files.get(file);
     if (have) return have;
     const entry: Loaded = { state: 'loading', scene: null, why: null, done: Promise.resolve() };
+    this.files.set(file, entry);
+    if (spare) this.spare = entry;
     const address = addressOfModel(file);
     const fail = (why: string): void => {
       entry.state = 'failed';
       entry.why = why;
+      if (spare) {
+        // Never leave a spare's failure in the way of demand. A visible failure, by contrast, stays.
+        this.missed.set(file, why);
+        this.files.delete(file);
+      }
     };
     if (address === null) {
       fail(`it is no ${MODEL_ENDING} file under ${PUBLIC_DIR}/ with plain names`);
     } else {
-      const from = new URL(address, this.base).href;
-      entry.done = this.read(from)
+      // A reader can also refuse before returning its promise. Keep that reason just like a later refusal.
+      const readScene = async (): Promise<void> => {
+        const from = new URL(address, this.base).href;
+        const bytes = await this.read(from);
         // The maps a file names beside itself are taken from its own folder.
-        .then((bytes) => this.loader.parseAsync(bytes, from.slice(0, from.lastIndexOf('/') + 1)))
-        .then((gltf) => {
-          withoutMaskAsColour(gltf.scene);
-          entry.scene = gltf.scene;
-          entry.state = 'loaded';
-        })
-        .catch((e: unknown) => fail(String((e as Error)?.message ?? e).split('\n')[0]));
+        const gltf = await this.loader.parseAsync(bytes, from.slice(0, from.lastIndexOf('/') + 1));
+        withoutMaskAsColour(gltf.scene);
+        entry.scene = gltf.scene;
+        entry.state = 'loaded';
+      };
+      entry.done = readScene().catch((e: unknown) => fail(String((e as Error)?.message ?? e).split('\n')[0]));
     }
-    this.files.set(file, entry);
+    if (this.distanceOf !== null) void entry.done.then(() => {
+      if (spare) {
+        this.spare = null;
+        // Surface work is optional. It cannot hold the next wave or poison a successful parse.
+        const signal = this.preparation?.signal;
+        if (entry.scene && signal && !signal.aborted && this.prepareAhead) {
+          try {
+            void Promise.resolve(this.prepareAhead(file, entry.scene, signal)).catch(() => undefined);
+          } catch { /* A requested model will still dress in the ordinary way. */ }
+        }
+      }
+      this.advance();
+    });
     return entry;
   }
 
@@ -380,8 +430,10 @@ export class ModelsDrawer {
     this.near = near;
     this.layings += 1;
     const inWaves = this.distanceOf !== null && near !== null;
+    let complete = true;
     this.without.clear();
     const seen = new Set<string>();
+    let waiting: BuiltModel[] | undefined;
     for (const thing of models) {
       const key = keyOf(thing);
       seen.add(key);
@@ -389,6 +441,8 @@ export class ModelsDrawer {
       const drawn = this.fileOf(thing);
       // Asked for here, or, a unit at a time, after the list is laid (`askNearest`): until then it is not there.
       const file = inWaves ? this.files.get(drawn) : this.load(drawn);
+      if (thing.keepPieceWhileLoading !== undefined && file?.state !== 'loaded') (waiting ??= []).push(thing);
+      if (!file || file.state === 'loading') complete = false;
       let placed = this.placed.get(key);
       if (placed && (placed.file !== drawn || placed.thing.node !== thing.node || !sameFolio(placed.thing.folio, thing.folio))) {
         this.drop(key);
@@ -450,28 +504,57 @@ export class ModelsDrawer {
         } else this.tell(placed);
       }
     }
+    // Keep a previous root at the replacement's rank only. Requests, counts and failures still describe the new list.
+    let kept: Map<BuiltModel, Placed> | undefined;
+    if (waiting) for (const thing of waiting) {
+      const key = keyOf({ ...thing, piece: thing.keepPieceWhileLoading! });
+      const old = this.placed.get(key);
+      if (!old || old.thing.unit !== thing.unit || old.thing.piece !== thing.keepPieceWhileLoading || seen.has(key)) continue;
+      seen.add(key);
+      (kept ??= new Map()).set(thing, old);
+    }
     for (const key of [...this.placed.keys()]) if (!seen.has(key)) this.drop(key);
-    this.order(models);
+    this.order(models, kept);
     this.light(lights);
-    if (inWaves) this.askNearest();
+    if (this.distanceOf !== null) this.advance(complete);
   }
 
-  /** True where a file that was asked for is still on its way. */
+  /** Even a previous list's visible wave holds the next wave. A spare never does, even when now wanted. */
   private get onItsWay(): boolean {
-    for (const entry of this.files.values()) if (entry.state === 'loading') return true;
+    for (const entry of this.files.values()) if (entry !== this.spare && entry.state === 'loading') return true;
     return false;
+  }
+
+  /** A new list or a finished read may change what is wanted. Only the shown list can hold settlement. */
+  private advance(shownComplete?: boolean): void {
+    if (this.near === null) {
+      // A placeless list takes all its files at once, including a spare that has just failed.
+      if (this.ahead) for (const thing of this.models) this.load(this.fileOf(thing));
+    } else if (!this.onItsWay && !this.askNearest() && !this.spare) {
+      while (this.ahead?.length) {
+        const file = this.fileOf(this.ahead.shift()!);
+        if (this.files.has(file) || this.missed.has(file)) continue;
+        this.load(file, true);
+        break;
+      }
+    }
+    // show already checked each file while placing things. Only a completion between draws needs a fresh check.
+    if (this.waiting.size && (shownComplete ?? !this.loading)) {
+      for (const resolve of this.waiting) resolve();
+      this.waiting.clear();
+    }
   }
 
   /**
    * Asks for the files of one unit: of the units of the shown list that name a file not asked for yet, the one
    * nearest the place the list is seen from (`distanceOf`; two as near: the one the list names first). It asks
-   * for nothing while a file is still on its way, and is called again as each file it asked for comes; so the
+   * for nothing while a foreground file is still on its way, and is called again as each file it asked for comes; so the
    * units come one after the other, in the order of their distance at the time each is asked for. Gives false
    * where it asked for nothing.
    */
   private askNearest(): boolean {
     const near = this.near;
-    if (near === null || this.distanceOf === null || this.onItsWay) return false;
+    if (near === null || this.distanceOf === null) return false;
     const told = new Map<string, number | null>();
     let unit: string | null = null;
     let least = Infinity;
@@ -488,7 +571,7 @@ export class ModelsDrawer {
     if (unit === null) return false;
     for (const thing of this.models) {
       if (thing.unit !== unit || this.files.has(this.fileOf(thing))) continue;
-      void this.load(this.fileOf(thing)).done.then(() => void this.askNearest());
+      this.load(this.fileOf(thing));
     }
     return true;
   }
@@ -498,12 +581,12 @@ export class ModelsDrawer {
    * of the list, the shapes of a thing in the order of its file, and a material by the first shape that wears it.
    * When a file was read, and which was read first, tells nothing here: the same list is drawn in the same order.
    */
-  private order(models: readonly BuiltModel[]): void {
+  private order(models: readonly BuiltModel[], kept?: ReadonlyMap<BuiltModel, Placed>): void {
     let next = 0;
     const worn = this.worn;
     worn.clear();
     for (const thing of models) {
-      const placed = this.placed.get(keyOf(thing));
+      const placed = this.placed.get(keyOf(thing)) ?? kept?.get(thing);
       if (!placed) continue;
       for (const shape of placed.shapes) {
         const has = (shape as THREE.Mesh).material;
@@ -556,24 +639,15 @@ export class ModelsDrawer {
     throw new Error(`The drawer of models knows no light of the kind "${String((light as { kind?: unknown }).kind)}".`);
   }
 
-  /** Resolves once every file the shown list names is loaded or has failed, and the list is laid again with them. */
+  /** Resolves once every file the shown list names is loaded or has failed. The caller lays it again. */
   async settled(): Promise<void> {
-    if (this.distanceOf === null || this.near === null) {
+    if (this.distanceOf === null || (this.near === null && !this.ahead)) {
       await Promise.all(this.models.map((thing) => this.load(this.fileOf(thing)).done));
       return;
     }
-    // A unit at a time, the nearest first: the wait is for the files on their way, then the next unit is asked for.
-    for (;;) {
-      this.askNearest();
-      const coming = this.models.map((thing) => this.files.get(this.fileOf(thing))).filter((entry) => entry !== undefined && entry.state === 'loading');
-      if (coming.length === 0) {
-        if (this.models.every((thing) => this.files.has(this.fileOf(thing)))) return;
-        // Files of another list are on their way and hold the next unit back: wait for those.
-        await Promise.all([...this.files.values()].map((entry) => entry.done));
-        continue;
-      }
-      await Promise.all(coming.map((entry) => entry!.done));
-    }
+    // Waiting on a snapshot of promises could keep a now unrelated spare in the way of a replacement list.
+    this.advance();
+    if (this.loading) await new Promise<void>(resolve => this.waiting.add(resolve));
   }
 
   /** The state of a file of the shown list: one not asked for yet is on its way as much as one that is being read. */

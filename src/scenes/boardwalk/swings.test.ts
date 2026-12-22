@@ -209,3 +209,39 @@ describe('the vine curtain, swing by swing', () => {
     expect(takenBy(fake, [{ across: 0 }, { across: 0 }, { across: 0 }, { across: 0 }], 3).size).toBe(10);
   });
 });
+
+it('reserves the whole curtain once on the first cut node only while a partial cut still blocks', () => {
+  const models = builtModels(table as ModelTable, (sources.config.units[UNIT].build as unknown as { models: string }).models);
+  const original = structuredClone(models);
+  expect(build.swings).toBeGreaterThanOrEqual(3);
+  expect(nodes.length).toBeGreaterThan(1);
+  const check = (state: WorldState, swings: number, split: boolean) => {
+    const pieces = piecesOf(state);
+    const open = swings === build.swings;
+    expect(curtainOf(state)).toMatchObject({ swings, cut: open });
+    expect(movingCut(curtainOf(state), world, UNIT)).toHaveLength(open ? 0 : 1);
+    if (split) expect(pieces.map((p) => p.node)).toEqual(nodes.map((n) => n.node));
+    else expect(pieces.map((p) => p.piece)).toEqual([open ? 'cut' : 'whole']);
+    expect(pieces.flatMap((p, i) => p.keepPieceWhileLoading === undefined ? [] : [[i, p.keepPieceWhileLoading]]))
+      .toEqual(split && !open ? [[0, 'whole']] : []);
+    expect(models).toStrictEqual(original);
+  };
+  const width = (vines.size as number[])[0];
+  let state = start();
+  check(state, 0, false);
+  for (let i = 1; i < build.swings; i++) {
+    state = swingAt(state, -width / 4 + (i - 1) * width / (2 * (build.swings - 1)));
+    check(state, i, true);
+    state = rest(state, total + 1);
+    check(state, i, true);
+  }
+  // Check the successful swing itself, before the extra tick of rest in swingAt.
+  const open = tick(state, handAt(state, bladeHand(UNIT), before(width / 4)));
+  expect(curtainOf(open).fallenTicks).toBe(0);
+  check(open, build.swings, true);
+  const falling = rest(open, Math.floor(total / 2));
+  expect(curtainOf(falling).fallenTicks).toBeGreaterThan(0);
+  check(falling, build.swings, true);
+  check(rest(falling, total + 1), build.swings, false);
+  check(start(), 0, false);
+});

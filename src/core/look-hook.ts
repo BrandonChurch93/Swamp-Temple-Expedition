@@ -127,6 +127,8 @@ export interface LookHook extends WorldLook {
    * drawn and is listed, with the look's words.
    */
   dressModel?(thing: BuiltModel, object: THREE.Object3D): void;
+  /** Warm sheets for a parsed spare, without changing or placing its meshes. */
+  prepareModel?(file: string, source: THREE.Object3D, signal: AbortSignal): void | Promise<void>;
   /**
    * Resolves once nothing the look started for itself is on its way: the sheets it binds to a model it has
    * dressed, read from files of its own. It never rejects. A frame or a still that is asked for waits on it,

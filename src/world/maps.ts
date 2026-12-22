@@ -19,7 +19,7 @@
 // by where a face stands; where a normal or a height sheet is bound the look's own made grain is left out.
 import * as THREE from 'three';
 import { addressOfModel } from '../core/models.ts';
-import { SECOND_SHEETS, type SecondSheets } from './surfaces.ts';
+import { FIELD_ATTRIBUTE, SECOND_SHEETS, type SecondSheets } from './surfaces.ts';
 import { TILE_KEY, tileOfRow } from './texels.ts';
 
 /** What the site answers where a file is not there. */
@@ -246,6 +246,9 @@ export class Sheets {
   readonly without: { file: string; why: string }[] = [];
   private readonly tables = new Map<string, Promise<unknown>>();
   private readonly pictures = new Map<string, Promise<THREE.Texture | null>>();
+  private readonly spares = new Map<string, Promise<THREE.Texture | null>>();
+  private readonly ready = new Map<string, THREE.Texture>();
+  private readonly prepared = new Map<string, unknown>();
   private readonly onTheWay = new Set<Promise<void>>();
 
   /**
@@ -303,10 +306,19 @@ export class Sheets {
     return have;
   }
 
+  private async readPicture(address: string): Promise<THREE.Texture> {
+    const sheet = await this.loader.picture(address);
+    this.ready.set(address, sheet);
+    return sheet;
+  }
+
   private picture(address: string): Promise<THREE.Texture | null> {
     let have = this.pictures.get(address);
     if (!have) {
-      have = this.loader.picture(address).catch((e: unknown) => {
+      // Share a pending spare. A failed one has not used the visible surface's one real read.
+      const spare = this.spares.get(address);
+      const work = spare ? spare.then((sheet) => sheet ?? this.readPicture(address)) : this.readPicture(address);
+      have = work.catch((e: unknown) => {
         this.without.push({ file: address, why: String((e as Error)?.message ?? e).split('\n')[0] });
         return null;
       });
@@ -315,7 +327,52 @@ export class Sheets {
     return have;
   }
 
-  /** Lays on `material` the sheets that the unit's table of the model `file` names for the material's name, once they are read: the sheets lie beside the table. */
+  /**
+   * Read sheets for a later model from a table already requested by a visible one. No new tables,
+   * materials or placements. Use the same file override and original names as dress, not the look's
+   * wear names. A spare never holds settled() or reports a missing sheet on the visitor's behalf.
+   */
+  async warm(file: string, source: THREE.Object3D, signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) return;
+    const beside = this.tableFolderOf(file), name = this.tableNameOf(file);
+    if (beside === null || name === null) return;
+    const reading = this.tables.get(beside + name);
+    if (!reading) return;
+    const table = await reading;
+    if (!table || signal?.aborted) return;
+    const names = new Map<string, boolean>();
+    source.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const field = Boolean(mesh.geometry.getAttribute(FIELD_ATTRIBUTE));
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        names.set(material.name, field || names.get(material.name) === true);
+      }
+    });
+    this.prepared.set(file, table);
+    const needed = new Set<string>();
+    for (const [named, field] of names) {
+      let entry: SheetEntry | null;
+      try {
+        entry = sheetsOf(table, named, file);
+      } catch {
+        // Only dress diagnoses a malformed row, and only when that surface is actually requested.
+        continue;
+      }
+      if (!entry) continue;
+      for (const set of [entry, field ? entry.second : undefined]) {
+        if (!set) continue;
+        for (const sheet of [set.colour, set.normal, set.height]) if (sheet) needed.add(beside + sheet);
+      }
+    }
+    for (const address of needed) {
+      if (this.pictures.has(address) || this.spares.has(address)) continue;
+      this.spares.set(address, this.readPicture(address).catch(() => null));
+    }
+    await Promise.all([...needed].map((address) => this.spares.get(address) ?? this.pictures.get(address)));
+  }
+
+  /** Bind already prepared sheets in this draw. Ordinary reads retain their asynchronous path. */
   dress(file: string, material: THREE.MeshStandardMaterial, named: string = material.name): void {
     const folder = folderOfModel(file);
     if (folder === null) return;
@@ -325,22 +382,27 @@ export class Sheets {
       if (!this.without.some((w) => w.file === folder)) this.without.push({ file: folder, why: NO_TABLE });
       return;
     }
-    const work = this.table(beside, tableName)
-      .then(async (table) => {
-        // The drawn file's own row first, where the table has one (`mapsByFile`); else the unit's.
-        const entry = sheetsOf(table, named, file);
-        if (entry === null) return;
-        const one = (name: string | null) => (name === null ? null : this.picture(beside + name));
-        // The second set is read only for a surface whose mesh has the field: no other reads it.
-        const other = entry.second && secondOf(material) !== null ? entry.second : null;
-        const [colour, normal, height, colour2, normal2, height2] = await Promise.all([one(entry.colour), one(entry.normal), one(entry.height), one(other?.colour ?? null), one(other?.normal ?? null), one(other?.height ?? null)]);
-        laySheets(material, entry, { colour, normal, height }, this.numbers);
-        // How large the sheets lie, where the table's row says so: the view of the texture detail reads it (./texels.ts).
-        const tile = tileOf(table, named, file);
-        if (tile) material.userData[TILE_KEY] = tile;
-        else delete material.userData[TILE_KEY];
-        if (other) laySecond(material, { colour: colour2, normal: normal2, height: height2 }, this.numbers);
-      })
+    const bind = async (table: unknown): Promise<void> => {
+      const entry = sheetsOf(table, named, file);
+      if (entry === null) return;
+      const one = (name: string | null) => name === null ? null :
+        this.ready.get(beside + name) ?? this.picture(beside + name);
+      const other = entry.second && secondOf(material) !== null ? entry.second : null;
+      const all = [
+        one(entry.colour), one(entry.normal), one(entry.height),
+        one(other?.colour ?? null), one(other?.normal ?? null), one(other?.height ?? null),
+      ];
+      // Even awaiting an already resolved promise would leave the first strike without its cut ends.
+      const [colour, normal, height, colour2, normal2, height2] =
+        all.every((item): item is THREE.Texture | null => !(item instanceof Promise)) ? all : await Promise.all(all);
+      laySheets(material, entry, { colour, normal, height }, this.numbers);
+      const tile = tileOf(table, named, file);
+      if (tile) material.userData[TILE_KEY] = tile;
+      else delete material.userData[TILE_KEY];
+      if (other) laySecond(material, { colour: colour2, normal: normal2, height: height2 }, this.numbers);
+    };
+    const pending = this.prepared.has(file) ? bind(this.prepared.get(file)) : this.table(beside, tableName).then(bind);
+    const work = pending
       .catch((e: unknown) => {
         this.without.push({ file: beside + tableName, why: String((e as Error)?.message ?? e).split('\n')[0] });
       })

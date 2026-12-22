@@ -8,7 +8,7 @@
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
 import { flaggedOf, PARTICLES_MOST, particlesOf, standInsOf, wordsForEyes, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type Particles, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
-import type { ModelsDrawer } from './models.ts';
+import type { ModelFile, ModelsDrawer } from './models.ts';
 import { Moved, ballOfShape, boxOfShape, isBall, roundHolds, type Ball, type Box, type Stood } from './moved.ts';
 import { PARTICLE_NUMBERS, countOf, particlesAt } from './particles.ts';
 import { countWhite } from './count-white.ts';
@@ -1225,6 +1225,15 @@ export class StandInWorld implements DrawableScene {
   /** The files of the picture's built models, counted (./models.ts, fileCounts); null where the picture draws no built model. */
   modelFiles(): { files: number; loading: number; failed: number } | null {
     return this.models ? this.models.fileCounts() : null;
+  }
+
+  /** Fill only the drawer's file cache. The shown picture, its count and its placement stay its own. */
+  askAhead(rows: readonly ModelFile[]): void {
+    this.models?.askAhead(rows, (file, source, signal) => this.look?.prepareModel?.(file, source, signal));
+  }
+
+  stopAhead(): void {
+    this.models?.stopAhead();
   }
 
   /** What stands in the picture, counted from the list it is drawn from. */

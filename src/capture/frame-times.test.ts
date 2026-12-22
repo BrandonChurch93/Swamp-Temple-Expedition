@@ -69,6 +69,162 @@ import { resolve } from 'node:path';
 import { FixedClock } from '../core/clock.ts';
 import { graphicsFrame } from './frame-times.ts';
 
+describe('post-Begin models', () => {
+  it('requires a ready, uncovered live world and a real Begin unless the page starts itself', async () => {
+    const { aheadFor } = await import('./interface.ts');
+    type First = import('./first-view.ts').FirstViewState | null;
+    const page = (first: First, ready = true, covered = false) => ({
+      walkStart: () => ({ ready, first }), covered: () => covered,
+    });
+    for (const mode of ['capture', 'probe', 'autopilot'] as const) {
+      expect(aheadFor(mode, true, page('begun'))).toEqual([]);
+      expect(aheadFor(mode, true, page(null))).toEqual([]);
+    }
+    expect(aheadFor('live', false, page('begun'))).toEqual([]);
+    expect(aheadFor('live', true, {})).toEqual([]);
+    for (const state of ['loading', 'ready', 'entering', 'failed', 'elsewhere'] as const) {
+      expect(aheadFor('live', true, page(state)), state).toEqual([]);
+    }
+    for (const first of [null, 'begun'] as const) {
+      expect(aheadFor('live', true, page(first, false))).toEqual([]);
+      expect(aheadFor('live', true, page(first, true, true))).toEqual([]);
+      expect(aheadFor('live', true, page(first))).toHaveLength(7);
+    }
+  });
+
+  it('takes exactly the seven kept rows in walk order, preserving tier paths and the kept order within each unit', async () => {
+    const { aheadFor } = await import('./interface.ts');
+    const kept = JSON.parse(readFileSync(resolve(__dirname, 'things-ahead.json'), 'utf8')).things as { unit: string; file: string }[];
+    const rows = aheadFor('live', true, { walkStart: () => ({ ready: true, first: 'begun' }), covered: () => false });
+    expect(rows).toEqual(['boardwalk', 'causeway', 'gate', 'heart', 'escape'].flatMap(unit => kept.filter(row => row.unit === unit)));
+    expect(new Set(rows.map(row => row.file)).size).toBe(7);
+  });
+
+  it('connects the same gate to the first successful draw on either display, never to readiness or a lost frame', () => {
+    const main = readFileSync(resolve(__dirname, '../main.ts'), 'utf8');
+    const page = readFileSync(resolve(__dirname, 'interface.ts'), 'utf8');
+    expect(main).toContain('walkStart: () => ({ ready: worldCame, first: first?.state ?? null })');
+    expect(page).toContain('aheadFor(mode, drawsWorld, o)');
+    expect(page).toContain('grey!.askAhead(rows)');
+    const session = page.slice(page.indexOf('const sessionFrame ='), page.indexOf('const afterSession ='));
+    const flat = page.slice(page.indexOf('const stop = followDisplay('), page.indexOf('const initialModels ='));
+    for (const [body, drawn] of [[session, 'sessionShown.frames += 1;'], [flat, 'countShown();']]) {
+      expect(body.indexOf('if (seconds === null) return;')).toBeGreaterThanOrEqual(0);
+      expect(body.indexOf(drawn)).toBeGreaterThan(body.indexOf('if (seconds === null) return;'));
+      expect(body.indexOf('askAheadAfterDraw();')).toBeGreaterThan(body.indexOf(drawn));
+    }
+    expect(page.match(/askAheadAfterDraw\(\);/g)).toHaveLength(2);
+  });
+});
+
+import { StartHold } from './loading.ts';
+
+describe('walk draw release', () => {
+  // Drive the same completion callback as the two displays, not a second implementation of it.
+  async function visit(part: string | null = null) {
+    const { walkDrawGate } = await import('./interface.ts');
+    const state = { ready: false, covered: true, first: 'ready' as 'ready' | 'begun' | null,
+      diagnostic: null as string | null, lost: false, stopped: false };
+    const page = {
+      walkStart: () => ({ ready: state.ready, first: state.first }),
+      covered: () => state.covered,
+      onWalkUncovered: (notify: () => void) => { arm = notify; },
+    };
+    let arm = (): void => {};
+    const starts: number[] = [];
+    const shown = walkDrawGate('live', true, part, page, () => state, rows => { starts.push(rows.length); });
+    return { state, shown, starts, hold: new StartHold(page.covered), uncover: () => {
+      state.covered = false;
+      arm();
+    } };
+  }
+
+  it('starts on the first flat release draw even though that frame still holds elapsed time at zero', async () => {
+    const { state, shown, starts, hold, uncover } = await visit();
+    state.ready = true;
+    expect(hold.frame()).toBe(true);
+    expect(hold.held).toBe(true);
+    shown();
+    state.first = 'begun';
+    uncover();
+    expect(hold.frame()).toBe(true);
+    expect(hold.held).toBe(false);
+    expect(starts).toEqual([]);
+    shown();
+    expect(starts).toEqual([7]);
+    uncover();
+    shown();
+    expect(starts).toEqual([7]);
+  });
+
+  it('can start in session without ever polling the flat hold, only after a successful normal draw', async () => {
+    const { state, shown, starts, hold, uncover } = await visit();
+    state.first = null;
+    state.ready = true;
+    uncover();
+    state.diagnostic = 'depth';
+    shown();
+    state.diagnostic = null;
+    state.lost = true;
+    shown();
+    expect(starts).toEqual([]);
+    state.lost = false;
+    shown();
+    expect(hold.held).toBe(true);
+    expect(starts).toEqual([7]);
+    hold.frame();
+    shown();
+    expect(starts).toEqual([7]);
+  });
+
+  it('keeps a flat diagnostic pending and rechecks the drawing fault before starting', async () => {
+    for (const stopped of [true, false]) {
+      const { state, shown, starts, hold, uncover } = await visit();
+      state.ready = true;
+      state.first = 'begun';
+      uncover();
+      hold.frame();
+      state.diagnostic = 'depth';
+      shown();
+      expect(starts).toEqual([]);
+      state.diagnostic = null;
+      state.stopped = stopped;
+      hold.frame();
+      shown();
+      expect(starts).toEqual(stopped ? [] : [7]);
+    }
+  });
+
+  it('requires readiness as well as uncover, and never starts a part helper', async () => {
+    const { state, shown, starts, uncover } = await visit();
+    state.first = 'begun';
+    uncover();
+    shown();
+    expect(starts).toEqual([]);
+    state.ready = true;
+    shown();
+    expect(starts).toEqual([7]);
+    const helper = await visit('sideroom.journal-on-the-raised-slab');
+    helper.state.ready = true;
+    helper.state.first = null;
+    helper.uncover();
+    helper.shown();
+    helper.hold.frame();
+    helper.shown();
+    expect(helper.starts).toEqual([]);
+  });
+
+  it('hands both completed draws directly to the shared gate and retires the queue on terminal failure', () => {
+    const page = readFileSync(resolve(__dirname, 'interface.ts'), 'utf8');
+    const flat = page.slice(page.indexOf('const stop = followDisplay('), page.indexOf('const initialModels ='));
+    const session = page.slice(page.indexOf('const sessionFrame ='), page.indexOf('const afterSession ='));
+    expect(flat).toMatch(/countShown\(\);\s*const sinceShown = shownTimer\.shown\(\);\s*askAheadAfterDraw\(\);/);
+    expect(session).toMatch(/finally\s*\{\s*three\.xr\.enabled = false;\s*\}\s*askAheadAfterDraw\(\);/);
+    expect(page).toMatch(/const askAheadAfterDraw = walkDrawGate\(\s*mode,\s*drawsWorld,\s*partAsked,\s*o,/);
+    expect(flat).toMatch(/stoppedBy = faultOf\(e, tickNow\(\)\);\s*grey\?\.stopAhead\(\);\s*o\.fail\(/);
+  });
+});
+
 describe('the graphics context shared by flat and session frames', () => {
   const clockOf = () => new FixedClock({ tickHz: 60, physicsSubsteps: 1, captureFps: 30, maxCatchUpTicks: 4 });
   const flat = { session: false, lost: false, givenBacks: 3 };
