@@ -138,6 +138,9 @@ export class HeadsetDevice {
   private triggers: Partial<Record<Side, number>> = {};
   /** A release or tracking gap must survive a new pull before the next ending tick. */
   private triggerBreak = false;
+  /** Newest live sources, and the ones present since the first counted ending tick. */
+  private triggerFrame: TriggerSources | undefined;
+  private triggerHold: TriggerSources | undefined;
   /** A snap turn is one turn a flick: the stick must come back to rest before the next. */
   private snapArmed = true;
   /** Which side each hand of the walk is on: read once, when a session is entered (`enter`); the constant's before that. */
@@ -190,6 +193,8 @@ export class HeadsetDevice {
   enter(mainSide: Side = MAIN_HAND_SIDE): void {
     this.framesAtEntry = this.frames;
     this.triggerBreak = false;
+    this.triggerFrame = undefined;
+    this.triggerHold = undefined;
     this.held = {};
     this.squeezes = undefined;
     this.sideOf = sidesFor(mainSide);
@@ -219,6 +224,8 @@ export class HeadsetDevice {
    * lowers it to now that no lift stands. The side of the main hand, the turn and the buttons stay as they are.
    */
   again(): void {
+    this.triggerFrame = undefined;
+    this.triggerHold = undefined;
     this.held = {};
     this.squeezes = undefined;
     this.liftNone();
@@ -344,16 +351,25 @@ export class HeadsetDevice {
    */
   pull(triggers: Partial<Record<Side, number>>): void {
     this.triggers = { ...triggers };
+    this.triggerFrame = triggerReports.get(triggers);
     if (!this.pairDown()) this.breakTriggerHold();
+    else if (!this.triggerFrame) this.triggerHold = undefined;
+    else if (this.triggerHold) {
+      this.triggerHold = survivingPair(this.triggerHold, this.triggerFrame);
+      if (!this.triggerHold) this.breakTriggerHold();
+    }
   }
 
   breakTriggerHold(): void {
     this.triggerBreak = true;
+    this.triggerHold = undefined;
   }
 
   takeTriggerBreak(): boolean {
     const broken = this.triggerBreak;
     this.triggerBreak = false;
+    // Count from this ending tick, not from a pull during the walk.
+    if (this.pairDown()) this.triggerHold ??= this.triggerFrame;
     return broken;
   }
 
@@ -520,19 +536,41 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
   return tracked;
 }
 
+// A snapshot has numbers, not a history. Only the live loop may compare source
+// objects across frames. Keep that evidence off the public numeric record.
+type TriggerSources = Record<Side, InputSourceLike[]>;
+const triggerReports = new WeakMap<Partial<Record<Side, number>>, TriggerSources>();
+
+// At least one controller on each side must have been present for the WHOLE
+// hold. A, then A+B, then B is a replacement, even with no empty frame.
+function survivingPair(held: TriggerSources, now: TriggerSources): TriggerSources | undefined {
+  const left = held.left.filter(source => now.left.includes(source));
+  const right = held.right.filter(source => now.right.includes(source));
+  return left.length && right.length ? { left, right } : undefined;
+}
+
 /**
  * How far the trigger of each controller is pulled at a frame of a session, 0 to 1, by its side: in the layout
  * WebXR calls xr-standard a controller's trigger is button 0. A bare hand has no trigger (its button 0 is its
  * pinch, which closes the hand) and is left out, as is a side with no controller.
+ * If controllers share a side, use its lightest pull. In the live session only, remember which sources
+ * made this sample so a replacement cannot finish an earlier controller’s hold.
  */
-export function readTriggers(frame: Pick<FrameLike, 'session'>): Partial<Record<Side, number>> {
+export function readTriggers(frame: Pick<FrameLike, 'session'>, mode?: 'live'): Partial<Record<Side, number>> {
   const out: Partial<Record<Side, number>> = {};
+  const sources: TriggerSources | undefined = mode === 'live' ? { left: [], right: [] } : undefined;
   for (const source of frame.session.inputSources) {
-    if (source.handedness !== 'left' && source.handedness !== 'right') continue;
-    if (source.hand) continue;
-    const pad = source[PAD_OF_SOURCE] ?? null;
-    if (pad) out[source.handedness] = pad.buttons[0]?.value ?? 0;
+    const side = source.handedness;
+    if ((side !== 'left' && side !== 'right') || source.hand) continue;
+    const pad = source[PAD_OF_SOURCE];
+    if (!pad) continue;
+    sources?.[side].push(source);
+    // A second report must never hide a release, in either order.
+    const amount = pad.buttons[0]?.value ?? 0;
+    const value = Number.isFinite(amount) ? amount : 0;
+    out[side] = Math.min(value, out[side] ?? value);
   }
+  if (sources) triggerReports.set(out, sources);
   return out;
 }
 
@@ -631,7 +669,7 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
         return;
       }
       device.read(tracked);
-      device.pull(readTriggers(frame));
+      device.pull(readTriggers(frame, 'live'));
       const elapsed = last === null ? 0 : (timeMs - last) / 1000;
       last = timeMs;
       each(elapsed);
