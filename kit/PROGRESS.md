@@ -70,6 +70,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 1:01 AM MT. Record an unaided visit from Begin through restart. Save the end state before hints. Only then compare the slight left turn with walking straight past the Boardwalk post while looking down.
 - Open step: Dec 23, 1:50 AM MT. Record an unaided visit from Begin through restart and preserve the end state before hints. Then compare staying low, standing and dipping again at the Flooded Room return.
 - Open step: Dec 23, 2:14 AM MT. Preserve one unassisted visit from Begin through restart and its end state before hints. Match the original clip to the saved ending and fresh landing. Keep live, guided and headset evidence separate.
+- Open step: Dec 23, 2:54 AM MT. Save the uninterrupted unaided visit from Begin through restart and the end state first. Afterwards distinguish what the roots hide, what cutting reveals and whether the visitor used the painting or words.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -438,6 +439,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 1:01 AM MT. Earlier unmarked Latest Picture 1 shows the open Boardwalk curtain and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. None shows the new geometry check. No new footage.
 - Dec 23, 1:50 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture of the proposed change.
 - Dec 23, 2:14 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut, Latest Picture 2 the open Gate. Preview 06 is the earlier silent stepped recording with stand-ins. No new capture.
+- Dec 23, 2:54 AM MT. Latest Picture 1 and Latest Picture 2 remain the earlier unmarked Boardwalk after the cut and open Gate. Preview 06 remains the earlier silent stepped rehearsal with stand-ins. No new capture.
 
 ## Clock
 
@@ -1748,6 +1750,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 1:01 AM MT. No open assignments. Geometry only. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 1:50 AM MT. No open assignments. Both type checks finished. No game run, new GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 2:14 AM MT. No open assignments. Recording checks finished. No game run, new GPU job, render, spend, release or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 2:54 AM MT. Geometry checks finished. No open assignments, game run, new GPU job, render, spend, release or gameplay merge. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2036,6 +2039,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | tools_builder | Dec 23, 2:06 AM MT | REACH4249-T | Idle. Stopped without a result. Keep the step closed for all builders. |
 | spring_browser_observer | Dec 23, 2:14 AM MT | CREEK4250-B | Idle. Reviewed recording clocks, event identity and timing uncertainty in text only. No visit or browser run. |
 | Lead | Dec 23, 2:14 AM MT | Private | Checked Preview 06 timing and synthetic recording examples. No new play or site evidence. |
+| scenes_far_builder | Dec 23, 2:54 AM MT | ARCH4251-F | Idle. Independent pier calculation from layout numbers only. No play or scene change. |
+| Lead | Dec 23, 2:54 AM MT | Private | Compared clear dot centres by group and matched the painting to the room layout. Updated the observer checklist. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5751,6 +5756,16 @@ Earlier entries preserved:
 - A continuous timeline cannot prove an unassisted walk, exclude editing before encoding or establish smooth play. Retain the original recording and firsthand observations. Leave missing evidence unknown. No visitor, hosted or headset result.
 - No independent confirmation of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open. The lead workspace has under 19 MB free. Keep all stops.
 - Main e9d339a207 before this record. Handoff: out/work/dec19-0905-instruments/resume4249.md. Quality clock resting, 95.955078 of 156 hours used, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits used. No new score, review stop or release.
+
+### Dec 23, 2026, 2:54 AM MT · What the roots hide on the painted clue
+
+- MEASURED at the lantern stop, eye height 1.65 metres. Clear dot centres before cutting, in group order: full detail 1/0/3/2, rough detail 0/2/3/4. After cutting both give 1/2/3/4. These are model sightlines, not screen readings.
+- At that stop at least 97.57% of each dot clears after cutting. The fourth painted ring goes from 22.35% to 89.55% exposed at full detail and 33.20% to 100% at rough detail. No lighting or hands included.
+- The largest spacing within a group was 124.451 mm. The smallest between groups was 261.059 mm. Dot count, height against the water mark and left versus right matched one of 24 orders in each version.
+- Both match the room layout: underwater, far right wall, back right, back left. Mirroring the painting swaps the last two. The game displays a temporary written order when lit in the applicable state. Leave it unchanged pending actual play.
+- The observer checklist separates the intact roots, the cut and the first words. Save the original unassisted walk and ending before questions. A correct choice after reading the words cannot establish that the painting alone worked.
+- UNKNOWN whether a visitor can read the clue too early or solve it unaided. No independent confirmation of offline isolation with local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 stay open.
+- Main 635ec65a6e before this record. Handoff: out/work/dec19-0905-instruments/resume4251.md. Quality clock resting, 95.955078 of 156 hours used, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits used. No new score, review stop or release.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
