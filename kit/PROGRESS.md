@@ -64,6 +64,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 9:10 PM MT. Save an uninterrupted, unaided visit from Begin through restart and the end state before hints. Later compare an active disc reminder with one that first appears on return to the Boardwalk.
 - Open step: Dec 22, 9:51 PM MT. Save an unaided visit from Begin through restart and its end state before hints. Only then check which ring moves, whether the fingers follow it and what happens on release.
 - Open step: Dec 22, 10:31 PM MT. Record an unaided visit from Begin through restart and save the end state. Then check Log Run messages before and after each drop, passage by the pier and the return door.
+- Open step: Dec 22, 11:07 PM MT. Keep an uninterrupted unaided visit from Begin through restart and save the end state first. Then check keyboard return from the headset controls with help hidden, short and scrolling.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -426,6 +427,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 9:10 PM MT. Latest Picture 1 shows the Boardwalk after the cut. Latest Picture 2 shows the open Gate. Both and silent stepped Preview 06 with stand-ins are earlier captures. None demonstrates the proposed timing change.
 - Dec 22, 9:51 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. These do not show the ring measurements.
 - Dec 22, 10:31 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates the proposed Log Run message.
+- Dec 22, 11:07 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates keyboard return.
 
 ## Clock
 
@@ -1684,6 +1686,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - At the first vines, confirm whether the remaining stems and a blocked path agree in ordinary play. Pause after two swings with both tools. Check a delayed cut model separately from delayed textures. No live conclusion yet.
 - Check first pickups separately from later grips. After the third accepted swing, check the visible opening and a later position fully beyond the curtain on the deck. A cut event does not prove passage.
 - The local visitor observer is untested. Its controlled browser check cannot establish ordinary play. Keep the separate check for walking relative to the boat unmerged. No earlier result transfers.
+- After the on-screen start verify Tab and Shift+Tab between the walk and headset controls. Check W, H, paging, headset refusal, return and restart. The keyboard draft stays separate until verified in play.
 
 ## Review items not done
 
@@ -1724,6 +1727,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 9:10 PM MT. Both reviewers idle. No open assignments. No gameplay, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN.
 - Dec 22, 9:51 PM MT. No open assignments or new gameplay, GPU job, render, spend, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake active every 15 minutes; overlapping run skipped.
 - Dec 22, 10:31 PM MT. No open assignments or new gameplay, GPU job, render, spend, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 22, 11:07 PM MT. No open assignments. Menu observations only. No new gameplay, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1998,6 +2002,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | walk_builder | Dec 22, 10:31 PM MT | CREEK4242-W | Stopped before writing. Idle. No retry. |
 | engine_builder | Dec 22, 10:31 PM MT | BEND4242-E | Stopped before writing. Idle. No retry. |
 | Lead | Dec 22, 10:31 PM MT | Private | Log Run clearances, reset timing and reversible text change for both versions. No play result. |
+| spring_browser_observer | Dec 22, 11:07 PM MT | BANK4243-B | Hidden and short help. Native keyboard events in isolated markup verified. Idle. |
+| spring_browser_observer | Dec 22, 11:07 PM MT | COVER4244-B | Focus after the on-screen start and through scrolling help. Isolated markup only. Idle. |
+| Lead | Dec 22, 11:07 PM MT | Private | Checked both event records, source types, keyboard draft and reversals. No player or headset result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5644,6 +5651,18 @@ Earlier entries preserved:
 - Both versions type-checked with original code, six additional cases alone, then the proposed change. No diagnostics. Verified both saved changes and exact reversals in memory. The verifier rejected swapped versions. No test run, gameplay change or deployment.
 - First priority: uncoached play through restart. No independent proof yet of offline isolation with local connections, read-only inputs and sandboxed native graphics. QA 4, 9–11, 17 and 19 remain open. Keep the viewer separate pending its own checks.
 - Main cc0f92bf04 before this record. Handoff: out/work/dec19-0905-instruments/resume4242.md. Clock resting at 95.955078 of 156 quality hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
+
+### Dec 22, 2026, 11:07 PM MT · Returning to the walk from the headset controls
+
+- MEASURED in the menu alone. When help was hidden or fit on one line, moving back from the headset button skipped the walk. The checkbox and button keep their own keys. Neither should start movement.
+- The private change offers the walk as a labelled Tab stop only on the uncovered desktop. It does not force focus, take over Tab or change movement. Help keeps its separate stop only when it needs scrolling.
+- In a 1000 by 720 frame with controls before and after the menu, the extra stop put the walk before the headset button in both cases. Shift+Tab returned to it. Four observations showed the proposed inset focus style.
+- Separate 800 by 440 frame without extra controls: after the on-screen start disappeared, Enter released on the page body. First Tab reached the walk, then help, then the headset button. Shift+Tab returned through help to the walk.
+- The second example used 70 dummy rows, 1280 pixels inside 236. The canvas reported zero client height. This establishes keyboard order only, not a visible focus indicator. Neither example ran any game code.
+- Verified both event records against the script-free page. In the first, 28 Tab presses, 14 each way. In the second, 41 trusted events. No inference about the actual walk, pointer capture, clear sight of controls or headset use.
+- TypeScript 5.9.3 reported no diagnostics on the proposed source in either version. Checked 1,024 modelled transitions. Separate main-only regression cases parsed but did not run. Verified the changes and their exact reversals in memory. Neither version changed.
+- First priority remains uncoached play through restart. No independent evidence of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 stay open. The viewer still needs its own checks.
+- Main fbc5cc56c5 before this record. Handoff: out/work/dec19-0905-instruments/resume4243.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
