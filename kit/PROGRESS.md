@@ -77,6 +77,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 5:55 AM MT. First preserve the original uninterrupted, uncoached visit from Begin through restart, the device, exact build, ending and fresh landing. Separately check that releasing or replacing either controller interrupts the two-second restart hold.
 - Open step: Dec 23, 6:47 AM MT. Preserve an uninterrupted first visit from Begin through restart before coaching. Record the build, device, ending and fresh landing. Separately check keyboard focus, pause, dropped items and controller changes together.
 - Open step: Dec 23, 7:44 AM MT. Keep the first uninterrupted visit, Begin through restart, with build, device, ending and fresh landing before any hints. Separately compare normal loading and each missing opening surface at walking height. No launch on an unverified setup.
+- Open step: Dec 23, 8:32 AM MT. Preserve the unaided first visit from Begin through restart, including device, build, ending and fresh landing. Only afterward compare ordinary loading with a failed opening request and declined headset entry.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -452,6 +453,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 5:55 AM MT. No new capture. Latest Picture 1 and Latest Picture 2 are the earlier unmarked Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins, not a headset recording.
 - Dec 23, 6:47 AM MT. Earlier unmarked frames: Latest Picture 1, Boardwalk after the cut; Latest Picture 2, open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. None shows the new controls.
 - Dec 23, 7:44 AM MT. No new capture. Latest Pictures 1 and 2 are the earlier unmarked Boardwalk after the cut and open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins, not a test of the replacement surfaces.
+- Dec 23, 8:32 AM MT. No new footage. Latest Picture 1 shows the cleared Boardwalk, Latest Picture 2 the open Gate. Both are earlier unmarked frames. Preview 06 is an earlier silent, stepped rehearsal with stand-ins.
 
 ## Clock
 
@@ -1657,6 +1659,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Headset restart: keep be7176c391 separate. All 401 quick and 95 slow suites, including 18 movement, remain due on this revision. Check the last instant of the hold, changing a controller, reordering the same pair and the first frame back at the landing.
 - Combined controls: keep 7ccfa1030b separate. All 401 quick and 95 slow suites, including 18 movement, remain due on this revision. Check grip recovery and restart independently. The additional pause and button draft is not included.
 - Opening surfaces: e6de3cc825 includes fa09b15d1c and 7ccfa1030b, separate from main. All 401 quick and 95 slow suites, including 18 movement, remain due on the exact head. Check the moving deck, step off, withdrawal and switching pieces without gaps or overlap. No preview or static check establishes those results.
+- Entry: on e6de3cc825, check what the visitor actually sees when a request is pending, when it fails, when headset entry is declined and when play begins. The source inventory does not count as running tests.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1774,6 +1777,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 5:55 AM MT. Text reviews, type checks and standalone model comparison finished. No open assignment, game run, gameplay merge, deployment, render, purchase or new GPU job. Earlier GPU shutdown and charges UNKNOWN. Verified the 15-minute wake active and the original paused.
 - Dec 23, 6:47 AM MT. Reviews and static checks finished. No open assignment, game run, gameplay merge, deployment, render, purchase or new GPU job. Earlier GPU shutdown and charges UNKNOWN. Verified the 15-minute wake active and the original paused.
 - Dec 23, 7:44 AM MT. No open assignment, gameplay run, gameplay merge, deployment, render, paid call or new GPU job. Prior GPU shutdown and charges UNKNOWN. Verified the 15-minute Mountain Time wake active and the original paused.
+- Dec 23, 8:32 AM MT. No outstanding order, game run, release, render, paid call or new GPU job. Prior GPU shutdown and charges UNKNOWN. The 15-minute Mountain Time wake is active. The original remains paused.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2081,6 +2085,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | tools_builder | Dec 23, 7:44 AM MT | PIER4264-T through T3, PIER4265-T | Idle. Supplied checks for file reads, retained pieces and the sample handed to the look. Not run. |
 | spring_browser_observer | Dec 23, 7:44 AM MT | PIER4264-R | Idle. Partial text review only. Did not establish the intervening draw. |
 | Lead | Dec 23, 7:44 AM MT | PIER4264–65 | Combined the text, tightened the observations, verified types and the exact remote contents. |
+| inlet_route_runner | Dec 23, 8:32 AM MT | REED4266-C | Idle. No outstanding access or release. |
+| marsh_lift_runner | Dec 23, 8:32 AM MT | BANK4267-M, QUAY4268-M | Idle. Release expired. No further action. |
+| Lead | Dec 23, 8:32 AM MT | 4269 | Kept the candidate and its source inventory separate from execution and visitor evidence. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5868,6 +5875,16 @@ Earlier entries preserved:
 - MEASURED: strict TypeScript 5.9.3, 279 roots, 1,111 inputs and zero diagnostics at both revisions. The two test sources went from 20 to 35 test declarations and 104 to 245 assertion calls, preserving prior assertions. No tests or rendering ran.
 - UNKNOWN: actual presentation, first uncoached visit, served revision and physical headset behavior. No independent confirmation of offline isolation with loopback, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 stay open.
 - Only records on main; gameplay stays at 348483bb34. Handoff: out/work/dec19-0905-instruments/resume4264.md. Clock paused at 95.955078 of 156 hours, 60.044922 left. Verified ledger: 1,937 of 3,000 credits used. No new score or review stop.
+
+### Dec 23, 2026, 8:32 AM MT · When the loading warning goes away
+
+- MEASURED in the source of e6de3cc825: the loading count starts hidden, updates every 250 ms and stays separate from the screen reader status. A pending request is not a failed one.
+- A normal start hides the count when ready. If an opening file failed, the count stays on the start panel even after headset entry is declined. The code clears it when the walk opens. No screen or headset observation.
+- MEASURED in five test sources: 164 declarations describe 230 expected cases, not 230 passes. Tools 31, boat 11, desktop focus 14, headset 150, loading 24. Matched 35 direct headset source checks and traced startup across seven verified inputs.
+- Recorded 376 input identities against the candidate tree. The static dependency map contains 243 entries, or 296 with supporting inputs including 22 models and 26 picture identities. No test ran and no picture was opened.
+- STATED: one recovery check ended on original package custody. Another reported two matching stores. The check for files still in use stopped on permission, with no removal reported. The orders expired. Both workers are idle.
+- UNKNOWN: ordinary visit, ending and restart, served revision and headset behavior. No verified isolated graphics setup. The package supplier lacks the required disk reserve. QA 4, 9–11, 17 and 19 remain open.
+- No gameplay merge or deployment. Main gameplay stays at 348483bb34. Handoff: out/work/dec19-0905-instruments/resume4269.md. Clock paused: 95.955078 of 156 hours used, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits charged. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
