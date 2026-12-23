@@ -264,3 +264,81 @@ describe('desktop mouse events belong to the uncovered, focused game', () => {
     expect(page.prevented).toBe(1);
   });
 });
+
+describe('when an accepted picture press can give the keys back to the walk', () => {
+  function observe(hold: typeof mouseFree) {
+    const p = pageOfTheTest(true);
+    const device = new DesktopDevice(numbers);
+    const stage = { covered: false };
+    const presses: number[] = [];
+    const doc = Object.assign(p.doc, {
+      hidden: false,
+      getElementById: (id: string) => id === 'stage'
+        ? { classList: { contains: (name: string) => name === 'covered' && stage.covered } }
+        : null,
+    });
+    const off = attachDesktop(device, p.canvas, {
+      free: false, hold, onList: () => undefined,
+      onHandPress: () => { presses.push(p.page.prevented); },
+    });
+    const press = (button: number, extra = {}) => p.send('mousedown', { isTrusted: true, button, ...extra });
+    return { ...p, device, doc, stage, presses, off, press };
+  }
+
+  it('reports each accepted mouse press once, after cancellation, never the request for the mouse', () => {
+    for (const way of ['free', 'locked', 'refused']) {
+      const { device, doc, canvas, presses, press, send, page, off } = observe(way === 'free' ? mouseFree : mouseHeld);
+      if (way !== 'free') {
+        press(0);
+        expect([page.asked, page.prevented, device.touched, presses.length]).toEqual([1, 0, false, 0]);
+        if (way === 'locked') doc.pointerLockElement = canvas;
+        else send('pointerlockerror');
+      }
+      press(0);
+      expect(device.take().grip).toEqual({ main: true, other: false });
+      press(2);
+      expect(device.take().grip).toEqual({ main: true, other: true });
+      press(0);
+      expect(device.take().grip).toEqual({ main: false, other: true });
+      expect(presses).toEqual([1, 2, 3]);
+      off();
+      press(2);
+      expect(device.take().grip).toEqual({ main: false, other: true });
+      expect(presses).toEqual([1, 2, 3]);
+    }
+  });
+
+  it('does not claim a blocked, unfocused, paused or unused press', () => {
+    const { device, stage, presses, press, page } = observe(mouseFree);
+    stage.covered = true;
+    press(0);
+    stage.covered = false;
+    press(2, { defaultPrevented: true });
+    page.has = false;
+    press(0);
+    page.has = true;
+    device.held = true;
+    press(2);
+    device.held = false;
+    press(1);
+    expect(presses).toEqual([]);
+    expect([page.prevented, page.focused, device.touched]).toEqual([0, 1, false]);
+    expect(device.take().grip).toEqual({ main: false, other: false });
+    press(2);
+    expect(presses).toEqual([1]);
+  });
+
+  it('never moves focus for a key, wheel, synthetic press or hidden page', () => {
+    const { doc, send, presses, press } = observe(mouseFree);
+    send('keydown', { isTrusted: true, code: 'KeyF' });
+    send('keyup', { isTrusted: true, code: 'KeyF' });
+    send('wheel', { isTrusted: true, deltaY: -100 });
+    press(0, { isTrusted: false });
+    doc.hidden = true;
+    press(2);
+    expect(presses).toEqual([]);
+    doc.hidden = false;
+    press(0);
+    expect(presses).toHaveLength(1);
+  });
+});
