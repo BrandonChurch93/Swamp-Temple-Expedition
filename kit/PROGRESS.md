@@ -72,6 +72,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 2:14 AM MT. Preserve one unassisted visit from Begin through restart and its end state before hints. Match the original clip to the saved ending and fresh landing. Keep live, guided and headset evidence separate.
 - Open step: Dec 23, 2:54 AM MT. Save the uninterrupted unaided visit from Begin through restart and the end state first. Afterwards distinguish what the roots hide, what cutting reveals and whether the visitor used the painting or words.
 - Open step: Dec 23, 3:48 AM MT. Save an uninterrupted unaided visit from Begin through restart and the end state before hints. Later compare standing, wading alone and dropping a stone at the Flooded Room passage.
+- Open step: Dec 23, 4:34 AM MT. Save one uninterrupted unaided visit from Begin through restart, including the final state, before hints. Separately check walking, help and pause after clicking back from each headset control.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -442,6 +443,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 2:14 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut, Latest Picture 2 the open Gate. Preview 06 is the earlier silent stepped recording with stand-ins. No new capture.
 - Dec 23, 2:54 AM MT. Latest Picture 1 and Latest Picture 2 remain the earlier unmarked Boardwalk after the cut and open Gate. Preview 06 remains the earlier silent stepped rehearsal with stand-ins. No new capture.
 - Dec 23, 3:48 AM MT. Latest Picture 1 shows the Boardwalk after cutting the curtain. Latest Picture 2 shows the open Gate. Both are earlier unmarked views. Preview 06 remains the earlier silent stepped rehearsal with stand-ins.
+- Dec 23, 4:34 AM MT. Latest Picture 1 and Latest Picture 2 show the earlier unmarked Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. No new capture.
 
 ## Clock
 
@@ -1642,6 +1644,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Hall of Roots: a grounded tool can stay in reach but carry the wrong pickup label after passing covered murals. Verify the original and the private draft with both tools. Do not join without the required checks.
 - Boardwalk: going straight from the dock clears the post’s collision box but intersects the wood at the right hip. Whether a visitor sees it is unknown. Check desktop and each headset eye before changing movement or scenery.
 - Flooded Room: holding a low view after a return could keep restarting the wait. Verify continuous contact, a fresh dip, a sideways lean and a backward step separately. Do not merge either draft on model results alone.
+- Desktop: keep 966778476e and the headset change 0d0dbfd00b separate. Each needs its own 401 quick and 95 slow suites, including 18 movement. Verify actual steps on a fresh W, one grip per click and no extra headset request.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1754,6 +1757,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 2:14 AM MT. No open assignments. Recording checks finished. No game run, new GPU job, render, spend, release or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 2:54 AM MT. Geometry checks finished. No open assignments, game run, new GPU job, render, spend, release or gameplay merge. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 3:48 AM MT. Stone calculations finished. No open assignments, game run, new GPU job, render, purchase, publication or gameplay merge. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 4:34 AM MT. Isolated browser trials and static checks finished. No open assignments, game run, gameplay merge, deployment, render, purchase or new GPU job. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2046,6 +2050,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 23, 2:54 AM MT | Private | Compared clear dot centres by group and matched the painting to the room layout. Updated the observer checklist. |
 | loose_stone_builder | Dec 23, 3:48 AM MT | COVE4252-R | Idle. Reported no way to save the required brief. No independent verdict. |
 | Lead | Dec 23, 3:48 AM MT | Private | Checked the loose stone, passage water and proposed room ripples. Separated the drop from the walking wake in the observer checklist. |
+| spring_browser_observer | Dec 23, 4:34 AM MT | SHORE4253-B | Idle. Returned mouse and keyboard events for 24 isolated Chrome trials. No game. |
+| hand_focus_reviewer | Dec 23, 4:34 AM MT | SHORE4254-R/S | Idle. Reviewed the hand click and keyboard checks as text. No runtime result. |
+| Lead | Dec 23, 4:34 AM MT | SHORE4255 | Checked recorded targets, added motion, refusal and pause assertions, then verified the separate change on GitHub. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5782,6 +5789,16 @@ Earlier entries preserved:
 - Keep the original visitor walk first. In separate visits compare standing, wading without a drop, then a drop and a return crossing. Check for continuity on connected water and no transfer to separate pools.
 - UNKNOWN: unaided completion, current private version and headset play. No independent confirmation of offline isolation with local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open.
 - Main 37c36ada07 before this record. Handoff: out/work/dec19-0905-instruments/resume4252.md. Clock paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits spent. No new score or review stop.
+
+### Dec 23, 2026, 4:34 AM MT · Returning the keyboard to the walk after a hand click
+
+- MEASURED: 24 isolated Chrome trials, 324 trusted events, 144 key events. Eight ordinary presses sent W, H and P to the page or canvas. Eight cancelled presses left them on Smooth turning or the headset button.
+- Cancelling the press and releasing the focused control immediately returned all three keys to the page in eight of eight trials. Neither choice changed. This was a blank canvas with controls, not play.
+- On agent/desktop-hand-focus at 966778476e, an accepted hand press can release just those two controls during the uncovered desktop walk. No key is replayed. No change to mouse acquisition or the pause guard. No deployment.
+- Checked the saved changes against the remote contents. Type checks reported no diagnostics. A separate model exercised 3,328 combinations, notified the handler 416 times and released focus in two. These are not game test results.
+- Added three input cases and one browser case. The latter checks actual movement on clear ground, both grips, headset refusal, help and pause. It uses the small test world, not the boat landing. All four remain unrun.
+- UNKNOWN: visitor completion, hosted revision and physical headset play. No independent verification of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open.
+- Main 64fd0734b5 before this record. Gameplay unchanged at 348483bb34. Handoff: out/work/dec19-0905-instruments/resume4253.md. Quality clock paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits spent. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
