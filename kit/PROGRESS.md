@@ -61,6 +61,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 6:38 PM MT. Record unaided play from Begin through restart. Preserve the departure state before Enter and the new landing before movement. Check the wrench, both stones, hands and scenery against their starting places.
 - Open step: Dec 22, 7:26 PM MT. Keep the first unaided visit through restart and the end state before hints. Later compare low wrench placement, a straight drop and a moving release. Check recovery beside the doorpost and cans.
 - Open step: Dec 22, 8:22 PM MT. First preserve an unaided visit from Begin through restart and its end state. Only afterward check mural readability on lighting, leaving, walking back, the spider encounter and Escape.
+- Open step: Dec 22, 9:10 PM MT. Save an uninterrupted, unaided visit from Begin through restart and the end state before hints. Later compare an active disc reminder with one that first appears on return to the Boardwalk.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -420,6 +421,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 6:38 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None shows the restart check.
 - Dec 22, 7:26 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Silent stepped Preview 06 with stand-ins. No new capture. None demonstrates the wrench draft.
 - Dec 22, 8:22 PM MT. Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier unmarked views and silent stepped Preview 06 with stand-ins. No new capture or evidence of mural visibility.
+- Dec 22, 9:10 PM MT. Latest Picture 1 shows the Boardwalk after the cut. Latest Picture 2 shows the open Gate. Both and silent stepped Preview 06 with stand-ins are earlier captures. None demonstrates the proposed timing change.
 
 ## Clock
 
@@ -1610,6 +1612,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 7:26 PM MT. QA 4, 9–11, 17 and 19 open. No verified visitor setup, hosted revision or headset result. All 32 wrench cases unrun. Keep 0d0dbfd00b separate pending 401 quick and 95 slow suites.
 - Dec 22, 8:22 PM MT. QA 4, 9–11, 17 and 19 open. No verified visitor setup, hosted revision or physical headset result. Keep the viewer separate pending 401 quick and 95 slow suites, including 18 movement.
 - Fault 65 stays open. Verify temporary words in a real view. Reconcile both Flooded Room triangle totals through their generator, never by hand. No missing model or visible defect established by the discrepancies.
+- Dec 22, 9:10 PM MT. QA 4, 9–11, 17 and 19 open. Visitor setup, live revision and headset play unverified. Keep viewer separate pending 401 quick and 95 slow suites, including 18 movement.
+- Disc reminder: ten proposed cases unrun. Check the actual return, first and last visible words, belt tools and motion. Fault 65 remains open. Derive Flooded Room totals from the generator, not a guessed pair of components.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1710,6 +1714,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 6:38 PM MT. No open assignments. No gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes. No retry.
 - Dec 22, 7:26 PM MT. Both reviewers idle. No open assignment, gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 22, 8:22 PM MT. Both reviewers idle. No open assignment, gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake active every 15 minutes. Overlapping wake skipped.
+- Dec 22, 9:10 PM MT. Both reviewers idle. No open assignments. No gameplay, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1975,6 +1980,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | tools_builder | Dec 22, 8:22 PM MT | ISLET4235-A | Model evidence review only. Idle. |
 | engine_builder | Dec 22, 8:22 PM MT | GROVE4235-B | Temporary lettering review only. Idle. |
 | Lead | Dec 22, 8:22 PM MT | Private | Unapplied mural diagnostic and Flooded Room count comparison. No game or viewer changes. |
+| tools_builder | Dec 22, 9:10 PM MT | QUAY4238-A | Component count reasoning only. Idle. |
+| engine_builder | Dec 22, 9:10 PM MT | MARSH4238-B | Reminder timing review only. Idle. |
+| Lead | Dec 22, 9:10 PM MT | Private | Unapplied timing change, ten proposed cases and Flooded Room component evidence. No runtime result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5582,6 +5590,20 @@ Earlier entries preserved:
 - No common set of omitted rows can explain both differences. Among rows small enough, only one differs between sets, by 72, not the required 36. The cause remains UNKNOWN. Do not change a model to balance a count.
 - First priority remains the uninterrupted visitor recording and end state. No independent evidence of an isolated setup with local connections, read-only inputs and sandboxed native graphics. Keep earlier stops. Handoff: out/work/dec19-0905-instruments/resume4235.md.
 - Main at 8725f6649b before this record. Clock resting at 95.955078 of 156 quality hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits. No further sound approved. No new render, score or completion.
+
+### Dec 22, 2026, 9:10 PM MT · When the disc reminder ends after returning to the Boardwalk
+
+- MEASURED in source, not play: the hands already update their messages before the walk returns the visitor to the Boardwalk. On return they take the result and count time again. A reminder already counting down can lose one update.
+- The proposal repositions hands and resets blade speed without advancing message time again. Check existing blocked-way text as well. A disc left in reachable water stays there, unlike the belt tools.
+- MEASURED: TypeScript 5.9.3 reported no errors for either original or either proposed version, including the ten new cases in both proposals. Reversing each change restored the original. Zero cases ran. Neither version changed.
+- Layout calculation only: at z 39.63 the joints extend the tread to x 0.45. From centre, 39 full sideways updates at wading speed would cross that edge toward the loose plank. The post interrupts the opposite straight line sooner.
+- Assume continuous motion at 0.7 m/s, then stillness, a disc left down, no intervening action and a 30-update flash. A nearby fade would finish during the flash. A reminder starting on return would have 210 updates left either way.
+- Farther away, distance first exceeds four metres at update 341. Returning at 498 would leave 83 updates instead of 82, then 53 instead of 52 after the flash. Neither the route nor visibility was tested.
+- Flooded Room totals balanced at 0fb5365c23. Current full and smaller summaries undercount by 216 and 180 triangles. Both side stones at the far door are present. The discrepancy does not prove missing geometry.
+- MEASURED on joined floors 3, 6 and 7: eight components have 108 triangles each in the full set and 90 each in the smaller set. Among these floors, 28 component pairs match both gaps, seven within one floor.
+- That comparison concerns parts of models, not whole table rows. The cause remains UNKNOWN. Retain the model data. No hand edit to either total.
+- First priority remains uncoached play through restart. No independent proof yet of offline isolation with local connections, read-only inputs and sandboxed native graphics together. Prior stops hold. Handoff: out/work/dec19-0905-instruments/resume4238.md.
+- Main d7179eced0 before this record. Clock resting: 95.955078 of 156 quality hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score, capture or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
