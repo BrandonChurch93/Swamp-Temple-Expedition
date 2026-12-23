@@ -409,6 +409,63 @@ describe('the stand-in of a model whose file was refused', () => {
       expect(world.describe().shapesBuilt, what).toBe(0);
     }
   });
+
+  it('hands exactly one visible piece to each sample before, during and after a replacement read', async () => {
+    const pieceOf = (piece: string, more: Partial<BuiltModel> = {}): BuiltModel => {
+      const thing = model(-2, { piece, ...more });
+      return { ...thing, failedStandIn: { ...thing.failedStandIn!, piece } };
+    };
+    for (const comes of [true, false]) {
+      let come: (bytes: ArrayBuffer) => void = () => undefined;
+      let fail: (why: Error) => void = () => undefined;
+      const asked: string[] = [];
+      // The whole piece's file comes at once; the read of the piece that replaces it is held until the test says.
+      const drawer = new ModelsDrawer('http://site.test/', (address) => {
+        asked.push(address);
+        return address.endsWith(`fine${MODEL_ENDING}`) ? Promise.resolve(wholeModel()) : new Promise<ArrayBuffer>((c, f) => {
+          come = c;
+          fail = f;
+        });
+      });
+      // What the look's sample is handed: of the scene's visible nodes, the ones that say the part, each by its piece and its flag.
+      const seen: { piece: unknown; standIn: unknown }[][] = [];
+      const world = new StandInWorld(numbers, drawer, { lights: () => ({}), drawSample: (_ctx, scene) => {
+        const tagged: { piece: unknown; standIn: unknown }[] = [];
+        scene.group.traverseVisible((o) => {
+          if (o.userData.part === PART) tagged.push({ piece: o.userData.piece, standIn: o.userData.standIn });
+        });
+        seen.push(tagged);
+      } } as LookHook);
+      const sample = () => {
+        const count = seen.length;
+        world.drawSample({ diagnostic: null, camera: world.camera } as Parameters<StandInWorld['drawSample']>[0]);
+        expect(seen, 'one new observation for this sample').toHaveLength(count + 1);
+        return seen[count];
+      };
+      world.show(picture([pieceOf('whole', { file: fileOf('fine') })]));
+      await drawer.settled();
+      world.prepareModels();
+      expect(sample(), 'the whole piece').toEqual([{ piece: 'whole', standIn: false }]);
+      // The cut piece takes its place and asks that the whole one be kept: while its file is read, the whole one alone.
+      world.show(picture([pieceOf('cut', { keepPieceWhileLoading: 'whole' })]));
+      expect(drawer.fileCounts()).toEqual({ files: 1, loading: 1, failed: 0 });
+      expect(asked).toHaveLength(2);
+      expect(sample(), 'the replacement is being read').toEqual([{ piece: 'whole', standIn: false }]);
+      if (comes) come(wholeModel());
+      else fail(new Error('the site answered 404'));
+      await drawer.settled();
+      world.prepareModels();
+      expect(drawer.fileCounts()).toEqual({ files: 1, loading: 0, failed: comes ? 0 : 1 });
+      // Come: the cut piece alone. Refused: the whole piece still, kept, and no stand-in beside it.
+      expect(sample(), comes ? 'the replacement came' : 'the replacement was refused').toEqual([{ piece: comes ? 'cut' : 'whole', standIn: false }]);
+      world.prepareModels();
+      expect(sample(), 'laid again, nothing changed').toEqual([{ piece: comes ? 'cut' : 'whole', standIn: false }]);
+      // The list asks to keep the whole piece no more: the file that came stays; for the one refused, its own stand-in stands alone.
+      world.show(picture([pieceOf('cut')]));
+      expect(sample(), 'kept no more').toEqual([{ piece: 'cut', standIn: !comes }]);
+      expect(asked, 'no retry on the next sample').toHaveLength(2);
+    }
+  });
 });
 
 describe('the count the drawer of models gives', () => {
