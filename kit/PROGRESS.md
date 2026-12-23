@@ -68,6 +68,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 11:46 PM MT. Record an unaided visit from Begin through restart and save the end state before hints. Only then check the Crossing standing and lowered, especially beside the pale roots.
 - Open step: Dec 23, 12:27 AM MT. Keep the first unaided visit from Begin through restart and save the end state. Then check both tools on the walk back from the thin roots with the murals still covered.
 - Open step: Dec 23, 1:01 AM MT. Record an unaided visit from Begin through restart. Save the end state before hints. Only then compare the slight left turn with walking straight past the Boardwalk post while looking down.
+- Open step: Dec 23, 1:50 AM MT. Record an unaided visit from Begin through restart and preserve the end state before hints. Then compare staying low, standing and dipping again at the Flooded Room return.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -434,6 +435,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 11:46 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None verifies the lowered view.
 - Dec 23, 12:27 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut. Latest Picture 2 shows the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture or pickup footage.
 - Dec 23, 1:01 AM MT. Earlier unmarked Latest Picture 1 shows the open Boardwalk curtain and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. None shows the new geometry check. No new footage.
+- Dec 23, 1:50 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture of the proposed change.
 
 ## Clock
 
@@ -1632,6 +1634,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Crossing: a simulated descent at one saved position crosses the pale roots. Whether a player sees this is unknown. Check each eye and the desktop view separately. Leave both models and movement alone until observed.
 - Hall of Roots: a grounded tool can stay in reach but carry the wrong pickup label after passing covered murals. Verify the original and the private draft with both tools. Do not join without the required checks.
 - Boardwalk: going straight from the dock clears the post’s collision box but intersects the wood at the right hip. Whether a visitor sees it is unknown. Check desktop and each headset eye before changing movement or scenery.
+- Flooded Room: holding a low view after a return could keep restarting the wait. Verify continuous contact, a fresh dip, a sideways lean and a backward step separately. Do not merge either draft on model results alone.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1740,6 +1743,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 11:46 PM MT. No open assignments. No new play, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 12:27 AM MT. No open assignments. Both type checks finished. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 1:01 AM MT. No open assignments. Geometry only. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 1:50 AM MT. No open assignments. Both type checks finished. No game run, new GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2023,6 +2027,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 23, 12:27 AM MT | Private | Verified the pickup rule, floor path, proposed change and its reversal. Both versions type-checked. No game or headset result. |
 | tools_builder | Dec 23, 12:50 AM MT | REED4247-T | Idle. Independent arithmetic on supplied floor and post numbers only. No visitor, mesh or headset result. |
 | Lead | Dec 23, 1:01 AM MT | Private | Measured the walking floor, boat, post clearances and sheath intersections from the current models. Visibility and visitor play untested. |
+| tools_builder | Dec 23, 1:50 AM MT | WAKE4248-T | Idle. Independent arithmetic on supplied eye heights and timing only. No gameplay evidence. |
+| Lead | Dec 23, 1:50 AM MT | Private | Checked the return point, model, saved drafts and their exact reversal. Twelve cases written, none run. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5716,6 +5722,18 @@ Earlier entries preserved:
 - At walking sample 84, feet at z 58.58, a leather face and a wood face share a 3.538 mm segment. These are static placements, not observed ticks, a blocked route or proof of a visible defect.
 - First priority remains an unaided visitor recording. No independent proof yet of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open. Keep all previous stops.
 - Main 6b386c962e before this record. Handoff: out/work/dec19-0905-instruments/resume4247.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
+
+### Dec 23, 2026, 1:50 AM MT · Staying low at the Flooded Room return
+
+- MEASURED from the layout: the return at x 0, z −38.95 has joined floor −2.20 m and water −0.80 m. Standing eyes clear by 25 cm. Lowered eyes sit 80 cm below the surface.
+- Model only, 60 ticks per second, no displacement. Holding low from tick zero through 240 predicts 241 returns including the first, with flashes at 0, 120 and 240. The draft predicts one of each.
+- With a gradual lift, eyes clear at tick 69. The model shifts permission to step from tick 99 to 31 after resting, or 219 to 151 while pushing. Immediate desktop release stays unchanged. No movement observed.
+- The draft remembers only the same moving water after a successful return. It checks before and after movement. Clearing the water, leaving the room or crossing back ends that contact. A fresh dip can still trigger another return.
+- A sideways lean can round to the wrong side of the doorway. The draft uses the existing rounding margin only on the active return line. Checked 2,005 motion samples and 4,096 contact pairs by arithmetic, not gameplay.
+- Saved separate private drafts for gameplay and the headset revision. Both reverse exactly. Strict type checks reported zero errors on both with 12 proposed cases. No case ran. Neither draft was applied to the game, merged or published.
+- A broad lookup unintentionally matched the held setback-once test before exclusions. I did not use that match. Keep it excluded. Select allowed paths before reading, not after searching.
+- Visitor recording still first. No independent confirmation of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 stay open. Hosted play and a physical headset need separate evidence. Keep earlier stops.
+- Main ce16a605f1 before this record. Handoff: out/work/dec19-0905-instruments/resume4248.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
