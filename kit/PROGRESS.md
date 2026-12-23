@@ -67,6 +67,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 11:07 PM MT. Keep an uninterrupted unaided visit from Begin through restart and save the end state first. Then check keyboard return from the headset controls with help hidden, short and scrolling.
 - Open step: Dec 22, 11:46 PM MT. Record an unaided visit from Begin through restart and save the end state before hints. Only then check the Crossing standing and lowered, especially beside the pale roots.
 - Open step: Dec 23, 12:27 AM MT. Keep the first unaided visit from Begin through restart and save the end state. Then check both tools on the walk back from the thin roots with the murals still covered.
+- Open step: Dec 23, 1:01 AM MT. Record an unaided visit from Begin through restart. Save the end state before hints. Only then compare the slight left turn with walking straight past the Boardwalk post while looking down.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -432,6 +433,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 11:07 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates keyboard return.
 - Dec 22, 11:46 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None verifies the lowered view.
 - Dec 23, 12:27 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut. Latest Picture 2 shows the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture or pickup footage.
+- Dec 23, 1:01 AM MT. Earlier unmarked Latest Picture 1 shows the open Boardwalk curtain and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. None shows the new geometry check. No new footage.
 
 ## Clock
 
@@ -1629,6 +1631,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Log Run: after two setbacks the text can still say the logs hang when one or more lie on the floor. Check the private draft in play. Keep the original when none has fallen. Six cases unrun.
 - Crossing: a simulated descent at one saved position crosses the pale roots. Whether a player sees this is unknown. Check each eye and the desktop view separately. Leave both models and movement alone until observed.
 - Hall of Roots: a grounded tool can stay in reach but carry the wrong pickup label after passing covered murals. Verify the original and the private draft with both tools. Do not join without the required checks.
+- Boardwalk: going straight from the dock clears the post’s collision box but intersects the wood at the right hip. Whether a visitor sees it is unknown. Check desktop and each headset eye before changing movement or scenery.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1736,6 +1739,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 11:07 PM MT. No open assignments. Menu observations only. No new gameplay, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 22, 11:46 PM MT. No open assignments. No new play, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 12:27 AM MT. No open assignments. Both type checks finished. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 1:01 AM MT. No open assignments. Geometry only. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2017,6 +2021,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 22, 11:46 PM MT | Private | Checked the path, plank, roots and uneven bed against saved positions. No visitor or headset result. |
 | hands_builder | Dec 23, 12:27 AM MT | BARK4246-H | Idle. Text review only. Stopped before saving the brief. No test result credited. |
 | Lead | Dec 23, 12:27 AM MT | Private | Verified the pickup rule, floor path, proposed change and its reversal. Both versions type-checked. No game or headset result. |
+| tools_builder | Dec 23, 12:50 AM MT | REED4247-T | Idle. Independent arithmetic on supplied floor and post numbers only. No visitor, mesh or headset result. |
+| Lead | Dec 23, 1:01 AM MT | Private | Measured the walking floor, boat, post clearances and sheath intersections from the current models. Visibility and visitor play untested. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5699,6 +5705,17 @@ Earlier entries preserved:
 - Strict TypeScript 5.9.3 reported zero diagnostics with the saved draft on each of the two source versions. No change to either version. A type check does not replace any quick, slow, movement or visitor check.
 - First priority remains the unaided visit. No independent proof yet of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 open. Previous stops and separate headset checks stand.
 - Main 23e55d80c1 before this record. Handoff: out/work/dec19-0905-instruments/resume4246.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
+
+### Dec 23, 2026, 1:01 AM MT · The first Boardwalk turn from the dock
+
+- MEASURED from the layout and current models at the Landing, including the boat hull. The 12.038 m planned route has continuous walking support. Both rises are 20 cm, below the 25 cm step limit.
+- Without the existing joins, the first run would leave gaps of 4.770 mm and 0.391 mm. The near join overlaps the run by 50.048 mm. Walking support is not a claim about visible floor seams.
+- After allowing for the 20 cm body radius, the planned route clears the mooring, leaning and middle post boxes by 99.21, 113.00 and 110.39 mm. Corresponding timber clearances are 58.68, 124.41 and 43.27 mm.
+- The planned turn is 3.398 degrees left. Going straight from x 3.28, z 60.40 clears the middle box by 10 mm but overlaps the timber by up to 67.25 mm between z 58.782 and 58.382.
+- With body and gaze aligned along the turn, the right hip sheath clears the timber by at least 32.17 mm. Straight ahead, the leather and wood intersect at 14 calculated walking positions and seven running positions.
+- At walking sample 84, feet at z 58.58, a leather face and a wood face share a 3.538 mm segment. These are static placements, not observed ticks, a blocked route or proof of a visible defect.
+- First priority remains an unaided visitor recording. No independent proof yet of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open. Keep all previous stops.
+- Main 6b386c962e before this record. Handoff: out/work/dec19-0905-instruments/resume4247.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
