@@ -73,6 +73,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 2:54 AM MT. Save the uninterrupted unaided visit from Begin through restart and the end state first. Afterwards distinguish what the roots hide, what cutting reveals and whether the visitor used the painting or words.
 - Open step: Dec 23, 3:48 AM MT. Save an uninterrupted unaided visit from Begin through restart and the end state before hints. Later compare standing, wading alone and dropping a stone at the Flooded Room passage.
 - Open step: Dec 23, 4:34 AM MT. Save one uninterrupted unaided visit from Begin through restart, including the final state, before hints. Separately check walking, help and pause after clicking back from each headset control.
+- Open step: Dec 23, 5:12 AM MT. Save an unaided walk from Begin through restart, ending and fresh landing before hints. On separate visits compare drops on the bottom step, beyond it and in the inbound shallows.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -444,6 +445,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 2:54 AM MT. Latest Picture 1 and Latest Picture 2 remain the earlier unmarked Boardwalk after the cut and open Gate. Preview 06 remains the earlier silent stepped rehearsal with stand-ins. No new capture.
 - Dec 23, 3:48 AM MT. Latest Picture 1 shows the Boardwalk after cutting the curtain. Latest Picture 2 shows the open Gate. Both are earlier unmarked views. Preview 06 remains the earlier silent stepped rehearsal with stand-ins.
 - Dec 23, 4:34 AM MT. Latest Picture 1 and Latest Picture 2 show the earlier unmarked Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. No new capture.
+- Dec 23, 5:12 AM MT. Latest Picture 1 is the Boardwalk after the cut. Latest Picture 2 is the open Gate. Both are earlier unmarked frames. Preview 06 is the earlier silent, stepped rehearsal with stand-ins.
 
 ## Clock
 
@@ -1645,6 +1647,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Boardwalk: going straight from the dock clears the post’s collision box but intersects the wood at the right hip. Whether a visitor sees it is unknown. Check desktop and each headset eye before changing movement or scenery.
 - Flooded Room: holding a low view after a return could keep restarting the wait. Verify continuous contact, a fresh dip, a sideways lean and a backward step separately. Do not merge either draft on model results alone.
 - Desktop: keep 966778476e and the headset change 0d0dbfd00b separate. Each needs its own 401 quick and 95 slow suites, including 18 movement. Verify actual steps on a fresh W, one grip per click and no extra headset request.
+- Escape steps: keep 4f5b3c5da5 separate. All 401 quick and 95 slow suites, including 18 movement, remain due on this revision. Distinguish automatic return from a fresh pickup, boarding or a room set-back.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1758,6 +1761,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 2:54 AM MT. Geometry checks finished. No open assignments, game run, new GPU job, render, spend, release or gameplay merge. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 3:48 AM MT. Stone calculations finished. No open assignments, game run, new GPU job, render, purchase, publication or gameplay merge. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 4:34 AM MT. Isolated browser trials and static checks finished. No open assignments, game run, gameplay merge, deployment, render, purchase or new GPU job. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 5:12 AM MT. Hand release review and geometry checks finished. No open assignment, game run, gameplay merge, deployment, render, purchase or new GPU job. Earlier GPU shutdown and charges UNKNOWN. The 15-minute wake stays active.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2053,6 +2057,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | spring_browser_observer | Dec 23, 4:34 AM MT | SHORE4253-B | Idle. Returned mouse and keyboard events for 24 isolated Chrome trials. No game. |
 | hand_focus_reviewer | Dec 23, 4:34 AM MT | SHORE4254-R/S | Idle. Reviewed the hand click and keyboard checks as text. No runtime result. |
 | Lead | Dec 23, 4:34 AM MT | SHORE4255 | Checked recorded targets, added motion, refusal and pause assertions, then verified the separate change on GitHub. |
+| hand_focus_reviewer | Dec 23, 5:12 AM MT | TREAD4256-R | Idle. Reviewed the release change and proposed checks as text. No game run. |
+| Lead | Dec 23, 5:12 AM MT | TREAD4256–57 | Verified the separate revision and measured the three desktop release positions from the layout. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5799,6 +5805,16 @@ Earlier entries preserved:
 - Added three input cases and one browser case. The latter checks actual movement on clear ground, both grips, headset refusal, help and pause. It uses the small test world, not the boat landing. All four remain unrun.
 - UNKNOWN: visitor completion, hosted revision and physical headset play. No independent verification of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open.
 - Main 64fd0734b5 before this record. Gameplay unchanged at 348483bb34. Handoff: out/work/dec19-0905-instruments/resume4253.md. Quality clock paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits spent. No new score or review stop.
+
+### Dec 23, 2026, 5:12 AM MT · A drop on the last step and a drop beyond it
+
+- MEASURED in the source: a hand release checks the crossing bed even when walking excludes it. On agent/escape-step-recovery at 4f5b3c5da5 it checks the floors for the current stage. Stowing and the deep pool still take priority.
+- The last step ends at z 23.50. With feet on it at (1.42, −2.00, 23.45), the level desktop right hand rests at (1.20, −0.50, 23.90). The release is 0.40 m past stone, outside the boat. Layout calculation only.
+- From the preceding step the hand instead projects onto stone at z 23.325. Inbound the original crossing bed supports the release at z 23.90. A lowered hand could still reach the old position. No blocked walk demonstrated.
+- Three cases cover silent return beyond the step, pickup on stone and the inbound reminder followed by pickup. They use actual static floors with stand-in scene actions. The three- and eight-second waits are predictions.
+- Verified both changed blobs against GitHub. TypeScript 5.9.3 reported zero diagnostics before and after. The hand suite has 24 cases instead of 21. None ran here. No merge or change to the private walk.
+- UNKNOWN: actual recovery, unaided completion, hosted revision and physical headset. No independent confirmation of offline isolation with local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open.
+- Main e456a5878a before this record. Gameplay stays at 348483bb34. Handoff: out/work/dec19-0905-instruments/resume4256.md. Clock paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits spent. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
