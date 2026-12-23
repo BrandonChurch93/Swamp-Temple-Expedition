@@ -65,6 +65,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 9:51 PM MT. Save an unaided visit from Begin through restart and its end state before hints. Only then check which ring moves, whether the fingers follow it and what happens on release.
 - Open step: Dec 22, 10:31 PM MT. Record an unaided visit from Begin through restart and save the end state. Then check Log Run messages before and after each drop, passage by the pier and the return door.
 - Open step: Dec 22, 11:07 PM MT. Keep an uninterrupted unaided visit from Begin through restart and save the end state first. Then check keyboard return from the headset controls with help hidden, short and scrolling.
+- Open step: Dec 22, 11:46 PM MT. Record an unaided visit from Begin through restart and save the end state before hints. Only then check the Crossing standing and lowered, especially beside the pale roots.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -428,6 +429,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 9:51 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. These do not show the ring measurements.
 - Dec 22, 10:31 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates the proposed Log Run message.
 - Dec 22, 11:07 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates keyboard return.
+- Dec 22, 11:46 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None verifies the lowered view.
 
 ## Clock
 
@@ -1623,6 +1625,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Fault 65 stays open. The Flooded Room recount is private. Rebuild the parts register on a verified setup. Check current and retained records separately. No model or geometry change is called for by the totals.
 - Flooded Room: distinguish the reach test, actual selection, finger contact and release. On the back wall compare holding the wrist still with following the pull. Test each hand separately after the unaided visit.
 - Log Run: after two setbacks the text can still say the logs hang when one or more lie on the floor. Check the private draft in play. Keep the original when none has fallen. Six cases unrun.
+- Crossing: a simulated descent at one saved position crosses the pale roots. Whether a player sees this is unknown. Check each eye and the desktop view separately. Leave both models and movement alone until observed.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1728,6 +1731,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 9:51 PM MT. No open assignments or new gameplay, GPU job, render, spend, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake active every 15 minutes; overlapping run skipped.
 - Dec 22, 10:31 PM MT. No open assignments or new gameplay, GPU job, render, spend, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 22, 11:07 PM MT. No open assignments. Menu observations only. No new gameplay, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 22, 11:46 PM MT. No open assignments. No new play, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2005,6 +2009,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | spring_browser_observer | Dec 22, 11:07 PM MT | BANK4243-B | Hidden and short help. Native keyboard events in isolated markup verified. Idle. |
 | spring_browser_observer | Dec 22, 11:07 PM MT | COVER4244-B | Focus after the on-screen start and through scrolling help. Isolated markup only. Idle. |
 | Lead | Dec 22, 11:07 PM MT | Private | Checked both event records, source types, keyboard draft and reversals. No player or headset result. |
+| walk_builder | Dec 22, 11:46 PM MT | WADE4245-W | Idle. Stopped before the independent calculation. No result credited. |
+| Lead | Dec 22, 11:46 PM MT | Private | Checked the path, plank, roots and uneven bed against saved positions. No visitor or headset result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5663,6 +5669,18 @@ Earlier entries preserved:
 - TypeScript 5.9.3 reported no diagnostics on the proposed source in either version. Checked 1,024 modelled transitions. Separate main-only regression cases parsed but did not run. Verified the changes and their exact reversals in memory. Neither version changed.
 - First priority remains uncoached play through restart. No independent evidence of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 stay open. The viewer still needs its own checks.
 - Main fbc5cc56c5 before this record. Handoff: out/work/dec19-0905-instruments/resume4243.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
+
+### Dec 22, 2026, 11:46 PM MT · Lowering the view beside the Crossing roots
+
+- MEASURED from 49,772 triangles in 12 models, the layout and the walking rules. The plank's walking box tops out 13 cm above the bed, below the 25 cm step limit. The roots are scenery only.
+- The highest points of the plank and roots reach 35.72 and 30.20 mm above water. Along the planned centreline neither reaches the waterline. With a 20 cm body radius the plank reaches it over 86 cm of travel.
+- Above step height, the body overlaps the plank for 1.282 m of travel and the roots for 0.993 m. Two calculations agreed in both directions. Fourteen route and seven terrain controls passed. No independent builder calculation.
+- At 29 saved positions from the earlier guided walk, the body overlaps material at or above water at tick 6120 for the plank and 6360 and 6420 for the roots. No interpolation between positions.
+- Simulated lowering from 1.65 to 0.60 m at 0.70 m per second with stationary tracking and no lift. Only at tick 6420 did the midpoint pass between root surfaces, at steps 69 through 71 of 90.
+- The desktop switches directly between heights. These numbers do not establish a visible defect in either eye, a blocked step or a real crouch. No new play. No change to models, layout or movement.
+- In memory only, lowering to first contact with the uneven bed took 0.844 m for the plank and 0.793 m for the roots. Their tops then sat 58 and 13 mm below the step limit. Not a proposed edit.
+- First priority remains uncoached play. No independent proof of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 open. Previous stops stand. The viewer still needs separate checks.
+- Main 793d29b1b1 before this record. Handoff: out/work/dec19-0905-instruments/resume4245.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
