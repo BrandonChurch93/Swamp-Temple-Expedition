@@ -66,6 +66,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 10:31 PM MT. Record an unaided visit from Begin through restart and save the end state. Then check Log Run messages before and after each drop, passage by the pier and the return door.
 - Open step: Dec 22, 11:07 PM MT. Keep an uninterrupted unaided visit from Begin through restart and save the end state first. Then check keyboard return from the headset controls with help hidden, short and scrolling.
 - Open step: Dec 22, 11:46 PM MT. Record an unaided visit from Begin through restart and save the end state before hints. Only then check the Crossing standing and lowered, especially beside the pale roots.
+- Open step: Dec 23, 12:27 AM MT. Keep the first unaided visit from Begin through restart and save the end state. Then check both tools on the walk back from the thin roots with the murals still covered.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -430,6 +431,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 10:31 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates the proposed Log Run message.
 - Dec 22, 11:07 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates keyboard return.
 - Dec 22, 11:46 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None verifies the lowered view.
+- Dec 23, 12:27 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut. Latest Picture 2 shows the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture or pickup footage.
 
 ## Clock
 
@@ -1626,6 +1628,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Flooded Room: distinguish the reach test, actual selection, finger contact and release. On the back wall compare holding the wrist still with following the pull. Test each hand separately after the unaided visit.
 - Log Run: after two setbacks the text can still say the logs hang when one or more lie on the floor. Check the private draft in play. Keep the original when none has fallen. Six cases unrun.
 - Crossing: a simulated descent at one saved position crosses the pale roots. Whether a player sees this is unknown. Check each eye and the desktop view separately. Leave both models and movement alone until observed.
+- Hall of Roots: a grounded tool can stay in reach but carry the wrong pickup label after passing covered murals. Verify the original and the private draft with both tools. Do not join without the required checks.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1732,6 +1735,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 10:31 PM MT. No open assignments or new gameplay, GPU job, render, spend, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 22, 11:07 PM MT. No open assignments. Menu observations only. No new gameplay, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 22, 11:46 PM MT. No open assignments. No new play, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 12:27 AM MT. No open assignments. Both type checks finished. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2011,6 +2015,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 22, 11:07 PM MT | Private | Checked both event records, source types, keyboard draft and reversals. No player or headset result. |
 | walk_builder | Dec 22, 11:46 PM MT | WADE4245-W | Idle. Stopped before the independent calculation. No result credited. |
 | Lead | Dec 22, 11:46 PM MT | Private | Checked the path, plank, roots and uneven bed against saved positions. No visitor or headset result. |
+| hands_builder | Dec 23, 12:27 AM MT | BARK4246-H | Idle. Text review only. Stopped before saving the brief. No test result credited. |
+| Lead | Dec 23, 12:27 AM MT | Private | Verified the pickup rule, floor path, proposed change and its reversal. Both versions type-checked. No game or headset result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5681,6 +5687,18 @@ Earlier entries preserved:
 - In memory only, lowering to first contact with the uneven bed took 0.844 m for the plank and 0.793 m for the roots. Their tops then sat 58 and 13 mm below the step limit. Not a proposed edit.
 - First priority remains uncoached play. No independent proof of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 open. Previous stops stand. The viewer still needs separate checks.
 - Main 793d29b1b1 before this record. Handoff: out/work/dec19-0905-instruments/resume4245.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
+
+### Dec 23, 2026, 12:27 AM MT · Returning for a tool beside the covered murals
+
+- MEASURED in the walking rules: both covered and uncovered murals lead to the thin roots. Walking back keeps the later label. The pickup exception accepts only the uncovered route. The machete is needed for the next cut.
+- A tool on the floor is down, not lost. The eight-second automatic return applies only to lost tools. Waiting is not the same as picking it up. No player observation yet.
+- Layout calculation in metres: start at z −14.600, place the tool at −15.125, pass −17.600 and turn at −18.950. The straight path has 0.80 m clearance from the closest box after allowing for the body.
+- At 60 steps per second and 1.30 m/s, allow 201 steps each way and 79 more to reach 481. This is a timing estimate for the check, not a recorded walk.
+- Private draft: only roots.curtains to roots.thin changes among 49 ordered pairs of label classes. The five existing exceptions remain. Physical grip, reach, obstacle and water checks are unchanged. The reverse patch restores the original bytes.
+- Added draft cases for the machete and lantern: walk back, wait, try a distant grip, then a held one, blocked ground and water. Require one fresh pickup, no movement and no automatic cut. Neither case ran.
+- Strict TypeScript 5.9.3 reported zero diagnostics with the saved draft on each of the two source versions. No change to either version. A type check does not replace any quick, slow, movement or visitor check.
+- First priority remains the unaided visit. No independent proof yet of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 open. Previous stops and separate headset checks stand.
+- Main 23e55d80c1 before this record. Handoff: out/work/dec19-0905-instruments/resume4246.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
