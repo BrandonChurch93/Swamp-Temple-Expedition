@@ -71,6 +71,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 1:50 AM MT. Record an unaided visit from Begin through restart and preserve the end state before hints. Then compare staying low, standing and dipping again at the Flooded Room return.
 - Open step: Dec 23, 2:14 AM MT. Preserve one unassisted visit from Begin through restart and its end state before hints. Match the original clip to the saved ending and fresh landing. Keep live, guided and headset evidence separate.
 - Open step: Dec 23, 2:54 AM MT. Save the uninterrupted unaided visit from Begin through restart and the end state first. Afterwards distinguish what the roots hide, what cutting reveals and whether the visitor used the painting or words.
+- Open step: Dec 23, 3:48 AM MT. Save an uninterrupted unaided visit from Begin through restart and the end state before hints. Later compare standing, wading alone and dropping a stone at the Flooded Room passage.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -440,6 +441,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 1:50 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture of the proposed change.
 - Dec 23, 2:14 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut, Latest Picture 2 the open Gate. Preview 06 is the earlier silent stepped recording with stand-ins. No new capture.
 - Dec 23, 2:54 AM MT. Latest Picture 1 and Latest Picture 2 remain the earlier unmarked Boardwalk after the cut and open Gate. Preview 06 remains the earlier silent stepped rehearsal with stand-ins. No new capture.
+- Dec 23, 3:48 AM MT. Latest Picture 1 shows the Boardwalk after cutting the curtain. Latest Picture 2 shows the open Gate. Both are earlier unmarked views. Preview 06 remains the earlier silent stepped rehearsal with stand-ins.
 
 ## Clock
 
@@ -1751,6 +1753,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 1:50 AM MT. No open assignments. Both type checks finished. No game run, new GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 2:14 AM MT. No open assignments. Recording checks finished. No game run, new GPU job, render, spend, release or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 2:54 AM MT. Geometry checks finished. No open assignments, game run, new GPU job, render, spend, release or gameplay merge. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 3:48 AM MT. Stone calculations finished. No open assignments, game run, new GPU job, render, purchase, publication or gameplay merge. Prior GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2041,6 +2044,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 23, 2:14 AM MT | Private | Checked Preview 06 timing and synthetic recording examples. No new play or site evidence. |
 | scenes_far_builder | Dec 23, 2:54 AM MT | ARCH4251-F | Idle. Independent pier calculation from layout numbers only. No play or scene change. |
 | Lead | Dec 23, 2:54 AM MT | Private | Compared clear dot centres by group and matched the painting to the room layout. Updated the observer checklist. |
+| loose_stone_builder | Dec 23, 3:48 AM MT | COVE4252-R | Idle. Reported no way to save the required brief. No independent verdict. |
+| Lead | Dec 23, 3:48 AM MT | Private | Checked the loose stone, passage water and proposed room ripples. Separated the drop from the walking wake in the observer checklist. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5766,6 +5771,17 @@ Earlier entries preserved:
 - The observer checklist separates the intact roots, the cut and the first words. Save the original unassisted walk and ending before questions. A correct choice after reading the words cannot establish that the painting alone worked.
 - UNKNOWN whether a visitor can read the clue too early or solve it unaided. No independent confirmation of offline isolation with local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 stay open.
 - Main 635ec65a6e before this record. Handoff: out/work/dec19-0905-instruments/resume4251.md. Quality clock resting, 95.955078 of 156 hours used, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits used. No new score, review stop or release.
+
+### Dec 23, 2026, 3:48 AM MT · A stone dropped at the Flooded Room passage
+
+- MEASURED in the drawing code: walking wakes reach indoor water. Stationary impact rings go to outdoor water only. Proposal 1be1c03c66 adds rings to the main indoor surface but not to the other surfaces drawn alongside it. Keep it separate.
+- The pool and side passage meet across one metre at the same height. The water joins 60 cm before the room changes. The water at the Heart steps is separate despite matching that height. The altar puddle is higher.
+- With a simulated impact at (−2.35, −1.20, −36.70), the proposed selection includes the ring from x = −2.64 but not −2.66. Only the viewpoint changed. This predicts a discontinuity, not an observed disappearance.
+- The fourth step puts the stone 17.52 cm from the lowered resting hand against 35 cm reach. Across 81 pickup and 81 drop examples, minimum reach margin was 9.82 cm. Predicted contact took 17 or 18 ticks.
+- From the drop position the impact projects 55.3° below level. Looking down 60° after release keeps the predicted leading arc within the reference view across the boundary. Actual movement, hand obstruction and visible ripples are unverified.
+- Keep the original visitor walk first. In separate visits compare standing, wading without a drop, then a drop and a return crossing. Check for continuity on connected water and no transfer to separate pools.
+- UNKNOWN: unaided completion, current private version and headset play. No independent confirmation of offline isolation with local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open.
+- Main 37c36ada07 before this record. Handoff: out/work/dec19-0905-instruments/resume4252.md. Clock paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits spent. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
