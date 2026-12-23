@@ -80,6 +80,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Preserve the unaided visitor’s uninterrupted first play, device, build, ending and restart. Observe automatic entry or Begin as presented. Only later check an opening load error and declined headset entry. No launch without verified isolation and graphics.
 - Open step: Every render needs a cloud GPU and a timed hardware check (addendum 025). The shared launcher requests software. Hold captures until corrected, reviewed and proved. Keep the untested proposal separate. No personal-machine fallback.
 - Open step: Dec 23, 11:09 AM MT. Preserve the first uninterrupted, unaided visit from actual entry through restart, including device, build, ending and fresh landing. Later check whether graphics recovery leaves the visitor facing a premature Begin.
+- Open step: Dec 23, 12:08 PM MT. Preserve the first unaided visit through restart with original ending, fresh landing, build and device. Separately check both trees from the departing boat. Keep the Gate descent draft out of gameplay.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -458,6 +459,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 8:32 AM MT. No new footage. Latest Picture 1 shows the cleared Boardwalk, Latest Picture 2 the open Gate. Both are earlier unmarked frames. Preview 06 is an earlier silent, stepped rehearsal with stand-ins.
 - Dec 23, 9:28 AM MT. No new draw. Latest Pictures 1 and 2: earlier unmarked Boardwalk after cutting the vines and open Gate. Preview 06: earlier silent, stepped rehearsal with stand-ins. None shows the pending changes.
 - Dec 23, 11:09 AM MT. No new capture. Latest Pictures 1 and 2 show the Boardwalk after the cut and the open Gate. Both are earlier unmarked frames. Preview 06 is the earlier silent, stepped rehearsal with stand-ins.
+- Dec 23, 12:08 PM MT. Earlier unmarked Latest Picture 1 shows the cleared Boardwalk, Latest Picture 2 the open Gate. Preview 06 is a silent, stepped rehearsal with stand-ins. No new pictures or recording.
 
 ## Clock
 
@@ -729,6 +731,8 @@ No unit is passed on a still alone.
 none
 
 ## Decisions made by the Builder
+
+- Dec 23, 12:08 PM MT. Keep the headset distance limit unchanged. Separate the Gate’s missing descent from the Heart crown’s distance. Seeing one tree would not prove that the other survived the last turn.
 
 - Dec 23, 11:09 AM MT. A completed download, a released graphics check and a visible first frame are different observations. Preserve recovery from a lost context. Never delay scenery solely because its room comes later in the walk.
 
@@ -1740,6 +1744,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Check first pickups separately from later grips. After the third accepted swing, check the visible opening and a later position fully beyond the curtain on the deck. A cut event does not prove passage.
 - The local visitor observer is untested. Its controlled browser check cannot establish ordinary play. Keep the separate check for walking relative to the boat unmerged. No earlier result transfers.
 - After the on-screen start verify Tab and Shift+Tab between the walk and headset controls. Check W, H, paging, headset refusal, return and restart. The keyboard draft stays separate until verified in play.
+- Verify that only the Gate front descends. Keep the paving and fallen vines still. Separate roof moss from forest moss. Check the last look back on a physical headset without changing the global distance limit.
 
 ## Review items not done
 
@@ -1795,6 +1800,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 7:44 AM MT. No open assignment, gameplay run, gameplay merge, deployment, render, paid call or new GPU job. Prior GPU shutdown and charges UNKNOWN. Verified the 15-minute Mountain Time wake active and the original paused.
 - Dec 23, 9:28 AM MT. No active assignment, gameplay merge, deployment, render, paid call or new GPU submission. Earlier job shutdown and charges UNKNOWN; charges may continue. The 15-minute Mountain Time wake remains active; the original remains paused.
 - Dec 23, 11:09 AM MT. No open order, game run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier shutdown and charges UNKNOWN; charges may continue. The 15-minute wake remains active, the original paused.
+- Dec 23, 12:08 PM MT. No open order, game run, gameplay merge, deployment, render, paid call or new GPU submission. Prior shutdown and charges UNKNOWN. The 15-minute wake stands; the original remains paused.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2108,6 +2114,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 23, 9:50 AM MT | LARCH4273-R | Browser and capture review returned. Idle. No launch. |
 | aspen4273_reader | Dec 23, 9:50 AM MT | ASPEN4273-R | Partial report only. Idle. No reissue. |
 | Lead | Dec 23, 11:09 AM MT | 4274–4275 | Revised launcher proposal separate. Verified historical loading sizes. No open order. |
+| larch4273_reader | Dec 23, 11:48 AM MT | LARCH4276-O | Exterior geometry response returned. Order closed. Idle. |
+| Lead | Dec 23, 12:08 PM MT | 4276 | Gate descent proposal separate. Boat sightlines checked numerically. No open assignment. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5932,6 +5940,21 @@ Earlier entries preserved:
 - The existing first-view pointer check covers a declined headset request, not loss of graphics. Visibility during loss and a usable first frame on recovery remain UNKNOWN. Do not replace either check with a simulated visit.
 - QA 4, 9–11, 17 and 19 remain open. No independently verified visitor setup combines offline isolation, local connections, read-only inputs and sandboxed native graphics. No project launch. The separate e6de3cc825 revision still needs its own quick and slow checks.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4275.md. No score or review change. Quality paused: 95.955078 of 156 hours used, 60.044922 left. ElevenLabs ledger: 69 kept, 1,937 of 3,000 spent. No new spend.
+
+### Dec 23, 2026, 12:08 PM MT · Two different trees on the way out
+
+- No original visit yet. Keep the first unaided entry, ending and restart with build, device and fresh landing. Hosted walk and physical headset still unverified. QA 4, 9–11, 17 and 19 remain open.
+- At both ends of the arrival glide, some direct and reflected paths to the later rooms miss the selected Gate geometry. Other obstructions and displayed pixels are UNKNOWN. No model requests delayed or removed.
+- The escape names the Gate front and round door, not the forecourt. The Gate does not apply that descent on gameplay 348483bb34. The private draft uses the existing escape distance and preserves horizontal door movement, walking and collision.
+- The drawing proposal lowers the facade, fitted disc, roof tree and attached growth. Its checks distinguish 27 hanging pieces from 39 fallen ones at 4.2 and 10 metres. Mixed forest and roof moss still needs separation.
+- MEASURED: TypeScript 5.9.3 checked the original and reconstructed proposal without emitting code. Zero diagnostics on both, same unchanged inputs. Two additional test declarations, twenty additional expectations. Reversed the edits exactly in memory. No tests or gameplay executed.
+- The last look in src/perform/whole.ts targets the Heart tree, not the roof tree. The wearer controls their own gaze. The 40-metre headset limit is separate from the camera’s 400-metre far plane and does not govern flat or film views.
+- MEASURED from the layout and geometry, not a headset: 361 nominal eye positions over six seconds on the turning boat. From deck centre the Heart crown box stays 78.20–85.61 metres away. It never enters the headset limit.
+- The nearer roof tree leaves that limit at 3.49 seconds standing or 3.60 seconds in the draft. The centre follows the boat’s bends, not the straight final walking segment. The estimated descent reaches 9.915 metres at six seconds.
+- MEASURED: at thirteen half-second samples, tested segments to 730 above-water leaf triangle centres against selected Gate triangles. At least 98 missed with the front standing, 99 with it lowered. At six seconds the counts were 223 and 411.
+- This excludes the rolled door, cut vines, fitted disc and other units. It measures neither visible area nor rendered leaves. The Gate alone cannot be assumed to hide the crown. Do not widen the limit or steer the visitor.
+- No verified ordinary visitor setup combining offline isolation, local connections, read-only inputs and sandboxed native graphics. The separate e6de3cc825 revision still needs its quick and slow checks. The private site was not changed.
+- Records only. Handoff: out/work/dec19-0905-instruments/resume4276.md. Quality paused at 95.955078 of 156 hours, 60.044922 left. No score or review change. Ledger: 69 kept, 1,937 of 3,000 credits. No new spend.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
