@@ -501,6 +501,144 @@ function expectStarts(view, state) {
   })));
 }
 
+describe('pressing the picture after using a headset control in the walk', () => {
+  it('returns the keys on one hand press, walks on fresh W and takes no grip during a pause', async () => {
+    // Free mouse: the first accepted press works a hand rather than asking for a lock.
+    const { page, said } = await openAt('?mode=live&device=desktop', { init: [OFFERED, `(${framesHeld})();`] });
+    const wait = async (what, ask) => {
+      try { await waitOnPage(page, ask); }
+      catch (cause) { throw new Error(`Waiting for ${what} on the desktop walk`, { cause }); }
+    };
+    await wait('the ready world', async () => {
+      if (!window.showcase?.ready) return false;
+      await window.showcase.ready;
+      return true;
+    });
+    await framesUntilTheLineGoes(page);
+    await wait('the uncovered view and the headset controls', () =>
+      !document.getElementById('stage').classList.contains('covered') &&
+      !document.getElementById('startPanel').inert && document.getElementById('enter').getClientRects().length > 0);
+    await page.evaluate(() => {
+      window.picturePresses = [];
+      window.walkKeyTargets = [];
+      // Read after the page listeners, before any native focus change by an uncancelled mouse press.
+      window.addEventListener('mousedown', (e) => {
+        if (e.target.id === 'view') window.picturePresses.push([e.button, e.isTrusted, e.defaultPrevented,
+          document.activeElement.id || document.activeElement.tagName]);
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'KeyW') window.walkKeyTargets.push([e.target.id || e.target.tagName, e.isTrusted, e.defaultPrevented]);
+      });
+    });
+    const state = () => page.evaluate(() => {
+      const { tick, followsRealTime, walker } = window.showcase.state();
+      return {
+        focus: document.activeElement.id || document.activeElement.tagName,
+        hidden: document.getElementById('keys').hidden,
+        checked: document.getElementById('smooth').checked,
+        running: followsRealTime, tick, feet: walker.feet, grip: walker.grip,
+        session: window.showcase.info().world.headset.inSession, asked: window.sessionsAsked,
+      };
+    });
+    const advance = async () => {
+      await wait('the next display frame', () => window.framesWaiting() > 0);
+      expect(await frame(page), 'a requested frame').toBeGreaterThan(0);
+      return state();
+    };
+    // No locator stability wait on a page where this test owns the frame queue.
+    const click = async (id, button = 'left') => {
+      const { x, y, top } = await page.evaluate((name) => {
+        const box = document.getElementById(name).getBoundingClientRect();
+        const x = Math.floor(box.left + box.width / 2);
+        const y = Math.floor(box.top + box.height / 2);
+        return { x, y, top: document.elementFromPoint(x, y)?.id };
+      }, id);
+      expect(top, 'the mouse reaches ' + id).toBe(id);
+      await page.mouse.click(x, y, { button });
+    };
+    const holdW = async (before, walks) => {
+      await page.keyboard.down('w');
+      let down;
+      try { down = await advance(); } finally { await page.keyboard.up('w'); }
+      expect(down.tick).toBeGreaterThan(before.tick);
+      expect(down).toEqual({ ...before, tick: down.tick, feet: down.feet });
+      // The mouse may have turned the walker. Test distance on the clear floor, not one fixed axis.
+      const distance = Math.hypot(down.feet[0] - before.feet[0], down.feet[2] - before.feet[2]);
+      if (walks) expect(distance).toBeCloseTo((down.tick - before.tick) * CONFIG.walk.walkSpeedMps / CONFIG.clock.tickHz, 7);
+      else expect(down.feet).toEqual(before.feet);
+      const up = await advance();
+      expect(up.tick).toBeGreaterThan(down.tick);
+      expect(up).toEqual({ ...down, tick: up.tick });
+      return up;
+    };
+    await advance(); // The first uncovered frame can still hold the start.
+    const initial = await advance();
+    expect(initial.tick).toBeGreaterThan(0);
+    expect([initial.running, initial.session, initial.asked, initial.feet, initial.grip])
+      .toEqual([true, false, 0, [0, 0, 0], { main: false, other: false }]);
+    let prior = initial;
+    for (const [control, button, hand, asked] of [['smooth', 'left', 'main', 0], ['enter', 'right', 'other', 1]]) {
+      await click(control);
+      if (control === 'enter') await wait('the refusal', () => window.sessionsAsked === 1 &&
+        !document.getElementById('notice').hidden && document.getElementById('notice').textContent.includes('the stub gives no session'));
+      const panel = await state();
+      expect(panel).toEqual({ ...prior, focus: control, checked: !initial.checked, asked });
+      const notice = (await viewNow(page)).notice;
+      if (asked) expect(notice).toContain('the stub gives no session');
+      const still = await holdW(panel, false);
+      await page.keyboard.press('h');
+      await page.keyboard.press('p');
+      expect(await state()).toEqual(still);
+      expect((await viewNow(page)).notice).toBe(notice);
+      await click('view', button);
+      const back = await state();
+      expect(['BODY', 'view']).toContain(back.focus);
+      expect(back).toEqual({ ...still, focus: back.focus });
+      expect((await viewNow(page)).notice).toBe(notice);
+      const pressed = await advance();
+      expect(pressed.tick).toBeGreaterThan(back.tick);
+      expect(pressed).toEqual({ ...back, tick: pressed.tick, grip: { ...back.grip, [hand]: true } });
+      expect((await viewNow(page)).notice).toBe(notice);
+      const walked = await holdW(pressed, true);
+      await page.keyboard.press('h');
+      await page.keyboard.press('p');
+      const paused = { ...walked, hidden: !walked.hidden, running: false };
+      expect(await state()).toEqual(paused);
+      expect((await viewNow(page)).notice).toContain('Press P to go on.');
+      expect(await advance()).toEqual(paused);
+      await page.keyboard.press('p');
+      prior = { ...paused, running: true };
+      expect(await state()).toEqual(prior);
+      // The first flat frame discards the interval spanning the pause.
+      expect(await advance()).toEqual(prior);
+      expect((await viewNow(page)).notice).toBe(null);
+    }
+    // A paused press leaves the browser's normal default alone. No queued grip on resuming.
+    await page.keyboard.press('p');
+    await click('smooth');
+    const held = { ...prior, focus: 'smooth', running: false, checked: initial.checked };
+    expect(await state()).toEqual(held);
+    await click('view');
+    const paused = await advance();
+    expect(['BODY', 'view']).toContain(paused.focus);
+    expect(paused).toEqual({ ...held, focus: paused.focus });
+    await page.keyboard.press('p');
+    expect(await advance()).toEqual({ ...paused, running: true });
+    const resumed = await advance();
+    expect(resumed.tick).toBeGreaterThan(paused.tick);
+    expect(resumed).toEqual({ ...paused, tick: resumed.tick, running: true });
+    const [clicks, keys] = await page.evaluate(() => [window.picturePresses, window.walkKeyTargets]);
+    expect(clicks).toEqual([[0, true, true, 'BODY'], [2, true, true, 'BODY'], [0, true, false, 'smooth']]);
+    expect(keys).toHaveLength(4);
+    for (const [i, id] of [[0, 'smooth'], [2, 'enter']]) {
+      expect(keys[i]).toEqual([id, true, false]);
+      expect(['BODY', 'view']).toContain(keys[i + 1][0]);
+      expect(keys[i + 1].slice(1)).toEqual([true, true]);
+    }
+    expect(told(said)).toEqual([expect.stringContaining('No session was entered. ')]);
+  }, TEST_MS);
+});
+
 describe('where the browser offers a headset session', () => {
   it('the small button of the flat screen and the box of smooth turning stand under Begin and are met by Tab in that order; the box holds the old box\'s state and sets it; the small button starts the walk and asks no session', async () => {
     const { page, said } = await openAt('', { init: [OFFERED] });

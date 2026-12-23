@@ -1243,6 +1243,171 @@ describe('session entry and teardown', () => {
     expect(page).toContain('frame, ended, side, () => grey?.stopAhead());');
   });
 
+  type RestartInput = FrameLike['session']['inputSources'] extends Iterable<infer Input> ? Input : never;
+  const atThreshold = plain().gripClosed01;
+  const pad = (handedness: string, value = atThreshold) => ({
+    handedness, gripSpace: handedness, [PAD_OF_SOURCE]: { buttons: [{ value }], axes: [] },
+  });
+  const holdTicks = ticksOfSeconds(config.engine.headsetAgainHoldSeconds, HZ);
+  // Deliver actual session callbacks independently of the ending ticks. Between
+  // two ticks there may be no report, one report or several.
+  const tryHold = async (main: Side, run: (
+    send: (...sources: RestartInput[]) => void, ticks: (count: number) => number[], device: HeadsetDevice,
+    report: (frame: FrameLike) => void,
+  ) => void) => {
+    const { state, device, enter } = fixture();
+    await withXR(async () => state.session, async () => {
+      const session = await enter(main);
+      try {
+        const ending = new SessionEnding(holdTicks);
+        expect(holdTicks).toBe(120);
+        expect(atThreshold).toBe(0.5);
+        let ms = 0;
+        const report = (frame: FrameLike) => state.loop!(ms += 5, frame);
+        const send = (...inputSources: RestartInput[]) => report({ ...held, session: { inputSources } });
+        const ticks = (count: number) => {
+          const starts: number[] = [];
+          for (let i = 1; i <= count; ++i) {
+            if (device.takeTriggerBreak()) ending.after(true, false);
+            if (ending.after(true, device.bothTriggersDown()).again) starts.push(i);
+          }
+          return starts;
+        };
+        run(send, ticks, device, report);
+      } finally {
+        await session.leave();
+      }
+    });
+  };
+
+  for (const sample of ['snapshot', 'numeric pair'] as const) {
+    it('does not infer a controller change from a fresh ' + sample + ' at every tick', () => {
+      const device = new HeadsetDevice(plain());
+      device.enter();
+      const ending = new SessionEnding(holdTicks);
+      for (let t = 1; t <= holdTicks; ++t) {
+        const pair = sample === 'snapshot'
+          ? readTriggers(webFrame({ left: [0], right: [0] }))
+          : { left: atThreshold, right: atThreshold };
+        device.pull(pair);
+        expect(device.bothTriggersDown()).toBe(true);
+        expect(device.takeTriggerBreak()).toBe(false);
+        expect(ending.after(true, device.bothTriggersDown()).again).toBe(t === holdTicks);
+      }
+    });
+  }
+
+  for (const side of ['left', 'right'] as const) {
+    const peer = side === 'left' ? 'right' : 'left';
+    it('uses the least reported pull on the ' + side + ' without counting a pinch or an unassigned input', () => {
+      const a = pad(side, 1), b = pad(side, 0.25);
+      const extras = [{ ...pad(side, 0), hand: {} }, pad('none', 0), { handedness: side, [PAD_OF_SOURCE]: null }];
+      const readPair = (...inputSources: RestartInput[]) => readTriggers({ session: { inputSources } });
+      expect(readPair(...extras)).toEqual({});
+      expect(readPair(a, ...extras, b)).toEqual({ [side]: 0.25 });
+      expect(readPair(b, ...extras, a)).toEqual({ [side]: 0.25 });
+      for (const bad of [pad(side, NaN), pad(side, Infinity), { handedness: side, [PAD_OF_SOURCE]: { buttons: [], axes: [] } }]) {
+        expect(readPair(bad, a)).toEqual({ [side]: 0 });
+        expect(readPair(a, bad)).toEqual({ [side]: 0 });
+      }
+    });
+
+    for (const interruption of ['viewer gap', 'controller change'] as const) {
+      it('separates a held grip from restart at tick 119 on the ' + side + ': ' + interruption, () =>
+        tryHold(side, (_send, ticks, device, report) => {
+          // Both the grip and the trigger are down. Lose only the main grip pose on return.
+          const f = webFrame({ left: [0, 1], right: [0, 1] });
+          report(f);
+          const first = device.take(STILL);
+          expect(first.grip).toEqual({ main: true, other: true });
+          expect(ticks(119)).toEqual([]);
+          const same = interruption === 'viewer gap';
+          if (same) report({ ...f, getViewerPose: () => null });
+          else f.session.inputSources = Array.from(f.session.inputSources, s => s.handedness === side ? { ...s } : s);
+          report({ ...f, getPose: (space, base) => space === side ? null : f.getPose(space, base) });
+          const back = device.take(STILL);
+          expect(device.hands()?.main).toBeUndefined();
+          expect(back.grip).toEqual({ main: same, other: true });
+          expect(back.hands.main).toEqual(same ? first.hands.main : STILL.hands.main);
+          expect(back.hands.other).toEqual(first.hands.other);
+          expect(device.bothTriggersDown()).toBe(true);
+          // Neither interruption may finish the old count. The next tick counts as the first.
+          expect(ticks(120)).toEqual([120]);
+          device.again();
+          expect(device.take(STILL).grip.main).toBe(false);
+        }));
+    }
+
+    for (const first of [true, false]) {
+      it('keeps a conflicting ' + side + ' report between ticks, released first: ' + first, () =>
+        tryHold(peer, (send, ticks, device) => {
+          const a = pad(side), b = pad(side, atThreshold - 0.001), other = pad(peer);
+          send(a, other);
+          expect(ticks(119)).toEqual([]);
+          send(first ? b : a, other, first ? a : b);
+          expect(device.bothTriggersDown()).toBe(false);
+          send(a, other);
+          expect(ticks(120)).toEqual([120]);
+        }));
+    }
+
+    for (const swap of ['direct', 'back before tick', 'overlap'] as const) {
+      it('requires a fresh pair after replacement on the ' + side + ': ' + swap, () =>
+        tryHold(side, (send, ticks, device) => {
+          const a = pad(side), b = pad(side), other = pad(peer);
+          send(a, other);
+          expect(ticks(60)).toEqual([]);
+          if (swap === 'overlap') send(a, b, other);
+          expect(ticks(59)).toEqual([]);
+          send(b, other);
+          if (swap === 'back before tick') send(a, other);
+          expect(device.bothTriggersDown()).toBe(true);
+          expect(ticks(120)).toEqual([120]);
+        }));
+    }
+
+    it('keeps an uninterrupted ' + side + ' pull during reordering, an extra controller and a pad refresh', () =>
+      tryHold(peer, (send, ticks) => {
+        const a = pad(side), b = pad(side, 1), other = pad(peer);
+        send(a, other);
+        expect(ticks(60)).toEqual([]);
+        send(other, a, b);
+        send(b, other, a);
+        expect(ticks(59)).toEqual([]);
+        a[PAD_OF_SOURCE] = pad(side)[PAD_OF_SOURCE];
+        send(other, a, { ...pad(side, 0), hand: {} }, { handedness: side }, pad('none', 0));
+        expect(ticks(1)).toEqual([1]);
+      }));
+
+    it('starts tracking the ' + side + ' controllers at the first counted tick, not during the walk', () =>
+      tryHold(side, (send, ticks, device) => {
+        const a = pad(side), b = pad(side), other = pad(peer);
+        send(a, other);
+        send(a, b, other);
+        expect(ticks(119)).toEqual([]);
+        send(b, other);
+        expect(ticks(1)).toEqual([1]);
+        device.again();
+        send(a, other);
+        expect(device.takeTriggerBreak()).toBe(false);
+        device.enter(peer);
+        send(b, other);
+        expect(device.takeTriggerBreak()).toBe(false);
+      }));
+
+    it('seeds both sides again when the ' + side + ' controller changes', () =>
+      tryHold(peer, (send, ticks) => {
+        const a = pad(side), b = pad(side), x = pad(peer), y = pad(peer);
+        send(a, x);
+        expect(ticks(119)).toEqual([]);
+        send(a, x, y);
+        send(b, x, y);
+        expect(ticks(1)).toEqual([]);
+        send(b, y);
+        expect(ticks(119)).toEqual([119]);
+      }));
+  }
+
   it('does not touch the device or renderer without XR or when the request is denied', async () => {
     const { device, state, enter } = fixture();
     const denial = new Error('denied');

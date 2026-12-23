@@ -3,6 +3,7 @@
 // forward stays shut until every tool is with the walker. Each test here fails on a broken copy of what it guards.
 import { describe, expect, it } from 'vitest';
 import { faultsOf, type BuiltModel, type DrawThing, type StandIn } from '../core/draw.ts';
+import { areaOf, groundOf } from '../scenes/area.ts';
 import type { Pose, TickContext, Vec3, WalkerPart } from '../walk/contract.ts';
 import { turnedBy } from '../walk/geometry.ts';
 import { floorAt, stillInputs } from '../walk/state.ts';
@@ -606,6 +607,116 @@ describe('a thing that comes back by itself (kit/03-METHOD.md, Words in the worl
     expect(w.hands.things[id].loose).toBe(true);
     w.tick({ [hand]: { closed: false } });
     expect(handsWith(w.hands, id)).toEqual([hand]);
+  });
+
+  // Use the two scenes' actual floors in place of the flat test path. Keep the stand-in for
+  // scene acts: the same hand can open here without a boat ride or a change of rooms.
+  const footOfFlight = (preset: 'crossing' | 'escape') => {
+    const w = new Walk({ preset });
+    const water = groundOf(sources, 'crossing');
+    const steps = groundOf(sources, 'causeway');
+    const [x, bed, z] = areaOf(sources, 'crossing').path.at(-1)!.p;
+    const low = areaOf(sources, 'causeway').solids.filter((s) => s.kind === 'step')
+      .sort((a, b) => a.centre[1] + a.size![1] / 2 - (b.centre[1] + b.size![1] / 2))[0];
+    const top = low.centre[1] + low.size![1] / 2;
+    const tread = low.centre[2];
+    expect(floorAt(steps, x, z)).toBeNull();
+    expect(floorAt(water, x, z)).toBeCloseTo(bed, 9);
+    expect(floorAt(steps, x, tread)).toBeCloseTo(top, 9);
+    w.world.ground.floors = [...water.floors, ...steps.floors];
+    w.world.ground.waters = water.waters;
+    const feet: Vec3 = preset === 'escape' ? [x, top, tread] : [x, bed, z];
+    w.state = { ...w.state, walker: { ...w.state.walker, feet, rig: { p: feet, yawDeg: 0 } } };
+    const state = preset === 'escape' ? 'escape.flight' : 'crossing.shallows';
+    const approach = wayTo(w.world, w.table.at, state);
+    w.scene(...approach);
+    expect(w.told.said.map((r) => r.ok)).toEqual(approach.map(() => true));
+    expect(w.table.at).toBe(state);
+    expect(w.state.walker.feet[1]).toBeCloseTo(feet[1], 9);
+    // The combined ground has a bed here. Only the leg of the walk makes it unavailable.
+    const active = { floors: w.world.ground.floors.filter((f) => !f.notIn?.includes(preset)) };
+    expect(floorAt(w.world.ground, x, z)).toBeCloseTo(bed, 9);
+    expect(floorAt(active, x, tread)).toBeCloseTo(top, 9);
+    if (preset === 'escape') expect(floorAt(active, x, z)).toBeNull();
+    else expect(floorAt(active, x, z)).toBeCloseTo(bed, 9);
+    const release = (hand: HandName, over: number) => {
+      const at: Vec3 = [x, feet[1] + sources.config.walk.eyeHeightM, over];
+      w.tick({ [hand]: { at, closed: true } });
+      expect(w.hands.hands[hand].holds).not.toBeNull();
+      w.tick({ [hand]: { closed: false } });
+      const actual = w.hands.hands[hand].pose.p;
+      expect(actual[0]).toBeCloseTo(x, 9);
+      expect(actual[2]).toBeCloseTo(over, 9);
+      expect(w.table.at).toBe(state);
+      expect(w.hands.hands[hand].holds).toBeNull();
+    };
+    return { w, x, z, bed, tread, top, release };
+  };
+
+  it('returns the idol silently when the hand opens past the last step over the bed excluded on the way out', () => {
+    const { w, z, release } = footOfFlight('escape');
+    const { id, hand } = inHand(w);
+    release(hand, z);
+    expect(w.table.tools[id]).toBe('lost');
+    expect(w.table.lies[id]).toBeUndefined();
+    expect(w.hands.things[id].pose).toBeNull();
+    expect(drawn(w).filter((s) => s.part === partOf(id))).toEqual([]);
+    const back = ticksUntil(w.world, w.world.table.numbers.returnSeconds);
+    for (let i = 0; i < back; i += 1) {
+      expect(w.table.tools[id]).toBe('lost');
+      expect(w.hands.messages.some((m) => m.thing === id && m.showing)).toBe(false);
+      w.wait(1);
+    }
+    expect(w.table.tools[id]).toBe('hand');
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    expect(w.hands.things[id].loose).toBe(true);
+    expect(w.hands.messages.some((m) => m.thing === id && m.showing)).toBe(false);
+  });
+
+  it('keeps the submerged bottom step above that same bed available on the way out', () => {
+    const { w, x, tread, top, release } = footOfFlight('escape');
+    const { id, hand } = inHand(w);
+    release(hand, tread);
+    expect(w.table.tools[id]).toBe('down');
+    const p = w.hands.things[id].pose!.p;
+    expect([p[0], p[2]]).toEqual([x, tread]);
+    expect(p[1] - sizeOf(w.world, toolOf(w, id))[1] / 2).toBeCloseTo(top, 9);
+    grip(w, hand, id);
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+  });
+
+  it('leaves a tool at that point in the shallows on the way in, with the usual words and pickup', () => {
+    const { w, x, z, bed, release } = footOfFlight('crossing');
+    const hand = 'main';
+    const id = Object.entries(sources.config.hands.items).find(([, item]) => item.hand === hand)![0];
+    expect(w.hands.hands[hand].holds).toBe(id);
+    expect(toolOf(w, id).hands).toBe(1);
+    const words = sources.config.messages.items.find((m) => m.thing === id)!.dropped;
+    expect(words.length).toBeGreaterThan(0);
+    release(hand, z);
+    expect(w.table.tools[id]).toBe('down');
+    const p = w.hands.things[id].pose!.p;
+    expect([p[0], p[2]]).toEqual([x, z]);
+    expect(p[1] - sizeOf(w.world, toolOf(w, id))[1] / 2).toBeCloseTo(bed, 9);
+    const showing = () => w.hands.messages.filter((m) => m.thing === id && m.showing);
+    const delay = ticksUntil(w.world, w.world.table.numbers.dropSeconds);
+    for (let i = 0; i < delay; i += 1) {
+      expect(showing(), `tick ${w.state.tick}`).toEqual([]);
+      w.wait(1);
+    }
+    const above = () => {
+      const visible = showing();
+      expect(visible).toMatchObject([{ id: id + '.dropped', floats: 'above', text: words }]);
+      const at = visible[0].at!;
+      expect([at[0], at[2]]).toEqual([x, z]);
+      expect(at[1]).toBeGreaterThan(w.state.walker.waterYM!);
+    };
+    above();
+    w.wait(1);
+    above();
+    grip(w, hand, id);
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    expect(showing()).toEqual([]);
   });
 
   // The scenes' stand-in puts the last place under the walker only after his hands are ready.

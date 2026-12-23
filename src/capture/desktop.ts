@@ -541,7 +541,7 @@ export function keyLines(): string[] {
  * does not hold the mouse (./mouse-free.ts) is free from the start: no click is spent on the asking.
  * `hold` is the build's own where none is handed in. Returns the unwiring.
  */
-export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, options: { free: boolean; onList(): void; hold?: MouseHold }): () => void {
+export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, options: { free: boolean; onList(): void; onHandPress?(): void; hold?: MouseHold }): () => void {
   const doc = canvas.ownerDocument;
   const win = doc.defaultView as Window;
   const hold = options.hold ?? mouseHold;
@@ -655,7 +655,10 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
       return;
     }
     if (unfocused) return;
-    if (device.press(e.button)) e.preventDefault();
+    if (device.press(e.button)) {
+      e.preventDefault();
+      if (e.isTrusted && !doc.hidden) options.onHandPress?.();
+    }
   };
   const wheel = (e: WheelEvent) => {
     if (mouseElsewhere() || e.ctrlKey || e.metaKey || e.altKey || mouseBlocked(e)) return;

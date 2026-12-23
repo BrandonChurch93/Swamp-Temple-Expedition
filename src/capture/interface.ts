@@ -870,7 +870,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (mode === 'live' && guide) guideKeyList(list, guide, canvas!, () => session !== null || o.covered?.() === true,
         (update) => { refreshKeyList = update; });
     }
-    attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
+    attachDesktop(desktop, canvas!, {
+      free: deviceAsked === 'desktop',
+      onList: () => { if (list) list.hidden = !list.hidden; },
+      // Cancelling a hand press also cancels the usual move out of the headset controls.
+      // Leave other controls alone. The next key belongs to the walk; never replay a key.
+      onHandPress: () => {
+        if (mode !== 'live' || session !== null || handed.loaded || o.covered?.()) return;
+        const active = document.activeElement;
+        if (!(active instanceof HTMLElement) || !active.matches('button#enter, input#smooth[type="checkbox"]')) return;
+        const panel = document.getElementById('startPanel');
+        if (!panel?.contains(active) || active.closest('[hidden], [inert]') || active.getClientRects().length === 0) return;
+        active.blur();
+      },
+    });
   }
 
   /** The take autopilot was handed in the address: its file, whether it is loaded, and the tick it ends at. */
