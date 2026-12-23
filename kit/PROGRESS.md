@@ -57,6 +57,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 4:30 PM MT. Record one unaided visit from Begin through restart and save the end state. Separately check slow entry, visible footing and whether Gate vines hide an accessible socket. Keep the draft private.
 - Open step: Dec 22, 5:16 PM MT. Preserve one unaided visit from Begin through restart and its end state. Only then check a lost disc at the edge: elapsed wait, first turn, return, pickup and socket.
 - Open step: Dec 22, 5:56 PM MT. Save the uninterrupted, unaided Begin through restart and end state first. Then compare the disc lift with an empty fist and with a loose stone. Swap hands and check release.
+- Open step: Dec 22, 6:10 PM MT. Keep the uncoached Begin through restart recording and end state first. Then check keys held through loading, headset refusal and focus changes. Count requests and starts separately.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -412,6 +413,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 4:30 PM MT. Earlier unmarked Boardwalk and open Gate stills and silent stepped Preview 06 with stand-ins. No new capture. Both field guides distinguish slow loading, missing models and the swing counts. Headset entry clarified.
 - Dec 22, 5:16 PM MT. Earlier unmarked Boardwalk and open Gate stills and silent stepped Preview 06 with stand-ins. No new capture or demonstration of disc recovery.
 - Dec 22, 5:56 PM MT. Latest Picture 1, Boardwalk; Latest Picture 2, open Gate. Earlier unmarked replay and silent stepped Preview 06 with stand-ins. No new images or footage of the grip comparison.
+- Dec 22, 6:10 PM MT. Latest Picture 1, Boardwalk after the cut; Latest Picture 2, open Gate. Earlier unmarked views and silent stepped Preview 06 with stand-ins. No new capture or evidence of keyboard behavior.
 
 ## Clock
 
@@ -5512,6 +5514,16 @@ Earlier entries preserved:
 - Boardwalk calculation assumes the free hand already holds the blade and the lantern rides. Three strokes with a still update between them stay at least 18.8 cm inside reach for either hand. Lowest moving speed 2.34 m/s; threshold 1.5.
 - No proof of travel, retained grip, accepted strokes or visible movement. Compare both hands separately after the unaided run. Check the stone remains held until released, then one lift on a fresh squeeze. Handoff: out/work/dec19-0905-instruments/resume4229.md.
 - Main at 0362332058 before this records-only change. Clock resting at 95.955078 of 156 hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits, 1,063 unspent. No new scoring, sound purchase, film or completion.
+
+### Dec 22, 2026, 6:10 PM MT · A key held while the two starts are unavailable
+
+- MEASURED in code: the controls check readiness on click, not when the visitor first presses a key. UNKNOWN whether a held key can start either walk after loading or refusal.
+- REEDS4231 returned a text review at 6:04 PM MT. Distinguish repeated Enter from a Space release. Count headset requests separately from the cover lifting and the first movement tick. Preserve a fresh press on the chosen button.
+- Private drafts: test the unchanged page first. Only consider the guard if reproduced. Space belongs to one ready button until focus or state changes. No click filter or artificial clicks. Neither draft applied, merged or deployed.
+- MEASURED on the proposed cancellation rule only: 12,600 abstract events, 164 cancellations, 216 sequences. No browser defaults, clicks or game actions simulated. Both changes reverse exactly in memory. TypeScript 5.9.3 reported zero diagnostics on 273 roots and 1,105 inputs.
+- MEASURED: 15 proposed browser cases, 19 assertion sites. Seven page callbacks capture no outside variables. Zero cases executed. No browser, assistive technology, hosted or headset result. Slow page and quick checks remain owed.
+- No independently verified offline graphics setup for the unaided walk. Keep QA 4, 9–11, 17 and 19 open. Preserve the clip and final state before controlled comparisons. Handoff: out/work/dec19-0905-instruments/resume4231.md.
+- Main at 61ee719e69 before this record. No gameplay change. Quality clock resting at 95.955078 of 156 hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits. No new spend, render, score or completion.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
