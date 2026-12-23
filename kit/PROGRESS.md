@@ -69,6 +69,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 12:27 AM MT. Keep the first unaided visit from Begin through restart and save the end state. Then check both tools on the walk back from the thin roots with the murals still covered.
 - Open step: Dec 23, 1:01 AM MT. Record an unaided visit from Begin through restart. Save the end state before hints. Only then compare the slight left turn with walking straight past the Boardwalk post while looking down.
 - Open step: Dec 23, 1:50 AM MT. Record an unaided visit from Begin through restart and preserve the end state before hints. Then compare staying low, standing and dipping again at the Flooded Room return.
+- Open step: Dec 23, 2:14 AM MT. Preserve one unassisted visit from Begin through restart and its end state before hints. Match the original clip to the saved ending and fresh landing. Keep live, guided and headset evidence separate.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -436,6 +437,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 12:27 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut. Latest Picture 2 shows the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture or pickup footage.
 - Dec 23, 1:01 AM MT. Earlier unmarked Latest Picture 1 shows the open Boardwalk curtain and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. None shows the new geometry check. No new footage.
 - Dec 23, 1:50 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut and Latest Picture 2 the open Gate. Earlier silent stepped Preview 06 uses stand-ins. No new capture of the proposed change.
+- Dec 23, 2:14 AM MT. Earlier unmarked Latest Picture 1 shows the Boardwalk after the cut, Latest Picture 2 the open Gate. Preview 06 is the earlier silent stepped recording with stand-ins. No new capture.
 
 ## Clock
 
@@ -1582,6 +1584,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 - Dec 10, 2026: `look_builder`. The same notice, before note n3785; the step it held is UNKNOWN to it (last state line Dec 9, 9:07 PM MT: step 2 on `agent/look-water-drawn`). That step stays stopped; no second way.
 - Dec 11, 2026: `look_builder`, 9:59 PM MT, the same notice (the lead's mail, 10:17 PM MT); its fifth here and in the archive. The step: the heart's light, the deputy's note n4301; the heart's lit air was blocked at it on Dec 7. Stopped for every builder until Brandon rules (the lead, 10:41 PM MT); the list: `kit/STOPPED-STEPS.md`.
 - Dec 16, 2026: two things stopped by the lead, the cause of each UNKNOWN: the step HE of 1:31 PM MT (the filling and sending of the early whole-gate form of train 8 for the second machine), stopped at 1:32 PM MT; PART 328 of about 2:07 PM MT, stopped with it by the lead's mail of 2:31 PM MT. Neither is taken up again, tried again, reworded, split, probed or passed on, and no like work is begun; that run is not started; what exists of them stays untouched. This row claims of neither that it was carried out. PART 327 stands.
+- Dec 23, 2026, 2:06 AM MT. `tools_builder`, REACH4249-T: blocked-turn notice during the altar wait and first descent timing comparison. Cause UNKNOWN. No result. Step stopped for everyone. No retry, rewording, splitting, substitute or delegation.
 
 ## Probe results
 
@@ -1744,6 +1747,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 12:27 AM MT. No open assignments. Both type checks finished. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 1:01 AM MT. No open assignments. Geometry only. No game run, GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 23, 1:50 AM MT. No open assignments. Both type checks finished. No game run, new GPU job, render, spend, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 23, 2:14 AM MT. No open assignments. Recording checks finished. No game run, new GPU job, render, spend, release or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2029,6 +2033,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 23, 1:01 AM MT | Private | Measured the walking floor, boat, post clearances and sheath intersections from the current models. Visibility and visitor play untested. |
 | tools_builder | Dec 23, 1:50 AM MT | WAKE4248-T | Idle. Independent arithmetic on supplied eye heights and timing only. No gameplay evidence. |
 | Lead | Dec 23, 1:50 AM MT | Private | Checked the return point, model, saved drafts and their exact reversal. Twelve cases written, none run. |
+| tools_builder | Dec 23, 2:06 AM MT | REACH4249-T | Idle. Stopped without a result. Keep the step closed for all builders. |
+| spring_browser_observer | Dec 23, 2:14 AM MT | CREEK4250-B | Idle. Reviewed recording clocks, event identity and timing uncertainty in text only. No visit or browser run. |
+| Lead | Dec 23, 2:14 AM MT | Private | Checked Preview 06 timing and synthetic recording examples. No new play or site evidence. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5734,6 +5741,16 @@ Earlier entries preserved:
 - A broad lookup unintentionally matched the held setback-once test before exclusions. I did not use that match. Keep it excluded. Select allowed paths before reading, not after searching.
 - Visitor recording still first. No independent confirmation of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 stay open. Hosted play and a physical headset need separate evidence. Keep earlier stops.
 - Main ce16a605f1 before this record. Handoff: out/work/dec19-0905-instruments/resume4248.md. Quality clock resting, 95.955078 of 156 hours used and 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
+
+### Dec 23, 2026, 2:14 AM MT · Matching a visit to its recording
+
+- MEASURED in Preview 06: 20,576 samples cover 685.866667 seconds without a gap in presentation time. The recording stores 512 ticks per frame at 15,360 ticks per second. The movie duration rounds to 685,867 milliseconds.
+- The MP4 shifts its first picture by 1,024 ticks at normal speed. This accounts for two frames of decoder delay, not two missing frames. All 9,700 reversals in storage order resolve when the samples are put in display order.
+- The private checker compares the clip, visit, revision, saved ending and restart. Begin, ending, Enter and fresh landing need distinct frame ranges even after allowing for clock uncertainty. The first picture, not the recorder button, starts the clock.
+- Synthetic checks: 20 accepted, 66 rejected. Separate timing checks: eight accepted, 51 invalid variants and all 292 shortened headers rejected. These are checks of the readers, not the game. The known stepped replay cannot count as a visitor.
+- A continuous timeline cannot prove an unassisted walk, exclude editing before encoding or establish smooth play. Retain the original recording and firsthand observations. Leave missing evidence unknown. No visitor, hosted or headset result.
+- No independent confirmation of offline isolation, local connections, read-only inputs and sandboxed native graphics together. QA 4, 9–11, 17 and 19 remain open. The lead workspace has under 19 MB free. Keep all stops.
+- Main e9d339a207 before this record. Handoff: out/work/dec19-0905-instruments/resume4249.md. Quality clock resting, 95.955078 of 156 hours used, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits used. No new score, review stop or release.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
