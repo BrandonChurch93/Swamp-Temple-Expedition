@@ -114,7 +114,7 @@ Build from a clean clone and run the planned checks. If hosted, open the deploye
 - The live address opened signed out in a fresh browser, and the whole route walked there (The product, row 4). The public review page opened the same way.
 - `npm test`, `npm run world`, `npm run walk`, `npm run determinism` and `npm run gate -- --phase 7` green on the frozen commit.
 - The same take made on two machines: the hash, and the PSNR against `work.sharePsnrDb`, recorded beside the Phase 0 values.
-- The MacBook Pro render steps in `README.md` were run as written for a short range with `npm run render:local`; the space the full render needs is measured and fits the laptop (house rule 9); the steps end with the render files deleted.
+- Run the `README.md` cloud GPU steps as written, including a timed proof frame and short range with `npm run render:local`. Verify the actual hardware renderer, frame comparison, 4K detail, timing, peak disk use and available space for the full render. Report what ran. Verify both delivered copies before the authorized cleanup of the job’s render files (house rules 9, 10 and 26).
 - Frame time per tier in the workspace browser, recorded. Whether a real headset holds a frame rate: UNKNOWN. Nothing measured in the emulator is reported as a headset number.
 - If `method.scenery` or `method.heroMeshes` was switched on by addendum: the addendum names the paid call that made each file; it names the service and quotes its terms; where the terms limit where what it makes may be shown or used, it quotes Brandon's own decision on that limit (`kit/03-METHOD.md`, Scenery from the pictures and Hero things); every splat room has its own collision mesh; the main script is split so that no part is over `repo.hostedFileMaxMb` MB.
 
@@ -122,7 +122,7 @@ Build from a clean clone and run the planned checks. If hosted, open the deploye
 
 Verify the README, asset records, approved references, required files and the decision log. Check that no secrets are tracked and the intended revision is pushed.
 
-- `README.md`: the name Swamp Temple Expedition; the live address and the review page address; how to run, capture and build; the modes with one example each; the MacBook Pro render steps; the credits; what is MEASURED and what is UNKNOWN on a real headset.
+- `README.md`: the name Swamp Temple Expedition; the live address and the review page address; how to run, capture and build; the modes with one example each; the cloud GPU render steps; the credits; what is MEASURED and what is UNKNOWN on a real headset.
 - `QUEST.md`: every measured number of this build (frame time per tier, triangles, draw calls, texture memory, loading time, the size of the site), each labelled with where it was measured; and for each method of `kit/03-METHOD.md` what would have to change for the headset, from its "On the headset later" line and from what was built.
 - `ASSETS.md`: a row for every outside file with its source and licence, every kept generated sound, the music, and every tool's terms. `CREDITS.md` complete, and the same credits in `README.md`.
 - `references/approved/` equal to its manifest. Nothing under `references/` rewritten since the first commit of this build.

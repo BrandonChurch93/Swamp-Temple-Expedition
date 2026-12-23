@@ -119,6 +119,8 @@ Other words the address takes (`src/capture/interface.ts`): `scene` (`world` or 
 
 ## The helper commands
 
+**New renders are on hold.** The default launcher requests SwiftShader, a software renderer, even when the worker has a GPU. Do not run a command that draws a new frame, including `still`, `pagestill`, `seq`, `budget`, `determinism`, `stress`, `render:reference` or the drawing modes of `render:local`. The descriptions here are not a release to run them. This does not prevent playing the game.
+
 Each prints what it measured, and each that draws writes a record beside its picture, under `out/work/`, which git ignores.
 
 | Command | What it does |
@@ -126,7 +128,7 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run still -- --view testscene --tier rough` | Draws one view, or with `--frame 45` one frame of a take, to a PNG with its record. |
 | `npm run pagestill` | Makes the still of the first view: one frame of the world, drawn by the still tool from the landing's view at the film tier, 1920 by 1080, and put at the path the config names (`page.still`) under `public/`. A working still, made again when the landing has passed its quality bar. |
 | `npm run look -- --part <id>` | Draws one low-tier look of one part, for the agent tuning it. A look is never a judged view. |
-| `npm run budget` | Measures the seconds a frame takes at each tier and at three sizes, and estimates render times from them. |
+| `npm run budget` | Measures the heavy test scene at each tier and at three sizes. Its estimates are not timings for the frozen world. |
 | `npm run determinism` | Makes the same take twice, draws the same frames in fresh browser processes and compares them byte for byte. |
 | `npm run caps` | Reads the graphics limits of the machine and its browser. |
 | `npm run world` | Checks `world/inventory.json` and `world/layout.json` against the config, and draws the plan of the route from the layout. |
@@ -159,8 +161,8 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run film -- --tier preview --takes <list> --plan` | The film command. With `--plan` it says what stands and what would be drawn, and draws and writes nothing. Without `--plan` it stops before anything is written, because the film of the page is not built. A run at the preview's size (the tiers `rough` and `preview`, both drawn at the size `formats.preview`) reads its quality at a key of its own, `tools.film.previewQuality` (14, a starting number; the note beside the key holds the measure), and stops at once, in words that name the key, where it holds no number; the tier `film` reads `tools.film.quality`; `film.roughCut.quality` (29) is the animatic's and seq's alone and is not read by the film command. Its proof holds every frame of every chunk against its frame as drawn (`tools.film.proof.everyFrames` reads 1). A chunk that stands is used again only where the proof in its record names every frame that the step of today asks of it (the record holds the step its proof was made by); where it does not, the chunk is drawn again and encoded again, and the plan says why. Not built yet: on the day a drawer is named in `tools/film.mjs`, the key of the joined file must hold the sha256 of the cut list it was joined by. |
 | `npm run loop -- --tier rough --source view --seconds 8 --plan` | The portfolio loop and the portfolio screenshot: `--plan`, `--go` or `--deliver`, one at a time. With `--plan` it says what it would draw and writes nothing. `--go` stops before anything is drawn, because no drawer is named in the tool yet. At the tier `film` every step stops while the drawer, `tools.film.quality` or `film.loop.seconds` is not there. What it writes lies under `out/work/loop/`; a loop below the tier `film` is a working loop and is never delivered. Built and tested with stand-ins only; no loop has been drawn. |
 | `npm run stress -- --walk <take file> --spans <name:unit:first:count> --quality <number>` | For each span of frames named, measures the seconds a frame takes to draw, encodes the span, picture only, at the film's encoder settings, and says in numbers what the encoding did to it. Until the film of the page is built, a span is frames of the walk's take in a unit, not a shot of the cut list. It judges nothing: the kit names no bound for it. At a format or tier other than the film's (`--format`, `--tier`) its record is marked as a proof of the wiring and not a measure at the delivery settings. Not yet run on the film. |
-| `npm run render:local -- --test --reference <png>` | The final render on a machine with a graphics card, in that machine's own Chrome: `--test`, `--go`, `--clean`, `--deliver` or `--clean-films`, one at a time. The steps are under Rendering on the MacBook Pro, below. Built and tested with stand-ins only; never yet run on a machine with a graphics card. |
-| `npm run render:reference` | Writes the reference still that `npm run render:local -- --test` is held against, with a record beside it: the commit, the format, the tier, the frame, the PNG's length and sha256, and the page's own words on its renderer. It draws the still by the same calls as the test step. It is the one step that may draw in software, because the cloud has no graphics card, and its record says so. Built and tested with stand-ins only; not yet run on the page. |
+| `npm run render:local -- --test --reference <png>` | On a cloud GPU worker only, test the final render in that worker’s Chrome. `--test`, `--go`, `--clean`, `--deliver` or `--clean-films`, one at a time. See “Rendering on a cloud GPU” below. The full path has not been verified on hardware. |
+| `npm run render:reference` | The matching GPU reference still and its record: commit, format, tier, frame, PNG length and sha256, and the page’s reported renderer. Use the same drawing path as the test. Do not accept software rendering. Hardware verification is still due. |
 | `npm run sound` | The one command that buys sound. With no flag it is a dry run: it makes no call and prints every call it would make. |
 
 With `dev`, `build` and `test` above, these are all the commands of `package.json`.
@@ -169,48 +171,52 @@ Not in `package.json` today: `mix`. The kit plans it for the soundtrack (`kit/05
 
 Also not in `package.json`: `node tools/film-trial.mjs --cut <a made-up cut list> --takes <list> --tier rough --lanes 1`. It is a trial of the film's drawer and makes no film. It hands the film command a drawer that draws a chunk's frames from a take of the walk, through the walker's own eyes (`tools/lib/film-draw.mjs`), over a made-up cut list; it refuses `cut/CUTLIST.json`, by its path and, under any other name, by its bytes (a cut list whose sha256 is that of `cut/CUTLIST.json`), and it refuses the tier `film`. What it writes lies under `out/work/film/trial/` and is no preview: nothing of it is shown, copied out or delivered. It encodes at a quality of its own, `tools.film.trial.quality` in `config/showcase.json` (14: the one of four measured numbers at which every frame of a first real chunk of 30 held `tools.film.proof.maxMeanDifference`; the note beside the key holds the measure), laid for its run alone where the film command reads the quality of a preview-size run (`tools.film.previewQuality`); that number in the config, the rough cut's 29 and the film's unset quality are not the trial's and are not changed by it. The trial proves every frame: it hands the command a step of 1 for its proof, so every frame of every chunk is held against its frame as drawn by the limits as they stand (`tools.film.proof.maxMeanDifference` over the whole frame, `tools.film.proof.maxPartDifference` over each part), and a chunk with one frame beyond a limit does not enter the join, in words that name the frame, the channel and the number. It opens no page that does not fit in memory (`tools/lib/page-memory.mjs`; one page of the world is reckoned at `tools.film.trial.pageMemoryGb`): its lanes are the least of `--lanes`, of `work.renderProcessesPerMachine` and of the pages that fit, a lane waits where a second page does not fit beside the open ones, and the trial refuses in words where not even one fits. The refusal and the wait say which number was read and from where: the row MemAvailable of `/proc/meminfo`, or, on a machine without that row, what the system calls free, which is commonly far less than the machine can give. The drawing of one frame has a bound in the trial, `tools.film.trial.frameSeconds` (600 s, a starting number; the note beside the key holds what it rests on): a frame that is not drawn within it fails its chunk in words, the page is closed and its place at the gate is given back, the frames drawn before it stay with their list, and the next start draws the rest alone; so no page stays open without end, and no lane waits for memory without end. A lane that still waits says so again each time that many seconds have gone by, with who waits, how long by now and for how many open pages; that row refuses nothing. `npm run film` and `npm run render:local` read neither key. The opening of a page has a bound of its own in the trial, `tools.film.trial.openSeconds` (600 s, a starting number with no measure of an opening behind it), from the gate's grant until the page stands open with the take loaded: an opening that passes it fails its chunk in words that name the chunk and the key, what is open of the page by then is closed under the bound of a close, its place at the gate is given back whatever became of that close, and a page that comes open late is closed as well; `npm run film` and `npm run render:local` do not read that key either. The drawer does not draw a shot seen from any other view, the opening with the prompt, or words over the picture, and every run says so in words; a chunk that asks for another view is refused, never faked. `npm run film` takes `--cut` (another cut list) and `--lanes` (how many chunks are drawn at once, at most `work.renderProcessesPerMachine`) as well, and still draws nothing.
 
-## Rendering on the MacBook Pro
+## Rendering on a cloud GPU
 
-A DRAFT. These steps have never yet been run on a machine with a graphics card: the command behind them is built and is tested with stand-ins only, on machines that have none. Nothing of the film has been drawn with it, and no final render is started without Brandon's word.
+Before any of these steps, correct the launcher and verify the corrected path with a separately authorized, time-limited hardware check. The existing reference command can accept software output. A valid PNG and a match to it cannot prove GPU use. See [what counts as proof](kit/addenda/025-cloud-gpu.md#capture-commands-on-hold).
 
-UNKNOWN until they are measured on the machine that renders, once Brandon has given his word for a render:
+These are draft steps for the build chat, not instructions to run a render on a personal computer. Every render, including a test, preview or 4K final, runs on a managed cloud GPU. The name `render:local` means local to that worker. Start with a timed proof frame or short test; verify hardware acceleration and the returned output before scaling up. Report what was sent. See [the cloud GPU rule](kit/addenda/025-cloud-gpu.md). No full render is authorized by this document.
 
-- how the opening of the machine's own Chrome behaves there (`npm run render:local`, the test step and the go step): every test of it uses a stand-in browser or the cloud's headless one;
-- how `npm run render:local` and `npm run stress` behave on a graphics card: neither has run on one, and every second and every number they have printed so far is of software drawing;
+UNKNOWN until measured on the selected cloud GPU worker:
+
+- whether the worker’s installed Chrome opens and the world reports hardware WebGL2 for the reference, test and full runs;
+- actual timing, storage and stability for `npm run render:local` and `npm run stress` on that hardware. Earlier software timings do not answer this;
 - whether that Chrome obeys the two switches that ease or turn off its watch over the graphics process, `--gpu-watchdog-timeout-seconds` and `--disable-gpu-watchdog`: no command of this repo passes either switch.
 
-The kit plans the final render on a machine with a graphics card, as two steps: one still first, then the whole film (`kit/05-ARCHITECTURE.md`, line 259; `kit/01-BRIEF.md`, line 178). After them come the copy into `deliver/` and the two steps that delete. Both steps that draw run in the Chrome that is installed on that machine. The command downloads no browser. It looks for Chrome in its usual place; `--chrome <path>` names another. Both steps read what the page itself says it draws with, and refuse to draw where that names a software renderer.
+On the frozen build, check the reference and one film-tier still first, then test a short range before the full film. Measure and report frame time and peak storage and inspect detail at 3840x2160. Keep all review, soundtrack, time-limit and delivery checks. Use Chrome installed on the cloud worker; the command downloads no browser. `--chrome <path>` names another installation. Confirm the actual renderer for every draw and stop on a software fallback. A hardware allocation alone is not proof.
 
-Before either step, on that machine: a fresh clone of this repo, Node 20 or newer, `npm ci`, and ffmpeg with ffprobe on the path.
+The approved worker needs a clean copy at the chosen revision, the pinned Node and package versions, and ffmpeg with ffprobe on the path. The full film still waits for the retimed preview, music, sound and approvals in the kit.
 
-The reference still comes first, from the cloud, in a clean copy of the tree at the commit the render is made from:
+Make the matching reference first, on a cloud GPU, in a clean copy at the exact render revision. Choose a representative frame of the walk. Use the same take file and frame number for both commands:
 
 ```
-npm run render:reference
+npm run render:reference -- --take <walk take file> --frame <n>
 ```
 
-It writes two files, which travel together with the hand-off and are not committed (`out/work/` is not tracked):
+Keep the two outputs together in private working storage. Neither is committed (`out/work/` is not tracked):
 
 - `out/work/render-local/reference/reference.png`, the still, and
-- `out/work/render-local/reference/reference.json`, its record: the commit, the format, the tier, the frame, the PNG's length and sha256, and the page's own words on its renderer. The cloud has no graphics card, so this one step may draw in software, and the record says so in words.
+- `out/work/render-local/reference/reference.json`, its record: the commit, format, tier, frame, PNG length and sha256, and the page’s reported renderer. Require a hardware result before using the pair.
 
-On the machine with the graphics card the test step expects the two at the same two paths, inside the clone, which stands at the same commit. Copy both there, side by side, under the same names. `--out <file.png>` writes them elsewhere under `out/work/` or outside the tree, never under `deliver/`; the record always lies beside the still, under the same name ending `.json`. A reference that lies there is written over only with `--over`.
+On the cloud GPU worker the test step expects the two at the same two paths, inside the clone, which stands at the same commit. Copy both there, side by side, under the same names. `--out <file.png>` writes them elsewhere under `out/work/` or outside the tree, never under `deliver/`; the record always lies beside the still, under the same name ending `.json`. A reference that lies there is written over only with `--over`.
 
 Both this step and the test step ask the page, behind the reading of the hands after each frame and before anything is written, whether its drawing context was lost: the canvas's own answer, and a count of the times it was lost and given back since the tool's first question. A context that fell ends the step in words with a code that is not 0, and neither a still nor a record is written. A still whose pixels are all of one value is refused the same way. `npm run stress` and `npm run budget` ask the same question behind every frame, and so do `npm run seq`, `npm run still` and `npm run determinism`: before the first frame and behind every frame, and a context that fell ends the command before anything of that frame is written. On Dec 14, 2026, before these checks, the cloud wrote a reference that was black in every pixel; no such still is a reference.
 
-Step 1, the test. It draws one still at the film's size and tier, holds it against the same still as the cloud drew it, prints the PSNR, the seconds the frame took and the machine, and stops.
+Step 1, the test. It draws one still at the film’s size and tier, compares it with the matching GPU reference, prints the PSNR, seconds per frame and machine, then stops. Check the actual frame and renderer before proceeding.
 
 ```
-npm run render:local -- --test --reference out/work/render-local/reference/reference.png
+npm run render:local -- --test --take <walk take file> --frame <n> --reference out/work/render-local/reference/reference.png
 ```
 
 - With no `--reference` it refuses at once, before anything is drawn. The reference is a still of drawn pixels, a PNG at the film's size, never a frame of an encoded file.
 - It reads the record beside the reference first, before anything is opened, and refuses in words that name both sides: a reference with no record; one whose sha256 is not the record's; one whose record names another commit than the clone's; one whose record names another format, tier, frame or take than the step is about to draw. Then it reads the page's own words on its renderer, and only then draws.
-- With no other flag the still is frame 45 of the heavy test scene, as `npm run budget` draws it. `--take <walk take file> --frame <n>` names another.
+- Without those selections the reference and test default to frame 45 of the heavy test scene. Neither it nor `npm run budget` measures the walk.
 - It prints `work.sharePsnrDb` of the config beside the PSNR, to be read with it. That number is not a bound of this test: the test judges nothing.
 - It writes `out/work/render-local/test.json` and the still it drew, `out/work/render-local/test/still.png`.
 
-Step 2, the go. It draws the whole film shot by shot, encodes each shot as a chunk and joins the chunks with the sound, in two cuts. Every frame is drawn once and encoded once. The prompt opening is a chunk of its own. The Without Prompt cut is joined from the chunks of the body; the With Prompt cut from the opening's chunk and the same chunks of the body. Neither join draws or encodes a frame.
+Step 2, a short range only. After the still passes inspection and the film inputs are ready, restrict the `render:local` run to representative shots with `--from <first shot id> --to <last shot id>` in addition to the required run options. Confirm both bounds before starting. Verify the returned range without sound. Report the actual GPU and renderer, load time, film-tier frame times, frame count, concurrency, peak space and free space. Estimate the whole job from this range.
+
+Step 3, only after the proof, short range and approvals: the full cloud GPU render. It draws the whole film shot by shot, encodes each shot as a chunk and joins the chunks with the sound, in two cuts. Every frame is drawn once and encoded once. The prompt opening is a chunk of its own. The Without Prompt cut is joined from the chunks of the body; the With Prompt cut from the opening's chunk and the same chunks of the body. Neither join draws or encodes a frame.
 
 ```
 git clone <the private sound repo> audio/private
@@ -225,7 +231,7 @@ npm run render:local -- --go --space <GB> --takes <list> --sound audio/private/<
 - `--from <shot id> --to <shot id>` runs a short range of shots first, without sound, in `out/work/render-local/range/`, and reckons the space of the whole film from the bytes it measured.
 - The Without Prompt cut is written to `out/work/render-local/film.mp4` with its record, `film.json`; the With Prompt cut to `with-prompt.mp4` with `with-prompt.json`; the measures of the run to `render-local.json`.
 
-Afterwards, the render files are deleted:
+Afterwards, only under the existing removal rules, clean the job’s own scratch on the worker:
 
 ```
 npm run render:local -- --clean
@@ -241,7 +247,7 @@ npm run render:local -- --deliver
 
 It copies both cuts into `deliver/` under the delivery names of the config (`export.files.withPrompt` and `export.files.withoutPrompt`, with `<Res>` written as the film's size) and proves each copy by length and sha256 against its source. Both cuts must stand first. Where a name cannot be read from the config it refuses in words and copies nothing. It never removes and never writes over anything under `deliver/`: where a file of that name lies there and is not the film, it stops and names it.
 
-Step 4, the last: the kept joined films are deleted, once the delivered copies are checked by their sums. The written steps end here, with the render files deleted (`kit/09-QA-GAUNTLET.md`, line 117; house rule 9). It is a flag of its own:
+Step 4, the last: after verifying both delivered copies by their sums, remove only the redundant working copies of the joined films under the existing removal rules (`kit/09-QA-GAUNTLET.md`). This flag is separate:
 
 ```
 npm run render:local -- --clean-films
@@ -270,7 +276,7 @@ No generated sound file is in this repo, and none is published at an address by 
 
 ## What is measured and what is not
 
-Everything so far was drawn in software, on machines with no graphics card. How the world runs on a graphics card is measured before the final render. How it runs on a real headset is UNKNOWN in this stage and stays UNKNOWN until someone has worn one: a run in a headset emulator is called an emulator run and nothing else.
+Earlier software timings describe those runs only. Measure and report the world on the actual cloud GPU before the final render. Performance and comfort on a real headset are UNKNOWN until measured on one. A headset emulator is not a headset.
 
 The numbers measured so far, each with where it was measured, are in `QUEST.md`.
 

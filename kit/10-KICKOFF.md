@@ -26,7 +26,7 @@ Mode: Multi-agent
 Repo: https://github.com/BrandonChurch93/Swamp-Temple-Expedition (branch main)
 Kit path: AGENTS.md and kit/
 Final resolution: 4K only
-Render host: Asked before the final render, with the measured numbers. Cloud until then
+Render host: Cloud GPU from this chat for all renders, including previews and both 4K finals
 Music file: None yet. Brandon hand-picks royalty-free music. The cut is made on a marked grid until his file arrives, and the final render waits for it
 ElevenLabs budget: 3,000 credits. This is the first cap, for the sound test. The full 15,000 comes only after Brandon has heard the sound test and approved it
 Quality clock: 36 hours
@@ -40,7 +40,7 @@ Where each line comes from:
 | --- | --- |
 | Project | The chat's title, "Swamp Temple Expedition (Building)" |
 | Final resolution | "4K only" (`film.finalResolution`), settled by your words of Dec 2, 2026 (`film.finalResolutionWords`). You named no resolution yourself. Each cut is rendered once, at 3840x2160, and no separate 1080p film is made. It is not asked again before the final render |
-| Render host | Not asked now. The build asks it before the final render, once it has measured how long a frame takes, with the hours and the disk space each way. One question a message (`kit/08-BUILD-ORDER.md`, Phase 7 · Quality finish and delivery) |
+| Render host | Cloud GPU only. The build verifies a proof frame or short test under a time limit, then reports timing and storage. No work is sent to your computers. |
 | Music file | Your words, Dec 1, 2026, 3:23 PM MT: "we won't use 11 laps for any musical audio that will be handpicked by me royalty free". No file yet (`music.file`) |
 | ElevenLabs budget | The first cap, for the sound test: 3,000 credits (`elevenlabs.cap`). It is inside your words of Dec 2, 2026, 10:42 AM MT, and is what the manager told you that day. You named no single number, and it is not your number ("Before you start", 5; `elevenlabs.capWords`). You may change it in this line before you paste. The full cap, 15,000, is your own number (`elevenlabs.capAfterSoundTest`). It comes only by the manager's addendum, after you have heard the sound test and approved it. Your words, Dec 1, 2026, 3:23 PM MT: "we can spend tokens on 11 lab on both of these will need to set a budget". While the cap holds no number the build makes no call, not even a test [HOUSE-RULES.md rule 17] |
 | Quality clock | 36 hours (`quality.hours`), settled by your words of Dec 2, 2026 (`quality.pickedOn`). You named no number of hours yourself |
@@ -59,7 +59,7 @@ You may change a line before you paste. In Phase 0 the build compares the opener
 6. Phase 4, as each lands: every other unit beside its picture. Two of them, the alligator and the hands, have no picture taken from that spot. Each comes beside the pictures it was made from, marked so.
 7. Once you have approved the sound test and the manager's addendum has put your words in the config: the rest of the sound list is bought, in whatever phase the build then is, and placed in the world in Phase 5. The samplers of everything kept come to you in the first status after that buying ends, with the credits spent of the cap. It is not a stop, and nothing waits for an answer.
 8. Review stop 3 (Phase 6): the preview of the whole film, the live address, and one still of every unit beside its picture, each with its number. Two of them, the alligator and the hands, have no picture taken from that spot. Each comes beside the pictures it was made from, marked so. The stop is made from the frozen build: the commit the preview was cut from. Approving it accepts every unit shown.
-9. Phase 7: one question, the render host, with the measured hours and the disk space each way. The final resolution is not asked again: it is 4K only (`film.finalResolution`). Then the two final cuts, the film's public review page, the portfolio files and the live address.
+9. Phase 7: a timed cloud GPU proof and measured space and hours. Then, after review and music approval requirements are met, the two 4K cuts, the film’s review page, the portfolio files and the live address.
 10. `BUILD COMPLETE`, with every delivered file listed.
 
 Between these: a status at least every 30 minutes while the build is working (`work.statusMaxGapMinutes`), each with screenshots and, once there is one, the live address. A status asks you one question at most. A second question waits for the next status (the manager's call, Dec 2, 2026).
@@ -175,7 +175,7 @@ MANAGER: Post a status now as kit/shared/status.md says, with the newest screens
 
 ## After BUILD COMPLETE
 
-- The two final cuts are rendered before `BUILD COMPLETE`, in Phase 7, at 3840x2160 (`film.finalResolution` reads "4K only") and on the machine you name then. If you name your MacBook Pro, the build gives you the steps and the prompt to paste at that point, with the disk space and the hours it measured; the steps are also in `README.md` [HOUSE-RULES.md rule 9]. The steps include cloning your private sound repo beside the build's files, because the film's soundtrack is kept there.
+- Both cuts are rendered before `BUILD COMPLETE`, in Phase 7, at 3840x2160 (`film.finalResolution` reads "4K only"). The chat uses a cloud GPU, verifies the renderer on a short test, and handles the soundtrack privately. There is nothing to render on your computer. See `README.md` and house rules 9, 10 and 26.
 - Portfolio package: it goes to the portfolio chat, with the manager and Partner both copied. See `kit/shared/HOUSE-RULES.md`, Portfolio Live link. This project is an interactive 3D piece that also has a film. The Live link goes to the world's live address and its button reads "Try it out". The film's button reads "How it's made" and goes to the film's public review page.
 - Hosting on your own account: connect this repo to a Vercel project and it deploys as it stands (`host.after`). A deploy made from this repo alone builds a silent world, because no generated sound is in this repo. That is not a failure. The live address published from the build chat is deployed from the lead's workspace and carries the sound packs; until your own hosting has them, it is the address with sound. How your own hosting gets the packs waits on your answer to the question of where generated sound may live (`host.note`).
 - The generated sound files are in the private sound repo on your account, `Swamp-Temple-Expedition-Sound`, at its final commit (`elevenlabs.sourceRepo`): every take as bought, the files the world's packs are made from, the packs, the samplers and the videos of the sound test, the stems and the mixed soundtracks, and your music file, unchanged. No generated sound is committed to this repo as a file of its own, and none is published at an address by itself. The live world loads packs: several sounds in one file. Samplers and the videos of the sound test reach you as attachments in the chat. This holds until you have answered where generated sound may live (the manager's call, Dec 2, 2026; `kit/12-SOUND.md`, 10. Where the sound files live).
@@ -205,7 +205,7 @@ What to change: <your notes>
 - The exact prompt text typed at the start of the With Prompt cut. Asked at the rough cut, in Phase 1. It holds the With Prompt cut, and so `BUILD COMPLETE`; no other work waits for it.
 - Your music file. The final render waits for it.
 - The final resolution. It reads "4K only" (`film.finalResolution`), settled by your words of Dec 2, 2026 (`film.finalResolutionWords`): each cut is rendered once, at 3840x2160, and no separate 1080p film is made. It is not asked again before the final render.
-- The render host. Asked before the final render, with the measured hours and the disk space each way. You are not asked how much space your MacBook Pro has: a render there is planned to fit in the about 150 GB it usually has free, and the plan says so with its own measured peak [HOUSE-RULES.md rule 9].
+- The render host is settled: a cloud GPU from this chat. You receive measured frame time, a storage check and estimated hours instead of a choice of computers.
 - Stop 1: your approval, or your notes. What to check there: whether the film looks played by a person, whether the boardwalk is right, and the walker's hands. Only your word passes the place; no number can (see "The three review stops"). The planner's call (Dec 1, 2026) until you say otherwise: plain bare hands, no gloves.
 - The walker's own breath and effort. The manager's call (Dec 2, 2026) until you say otherwise: none is made (`kit/12-SOUND.md`, 2. The direction).
 - Music in the live world. The manager's call (Dec 2, 2026) until you say otherwise: the live world plays no music. Your music is heard in the film (`kit/12-SOUND.md`, 7. Music).
