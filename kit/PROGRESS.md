@@ -63,6 +63,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 8:22 PM MT. First preserve an unaided visit from Begin through restart and its end state. Only afterward check mural readability on lighting, leaving, walking back, the spider encounter and Escape.
 - Open step: Dec 22, 9:10 PM MT. Save an uninterrupted, unaided visit from Begin through restart and the end state before hints. Later compare an active disc reminder with one that first appears on return to the Boardwalk.
 - Open step: Dec 22, 9:51 PM MT. Save an unaided visit from Begin through restart and its end state before hints. Only then check which ring moves, whether the fingers follow it and what happens on release.
+- Open step: Dec 22, 10:31 PM MT. Record an unaided visit from Begin through restart and save the end state. Then check Log Run messages before and after each drop, passage by the pier and the return door.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -424,6 +425,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 8:22 PM MT. Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier unmarked views and silent stepped Preview 06 with stand-ins. No new capture or evidence of mural visibility.
 - Dec 22, 9:10 PM MT. Latest Picture 1 shows the Boardwalk after the cut. Latest Picture 2 shows the open Gate. Both and silent stepped Preview 06 with stand-ins are earlier captures. None demonstrates the proposed timing change.
 - Dec 22, 9:51 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. These do not show the ring measurements.
+- Dec 22, 10:31 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None demonstrates the proposed Log Run message.
 
 ## Clock
 
@@ -1618,6 +1620,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Disc reminder: ten proposed cases unrun. Check the actual return, first and last visible words, belt tools and motion.
 - Fault 65 stays open. The Flooded Room recount is private. Rebuild the parts register on a verified setup. Check current and retained records separately. No model or geometry change is called for by the totals.
 - Flooded Room: distinguish the reach test, actual selection, finger contact and release. On the back wall compare holding the wrist still with following the pull. Test each hand separately after the unaided visit.
+- Log Run: after two setbacks the text can still say the logs hang when one or more lie on the floor. Check the private draft in play. Keep the original when none has fallen. Six cases unrun.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1720,6 +1723,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 8:22 PM MT. Both reviewers idle. No open assignment, gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake active every 15 minutes. Overlapping wake skipped.
 - Dec 22, 9:10 PM MT. Both reviewers idle. No open assignments. No gameplay, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN.
 - Dec 22, 9:51 PM MT. No open assignments or new gameplay, GPU job, render, spend, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake active every 15 minutes; overlapping run skipped.
+- Dec 22, 10:31 PM MT. No open assignments or new gameplay, GPU job, render, spend, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1991,6 +1995,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | tools_builder | Dec 22, 9:51 PM MT | BANK4240-T | Register review criteria only. Idle. |
 | scenes_far_builder | Dec 22, 9:51 PM MT | INLET4240-F | Stopped before writing. Verbal recount design only. No retry. |
 | Lead | Dec 22, 9:51 PM MT | Private | Reversible count correction and static right-hand contact comparison. Unapplied. |
+| walk_builder | Dec 22, 10:31 PM MT | CREEK4242-W | Stopped before writing. Idle. No retry. |
+| engine_builder | Dec 22, 10:31 PM MT | BEND4242-E | Stopped before writing. Idle. No retry. |
+| Lead | Dec 22, 10:31 PM MT | Private | Log Run clearances, reset timing and reversible text change for both versions. No play result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5624,6 +5631,19 @@ Earlier entries preserved:
 - Retained a private correction and its inverse for the two totals only. Ten valid cases accepted and 52 invalid cases rejected. Forecast: 60 current full references would change, zero rough references and no change to the 31 retained full baselines. Not an actual register rebuild.
 - No independent proof of an isolated visitor setup with local connections, read-only inputs and sandboxed native graphics. QA 4, 9–11, 17 and 19 stay open. Keep the viewer separate pending 401 quick and 95 slow suites including 18 movement. Earlier stops hold.
 - Main 603ca0a58b before this record. Handoff: out/work/dec19-0905-instruments/resume4240.md. Clock resting at 95.955078 of 156 quality hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new audio, film, score or review stop.
+
+### Dec 22, 2026, 10:31 PM MT · Log Run: fallen timber and the way past it
+
+- MEASURED in the layout and source, not in play. After two setbacks uncut logs park to one side. Cut logs remain on the floor. The temporary message still describes them as hanging, even with all three down.
+- With a 20 cm body radius the line 73.75 cm right of centre clears by 16.25 cm in all eight fixed arrangements, each direction. The centre meets any fallen log. Not every arrangement need occur in play.
+- At 1.3 m/s and 60 updates per second, 27 through 41 active sideways updates from centre allow straight passage. Going farther meets the pier. The recorded route steps inward from 1.03 m to 0.88 m, leaving 2 cm.
+- With all logs down, 26 updates clear the model edges by 13.31 mm going in and 1.10 mm returning but overlap the collision boundary by 11.67 mm. At 27 the boundary clears by 10 mm. No collision change.
+- On return, aiming straight from that line at the centre of the opening meets the door and the steering aid. Turning on the sill first leaves 3.75 cm clearance. This is not evidence of a blocked exit.
+- Compared 3,900 input timing calculations. With forward held, movement can first resume at update 151 after a setback. Eleven neutral updates at the start do not shorten that wait. Twelve allow movement at update 31. No controller test.
+- Private draft: “The logs are still. Pass them on the right.” Only when the message is due and the current room reports fallen timber. No change to the original no-drop message, return instructions or timing.
+- Both versions type-checked with original code, six additional cases alone, then the proposed change. No diagnostics. Verified both saved changes and exact reversals in memory. The verifier rejected swapped versions. No test run, gameplay change or deployment.
+- First priority: uncoached play through restart. No independent proof yet of offline isolation with local connections, read-only inputs and sandboxed native graphics. QA 4, 9–11, 17 and 19 remain open. Keep the viewer separate pending its own checks.
+- Main cc0f92bf04 before this record. Handoff: out/work/dec19-0905-instruments/resume4242.md. Clock resting at 95.955078 of 156 quality hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits used. No new score or review stop.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
