@@ -460,6 +460,8 @@ export class StandInWorld implements DrawableScene {
   /** The sources of particles of the picture, each with its one mesh, under its part and piece. */
   private readonly sources = new Map<string, KeptSource>();
   private picture: WorldPicture = { things: [], eyes: { p: [0, 0, 0], q: [0, 0, 0, 1] } };
+  /** The raw request: the picture as it was handed in. `picture` is the one that is drawn (`drawnOf`). */
+  private asked: WorldPicture = this.picture;
   /** The parts of the picture that are rigs which move by themselves. */
   private rigs: ReadonlySet<string> = new Set();
   private marksOf: string | null = null;
@@ -585,14 +587,48 @@ export class StandInWorld implements DrawableScene {
     mesh.quaternion.set(pose.q[0], pose.q[1], pose.q[2], pose.q[3]);
   }
 
+  /** Lays the demanded models from the raw request, never from the drawn list. Once per show, once per prepareModels. */
+  private layModels(asked: WorldPicture): void {
+    this.models?.show(asked.things.filter((t): t is BuiltModel => t.is === 'model'), asked.lights, asked.eyes.p);
+  }
+
+  /**
+   * The picture that is drawn for the raw request: the request itself where no model is stood in for; else a
+   * copy whose list holds, in the model's place, the stand-in the model names (./models.ts, substituteOf).
+   * Call it only after layModels of the same request: the answer is of that laying, so a file of another tier
+   * or a thing gone from the list leaves no stand-in behind. A drawer of models that cannot say changes nothing.
+   */
+  private drawnOf(asked: WorldPicture): WorldPicture {
+    let things: DrawList[number][] | null = null;
+    for (let i = 0; i < asked.things.length; i += 1) {
+      const thing = asked.things[i];
+      const stead = thing.is === 'model' ? this.models?.substituteOf?.(thing) : null;
+      // Only a true stand-in is ever drawn in a model's stead.
+      if (stead && stead.is === 'standin' && stead.standIn === true) (things ??= [...asked.things])[i] = stead;
+    }
+    return things === null ? asked : { ...asked, things };
+  }
+
   /** Lay just the current picture's models so new arrivals can start their sheets under the loading cover. */
   prepareModels(): void {
-    const picture = this.picture;
-    this.models?.show(picture.things.filter((t): t is BuiltModel => t.is === 'model'), picture.lights, picture.eyes.p);
+    const asked = this.asked;
+    this.layModels(asked);
+    const picture = this.drawnOf(asked);
+    const have = this.picture.things;
+    // Words, look and stand-ins are left alone unless a substitute came or went.
+    if (picture.things.length === have.length && picture.things.every((t, i) => t === have[i])) return;
+    this.lay(asked, picture);
   }
 
   /** Hands the drawer what stands at a tick. What it has built under a part and piece is kept and only moved. */
-  show(picture: WorldPicture): void {
+  show(asked: WorldPicture): void {
+    this.layModels(asked);
+    this.lay(asked, this.drawnOf(asked));
+  }
+
+  /** The full layout but for the models, which are laid before it. It calls neither show nor prepareModels. */
+  private lay(asked: WorldPicture, picture: WorldPicture): void {
+    this.asked = asked;
     this.picture = picture;
     this.rigs = new Set(picture.rigParts ?? []);
     this.marksStale = true;
@@ -640,7 +676,6 @@ export class StandInWorld implements DrawableScene {
     const light = JSON.stringify(picture.lights ?? null);
     if (light !== this.lightOf) this.untold = true;
     this.lightOf = light;
-    this.prepareModels();
     StandInWorld.place(this.camera, picture.eyes);
     if (picture.rig) StandInWorld.place(this.sessionRig, picture.rig);
     // The words of the list, each turned to the walker's eyes about its own place.
@@ -1216,7 +1251,7 @@ export class StandInWorld implements DrawableScene {
   async settled(): Promise<void> {
     if (this.models) {
       await this.models.settled();
-      this.show(this.picture);
+      this.show(this.asked);
     }
     // The look's own loads come after: laying the list dressed every loaded model, and a dressing may have started one.
     await this.look?.settled?.();

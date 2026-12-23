@@ -244,6 +244,14 @@ export interface BuiltModel {
    * materials are the same in each.
    */
   files?: Readonly<Record<string, string>>;
+  /**
+   * Opt-in, for a model whose file may be missing: the stand-in that is drawn in the model's stead once the read
+   * asked for its file of now has ended without the file, be it the read or the parse that failed (./models.ts,
+   * `substituteOf`). It is of the same part, unit and piece. It stands for nothing else: not for a file on its
+   * way, a spare's miss, a file of another tier, a node the file lacks or a look that does not dress it. The
+   * list, the files asked for and the count of the failed stay as they are.
+   */
+  failedStandIn?: StandIn;
   pose: Pose;
 }
 
@@ -684,6 +692,14 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
       if (typeof thing.standIn !== 'boolean') say('it is a built model and its flag is neither true nor false');
       if (!named(thing.file)) say('its model names no file');
       if (thing.files !== undefined && !filesByTier(thing.files)) say('its files by tier are not one path under each name');
+      if (thing.failedStandIn !== undefined) {
+        const stead = thing.failedStandIn as StandIn | null;
+        if (!stead || stead.is !== 'standin' || stead.standIn !== true || stead.part !== thing.part || stead.unit !== thing.unit || stead.piece !== thing.piece) say('its stand-in for a file that cannot be read is not a stand-in of its own part, unit and piece');
+        else {
+          poseFaults(stead.pose).forEach(say);
+          shapeFaults(stead.shape).forEach(say);
+        }
+      }
     }
     return undefined;
   });

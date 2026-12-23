@@ -24,6 +24,8 @@ import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { madeOf, type MadeBuild } from '../escape/made.ts';
 import { boatOf as waitingBoatOf, UNIT as ESCAPE } from '../escape/system.ts';
 import { UNIT, boatHere, glideTicks, system, type LandingSlot } from './system.ts';
+import { shapeStandIn, standInOf } from '../standins.ts';
+import { boatAway, boatFloor } from './system.ts';
 
 const boat = thingOf(sources, UNIT, 'boat');
 const boatId = partOf(UNIT, boat.name);
@@ -284,5 +286,95 @@ describe('the landing\'s flat boat', () => {
     if (file === undefined) throw new Error('no made file of the flat boat');
     expect(lyingFaults([...others, { ...mine, file: file.file }], at)).not.toEqual([]);
     expect(lyingFaults([...others, { ...mine, unit: ESCAPE }], at)).not.toEqual([]);
+  });
+});
+
+describe('what a demanded file that fails is drawn as (src/core/draw.ts, BuiltModel.failedStandIn)', () => {
+  const BOARDWALK = 'boardwalk';
+  const PLATFORM = 'platform';
+  const solidsOf = (unit: string) => sources.layout.areas.find((a) => a.unit === unit)!.solids;
+  const failedOf = (list: readonly DrawThing[]): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && t.failedStandIn !== undefined);
+  const bodyOf = (list: readonly DrawThing[]): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && t.part === boatId && t.piece === undefined);
+
+  it('names the layout\'s own box for each of the five fixed platforms (the dock and the first run; the two bends and the last run), once each, and for no bed, water, curtain or other thing', () => {
+    const state = makeState(world, SEED, UNIT);
+    const counts: number[] = [];
+    for (const unit of [UNIT, BOARDWALK]) {
+      const platforms = solidsOf(unit).filter((s) => s.kind === PLATFORM);
+      const others = new Set(solidsOf(unit).filter((s) => s.kind !== PLATFORM).map((s) => partOf(unit, s.name)));
+      counts.push(platforms.length);
+      const list = drawn(unit, state);
+      const named = failedOf(list).filter((m) => m.part !== boatId);
+      // Once each, and no other: the lists of parts are the same, so none is named twice.
+      expect(named.map((m) => m.part).sort(), unit).toEqual(platforms.map((s) => partOf(unit, s.name)).sort());
+      expect(named.filter((m) => others.has(m.part)), unit).toEqual([]);
+      for (const solid of platforms) {
+        const part = partOf(unit, solid.name);
+        const model = named.find((m) => m.part === part);
+        if (model === undefined) throw new Error(`${part}: names no stand-in`);
+        expect(model.piece, part).toBeUndefined();
+        expect(model.failedStandIn, part).toEqual(standInOf(unit, solid));
+        expect(model.failedStandIn, part).toEqual(stillStandIns(sources, unit).find((t) => t.part === part));
+        expect(model.failedStandIn!.shape.kind, part).toBe('box');
+        // Normal success is as before: the platform is drawn as its model alone, and no grey box beside it.
+        expect(standInsOf(list).some((t) => t.part === part), part).toBe(false);
+      }
+      // The same list at the same state: nothing is added by a second asking.
+      expect(JSON.stringify(drawn(unit, state)), unit).toBe(JSON.stringify(list));
+    }
+    expect(counts).toEqual([2, 3]);
+  });
+
+  it('names for the boat\'s one body the floor the walk stands on where the boat is at the tick, up to the authored walking height and not the hull\'s top, and nothing for what lies in the boat', () => {
+    expect(lying.length).toBeGreaterThan(0);
+    let state = makeState(world, SEED, UNIT);
+    const ticks = glideTicks(sources);
+    const hullTop = boat.centre[1] + boat.size![1] / 2;
+    const seen: number[][] = [];
+    for (let n = 0; n <= ticks; n++) {
+      const slot = state.slots[UNIT] as LandingSlot;
+      const list = drawn(UNIT, state);
+      const away = boatAway(slot, state.tick, sources);
+      const floor = boatFloor(sources, away).shape;
+      const bodies = failedOf(list).filter((m) => m.part === boatId);
+      expect(bodies.length, `tick ${n}`).toBe(1);
+      expect(bodyOf(list), `tick ${n}`).toEqual(bodies);
+      const standIn = bodies[0].failedStandIn!;
+      expect(standIn, `tick ${n}`).toEqual(shapeStandIn(UNIT, boatId, floor));
+      expect([standIn.is, standIn.part, standIn.unit, standIn.standIn, standIn.piece], `tick ${n}`).toEqual(['standin', boatId, UNIT, true, undefined]);
+      if (floor.kind !== 'box' || standIn.shape.kind !== 'box') throw new Error('the boat\'s floor is no box');
+      expect(standIn.shape.size, `tick ${n}`).toEqual(floor.size);
+      // The current pose, in the layout's frame: the middle of the floor the walk has at this tick, not the file's own place.
+      expect(standIn.pose.p, `tick ${n}`).toEqual(floorMiddle(state));
+      expect(standIn.pose.p, `tick ${n}`).not.toEqual(bodies[0].pose.p);
+      // The authored walking height: the top of the walk's floor, under the hull's top.
+      const walked = system.moving!(slot, state.tick, world).floors[0].shape;
+      if (walked.kind !== 'box') throw new Error('the walk\'s floor of the boat is no box');
+      const top = standIn.pose.p[1] + standIn.shape.size[1] / 2;
+      expect(top, `tick ${n}`).toBeCloseTo(walked.centre[1] + walked.size[1] / 2, 12);
+      expect(top, `tick ${n}`).toBeLessThan(hullTop);
+      expect(standIn, `tick ${n}`).not.toEqual(standInOf(UNIT, boat, { by: away }));
+      // Normal success is as before: one body, never a grey boat beside it; what lies in the boat names nothing.
+      expect(standInsOf(list).some((t) => t.part === boatId), `tick ${n}`).toBe(false);
+      for (const row of lying) expect(list.filter((t): t is BuiltModel => t.is === 'model' && t.part === boatId && t.piece === row.piece).map((m) => m.failedStandIn), `tick ${n}, ${row.piece}`).toEqual([undefined]);
+      if (n === 0) expect(standIn, 'out on the water').not.toEqual(shapeStandIn(UNIT, boatId, boatFloor(sources).shape));
+      if (n === 0 || n === ticks) seen.push([...standIn.pose.p]);
+      if (n < ticks) state = tick(state, stillInputs(world));
+    }
+    // It moved with the boat: the first place lies more than a boat's length from the last, and the last is the boat's rest.
+    expect(Math.hypot(seen[0][0] - seen[1][0], seen[0][2] - seen[1][2])).toBeGreaterThan(boat.size![2]);
+    expect([seen[1][0], seen[1][2]]).toEqual([boat.centre[0], boat.centre[2]]);
+  });
+
+  it('names nothing of the boat once it has left the landing, and still the two platforms\' boxes', () => {
+    const gone = wayStates().find((at) => at !== world.table.first && !boatHere({ at, glides: false }, world));
+    if (gone === undefined) throw new Error('no state of the way has the boat gone from the landing');
+    const state = stateIn(UNIT, gone);
+    expect(boatHere(state.slots[UNIT] as LandingSlot, world)).toBe(false);
+    const list = drawn(UNIT, state);
+    expect(list.filter((t) => 'part' in t && t.part === boatId)).toEqual([]);
+    const named = failedOf(list);
+    expect(named.some((m) => m.failedStandIn!.part === boatId)).toBe(false);
+    expect(named.map((m) => m.part).sort()).toEqual(solidsOf(UNIT).filter((s) => s.kind === PLATFORM).map((s) => partOf(UNIT, s.name)).sort());
   });
 });

@@ -24,7 +24,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { clone as cloneWithSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { Moved, ballOfShape, ballRound, boxOfShape, reachOfSkin, type Ball, type Box, type Stood } from './moved.ts';
 import { beyondLimit } from './session-spare.ts';
-import type { BuiltModel, GroupLight, Lights, Pose, Vec3 } from './draw.ts';
+import type { BuiltModel, GroupLight, Lights, Pose, StandIn, Vec3 } from './draw.ts';
 import { rank, unrank } from './draw-order.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
 import { bindFolio, sameFolio } from './folio.ts';
@@ -96,6 +96,8 @@ interface Loaded {
   scene: THREE.Object3D | null;
   why: string | null;
   done: Promise<void>;
+  /** True where the read or the parse of a file the shown list itself asked for failed: never a spare's miss, never a path that is no model's. */
+  readFailed?: true;
 }
 
 interface Placed {
@@ -202,6 +204,8 @@ export class ModelsDrawer {
   private models: readonly BuiltModel[] = [];
   /** The things of the shown list whose file is loaded and that are not drawn: the file holds no node of the name, or the look does not dress it. */
   private readonly without = new Map<string, { file: string; node?: string; why: string }>();
+  /** The things of the last laying, by part and piece, in whose stead a piece placed before is kept (`keepPieceWhileLoading`). */
+  private readonly retained = new Set<string>();
   /** The look's own dressing of a model as it is placed (./look-hook.ts, dressModel), where one was handed in. */
   private readonly dressOf: ((thing: BuiltModel, object: THREE.Object3D) => void) | null;
   /** The rank of each material that a placed shape wears, made again each time a list is laid. */
@@ -285,14 +289,14 @@ export class ModelsDrawer {
     this.files.set(file, entry);
     if (spare) this.spare = entry;
     const address = addressOfModel(file);
-    const fail = (why: string): void => {
+    const fail = (why: string, read = false): void => {
       entry.state = 'failed';
       entry.why = why;
       if (spare) {
         // Never leave a spare's failure in the way of demand. A visible failure, by contrast, stays.
         this.missed.set(file, why);
         this.files.delete(file);
-      }
+      } else if (read) entry.readFailed = true;
     };
     if (address === null) {
       fail(`it is no ${MODEL_ENDING} file under ${PUBLIC_DIR}/ with plain names`);
@@ -307,7 +311,8 @@ export class ModelsDrawer {
         entry.scene = gltf.scene;
         entry.state = 'loaded';
       };
-      entry.done = readScene().catch((e: unknown) => fail(String((e as Error)?.message ?? e).split('\n')[0]));
+      // Read or parse: both end a demanded file for good, and both may be stood in for.
+      entry.done = readScene().catch((e: unknown) => fail(String((e as Error)?.message ?? e).split('\n')[0], true));
     }
     if (this.distanceOf !== null) void entry.done.then(() => {
       if (spare) {
@@ -506,12 +511,15 @@ export class ModelsDrawer {
     }
     // Keep a previous root at the replacement's rank only. Requests, counts and failures still describe the new list.
     let kept: Map<BuiltModel, Placed> | undefined;
+    this.retained.clear();
     if (waiting) for (const thing of waiting) {
       const key = keyOf({ ...thing, piece: thing.keepPieceWhileLoading! });
       const old = this.placed.get(key);
       if (!old || old.thing.unit !== thing.unit || old.thing.piece !== thing.keepPieceWhileLoading || seen.has(key)) continue;
       seen.add(key);
       (kept ??= new Map()).set(thing, old);
+      // No stand-in over a piece that is kept: nothing is drawn twice.
+      this.retained.add(keyOf(thing));
     }
     for (const key of [...this.placed.keys()]) if (!seen.has(key)) this.drop(key);
     this.order(models, kept);
@@ -658,6 +666,21 @@ export class ModelsDrawer {
   /** True where a file of the shown list is still on its way. */
   get loading(): boolean {
     return this.models.some((thing) => this.stateOf(this.fileOf(thing)) === 'loading');
+  }
+
+  /**
+   * The stand-in drawn in a thing's stead (./draw.ts, `failedStandIn`): only a true stand-in (`standIn === true`)
+   * of the thing's own part, unit and piece, and only once the read or parse of its file of now (`fileOf`) has
+   * failed. Null for a file on its way or not asked for, a spare's miss, a path that is no model's, a node the
+   * file lacks, a look that does not dress it, and while a piece placed before is kept in the thing's stead.
+   * Ask after `show`: it answers for that laying. Nothing is asked for here and nothing is counted anew.
+   */
+  substituteOf(thing: BuiltModel): StandIn | null {
+    const stead = thing.failedStandIn;
+    if (!stead || stead.is !== 'standin' || stead.standIn !== true) return null;
+    if (stead.part !== thing.part || stead.unit !== thing.unit || stead.piece !== thing.piece) return null;
+    if (this.retained.has(keyOf(thing))) return null;
+    return this.files.get(this.fileOf(thing))?.readFailed === true ? stead : null;
   }
 
   /**

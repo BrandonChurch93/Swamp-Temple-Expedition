@@ -7,7 +7,7 @@ import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type
 import table from '../../../public/models/boardwalk/models.json';
 import type { World } from '../../walk/contract.ts';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
-import { cutStandIns, stillStandIns } from '../standins.ts';
+import { cutStandIns, stillStandIns, withPlatformFallbacks } from '../standins.ts';
 import { CUT, acrossOf, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
 import { PIECES, builtModels, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable } from './models.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
@@ -23,7 +23,8 @@ export const drawing: FolderDrawing<BoardwalkSlot> = {
     const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
     const built = new Set(models.map((model) => model.part));
     const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part)).map(sheetOf);
-    return [...standIns, ...curtainModels(models, slot.curtain, tick, world)];
+    // Where a platform's file fails, the layout's box is drawn for it (BuiltModel.failedStandIn).
+    return [...standIns, ...curtainModels(withPlatformFallbacks(world.sources, UNIT, models), slot.curtain, tick, world)];
   },
 };
 

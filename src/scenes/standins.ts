@@ -1,7 +1,7 @@
 // The grey stand-ins of a scene, from the layout (src/core/draw.ts, the drawing contract). Shared by the
 // `draw.ts` of the units. Every thing here is a stand-in and carries the flag (kit/05-ARCHITECTURE.md,
 // Placeholders; addendum 005, rule 55): nothing of it is shown as built.
-import { NO_TURN, turnAboutY, type Quat, type StandIn, type StandInShape, type Vec3 } from '../core/draw.ts';
+import { NO_TURN, turnAboutY, type BuiltModel, type Quat, type StandIn, type StandInShape, type Vec3 } from '../core/draw.ts';
 import type { Shape, World } from '../walk/contract.ts';
 import { inside, topOf } from '../walk/geometry.ts';
 import type { LayoutSolid, WalkSources } from '../walk/sources.ts';
@@ -58,6 +58,35 @@ export function stillStandIns(sources: WalkSources, unit: string): StandIn[] {
     }
     for (const step of stairsOf(sources, unit)) list.push(shapeStandIn(unit, stairPart(unit, step.key), step.shape, String(step.index)));
     of.set(unit, list);
+  }
+  return list;
+}
+
+const PLATFORM = 'platform';
+const fallbacks = new WeakMap<object, Map<string, WeakMap<object, BuiltModel[]>>>();
+
+/**
+ * A unit's models, the whole model of each layout thing of kind `platform` naming the layout's own grey box as
+ * what is drawn where its file fails (src/core/draw.ts, BuiltModel.failedStandIn). Once a part; every other
+ * model as it is. Kept by the sources, the unit and the list, so no unit reads another's.
+ */
+export function withPlatformFallbacks(sources: WalkSources, unit: string, models: readonly BuiltModel[]): BuiltModel[] {
+  let units = fallbacks.get(sources);
+  if (!units) fallbacks.set(sources, (units = new Map()));
+  let lists = units.get(unit);
+  if (!lists) units.set(unit, (lists = new WeakMap()));
+  let list = lists.get(models);
+  if (!list) {
+    const parts = new Set(areaOf(sources, unit).solids.filter((solid) => solid.kind === PLATFORM).map((solid) => partOf(unit, solid.name)));
+    const boxes = new Map(stillStandIns(sources, unit).filter((thing) => thing.piece === undefined && parts.has(thing.part)).map((thing): [string, StandIn] => [thing.part, thing]));
+    const named = new Set<string>();
+    list = models.map((model): BuiltModel => {
+      const box = model.piece === undefined && !named.has(model.part) ? boxes.get(model.part) : undefined;
+      if (box === undefined) return model;
+      named.add(model.part);
+      return { ...model, failedStandIn: box };
+    });
+    lists.set(models, list);
   }
   return list;
 }

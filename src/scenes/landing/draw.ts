@@ -6,7 +6,7 @@
 // no stand-in, and nothing of the walk's footing changes: the floors and the solids the walk reads stay the
 // layout's. The machete and the lantern are the hands' things in every state of the table (the lead's ruling 5,
 // Dec 3, 2026, 4:00 AM MT): src/hands/ draws them where they are found, and this folder draws neither.
-import { builtWaterOf, type DrawThing, type FolderDrawing, type StandIn, type WaterMark } from '../../core/draw.ts';
+import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn, type WaterMark } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { ringKeepTicks } from '../../walk/marks.ts';
 import { headingOf, topOf } from '../../walk/geometry.ts';
@@ -17,8 +17,8 @@ import { areaOf, buildOf, partOf, shapeOf, thingOf, type UnitBuild } from '../ar
 import { builtModels, type ModelTable } from '../boardwalk/models.ts';
 import { madeOf } from '../escape/made.ts';
 import { boatOf as waitingBoatOf } from '../escape/system.ts';
-import { standInOf, stillStandIns } from '../standins.ts';
-import { UNIT, boatAway, boatHere, bowPoint, glideTicks, type LandingSlot } from './system.ts';
+import { shapeStandIn, standInOf, stillStandIns, withPlatformFallbacks } from '../standins.ts';
+import { UNIT, boatAway, boatFloor, boatHere, bowPoint, glideTicks, type LandingSlot } from './system.ts';
 
 // A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
 // place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
@@ -78,10 +78,21 @@ export const drawing: FolderDrawing<LandingSlot> = {
     const waiting = waitingBoatOf(world.sources);
     const whole = models.some((model) => model.part === boatPart && model.piece === undefined);
     const made = away === null ? undefined : madeOf(world.sources, waiting.part, away.map((v, i) => boat.centre[i] - waiting.solid.centre[i] + v));
+    // Where a file fails (BuiltModel.failedStandIn): a platform keeps the layout's box, and the boat's one body
+    // the floor the walk has under it at this tick (boatFloor: up to the walking height, not the hull's top).
+    const fixed = withPlatformFallbacks(world.sources, UNIT, models);
+    const body = away === null ? undefined : { failedStandIn: shapeStandIn(UNIT, boatPart, boatFloor(world.sources, away).shape) };
+    // A row of the boat's part at this tick: none once the boat has gone, and no second body beside the made file.
+    const boatRow = (model: BuiltModel): BuiltModel[] => {
+      const isBody = model.piece === undefined;
+      if (away === null || (isBody && made !== undefined)) return [];
+      const moved = { ...model, pose: { p: away, q: model.pose.q } };
+      return [isBody ? { ...moved, ...body } : moved];
+    };
     return [
       ...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf),
-      ...(made !== undefined ? [{ ...made, part: boatPart, unit: UNIT }] : away !== null && !whole ? [standInOf(UNIT, boat, { by: away })] : []),
-      ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null || (made !== undefined && model.piece === undefined) ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
+      ...(made !== undefined ? [{ ...made, part: boatPart, unit: UNIT, ...body }] : away !== null && !whole ? [standInOf(UNIT, boat, { by: away })] : []),
+      ...fixed.flatMap((model) => (model.part === boatPart ? boatRow(model) : [model])),
     ];
   },
 };
