@@ -60,6 +60,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 6:10 PM MT. Keep the uncoached Begin through restart recording and end state first. Then check keys held through loading, headset refusal and focus changes. Count requests and starts separately.
 - Open step: Dec 22, 6:38 PM MT. Record unaided play from Begin through restart. Preserve the departure state before Enter and the new landing before movement. Check the wrench, both stones, hands and scenery against their starting places.
 - Open step: Dec 22, 7:26 PM MT. Keep the first unaided visit through restart and the end state before hints. Later compare low wrench placement, a straight drop and a moving release. Check recovery beside the doorpost and cans.
+- Open step: Dec 22, 8:22 PM MT. First preserve an unaided visit from Begin through restart and its end state. Only afterward check mural readability on lighting, leaving, walking back, the spider encounter and Escape.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -418,6 +419,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 6:10 PM MT. Latest Picture 1, Boardwalk after the cut; Latest Picture 2, open Gate. Earlier unmarked views and silent stepped Preview 06 with stand-ins. No new capture or evidence of keyboard behavior.
 - Dec 22, 6:38 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None shows the restart check.
 - Dec 22, 7:26 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Silent stepped Preview 06 with stand-ins. No new capture. None demonstrates the wrench draft.
+- Dec 22, 8:22 PM MT. Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier unmarked views and silent stepped Preview 06 with stand-ins. No new capture or evidence of mural visibility.
 
 ## Clock
 
@@ -1606,6 +1608,8 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 6:38 PM MT. QA 4, 9–11, 17 and 19 open. No verified visitor setup, hosted revision or headset result. Keep 0d0dbfd00b separate pending its 401 quick and 95 slow suites, including 18 movement.
 - Check notices and bundled components against actual shipping content. The installed build tools' records are not original archives. Neither a copy of a licence nor a synthetic example establishes what a visitor receives.
 - Dec 22, 7:26 PM MT. QA 4, 9–11, 17 and 19 open. No verified visitor setup, hosted revision or headset result. All 32 wrench cases unrun. Keep 0d0dbfd00b separate pending 401 quick and 95 slow suites.
+- Dec 22, 8:22 PM MT. QA 4, 9–11, 17 and 19 open. No verified visitor setup, hosted revision or physical headset result. Keep the viewer separate pending 401 quick and 95 slow suites, including 18 movement.
+- Fault 65 stays open. Verify temporary words in a real view. Reconcile both Flooded Room triangle totals through their generator, never by hand. No missing model or visible defect established by the discrepancies.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1705,6 +1709,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 5:56 PM MT. No open assignment, gameplay run, new GPU order, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake active every 15 minutes; overlapping wake at 5:43 PM MT skipped.
 - Dec 22, 6:38 PM MT. No open assignments. No gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes. No retry.
 - Dec 22, 7:26 PM MT. Both reviewers idle. No open assignment, gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 22, 8:22 PM MT. Both reviewers idle. No open assignment, gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Previous GPU shutdown and charges UNKNOWN. Wake active every 15 minutes. Overlapping wake skipped.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1967,6 +1972,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | hands_builder | Dec 22, 7:26 PM MT | FERN4233-A | Wrench handling requirements only. Idle. No play. |
 | engine_builder | Dec 22, 7:26 PM MT | BAY4233-B | Independent arithmetic only. Idle. No play. |
 | Lead | Dec 22, 7:26 PM MT | Private | Wrench release and room to pick it up again. Keep the two reversible changes apart from the visit and the live game. |
+| tools_builder | Dec 22, 8:22 PM MT | ISLET4235-A | Model evidence review only. Idle. |
+| engine_builder | Dec 22, 8:22 PM MT | GROVE4235-B | Temporary lettering review only. Idle. |
+| Lead | Dec 22, 8:22 PM MT | Private | Unapplied mural diagnostic and Flooded Room count comparison. No game or viewer changes. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5561,6 +5569,19 @@ Earlier entries preserved:
 - MEASURED: TypeScript found no errors with both changes against the main and separate viewer inputs. Both changes reverse exactly. Added 19 proposed cases for release and 13 for clearance. None ran. No result transferred.
 - First priority remains an uninterrupted visitor recording and final state. No independent evidence of the required isolated graphics setup. Check the unchanged walk first. The viewer still owes its own checks, including 18 movement suites. Handoff: out/work/dec19-0905-instruments/resume4233.md.
 - Main at a6b5ff747c before this record. No gameplay change. Quality clock resting at 95.955078 of 156 hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits. No new spend, render, score or completion.
+
+### Dec 22, 2026, 8:22 PM MT · Checking the mural clue and the Flooded Room model counts
+
+- MEASURED on gameplay 348483bb34: all 1,380 references for 354 active parts matched their saved records. Two remain explicitly temporary: the ring order at the Hall of Roots mural and the torrents at Escape. A registration is not visual acceptance.
+- The change check found 241 scripted parts and 15 code parts meeting its comparison. Seven rely only on shared model evidence. Another 52 show no changed model and 44 lack earlier values. None proves a visual fault.
+- The temporary mural words lack the marker used for models. The reversible private draft identifies them separately, distinguishes listing from enabled lettering, and never counts the listing as visible pixels. Normal text, size, position and timing stay unchanged.
+- Reading the route: the lantern lights the uncovered mural. Leaving hides the order. Returning from the Log Run can show it again. Remembering the light does not enable the line during the spider encounter or Escape.
+- MEASURED: the audit accepted 16 valid examples and rejected 28 invalid ones. The draft passed TypeScript checks separately against main and the viewer. None of its 15 proposed cases ran. No change applied to either version.
+- If adopted, refresh 13 shared drawing records and 55 Hall of Roots records with the proper tool. No evidence category changed in this comparison. No generated records or artwork edited.
+- The component counts match the model data. Flooded Room totals do not: full set 825,760 reported versus 825,976 counted; smaller set 85,570 versus 85,750. All 60 part and filename pairs qualify in both. This does not measure what appears.
+- No common set of omitted rows can explain both differences. Among rows small enough, only one differs between sets, by 72, not the required 36. The cause remains UNKNOWN. Do not change a model to balance a count.
+- First priority remains the uninterrupted visitor recording and end state. No independent evidence of an isolated setup with local connections, read-only inputs and sandboxed native graphics. Keep earlier stops. Handoff: out/work/dec19-0905-instruments/resume4235.md.
+- Main at 8725f6649b before this record. Clock resting at 95.955078 of 156 quality hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits. No further sound approved. No new render, score or completion.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
