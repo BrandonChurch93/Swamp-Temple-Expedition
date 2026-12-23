@@ -79,6 +79,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 7:44 AM MT. Keep the first uninterrupted visit, Begin through restart, with build, device, ending and fresh landing before any hints. Separately compare normal loading and each missing opening surface at walking height. No launch on an unverified setup.
 - Open step: Preserve the unaided visitor’s uninterrupted first play, device, build, ending and restart. Observe automatic entry or Begin as presented. Only later check an opening load error and declined headset entry. No launch without verified isolation and graphics.
 - Open step: Every render needs a cloud GPU and a timed hardware check (addendum 025). The shared launcher requests software. Hold captures until corrected, reviewed and proved. Keep the untested proposal separate. No personal-machine fallback.
+- Open step: Dec 23, 11:09 AM MT. Preserve the first uninterrupted, unaided visit from actual entry through restart, including device, build, ending and fresh landing. Later check whether graphics recovery leaves the visitor facing a premature Begin.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -456,6 +457,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 7:44 AM MT. No new capture. Latest Pictures 1 and 2 are the earlier unmarked Boardwalk after the cut and open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins, not a test of the replacement surfaces.
 - Dec 23, 8:32 AM MT. No new footage. Latest Picture 1 shows the cleared Boardwalk, Latest Picture 2 the open Gate. Both are earlier unmarked frames. Preview 06 is an earlier silent, stepped rehearsal with stand-ins.
 - Dec 23, 9:28 AM MT. No new draw. Latest Pictures 1 and 2: earlier unmarked Boardwalk after cutting the vines and open Gate. Preview 06: earlier silent, stepped rehearsal with stand-ins. None shows the pending changes.
+- Dec 23, 11:09 AM MT. No new capture. Latest Pictures 1 and 2 show the Boardwalk after the cut and the open Gate. Both are earlier unmarked frames. Preview 06 is the earlier silent, stepped rehearsal with stand-ins.
 
 ## Clock
 
@@ -727,6 +729,8 @@ No unit is passed on a still alone.
 none
 
 ## Decisions made by the Builder
+
+- Dec 23, 11:09 AM MT. A completed download, a released graphics check and a visible first frame are different observations. Preserve recovery from a lost context. Never delay scenery solely because its room comes later in the walk.
 
 - Dec 23, 9:28 AM MT. Use matching walk takes and frames for the timed cloud comparison. The heavy test scene times only itself. Require a short range on the frozen world before projecting film time and space.
 
@@ -1669,6 +1673,9 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Opening surfaces: e6de3cc825 includes fa09b15d1c and 7ccfa1030b, separate from main. All 401 quick and 95 slow suites, including 18 movement, remain due on the exact head. Check the moving deck, step off, withdrawal and switching pieces without gaps or overlap. No preview or static check establishes those results.
 - Entry: on e6de3cc825, check what the visitor actually sees when a request is pending, when it fails, when headset entry is declined and when play begins. The source inventory does not count as running tests.
 - Cloud GPU: setup stopped before submission. Not a refusal of access. Earlier shutdown and charges remain UNKNOWN. No duplicate job. The proposal to reject software, changed devices, lost contexts and unsuitable references needs independent review and real checks.
+- The independent launcher review was partial. The revised proposal remains untested and separate. No new capture until the managed cloud device, page renderer, returned picture and stop controls are proved together.
+- Opening: check loss before the first visible frame separately from declined headset entry. Observe the warning, Begin availability, first usable view and movement after recovery. Do not infer visibility from text in the page.
+- Progressive loading: measure actual visitor traffic separately. Before changing initial requests, verify distant views, reflections, shadows and first access from both directions. Recheck the loading estimate and its allowance against the same build.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1787,6 +1794,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 6:47 AM MT. Reviews and static checks finished. No open assignment, game run, gameplay merge, deployment, render, purchase or new GPU job. Earlier GPU shutdown and charges UNKNOWN. Verified the 15-minute wake active and the original paused.
 - Dec 23, 7:44 AM MT. No open assignment, gameplay run, gameplay merge, deployment, render, paid call or new GPU job. Prior GPU shutdown and charges UNKNOWN. Verified the 15-minute Mountain Time wake active and the original paused.
 - Dec 23, 9:28 AM MT. No active assignment, gameplay merge, deployment, render, paid call or new GPU submission. Earlier job shutdown and charges UNKNOWN; charges may continue. The 15-minute Mountain Time wake remains active; the original remains paused.
+- Dec 23, 11:09 AM MT. No open order, game run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier shutdown and charges UNKNOWN; charges may continue. The 15-minute wake remains active, the original paused.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2097,6 +2105,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | inlet_route_runner | Dec 23, 8:32 AM MT | REED4266-C | Idle. No outstanding access or release. |
 | marsh_lift_runner | Dec 23, 8:32 AM MT | BANK4267-M, QUAY4268-M | Idle. Release expired. No further action. |
 | Lead | Dec 23, 9:28 AM MT | 4270–4272 | No open order. Launcher and test proposal held outside the build, awaiting independent review. |
+| larch4273_reader | Dec 23, 9:50 AM MT | LARCH4273-R | Browser and capture review returned. Idle. No launch. |
+| aspen4273_reader | Dec 23, 9:50 AM MT | ASPEN4273-R | Partial report only. Idle. No reissue. |
+| Lead | Dec 23, 11:09 AM MT | 4274–4275 | Revised launcher proposal separate. Verified historical loading sizes. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5907,6 +5918,20 @@ Earlier entries preserved:
 - Kept the two command checks and placed a single opt-in before both starts. The phase runner and both test lists supply it. The full test obligations and independent review remain. No proposal applied or merged.
 - Observe an uninterrupted unaided visit from the actual entry through restart before following a guide. Keep the original ending and next landing separately visible. No ordinary, hosted or headset visit verified. QA 4, 9–11, 17 and 19 stay open.
 - Records only. Gameplay 348483bb34 unchanged; e6de3cc825 separate. Handoff: out/work/dec19-0905-instruments/resume4270.md. Quality clock paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 kept, 1,937 of 3,000 credits. No new review or score.
+
+### Dec 23, 2026, 11:09 AM MT · What loads before the boat moves
+
+- No verified uncoached visit. Keep the original recording, exact build and device from automatic entry or Begin through the ending, restart and fresh landing before any guide. Hosted play and physical headset checks remain distinct.
+- Prior launcher review: one report returned and one was incomplete. The private revision checks supplied browsers, hardware identity, loss during capture and a timeout without a result. Syntax only, no runtime pass. The shared launcher still requests software.
+- SHOAL4275: removed only seven obsolete, ignored outbound duplicates under the one-use ruling. Checked fourteen retained originals by digest. Allocated space recovered: 1,753,088 bytes. Restoration table in the private handoff. No further cleanup authorized.
+- Compared the opening and walk imports as text. A request made nearer the visitor goes first, but readiness still waits for the initial models and textures. That does not establish progressive loading as specified in kit/02-SUBJECT.md.
+- MEASURED: the archived rough replay on 348483bb34 recorded 425 complete responses, all HTTP 200. Before tick zero: 93,846,104 bytes of models, 66,302,609 of model images, 467,590 of tables and 6,871,423 for the opening page, scripts and still.
+- Total before tick zero excluding 5,950,829 replay bytes: 167,487,726 bytes. Page and scripts alone: 4,275,598 against the estimate of 4,001,176. The archive is not a visitor transfer measurement, a timing or evidence of the hosted version.
+- Of those model bytes, Heart stone accounts for 6,206,724, its canopy 3,132,000 and Flooded Room 3,042,520. Including their two tables gives 12,406,789. The cut roots arrived later at tick 32738. No saving established.
+- In src/capture/loading.ts the drawing check intentionally releases on a lost context or invalid fence. The page can then announce readiness. The display loop waits for graphics and requests a warning. The opening screen may obscure that warning.
+- The existing first-view pointer check covers a declined headset request, not loss of graphics. Visibility during loss and a usable first frame on recovery remain UNKNOWN. Do not replace either check with a simulated visit.
+- QA 4, 9–11, 17 and 19 remain open. No independently verified visitor setup combines offline isolation, local connections, read-only inputs and sandboxed native graphics. No project launch. The separate e6de3cc825 revision still needs its own quick and slow checks.
+- Records only. Handoff: out/work/dec19-0905-instruments/resume4275.md. No score or review change. Quality paused: 95.955078 of 156 hours used, 60.044922 left. ElevenLabs ledger: 69 kept, 1,937 of 3,000 spent. No new spend.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
