@@ -56,6 +56,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 3:45 PM MT. First verify unaided play from Begin through restart. Then check distant disc reminders, hands full when the idol returns, pausing twice near the ending and releasing a trigger between ticks.
 - Open step: Dec 22, 4:30 PM MT. Record one unaided visit from Begin through restart and save the end state. Separately check slow entry, visible footing and whether Gate vines hide an accessible socket. Keep the draft private.
 - Open step: Dec 22, 5:16 PM MT. Preserve one unaided visit from Begin through restart and its end state. Only then check a lost disc at the edge: elapsed wait, first turn, return, pickup and socket.
+- Open step: Dec 22, 5:56 PM MT. Save the uninterrupted, unaided Begin through restart and end state first. Then compare the disc lift with an empty fist and with a loose stone. Swap hands and check release.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -410,6 +411,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 3:45 PM MT. Earlier unmarked Boardwalk and open Gate stills, earlier silent stepped Preview 06 with stand-ins. No new capture. Both field guides explain leaving the idol ashore, waiting aboard and checking the open palm.
 - Dec 22, 4:30 PM MT. Earlier unmarked Boardwalk and open Gate stills and silent stepped Preview 06 with stand-ins. No new capture. Both field guides distinguish slow loading, missing models and the swing counts. Headset entry clarified.
 - Dec 22, 5:16 PM MT. Earlier unmarked Boardwalk and open Gate stills and silent stepped Preview 06 with stand-ins. No new capture or demonstration of disc recovery.
+- Dec 22, 5:56 PM MT. Latest Picture 1, Boardwalk; Latest Picture 2, open Gate. Earlier unmarked replay and silent stepped Preview 06 with stand-ins. No new images or footage of the grip comparison.
 
 ## Clock
 
@@ -1594,6 +1596,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 3:45 PM MT. On 0d0dbfd00b, 401 quick and 95 slow suites still owed, including 18 movement. Keep private proposals out of the join. No verified visitor environment, hosted revision or physical headset result.
 - Dec 22, 4:30 PM MT. QA 4 and 19 open. No verified visitor environment, hosted revision or physical headset result. All 401 quick and 95 slow suites, including 18 movement, remain outstanding on 0d0dbfd00b. Hold the join.
 - Dec 22, 5:16 PM MT. QA 4, 9–11 and 19 open. No independent visitor setup, hosted revision or physical headset result verified. On 0d0dbfd00b, all 401 quick and 95 slow suites including 18 movement remain outstanding. Hold the join.
+- Dec 22, 5:56 PM MT. QA 4, 9–11 and 19 remain open. No verified visitor setup, hosted revision or physical headset result. Keep 0d0dbfd00b separate pending 401 quick and 95 slow suites, including 18 movement. No borrowed results.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1690,6 +1693,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 3:45 PM MT. No outstanding assignments. No new gameplay run, GPU order, render, purchase, deployment or gameplay merge. Preserve previous stops. Earlier GPU shutdown and charges UNKNOWN. Wake every 15 minutes.
 - Dec 22, 4:30 PM MT. No outstanding assignment, new gameplay run, GPU order, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. No retries. Wake active every 15 minutes.
 - Dec 22, 5:16 PM MT. Text review returned. No assignment remains open. No gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
+- Dec 22, 5:56 PM MT. No open assignment, gameplay run, new GPU order, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake active every 15 minutes; overlapping wake at 5:43 PM MT skipped.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1946,6 +1950,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Lead | Dec 22, 4:30 PM MT | agent/headset-viewer-recovery | Keep separate. Check the Gate fallback in actual play before considering the private draft. |
 | spring_browser_observer | Dec 22, 4:47 PM MT | FERN4227 | Boardwalk message review returned. Text only. No visible defect established. |
 | Lead | Dec 22, 5:16 PM MT | agent/headset-viewer-recovery | Separate disc return draft and independent layout calculation. No gameplay credit. |
+| spring_browser_observer | Dec 22, 5:33 PM MT | CYPRESS4229 | Returned a text comparison of voluntary pickup and automatic return. No play. |
+| Lead | Dec 22, 5:56 PM MT | agent/headset-viewer-recovery | Private disc pickup draft and reach calculations. No runtime result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5495,6 +5501,17 @@ Earlier entries preserved:
 - FERN4227 distinguished the Boardwalk refusal event from message placement. A lost tool has no pose. No visible defect established from text. Keep the rule and check ordinary play.
 - Added the controlled loss and turn check after the unaided visit in the private playtest notes. Save the first visible return separately from the lift, socket and door. Handoff: out/work/dec19-0905-instruments/resume4228.md.
 - Main at aa4026dd1f before this records-only change. Clock resting at 95.955078 of 156 hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits, 1,063 unspent. No scoring, sound purchase, film or completion.
+
+### Dec 22, 2026, 5:56 PM MT · Lifting the disc with a loose stone in one hand
+
+- MEASURED in code: the two-hand pickup checks held tools but not loose stones. These live separately. A newly filled palm can displace its stone without opening. No incident observed in play.
+- CYPRESS4229 distinguished a deliberate lift from a forced return. Private draft checks both palms against this update’s stones before taking the disc. No change to the fitted turn, automatic return or reach.
+- MEASURED: exact virtual reversal. TypeScript 5.9.3 found no diagnostics on 274 roots and 1,106 inputs. Twelve proposed cases, 57 assertion sites, none executed. Stand-in travel is not visitor play. No proposal applied or combined.
+- MEASURED from layout: with 2 cm error per foot axis and 2 degrees each in heading and pitch, either crouched hand has 10.3 cm spare at the Boardwalk stone. At the disc, both have 6.1 cm spare looking level.
+- At the same Crossing spot, standing misses by at least 30.7 cm. Crouching and looking down 45 degrees misses by at least 10.5 cm. After three still updates the proposed release starts underwater, clear of the next stair.
+- Boardwalk calculation assumes the free hand already holds the blade and the lantern rides. Three strokes with a still update between them stay at least 18.8 cm inside reach for either hand. Lowest moving speed 2.34 m/s; threshold 1.5.
+- No proof of travel, retained grip, accepted strokes or visible movement. Compare both hands separately after the unaided run. Check the stone remains held until released, then one lift on a fresh squeeze. Handoff: out/work/dec19-0905-instruments/resume4229.md.
+- Main at 0362332058 before this records-only change. Clock resting at 95.955078 of 156 hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits, 1,063 unspent. No new scoring, sound purchase, film or completion.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
