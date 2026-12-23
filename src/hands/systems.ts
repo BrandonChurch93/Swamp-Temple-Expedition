@@ -7,7 +7,7 @@
 // The loose stones are the hands' too (./stones.ts): a stone is no thing of the table, so the hands keep it in
 // their slot, and report its pick-up and its landing by the table's two rows of the thing `stone`.
 import type { Moving, System, TickContext, Vec3, World } from '../walk/contract.ts';
-import { floorAt } from '../walk/state.ts';
+import { floorAt, floorsIn } from '../walk/state.ts';
 import { quatOfYaw, turnedBy, yawOf } from '../walk/geometry.ts';
 import { turnOf } from '../capture/hand-rest.ts';
 import { actsFrom } from '../walk/step.ts';
@@ -106,7 +106,9 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   if (ride && apart(ride, at) <= n.stowReachM && tick.act({ verb: 'stow', thing: id }, { p: at }).ok) return gone({ ...was, place: 'rides', lastHand: hand });
   // Over the deep pool it is out of reach, whatever the walk's ground has under the hand (overDeepPool, below).
   if (overDeepPool(world, at)) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
-  const floor = floorAt(world.ground, at[0], at[2]);
+  // Only count static floors available when the hand opens. On the way out the submerged
+  // steps still count, but the bed beyond them does not (addendum 013, rule 3).
+  const floor = floorAt({ floors: [...floorsIn(world, tick.table().at)] }, at[0], at[2]);
   if (floor === null) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
   if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
   // The table itself says whether it lies within reach or is out of reach where it fell.
