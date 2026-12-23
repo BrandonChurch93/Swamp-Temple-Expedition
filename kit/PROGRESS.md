@@ -59,6 +59,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 22, 5:56 PM MT. Save the uninterrupted, unaided Begin through restart and end state first. Then compare the disc lift with an empty fist and with a loose stone. Swap hands and check release.
 - Open step: Dec 22, 6:10 PM MT. Keep the uncoached Begin through restart recording and end state first. Then check keys held through loading, headset refusal and focus changes. Count requests and starts separately.
 - Open step: Dec 22, 6:38 PM MT. Record unaided play from Begin through restart. Preserve the departure state before Enter and the new landing before movement. Check the wrench, both stones, hands and scenery against their starting places.
+- Open step: Dec 22, 7:26 PM MT. Keep the first unaided visit through restart and the end state before hints. Later compare low wrench placement, a straight drop and a moving release. Check recovery beside the doorpost and cans.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -416,6 +417,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 22, 5:56 PM MT. Latest Picture 1, Boardwalk; Latest Picture 2, open Gate. Earlier unmarked replay and silent stepped Preview 06 with stand-ins. No new images or footage of the grip comparison.
 - Dec 22, 6:10 PM MT. Latest Picture 1, Boardwalk after the cut; Latest Picture 2, open Gate. Earlier unmarked views and silent stepped Preview 06 with stand-ins. No new capture or evidence of keyboard behavior.
 - Dec 22, 6:38 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Earlier silent stepped Preview 06 with stand-ins. No new capture. None shows the restart check.
+- Dec 22, 7:26 PM MT. Earlier unmarked Latest Picture 1, Boardwalk after the cut, and Latest Picture 2, open Gate. Silent stepped Preview 06 with stand-ins. No new capture. None demonstrates the wrench draft.
 
 ## Clock
 
@@ -1603,6 +1605,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 22, 5:56 PM MT. QA 4, 9–11 and 19 remain open. No verified visitor setup, hosted revision or physical headset result. Keep 0d0dbfd00b separate pending 401 quick and 95 slow suites, including 18 movement. No borrowed results.
 - Dec 22, 6:38 PM MT. QA 4, 9–11, 17 and 19 open. No verified visitor setup, hosted revision or headset result. Keep 0d0dbfd00b separate pending its 401 quick and 95 slow suites, including 18 movement.
 - Check notices and bundled components against actual shipping content. The installed build tools' records are not original archives. Neither a copy of a licence nor a synthetic example establishes what a visitor receives.
+- Dec 22, 7:26 PM MT. QA 4, 9–11, 17 and 19 open. No verified visitor setup, hosted revision or headset result. All 32 wrench cases unrun. Keep 0d0dbfd00b separate pending 401 quick and 95 slow suites.
 - The offline packages cannot be delivered within the supplier’s disk reserve. Visitor play needs independently verified isolation, local connections, read-only inputs and sandboxed native graphics. Hosted and physical headset verification remain separate.
 - Verify independent conditions for visitor play before launching. Check first lift, recovery, turn, logs, webs, both clues and the whole return. A guided result does not establish free play, the hosted walk or a physical headset session.
 - Check entry through restart on a verified visitor setup. Record the first differing hand action, the two tool positions and the visible result. Verify the hosted walk and physical headset separately.
@@ -1701,6 +1704,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 22, 5:16 PM MT. Text review returned. No assignment remains open. No gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 - Dec 22, 5:56 PM MT. No open assignment, gameplay run, new GPU order, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake active every 15 minutes; overlapping wake at 5:43 PM MT skipped.
 - Dec 22, 6:38 PM MT. No open assignments. No gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes. No retry.
+- Dec 22, 7:26 PM MT. Both reviewers idle. No open assignment, gameplay run, new GPU job, render, purchase, deployment or gameplay merge. Earlier GPU shutdown and charges UNKNOWN. Wake verified active every 15 minutes.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -1960,6 +1964,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | spring_browser_observer | Dec 22, 5:33 PM MT | CYPRESS4229 | Returned a text comparison of voluntary pickup and automatic return. No play. |
 | Lead | Dec 22, 5:56 PM MT | agent/headset-viewer-recovery | Private disc pickup draft and reach calculations. No runtime result. |
 | Lead | Dec 22, 6:38 PM MT | agent/headset-viewer-recovery | Pending genuine visitor evidence. Keep the private state check separate from gameplay, the recording and hosted verification. |
+| hands_builder | Dec 22, 7:26 PM MT | FERN4233-A | Wrench handling requirements only. Idle. No play. |
+| engine_builder | Dec 22, 7:26 PM MT | BAY4233-B | Independent arithmetic only. Idle. No play. |
+| Lead | Dec 22, 7:26 PM MT | Private | Wrench release and room to pick it up again. Keep the two reversible changes apart from the visit and the live game. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5542,6 +5549,18 @@ Earlier entries preserved:
 - DELTA4232-B stopped at its initial space check before reading site content. No retry. A separate text comparison accepted one synthetic example and rejected 19 changes across notices, credits, font, decoder and the notices address. No actual export checked.
 - No independently verified setup for an unaided visitor. Both assignments idle. Preserve prior stops. No result transferred. Handoff: out/work/dec19-0905-instruments/resume4232.md.
 - Main at 111817b8ff before this record. No gameplay change. Clock resting at 95.955078 of 156 hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits. No new spend, render, score or completion.
+
+### Dec 22, 2026, 7:26 PM MT · Dropping the Side Room wrench and picking it up again
+
+- In the current code a high release places the wrench directly beneath the palm. The private draft distinguishes a deliberate low placement from a fall. A moving hand can throw it. The walker's turn alone adds no speed.
+- The draft checks the space crossed by the whole wrench. An obstructed flight returns it to its last dry spot. A release counts once, not again on landing. Leaving the room should restore the tool silently.
+- MEASURED by calculation, not in the game: 525 arcs, 480 floor contacts and 45 reaching the time limit. A level 1.2 m/s toss from 49.05 cm above rest moves 36.95 cm by contact during update 19.
+- A throw can clear the doorpost or the cans yet leave only 11.1 or 20.7 cm beside the wrench. The second draft requires 35 cm for pickup at rest, without blocking a throw away from those objects.
+- MEASURED against the room layout at millimetre intervals: 778,495 of 1,010,231 positions met the margin. The calculation preserved 564 exact tangencies. This does not establish that a player can see or retrieve the wrench.
+- Desktop prediction for either crouched hand at rest reach, 30 degrees down: lowering, holding still and raising give first contact after 8, 11 and 15 updates respectively. Compare only after the uncoached visit. No input replay.
+- MEASURED: TypeScript found no errors with both changes against the main and separate viewer inputs. Both changes reverse exactly. Added 19 proposed cases for release and 13 for clearance. None ran. No result transferred.
+- First priority remains an uninterrupted visitor recording and final state. No independent evidence of the required isolated graphics setup. Check the unchanged walk first. The viewer still owes its own checks, including 18 movement suites. Handoff: out/work/dec19-0905-instruments/resume4233.md.
+- Main at a6b5ff747c before this record. No gameplay change. Quality clock resting at 95.955078 of 156 hours used, 60.044922 left. Ledger checked: 69 kept, 1,937 of 3,000 credits. No new spend, render, score or completion.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
