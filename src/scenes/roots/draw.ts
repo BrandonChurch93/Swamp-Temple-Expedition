@@ -8,7 +8,7 @@ import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
 import { lineLengthM } from '../../core/words-length.ts';
 import { letterHeightOf } from '../../hands/numbers.ts';
 import type { World } from '../../walk/contract.ts';
-import { actsOn, areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout.ts';
+import { FLOOR_KINDS, actsOn, areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout.ts';
 import { goneDrawing, takesOf } from '../logrun/takes.ts';
 import { bake, builtOf, muralPaint, type MuralPaint } from './dressing.ts';
 import { UNIT, type RootsSlot } from './system.ts';
@@ -106,18 +106,35 @@ function litIn(world: Pick<World, 'sources' | 'table'>): readonly string[] {
   }, world.sources);
 }
 
+// Cache names only: cuts, the held webs and the sinking of the hall all change the box to draw.
+// The loader alone decides whether a required file failed without a retained model.
+function fallbackParts(world: Pick<World, 'sources' | 'table'>): ReadonlySet<string> {
+  return kept(world.table, `${UNIT}/floor and action targets for failed files`, () => {
+    const targets = takesOf(world.sources, world.table, UNIT).flatMap((t) => t.parts);
+    const floors = thingsOf(world.sources, UNIT).filter((t) => !t.solid.moves && FLOOR_KINDS.includes(t.solid.kind));
+    return new Set([...targets, ...floors].map((t) => t.part));
+  }, world.sources);
+}
+
 export const drawing: FolderDrawing<RootsSlot | undefined> = {
   slot: grey.slot,
   draw: (part, tick, world) => {
     const downM = part?.sink?.downM ?? 0;
     const made = new Set<string>();
     const list: DrawThing[] = [];
+    const eligible = fallbackParts(world);
     for (const thing of grey.draw(part, tick, world)) {
       if (thing.is !== 'standin') { list.push(thing); continue; }
       const built = builtOf(world.sources, thing.part, downM);
       // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
       if (!built) list.push(thing);
-      else if (!made.has(thing.part)) { made.add(thing.part); list.push(built); }
+      else if (!made.has(thing.part)) {
+        made.add(thing.part);
+        // The grey drawing has already removed cut things and lowered the rest.
+        const match = eligible.has(thing.part) && built.part === thing.part && built.unit === UNIT && thing.unit === UNIT &&
+          built.piece === undefined && thing.piece === undefined && built.standIn === false && thing.standIn === true;
+        list.push(match ? { ...built, failedStandIn: thing } : built);
+      }
     }
     // The dressing carries no state: it is drawn at every state, and goes down with the hall.
     for (const d of bake.dressing) {

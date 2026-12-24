@@ -339,6 +339,88 @@ describe('the cut webs, held in the way until the spider has fallen (kit/addenda
     const fallen = follow(mechanism, follow(mechanism, atCut, world, hit.from), world, hit.toWhenDown!);
     expect(names.some((name) => solidAt(fallen).includes(name))).toBe(false);
   });
+  it('keeps one world box per remaining footing, curtain or mural, including the held webs until the way opens', () => {
+    const eligible = [
+      'Floor slabs', 'Hanging roots, thick, near left', 'Hanging roots, thin, across the hall',
+      'Hanging roots, thick, right (over the murals)', 'Murals on the right wall', 'Webs across the far end',
+    ].map((name) => partId(UNIT, name));
+    const [floor, left, thin, right, mural, webs] = eligible;
+    expect(held.parts).toContain(webs);
+
+    type Slot = ReturnType<typeof mechanism.rest>;
+    function check(w: World, slot?: Slot, showOrder = false) {
+      const boxes = standInsOf(grey.draw(slot, 0, w)).filter((s) => eligible.includes(s.part));
+      const page = drawing.draw(slot, 0, w);
+      const models = page.filter((t) => t.is === 'model');
+      expect(page.filter((t) => t.is === 'words' && t.id === orderPart.part)).toHaveLength(showOrder ? 1 : 0);
+      const active = boxes.map((s) => s.part).sort();
+      expect(models.filter((m) => m.failedStandIn !== undefined).map((m) => m.part).sort()).toEqual(active);
+      expect(models.filter((m) => eligible.includes(m.part)).map((m) => m.part).sort()).toEqual(active);
+      expect(standInsOf(page).filter((s) => eligible.includes(s.part))).toEqual([]);
+      for (const box of boxes) {
+        const model = models.find((m) => m.part === box.part)!;
+        expect(model).toMatchObject({ unit: UNIT, standIn: false });
+        expect(model.piece).toBeUndefined();
+        expect(box).toMatchObject({ is: 'standin', standIn: true, unit: UNIT, shape: { kind: 'box' } });
+        expect(box.piece).toBeUndefined();
+        expect(model.failedStandIn, box.part).toEqual(box);
+        const solid = areaOf(w.sources, UNIT).solids.find((s) => partId(UNIT, s.name) === box.part)!;
+        const [x, y, z] = solid.centre;
+        const down = slot?.sink?.downM ?? 0;
+        expect(box.shape).toEqual({ kind: 'box', size: solid.size });
+        expect(box.pose.p).toEqual([x, y - down, z]);
+        expect(model.pose.p).toEqual([0, 0 - down, 0]);
+      }
+      expect(active).toContain(floor);
+      expect(active).toContain(mural);
+      return active;
+    }
+
+    for (const { world: w } of eitherWidth) {
+      expect(check(w)).toEqual([...eligible].sort());
+      const sink = { fromM: 0, downM: sources.config.walk.eyeHeightM };
+      expect(check(w, { ...mechanism.rest(w), sink })).toEqual([...eligible].sort());
+    }
+
+    const curtain = rows.find((r) => r.by === BY_WALKER && r.thing === 'roots')!;
+    const light = rows.find((r) => r.by === BY_WALKER && r.thing === 'murals')!;
+    const passage = rows.find((r) => r.by === BY_WALKER && r.thing === 'thin roots')!;
+    const skip = rows.find((r) => r.from === curtain.from && r.to === passage.from)!;
+    const onward = rows.find((r) => r.from === light.to && r.to === passage.from)!;
+    function take(slot: Slot, row: typeof curtain): Slot {
+      expect(slot.at).toBe(row.from);
+      return { ...mechanism.on(slot, row, world), at: row.to };
+    }
+    const at = (state: string) => slotAt(mechanism, world, seed, state);
+    const start = at(curtain.from);
+    expect(check(world, start)).toEqual([...eligible].sort());
+    const uncovered = take(start, curtain);
+    const seen = [floor, thin, mural, webs].sort();
+    expect(check(world, uncovered)).toEqual(seen);
+    const lit = take(uncovered, light);
+    expect(check(world, lit, true)).toEqual(seen);
+    const ahead = take(lit, onward);
+    expect(check(world, ahead)).toEqual(seen);
+    expect(check(world, take(ahead, passage))).toEqual([floor, mural, webs].sort());
+    const past = take(start, skip);
+    expect(check(world, past)).toEqual([...eligible].sort());
+    expect(check(world, take(past, passage))).toEqual([floor, left, right, mural, webs].sort());
+
+    const atCut = at(cut.to);
+    expect(check(world, atCut)).toContain(webs);
+    for (const state of fight) expect(check(world, at(state)), state).toContain(webs);
+    const setbacks = rows.filter((r) => r.by === BY_DANGER);
+    expect(setbacks.length).toBeGreaterThan(0);
+    for (const row of setbacks) {
+      const back = system.putBack!(follow(mechanism, atCut, world, row.from), { world, row } as never);
+      expect(check(world, back), row.id).toContain(webs);
+    }
+    const open = follow(mechanism, follow(mechanism, atCut, world, hit.from), world, hit.toWhenDown!);
+    expect(check(world, open)).not.toContain(webs);
+    expect(check(world, at(world.table.last))).not.toContain(webs);
+    expect(check(world)).toEqual([...eligible].sort());
+  });
+
   /** The box of a shape that stands square to the hall. */
   const span = (shape: Shape): { min: number[]; max: number[] } | undefined =>
     shape.kind === 'box' && shape.turnYDeg === 0 ? { min: shape.centre.map((c, i) => c - shape.size[i] / 2), max: shape.centre.map((c, i) => c + shape.size[i] / 2) } : undefined;
