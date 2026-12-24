@@ -92,6 +92,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 4:48 AM MT. Keep the first uncoached visit intact through the actual ending, restart and fresh Landing. Later, check the transfer of the one boat from Landing to Escape and the moving deck on successful, slow and failed loads. Review change only.
 - Open step: Dec 24, 5:41 AM MT. Preserve the uncoached first visit through the actual ending, restart and fresh Landing. Only later, compare the three moving logs on ordinary, slow and failed loads, including after a cut and the second setback. Review change only.
 - Open step: Dec 24, 6:34 AM MT. Preserve the unaided visit through the ending, restart and fresh Landing first. Later, check four ring releases, right-side targeting and the sinking doorway on normal and failed loads. Review only.
+- Open step: Dec 24, 7:29 AM MT. Preserve the unaided first visit through the ending, restart and fresh Landing. Then check the Crossing on normal and failed loads. Compare walking with a full run. The second step may be missed at some approaches. Prediction only.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -482,6 +483,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 4:48 AM MT. No new capture. Latest Pictures 1 and 2 show the earlier cleared Boardwalk and open Gate. Preview 06 is a silent, stepped rehearsal with stand-ins, 11:26. None shows the deck change.
 - Dec 24, 5:41 AM MT. Earlier unmarked Latest Pictures 1 and 2 show the Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. No new capture. None shows the Log Run change.
 - Dec 24, 6:34 AM MT. Latest Pictures 1 and 2: earlier unmarked views of the Boardwalk after the cut and the open Gate. Preview 06: silent, stepped 11:26 rehearsal with stand-ins. No new capture. None shows this Flooded Room change.
+- Dec 24, 7:29 AM MT. No new capture. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. None shows the Crossing change.
 
 ## Clock
 
@@ -761,6 +763,8 @@ none
 - Dec 24, 4:48 AM MT. The substitute deck uses the walking floor, not the top of the hull box. Attach it to the existing Escape boat only. Keep the ordinary pose and the failure report. Leave the transfer, boarding, motion, timing, landing and E15 unchanged.
 
 - Dec 24, 6:34 AM MT. Use the moving shape's world position for a failed Flooded Room model, never the displacement meant for the model. Leave grip selection, ring order, catches and door collision unchanged pending play.
+
+- Dec 24, 7:29 AM MT. Use one stepped shape for the broken descent and the existing bed box for missing Crossing models. Keep them inside their respective model entries. Do not change how the walker moves on the strength of a calculation alone.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1796,6 +1800,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - After that visit, check one boat at Landing before the transfer and one waiting on the return. Compare normal, delayed, read failure and parse failure separately. Only a failed required model with no retained boat should show a substitute. Check the deck height through departure, ending and restart. Retain diagnostics. No stale or duplicate deck.
 - Only after that visit, check each Log Run body on a required read or parse failure, with and without a retained model. A pending request, spare or rope failure alone must not add another log. Check the cut log on the floor, the others moving aside after two setbacks, the return, lowering and restart. Keep diagnostics.
 - Later Flooded Room visits: compare ordinary, slow, spare and failed required loads, with and without a retained model. Check both hands, wrong order, release, closest ring, door clearance, lowering and restart. Keep diagnostics. No duplicates.
+- Later Crossing visits: separate a hidden top from a missing model. Check the stairs and bed singly and together on ordinary, smaller, pending, spare and failed required loads. Keep diagnostics. Compare requested and actual movement at the second step, including any sideways slide. Check return and restart.
 
 ## Review items not done
 
@@ -1863,6 +1868,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 4:48 AM MT. Readers idle, orders closed. No gameplay merge, deployment, game, automated test, paid call, capture or GPU submission. Earlier GPU shutdown and cost UNKNOWN. The 15-minute Mountain Time wake is active. Skip overlaps.
 - Dec 24, 5:41 AM MT. Both readers idle, orders closed. No gameplay merge, deployment, game, automated test, paid call, capture or GPU submission. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 - Dec 24, 6:34 AM MT. Both readers idle. No open order, game, automated test, gameplay merge, deployment, paid call or GPU submission. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
+- Dec 24, 7:29 AM MT. Readers idle, orders closed. No gameplay merge, deployment, game, project test, new GPU submission, capture or paid call. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2211,6 +2217,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 6:09 AM MT | LARCH4299-P | Returned the moving-shape change as text. Idle. |
 | aspen4273_reader | Dec 24, 6:09 AM MT | ASPEN4299-P | Returned the companion case as text. Idle. |
 | Lead | Dec 24, 6:34 AM MT | CANOPY4299-L | Verified both GitHub files, prior test lines, types, positions and ring contact geometry. No open order. |
+| larch4273_reader | Dec 24, 6:58 AM MT | LARCH4300-D | Returned the Crossing drawing proposal as text. Idle. |
+| aspen4273_reader | Dec 24, 6:58 and 7:04 AM MT | ASPEN4300-T and ASPEN4300-B | Returned the geometry and cache cases as text. Idle. |
+| Lead | Dec 24, 7:29 AM MT | CYPRESS4300-L | Verified both GitHub files. Compared the stair profile, deck sightlines and floor support. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2327,6 +2336,7 @@ none
 - Dec 21, 2026, 9:41 PM MT. Verified agent/boardwalk-first-draw at 1ae2b5487af2a3df5889f2f97b77216bf4f04421, tree 2f757f871f636aeefcf30e2d4ae40462fd1f7e47, parent e934860102. Verified agent/headset-frame-stop at b150e11954186debf53e10c90ee72efff2ed60b8, tree 84185d5229a240f9d198d4a8bd4a27e2723a8f47, parent 1ae2b5487a. Main fetched and merged at a9462f954f. Only this record differs from gameplay 348483bb34.
 - Dec 24, 2026, 5:41 AM MT. Verified agent/visit-log-motion at 694aa496603a23a13ff89551cb33d0741128a657, tree f2a831de97839a2309b8ef7929b203f3acc18cf5, sole parent d2e5bda3d3. Main fetched and merged at 1953adeddc. Records only on main.
 - Dec 24, 2026, 6:34 AM MT. Verified agent/visit-flooded-motion at 239fe254e088b11a17e4aabcfec58d288b72c938, tree 73991a01a32f54ef6cea552866a78f67d9b4488c, sole parent 694aa49660. Main fetched and merged at 6197789724. Records only on main.
+- Dec 24, 2026, 7:29 AM MT. Verified agent/visit-crossing-footing at c12c9c57ba1fc5034bc79498f0f0696c7cd5842b, tree 0b35cacdc0298fa0ebbff492d60a6b26897706cb, sole parent 239fe254e0. Main fetched and merged at e56d60e913. Records only on main.
 
 ## Session log
 
@@ -6163,6 +6173,21 @@ Earlier entries preserved:
 - No game or suite ran. This exact revision still owes all 401 quick files including logs.test.ts and 95 slow files including 18 movement files, made.test.ts, first-view-page and why-no-session-page. Each slow file alone with VITEST_MAX_WORKERS=1. No earlier results transfer.
 - No new GPU work sent or returned. Earlier setup failed to write output, not a refusal. Earlier shutdown and charges UNKNOWN. Require cloud hardware evidence before capture. Quality paused, 95.955078 of 156 hours used, 60.044922 left. No new rating. Verified 69 distinct ledger charges and running totals: 1,937 of 3,000 credits. No new spend.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4298.md.
+
+### Dec 24, 2026, 7:29 AM MT · The Crossing from the deck
+
+- Phase 2. Keep the unaided first visit private and intact, from before readiness or Begin through the actual ending, restart and fresh Landing. Boarding is not the ending. Save partial attempts before offering hints.
+- Keep the visit's own Mountain Time, device, page, mode, clean revision, configuration, layout and inventory. No independent proof yet of offline isolation with loopback, read-only inputs and sandboxed hardware graphics. Hosted revision and physical results UNKNOWN. Keep local, guided, hosted, emulated and headset evidence separate. QA 4, 9–11, 17 and 19 open.
+- CYPRESS4300-L: [Crossing review](https://github.com/BrandonChurch93/Swamp-Temple-Expedition/commit/c12c9c57ba1fc5034bc79498f0f0696c7cd5842b). Verified GitHub revision, parent, tree, both blobs and scope. Added one nested seven-step profile and a separate bed box. Only a required read or parse failure without a retained model should draw the appropriate substitute. Do not duplicate the model or hide the diagnostic.
+- No change to ordinary order, posts, fallen head, mound, water, ripples, disc, file loader, motion or collision. Retained all 520 test lines and added two cases. Neither ran. The earlier source comparison reported zero TypeScript diagnostics. A separate follow-up stopped before diagnostics because I repeated the Crossing entry instead of listing Log Run. No independent second type result and no project failure inferred.
+- MEASURED from the layout: 0.80 m across, 0.65 m along seven treads. Eight 0.1875 m drops from deck to bed. Five tread tops are underwater. The rectangular deck covers 50 mm of the first tread. From 0.60 m back with eyes 1.65 m high, neither dry top clears the deck.
+- From 0.30 m back, 8.77 and 57.87 mm of the dry tops clear both the deck and nearer noses. Projection and a separate angle check agree within 0.005 mm on 100,000 samples across five eye positions. Not an image, headset pose or proof of visibility.
+- The first tread's join with the deck extends support by 50 mm beyond that tread. The second level then supports only 42.857 mm on the centre line. At 60 ticks/s a dry full run requests 43.333 mm per tick, a walk 21.667 mm. The narrow interval where a request could pass over level 2 is 0.476 mm.
+- Of 9,100 offsets at each speed, 100 at full run and none walking would request a 0.375 m drop instead of 0.1875 m. The limit is 0.25 m. These are calculated endpoints, not failed playthroughs or visitor probabilities. The support and movement rules checked are common to the gameplay base and review.
+- Later controlled check from the existing stop, z = 40.60 m: at 2.5 degrees either side of straight, compare pushes 16 and 17 with 2 and 3 degrees. Record actual floor, depth, input and response, including lateral slide. Compare the ordinary model and the substitute separately. No change to movement pending evidence.
+- The exact review head still owes all 401 quick and 95 slow files, including 18 movement files. Run each slow file alone with VITEST_MAX_WORKERS=1 when cleared. No results transfer. No merge, deployment or play.
+- No GPU work sent or returned this turn. Earlier setup failed to write output before submission, not a refusal. Earlier shutdown and charges UNKNOWN. Require hardware proof before capture. No new score. Quality clock paused at 95.955078 of 156 hours, 60.044922 left.
+- Reconciled 69 distinct kept charges and running totals: 1,937 of the 3,000 ElevenLabs credits. No new spend. Records only. Handoff: out/work/dec19-0905-instruments/resume4300.md.
 
 ### Dec 24, 2026, 6:34 AM MT · Keeping the rings and the doorway aligned
 
