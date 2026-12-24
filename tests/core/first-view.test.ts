@@ -415,6 +415,154 @@ describe('the first view\'s states', () => {
     };
   };
 
+  it('requires both the end of loading and a returned picture, in either order', () => {
+    for (const order of ['draw first', 'line first', 'already ready']) {
+      const { doc, view, calls } = stood();
+      view.sessionOffered(true);
+      if (order === 'already ready') {
+        view.lineGone(true);
+        expectStarts(doc, 'ready');
+      }
+      view.pictureLost();
+      if (order === 'draw first') view.pictureDrawn();
+      if (order === 'line first') view.lineGone(true);
+      expect(view.stands).toBe(true);
+      expect(doc.at(ids.view).hidden).toBe(false);
+      if (order !== 'draw first') expect(doc.at(ids.say).textContent).toBe(copy.PICTURE_WAIT_WORDS);
+      for (const id of [ids.begin, ids.onScreen]) {
+        expect(doc.at(id).getAttribute('aria-disabled')).toBe('true');
+        doc.at(id).send('click');
+      }
+      const starts = () => calls.filter((c) => ['pressed', 'uncover', 'enterSession'].includes(c));
+      expect(starts()).toEqual([]);
+      if (order === 'draw first') view.lineGone(true);
+      else view.pictureDrawn();
+      expect(view.state).toBe('ready');
+      expectStarts(doc, 'ready');
+      expect(doc.at(ids.say).textContent).toBe(copy.READY_WORDS);
+      expect(view.stands).toBe(true);
+      expect(starts()).toEqual([]);
+      doc.at(ids.onScreen).send('click');
+      expect(starts()).toEqual(['pressed', 'uncover']);
+    }
+  });
+
+  it('checks either press before the loss event and remembers that loss until a draw', () => {
+    for (const first of [ids.begin, ids.onScreen]) {
+      let lost = false;
+      const { doc, view, calls } = stood({ pictureLost: () => lost });
+      view.sessionOffered(true);
+      view.lineGone(true);
+      calls.length = 0;
+      lost = true;
+      doc.at(first).send('click');
+      expect(calls).toEqual([]);
+      expect(doc.at(ids.say).textContent).toBe(copy.PICTURE_WAIT_WORDS);
+      lost = false;
+      // No event has reached the view. Seeing the live context back cannot clear the hold.
+      view.lineGone(true);
+      for (const id of [ids.begin, ids.onScreen]) {
+        expect(doc.at(id).getAttribute('aria-disabled')).toBe('true');
+        doc.at(id).send('click');
+      }
+      expect(calls).toEqual([]);
+      expect(view.stands).toBe(true);
+      expect(doc.at(ids.say).textContent).toBe(copy.PICTURE_WAIT_WORDS);
+      view.pictureDrawn();
+      expectStarts(doc, 'ready');
+      expect(doc.at(ids.say).textContent).toBe(copy.READY_WORDS);
+      expect(calls.filter((c) => !c.startsWith('setSmooth'))).toEqual([]);
+    }
+  });
+
+  it('does not reopen either door when a pending headset request is refused during loss', async () => {
+    const calls: string[] = [];
+    const pending = door(calls);
+    const { doc, view } = stood({
+      enterSession: pending.enterSession,
+      pressed: () => { calls.push('pressed'); },
+      uncover: () => { calls.push('uncover'); },
+    });
+    view.sessionOffered(true);
+    view.lineGone(true);
+    doc.at(ids.begin).send('click');
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    view.pictureLost();
+    await pending.answer(false);
+    for (const id of [ids.begin, ids.onScreen]) {
+      expect(doc.at(id).getAttribute('aria-disabled')).toBe('true');
+      doc.at(id).send('click');
+    }
+    expect(doc.at(ids.say).textContent).toBe(copy.PICTURE_WAIT_WORDS);
+    expect(view.stands).toBe(true);
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    view.pictureDrawn();
+    expectStarts(doc, 'ready');
+    expect(doc.at(ids.say).textContent).toBe(copy.READY_WORDS);
+    expect(calls).toEqual(['pressed', 'enterSession']);
+    doc.at(ids.onScreen).send('click');
+    expect(calls).toEqual(['pressed', 'enterSession', 'pressed', 'uncover']);
+  });
+
+  it('a returned picture cannot revive a failed start', () => {
+    const { doc, view, calls } = stood();
+    view.sessionOffered(true);
+    view.lineGone(true);
+    view.pictureLost();
+    view.failed();
+    calls.length = 0;
+    view.pictureDrawn();
+    view.lineGone(true);
+    doc.at(ids.begin).send('click');
+    doc.at(ids.onScreen).send('click');
+    expect(view.state).toBe('failed');
+    expect(doc.at(ids.controls).hidden).toBe(true);
+    expect(doc.at(ids.sentence).hidden).toBe(false);
+    expect(doc.at(ids.sentence).textContent).toBe(copy.CANNOT_START_WORDS);
+    expect(calls).toEqual([]);
+  });
+
+  it('hands a granted session the live picture loss, or the remembered loss without a probe, exactly once', async () => {
+    for (const grant of ['still lost', 'restored', 'no probe'] as const) {
+      let lost = false;
+      const calls: string[] = [];
+      const reported: boolean[] = [];
+      const pending = door(calls);
+      const { doc, view } = stood({
+        ...(grant === 'no probe' ? {} : { pictureLost: () => lost }),
+        pressed: () => { calls.push('pressed'); },
+        enterSession: pending.enterSession,
+        uncover: (pictureLost) => { calls.push('uncover'); reported.push(pictureLost); },
+      });
+      view.sessionOffered(true);
+      view.lineGone(true);
+      doc.at(ids.begin).send('click');
+      expect(view.state).toBe('entering');
+      lost = true;
+      view.pictureLost();
+      expect(view.stands).toBe(true);
+      expect(doc.at(ids.view).hidden).toBe(false);
+      expect(doc.at(ids.say).textContent).toBe(copy.PICTURE_WAIT_WORDS);
+      expect(calls).toEqual(['pressed', 'enterSession']);
+      expect(reported).toEqual([]);
+      // The context can return before the grant without a flat frame or another press.
+      if (grant === 'restored') lost = false;
+      await pending.answer(true);
+      const begunOnce = () => {
+        expect(reported, grant).toEqual([grant !== 'restored']);
+        expect(calls, grant).toEqual(['pressed', 'enterSession', 'uncover']);
+        expect(view.state).toBe('begun');
+        expect(view.stands).toBe(false);
+        expect(doc.at(ids.view).hidden).toBe(true);
+        expect(doc.at(ids.say).textContent).toBe('');
+        for (const id of UNDER_FIRST_VIEW) expect(doc.at(id).getAttribute('inert')).toBeNull();
+      };
+      begunOnce();
+      lost = false;
+      view.pictureDrawn();
+      begunOnce();
+    }
+  });
   it('the walk waits for the walker in a headset too: Begin asks the session inside its press, and the cover stays until the session is entered; then it goes, once', async () => {
     const calls: string[] = [];
     const asked = door(calls);

@@ -10,6 +10,7 @@
 //              until the world has a heavy view of its own.
 // What is not built says so in what a call returns (`placeholder`, `standIn`, `notBuilt`); no call returns
 // a number, camera, shot or event that was not computed.
+import { PICTURE_LOST_WORDS } from '../copy.ts';
 import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
@@ -212,6 +213,13 @@ export interface StartOptions {
    * mouse. Where the page gives none, the walk begins with the display's first frame, as it did.
    */
   covered?(): boolean;
+  /** Only the visitor's first view. Review and other callers keep the normal notice. */
+  firstPicture?: {
+    readonly stands: boolean;
+    readonly waitingForPicture: boolean;
+    pictureLost(): void;
+    pictureDrawn(): void;
+  };
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -1139,10 +1147,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const current = { session: inSession, lost: renderer!.lost, givenBacks: renderer!.givenBacks };
     const frame = graphicsFrame(graphics, current, elapsed, clock.tickSeconds);
     graphics = current;
+    const first = o.firstPicture?.stands ? o.firstPicture : null;
+    if (first && (current.lost || frame.restore)) first.pictureLost();
     if (frame.countLoss) {
       shown.lost += 1;
-      if (current.lost) {
-        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
+      if (current.lost && !first) {
+        const words = PICTURE_LOST_WORDS;
         if (o.tell) o.tell(words);
         else note(words);
       }
@@ -1152,7 +1162,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       buffersNew = true;
       // The old shadow map went with the context. The next flat draw still owes its graphics check.
       if (inSession) spare.begin();
-      o.tell?.(null);
+      if (!first) o.tell?.(null);
     }
     return frame.elapsed;
   };
@@ -1891,6 +1901,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (mode === 'autopilot' && takeAsked === null) note(notBuilt().performer);
   if (drawsWorld && seam!.drawings.length === 0) note(notBuilt().things);
   drawAt(0, { kind: 'live' });
+  if (o.firstPicture?.stands && renderer!.lost) o.firstPicture.pictureLost();
   countShown();
   window.addEventListener('resize', afterRest(() => void fillWindow(), config.engine.windowResizeRestMs));
   // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
@@ -1926,7 +1937,18 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           if (keeping) return;
         }
         drawing = true;
+        const first = o.firstPicture?.stands ? o.firstPicture : null;
+        const returning = first?.waitingForPicture;
+        const checkedByDraw = buffersNew;
         drawAt(secondsNow(), { kind: mode }, visitorMode);
+        if (first) {
+          if (renderer!.lost || renderer!.givenBacks !== graphics.givenBacks) first.pictureLost();
+          else if (returning) {
+            // A press or event may have noticed a loss before the loop sampled it.
+            if (!checkedByDraw) renderer!.checkGraphics();
+            if (!renderer!.lost) first.pictureDrawn();
+          }
+        }
       } catch (e) {
         // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
         // What was drawn last stays on the canvas under the notice; state() names the fault from here on.
