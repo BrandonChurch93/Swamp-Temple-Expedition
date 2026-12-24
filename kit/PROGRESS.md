@@ -95,6 +95,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 7:29 AM MT. Preserve the unaided first visit through the ending, restart and fresh Landing. Then check the Crossing on normal and failed loads. Compare walking with a full run. The second step may be missed at some approaches. Prediction only.
 - Open step: Dec 24, 8:29 AM MT. Preserve the first unaided visit through the ending, restart and fresh Landing. Only later compare both routes through the Hall of Roots and whether the lantern reveals a readable clue. No live change.
 - Open step: Dec 24, 9:23 AM MT. Preserve an unaided visit through the actual ending, restart and fresh Landing first. Later compare carrying a still blade with swinging it during a step or turn. The spider change is separate from the live game.
+- Open step: Dec 24, 10:15 AM MT. Keep the first ordinary visit uncoached through the ending, restart and fresh Landing. Then distinguish a low root from a missing model at the Heart altar. The change is on a review branch, not the live page.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -488,6 +489,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 7:29 AM MT. No new capture. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. None shows the Crossing change.
 - Dec 24, 8:29 AM MT. Latest Pictures 1 and 2: the Boardwalk after the cut and the open Gate. Preview 06: silent, stepped 11:26 rehearsal with stand-ins. These earlier captures do not show the Hall of Roots change.
 - Dec 24, 9:23 AM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. None shows the spider change.
+- Dec 24, 10:15 AM MT. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. No new render. None shows the Heart change.
 
 ## Clock
 
@@ -771,6 +773,7 @@ none
 - Dec 24, 7:29 AM MT. Use one stepped shape for the broken descent and the existing bed box for missing Crossing models. Keep them inside their respective model entries. Do not change how the walker moves on the strength of a calculation alone.
 - Dec 24, 8:29 AM MT. Reuse each remaining floor or action box in the Hall of Roots only if its required model fails without a retained copy. Keep the order clue separate from mural paint. A calculated reach or sheet width does not justify changing the walk.
 - Dec 24, 9:23 AM MT. Compare consecutive blade positions in the walker's own frame when judging the swing. Still use world position for contact and world motion during the wait and quiet approach. Keep reach, timing and recovery unchanged.
+- Dec 24, 10:15 AM MT. If the whole root model fails to load and no earlier model can be kept, use one low root rather than the full box across the idol. Keep the action box, cut pieces, lowering, hand controls and lighting unchanged.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1809,6 +1812,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Later Crossing visits: separate a hidden top from a missing model. Check the stairs and bed singly and together on ordinary, smaller, pending, spare and failed required loads. Keep diagnostics. Compare requested and actual movement at the second step, including any sideways slide. Check return and restart.
 - Later Hall of Roots visits: compare the open gap with cutting the curtains. Test the lantern response and the words separately. Check missing, pending and retained models, cut persistence, held webs through a setback, release, lowering, return and restart. Keep the original first visit uncoached.
 - Later spider checks: compare a held pose during a run, turn, lean, lowering and shared step with a genuine stroke during a retreat. Separate thumbstick motion from room tracking. Use synthetic input for opposing movements. Check the first open tick, a slow sweep, held contact, release, repeat, recovery, return and restart.
+- Later Heart checks: separate the original grey box, a pending file, a loaded or retained model, a confirmed failure and a cut. Compare the approach with the stop, looking level and down. Check the accepted swing, the fall, an unsuccessful grip, a fresh grip, water on pickup, the last look back and restart.
 
 ## Review items not done
 
@@ -1879,6 +1883,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 7:29 AM MT. Readers idle, orders closed. No gameplay merge, deployment, game, project test, new GPU submission, capture or paid call. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 - Dec 24, 8:29 AM MT. Both readers idle. No open order, gameplay merge, deployment, project test, game, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Active wake every 15 minutes Mountain Time. Skip overlaps.
 - Dec 24, 9:23 AM MT. Two readers idle. Orders closed. No gameplay merge, deployment, launch, project test, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
+- Dec 24, 10:15 AM MT. Both readers idle. Orders closed. No project test, game launch, gameplay merge, deployment, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Confirmed active 15-minute Mountain Time wake. Skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2236,6 +2241,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 8:55 AM MT | LARCH4302-S | Returned the spider motion proposal as text. Idle. |
 | aspen4273_reader | Dec 24, 8:56 AM MT | ASPEN4302-T | Returned the movement checks as text. Idle. |
 | Lead | Dec 24, 9:23 AM MT | OSIER4302-L | Verified the review revision, strict source comparison and movement thresholds. No open order. |
+| larch4273_reader | Dec 24, 9:53 AM MT | LARCH4303-D | Returned the Heart drawing change as text. Idle. |
+| aspen4273_reader | Dec 24, 9:54 AM MT | ASPEN4303-T | Returned the Heart drawing checks as text. Idle. |
+| Lead | Dec 24, 10:15 AM MT | FEN4303-L | Verified the review revision, source comparison, sightlines and approach distances. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2355,6 +2363,7 @@ none
 - Dec 24, 2026, 7:29 AM MT. Verified agent/visit-crossing-footing at c12c9c57ba1fc5034bc79498f0f0696c7cd5842b, tree 0b35cacdc0298fa0ebbff492d60a6b26897706cb, sole parent 239fe254e0. Main fetched and merged at e56d60e913. Records only on main.
 - Dec 24, 2026, 8:29 AM MT. Verified agent/visit-roots-passage at a73387e797bb44a44b609b41d04a22fccdef4243, tree 8753e1a88a242974b59bc5acfc5422a2ad4cdabb, sole parent c12c9c57ba. Main fetched and merged at f75e628ea5. Records only on main.
 - Dec 24, 2026, 9:23 AM MT. Verified agent/visit-spider-motion at 9e7573d67ef55e4e8b70e3c07ccdf7fee3ba2020, tree a64e8c886e507008c02f8ede2ea8d47073c16768, sole parent a73387e797. Main fetched and merged at e32ed0cb35. Records only on main.
+- Dec 24, 2026, 10:15 AM MT. Verified agent/visit-heart-grip at f7258b80d98761306428cb9122e13497f865100e, tree eb985de8197081ae97fe53d3f51b84c87a283a31, sole parent 9e7573d67e. Main fetched and merged at 3387a92706. Records only on main.
 
 ## Session log
 
@@ -6191,6 +6200,18 @@ Earlier entries preserved:
 - No game or suite ran. This exact revision still owes all 401 quick files including logs.test.ts and 95 slow files including 18 movement files, made.test.ts, first-view-page and why-no-session-page. Each slow file alone with VITEST_MAX_WORKERS=1. No earlier results transfer.
 - No new GPU work sent or returned. Earlier setup failed to write output, not a refusal. Earlier shutdown and charges UNKNOWN. Require cloud hardware evidence before capture. Quality paused, 95.955078 of 156 hours used, 60.044922 left. No new rating. Verified 69 distinct ledger charges and running totals: 1,937 of 3,000 credits. No new spend.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4298.md.
+
+### Dec 24, 2026, 10:15 AM MT · Heart: keep a root across the base of the idol if the model fails
+
+- Phase 2. Still need a private, uninterrupted, uncoached visit from before readiness or Begin through the actual ending before restart, then restart and fresh Landing. Preserve early stops before giving help. Keep page, device, mode, Mountain Time, clean revision, configuration, layout and inventory from that visit. Do not substitute boarding for the ending or a guided run for hosted play.
+- MEASURED in source: review f7258b80d9 gives the uncut whole root a thin stand-in only for a failed read or parse with no retained model. A pending file is not a confirmed failure. No registered files still means the grey box. The original cache, falling pieces, reach, controls and light are unchanged.
+- MEASURED from the layout: the substitute is 0.80 m across and 0.06 m thick at (−0.10, 0.125, −46.72) m before lowering. At the main camera, close camera and standing stop, over 81%, 84% and 85% of the idol box height respectively lie above the upper tangent. Not mesh or pixel visibility. The close grey view hides the root box by design.
+- At the standing stop, facing straight ahead, the root lies 30.86° to 34.39° below level. The nominal 16:9 view extends only 21.50° below level. All 48 rim vertices fit looking 15° down. At the same height and heading on approach, the root fits at the altar boundary, starts to leave the level frame about 0.355 m farther on and is below it after about 0.519 m. Geometry only.
+- At the boundary the near face of the action box is 1.45 m ahead, versus 1.42 m for the nominal straight desktop tip. At the stop the face is 0.50 m ahead. Check the actual swing from the preceding hand sample, not this length. An accepted cut frees the idol. Compare the pieces at the cut, halfway and after 72 ticks. Taking the idol starts the flood.
+- Verified both GitHub blobs, the saved change and the 295 earlier test lines. Strict TypeScript 5.9.3 without emission: 291 roots, 1,124 inputs, zero diagnostics before and after. Across 15 selected test sources, 368 to 369 cases and 2,651 to 2,679 expectation sites. Counts only. The test lists were checked separately, not in the compiler input set.
+- All 401 quick and 95 slow files still due on the exact review revision, including the new Heart case, the spider case and 18 walk and performer slow files. Each slow file alone with VITEST_MAX_WORKERS=1 when cleared. No project test ran. No gameplay merge or deployment.
+- No GPU work submitted or returned this turn. Earlier cloud setup failed to write output before submission, not a refusal. Earlier shutdown and charges UNKNOWN. Require hardware evidence before capture. Clock paused at 95.955078 of 156 quality hours used, 60.044922 left. No new score.
+- Reconciled 69 distinct kept charges and every running total: 1,937 of 3,000 ElevenLabs credits. Spending stopped. Records only. Handoff: out/work/dec19-0905-instruments/resume4303.md.
 
 ### Dec 24, 2026, 9:23 AM MT · Spider encounter: carrying the tool versus swinging it
 
