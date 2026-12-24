@@ -748,6 +748,117 @@ describe('the spider: the acts it reports (the lead\'s ruling of Dec 3, 2026, 2:
     expect(ticks.flatMap((t) => t.events).filter((e) => e.kind === 'table' && e.event.kind === 'hit')).toEqual([]);
   });
 
+  it('counts the stroke relative to the walker, not running, turning or lowering the whole rig', () => {
+    const { world, ticks } = runs.onePlace;
+    const n = spiderNumbers(world);
+    const slot = (s: WorldState) => slotOf<SpiderSlot>(s, SPIDER);
+    const hits = (step: ReturnType<typeof stepState>) => step.events.filter((e) =>
+      e.kind === 'table' && e.event.kind === 'hit' && e.act === n.hit.act).length;
+    const reach = 0.7;
+    const held = (aheadM = reach) => inputsOf(world, { blade: { aheadM, highM: 1.1 } });
+    const margin = (s: WorldState) => {
+      const spider = slot(s);
+      const body = spiderShapes(spider, s.tick, world)[0];
+      return n.hitReachM + body.radiusM - len(sub(spider.blade!, body.centre));
+    };
+
+    const fast = n.hitSwingMps * world.tickSeconds;
+    const stride = world.sources.config.walk.runSpeedMps * world.tickSeconds;
+    expect(stride).toBeGreaterThan(fast);
+    // Settle the blade in range before the strike ends. Fork the same real opening for every motion.
+    const first = ticks.findIndex((t) => t.spider.action === 'standOff');
+    expect(first).toBeGreaterThan(n.strikeTicks);
+    let edge = ticks[first - n.strikeTicks].state;
+    for (let left = n.strikeTicks; left > 2; left--) {
+      const approach = held();
+      if (edge.walker.feet[2] > n.walkerFight[2] - 0.2) approach.move = { forward: 1, right: 0, run: true };
+      edge = stepState(world, edge, approach).state;
+    }
+    expect(slot(edge).action).toBe('strike');
+    expect(edge.walker.table.at).toBe(n.states.opening);
+    const arrive = stepState(world, edge, held()).state;
+    const open = stepState(world, arrive, held()).state;
+    expect(slot(open).action).toBe('standOff');
+    const ready = stepState(world, open, held()).state;
+    expect(margin(ready)).toBeGreaterThan(stride);
+
+    // At the last closed read only a real, ongoing stroke should suppress the first open read.
+    for (const ongoing of [false, true]) {
+      const prior = held(ongoing ? reach + stride : reach);
+      if (!ongoing) prior.move = { forward: 1, right: 0, run: true };
+      const last = stepState(world, edge, prior).state;
+      const stroke = held(reach + (ongoing ? 2 : 1) * stride);
+      const entering = stepState(world, last, stroke);
+      expect(hits(entering)).toBe(0);
+      expect(slot(entering.state).action).toBe('standOff');
+      expect(margin(entering.state)).toBeGreaterThan(0);
+      expect(hits(stepState(world, entering.state, stroke))).toBe(ongoing ? 0 : 1);
+    }
+
+    for (const motion of ['run', 'turn', 'lower', 'lean', 'sidestep', 'stroke'] as const) {
+      const ahead = motion === 'stroke' ? reach + stride : reach;
+      let input = held(ahead);
+      if (motion === 'run' || motion === 'stroke') input.move = { forward: -1, right: 0, run: true };
+      if (motion === 'turn') input.turnDeg = 6;
+      if (motion === 'lower') {
+        const lower = (pose: typeof input.head) => ({ ...pose, p: sub(pose.p, [0, stride, 0]) });
+        input = { ...input, head: lower(input.head), hands: { main: lower(input.hands.main), other: lower(input.hands.other) } };
+      }
+      if (motion === 'lean' || motion === 'sidestep') {
+        const shift = (pose: typeof input.head) => ({ ...pose, p: sub(pose.p, [-stride, 0, 0]) });
+        input.head = shift(input.head);
+        if (motion === 'sidestep') input.hands = { main: shift(input.hands.main), other: shift(input.hands.other) };
+      }
+      const moved = stepState(world, ready, input);
+      expect(hits(moved), motion).toBe(0);
+      expect(slot(moved.state).action).toBe('standOff');
+      expect(moved.state.walker.table.at).toBe(n.states.opening);
+      if (input.move.run) expect(moved.state.walker.feet[2] - ready.walker.feet[2]).toBeCloseTo(stride, 8);
+      if (motion === 'lean' || motion === 'sidestep') {
+        expect(len(sub(moved.state.walker.feet, ready.walker.feet)), motion).toBeCloseTo(stride, 8);
+      }
+      // The spider reads the previous tick's hand. Hold it there; do not swing it back.
+      const stay = { ...input, move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+      const read = stepState(world, moved.state, stay);
+      const movedM = len(sub(slot(read.state).blade!, slot(moved.state).blade!));
+      if (motion === 'stroke' || motion === 'lean') expect(movedM, motion).toBeCloseTo(0, 8);
+      else {
+        expect(margin(read.state), motion).toBeGreaterThan(0);
+        expect(movedM, motion).toBeGreaterThan(fast);
+      }
+      expect(hits(read), motion).toBe(motion === 'stroke' ? 1 : 0);
+      expect(hits(stepState(world, read.state, stay)), motion).toBe(0);
+    }
+
+    // A slower in-reach sweep earns one hit by distance alone.
+    const steps = Math.ceil(2 * n.sweepM / fast);
+    // Cross the threshold by a small margin, rather than relying on floating-point equality.
+    const by = n.sweepM / (steps - 0.25);
+    expect(by).toBeLessThan(fast);
+    let slow = ready;
+    let count = 0;
+    for (let i = 1; i <= steps + 2; i++) {
+      const next = stepState(world, slow, held(reach + i * by));
+      count += hits(next);
+      expect(count).toBe(i <= steps ? 0 : 1);
+      slow = next.state;
+    }
+
+    // The same distance made up of small rig turns is not a sweep.
+    let turning = ready;
+    let worldPath = 0;
+    for (let i = 0; i < steps + 2; i++) {
+      const next = stepState(world, turning, { ...held(), turnDeg: i % 2 ? -1 : 1 });
+      const d = len(sub(slot(next.state).blade!, slot(turning).blade!));
+      expect(d).toBeLessThan(fast);
+      expect(margin(next.state)).toBeGreaterThan(0);
+      expect(hits(next)).toBe(0);
+      worldPath += d;
+      turning = next.state;
+    }
+    expect(worldPath).toBeGreaterThan(n.sweepM);
+  });
+
   it('reports `light spider` once, as the lantern is held up to it while it is reared, and the spider flinches at that tick', () => {
     const { world, ticks } = runs.lantern;
     const n = spiderNumbers(world);

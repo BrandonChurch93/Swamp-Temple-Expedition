@@ -7,6 +7,7 @@
 // where it was planted until its place under the body has moved away from it, then it steps to that place, and
 // each leg is solved from its hip to its foot.
 import type { Quat, Vec3, World } from '../../walk/contract.ts';
+import type { Carrier } from '../../walk/geometry.ts';
 import { floorAt } from '../../walk/state.ts';
 import { add, bodyTurn, clamp, distFlat, ease, facing, headingOf, mix, mix3, quatAbout, quatTimes, solveLeg, sub, turned, type LegSolved } from '../math.ts';
 import { actOf, areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, pointsOf, routeIndex } from '../table.ts';
@@ -86,6 +87,8 @@ export interface SpiderSlot {
   lit: boolean;
   /** Where the middle of the machete's blade was at the tick before, to tell a swing from a blade that rests; null while no hand held it. */
   blade: Vec3 | null;
+  /** Body frame paired with the last blade midpoint, including the strike before a hit may count. */
+  carrier?: Required<Carrier>;
   /**
    * How far the hand has taken the blade within the hit's reach, in metres, tick on tick, since a hit may count (the spider
    * stands off, or has reared again by itself); what it goes out of reach is not counted. A sweep that long is a
@@ -93,7 +96,7 @@ export interface SpiderSlot {
    * Left out where it is 0.
    */
   sweptM?: number;
-  /** Where the walker's feet stood at the tick `blade` was read, kept while a hit may count: the sweep's path is the hand's own, less what his feet carried the blade. Left out otherwise. */
+  /** Feet at the last blade read while a hit could count. Only a continuing window can add sweep distance. */
   stood?: Vec3;
   /**
    * Set once the flood of the escape has risen (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3: "The flood

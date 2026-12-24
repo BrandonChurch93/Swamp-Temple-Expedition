@@ -41,7 +41,7 @@
 //              its body while it stands off or has reared again by itself: a swing of `hitSwingMps`, or a sweep,
 //              at whatever speed, whose path within that reach is `sweepM` long (./rig.ts; the deputy's note
 //              n3808, point 3: a hand at a desk must win with an ordinary sweep). The sweep's path is the
-//              hand's own: what his feet carry the blade is not counted.
+//              hand's own, as is the speed of a hit: carrying the blade with the body does not count.
 //   falls      the table comes to the state of the fallen spider, by the last `hit spider`, which this system reports.
 //   is taken   the table comes to the flood of the escape (./rig.ts, `floodFrom`): the water takes the fallen spider
 //              (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3). From then on it is not drawn, no hand hits
@@ -50,6 +50,7 @@
 // The cues of a beat that hangs on an act are set off by the walk with the act. The cues of a beat that hangs on a
 // state are set off here, at the tick the action begins and at the spider's place.
 import type { Moving, PutBackContext, System, TickContext, Vec3, World } from '../../walk/contract.ts';
+import { inRig, ownMoveM, type Carrier } from '../../walk/geometry.ts';
 import { spiderDropTicks } from '../../walk/timing.ts';
 import { add, bodyTurn, clamp, dist, distFlat, dot, facing, sub, turnBetween, turned } from '../math.ts';
 import { handsRead } from '../hands.ts';
@@ -160,6 +161,33 @@ function flooded(world: World, at: string, n: SpiderNumbers): boolean {
 /** True once the spider has given way to this walker: it has set him back `mercySetBacks` times in this visit. */
 export const gaveWay = (slot: SpiderSlot, n: Pick<SpiderNumbers, 'mercySetBacks'>): boolean => (slot.backs ?? 0) >= n.mercySetBacks;
 
+// Keep just the body and hand positions paired with this blade read, never a reference into another state.
+function bladeCarrier(walker: TickContext['before']['walker']): Required<Carrier> {
+  return {
+    rig: { p: [...walker.rig.p], yawDeg: walker.rig.yawDeg },
+    sunkM: walker.sunkM ?? 0,
+    head: { p: [...walker.head.p] },
+    hands: { main: { p: [...walker.hands.main.p] }, other: { p: [...walker.hands.other.p] } },
+  };
+}
+
+// A headset step moves the head and hands together inside the rig. A lean by itself must not swing a still blade.
+function bladeMoveM(now: Vec3, by: Required<Carrier>, was: Vec3, wasBy: Required<Carrier>): number {
+  const change = (p: Vec3, q: Vec3) => sub(inRig(p, by), inRig(q, wasBy));
+  const shift = change(by.head.p, wasBy.head.p);
+  const follows = (hand: 'main' | 'other') => {
+    const d = change(by.hands[hand].p, wasBy.hands[hand].p);
+    return distFlat(d, shift) < Math.hypot(d[0], d[2]);
+  };
+  if ((shift[0] !== 0 || shift[2] !== 0) && follows('main') && follows('other')) {
+    const onFeet = (c: Required<Carrier>): Carrier => ({
+      ...c, rig: { p: [c.head.p[0], c.rig.p[1], c.head.p[2]], yawDeg: c.rig.yawDeg },
+    });
+    return ownMoveM(now, onFeet(by), was, onFeet(wasBy));
+  }
+  return ownMoveM(now, by, was, wasBy);
+}
+
 function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   const { world, tick } = ctx;
   // The flood has taken it: nothing of it moves, is heard or is asked again.
@@ -187,26 +215,37 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
 
   // The hands (../hands.ts): a hit as the blade of the machete swings within reach of the body, the light as the lantern is held up to it.
   const hands = handsRead(ctx.before, world);
+  // World motion still interrupts the wait in the webs and the quiet approach below.
   const movedM = hands.blade !== null && slot.blade !== null ? dist(hands.blade, slot.blade) : 0;
   const swings = hands.blade !== null && slot.blade !== null && movedM >= n.hitSwingMps * world.tickSeconds;
   // A hit may count while the spider stands off, or has reared again by itself: its body is at its place then, not in a lunge.
-  const mayHit = at === n.states.opening && (slot.action === 'standOff' || (slot.action === 'rear' && slot.own));
-  // The hand's own move while a hit may count: the blade's, less what his feet carried it. His step is no sweep: a
-  // blade held out still hits nothing, however he walks with it.
-  const handM = mayHit && hands.blade !== null && slot.blade !== null && slot.stood !== undefined ? dist(sub(hands.blade, slot.blade), sub(ctx.before.walker.feet, slot.stood)) : 0;
-  const within = (swings || handM > 0) && hands.blade !== null && dist(hands.blade, shapes()[0].centre) <= n.hitReachM + shapes()[0].radiusM;
+  const exposed = slot.action === 'standOff' || (slot.action === 'rear' && slot.own);
+  const mayHit = at === n.states.opening && exposed;
+  // Pair the blade even during the strike, so the first open tick can tell a swing from a step.
+  const track = exposed || slot.action === 'strike';
+  const carrier = track && hands.blade !== null ? bladeCarrier(ctx.before.walker) : null;
+  const strokeM = carrier && slot.carrier && hands.blade !== null && slot.blade !== null
+    ? bladeMoveM(hands.blade, carrier, slot.blade, slot.carrier) : 0;
+  const fast = strokeM > 0 && strokeM >= n.hitSwingMps * world.tickSeconds;
+  // Only two consecutive eligible reads add distance. A prior fast stroke still debounces.
+  const handM = mayHit && slot.stood !== undefined ? strokeM : 0;
+  const within = (fast || handM > 0) && hands.blade !== null && dist(hands.blade, shapes()[0].centre) <= n.hitReachM + shapes()[0].radiusM;
   // A sweep: the path the hand has taken the blade within reach while a hit may count, at whatever speed. What it
   // goes out of reach is not counted, and does not start the path again.
-  const sweptM = mayHit ? (slot.sweptM ?? 0) + (within ? handM : 0) : 0;
-  const near = within && (swings || sweptM >= n.sweepM);
+  const sweptM = mayHit && hands.blade !== null ? (slot.sweptM ?? 0) + (within ? handM : 0) : 0;
+  const near = within && (fast || sweptM >= n.sweepM);
   const lit = hands.light !== null && hands.light[1] - ctx.before.walker.feet[1] >= n.lightHeightM && dist(hands.light, shapes()[1].centre) <= n.lightReachM + shapes()[1].radiusM;
   const hitNow = near && !slot.near && mayHit;
   // The light counts while the spider is reared: from when its body has risen, and once for each rear.
   const aimed = lit && at === n.states.rears && slot.action === 'rear' && t >= n.rearRiseTicks;
   const litNow = aimed && !slot.lit;
-  const { sweptM: _swept, stood: _stood, ...unswept } = now;
-  const feetThen = ctx.before.walker.feet;
-  now = { ...unswept, near, lit: aimed, blade: hands.blade, ...(mayHit ? { stood: [feetThen[0], feetThen[1], feetThen[2]] as Vec3 } : {}), ...(sweptM > 0 ? { sweptM } : {}) };
+  const { sweptM: _swept, stood: _stood, carrier: _carrier, ...unswept } = now;
+  now = {
+    ...unswept, near, lit: aimed, blade: hands.blade,
+    ...(carrier ? { carrier } : {}),
+    ...(mayHit ? { stood: [...ctx.before.walker.feet] as Vec3 } : {}),
+    ...(sweptM > 0 ? { sweptM } : {}),
+  };
 
   if (hitNow) {
     const r = ctx.act({ verb: n.hit.verb, thing: n.hit.thing }, { p: pose().p });
@@ -341,7 +380,12 @@ export const spiderSystem: System<SpiderSlot> = {
   putBack(slot: SpiderSlot, back: PutBackContext): SpiderSlot {
     const n = spiderNumbers(back.world);
     // The spider's own set-back: whole again, back up in the webs; it drops again a beat after the walker's return.
-    if (back.row.to !== n.states.webs) return slot;
+    if (back.row.to !== n.states.webs) {
+      // A placement elsewhere breaks the pair too. It is not another setback by the spider.
+      if (!slot.carrier && !slot.stood && !slot.sweptM) return slot;
+      const { carrier: _carrier, stood: _stood, sweptM: _swept, ...rest } = slot;
+      return { ...rest, near: false };
+    }
     // The count of its set-backs in this visit goes with it up into the webs.
     return { ...inWebs(back.world, back.tick, back.tick + spiderDropTicks(back.world)), backs: (slot.backs ?? 0) + 1 };
   },
