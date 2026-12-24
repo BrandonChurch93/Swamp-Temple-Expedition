@@ -16,6 +16,10 @@ import { bake, builtOf, greyOf, handedIn, handedInBy, madeBuildOf, madeFaults, w
 import { readsStandIn } from './made.ts';
 import { vi } from 'vitest';
 import { system, UNIT } from './system.ts';
+import type { HandsSlot } from '../../hands/shapes.ts';
+import { quatOfYaw, quatTimes, turnedBy } from '../../walk/geometry.ts';
+import { standIn } from '../logrun/blockout.ts';
+import { journalInHand } from './draw.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -96,6 +100,96 @@ describe('the made shapes of the side room', () => {
     // Every thing of the layout is still drawn once: as its made file or as its stand-in.
     for (const thing of thingsOf(sources, UNIT)) expect(list.filter((t) => 'part' in t && t.part === thing.part).length, thing.part).toBe(1);
   });
+  it('keeps just the eleven room boxes on their whole files, including after a move', () => {
+    const ids = [
+      ...Array.from({ length: 6 }, (_, i) => 'side-passage-step-up-' + (i + 1)),
+      'side-passage-floor-wet-end', 'side-passage-landing', 'cell-floor', 'raised-slab', 'journal-on-the-raised-slab',
+    ].map((name) => UNIT + '.' + name).sort();
+    const things = thingsOf(sources, UNIT);
+    const check = (list: DrawList, by: number[]) => {
+      const made = models(list);
+      expect(made.filter((m) => m.failedStandIn !== undefined).map((m) => m.part).sort()).toEqual(ids);
+      expect(standInsOf(list).filter((s) => ids.includes(s.part))).toEqual([]);
+      for (const part of ids) {
+        const found = made.filter((m) => m.part === part);
+        expect(found, part).toHaveLength(1);
+        const [model] = found;
+        expect(model).toMatchObject({ unit: UNIT, standIn: false });
+        expect(model.piece).toBeUndefined();
+        const box = standIn(things.find((t) => t.part === part)!, by);
+        expect(box.shape.kind).toBe('box');
+        expect(model.failedStandIn, part).toStrictEqual(box);
+        expect(model.failedStandIn?.piece).toBe(model.piece);
+      }
+    };
+    const list = drawing.draw(undefined, 0, world);
+    check(list, [0, 0, 0]);
+    const by = [0.25, -1, 0.5];
+    const moved = things.map((t) => standIn(t, by));
+    const before = structuredClone(moved);
+    const down = withMade(sources, moved);
+    expect(moved).toEqual(before);
+    check(down, by);
+    check(list, [0, 0, 0]);
+    const grey = moved.find((t) => t.part === ids[0])!;
+    const other = { ...grey, unit: 'elsewhere' };
+    const piece = { ...grey, piece: 'another' };
+    const mismatched = models(withMade(sources, [other, piece]));
+    expect(mismatched.map((m) => m.failedStandIn)).toEqual([undefined, undefined]);
+    const dropped = models(down).find((m) => m.part === grey.part)!;
+    const stationary = models(list).find((m) => m.part === grey.part)!;
+    expect(dropped.failedStandIn).not.toEqual(stationary.failedStandIn);
+  });
+
+  it('moves the local journal box with either palm, without applying the baked mesh correction to it', () => {
+    const part = UNIT + '.journal-on-the-raised-slab';
+    const book = models(drawing.draw(undefined, 0, world)).find((m) => m.part === part)!;
+    const box = standIn(thingsOf(sources, UNIT).find((t) => t.part === part)!);
+    expect(book.failedStandIn).toStrictEqual(box);
+    const original = structuredClone(book);
+    const slot: HandsSlot = {
+      hands: {
+        main: { pose: { p: [1, 1, -2], q: quatOfYaw(40) }, closed: true, holds: null },
+        other: { pose: { p: [-1, 1, -3], q: quatOfYaw(-55) }, closed: true, holds: null },
+      },
+      body: { feet: [0, 0, 0], yawDeg: 0, eyesUpM: 1.6 },
+      things: {}, rides: {}, blade: null, light: null, messages: [], far: {},
+    };
+    const folio: NonNullable<BuiltModel['folio']> = {
+      centre: box.pose.p, yawDeg: 25, turn01: 0.5, bowRad: 0.1, inkColour: [0, 0, 0],
+      leafGapM: 0.002, inkLiftM: 0.001, doorScale: 1,
+    };
+    for (const hand of ['main', 'other'] as const) {
+      const grip: NonNullable<HandsSlot['journal']> = {
+        hand, startTick: 0, centre: box.pose.p, offset: [0.1, 0.04, -0.2], support: [0, 0, 0],
+        back: quatOfYaw(-15), tilt: [Math.SQRT1_2, 0, 0, Math.SQRT1_2], unlay: quatOfYaw(-folio.yawDeg),
+      };
+      const held = { ...slot, journal: grip };
+      const before = structuredClone({ held, folio, box });
+      const local = journalInHand(box, held);
+      const file = journalInHand(book, held, folio);
+      if (local.is !== 'standin' || file.is !== 'model') throw new Error(part);
+      const palm = slot.hands[hand].pose;
+      const delta = quatTimes(palm.q, grip.back);
+      const spread = quatTimes(delta, grip.tilt);
+      const centre = turnedBy(grip.offset, delta).map((v, i) => v + palm.p[i]);
+      expect(local).toEqual({ ...box, pose: { p: centre, q: spread } });
+      expect(file.failedStandIn).toStrictEqual(local);
+      expect(file.failedStandIn?.pose).not.toEqual(box.pose);
+      expect(file.folio).toBe(folio);
+      const bare = builtOf(sources, part)!;
+      expect(journalInHand(bare, held)).toStrictEqual({ ...bare, pose: file.pose });
+      expect(journalInHand(book, held)).toEqual({ ...book, pose: file.pose, failedStandIn: local });
+      expect(file.pose.q).toEqual(quatTimes(spread, grip.unlay));
+      turnedBy(grip.centre, file.pose.q).forEach((v, i) => expect(file.pose.p[i] + v).toBeCloseTo(centre[i], 9));
+      expect(file.pose).not.toEqual(local.pose);
+      expect({ held, folio, box }).toEqual(before);
+      expect(book).toEqual(original);
+      expect(journalInHand(book, slot)).toEqual(original);
+    }
+    expect(models(drawing.draw(undefined, 0, world)).filter((m) => m.part === part)).toEqual([original]);
+  });
+
   it('fails on a broken copy: a made shape left out, drawn twice, drawn grey beside its file, turned, from another file, and one not handed in', () => {
     const list = drawing.draw(undefined, 0, world);
     const one = models(list)[0];

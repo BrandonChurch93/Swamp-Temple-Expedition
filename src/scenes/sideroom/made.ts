@@ -79,8 +79,16 @@ export function withMade(sources: WalkSources, list: DrawList): DrawList {
   return list.map((t) => {
     if (t.is !== 'standin') return t;
     const thing = thingOf(sources, t.part);
-    const at = thing ? poseOf(thing.solid).p : undefined;
-    return (at && builtOf(sources, t.part, [t.pose.p[0] - at[0], t.pose.p[1] - at[1], t.pose.p[2] - at[2]])) || t;
+    if (!thing) return t;
+    const at = poseOf(thing.solid).p;
+    const model = builtOf(sources, t.part, [t.pose.p[0] - at[0], t.pose.p[1] - at[1], t.pose.p[2] - at[2]]);
+    if (!model) return t;
+    if (t.unit !== UNIT || t.piece !== model.piece || t.shape.kind !== 'box') return model;
+    // Keep the original posed box for the way up to the book and the book itself, not the dressing.
+    const { kind } = thing.solid;
+    const footing = kind === 'step' || kind === 'floor' || kind === 'platform';
+    const journal = kind === 'prop' && t.part === `${UNIT}.journal-on-the-raised-slab`;
+    return footing || journal ? { ...model, failedStandIn: t } : model;
   });
 }
 

@@ -28,10 +28,16 @@ export function journalInHand(book: DrawThing, slot: HandsSlot, folio?: BuiltMod
   const palm = slot.hands[grip.hand].pose;
   const delta = quatTimes(palm.q, grip.back);
   const spread = quatTimes(delta, grip.tilt);
-  const q = book.is === 'model' ? quatTimes(spread, grip.unlay) : spread;
   const [x, y, z] = turnedBy(grip.offset, delta);
-  const [a, b, c] = book.is === 'model' ? turnedBy(grip.centre, q) : [0, 0, 0];
-  const p: typeof palm.p = [palm.p[0] + x - a, palm.p[1] + y - b, palm.p[2] + z - c];
-  if (!folio || book.is !== 'model') return { ...book, pose: { p, q } };
-  return { ...book, pose: { p, q }, folio };
+  const centre: typeof palm.p = [palm.p[0] + x, palm.p[1] + y, palm.p[2] + z];
+  const pose = { p: centre, q: spread };
+  if (book.is === 'standin') return { ...book, pose };
+  // Only the baked mesh needs its original turn and centre undone.
+  const q = quatTimes(spread, grip.unlay);
+  const [a, b, c] = turnedBy(grip.centre, q);
+  const p: typeof palm.p = [centre[0] - a, centre[1] - b, centre[2] - c];
+  const held: BuiltModel = { ...book, pose: { p, q } };
+  if (book.failedStandIn) held.failedStandIn = { ...book.failedStandIn, pose };
+  if (folio) held.folio = folio;
+  return held;
 }
