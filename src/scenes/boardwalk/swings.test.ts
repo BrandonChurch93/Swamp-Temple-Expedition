@@ -14,6 +14,8 @@ import { curtainModels } from './draw.ts';
 import { builtModels, cutNodes, strandOf, strandsOf, takenBy, type ModelTable, type NodeRow } from './models.ts';
 import { poseOfNode } from './moves.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
+import { stepCut } from '../cut.ts';
+import { standInOf } from '../standins.ts';
 
 const curtainOf = (state: WorldState) => (state.slots[UNIT] as BoardwalkSlot).curtain;
 const vines = thingOf(sources, UNIT, CUT);
@@ -241,6 +243,82 @@ it('reserves the whole curtain once on the first cut node only while a partial c
   check(open, build.swings, true);
   const falling = rest(open, Math.floor(total / 2));
   expect(curtainOf(falling).fallenTicks).toBeGreaterThan(0);
+  check(falling, build.swings, true);
+  check(rest(falling, total + 1), build.swings, false);
+  check(start(), 0, false);
+});
+
+it('keeps one failure box on the blocking curtain through a refused last swing, never on the open way', () => {
+  const cached = builtModels(table as ModelTable, (sources.config.units[UNIT].build as unknown as { models: string }).models);
+  const original = structuredClone(cached);
+  expect(cached.filter((m) => m.part === part && m.failedStandIn !== undefined)).toEqual([]);
+  expect(nodes.length).toBeGreaterThan(1);
+  expect(new Set(nodes.map((node) => node.node)).size).toBe(nodes.length);
+  const backups = (pieces: BuiltModel[]) => pieces.flatMap((m, i) => m.failedStandIn === undefined ? [] : [[i, m.failedStandIn]]);
+  function check(state: WorldState, swings: number, split: boolean) {
+    const open = swings === build.swings;
+    expect(curtainOf(state)).toMatchObject({ swings, cut: open });
+    expect(state.walker.table.at).toBe(open ? row.to : row.from);
+    expect(movingCut(curtainOf(state), world, UNIT)).toHaveLength(open ? 0 : 1);
+    const list = drawn(UNIT, state);
+    expect(list.filter((t) => t.is === 'standin' && t.part === part)).toEqual([]);
+    expect(list.filter((t) => t.is === 'model' && t.part !== part && t.failedStandIn?.part === part)).toEqual([]);
+    const pieces = list.filter((t): t is BuiltModel => t.is === 'model' && t.part === part);
+    if (split) expect(pieces.map((m) => m.node)).toEqual(nodes.map((n) => n.node));
+    else expect(pieces.map((m) => m.piece)).toEqual([open ? 'cut' : 'whole']);
+    const [first] = pieces;
+    expect(first).toMatchObject({ unit: UNIT, standIn: false });
+    const wanted = split ? 'cut:' + nodes[0].node : open ? 'cut' : 'whole';
+    expect(first.piece).toBe(wanted);
+    expect(backups(pieces)).toStrictEqual(open ? [] : [[0, standInOf(UNIT, vines, { piece: wanted })]]);
+    expect(pieces.flatMap((m, i) => m.keepPieceWhileLoading === undefined ? [] : [[i, m.keepPieceWhileLoading]]))
+      .toEqual(split && !open ? [[0, 'whole']] : []);
+    expect(cached).toStrictEqual(original);
+    return pieces;
+  }
+
+  expect(build.swings).toBe(3);
+  const width = vines.size![0];
+  const fresh = start();
+  check(fresh, 0, false);
+  const one = swingAt(fresh, -width / 4);
+  check(one, 1, true);
+  const two = swingAt(one, 0);
+  const pieces = check(two, 2, true);
+  check(rest(two, total + 1), 2, true);
+  const expected = [[0, standInOf(UNIT, vines, { piece: pieces[0].piece })]];
+  const duplicate = pieces.map((m, index) => index === 1 ? { ...m, failedStandIn: standInOf(UNIT, vines, { piece: m.piece }) } : m);
+  expect(backups(duplicate)).not.toEqual(expected);
+  expect(backups(pieces.map(({ failedStandIn: _missing, ...m }) => m))).not.toEqual(expected);
+  expect(backups([{ ...pieces[0], failedStandIn: standInOf(UNIT, vines, { piece: 'whole' }) }, ...pieces.slice(1)])).not.toEqual(expected);
+
+  // Replay the same hand movement against the pre-swing table, refusing only its act.
+  const inputs = handAt(two, bladeHand(UNIT), before(width / 4));
+  const open = tick(two, inputs);
+  const walker = { ...open.walker, table: two.walker.table };
+  let calls = 0;
+  const refused = stepCut(curtainOf(two), {
+    world, seed: two.seed, tick: open.tick, inputs, before: two, walker,
+    gripped: { main: false, other: false }, letGo: { main: false, other: false },
+    table: () => walker.table,
+    act: (input) => {
+      calls++;
+      expect(input).toMatchObject({ verb: row.verb, thing: row.thing });
+      return { ok: false, walker: walker.table, events: [] };
+    },
+    stream: () => { throw new Error('unexpected stream'); }, setBack: () => false, cue: () => undefined,
+  }, UNIT);
+  expect(calls).toBe(1);
+  expect(refused.passes).toEqual(curtainOf(two).passes);
+  expect(refused.swinging).toBe(true);
+  const slot = { ...(two.slots[UNIT] as BoardwalkSlot), curtain: refused };
+  check({ ...two, tick: open.tick, walker, slots: { ...two.slots, [UNIT]: slot } }, 2, true);
+
+  expect(curtainOf(open).fallenTicks).toBe(0);
+  check(open, build.swings, true);
+  const falling = rest(open, Math.floor(total / 2));
+  expect(curtainOf(falling).fallenTicks).toBeGreaterThan(0);
+  expect(curtainOf(falling).fallenTicks).toBeLessThan(total);
   check(falling, build.swings, true);
   check(rest(falling, total + 1), build.swings, false);
   check(start(), 0, false);

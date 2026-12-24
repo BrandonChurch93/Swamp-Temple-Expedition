@@ -7,7 +7,7 @@ import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type
 import table from '../../../public/models/boardwalk/models.json';
 import type { World } from '../../walk/contract.ts';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
-import { cutStandIns, stillStandIns, withPlatformFallbacks } from '../standins.ts';
+import { cutStandIns, standInOf, stillStandIns, withPlatformFallbacks } from '../standins.ts';
 import { CUT, acrossOf, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
 import { PIECES, builtModels, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable } from './models.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
@@ -39,20 +39,35 @@ export const drawing: FolderDrawing<BoardwalkSlot> = {
 export function curtainModels(models: readonly BuiltModel[], curtain: CutSlot, tick: number, world: World): BuiltModel[] {
   const total = fallTicks(world, UNIT);
   const passes = curtain.passes ?? [];
-  if ((curtain.cut && curtain.fallenTicks >= total) || (!curtain.cut && passes.length === 0)) return standingModels(models, curtain.cut);
+  if (curtain.cut && curtain.fallenTicks >= total) return standingModels(models, true);
   const vines = thingOf(world.sources, UNIT, CUT);
-  const taken = takenBy(strandsOf(cutNodes(table as ModelTable), (p) => acrossOf(vines, p)), passes, cutBuildOf(world.sources, UNIT).swings);
-  const untaken = curtain.cut ? curtain.fallenTicks / total : 0;
-  const pieces = cutModels(models, table as ModelTable, (node) => {
-    const strand = strandOf(node.node);
-    const by = strand === null ? undefined : taken.get(strand);
-    return by === undefined ? untaken : Math.min(1, Math.max(0, (tick - passes[by].tick) / total));
-  });
+  const whole = !curtain.cut && passes.length === 0;
+  let pieces: BuiltModel[];
+  if (whole) {
+    pieces = standingModels(models, false);
+  } else {
+    const taken = takenBy(strandsOf(cutNodes(table as ModelTable), (p) => acrossOf(vines, p)), passes, cutBuildOf(world.sources, UNIT).swings);
+    const untaken = curtain.cut ? curtain.fallenTicks / total : 0;
+    pieces = cutModels(models, table as ModelTable, (node) => {
+      const strand = strandOf(node.node);
+      const by = strand === null ? undefined : taken.get(strand);
+      return by === undefined ? untaken : Math.min(1, Math.max(0, (tick - passes[by].tick) / total));
+    });
+  }
   if (!curtain.cut) {
-    // All curtain nodes share one cut file. Only the first reserves a place for the still-solid whole.
+    // One failed file needs one box, even when the cut file supplies many nodes.
+    // Use the requested piece for the box. A retained whole takes priority in the loader.
     const part = partOf(UNIT, vines.name);
-    const first = pieces.findIndex((piece) => piece.part === part && piece.node !== undefined);
-    if (first >= 0) pieces[first] = { ...pieces[first]!, keepPieceWhileLoading: PIECES.whole };
+    for (const [i, model] of pieces.entries()) {
+      if (model.unit !== UNIT || model.part !== part || model.piece === undefined) continue;
+      const match = whole
+        ? model.node === undefined && model.piece === PIECES.whole
+        : model.node !== undefined && model.piece === `${PIECES.cut}:${model.node}`;
+      if (!match) continue;
+      const failedStandIn = standInOf(UNIT, vines, { piece: model.piece });
+      pieces[i] = whole ? { ...model, failedStandIn } : { ...model, keepPieceWhileLoading: PIECES.whole, failedStandIn };
+      break;
+    }
   }
   return pieces;
 }
