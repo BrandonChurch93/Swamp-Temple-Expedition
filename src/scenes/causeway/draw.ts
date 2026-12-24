@@ -4,8 +4,8 @@
 // the plinths, the fallen heads and the stone floors and walls that have one (the steps, the paved way, the kerbs,
 // the side walls and the wings: the lead's notes n2550 and n2570, Dec 4, 2026), the thick vines as the unit's slot has them, and a grey stand-in for every other thing of area 3 of
 // world/layout.json. A head is handed in with no tier named: its list of files by tier goes with it, and the
-// drawer draws the file of the page's tier, as it does for every built thing of the near scenes. A part that has
-// a model hands in no stand-in.
+// drawer draws the file of the page's tier, as it does for every built thing of the near scenes. A model
+// replaces its top-level stand-in. Stone and whole vines can carry a nested stand-in for a failed file.
 // The thick vines are scenes_near_builder's to build (the lead's notes n2660 and n2740, Dec 4, 2026): its table
 // (`units.causeway.build.vinesModels`) says which files there are, by its own names. Here each row of that table is
 // drawn at the state its piece names (a row with no piece, or the whole piece, while the vines are whole; the cut
@@ -27,18 +27,26 @@ import { ringKeepTicks } from '../../walk/marks.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
 import { adriftAt, afloatPose, letIn, middleAt } from '../afloat-pose.ts';
-import { areaOf, buildOf, partOf, shapeOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, partOf, shapeOf, thingOf, type UnitBuild } from '../area.ts';
 import { builtModels, fallingModels, PIECES, type ModelTable, type NodeRow } from '../boardwalk/models.ts';
 import { poseOfNode } from '../boardwalk/moves.ts';
-import { cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
-import { cutStandIns, stillStandIns } from '../standins.ts';
+import { CUT, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
+import { cutStandIns, standInOf, stillStandIns } from '../standins.ts';
 import { builtHeads } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
 /** The built files of the thick vines that stand at a state of the cut, as scenes_near_builder's table names them: none where the table has no row for that state. */
 export function builtVines(sources: WalkSources, cut: boolean): BuiltModel[] {
   const all = builtModels(vinesTable as ModelTable, buildOf<UnitBuild & { vinesModels: string }>(sources, UNIT).vinesModels);
-  return all.filter((model) => (cut ? model.piece === PIECES.cut : model.piece !== PIECES.cut));
+  const standing = all.filter((model) => (cut ? model.piece === PIECES.cut : model.piece !== PIECES.cut));
+  if (cut || standing.length === 0) return standing;
+  const solid = thingOf(sources, UNIT, CUT);
+  const part = partOf(UNIT, solid.name);
+  const whole = standing.findIndex((model) => model.unit === UNIT && model.part === part &&
+    model.node === undefined && (model.piece === undefined || model.piece === PIECES.whole));
+  return standing.map((model, i) => i === whole
+    ? { ...model, failedStandIn: standInOf(UNIT, solid, { piece: model.piece }) }
+    : model);
 }
 
 /** A length of the cut vines that lies on the water, as the config has it (`units.causeway.build.afloat.lengths`). */

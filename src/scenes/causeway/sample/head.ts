@@ -9,6 +9,7 @@
 import { turnAboutY, type BuiltModel, type Quat, type Vec3 } from '../../../core/draw.ts';
 import type { LayoutSolid, WalkSources } from '../../../walk/sources.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
+import { standInOf } from '../../standins.ts';
 import { UNIT } from '../system.ts';
 import rows from '../parts.json';
 import table from '../../../../public/models/causeway/models.json';
@@ -442,7 +443,8 @@ export function stoneRecord(sources: WalkSources, name: string, tier: string = f
  * the layout, turned as the layout turns it, never scaled. The walker's floor stays the layout's: this is what is drawn.
  */
 export function stone(sources: WalkSources, name: string, tier?: string): BuiltModel {
-  return headAt(sources, solidOf(areaOf(sources, UNIT), name), (t) => stoneRecord(sources, name, t), tier);
+  const solid = solidOf(areaOf(sources, UNIT), name);
+  return { ...headAt(sources, solid, (t) => stoneRecord(sources, name, t), tier), failedStandIn: standInOf(UNIT, solid) };
 }
 
 /**

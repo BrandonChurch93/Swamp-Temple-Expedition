@@ -27,6 +27,7 @@ import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
 import type { Pose } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { adriftAt, middleAt } from '../afloat-pose.ts';
+import { builtModels } from '../boardwalk/models.ts';
 import { fallingModels, type ModelTable } from '../boardwalk/models.ts';
 import { afloatOf, drawing, type AfloatLength } from './draw.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
@@ -255,6 +256,84 @@ describe('the causeway', () => {
       expect(layoutFaults(UNIT, [...standInsOf(list), ...stood.filter((s) => s.part !== standInOf(UNIT, solid).part)]).some((fault) => fault.includes(solid.name)), solid.name).toBe(true);
       expect(layoutFaults(UNIT, [...standInsOf(list), ...stood, standInOf(UNIT, solid)]).some((fault) => fault.includes(solid.name)), solid.name).toBe(true);
     }
+  });
+
+  it('keeps the layout stone and only the still-blocking whole vines as nested failure shapes', () => {
+    const { row } = cutRow(world, UNIT);
+    const { swings } = cutBuildOf(sources, UNIT);
+    const total = fallTicks(world, UNIT);
+    const path = sources.config.units[UNIT].build?.vinesModels;
+    if (typeof path !== 'string') throw new Error('Missing Causeway vine table path.');
+    const cached = builtModels(vinesTable as ModelTable, path);
+    const clean = structuredClone(cached);
+    expect(cached.every((m) => m.failedStandIn === undefined)).toBe(true);
+    const stones = stoneSolids(sources);
+    expect(new Set(stones.map((s) => s.name)).size).toBe(17);
+    const heads = builtHeads(sources);
+    const nodes = restVines().map((m) => m.node);
+    expect(nodes.length).toBeGreaterThan(0);
+    expect(nodes.every((node) => node !== undefined)).toBe(true);
+
+    function check(list: DrawList, cut: boolean) {
+      const models = list.filter((t): t is BuiltModel => t.is === 'model');
+      const vines = models.filter((m) => m.part === vinesPart);
+      expect(models.filter((m) => m.part !== vinesPart)).toEqual(heads);
+      expect(standInsOf(list).filter((s) => models.some((m) => m.part === s.part))).toEqual([]);
+      for (const solid of stones) {
+        const box = standInOf(UNIT, solid);
+        const [x, y, z] = solid.centre;
+        const found = models.filter((m) => m.part === box.part);
+        expect(found, box.part).toHaveLength(1);
+        expect(found[0]).toMatchObject({ unit: UNIT, standIn: false });
+        expect(found[0].piece).toBe(box.piece);
+        expect(found[0].failedStandIn).toEqual(box);
+        expect(box.shape).toEqual({ kind: 'box', size: solid.size });
+        expect(box.pose.p).toEqual(solid.centre);
+        expect(found[0].pose.p).toEqual([x, y - solid.size![1] / 2, z]);
+        expect(found[0].pose.q).toEqual(box.pose.q);
+      }
+      expect(models.filter((m) => m.failedStandIn !== undefined)).toHaveLength(stones.length + (cut ? 0 : 1));
+      if (cut) {
+        expect(vines.map((m) => m.node)).toEqual(nodes);
+        expect(vines.every((m) => m.failedStandIn === undefined)).toBe(true);
+      } else {
+        expect(vines).toHaveLength(1);
+        const [whole] = vines;
+        expect(whole).toMatchObject({ unit: UNIT, standIn: false });
+        expect(cached).not.toContain(whole);
+        expect(whole.node).toBeUndefined();
+        expect(whole.piece).toBeUndefined();
+        expect(whole.failedStandIn).toEqual(standInOf(UNIT, vinesSolid, { piece: whole.piece }));
+      }
+    }
+
+    const fresh = () => stateIn(UNIT, tableBefore(row.id));
+    const start = fresh();
+    check(drawn(UNIT, start), false);
+    expect(swings).toBeGreaterThan(1);
+    for (let n = 1; n < swings; n++) {
+      const partial = swing(start, UNIT, bladeHand(UNIT), n);
+      expect(vinesOf(partial.slots[UNIT])).toMatchObject({ cut: false, swings: n });
+      check(drawn(UNIT, partial), false);
+    }
+    let state = swing(start, UNIT, bladeHand(UNIT), swings);
+    const slot = state.slots[UNIT] as CausewaySlot;
+    expect(slot.vines).toMatchObject({ cut: true, swings, fallenTicks: 1 });
+    // swing includes one tick of rest. Also check the drawing at the instant of the final pass.
+    check(drawing.draw({ ...slot, vines: { ...slot.vines, fallenTicks: 0 } }, state.tick - 1, world), true);
+    check(drawn(UNIT, state), true);
+    for (let i = 1; i < total; i++) {
+      state = tick(state, stillInputs(world), []);
+      if (i + 1 === Math.floor(total / 2)) check(drawn(UNIT, state), true);
+    }
+    expect(vinesOf(state.slots[UNIT]).fallenTicks).toBe(total);
+    check(drawn(UNIT, state), true);
+    const open = stateIn(UNIT, row.to);
+    expect(vinesOf(open.slots[UNIT]).cut).toBe(true);
+    check(drawn(UNIT, open), true);
+    check(drawn(UNIT, fresh()), false);
+    expect(cached).toEqual(clean);
+    expect(builtModels(vinesTable as ModelTable, path)).toBe(cached);
   });
 
   it('lists in parts.json every part it draws under a heading of the kit: each built head as made by the script of its bake, with its files; the rest as stand-ins', () => {
