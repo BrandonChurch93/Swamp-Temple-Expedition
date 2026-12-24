@@ -102,6 +102,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 12:57 PM MT. Preserve the first private, unaided visit through the actual ending, restart and new Landing. Later compare the Boardwalk barrier after a missed or refused last stroke with the first free step after a successful one. Review only; the served revision is UNKNOWN.
 - Open step: Dec 24, 1:48 PM MT. Keep the first private walk unaided through the actual ending, restart and fresh Landing. Leave the Side Room optional. Only later compare both grips, the low roof, the warning and a return with ring progress intact. Served revision UNKNOWN.
 - Open step: Dec 24, 2:41 PM MT. Preserve an uncoached private visit, including the real ending before restart and the first new Landing. Compare the page note with that visit only on a verified build. Never fill a gap from a later walk. No verified visit or deployment of the change yet.
+- Open step: Dec 24, 3:35 PM MT. Preserve a first, uncoached private walk from before Begin through departure, restart and fresh Landing, or its first stop. Only afterwards test headset pause, release and the first fresh movement on the same verified revision. No deployment or visitor result yet.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -501,6 +502,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 12:57 PM MT. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 remains the earlier 11:26 silent stepped rehearsal with stand-ins. No new render. None shows this Boardwalk revision.
 - Dec 24, 1:48 PM MT. Latest Pictures 1 and 2 remain the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. No new render. None shows this Side Room revision.
 - Dec 24, 2:41 PM MT. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 remains the silent stepped 11:26 rehearsal with stand-ins. No new render. These files do not show the first-ending revision.
+- Dec 24, 3:35 PM MT. Latest Pictures 1 and 2 show the earlier cut Boardwalk and open Gate. The silent stepped Preview 06 uses stand-ins. No new render. None shows the headset change.
 
 ## Clock
 
@@ -790,6 +792,7 @@ none
 - Dec 24, 12:57 PM MT. Keep one substitute for a blocked Boardwalk curtain if a required model fails without a retained copy. When strands share a file, only its first node carries the substitute. A successful third stroke removes it without waiting for the fall. No change to hands, movement, collision, loading or timing.
 - Dec 24, 1:48 PM MT. If a required model cannot be read or parsed and no good copy remains, keep a matching plain box for each Side Room step, floor, slab or journal. Move the held substitute with the palm; only the real book needs its baked centre and yaw undone. The box cannot show the warning.
 - Dec 24, 2:41 PM MT. Preserve the first end notification before the run is replaced. Record an accepted restart separately from the immediately following fresh Landing. Keep only the method and walk ticks on the page. Missing evidence stays missing. No movement, timing, controls, visible instructions, storage or network change.
+- Dec 24, 3:35 PM MT. Read the release of a headset pause at the end of the display interval. Keep the raw measurement but give that interval no walk time. Remember an accepted release even if two presses leave the final state unchanged. A refused pause or a turn alone must not discard time.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1834,6 +1837,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Later Boardwalk checks: compare the actual stopping point, hand depth and visible obstruction at different distances. Separate a continuous swipe from three strokes. Check a refused final action, the successful cut, a step while pieces fall, the settled path, return and restart. Save the unaided visit first.
 - Later Side Room checks: go up and down past the waterline, under the low roof and beside the slab. Compare aligned and turned grips, release, the first legible warning and a fresh turn. Test both hands and look for clipping or a second lowering. Preserve the first unguided visit before these checks.
 - Later restart checks: compare the original complete visit with the first-ending note on the same page. Tell boarding from departure, accepted Enter from a repeat and an uninterrupted pair of triggers from a broken hold. Check both tools and the first visible Landing separately. Keep any early stop.
+- Later headset checks: compare a brief pause with a long one. Release with a stick pushed, return it to centre before a fresh step, then push again. Compare grips, a real delay, a queued pair and a refused rest. Check a replacement controller arriving with its upper button already down separately.
 
 ## Review items not done
 
@@ -1910,6 +1914,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 12:57 PM MT. Both readers idle. Orders closed. No launch, project test, gameplay merge, deployment, render, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Wake active. Skip overlaps.
 - Dec 24, 1:48 PM MT. Orders closed. Both readers idle. No launch, suite, gameplay merge, deployment, render, GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Wake active; overlapping wakes start nothing.
 - Dec 24, 2:41 PM MT. Both readers idle and all orders closed. No game launch, suite, gameplay merge, deployment, new render, GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Wake active; overlapping wakes add nothing.
+- Dec 24, 3:35 PM MT. Both readers idle. Orders closed. No launch, project test, gameplay merge, deployment, new GPU request, render or paid call. Prior GPU shutdown and charges UNKNOWN. The 15-minute wake is active. Skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2285,6 +2290,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, by 2:41 PM MT | LARCH4308-D | Returned the first-ending and restart proposal as text. Idle. |
 | aspen4273_reader | Dec 24, by 2:41 PM MT | ASPEN4308-T | Returned independent checks for partial records, desktop and headset restarts as text. Idle. |
 | Lead | Dec 24, 2:41 PM MT | TIDE4308-L | Integrated and checked the separate review, including the missing-first-restart case and the full trigger hold. Order closed. |
+| larch4273_reader | Dec 24, by 3:25 PM MT | LARCH4309-D | Returned a suggestion. The attachment path failed the lead’s guard before opening. Not retried or used. Idle. |
+| aspen4273_reader | Dec 24, by 3:25 PM MT | ASPEN4309-T | Returned independent clock and control cases as text. Adapted without changing prior tests. Idle. |
+| Lead | Dec 24, 3:35 PM MT | REED4309-L | Wrote the release-time fix independently. Verified the separate review against the original and the copy from GitHub. Order closed. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2410,6 +2418,7 @@ none
 - Dec 24, 2026, 12:57 PM MT. Verified agent/visit-boardwalk-vines at 33d400267d84d3018f32f44c9c8b7494a42c5064, tree 940e64179119a3f5655dd4994cbcfaf0959e510c, sole parent 16496c5482. Main fetched and merged at c1cad1ba4e. Records only on main.
 - Dec 24, 2026, 1:48 PM MT. Verified agent/visit-sideroom-journal at 2c314bdd119e9602cce2f1036b11247540f87689, tree 066dcb2474a2edad27f0460ceb045478d8893bf6, sole parent 33d400267d. Main fetched and merged at 22431db034. Records only on main.
 - Dec 24, 2026, 2:41 PM MT. Verified agent/visit-first-ending at a3d83536786d7c961ec902cbcca3e3916434db5f, tree 9f17f9cb9901c2f14ab80b53202019cb46b80c67, sole parent 2c314bdd119e9602cce2f1036b11247540f87689. Main fetched and merged at 5507eb76fd. Records only on main.
+- Dec 24, 2026, 3:35 PM MT. Verified agent/visit-headset-resume at 84e89de99f4ba0fbbe48c27f216fe9a9ff156078, tree 9e0ee9f24e984dd21d9767f3f18f66ab894674f1, sole parent a3d83536786d7c961ec902cbcca3e3916434db5f. Main fetched and merged at 771ea7a05d. Records only on main.
 
 ## Session log
 
@@ -6268,6 +6277,17 @@ Earlier entries preserved:
 - No verified uninterrupted private visitor walk yet. Save the ordinary attempt from before readiness or Begin through departure before restart, then restart and fresh Landing, or preserve the first stop. No coaching or splice. Keep page, clean revision, configuration, layout, inventory, device, mode and Mountain Time together. The note cannot prove who played or what they saw. Served revision and ETA UNKNOWN.
 - No GPU work submitted or returned. Earlier setup failed writing output before submission, not a GPU refusal. Earlier shutdown and charges UNKNOWN. No new score. Quality clock paused at 95.955078 of 156 hours used, 60.044922 left. Verified 69 distinct kept charges and all running totals: 1,937 of 3,000 ElevenLabs credits. No new spend.
 - Observer checklist and handoff: out/work/dec19-0905-instruments/FLOWS.md and resume4308.md. Keep guided, local, hosted, emulated and physical-headset evidence separate.
+
+### Dec 24, 2026, 3:35 PM MT · Resume on fresh headset time
+
+- Phase 2, separate review only. The headset used the time since the previous display after a button released pause. The clock had just cleared its fraction. At 60 Hz an accepted 8 ms interval refilled it by 0.48 of a step, enough for another 10 ms to cause an early step. An accepted 67 ms could advance four steps immediately. This is arithmetic from the source, not an observed headset fault.
+- The walk now takes zero seconds on the frame that accepts a release. The display still records the original interval. The next two 10 ms intervals should give zero steps, then one. Queued presses cannot hide a release. A turn, a refused pause or an ordinary late frame still counts. No change to the desktop, movement settings, restart, draw order or session exit.
+- Added cases for 8, 11, 14, 17, 67 and 1,230 ms, the held grips, a stick centred before the next step and a fresh snap turn. Check the production ordering as well as the clock and device. Kept the earlier Dec 22 proposal separate. A replacement controller’s held upper button is a different question. Do not infer a fix for that here.
+- MEASURED: checked the GitHub parent, tree and three changed blobs, both patch directions and all 2,443 inherited headset test lines. Independent readback matched. Strict TypeScript 5.9.3 with no emit: 295 roots, 1,128 inputs, zero diagnostics before and after. In 19 selected test sources, direct case declarations rose from 410 to 413 and expectation sites from 3,103 to 3,124. These counts exclude expansion of parameterized cases. No tests executed.
+- Under 024 rule 10, all 401 quick and 95 slow files remain due on this exact head, including the 18 slow walk and performer files. Each slow file alone with VITEST_MAX_WORKERS=1 when cleared. No reuse of results. No verified isolated runner, uncoached visitor recording, hosted revision or physical headset result. No phase advance. ETA UNKNOWN.
+- PIER4309 closed. At 3:12 PM MT the one-use order removed ten verified redundant model copies from the inactive Dec 4 local staging area. Contents 41,405,928 bytes, allocation 41,426,944. All ten saved originals still match revision 947dc1b9f79c0041c4bd16c3ad52e162d4bf4c8e. At 3:35 PM MT 55,881,728 bytes free; keep over 14,000,000 bytes free through every write. Local restoration table retained. No other removal.
+- Earlier cloud GPU setup failed writing output before submission, not a GPU refusal. No new request or result. Earlier shutdown and charges UNKNOWN. No new score. Quality clock paused: 95.955078 of 156 hours used, 60.044922 left. Verified all 69 kept charges and their running totals with quoted CSV fields: 1,937 of 3,000 ElevenLabs credits. Nothing newly spent.
+- Handoff: out/work/dec19-0905-instruments/resume4309.md. Keep the unaided visitor, guided replay, hosted visit and physical headset evidence separate.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
