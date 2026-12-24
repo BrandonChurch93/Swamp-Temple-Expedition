@@ -79,7 +79,11 @@ export function withLogs(list: DrawList, sources: WalkSources, logs: readonly Lo
     const body = models.find((m) => m.part === thing.part && m.piece === PIECES.log);
     if (log === undefined || body === undefined) return [thing];
     const by = [thing.pose.p[0] - log.rest[0], thing.pose.p[1] - log.rest[1], thing.pose.p[2] - log.rest[2]];
-    const out: DrawThing[] = [{ ...body, pose: { p: [by[0], by[1], by[2]], q: [...NO_TURN] } }];
+    // The model moves relative to rest; the stand-in already has the lowered world pose.
+    const out: DrawThing[] = [{
+      ...body, pose: { p: [by[0], by[1], by[2]], q: [...NO_TURN] },
+      failedStandIn: { ...thing, piece: PIECES.log },
+    }];
     const ropesRow = mine.find((row) => row.piece === PIECES.ropes);
     const ropes = models.find((m) => m.part === thing.part && m.piece === PIECES.ropes);
     if (log.hangs && ropesRow !== undefined && ropes !== undefined) out.push({ ...ropes, pose: ropesPose(pivotOf(ropesRow), log.rest, by) });

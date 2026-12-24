@@ -234,4 +234,34 @@ describe('the log run\'s made logs', () => {
     const first = Object.values(rowsOf)[0].colour; for (const row of Object.values(rowsOf)) row.colour = first;
     expect(oneSheet(barkAcross)).toEqual([barked[0].file]);
   });
+
+  it('keeps the current world box on each made log body alone if its file fails', () => {
+    const rest = mechanism.rest(world);
+    const lowered = withSink(rest, { fromM: 0, downM: sources.config.walk.eyeHeightM });
+    const { mercySetBacks } = buildOf<StoneBuild & { mercySetBacks: number }>(sources, UNIT);
+    const recovery: LogRunSlot = { ...rest, dead: false, backs: mercySetBacks };
+    const slots: LogRunSlot[] = [rest, lowered, { ...rest, down: [0] }, { ...rest, dead: true }, recovery];
+    expect(logs.length).toBeGreaterThan(0);
+    for (const slot of slots) for (const tick of [0, 37, 135]) {
+      if (slot === recovery) {
+        for (const [i, log] of logs.entries()) expect(logAt(slot, i, tick, world).stands, log.part).toBe('still');
+      }
+      const before = stone.draw(slot, tick, world);
+      const list = drawing.draw(slot, tick, world);
+      for (const { part, hangs } of statesAt(slot, tick)) {
+        const boxes = before.flatMap((t) => t.is === 'standin' && t.part === part ? [t] : []);
+        expect(boxes, part).toHaveLength(1);
+        expect(boxes[0]).toMatchObject({ is: 'standin', standIn: true, part, unit: UNIT, shape: { kind: 'box' } });
+        expect(list.some((t) => t.is === 'standin' && t.part === part), part).toBe(false);
+        const models = list.filter((t): t is BuiltModel => t.is === 'model' && t.part === part);
+        const bodies = models.filter((m) => m.piece === PIECES.log);
+        expect(bodies, part).toHaveLength(1);
+        expect(bodies[0]).toMatchObject({ unit: UNIT, standIn: false });
+        expect(bodies[0].failedStandIn, part).toEqual({ ...boxes[0], piece: PIECES.log });
+        const ropes = models.filter((m) => m.piece === PIECES.ropes);
+        expect(ropes, part).toHaveLength(hangs ? 1 : 0);
+        for (const rope of ropes) expect(rope.failedStandIn, part).toBeUndefined();
+      }
+    }
+  });
 });
