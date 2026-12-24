@@ -117,6 +117,9 @@ type Squeezes = Partial<Record<Side, Squeeze | null>>;
 const squeezesOf = new WeakMap<Tracked, Squeezes>();
 // Authored controllers omit face for released buttons. Only a missing live reading is unknown.
 const upperUnknown = new WeakSet<TrackedHand>();
+// Keep live identity off the public frame. Two distinct controllers on one side make it ambiguous.
+type UpperSources = Partial<Record<Side, InputSourceLike | null>>;
+const upperSourcesOf = new WeakMap<Tracked, UpperSources>();
 
 /** The side of each hand of the walk, for a main hand on that side: the whole map of the device follows it. */
 export const sidesFor = (main: Side): Record<HandName, Side> => ({ main, other: main === 'right' ? 'left' : 'right' });
@@ -163,8 +166,8 @@ export class HeadsetDevice {
   private liftForHeadM = Number.NEGATIVE_INFINITY;
   private liftHigherTicks = 0;
   private liftHigherLowestM = Number.POSITIVE_INFINITY;
-  /** Unknown if the controller or its upper button reading was missing on the previous frame. */
-  private upperWas: Partial<Record<Side, boolean>> = {};
+  /** Only a known release arms the next press. Authored frames identify a controller by side alone. */
+  private upperReleasedBy: Partial<Record<Side, InputSourceLike | 'authored'>> = {};
   private pressed: Presses = { rest: 0, turn: 0 };
   /** True once a frame of a session was read: from then on the device makes the ticks. */
   touched = false;
@@ -211,7 +214,7 @@ export class HeadsetDevice {
     this.sideOf = sidesFor(mainSide);
     this.loweredM = 0;
     this.liftNone();
-    this.upperWas = {};
+    this.upperReleasedBy = {};
     this.pressed = { rest: 0, turn: 0 };
     this.snapArmed = true;
   }
@@ -308,8 +311,10 @@ export class HeadsetDevice {
   private upperPressed(tracked: Tracked, side: Side): boolean {
     const hand = tracked.hands[side];
     const down = hand?.kind === 'controller' && !upperUnknown.has(hand) ? hand.face?.upper === true : undefined;
-    const pressed = down === true && this.upperWas[side] === false;
-    this.upperWas[side] = down;
+    const sources = upperSourcesOf.get(tracked);
+    const source = sources ? sources[side] : 'authored';
+    const pressed = down === true && !!source && this.upperReleasedBy[side] === source;
+    this.upperReleasedBy[side] = down === false && source ? source : undefined;
     return pressed;
   }
 
@@ -375,7 +380,7 @@ export class HeadsetDevice {
   /** Neither controller was sampled. A button held on return is not a new press. */
   lostViewer(): void {
     this.currentView = false;
-    this.upperWas = {};
+    this.upperReleasedBy = {};
     this.breakTriggerHold();
   }
 
@@ -526,18 +531,24 @@ function readFace(hand: TrackedHand, buttons: readonly { value: number; pressed?
  * frame only where one of them is pressed (the lead's SS-13 of Dec 14, 2026, point 1): with none pressed a frame
  * reads key for key as it did before they were read.
  * A controller's trigger, button 0, is read beside this (readTriggers): it is no part of what a tick is made of.
+ * A live session also remembers which input reported each upper button, even across pad refreshes.
  * Null while the session does not know where the head is.
  */
-export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
+export function readTracked(frame: FrameLike, space: unknown, mode?: 'live'): Tracked | null {
   const viewer = frame.getViewerPose(space);
   if (!viewer) return null;
   const hands: Partial<Record<Side, TrackedHand>> = {};
   const squeezes: Squeezes = {};
+  const upperSources: UpperSources | undefined = mode === 'live' ? {} : undefined;
   for (const source of frame.session.inputSources) {
     const { handedness, gripSpace } = source;
     if (handedness !== 'left' && handedness !== 'right') continue;
     const at = gripSpace ? frame.getPose(gripSpace, space) : null;
     const bare = Boolean(source.hand);
+    if (upperSources && !bare) {
+      const previous = upperSources[handedness];
+      upperSources[handedness] = previous === undefined || previous === source ? source : null;
+    }
     const pad = source[PAD_OF_SOURCE] ?? null;
     const value = pad?.buttons[bare ? 0 : 1]?.value;
     squeezes[handedness] = !(handedness in squeezes) && !bare && gripSpace && value !== undefined && Number.isFinite(value)
@@ -554,6 +565,7 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
   }
   const tracked = { head: poseOf(viewer.transform), hands };
   squeezesOf.set(tracked, squeezes);
+  if (upperSources) upperSourcesOf.set(tracked, upperSources);
   return tracked;
 }
 
@@ -719,7 +731,7 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
           if (state === 'visible-blurred' && frame.getViewerPose(manager.getReferenceSpace())) each(0);
           return;
         }
-        const tracked = readTracked(frame, manager.getReferenceSpace());
+        const tracked = readTracked(frame, manager.getReferenceSpace(), 'live');
         if (tracked === null) {
           gap();
           return;

@@ -2535,3 +2535,117 @@ describe('the headset frame that lets a resting walk go', () => {
     expect(order.every((pos, i) => pos > (order[i - 1] ?? -1))).toBe(true);
   });
 });
+
+describe('upper buttons when a controller changes during a live session', () => {
+  type Loop = Parameters<SessionManagerLike['setAnimationLoop']>[0];
+  for (const main of ['left', 'right'] as const) {
+    for (const side of ['left', 'right'] as const) {
+      it('needs a release from the same controller on ' + side + ', main ' + main, async () => {
+        const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+        const session = {
+          finish: () => {},
+          addEventListener(_kind: 'end', listener: () => void) { this.finish = listener; },
+          async end() { this.finish(); },
+        };
+        const manager: SessionManagerLike & { loop: Loop } = {
+          enabled: true, loop: null,
+          setReferenceSpaceType() {},
+          async setSession() {},
+          getReferenceSpace: () => 'floor',
+          setAnimationLoop(loop) { this.loop = loop; },
+        };
+        const device = new HeadsetDevice(plain('snap'));
+        try {
+          Object.defineProperty(globalThis, 'navigator', {
+            configurable: true, value: { xr: { requestSession: async () => session } },
+          });
+          const visit = await enterSession(device, manager, () => {}, () => {}, main);
+          try {
+            const f = webFrame({});
+            const sources = Array.from(f.session.inputSources);
+            const a = sources.find(s => s.handedness === side)!;
+            const b = { ...a }; // Different source, same side, grip space and pad.
+            const peer = sources.find(s => s.handedness !== side)!;
+            const upper = (source: typeof a, pressed: boolean) => {
+              Object.assign(source[PAD_OF_SOURCE]!.buttons[FACE_BUTTONS.upper], { pressed, value: pressed ? 1 : 0 });
+            };
+            let ms = 0;
+            const send = (...local: (typeof a)[]) => manager.loop!(ms++, { ...f, session: { inputSources: [...local, peer] } });
+            const none = { turn: 0, rest: 0 };
+            const turn = { turn: 1, rest: 0 };
+            const rest = { turn: 0, rest: 1 };
+            const localPress = side === main ? turn : rest;
+
+            send(a);
+            upper(b, true);
+            peer[PAD_OF_SOURCE] = { ...peer[PAD_OF_SOURCE]! }; // Same source, fresh pad.
+            upper(peer, true);
+            send(b);
+            expect(device.presses()).toEqual(side === main ? rest : turn);
+            expect(device.turn).toBe(side === main ? 'snap' : 'smooth');
+            send(b);
+            send(a); // Returning held cannot reuse the old release either.
+            expect(device.presses()).toEqual(none);
+            upper(b, false);
+            send(b);
+            device.again(); // Starting the walk over is not a new session.
+            upper(b, true);
+            send(b);
+            expect([device.presses(), device.turn]).toEqual([localPress, 'smooth']);
+
+            const pad = a[PAD_OF_SOURCE]!;
+            a[PAD_OF_SOURCE] = { ...pad, buttons: pad.buttons.map(button => ({ ...button })) };
+            for (const pair of [[a, b], [b, a]]) {
+              upper(a, false);
+              upper(b, false);
+              send(b);
+              upper(b, true);
+              send(...pair); // Neither a press of B nor a release of A, in either order.
+              expect(device.presses()).toEqual(none);
+              upper(a, true);
+              send(a);
+              expect(device.presses()).toEqual(none);
+              upper(a, false);
+              send(a);
+              upper(a, true);
+              send(a);
+              expect(device.presses()).toEqual(localPress);
+            }
+
+            upper(b, false);
+            send(b, { ...a, gripSpace: undefined }); // An unlocated rival still makes the release uncertain.
+            upper(b, true);
+            send(b);
+            expect(device.presses()).toEqual(none);
+          } finally { await visit.leave(); }
+        } finally {
+          if (before) Object.defineProperty(globalThis, 'navigator', before);
+          else delete (globalThis as { navigator?: unknown }).navigator;
+        }
+      });
+    }
+  }
+
+  it('keeps live identity private and separate from authored upper button readings', () => {
+    const device = new HeadsetDevice(plain('snap'));
+    const web = webFrame({});
+    const live = () => readTracked(web, 'floor', 'live')!;
+    const sample = () => readTracked(web, 'floor')!;
+    const upper = Array.from(web.session.inputSources).find(s => s.handedness === MAIN_HAND_SIDE)![PAD_OF_SOURCE]!.buttons[FACE_BUTTONS.upper];
+    expect(live()).toStrictEqual(sample());
+    device.read(sample());
+    upper.pressed = true;
+    device.read(live());
+    expect(device.presses()).toEqual({ turn: 0, rest: 0 });
+    upper.pressed = false;
+    device.read(live());
+    upper.pressed = true;
+    device.read(sample());
+    expect(device.presses()).toEqual({ turn: 0, rest: 0 });
+    upper.pressed = false;
+    device.read(sample());
+    upper.pressed = true;
+    device.read(sample());
+    expect(device.presses()).toEqual({ turn: 1, rest: 0 });
+  });
+});
