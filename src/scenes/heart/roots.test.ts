@@ -200,6 +200,78 @@ describe('the roots round the idol, as made files', () => {
     expect(handedInPieces(naming).length).toBe(pieces.length);
     expect(rootsModels([], { cut: true, cutAt: 0 }, 1, world)).toEqual([]);
   });
+
+  it('keeps one thin gripping root only on the whole file, at the back of its lowered layout box', () => {
+    const total = rootsFallTicks(world);
+    const { before, states } = cutRun(total + 3);
+    const fall = states.filter((s) => slotOf(s).gone.includes(part));
+    expect(total).toBeGreaterThan(1);
+    expect(fall.length).toBeGreaterThan(total);
+    expect(slotOf(fall[0]).cutAt).toBe(fall[0].tick);
+    const grey = drawingBy({ parts: rows.parts.map((r) => r.id !== part ? r : {
+      ...r, madeOf: { ...r.madeOf, files: r.madeOf.files.filter((f) => !f.endsWith('.glb')) },
+    }) });
+    const cached = rootsOf(sources);
+    const clean = rootsOf(sources, naming);
+    expect(cached).toEqual(clean);
+    expect(cached.map((m) => m.piece).sort()).toEqual([PIECES.cut, PIECES.whole]);
+    expect(cached.every((m) => m.failedStandIn === undefined)).toBe(true);
+    const [width, height, depth] = thing.size!;
+    const d = Math.min(height / 10, depth);
+    const boxes = (list: DrawList) => standInsOf(list).filter((s) => s.part === part);
+
+    function check(slot: HeartSlot, at: number, downM = 0) {
+      const input = structuredClone(slot);
+      const cut = slot.gone.includes(part);
+      const plain = grey.draw(slot, at, world);
+      const page = drawing.draw(slot, at, world);
+      expect(slot).toEqual(input);
+      expect(rootsOf(sources)).toEqual(clean);
+      expect(rootsIn(plain)).toEqual([]);
+      expect(boxes(plain)).toHaveLength(cut ? 0 : 1);
+      expect(boxes(page)).toEqual([]);
+      const models = rootsIn(page);
+      const expected = rootsModels(clean, { cut, cutAt: slot.cutAt }, at, world, downM);
+      expect(models.length).toBeGreaterThan(0);
+      expect(models.map(({ failedStandIn: _nested, ...model }) => model)).toEqual(expected);
+      if (cut) {
+        expect(models.every((m) => m.failedStandIn === undefined)).toBe(true);
+        return;
+      }
+      expect(models).toHaveLength(1);
+      const [model] = models;
+      expect(model).toMatchObject({ part, unit: UNIT, piece: PIECES.whole, standIn: false });
+      expect(model.node).toBeUndefined();
+      const [box] = boxes(plain);
+      expect(box.shape).toEqual({ kind: 'box', size: thing.size });
+      const [x, y, z] = thing.centre;
+      expect(box.pose.p).toEqual([x, y - downM, z]);
+      const root = model.failedStandIn!;
+      expect(root).toMatchObject({
+        is: 'standin', standIn: true, part, unit: UNIT, piece: PIECES.whole,
+        shape: { kind: 'cylinder', axis: 'x', size: [width, d, d] }, pose: { q: box.pose.q },
+      });
+      [x, y - downM - height / 8, z - (depth - d) / 2].forEach((v, i) => expect(root.pose.p[i]).toBeCloseTo(v, 9));
+      const idol = (areaOf(sources, UNIT).solids as Solid[]).find((s) => s.name === 'Idol')!;
+      const foot = idol.centre[1] - idol.size![1] / 2 - downM;
+      expect(d).toBeCloseTo(0.06, 9);
+      expect(root.pose.p[2] - d / 2).toBeCloseTo(lo[2], 9);
+      expect(root.pose.p[1] + d / 2).toBeGreaterThan(foot);
+      expect(root.pose.p[1] + d / 2).toBeLessThanOrEqual(foot + idol.size![1] / 5);
+    }
+
+    const rest = slotOf(before);
+    check(rest, before.tick);
+    const first = rootsIn(drawing.draw(rest, before.tick, world));
+    const snapshot = structuredClone(first);
+    check({ ...rest, sink: { fromM: 0, downM: height } }, before.tick, height);
+    for (const state of [fall[0], fall[Math.floor(total / 2)], fall[total], stateIn(UNIT, cutAct.to)]) {
+      check(slotOf(state), state.tick);
+    }
+    expect(first).toEqual(snapshot);
+    expect(rootsIn(drawing.draw(rest, before.tick, world))).toEqual(snapshot);
+    expect(cached).toEqual(clean);
+  });
 });
 
 // The idol is seen past the roots round it (the deputy's notes n4284 and n4289 of Dec 11, 2026: in the heart's own

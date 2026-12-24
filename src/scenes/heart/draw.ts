@@ -10,6 +10,7 @@
 // their two made files are handed in, stand whole until the cut and lie in their cut pieces from it on (./roots.ts);
 // where they are not, the thing is a grey box until the cut and is gone from it on, as before.
 import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
+import { PIECES } from '../boardwalk/models.ts';
 import { goneDrawing } from '../logrun/takes.ts';
 import { crownStandIns, hungOf, madeOf } from './crown.ts';
 import { ROOTS, rootsModels, rootsOf } from './roots.ts';
@@ -31,10 +32,26 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
     const things: DrawThing[] = [];
     // The roots round the idol, where their files are handed in: the whole file until the cut, the cut pieces from it on (./roots.ts), and no grey box of theirs.
     const roots = rootsOf(world.sources, list);
-    const rooted = roots.length === 0 || ROOTS === undefined ? [] : rootsModels(roots, { cut: part?.gone.includes(ROOTS) ?? false, cutAt: part?.cutAt }, tick, world, downM);
+    const cut = ROOTS !== undefined && (part?.gone.includes(ROOTS) ?? false);
+    let rooted = roots.length === 0 || ROOTS === undefined ? [] : rootsModels(roots, { cut, cutAt: part?.cutAt }, tick, world, downM);
     for (const thing of grey.draw(part, tick, world)) {
       if (thing.is !== 'standin') { things.push(thing); continue; }
-      if (rooted.length > 0 && thing.part === ROOTS) continue;
+      if (rooted.length > 0 && thing.part === ROOTS) {
+        const whole = rooted.length === 1 ? rooted[0] : undefined;
+        if (!cut && whole && whole.part === thing.part && whole.unit === UNIT && thing.unit === UNIT &&
+            whole.piece === PIECES.whole && whole.node === undefined && !whole.standIn && thing.shape.kind === 'box') {
+          // The box is already lowered. Keep only the gripping root at the back, below the idol's face.
+          const [width, height, depth] = thing.shape.size;
+          const [x, y, z] = thing.pose.p;
+          const d = Math.min(height / 10, depth);
+          rooted = [{ ...whole, failedStandIn: {
+            ...thing, piece: PIECES.whole,
+            shape: { kind: 'cylinder', axis: 'x', size: [width, d, d] },
+            pose: { p: [x, y - height / 8, z - (depth - d) / 2], q: [...thing.pose.q] },
+          } }];
+        }
+        continue;
+      }
       const built = stoneOf(world.sources, thing.part, downM) ?? madeOf(world.sources, thing.part, downM);
       // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
       // A sheet of water (the water at the foot of the steps, the puddle in front of the altar) is handed in by the
