@@ -115,6 +115,8 @@ export interface Tracked {
 interface Squeeze { source: InputSourceLike; gripSpace: unknown; floor: unknown; value: number }
 type Squeezes = Partial<Record<Side, Squeeze | null>>;
 const squeezesOf = new WeakMap<Tracked, Squeezes>();
+// Authored controllers omit face for released buttons. Only a missing live reading is unknown.
+const upperUnknown = new WeakSet<TrackedHand>();
 
 /** The side of each hand of the walk, for a main hand on that side: the whole map of the device follows it. */
 export const sidesFor = (main: Side): Record<HandName, Side> => ({ main, other: main === 'right' ? 'left' : 'right' });
@@ -161,7 +163,7 @@ export class HeadsetDevice {
   private liftForHeadM = Number.NEGATIVE_INFINITY;
   private liftHigherTicks = 0;
   private liftHigherLowestM = Number.POSITIVE_INFINITY;
-  /** The upper face button of each hand on the previous frame; unknown without a controller on that side. */
+  /** Unknown if the controller or its upper button reading was missing on the previous frame. */
   private upperWas: Partial<Record<Side, boolean>> = {};
   private pressed: Presses = { rest: 0, turn: 0 };
   /** True once a frame of a session was read: from then on the device makes the ticks. */
@@ -305,7 +307,7 @@ export class HeadsetDevice {
 
   private upperPressed(tracked: Tracked, side: Side): boolean {
     const hand = tracked.hands[side];
-    const down = hand?.kind === 'controller' ? hand.face?.upper === true : undefined;
+    const down = hand?.kind === 'controller' && !upperUnknown.has(hand) ? hand.face?.upper === true : undefined;
     const pressed = down === true && this.upperWas[side] === false;
     this.upperWas[side] = down;
     return pressed;
@@ -509,11 +511,12 @@ const poseOf = (t: RigidTransformLike): Pose => ({ p: [t.position.x, t.position.
 /** The places of a controller's face buttons among its buttons, in xr-standard. */
 export const FACE_BUTTONS = { lower: 4, upper: 5 } as const;
 
-/** A controller's face buttons as a frame names them: only where one of them is pressed; with none pressed, or no controller, nothing. */
-function faceOf(buttons: readonly { value: number; pressed?: boolean }[] | null): { face?: FaceButtons } {
-  if (!buttons) return {};
-  const face: FaceButtons = { lower: buttons[FACE_BUTTONS.lower]?.pressed === true, upper: buttons[FACE_BUTTONS.upper]?.pressed === true };
-  return face.lower || face.upper ? { face } : {};
+/** Keep missing readings private and name the face only when a button is down. */
+function readFace(hand: TrackedHand, buttons: readonly { value: number; pressed?: boolean }[] | undefined): void {
+  const lower = buttons?.[FACE_BUTTONS.lower]?.pressed === true;
+  const upper = buttons?.[FACE_BUTTONS.upper]?.pressed;
+  if (typeof upper !== 'boolean') upperUnknown.add(hand);
+  if (lower || upper === true) hand.face = { lower, upper: upper === true };
 }
 
 /**
@@ -540,13 +543,14 @@ export function readTracked(frame: FrameLike, space: unknown): Tracked | null {
     squeezes[handedness] = !(handedness in squeezes) && !bare && gripSpace && value !== undefined && Number.isFinite(value)
       ? { source, gripSpace, floor: space, value } : null;
     if (!at) continue;
-    hands[handedness] = {
+    const hand: TrackedHand = {
       pose: poseOf(at.transform),
       kind: bare ? 'hand' : 'controller',
       closed01: value ?? 0,
       stick: pad && !bare && pad.axes.length >= 4 ? [pad.axes[2], pad.axes[3]] : null,
-      ...faceOf(pad && !bare ? pad.buttons : null),
     };
+    if (!bare) readFace(hand, pad?.buttons);
+    hands[handedness] = hand;
   }
   const tracked = { head: poseOf(viewer.transform), hands };
   squeezesOf.set(tracked, squeezes);

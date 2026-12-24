@@ -264,6 +264,72 @@ describe('the upper face buttons, pressed once (SS-10, A4 and A5)', () => {
     for (let i = 0; i < 20; i += 1) d.read(bare(i % 2));
     expect([d.presses(), d.turn]).toEqual([{ rest: 0, turn: 0 }, 'snap']);
   });
+
+  for (const main of ['left', 'right'] as const) {
+    for (const side of ['left', 'right'] as const) {
+      for (const gap of ['no pad', 'lower only', 'value only'] as const) {
+        it(`requires a fresh upper release after ${gap} on the located ${side} controller, main ${main}`, () => {
+          const d = new HeadsetDevice(whole('snap'));
+          d.enter(main);
+          const f = webFrame({ [side]: [0, 1, 4] });
+          const sources = Array.from(f.session.inputSources);
+          const source = sources.find(s => s.handedness === side)!;
+          const peer = sources.find(s => s.handedness !== side)!;
+          const pad = source[PAD_OF_SOURCE]!;
+          const upper = pad.buttons[5];
+          const other = peer[PAD_OF_SOURCE]!.buttons[5];
+          const sample = () => {
+            const tracked = readTracked(f, 'floor')!;
+            d.read(tracked);
+            return tracked;
+          };
+          const missing = () => {
+            const buttons = pad.buttons.slice(0, 5);
+            if (gap === 'value only') buttons.push({ value: 1 });
+            source[PAD_OF_SOURCE] = gap === 'no pad' ? null : { ...pad, buttons };
+            const tracked = sample();
+            source[PAD_OF_SOURCE] = pad;
+            const hand = tracked.hands[side]!;
+            expect(Object.keys(tracked).sort()).toEqual(['hands', 'head']);
+            expect(hand.kind).toBe('controller');
+            const keys = ['closed01', 'kind', 'pose', 'stick'];
+            if (gap !== 'no pad') {
+              keys.push('face');
+              expect(hand.face).toStrictEqual({ lower: true, upper: false });
+              expect([hand.closed01, hand.stick]).toEqual([1, [0, 0]]);
+            }
+            expect(Object.keys(hand).sort()).toEqual(keys.sort());
+          };
+
+          sample();
+          Object.assign(upper, { pressed: true, value: 1 });
+          sample(); // Keep this confirmed edge unread through the gap.
+          Object.assign(other, { pressed: true, value: 1 });
+          missing(); // The peer still has a real edge on this very frame.
+          Object.assign(other, { pressed: false, value: 0 });
+          sample();
+          sample();
+          expect([d.presses(), d.turn]).toEqual([{ rest: 1, turn: 1 }, 'smooth']);
+
+          // Even a known up before a gap cannot arm a button held on return.
+          Object.assign(upper, { pressed: false, value: 0 });
+          sample();
+          missing();
+          Object.assign(upper, { pressed: true, value: 1 });
+          sample();
+          expect([d.presses(), d.turn]).toEqual([{ rest: 0, turn: 0 }, 'smooth']);
+
+          Object.assign(upper, { pressed: false, value: 0 });
+          sample();
+          Object.assign(upper, { pressed: true, value: 1 });
+          sample();
+          sample();
+          expect(d.presses()).toEqual(side === main ? { rest: 0, turn: 1 } : { rest: 1, turn: 0 });
+          expect(d.turn).toBe(side === main ? 'snap' : 'smooth');
+        });
+      }
+    }
+  }
 });
 
 describe('the rest, by the rule of the page\'s own key (src/capture/pause.ts)', () => {
