@@ -345,4 +345,61 @@ describe('the made shapes of the flooded room', () => {
     expect(room.madeFaults(sources, list.map((t) => (t === plain ? { ...plain, standIn: true } : t)))).toEqual(fault(plain.part));
     expect(room.madeFaults(sources, list.map((t) => (t === flagged ? { ...flagged, standIn: false } : t)))).toEqual(fault(flagged.part));
   });
+
+  it('keeps only the six moving shapes as nested file-failure substitutes in world space', () => {
+    const rest = mechanism.rest(world);
+    const movers = thingsOf(sources, UNIT).filter((t) => t.solid.moves && t.solid.travel);
+    const doors = new Set(sinkersOf(sources, world.table).map((t) => t.part));
+    const rings = movers.filter((t) => !doors.has(t.part));
+    expect(new Set(movers.map((t) => t.part)).size).toBe(6);
+    expect(doors.size).toBe(2);
+    expect(rings).toHaveLength(4);
+    const shapes = standInsOf(greyOf(sources, drawing.draw(rest, 0, world)));
+
+    function check(slot: FloodedSlot) {
+      const list = drawing.draw(slot, 0, world);
+      const made = models(list);
+      expect(made.filter((m) => m.failedStandIn !== undefined)).toHaveLength(6);
+      expect(standInsOf(list).filter((s) => made.some((m) => m.part === s.part))).toEqual([]);
+      for (const { part, solid } of movers) {
+        const found = made.filter((m) => m.part === part);
+        expect(found, part).toHaveLength(1);
+        const [model] = found;
+        expect(model).toMatchObject({ unit: UNIT, standIn: false });
+        expect(model.piece).toBeUndefined();
+        const { failedStandIn, ...normal } = model;
+        expect(normal).toEqual(builtOf(sources, part, model.pose.p));
+        const at = failedStandIn!;
+        expect(at, part).toMatchObject({ is: 'standin', standIn: true, unit: UNIT, part });
+        expect(at.piece).toBeUndefined();
+        const original = shapes.find((s) => s.part === part)!;
+        expect(at.shape).toEqual(original.shape);
+        expect(at.shape.kind).toBe(doors.has(part) ? 'box' : 'cylinder');
+        expect(at.pose.q).toEqual(original.pose.q);
+        const pulled = slot.pulls?.main === part || slot.pulls?.other === part;
+        const share = doors.has(part) ? (slot.sunk ? slot.share : 0) : (pulled ? 1 : 0);
+        for (const i of [0, 1, 2]) {
+          const by = solid.travel![i] * share - (i === 1 ? (slot.sink?.downM ?? 0) : 0);
+          expect(model.pose.p[i], part).toBeCloseTo(by, 9);
+          expect(at.pose.p[i], part).toBeCloseTo(solid.centre[i] + by, 9);
+        }
+      }
+    }
+
+    check(rest);
+    for (const { part } of rings) {
+      for (const hand of ['main', 'other'] as const) {
+        check({ ...rest, pulls: { [hand]: part } });
+        check(rest);
+      }
+    }
+    check({ ...sunkSlot, share: 0.5 });
+    check(sunkSlot);
+    check({ ...sunkSlot, sink: { fromM: 0, downM: 3 } });
+
+    const ring = shapes.find((s) => s.part === rings[0].part)!;
+    for (const wrong of [{ ...ring, piece: 'other' }, { ...ring, unit: 'other' }]) {
+      expect(models(withMade(sources, [wrong]))[0].failedStandIn).toBeUndefined();
+    }
+  });
 });

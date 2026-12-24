@@ -85,7 +85,11 @@ export function withMade(sources: WalkSources, list: DrawList): DrawList {
     const thing = thingOf(sources, t.part);
     const join = thing ? undefined : joinOf(sources, t.part);
     const at = thing ? poseOf(thing.solid).p : join ? joinStandIn(UNIT, join).pose.p : undefined;
-    return (at && builtOf(sources, t.part, [t.pose.p[0] - at[0], t.pose.p[1] - at[1], t.pose.p[2] - at[2]])) || t;
+    const model = at && builtOf(sources, t.part, [t.pose.p[0] - at[0], t.pose.p[1] - at[1], t.pose.p[2] - at[2]]);
+    if (!model) return t;
+    if (!thing?.solid.moves || !thing.solid.travel || t.unit !== model.unit || t.piece !== model.piece) return model;
+    // The model takes a displacement from the bake; the stand-in already has its world pose.
+    return { ...model, failedStandIn: t };
   });
 }
 
