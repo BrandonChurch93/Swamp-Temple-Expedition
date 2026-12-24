@@ -12,8 +12,9 @@
 import { NO_TURN, type BuiltModel } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
-import { buildOf, thingOf } from '../area.ts';
-import { cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable, type NodeRow } from '../boardwalk/models.ts';
+import { buildOf, partOf, thingOf } from '../area.ts';
+import { PIECES, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable, type NodeRow } from '../boardwalk/models.ts';
+import { standInOf } from '../standins.ts';
 import { CUT, acrossOf, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
 import table from '../../../public/models/gate/stone/models.json';
 import rows from './parts.json';
@@ -60,13 +61,30 @@ export function vinesOf(sources: WalkSources, list: Parameters<typeof handedInBy
 export function vinesModels(models: readonly BuiltModel[], vines: CutSlot, tick: number, world: World): BuiltModel[] {
   const total = fallTicks(world, table.unit);
   const passes = vines.passes ?? [];
-  if ((vines.cut && vines.fallenTicks >= total) || (!vines.cut && passes.length === 0)) return standingModels(models, vines.cut);
+  if (vines.cut && vines.fallenTicks >= total) return standingModels(models, true);
   const thing = thingOf(world.sources, table.unit, CUT);
+  const part = partOf(table.unit, thing.name);
+  if (!vines.cut && passes.length === 0) {
+    return standingModels(models, false).map((model) =>
+      model.unit === table.unit && model.part === part && model.piece === PIECES.whole
+        ? { ...model, failedStandIn: standInOf(table.unit, thing, { piece: model.piece }) }
+        : model);
+  }
   const taken = takenBy(strandsOf(cutNodes(cutTable), (p) => acrossOf(thing, p)), passes, cutBuildOf(world.sources, table.unit).swings);
   const untaken = vines.cut ? vines.fallenTicks / total : 0;
-  return cutModels(models, cutTable, (node) => {
+  const drawn = cutModels(models, cutTable, (node) => {
     const strand = strandOf(node.node);
     const by = strand === null ? undefined : taken.get(strand);
     return by === undefined ? untaken : Math.min(1, Math.max(0, (tick - passes[by].tick) / total));
   });
+  if (!vines.cut) {
+    // All nodes share one file. Only one can stand for the still-solid vines.
+    for (const [i, model] of drawn.entries()) {
+      if (model.unit !== table.unit || model.part !== part || model.node === undefined || model.piece !== PIECES.cut + ':' + model.node) continue;
+      const failedStandIn = standInOf(table.unit, thing, { piece: model.piece });
+      drawn[i] = { ...model, keepPieceWhileLoading: PIECES.whole, failedStandIn };
+      break;
+    }
+  }
+  return drawn;
 }

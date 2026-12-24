@@ -72,6 +72,14 @@ export const drawing: FolderDrawing<GateSlot> = {
       is: 'model', part: hewn.part, unit: hewn.unit, standIn: false, file: hewn.file,
       pose: { p: at, q: quatTimes(FACE_OUT, quatOfYaw(slot.turnedDeg)) },
     }];
+    const fitted = built[0];
+    if (fitted) {
+      fitted.failedStandIn = {
+        is: 'standin', part: fitted.part, unit: fitted.unit, standIn: true,
+        shape: { kind: 'cylinder', size: [acrossM, thickM, acrossM], axis: 'y' },
+        pose: { p: [...fitted.pose.p], q: [...fitted.pose.q] },
+      };
+    }
     const flagged: StandIn[] = slot.disc === 'none' || hewn !== null ? [] : [{
       is: 'standin', part: partOf(UNIT, door.name), unit: UNIT, standIn: true, piece: 'disc',
       shape: { kind: 'cylinder', size: [acrossM, acrossM, thickM], axis: 'z' },

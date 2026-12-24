@@ -733,3 +733,43 @@ describe('freeing both hands for the fitted disc, on display only', () => {
     });
   }
 });
+
+it('carries one nested hands cylinder with the fitted disc through turning and door travel', () => {
+  const lent = discBuilt(sources)!;
+  const { acrossM, thickM } = discSize(sources);
+  const discs = (state: WorldState) => {
+    const list = drawn(UNIT, state);
+    expect(standInsOf(list).filter((s) => s.part === lent.part || (s.part === part && s.piece === 'disc'))).toEqual([]);
+    return modelsOf(list).filter((m) => m.part === lent.part || m.file === lent.file);
+  };
+  const check = (state: WorldState) => {
+    const models = discs(state);
+    expect(models).toHaveLength(1);
+    const [model] = models;
+    expect(model).toMatchObject({ ...lent, standIn: false });
+    expect(model.piece).toBeUndefined();
+    expect(model.failedStandIn).toEqual({
+      is: 'standin', part: lent.part, unit: lent.unit, standIn: true,
+      shape: { kind: 'cylinder', axis: 'y', size: [acrossM, thickM, acrossM] },
+      pose: model.pose,
+    });
+    expect(model.failedStandIn?.piece).toBeUndefined();
+    return model.pose;
+  };
+
+  const start = stateIn(UNIT, tableBefore(fit.id));
+  expect(discs(start)).toEqual([]);
+  const fitted = stateIn(UNIT, tableBefore(turn.id));
+  expect(slotOf(fitted).disc).toBe('fitted');
+  const at = check(fitted);
+  const events: TickEvent[] = [];
+  const turned = turnDisc(fitted, 60, events);
+  expect(check(turned).q).not.toEqual(at.q);
+  let moving = turnDisc(turned, 60, events);
+  expect(slotOf(moving).disc).toBe('home');
+  const total = rollTicks(world);
+  for (let i = slotOf(moving).rolledTicks; i < Math.floor(total / 2); i++) moving = tick(moving, stillInputs(world));
+  const by = travel[0] * slotOf(moving).rolledTicks / total;
+  expect(Math.abs(by)).toBeGreaterThan(0);
+  expect(check(moving).p[0]).toBeCloseTo(at.p[0] + by, 9);
+});

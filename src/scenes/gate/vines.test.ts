@@ -153,3 +153,56 @@ describe('the vines over the door, as made files', () => {
     expect(vinesModels([], slotOf(stateIn(UNIT, tableBefore(row.id))), 0, world)).toEqual([]);
   });
 });
+
+it('keeps one solid box until the final swing without changing the cut nodes or cached files', () => {
+  const { row } = cutRow(world, UNIT);
+  const start = () => stateIn(UNIT, tableBefore(row.id));
+  const { swings } = cutBuildOf(sources, UNIT);
+  const total = fallTicks(world, UNIT);
+  const cached = vinesOf(sources);
+  expect(cached.every((m) => m.failedStandIn === undefined && m.keepPieceWhileLoading === undefined)).toBe(true);
+  const before = JSON.stringify(cached);
+  const nodes = (pieceOf(PIECES.cut).nodes ?? []).map(({ node }) => [PIECES.cut + ':' + node, node]);
+  expect(nodes.length).toBeGreaterThan(1);
+  expect(swings).toBeGreaterThan(1);
+
+  function check(state: ReturnType<typeof start>, phase: 'whole' | 'partial' | 'falling' | 'settled') {
+    const list = drawn(UNIT, state);
+    const models = vinesIn(list);
+    expect(standInsOf(list).filter((s) => s.part === part)).toEqual([]);
+    const expected = phase === 'whole' ? [[PIECES.whole, undefined]]
+      : phase === 'settled' ? [[PIECES.cut, undefined]] : nodes;
+    expect(models.map((m) => [m.piece, m.node]), phase).toEqual(expected);
+    const first = models[0];
+    expect(models.filter((m) => m.keepPieceWhileLoading !== undefined).map((m) => [m.piece, m.keepPieceWhileLoading]))
+      .toEqual(phase === 'partial' ? [[first.piece, PIECES.whole]] : []);
+    const boxes = models.filter((m) => m.failedStandIn !== undefined).map((m) => m.failedStandIn);
+    if (phase === 'whole' || phase === 'partial') {
+      expect(first).toMatchObject({ part, unit: UNIT, standIn: false });
+      expect(boxes).toEqual([{
+        is: 'standin', part, unit: UNIT, piece: first.piece, standIn: true,
+        shape: { kind: 'box', size: thing.size }, pose: { p: thing.centre, q: [0, 0, 0, 1] },
+      }]);
+      expect(first.failedStandIn).toBe(boxes[0]);
+    } else expect(boxes).toEqual([]);
+    expect(JSON.stringify(cached)).toBe(before);
+  }
+
+  check(start(), 'whole');
+  for (let n = 1; n < swings; n++) {
+    const state = swing(start(), UNIT, bladeHand(UNIT), n);
+    const vines = (state.slots[UNIT] as GateSlot).vines;
+    expect(vines).toMatchObject({ cut: false, swings: n });
+    expect(vines.passes).toHaveLength(n);
+    check(state, 'partial');
+  }
+  let state = swing(start(), UNIT, bladeHand(UNIT), swings);
+  const vines = () => (state.slots[UNIT] as GateSlot).vines;
+  expect(vines().cut).toBe(true);
+  expect(vines().fallenTicks).toBeLessThan(total);
+  check(state, 'falling');
+  for (let i = 0; i < total; i++) state = swing(state, UNIT, bladeHand(UNIT), 1);
+  expect(vines().fallenTicks).toBe(total);
+  check(state, 'settled');
+  check(start(), 'whole');
+});
