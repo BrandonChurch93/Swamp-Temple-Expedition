@@ -745,3 +745,98 @@ describe('the built things the hands hold', () => {
     expect(held.size).toBeGreaterThan(0);
   });
 });
+
+describe('the four route models carry their own substitute for a failed file', () => {
+  const ids = ['machete', 'lantern', 'disc', 'idol'];
+  const parts = ids.map(partOf);
+
+  function checked(w: Walk, slot: ReturnType<typeof placed>) {
+    const before = JSON.stringify([slot, w.state]);
+    const list = drawing.draw(slot, 0, w.world);
+    const first = JSON.stringify(list);
+    expect(JSON.stringify(drawing.draw(slot, 0, w.world))).toBe(first);
+    expect(JSON.stringify([slot, w.state])).toBe(before);
+    expect(faultsOf(list, units)).toEqual([]);
+    for (const item of list) {
+      if (item.is === 'model' && !parts.includes(item.part)) expect(item.failedStandIn, item.part).toBeUndefined();
+    }
+    for (const id of ids) {
+      const part = partOf(id);
+      const posed = slot.things[id]?.pose;
+      const models = modelsOf(list, part);
+      expect(list.filter((t) => t.is === 'standin' && t.part === part)).toEqual([]);
+      expect(models, id).toHaveLength(posed ? 1 : 0);
+      if (!posed) continue;
+      const [model] = models;
+      expect(model).toMatchObject({ unit: HANDS, standIn: false });
+      expect(model.failedStandIn).toMatchObject({ is: 'standin', standIn: true, part, unit: model.unit });
+      expect(model.failedStandIn?.piece).toBe(model.piece);
+    }
+    return list;
+  }
+
+  it('keeps a single demanded model per pose, none without one, and leaves other files alone', () => {
+    const w = new Walk();
+    const list = checked(w, w.hands);
+    for (const part of [...parts, ...['main', 'other', 'postHook'].map(partOf)]) expect(modelsOf(list, part), part).toHaveLength(1);
+    for (const stone of w.hands.stones?.stones ?? []) expect(list.some((t) => t.is === 'model' && t.piece === stone.id)).toBe(true);
+    for (const id of ids) {
+      const tool = w.world.table.tools.find((t) => t.id === id)!;
+      const gone = placed(w, tool, 'lost');
+      expect(gone.things[id]?.pose ?? null, id).toBeNull();
+      checked(w, gone);
+    }
+    for (const [kind, extra] of [['blade', 'sheath'], ['light', 'beltHook']] as const) {
+      expect(modelsOf(checked(w, placed(w, toolOf(w, kind), 'rides')), partOf(extra))).toHaveLength(1);
+    }
+  });
+
+  it('fits all eight corners of each file in its final frame, including the blade lying flat', () => {
+    const w = new Walk();
+    for (const kind of ['blade', 'light'] as const) for (const place of ['found', 'hand', 'down'] as const) {
+      const tool = toolOf(w, kind);
+      const walker = w.state.walker;
+      const other = { ...walker.hands.other, q: quatOfYaw(37) };
+      const slot = kind === 'light' && place === 'hand'
+        ? settle(w.world, w.hands, { ...walker, hands: { ...walker.hands, other } },
+          { ...w.table, tools: { ...w.table.tools, [tool.id]: place } }, true)
+        : placed(w, tool, place);
+      const [model] = modelsOf(checked(w, slot), partOf(tool.id));
+      if (kind === 'light' && place === 'hand') expect(Math.abs(turnedBy([0, 0, -1], model.pose.q)[0])).toBeGreaterThan(0);
+      const box = model.failedStandIn!;
+      expect(box.shape.kind).toBe('box');
+      if (box.shape.kind !== 'box') throw new Error(tool.id);
+      expect(box.pose.q).toEqual(model.pose.q);
+      const [x, y, z] = box.shape.size;
+      const corners = cornersAt(kind, model.pose);
+      let i = 0;
+      for (const a of [-x / 2, x / 2]) for (const b of [-y / 2, y / 2]) for (const c of [-z / 2, z / 2]) {
+        const corner = plus(box.pose.p, turnedBy([a, b, c], box.pose.q));
+        for (const axis of [0, 1, 2]) expect(corner[axis]).toBeCloseTo(corners[i][axis], 9);
+        i += 1;
+      }
+    }
+  });
+
+  it('uses layout sizes at the final pose, including the tip and roll over unequal hands', () => {
+    const w = new Walk();
+    const walker = w.state.walker;
+    const main = { ...walker.hands.main, p: plus(walker.hands.main.p, [0, buildOf(w.world).handSizeM[1], 0]) };
+    for (const id of ['disc', 'idol']) for (const place of ['found', 'hand'] as const) {
+      const tool = w.world.table.tools.find((t) => t.id === id)!;
+      const slot = settle(w.world, w.hands, { ...walker, hands: { ...walker.hands, main } },
+        { ...w.table, tools: { ...w.table.tools, [id]: place } }, true);
+      const [model] = modelsOf(checked(w, slot), partOf(id));
+      const size = sizeOf(w.world, tool);
+      const shape = id === 'disc' ? { kind: 'cylinder', axis: 'y', size } : { kind: 'box', size };
+      expect(model.failedStandIn!.shape).toEqual(shape);
+      expect(model.failedStandIn!.pose).toEqual(model.pose);
+      if (id === 'disc' && place === 'hand') {
+        expect(handsHolding(slot, id)).toHaveLength(2);
+        expect(turnedBy([0, 0, -1], model.pose.q)[1]).toBeGreaterThan(0);
+        expect(Math.abs(turnedBy([1, 0, 0], model.pose.q)[1])).toBeGreaterThan(0);
+        expect(model.pose.p).not.toEqual(slot.things[id].pose!.p);
+      } else expect(model.pose).toEqual(slot.things[id].pose);
+    }
+  });
+});

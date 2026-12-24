@@ -78,6 +78,19 @@ export const thingMaterials = (thing: BuiltThing): string[] => [...recordOf(thin
 
 const model = (world: World, thing: BuiltThing, part: string, pose: Pose): BuiltModel => ({ is: 'model', part, unit: HANDS, standIn: false, file: thingFile(world, thing), pose });
 
+// The file turns about its grip or hanging point, not the centre of its box.
+function toolModel(world: World, thing: 'blade' | 'light', part: string, pose: Pose): BuiltModel {
+  const file = model(world, thing, part, pose);
+  const { min, max } = thingBox(thing);
+  const size: Vec3 = [max[0] - min[0], max[1] - min[1], max[2] - min[2]];
+  const offset = turnedBy([(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2], pose.q);
+  file.failedStandIn = {
+    is: 'standin', part, unit: HANDS, standIn: true, shape: { kind: 'box', size },
+    pose: { p: [pose.p[0] + offset[0], pose.p[1] + offset[1], pose.p[2] + offset[2]], q: [...pose.q] },
+  };
+  return file;
+}
+
 /** Where the blade's file stands for a thing at a pose: the pose itself; let go on a floor, on its flat, its underside on the floor its box lies on. */
 export function bladePose(world: World, pose: Pose, place: ToolPlace): Pose {
   if (place !== 'down') return { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] };
@@ -89,7 +102,7 @@ export function bladePose(world: World, pose: Pose, place: ToolPlace): Pose {
 }
 
 /** The machete as a thing to draw. */
-export const bladeModel = (world: World, part: string, pose: Pose, place: ToolPlace): BuiltModel => model(world, 'blade', part, bladePose(world, pose, place));
+export const bladeModel = (world: World, part: string, pose: Pose, place: ToolPlace): BuiltModel => toolModel(world, 'blade', part, bladePose(world, pose, place));
 
 /** Where the sheath's file stands: its mouth at the place where the blade rides, pointing down, turned with the body. */
 export const sheathPose = (mouth: Vec3, yawDeg: number): Pose => ({ p: [mouth[0], mouth[1], mouth[2]], q: quatTimes(quatOfYaw(yawDeg), DOWN) });
@@ -103,7 +116,7 @@ export function lightPose(world: World, pose: Pose): Pose {
 }
 
 /** The lantern as a thing to draw: its body and its flame, one file. */
-export const lightModel = (world: World, part: string, pose: Pose): BuiltModel => model(world, 'light', part, lightPose(world, pose));
+export const lightModel = (world: World, part: string, pose: Pose): BuiltModel => toolModel(world, 'light', part, lightPose(world, pose));
 
 /** Where the belt's hook is drawn: its file's origin, the middle of its box, over the place where the light rides by the rise of the lantern's bail, turned with the body: the bail's eye hangs in it and the lantern's body keeps its place. */
 export const beltHookPose = (ride: Vec3, yawDeg: number): Pose => ({ p: [ride[0], ride[1] + hangRiseM(), ride[2]], q: quatOfYaw(yawDeg) });

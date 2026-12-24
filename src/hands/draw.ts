@@ -1,7 +1,7 @@
 // The drawing of the hands (src/core/draw.ts): the walker's two hands, each a built file with its skin and its
 // bones set from the state (./rig.ts); the machete, its sheath and the lantern, each a built file laid on the
 // place the state gives (./built.ts); the hook on the belt and the hook on the mooring post, each a built file
-// where its grey box stood; the stone disc, a built file too; the jade idol, still a grey stand-in; and the pick-up messages that show, each as its words and its place.
+// where its grey box stood; the stone disc and jade idol, each with a built file; and the pick-up messages that show, each as its words and its place.
 // The loose stones (./stones.ts): each the built file of the stone, laid on the place the state has it; and the
 // rings they leave on the water, handed to the engine as marks (`marks`), of which the hands draw nothing.
 // The rows of ./parts.json say which is which: built by script, or built by code where code is the planned method
@@ -21,9 +21,14 @@ import { heldUpSlot } from './held-up.ts';
 import { trackedSlot, type Carries, type TrackedHands } from './tracked.ts';
 import { STONE, holdPoint, stoneMarks, stonePartOf } from './stones.ts';
 
-const box = (part: string, size: Vec3, pose: Pose, piece?: string): StandIn => ({
-  is: 'standin', part, unit: HANDS, standIn: true, ...(piece === undefined ? {} : { piece }), shape: { kind: 'box', size: [size[0], size[1], size[2]] }, pose: { p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] },
-});
+function plainStandIn(world: World, tool: ToolRow, part: string, pose: Pose): StandIn {
+  const size = sizeOf(world, tool);
+  return {
+    is: 'standin', part, unit: HANDS, standIn: true,
+    shape: isRound(world, tool) ? { kind: 'cylinder', size, axis: 'y' } : { kind: 'box', size },
+    pose: { p: [...pose.p], q: [...pose.q] },
+  };
+}
 
 /**
  * Where the stone disc is drawn while two hands carry it (the lead's notes n2610, point 3, and n2620, points 1 to
@@ -133,10 +138,11 @@ export const drawing: HandsDrawing = {
       const part = partOf(tool.id);
       if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
       else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
-      else if (hasFile(world, tool.id)) list.push(plainModel(world, tool.id, part, carriedPose(world, slot, tool, thing.place, thing.pose) ?? thing.pose));
-      else if (isRound(world, tool)) {
-        list.push({ is: 'standin', part, unit: HANDS, standIn: true, shape: { kind: 'cylinder', size: sizeOf(world, tool), axis: 'y' }, pose: { p: [...thing.pose.p], q: [...thing.pose.q] } });
-      } else list.push(box(part, sizeOf(world, tool), thing.pose));
+      else if (hasFile(world, tool.id)) {
+        const file = plainModel(world, tool.id, part, carriedPose(world, slot, tool, thing.place, thing.pose) ?? thing.pose);
+        if (tool.id === 'disc' || tool.id === 'idol') file.failedStandIn = plainStandIn(world, tool, part, file.pose);
+        list.push(file);
+      } else list.push(plainStandIn(world, tool, part, thing.pose));
     }
 
     if (slot.spanner) list.push(plainModel(world, 'spanner', partOf('spanner'), slot.spanner.pose));
