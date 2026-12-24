@@ -178,11 +178,11 @@ export class FirstView {
   }
 
   /**
-   * Lays the words and shows the first view; the parts under it take nothing while it stands. Begin holds the
-   * focus and cannot be pressed yet: a press does nothing. Keys go to the first view alone until the visitor
-   * has begun, so no key reaches the walk before the press.
+   * Lays the words and shows the first view; the parts under it take nothing while it stands. Begin takes
+   * focus when the controls appear but cannot be pressed yet. Keys go to the first view alone until the
+   * visitor has begun, so no key reaches the walk before the press.
    */
-  stand(): void {
+  stand(deferControls = false): void {
     const ids = FIRST_VIEW_IDS;
     this.part(ids.name).textContent = this.doors.name;
     const begin = this.part<HTMLButtonElement>(ids.begin);
@@ -223,8 +223,18 @@ export class FirstView {
     }
 
     for (const id of UNDER_FIRST_VIEW) this.doc.getElementById(id)?.setAttribute('inert', '');
+    this.part(ids.controls).hidden = true;
     this.part(ids.view).hidden = false;
-    begin.focus();
+    if (!deferControls) this.showControls();
+  }
+
+  /** Offer Begin once the page knows the walk can be played here. */
+  showControls(): void {
+    if (this.now !== 'loading') return;
+    const controls = this.part(FIRST_VIEW_IDS.controls);
+    if (!controls.hidden) return;
+    controls.hidden = false;
+    this.part(FIRST_VIEW_IDS.begin).focus();
   }
 
   /** One small button and its panel: a press opens it and closes the other, the next press closes it. */
@@ -447,10 +457,9 @@ export class FirstView {
     }
     if (!this.phones) return false;
     this.unsay();
-    this.part(FIRST_VIEW_IDS.controls).hidden = false;
     this.now = 'loading';
     this.sessionOffered(true);
-    this.part(FIRST_VIEW_IDS.begin).focus();
+    this.showControls();
     return true;
   }
 

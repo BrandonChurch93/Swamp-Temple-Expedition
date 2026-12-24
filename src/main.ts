@@ -64,7 +64,7 @@ function firstViewOf(): FirstView | null {
         old.dispatchEvent(new Event('change'));
       },
     });
-    view.stand();
+    view.stand(true);
     return view;
   } catch (e) {
     console.error(e);
@@ -289,6 +289,7 @@ async function start(): Promise<void> {
   }
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
+  first?.showControls();
   const { startShowcase } = await import('./capture/interface.ts');
   await startShowcase({
     config,

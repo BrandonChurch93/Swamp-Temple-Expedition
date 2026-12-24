@@ -301,6 +301,55 @@ describe('the first view\'s states', () => {
     }
   }
 
+  function deferred() {
+    const doc = new Doc([...Object.values(ids), ...UNDER_FIRST_VIEW]);
+    for (const id of [ids.view, ids.still, ids.sentence, ids.session, ids.howPanel, ids.creditsPanel]) doc.at(id).hidden = true;
+    const view = new FirstView(doc as unknown as Document, {
+      name: 'Walk', still: 'page/landing.webp', keyLines: [], credits: [], smooth: false,
+      uncover() {}, enterSession: async () => false, pressed() {}, setSmooth() {},
+    });
+    view.stand(true);
+    expect(doc.at(ids.view).hidden).toBe(false);
+    expect(doc.at(ids.still).hidden).toBe(false);
+    expect(doc.at(ids.still).alt).toBe(copy.STILL_ALT_WORDS);
+    expect(doc.at(ids.controls).hidden).toBe(true);
+    expect(doc.focused).toBeNull();
+    return { doc, view };
+  }
+
+  it('shows the controls once, whether admitted directly or restarting after the phone sentence', () => {
+    for (const restart of [false, true]) {
+      const { doc, view } = deferred();
+      if (restart) {
+        view.elsewhere();
+        view.showControls();
+        expect(doc.at(ids.controls).hidden).toBe(true);
+        expect(doc.focused).toBeNull();
+        expect(view.lateYes()).toBe(true);
+      } else view.showControls();
+      expect(view.state).toBe('loading');
+      expect(doc.at(ids.session).hidden).toBe(!restart);
+      expect(doc.at(ids.controls).hidden).toBe(false);
+      expect(doc.focused).toBe(ids.begin);
+      doc.at(ids.how).focus();
+      view.showControls();
+      expect(doc.focused).toBe(ids.how);
+      expect(view.lateYes()).toBe(false);
+      expect(doc.focused).toBe(ids.how);
+    }
+  });
+
+  it('neither admission nor a late yes revives a failed first view', () => {
+    const { doc, view } = deferred();
+    view.failed();
+    view.showControls();
+    expect(view.lateYes()).toBe(false);
+    expect(view.state).toBe('failed');
+    expect(doc.at(ids.controls).hidden).toBe(true);
+    expect(doc.at(ids.sentence).textContent).toBe(copy.CANNOT_START_WORDS);
+    expect(doc.focused).toBeNull();
+  });
+
   it('stands at once: the name, the buttons\' words, Begin with the focus and not yet to be pressed, the parts under it inert', () => {
     const { doc, view } = stood();
     expect(view.state).toBe('loading');

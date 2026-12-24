@@ -75,6 +75,36 @@ const TOUCHED = `(() => { const real = window.matchMedia.bind(window); const fac
  */
 const SENTENCE_WATCHED = `(() => { window.sentenceChanges = []; new MutationObserver((records) => { for (const record of records) { const part = record.target.nodeType === 1 ? record.target : record.target.parentNode; if (!part || part.id !== ${JSON.stringify(FIRST_VIEW_IDS.sentence)}) continue; window.sentenceChanges.push(record.type === 'attributes' ? 'attribute ' + record.attributeName : 'words ' + part.textContent); } }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true }); })();`;
 
+// Count every opening, even if hidden again before the observer runs. Replay hidden changes
+// backwards from the two elements' final state, using the previous value of each attribute.
+const WATCH_CONTROLS = `(() => {
+  const ids = ${JSON.stringify(FIRST_VIEW_IDS)};
+  const seen = { openings: 0, focuses: 0, first: null };
+  window.controlsSeen = seen;
+  document.addEventListener('focus', (e) => { if (e.target.id === ids.begin) seen.focuses++; }, true);
+  new MutationObserver((records) => {
+    const view = document.getElementById(ids.view);
+    const controls = document.getElementById(ids.controls);
+    if (!view || !controls) return;
+    let showing = !view.hidden;
+    let open = !controls.hidden;
+    for (const change of records.reverse()) {
+      const visible = showing && open;
+      if (change.target === view) showing = change.oldValue === null;
+      else if (change.target === controls) open = change.oldValue === null;
+      if (visible && !(showing && open)) seen.openings++;
+    }
+    if (seen.first === null && !view.hidden) {
+      const playable = [...controls.querySelectorAll('button, input, a')].some((part) => part.getClientRects().length);
+      seen.first = [playable, seen.focuses, window.boundsRun];
+      window.answerAtStart?.();
+    }
+  }).observe(document, { subtree: true, attributeFilter: ['hidden'], attributeOldValue: true });
+})();`;
+const controlsSeen = (at) => at.evaluate(() => window.controlsSeen);
+const waiting = { openings: 0, focuses: 0, first: [false, 0, 0] };
+const admitted = { ...waiting, openings: 1, focuses: 1 };
+
 let server;
 let launched;
 const open = [];
@@ -91,6 +121,7 @@ async function aPage(init) {
   const said = [];
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') said.push(`${m.type()}: ${m.text()}`); });
   page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`));
+  if (init.includes(HELD)) await context.addInitScript(WATCH_CONTROLS);
   for (const script of init) await context.addInitScript(script);
   return { context, page, said };
 }
@@ -282,6 +313,7 @@ describe('why no headset session can start, on the page', () => {
   it('an answer that comes after the bound, before the press (the lead\'s word SP-30, point 5): the page is case (a) when the bound has run out; a late yes then lays case (c), and Begin asks the session; a late refusal lays case (b), and Begin starts the flat walk', async () => {
     expect(SESSION_ANSWER_MS).toBe(2000);
     const yes = await openAtTop([HELD]);
+    expect(await controlsSeen(yes.at), 'desktop in the first turn, before the held answer').toEqual({ ...admitted, first: [true, 1, 0] });
     await waitOnPage(yes.at, (bounds) => window.boundsRun >= bounds, BOUNDS);
     await ready(yes.at);
     const atBound = await whyNow(yes.at);
@@ -331,6 +363,19 @@ describe('why no headset session can start, on the page', () => {
     }
   }, TEST_MS);
 
+  it('keeps a touch-only screen unplayable through the first turn, then takes an early yes or refusal', async () => {
+    const yes = await openAtTop([TOUCHED, HELD, 'window.answerAtStart = () => window.xrSay(true);']);
+    await ready(yes.at);
+    expect(await controlsSeen(yes.at)).toEqual(admitted);
+    expect(await whyNow(yes.at)).toMatchObject({ session: true, begin: true, world: true, sessionsAsked: 0 });
+
+    const no = await openAtTop([TOUCHED, HELD, 'window.answerAtStart = () => window.xrRefuse();']);
+    await waitOnPage(no.at, () => Boolean(window.showcase && window.showcase.ready));
+    expect(await no.at.evaluate(() => window.showcase.ready.then(() => 'ready', (e) => String(e.message ?? e)))).toBe(copy.BROWSER_REFUSED_WORDS);
+    expect(await whyNow(no.at)).toMatchObject({ words: copy.BROWSER_REFUSED_WORDS, pressed: [], world: false });
+    expect(await controlsSeen(no.at)).toEqual(waiting);
+  }, TEST_MS);
+
   it('on a screen that is touched alone the bound leaves the phone\'s sentence and no world; a late yes takes the sentence away, shows Begin and the session\'s parts, and the world loads after all; a late refusal, inside a frame, takes the phone\'s sentence away and lays the sentence of case (b) with its link, and no world', async () => {
     const yes = await openAtTop([TOUCHED, HELD]);
     await waitOnPage(yes.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
@@ -338,6 +383,7 @@ describe('why no headset session can start, on the page', () => {
     expect([phone.sentence, phone.begin, phone.pressed, phone.world, phone.shown]).toEqual([copy.WALKED_ELSEWHERE_WORDS, false, [], false, false]);
     expect(await yes.at.evaluate(() => window.boundsRun), 'the bound has run out').toBeGreaterThanOrEqual(BOUNDS);
     expect(await yes.at.evaluate(() => window.showcase.ready.then(() => 'ready', (e) => String(e.message ?? e))), 'the first start ended in the phone\'s words').toBe(copy.WALKED_ELSEWHERE_WORDS);
+    expect(await controlsSeen(yes.at), 'never shown or focused before the late yes').toEqual(waiting);
     await yes.at.evaluate(() => window.xrSay(true));
     await waitOnPage(yes.at, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.begin);
     await ready(yes.at);
@@ -345,6 +391,7 @@ describe('why no headset session can start, on the page', () => {
     expect([loaded.sentence, loaded.begin, loaded.session, loaded.world, loaded.shown, loaded.words, loaded.stands]).toEqual([null, true, true, true, false, '', true]);
     expect(await yes.at.evaluate((id) => document.activeElement && document.activeElement.id, FIRST_VIEW_IDS.begin), 'Begin holds the focus').toBe(FIRST_VIEW_IDS.begin);
     expect(loaded.asked, 'the first view asked once, and the walk\'s own start panel once when the world was loaded').toBe(ASKED_IN_ALL);
+    expect(await controlsSeen(yes.at), 'one opening and one focus across the restart').toEqual(admitted);
     await yes.at.click(`#${FIRST_VIEW_IDS.begin}`);
     await waitOnPage(yes.at, () => window.sessionsAsked === 1);
     // What the page said on its way: the end of the first start, in the phone's words, once, and nothing else.
@@ -360,6 +407,7 @@ describe('why no headset session can start, on the page', () => {
     const said = await whyNow(refused.at);
     expect([said.top, said.allowed, said.sentence, said.words, said.link.shown, said.link.href]).toEqual([false, true, null, copy.IN_ANOTHER_PAGE_WORDS, true, refused.inner]);
     expect([said.pressed, said.world, said.begin]).toEqual([[FIRST_VIEW_IDS.whyLink], false, false]);
+    expect(await controlsSeen(refused.at), 'the refusal link alone, never Begin').toEqual(waiting);
   }, TEST_MS);
 
   it('on a screen that is touched alone, a yes that comes between the second bound and the third (the reader\'s row; the lead\'s word SP-37): the phone\'s sentence is never laid, not for a moment; the controls stand with Begin and the session\'s parts while the world loads, the world comes, the page says nothing, and Begin asks the session', async () => {
@@ -374,6 +422,7 @@ describe('why no headset session can start, on the page', () => {
     expect([loaded.sentence, loaded.begin, loaded.session, loaded.world, loaded.shown, loaded.words, loaded.stands]).toEqual([null, true, true, true, false, '', true]);
     expect(await at.evaluate(() => window.sentenceChanges), 'nothing was ever laid into the phone\'s sentence, and no attribute of it changed').toEqual([]);
     expect(loaded.asked, 'the first view asked once, and the walk\'s own start panel once when the world was loaded').toBe(ASKED_IN_ALL);
+    expect(await controlsSeen(at), 'one opening and one focus between bounds').toEqual(admitted);
     await at.click(`#${FIRST_VIEW_IDS.begin}`);
     await waitOnPage(at, () => window.sessionsAsked === 1);
     // The page said nothing on its way: no start ended, in the phone's words or in any.
