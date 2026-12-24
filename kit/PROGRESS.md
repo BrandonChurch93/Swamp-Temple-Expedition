@@ -93,6 +93,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 5:41 AM MT. Preserve the uncoached first visit through the actual ending, restart and fresh Landing. Only later, compare the three moving logs on ordinary, slow and failed loads, including after a cut and the second setback. Review change only.
 - Open step: Dec 24, 6:34 AM MT. Preserve the unaided visit through the ending, restart and fresh Landing first. Later, check four ring releases, right-side targeting and the sinking doorway on normal and failed loads. Review only.
 - Open step: Dec 24, 7:29 AM MT. Preserve the unaided first visit through the ending, restart and fresh Landing. Then check the Crossing on normal and failed loads. Compare walking with a full run. The second step may be missed at some approaches. Prediction only.
+- Open step: Dec 24, 8:29 AM MT. Preserve the first unaided visit through the ending, restart and fresh Landing. Only later compare both routes through the Hall of Roots and whether the lantern reveals a readable clue. No live change.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -484,6 +485,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 5:41 AM MT. Earlier unmarked Latest Pictures 1 and 2 show the Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. No new capture. None shows the Log Run change.
 - Dec 24, 6:34 AM MT. Latest Pictures 1 and 2: earlier unmarked views of the Boardwalk after the cut and the open Gate. Preview 06: silent, stepped 11:26 rehearsal with stand-ins. No new capture. None shows this Flooded Room change.
 - Dec 24, 7:29 AM MT. No new capture. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. None shows the Crossing change.
+- Dec 24, 8:29 AM MT. Latest Pictures 1 and 2: the Boardwalk after the cut and the open Gate. Preview 06: silent, stepped 11:26 rehearsal with stand-ins. These earlier captures do not show the Hall of Roots change.
 
 ## Clock
 
@@ -765,6 +767,7 @@ none
 - Dec 24, 6:34 AM MT. Use the moving shape's world position for a failed Flooded Room model, never the displacement meant for the model. Leave grip selection, ring order, catches and door collision unchanged pending play.
 
 - Dec 24, 7:29 AM MT. Use one stepped shape for the broken descent and the existing bed box for missing Crossing models. Keep them inside their respective model entries. Do not change how the walker moves on the strength of a calculation alone.
+- Dec 24, 8:29 AM MT. Reuse each remaining floor or action box in the Hall of Roots only if its required model fails without a retained copy. Keep the order clue separate from mural paint. A calculated reach or sheet width does not justify changing the walk.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1801,6 +1804,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Only after that visit, check each Log Run body on a required read or parse failure, with and without a retained model. A pending request, spare or rope failure alone must not add another log. Check the cut log on the floor, the others moving aside after two setbacks, the return, lowering and restart. Keep diagnostics.
 - Later Flooded Room visits: compare ordinary, slow, spare and failed required loads, with and without a retained model. Check both hands, wrong order, release, closest ring, door clearance, lowering and restart. Keep diagnostics. No duplicates.
 - Later Crossing visits: separate a hidden top from a missing model. Check the stairs and bed singly and together on ordinary, smaller, pending, spare and failed required loads. Keep diagnostics. Compare requested and actual movement at the second step, including any sideways slide. Check return and restart.
+- Later Hall of Roots visits: compare the open gap with cutting the curtains. Test the lantern response and the words separately. Check missing, pending and retained models, cut persistence, held webs through a setback, release, lowering, return and restart. Keep the original first visit uncoached.
 
 ## Review items not done
 
@@ -1869,6 +1873,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 5:41 AM MT. Both readers idle, orders closed. No gameplay merge, deployment, game, automated test, paid call, capture or GPU submission. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 - Dec 24, 6:34 AM MT. Both readers idle. No open order, game, automated test, gameplay merge, deployment, paid call or GPU submission. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 - Dec 24, 7:29 AM MT. Readers idle, orders closed. No gameplay merge, deployment, game, project test, new GPU submission, capture or paid call. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
+- Dec 24, 8:29 AM MT. Both readers idle. No open order, gameplay merge, deployment, project test, game, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Active wake every 15 minutes Mountain Time. Skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2220,6 +2225,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 6:58 AM MT | LARCH4300-D | Returned the Crossing drawing proposal as text. Idle. |
 | aspen4273_reader | Dec 24, 6:58 and 7:04 AM MT | ASPEN4300-T and ASPEN4300-B | Returned the geometry and cache cases as text. Idle. |
 | Lead | Dec 24, 7:29 AM MT | CYPRESS4300-L | Verified both GitHub files. Compared the stair profile, deck sightlines and floor support. No open order. |
+| larch4273_reader | Dec 24, 7:56 AM MT | LARCH4301-D | Returned the Hall of Roots drawing proposal as text. Idle. |
+| aspen4273_reader | Dec 24, 7:56 AM MT | ASPEN4301-T | Returned the Hall of Roots test proposal as text. Idle. |
+| Lead | Dec 24, 8:29 AM MT | CYPRESS4301-L | Verified the review change and measured the lantern contact and clue placement. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2337,6 +2345,7 @@ none
 - Dec 24, 2026, 5:41 AM MT. Verified agent/visit-log-motion at 694aa496603a23a13ff89551cb33d0741128a657, tree f2a831de97839a2309b8ef7929b203f3acc18cf5, sole parent d2e5bda3d3. Main fetched and merged at 1953adeddc. Records only on main.
 - Dec 24, 2026, 6:34 AM MT. Verified agent/visit-flooded-motion at 239fe254e088b11a17e4aabcfec58d288b72c938, tree 73991a01a32f54ef6cea552866a78f67d9b4488c, sole parent 694aa49660. Main fetched and merged at 6197789724. Records only on main.
 - Dec 24, 2026, 7:29 AM MT. Verified agent/visit-crossing-footing at c12c9c57ba1fc5034bc79498f0f0696c7cd5842b, tree 0b35cacdc0298fa0ebbff492d60a6b26897706cb, sole parent 239fe254e0. Main fetched and merged at e56d60e913. Records only on main.
+- Dec 24, 2026, 8:29 AM MT. Verified agent/visit-roots-passage at a73387e797bb44a44b609b41d04a22fccdef4243, tree 8753e1a88a242974b59bc5acfc5422a2ad4cdabb, sole parent c12c9c57ba. Main fetched and merged at f75e628ea5. Records only on main.
 
 ## Session log
 
@@ -6173,6 +6182,18 @@ Earlier entries preserved:
 - No game or suite ran. This exact revision still owes all 401 quick files including logs.test.ts and 95 slow files including 18 movement files, made.test.ts, first-view-page and why-no-session-page. Each slow file alone with VITEST_MAX_WORKERS=1. No earlier results transfer.
 - No new GPU work sent or returned. Earlier setup failed to write output, not a refusal. Earlier shutdown and charges UNKNOWN. Require cloud hardware evidence before capture. Quality paused, 95.955078 of 156 hours used, 60.044922 left. No new rating. Verified 69 distinct ledger charges and running totals: 1,937 of 3,000 credits. No new spend.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4298.md.
+
+### Dec 24, 2026, 8:29 AM MT · Hall of Roots, the passage and its clue
+
+- Phase 2. An original, private first visit is still owed. Record from before readiness or Begin through the actual ending before restart, then restart and fresh Landing. Boarding is not the ending. Preserve partial attempts before any help. Keep the page, device, mode, time, clean revision, config, layout and inventory from that same visit.
+- MEASURED: review a73387e797. Six possible backup boxes: floor, two thick curtains, thin roots, mural and webs. Match the model to its own surviving part at its current height. Leave decorations alone. A pending request, a failed spare or a retained good model must not add a second shape. Keep diagnostics and existing collision.
+- Kept all 524 prior lines in the room test and added a case covering both paths, light, cuts, held webs through a setback, release and the lowered hall. Verified both GitHub blobs and the saved patch. Strict TypeScript 5.9.3 source comparison: 287 roots, 1,120 inputs, zero diagnostics before and after. Across 13 test sources: 326 to 327 cases, 2,309 to 2,341 expectation sites. Counts, not passes.
+- MEASURED from layout and code, not play: the gap at the stop is 2.70 m for a 0.40 m body. Lighting the mural is a different path from walking through that gap. The controlled level reach at the stop falls 470 mm short of contact. Half a metre closer, the two longest extensions give a 20 mm miss and a 30 mm overlap.
+- At the latter position and full extension, aiming at the text anchor leaves just 2.771 mm. Another 50 mm closer gives 49.912 mm. Check the actual raised hand, prior sample, new contact and light action. No reach or movement changes from these numbers.
+- The text advance at the stop leaves 31.337 mm to the pier. Only the padded sheet extends into the pier span by 0.833 mm. This is not proof of clipped lettering. Half a metre closer the sheet clears by 195.378 mm. The substitute has no mural paint. Check the light response and actual legibility independently.
+- No project tests ran. On this exact head all 401 quick and 95 slow files remain due, including 18 movement files. Run each slow file alone with VITEST_MAX_WORKERS=1 when cleared. No results transfer. No gameplay merge or deployment.
+- No GPU work sent or returned this turn. Earlier setup failed to write output before submission, not a refusal. Earlier shutdown and charges UNKNOWN. Cloud hardware proof before capture. Quality clock paused at 95.955078 of 156 hours used, 60.044922 left. No new score.
+- Reconciled 69 distinct kept charges with the running totals: 1,937 of 3,000 ElevenLabs credits. No new spend. Records only. Handoff: out/work/dec19-0905-instruments/resume4301.md.
 
 ### Dec 24, 2026, 7:29 AM MT · The Crossing from the deck
 
