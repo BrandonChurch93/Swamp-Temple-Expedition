@@ -9,6 +9,7 @@
 import { SMOOTH_TURNING_WORDS } from '../copy.ts';
 import type { Side } from './hand-side.ts';
 import { PAUSED_WORDS } from './pause.ts';
+import { START_PRESET } from './presets.ts';
 
 /** The key that starts the walk again at its end, by where it lies on the keyboard (KeyboardEvent.code). */
 export const AGAIN_KEY = 'Enter';
@@ -53,6 +54,76 @@ export const SESSION_SETTLE_WORDS = 'Let your view settle before reaching.';
  * flat page keeps (the lead's ruling SS-35 of Dec 15, 2026, point 2; held by tests/core/ending-session.test.ts).
  */
 export const AGAIN_DARK_COLOUR: readonly [number, number, number] = [0, 0, 0];
+
+type EndingRun = { readonly preset: string; readonly tick: number; readonly inputCount: number; readonly state: unknown } | null;
+type FirstEndingRecord = Readonly<{
+  endedAt: number;
+  restart: 'Enter' | 'triggers' | null;
+  acceptedAt: number | null;
+  landingAt: 0 | null;
+}>;
+
+function tableAt(state: unknown): unknown {
+  if (!state || typeof state !== 'object' || !('walker' in state)) return null;
+  const { walker } = state;
+  if (!walker || typeof walker !== 'object' || !('table' in walker)) return null;
+  const { table } = walker;
+  return table && typeof table === 'object' && 'at' in table ? table.at : null;
+}
+
+function freshLanding(run: EndingRun): boolean {
+  return run !== null && run.preset === START_PRESET && run.tick === 0 && run.inputCount === 0 &&
+    tableAt(run.state) === 'landing.boat';
+}
+
+function awayTick(run: EndingRun): number | null {
+  return run !== null && run.preset === START_PRESET && Number.isInteger(run.tick) && run.tick > 0 &&
+    tableAt(run.state) === 'escape.away' ? run.tick : null;
+}
+
+/** The first ordinary walk's end and restart, not a record of the walker or time on screen. */
+export class FirstWalkEnding {
+  private sealed: boolean;
+  private value: FirstEndingRecord | null = null;
+
+  constructor(run: EndingRun, ordinary: boolean) {
+    this.sealed = !ordinary || !freshLanding(run);
+  }
+
+  ended(run: EndingRun): void {
+    if (this.sealed || this.value) return;
+    const endedAt = awayTick(run);
+    if (endedAt !== null) this.value = Object.freeze({ endedAt, restart: null, acceptedAt: null, landingAt: null });
+  }
+
+  accepted(run: EndingRun, by: 'Enter' | 'triggers'): void {
+    if (this.sealed) return;
+    const acceptedAt = awayTick(run);
+    // The caller has already accepted a restart. A missed end cannot be supplied by a later walk.
+    if (!this.value || this.value.restart !== null || acceptedAt === null || acceptedAt < this.value.endedAt) {
+      this.exclude();
+      return;
+    }
+    this.value = Object.freeze({ ...this.value, restart: by, acceptedAt });
+  }
+
+  landed(run: EndingRun): void {
+    if (this.sealed) return;
+    // Only the run made by that restart can confirm the return.
+    this.sealed = true;
+    if (this.value && this.value.restart !== null && freshLanding(run)) {
+      this.value = Object.freeze({ ...this.value, landingAt: 0 as const });
+    }
+  }
+
+  exclude(): void {
+    this.sealed = true;
+  }
+
+  read(): FirstEndingRecord | null {
+    return this.value;
+  }
+}
 
 export class Ending {
   /** True once the words of this end were given: they are given once, not at every tick that follows. */

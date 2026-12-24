@@ -2153,6 +2153,7 @@ import { SESSION_SETTLE_WORDS } from '../../src/capture/ending.ts';
 import { walkDrawGate } from '../../src/capture/interface.ts';
 import { headsetDoor } from '../../src/capture/interface.ts';
 
+import { Ending as WalkEndGate, FirstWalkEnding } from '../../src/capture/ending.ts';
 import { SessionEnding, SESSION_HOLDING_WORDS } from '../../src/capture/ending.ts';
 
 describe('a restart needs both triggers without a break between ticks', () => {
@@ -2325,5 +2326,118 @@ describe('what the pickup line can read of a grip', () => {
       'watch.shown(run.state, run.tick, config.clock.tickHz, session !== null, ' +
       'session !== null ? headset : null, onPage ? discCue : undefined);',
     ]);
+  });
+});
+
+describe('the first ending of an ordinary walk', () => {
+  const run = (at: string, tick = 0) => ({ preset: 'start', tick, inputCount: 0, state: { walker: { table: { at } } } });
+  const start = run('landing.boat');
+  const away = { ...run('escape.away', 40), inputCount: 12 };
+  const ended = { endedAt: 40, restart: null, acceptedAt: null, landingAt: null };
+  const entered = { ...ended, restart: 'Enter', acceptedAt: 40 };
+  const invalidStarts = [null, { ...start, state: null }, { ...start, state: {} }, { ...start, preset: 'escape' },
+    { ...start, inputCount: 1 }, { ...start, tick: 1 }, run('escape.boat')];
+  const enter = (record: FirstWalkEnding, at = away) => {
+    const gate = new WalkEndGate();
+    expect(gate.again('Enter', true)).toBe(true);
+    record.accepted(at, 'Enter');
+  };
+
+  it('keeps the first terminal notification, accepted Enter and verified landing as distinct frozen reads', () => {
+    const record = new FirstWalkEnding(start, true);
+    const gate = new WalkEndGate();
+    expect(gate.again('Enter', false)).toBe(false);
+    for (const bad of [null, run('escape.boat', 39), run('escape.away'), { ...away, tick: 2.5 },
+      { ...away, state: { walker: null } }, { ...away, preset: 'escape' }]) record.ended(bad);
+    expect(record.read()).toBeNull();
+    expect(gate.after(true)).not.toBeNull();
+    record.ended(away);
+    const first = record.read();
+    expect(first).toStrictEqual(ended);
+    expect(gate.again('Space', true)).toBe(false);
+    expect(record.read()).toStrictEqual(ended);
+    expect(gate.again('Enter', true)).toBe(true);
+    record.accepted(away, 'Enter');
+    const second = record.read();
+    expect(second).toStrictEqual(entered);
+    record.landed(start);
+    const third = record.read();
+    expect(third).toStrictEqual({ ...entered, landingAt: 0 });
+    record.ended({ ...away, tick: 90 });
+    expect(record.read()).toStrictEqual(third);
+    expect(first).toStrictEqual(ended);
+    expect(second).toStrictEqual(entered);
+    for (const value of [first, second, third]) expect(Object.isFrozen(value)).toBe(true);
+  });
+
+  it('waits for an uninterrupted pair of triggers and keeps the original end tick', () => {
+    const record = new FirstWalkEnding(start, true);
+    const ticks = ticksOfSeconds(config.engine.headsetAgainHoldSeconds, HZ);
+    expect(ticks).toBe(120);
+    const hold = new SessionEnding(ticks);
+    expect(hold.after(false, true).again).toBe(false);
+    record.ended(away);
+    const near = Array<boolean>(ticks - 1).fill(true);
+    for (const down of [...near, false, ...near]) {
+      expect(hold.after(true, down).again).toBe(false);
+      expect(record.read()).toStrictEqual(ended);
+    }
+    const later = { ...away, tick: away.tick + ticks * 2 - 1 };
+    record.ended(later);
+    expect(hold.after(true, true).again).toBe(true);
+    record.accepted(later, 'triggers');
+    record.landed(start);
+    expect(record.read()).toStrictEqual({ ...ended, restart: 'triggers', acceptedAt: later.tick, landingAt: 0 });
+  });
+
+  it('does not infer an ordinary start, an acceptance or a replacement landing', () => {
+    for (const record of [new FirstWalkEnding(start, false), ...invalidStarts.map((s) => new FirstWalkEnding(s, true))]) {
+      record.ended(away);
+      enter(record);
+      record.landed(start);
+      expect(record.read()).toBeNull();
+    }
+    const reset = new FirstWalkEnding(start, true);
+    reset.ended(away);
+    reset.landed(start);
+    enter(reset);
+    reset.landed(start);
+    expect(reset.read()).toStrictEqual(ended);
+    for (const bad of invalidStarts) {
+      const record = new FirstWalkEnding(start, true);
+      record.ended(away);
+      enter(record);
+      record.landed(bad);
+      record.landed(start);
+      expect(record.read()).toStrictEqual(entered);
+    }
+  });
+
+  it('rejects stale acceptance and never joins evidence across a helper or another run', () => {
+    for (const bad of [{ ...away, tick: 39 }, { ...away, tick: 40.5 }, run('escape.boat', 41), { ...away, preset: 'escape' }]) {
+      const record = new FirstWalkEnding(start, true);
+      record.ended(away);
+      enter(record, bad);
+      enter(record);
+      record.landed(start);
+      expect(record.read()).toStrictEqual(ended);
+    }
+    const missed = new FirstWalkEnding(start, true);
+    enter(missed);
+    missed.landed(start);
+    missed.ended(away);
+    enter(missed);
+    missed.landed(start);
+    expect(missed.read()).toBeNull();
+    for (const phase of ['before', 'ended', 'accepted']) {
+      const record = new FirstWalkEnding(start, true);
+      if (phase !== 'before') record.ended(away);
+      if (phase === 'accepted') enter(record);
+      record.exclude();
+      record.ended(away);
+      enter(record);
+      record.landed(start);
+      expect(record.read()).toStrictEqual(phase === 'before' ? null : phase === 'ended' ? ended : entered);
+    }
   });
 });

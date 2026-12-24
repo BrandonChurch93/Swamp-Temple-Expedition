@@ -25,7 +25,7 @@ import { againDarkStrength, EndingLine, endingWordsOf, poseOnRig, SESSION_PASS_D
 import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
 import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
-import { AGAIN_DARK_COLOUR, clearSessionEnding, Ending, SessionEnding, sessionRestingWords } from './ending.ts';
+import { AGAIN_DARK_COLOUR, clearSessionEnding, Ending, FirstWalkEnding, SessionEnding, sessionRestingWords } from './ending.ts';
 import { ReachCue, restPressed, TurnLine } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
@@ -917,8 +917,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const tracked = headset.hands();
     return tracked ? { tracked } : undefined;
   };
+  let firstEnding: FirstWalkEnding | undefined;
   if (drawsWorld) {
     startRun(seed, preset);
+    // Only the ordinary page supplies a first picture. Its panel need not still be visible.
+    firstEnding = new FirstWalkEnding(run, mode === 'live' && drawsWorld && !!o.firstPicture &&
+      partAsked === null && !params.has('preset') && !handed.loaded && !params.has(TAKE_WORD));
     // A look of a part is taken where its unit starts: with a part and no preset in the address, the walker
     // stands at the preset of the part's unit, where the state has one. The camera of a view is not built.
     if (partAsked !== null && params.get('preset') === null) {
@@ -1036,7 +1040,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       const endedNow = (): boolean => !handed.loaded && run !== null && seam!.ended?.(run.state) === true;
       clock.onTick(() => {
         const words = ending.after(endedNow());
-        if (words !== null) (o.tell ?? note)(words);
+        if (words !== null) {
+          firstEnding?.ended(run);
+          (o.tell ?? note)(words);
+        }
       });
       // The set-back's sign (./flash.ts): the page is handed how strongly to cover the picture, where it changed.
       const flash = new Flash();
@@ -1049,7 +1056,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (!desktopKeyAllowed(e, document) || session !== null) return;
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
+        firstEnding?.accepted(run, 'Enter');
         startRun(seed, preset);
+        firstEnding?.landed(run);
         o.tell?.(null);
       });
       // The end in a headset's session (the lead's ruling SS-2 of Dec 14, 2026, thing 3): the page's words are not seen
@@ -1074,7 +1083,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           const told = held.after(true, headset.bothTriggersDown());
           if (told.again) {
             preset = START_PRESET;
+            firstEnding?.accepted(run, 'triggers');
             startRun(seed, preset);
+            firstEnding?.landed(run);
             o.tell?.(null);
             line.clear();
             sessionEnding = null;
@@ -1447,6 +1458,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           device: headset && (session !== null || !desktop) ? headsetNow() : desktop ? { name: 'desktop', used: desktop.touched, keys: listInPanel(keyLines()) } : null,
           // The headset beside the desktop, where the page offers both: what its session is and what was drawn into it.
           headset: headset ? headsetNow() : null,
+          // The first ordinary ending survives a restart, not a reload. No inputs or world state are kept here.
+          firstEnding: firstEnding?.read() ?? null,
           byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
           // The part the address named for a look, and what the picture's list holds of it; null where it named none.
           part: partNow(),
@@ -1529,6 +1542,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
     /** A take is a preset, a seed and a list of inputs. Loads everything its frames need before one is drawn. */
     async loadTake(t: Take): Promise<Record<string, unknown>> {
+      firstEnding?.exclude();
       if (!t || typeof t !== 'object') throw new Error('loadTake takes a take: { preset, seed, inputs }.');
       const wantSeed = t.seed ?? config.seed;
       if (!Number.isInteger(wantSeed) || wantSeed < 0 || wantSeed > 0xffffffff) throw new Error(`A take's seed is a whole number from 0 to 4294967295; got ${String(t.seed)}.`);
@@ -1578,6 +1592,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
     /** Draws one clean frame of the take and resolves when it is drawn. Time is the frame index over clock.captureFps. */
     async frame(index: number): Promise<Record<string, unknown>> {
+      firstEnding?.exclude();
       if (!take) throw new Error('No take is loaded: call loadTake(take) before frame(index).');
       const tick = clock.tickOfFrame(index);
       if (take.frames !== undefined && index >= take.frames) throw new Error(`The take holds ${take.frames} frames; frame ${index} is past its end.`);
@@ -1608,6 +1623,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * beside a picture on a walker standing at the camera's place in plan, in every other from the state.
      */
     async still(view: string, at: { tick?: number } = {}): Promise<Record<string, unknown>> {
+      firstEnding?.exclude();
       if (!viewNames().includes(view)) throw new Error(`"${String(view)}" is not a view. The views are: ${viewNames().join(', ')}.`);
       if (at === null || typeof at !== 'object' || Array.isArray(at)) throw new Error('still(view, at) takes `at` as { tick }, or nothing.');
       const strange = Object.keys(at).filter((key) => key !== 'tick');
@@ -1744,6 +1760,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * force. A test's and a helper's: the page calls it nowhere.
      */
     spareHeadset(to: SpareSet): Record<string, unknown> {
+      firstEnding?.exclude();
       return spareHeadset(to);
     },
 
@@ -1766,6 +1783,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     },
 
     step(ticks: number): Record<string, unknown> {
+      firstEnding?.exclude();
       clock.step(ticks);
       return { tick: tickNow(), seconds: secondsNow() };
     },
@@ -1813,6 +1831,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
 
     /** Runs a list of inputs, each at its tick number. With no walker yet, the clock is stepped to each tick and no input is handled. */
     inputs(list: { tick: number; [k: string]: unknown }[]): Record<string, unknown> {
+      firstEnding?.exclude();
       if (run) {
         // Each input holds from its tick: the state is stepped to that tick, and the ticks after it are made with it.
         const written = checkWritten(list, run.tick, 'The inputs');
