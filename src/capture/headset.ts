@@ -649,17 +649,23 @@ export async function sessionOffered(allowed: boolean | null = null): Promise<bo
  * An error escaping an active frame can stop the display loop. Notify the caller before rethrowing;
  * a missing pose is a normal gap, not a failure, and a session that has ended no longer owns the display.
  */
-export async function enterSession(device: HeadsetDevice, manager: SessionManagerLike, each: (elapsedSeconds: number) => void, ended: () => void, mainSide: Side = MAIN_HAND_SIDE, onFrameFailure?: () => void): Promise<{ leave(): Promise<void> }> {
+export async function enterSession(device: HeadsetDevice, manager: SessionManagerLike, each: (elapsedSeconds: number) => void, ended: () => void, mainSide: Side = MAIN_HAND_SIDE, onFrameFailure?: () => void, displayLife?: AbortSignal): Promise<{ leave(): Promise<void> }> {
+  const stoppedDrawing = () => new Error('The page stopped drawing before session entry.');
+  if (displayLife?.aborted) throw stoppedDrawing();
   const xr = xrOfBrowser();
   if (!xr) throw new Error('This browser has no WebXR (navigator.xr): no session can be entered.');
-  const session = await xr.requestSession(SESSION_MODE, { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
+  const release = (session: SessionLike) => {
+    try { void session.end().catch(() => {}); } catch { /* Keep the entry error. */ }
+  };
+  let granted: SessionLike | undefined;
   let stopped = false;
   let started = false;
   let installingLoop = false;
   let interrupt!: () => void;
-  const interrupted = new Promise<void>(resolve => { interrupt = resolve; });
+  const interrupted = new Promise<void>(resolve => { interrupt = () => resolve(); });
   const check = () => {
     if (stopped) throw new Error('The session ended before entry.');
+    if (displayLife?.aborted) throw stoppedDrawing();
   };
   // Either the event or a successful end() can arrive first. Disarm old frames before calling out.
   const finish = () => {
@@ -674,6 +680,15 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
     }
   };
   try {
+    displayLife?.addEventListener('abort', interrupt);
+    const request = xr.requestSession(SESSION_MODE, { requiredFeatures: [FLOOR_SPACE], optionalFeatures: ['hand-tracking'] });
+    const session = displayLife ? await Promise.race([request, interrupted]) : await request;
+    if (!session || displayLife?.aborted) {
+      // The browser can still grant the request after we stop waiting. Never bind that grant.
+      void request.then(release, () => {});
+      throw stoppedDrawing();
+    }
+    granted = session;
     session.addEventListener('end', finish);
     check();
     // The side of the main hand is read here, once, for the whole session.
@@ -741,6 +756,7 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
       },
     };
   } catch (error) {
+    if (!granted) throw error;
     // Disarm this listener before cleanup: even a delayed end must not clear a later session.
     const needsEnd = !stopped;
     stopped = true;
@@ -748,9 +764,9 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
       try { manager.setAnimationLoop(null); } catch { /* Keep the entry error. */ }
     }
     try { device.pull({}); } catch { /* Still release the session. */ }
-    if (needsEnd) {
-      try { void session.end().catch(() => {}); } catch { /* Keep the entry error. */ }
-    }
+    if (needsEnd) release(granted);
     throw error;
+  } finally {
+    displayLife?.removeEventListener('abort', interrupt);
   }
 }

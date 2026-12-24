@@ -586,6 +586,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     e instanceof DrawingRefused
       ? { words: e.message, tick: e.tick, part: e.parts[0] ?? null, parts: [...e.parts], slot: e.slot }
       : { words: (e as Error).message, tick, part: null, parts: [], slot: null };
+  const displayLife = new AbortController();
   /** The fault that stopped the page's own drawing (live, autopilot): it stands from then on. */
   let stoppedBy: DrawingFault | null = null;
   const askAheadAfterDraw = walkDrawGate(mode, drawsWorld, partAsked, o,
@@ -1322,7 +1323,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
     // The savings count the session's frames from its first, which draws the sun's shadow map.
     spare.begin();
-    return enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, frame, ended, side, () => grey?.stopAhead());
+    return enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, frame, ended, side, () => grey?.stopAhead(), displayLife.signal);
   }, sessionFrame, mainSideAsked, active => {
     // The first frame on the other display may draw before the next tick.
     clearVisitHint();
@@ -2021,6 +2022,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
         // What was drawn last stays on the canvas under the notice; state() names the fault from here on.
         stop();
+        displayLife.abort();
         stoppedBy = faultOf(e, tickNow());
         grey?.stopAhead();
         o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);

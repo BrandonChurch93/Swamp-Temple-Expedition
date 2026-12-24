@@ -1306,7 +1306,133 @@ describe('session entry and teardown', () => {
 
   it('connects the frame error to the same queue as the flat draw', () => {
     const page = read('src/capture/interface.ts');
-    expect(page).toContain('frame, ended, side, () => grey?.stopAhead());');
+    expect(page).toContain('frame, ended, side, () => grey?.stopAhead(), displayLife.signal);');
+  });
+
+  describe('a terminal flat drawing fault retires headset entry', () => {
+    it('cancels entry only at the permanent draw stop, not a temporary picture loss', () => {
+      const page = read('src/capture/interface.ts');
+      expect(page.match(/\bdisplayLife\.abort\(\);/g)).toHaveLength(1);
+      expect(page).toMatch(/stop\(\);\s*displayLife\.abort\(\);\s*stoppedBy = faultOf\(e, tickNow\(\)\);/);
+    });
+
+    const gate = () => {
+      let release!: () => void;
+      const waiting = new Promise<void>(resolve => { release = resolve; });
+      return { waiting, release };
+    };
+
+    const visit = () => {
+      const { state, manager, device, times } = fixture();
+      const displayLife = new AbortController();
+      const changes: boolean[] = [];
+      const frames: NonNullable<Loop>[] = [];
+      const install = manager.setAnimationLoop;
+      manager.setAnimationLoop = loop => {
+        if (loop) frames.push(loop);
+        install(loop);
+      };
+      const door = headsetDoor(
+        (frame, ended, side) => enterSession(device, manager, frame, () => {
+          state.ended++;
+          ended();
+        }, side, undefined, displayLife.signal),
+        elapsed => times.push(elapsed), () => 'right', active => changes.push(active),
+      );
+      return { state, manager, device, times, displayLife, changes, frames, door };
+    };
+
+    it('does not request a session on an already stopped display', async () => {
+      const { state, displayLife, changes, door } = visit();
+      let asks = 0;
+      displayLife.abort();
+      await withXR(async () => { asks++; return state.session; }, async () => {
+        await expect(door.enter()).rejects.toThrow(/stopped drawing/i);
+        expect([asks, state.bindings, state.loop, changes]).toEqual([0, 0, null, []]);
+      });
+    });
+
+    for (const stage of ['request', 'binding'] as const) {
+      it('retires a pending ' + stage + ' without waiting for the renderer or native end', async () => {
+        const { state, manager, device, times, displayLife, changes, frames, door } = visit();
+        const grant = gate(), binding = gate(), bound = gate(), ending = gate(), acknowledged = gate();
+        const session = state.session;
+        let asks = 0;
+        session.end = async () => {
+          session.ends++;
+          ending.release();
+          await acknowledged.waiting;
+          session.finish();
+        };
+        manager.setSession = () => {
+          state.bindings++;
+          binding.release();
+          return bound.waiting;
+        };
+        await withXR(async () => {
+          asks++;
+          await grant.waiting;
+          return session;
+        }, async () => {
+          const entry = door.enter();
+          expect(asks).toBe(1);
+          if (stage === 'binding') {
+            grant.release();
+            await binding.waiting;
+          }
+          displayLife.abort();
+          // Neither the pending grant nor a stalled bind or end can settle this assertion.
+          await expect(entry).rejects.toThrow(/stopped drawing/i);
+          if (stage === 'request') {
+            expect(session.ends).toBe(0);
+            grant.release();
+          }
+          await ending.waiting;
+          expect([state.bindings, session.ends, changes]).toEqual([stage === 'binding' ? 1 : 0, 1, []]);
+          bound.release();
+          acknowledged.release();
+          await acknowledged.waiting;
+          session.finish();
+          expect(await door.leave()).toEqual({ inSession: false });
+          for (const callback of frames) callback(100, held);
+          expect([frames.length, state.loop, state.ended, session.ends]).toEqual([0, null, 0, 1]);
+          expect([device.frames, device.bothTriggersDown(), times, changes]).toEqual([0, false, [], []]);
+        });
+      });
+    }
+
+    it('disarms the loop if drawing stops during installation', async () => {
+      const { state, manager, device, displayLife, frames, times, changes, door } = visit();
+      const install = manager.setAnimationLoop;
+      manager.setAnimationLoop = loop => {
+        install(loop);
+        if (loop) displayLife.abort();
+      };
+      await withXR(async () => state.session, async () => {
+        await expect(door.enter()).rejects.toThrow(/stopped drawing/i);
+        expect(frames).toHaveLength(1);
+        frames[0](100, held);
+        expect([state.bindings, state.clears, state.loop]).toEqual([1, 1, null]);
+        expect([state.session.ends, state.ended, device.frames, times, changes]).toEqual([1, 0, 0, [], []]);
+      });
+    });
+
+    it('publishes a live visit and its genuine exit once and ignores its retired callback', async () => {
+      const { state, times, changes, door, displayLife } = visit();
+      await withXR(async () => state.session, async () => {
+        await expect(door.enter()).resolves.toMatchObject({ inSession: true });
+        expect(changes).toEqual([true]);
+        const send = state.loop!;
+        send(100, held);
+        send(120, held);
+        expect(await door.leave()).toEqual({ inSession: false });
+        displayLife.abort();
+        send(140, held);
+        expect(times).toEqual([0, 0.02]);
+        expect(changes).toEqual([true, false]);
+        expect([state.bindings, state.session.ends, state.ended, state.loop]).toEqual([1, 1, 1, null]);
+      });
+    });
   });
 
   type RestartInput = FrameLike['session']['inputSources'] extends Iterable<infer Input> ? Input : never;
