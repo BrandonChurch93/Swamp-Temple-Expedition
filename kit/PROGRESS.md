@@ -85,6 +85,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 7:30 PM MT. Keep the first uncoached visit through restart, device, page and exact build. Afterward, separately check entry, pause and restart across graphics loss. Neither recovery branch is in the playable build.
 - Open step: Dec 23, 11:59 PM MT. Verify the visitor setup before play. Preserve the first unaided walk, actual ending and fresh Landing after restart. The combined entry and headset changes are for review only. No hosted or headset pass.
 - Open step: Dec 24, 12:41 AM MT. Obtain an uncoached visit on a verified setup. Save the ending before restart and the fresh Landing afterward. Only then compare returning from another tab with an uninterrupted slow frame. The proposed desktop change is not live.
+- Open step: Dec 24, 1:27 AM MT. Keep the unassisted first visit intact, including the actual ending, restart and fresh Landing. Separately verify that a touch-only screen never offers Begin before headset support is known. This change is for review only.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -468,6 +469,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 7:30 PM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. None demonstrates recovery.
 - Dec 23, 11:59 PM MT. No new frames. Latest Pictures 1 and 2 remain the cleared Boardwalk and open Gate. The silent, stepped Preview 06 uses stand-ins. None shows the proposed controls.
 - Dec 24, 12:41 AM MT. No new capture. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. These do not show the timing change.
+- Dec 24, 1:27 AM MT. Latest Pictures 1 and 2 are the earlier cleared Boardwalk and open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. No new capture. None shows the startup change.
 
 ## Clock
 
@@ -739,6 +741,8 @@ No unit is passed on a still alone.
 none
 
 ## Decisions made by the Builder
+
+- Dec 24, 1:27 AM MT. Show the Landing still while a touch-only browser checks headset support. Offer no play controls or focus on Begin until the device qualifies. Keep the desktop path immediate. Keep the existing session decisions, timeouts and refusal messages. Verify in a browser before joining.
 
 - Dec 23, 11:59 PM MT. Tell temporary loss of the picture from a permanent drawing stop. Only the latter cancels a pending headset entry. A late grant must be released, not turn into a visit. A missing button report is not a release. Verify each in play before joining.
 
@@ -1763,6 +1767,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - After the original visit, interrupt graphics separately during entry, pause and the ending. Check recovery with and without an intervening resume or restart. Repeat with a declined headset request and a replacement error. Confirm the first movement.
 - After the original visit, compare a normal headset entry and exit against a stop before permission, during the request, during binding and at loop installation. Check late grants, first tracked view, menu interruption, held buttons and keyboard return independently.
 - After the original visit, compare equal desktop intervals with the tab visible throughout and with it hidden between frames. Check loading, pause and ordinary movement separately. Save the first frame back and the next two updates, including any partial tick earned before hiding.
+- After the original visit, check the first visible controls and focus on desktop and on touch-only devices. Try early and late approval, refusal, timeout and failed startup separately. No flash of Begin while waiting on touch. A late approval should reveal it once, never revive an unrelated failure or steal focus a second time.
 
 ## Review items not done
 
@@ -1823,6 +1828,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 7:30 PM MT. All orders closed. No game or test run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and cost UNKNOWN; charges possible. The 15-minute wake stands, the original paused.
 - Dec 23, 11:59 PM MT. Orders closed. No game or test launch, gameplay join, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. The 15-minute wake remains active.
 - Dec 24, 12:41 AM MT. Orders closed. No game or test launch, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. The 15-minute Mountain Time wake is active.
+- Dec 24, 1:27 AM MT. Orders closed. No game or test launch, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute Mountain Time wake and skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2150,6 +2156,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 12:41 AM MT | LARCH4291-V | Desktop timing change returned as text. Idle. |
 | aspen4273_reader | Dec 24, 12:41 AM MT | ASPEN4291-V | Tab and timing checks returned as text. Idle. |
 | Lead | Dec 24, 12:41 AM MT | TIDE4291-V | Verified the separate revision and checked the source with TypeScript. No open order. |
+| larch4273_reader | Dec 24, 1:27 AM MT | LARCH4292-F | First-view change returned as text. Idle. |
+| aspen4273_reader | Dec 24, 1:27 AM MT | ASPEN4292-F | Focus and device checks returned as text. Idle. |
+| Lead | Dec 24, 1:27 AM MT | COVE4292-F | Verified the remote change and compared the source. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -6027,6 +6036,17 @@ Earlier entries preserved:
 - A separate comparison of an older browser test stopped on the wrong starting revision. An additional ledger expression rejected a row. Neither was retried or counted as proof. The last ledger balance and the previous reconciliation agree: 1,937 of 3,000 credits. No new spending.
 - No GPU work sent or returned. Earlier managed setup stopped on a write error before submission, not a refusal. Earlier job shutdown and cost UNKNOWN; charges may continue. Cloud hardware proof remains necessary before capture. Quality paused at 95.955078 of 156 hours, 60.044922 left. No review or score change.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4291.md. Keep the visitor original separate from guided replay, interruption tests, hosted verification and physical headset play.
+
+### Dec 24, 2026, 1:27 AM MT · Waiting for headset support before offering Begin
+
+- Phase 2. No uncoached first visit yet. Preserve the original from before readiness or Begin through the actual ending, restart and fresh Landing, even if the attempt stops early. Save MT, device, mode, page, clean revision, configuration, layout and inventory from that visit before hints. No verified environment with offline isolation, loopback, read-only inputs and sandboxed native graphics together. Hosted revision and physical headset UNKNOWN. QA 4, 9–11, 17 and 19 remain open.
+- Source finding for QA 16, kit/02-SUBJECT.md:356. The opening could present and focus Begin before the headset check settled on a touch-only browser. Not an observation of a phone. In the proposal the first view hides the controls before showing the still. The desktop path offers them in the same turn, before importing the interface.
+- A refusal or timeout leaves the existing explanation without play controls. A later approval can open the controls once. Repeated calls must not move focus back to Begin or reopen a failed start. No change to the device query, session decisions, timing limits or copy.
+- COVE4292-F: agent/visit-defer-controls at 59e9d1514f9e3a26960b8d8145605589ff957545 on 1359ace0a8792f427474795370c5c4a8141635e1. Verified remote tip, parent, tree and all four changed blobs against the saved patch (+116/−8). No pull request, gameplay merge or deployment. Main gameplay remains 348483bb34.
+- MEASURED: strict TypeScript 5.9.3 without emitting code. Same 277 roots and 1,109 inputs, zero diagnostics before and after. Direct test and expectation sites in the TypeScript comparison went from 221 and 1,233 to 223 and 1,253. The browser suite went from 9 and 67 to 10 and 77, syntax only. Kept the existing cases. No test or game ran.
+- No result transfers to this revision. Still owed: 401 quick and 95 slow, including the 18 movement files and both changed browser suites, first-view-page and why-no-session-page, individually with VITEST_MAX_WORKERS=1. Verify the original ordinary play separately from controlled device, interruption and recovery checks.
+- No new GPU work sent or returned. Earlier setup stopped on a write error before submission, not a GPU refusal. Earlier shutdown and cost UNKNOWN; charges possible. Require cloud hardware proof before capture. Quality paused at 95.955078 of 156 hours, 60.044922 left. No score or review change. Ledger: 1,937 of 3,000 credits. No new spend.
+- Records only. Handoff: out/work/dec19-0905-instruments/resume4292.md. No replay of the branch order. A discarded test setup edit, a malformed log query and an optional markup check that stopped at a missing helper export are not evidence of a game defect.
 
 ### Dec 23, 2026, 7:30 PM MT · Keeping the instruction when the picture comes back
 
