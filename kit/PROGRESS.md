@@ -14,6 +14,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quality check: answered
 - Units table: it tracks formal reviews (the state and the score of a unit as judged), not how far a unit is built.
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
+- Dec 24, 11:01 AM MT. Corrected the existing wake-up prompt to follow Brandon's Dec 4 direct reporting and the clock hold in 019 and 025. Verified the saved prompt, unchanged 15-minute America/Boise schedule and unchanged delivery and model settings. No manager mail.
 - Extensions: 0
 - Shared rules: original `studio-workflow` copies `f3d58b2`, checked `7921650` (addendum 001, Part E); `HOUSE-RULES.md` from `3b39dff`, with Dec 23 cloud GPU changes from `73c60cd`. See addendum 025. This is not a full refresh.
 - Review page: https://www.perplexity.ai/computer/a/swamp-temple-expedition-workin-oXfGJ1OxQE.5bokp68KKVA is the working review page, private, last published Dec 2, 2026, 11:36 PM MT, from commit `ebecfcc`, and again at every phase gate. The public review page: not made (Phase 7).
@@ -96,6 +97,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 8:29 AM MT. Preserve the first unaided visit through the ending, restart and fresh Landing. Only later compare both routes through the Hall of Roots and whether the lantern reveals a readable clue. No live change.
 - Open step: Dec 24, 9:23 AM MT. Preserve an unaided visit through the actual ending, restart and fresh Landing first. Later compare carrying a still blade with swinging it during a step or turn. The spider change is separate from the live game.
 - Open step: Dec 24, 10:15 AM MT. Keep the first ordinary visit uncoached through the ending, restart and fresh Landing. Then distinguish a low root from a missing model at the Heart altar. The change is on a review branch, not the live page.
+- Open step: Dec 24, 11:04 AM MT. Preserve a first uncoached private walk through the actual ending, restart and fresh Landing. Only afterwards compare the Causeway steps and the closed vines on ordinary, pending and failed loads. The change is for review, not deployed.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -490,6 +492,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 8:29 AM MT. Latest Pictures 1 and 2: the Boardwalk after the cut and the open Gate. Preview 06: silent, stepped 11:26 rehearsal with stand-ins. These earlier captures do not show the Hall of Roots change.
 - Dec 24, 9:23 AM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. None shows the spider change.
 - Dec 24, 10:15 AM MT. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. No new render. None shows the Heart change.
+- Dec 24, 11:04 AM MT. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 remains the earlier 11:26 silent stepped rehearsal with stand-ins. No new render. None shows the new Causeway work.
 
 ## Clock
 
@@ -774,6 +777,7 @@ none
 - Dec 24, 8:29 AM MT. Reuse each remaining floor or action box in the Hall of Roots only if its required model fails without a retained copy. Keep the order clue separate from mural paint. A calculated reach or sheet width does not justify changing the walk.
 - Dec 24, 9:23 AM MT. Compare consecutive blade positions in the walker's own frame when judging the swing. Still use world position for contact and world motion during the wait and quiet approach. Keep reach, timing and recovery unchanged.
 - Dec 24, 10:15 AM MT. If the whole root model fails to load and no earlier model can be kept, use one low root rather than the full box across the idol. Keep the action box, cut pieces, lowering, hand controls and lighting unchanged.
+- Dec 24, 11:04 AM MT. Give Causeway stones and the uncut vine barrier a visible substitute on a failed required read or parse without a retained model. No change to the actual walking surfaces, controls, timing or water.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1813,6 +1817,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Later Hall of Roots visits: compare the open gap with cutting the curtains. Test the lantern response and the words separately. Check missing, pending and retained models, cut persistence, held webs through a setback, release, lowering, return and restart. Keep the original first visit uncoached.
 - Later spider checks: compare a held pose during a run, turn, lean, lowering and shared step with a genuine stroke during a retreat. Separate thumbstick motion from room tracking. Use synthetic input for opposing movements. Check the first open tick, a slow sweep, held contact, release, repeat, recovery, return and restart.
 - Later Heart checks: separate the original grey box, a pending file, a loaded or retained model, a confirmed failure and a cut. Compare the approach with the stop, looking level and down. Check the accepted swing, the fall, an unsuccessful grip, a fresh grip, water on pickup, the last look back and restart.
+- Later Causeway checks: walk the stairs both ways through the waterline. Compare what is drawn with the actual footing. Check whether a solid substitute fills the view before the tool hand reaches the vines, the four accepted swings, opening, disc recovery, return and restart.
 
 ## Review items not done
 
@@ -1884,6 +1889,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 8:29 AM MT. Both readers idle. No open order, gameplay merge, deployment, project test, game, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Active wake every 15 minutes Mountain Time. Skip overlaps.
 - Dec 24, 9:23 AM MT. Two readers idle. Orders closed. No gameplay merge, deployment, launch, project test, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 - Dec 24, 10:15 AM MT. Both readers idle. Orders closed. No project test, game launch, gameplay merge, deployment, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Confirmed active 15-minute Mountain Time wake. Skip overlaps.
+- Dec 24, 11:04 AM MT. Both readers idle. All orders closed. No game launch, project test, gameplay merge, deployment, render, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Wake active. Skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2244,6 +2250,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 9:53 AM MT | LARCH4303-D | Returned the Heart drawing change as text. Idle. |
 | aspen4273_reader | Dec 24, 9:54 AM MT | ASPEN4303-T | Returned the Heart drawing checks as text. Idle. |
 | Lead | Dec 24, 10:15 AM MT | FEN4303-L | Verified the review revision, source comparison, sightlines and approach distances. No open order. |
+| larch4273_reader | Dec 24, 10:39 AM MT | LARCH4304-D | Returned the Causeway drawing change as text. Idle. |
+| aspen4273_reader | Dec 24, 10:39 AM MT | ASPEN4304-T | Returned the Causeway checks as text. Idle. |
+| Lead | Dec 24, 11:04 AM MT | LEDGE4304-L | Checked the combined review, stone origins, sightlines, reach and saved wake-up. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2364,6 +2373,7 @@ none
 - Dec 24, 2026, 8:29 AM MT. Verified agent/visit-roots-passage at a73387e797bb44a44b609b41d04a22fccdef4243, tree 8753e1a88a242974b59bc5acfc5422a2ad4cdabb, sole parent c12c9c57ba. Main fetched and merged at f75e628ea5. Records only on main.
 - Dec 24, 2026, 9:23 AM MT. Verified agent/visit-spider-motion at 9e7573d67ef55e4e8b70e3c07ccdf7fee3ba2020, tree a64e8c886e507008c02f8ede2ea8d47073c16768, sole parent a73387e797. Main fetched and merged at e32ed0cb35. Records only on main.
 - Dec 24, 2026, 10:15 AM MT. Verified agent/visit-heart-grip at f7258b80d98761306428cb9122e13497f865100e, tree eb985de8197081ae97fe53d3f51b84c87a283a31, sole parent 9e7573d67e. Main fetched and merged at 3387a92706. Records only on main.
+- Dec 24, 2026, 11:04 AM MT. Verified agent/visit-causeway-footing at a348658a2778fd4ee1612dd42d08ffa18563c586, tree a4b153988aa3bff9dec8516c1d4f4650431a356f, sole parent f7258b80d9. Main fetched and merged at 2357c3ceaf. Records only on main.
 
 ## Session log
 
@@ -6200,6 +6210,18 @@ Earlier entries preserved:
 - No game or suite ran. This exact revision still owes all 401 quick files including logs.test.ts and 95 slow files including 18 movement files, made.test.ts, first-view-page and why-no-session-page. Each slow file alone with VITEST_MAX_WORKERS=1. No earlier results transfer.
 - No new GPU work sent or returned. Earlier setup failed to write output, not a refusal. Earlier shutdown and charges UNKNOWN. Require cloud hardware evidence before capture. Quality paused, 95.955078 of 156 hours used, 60.044922 left. No new rating. Verified 69 distinct ledger charges and running totals: 1,937 of 3,000 credits. No new spend.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4298.md.
+
+### Dec 24, 2026, 11:04 AM MT · Causeway: visible steps and closed vines when a model cannot load
+
+- Phase 2. Still need an independent, continuous private visit from before readiness or Begin through the actual ending before restart, then a fresh Landing. Preserve early stops before helping. Keep the same visit's clean revision, page, configuration, layout, inventory, device, mode and Mountain Time. Boarding is not the ending. Served revision UNKNOWN.
+- MEASURED in source: review a348658a27 adds layout-centred substitutes for the 17 stones and the first matching whole vine barrier. The existing reader requires a failed read or parse without a retained copy. No substitute on the moving cut nodes. No change to action, camera, collision, cache, water or lighting.
+- MEASURED from layout and tables: ten adjoining 0.35 m treads rise 0.20 m each. Step six from the deck meets the water. The deck spans z = 4 to 20 m, with 2.20 m between kerbs. Compare the stone model's foot with the centre of its substitute. The 35 distinct tier filenames are not proof of model contents.
+- Check in play, not a demonstrated fault: facing straight down the centre at 70° horizontal and 16:9, a solid substitute could fill the frame at z = 18.457 m. A fully extended desktop hand reaches the action box only at about z = 18.00 m. Compare the approach and stop off centre too. The tool hand counts, not the blade tip.
+- The fourth distinct accepted swing opens the way immediately. With the pieces loaded, compare the 22 cut nodes at the cut, one tick, 36 ticks and 72 ticks; 21 fall and two of those drift. Check the disc, Gate, return, ending and restart on separate guided visits.
+- Verified three GitHub blobs and preservation of all 461 earlier Causeway test lines. Strict TypeScript 5.9.3 without emission, 292 roots and 1,125 inputs, zero diagnostics before and after. Across 16 selected test sources: 379 to 380 cases and 2,792 to 2,822 expectation sites. Counts only, not passes.
+- All 401 quick and 95 slow files due on the exact revision, including eight quick and two slow Causeway files, the spider case and 18 slow walk and performer files. Each slow file alone with VITEST_MAX_WORKERS=1 when cleared. No project tests, gameplay merge or deployment.
+- No GPU work submitted or returned. Earlier managed setup failed writing output before submission, not a refusal. Earlier shutdown and charges UNKNOWN. Require cloud hardware proof before capture. No new score. Clock paused at 95.955078 of 156 hours used, 60.044922 left.
+- Reconciled 69 distinct kept charges and every running total: 1,937 of 3,000 ElevenLabs credits. No new spend. Records only. Handoff: out/work/dec19-0905-instruments/resume4304.md.
 
 ### Dec 24, 2026, 10:15 AM MT · Heart: keep a root across the base of the idol if the model fails
 
