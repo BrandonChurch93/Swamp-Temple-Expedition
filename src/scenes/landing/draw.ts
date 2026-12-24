@@ -2,9 +2,9 @@
 // their built models (the lead's note n2500, Dec 4, 2026, 2:38 PM MT, point 2: a first built pass: the dock's
 // platform and the first run, the posts, the trunks, the sunken plank, the bed and the flat boat), a grey stand-in
 // for every other thing of the area, and the boat where it is at the tick (gliding in, or at its rest): its file
-// holds it at its rest in the layout, and its pose is how far from there it lies. A part that has a model hands in
-// no stand-in, and nothing of the walk's footing changes: the floors and the solids the walk reads stay the
-// layout's. The machete and the lantern are the hands' things in every state of the table (the lead's ruling 5,
+// holds it at its rest in the layout, and its pose is how far from there it lies. A model replaces its top-level
+// stand-in but can carry a nested one for a failed file. The walk still uses the layout's floors and solids.
+// The machete and the lantern are the hands' things in every state of the table (the lead's ruling 5,
 // Dec 3, 2026, 4:00 AM MT): src/hands/ draws them where they are found, and this folder draws neither.
 import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn, type WaterMark } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
@@ -13,12 +13,36 @@ import { headingOf, topOf } from '../../walk/geometry.ts';
 // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
 // `models.test.ts` holds this line to the path the config names (`units.landing.build.models`).
 import table from '../../../public/models/boardwalk/landing.models.json';
-import { areaOf, buildOf, partOf, shapeOf, thingOf, type UnitBuild } from '../area.ts';
+import { areaOf, buildOf, partOf, shapeOf, stairsOf, thingOf, type UnitBuild } from '../area.ts';
 import { builtModels, type ModelTable } from '../boardwalk/models.ts';
 import { madeOf } from '../escape/made.ts';
 import { boatOf as waitingBoatOf } from '../escape/system.ts';
-import { shapeStandIn, standInOf, stillStandIns, withPlatformFallbacks } from '../standins.ts';
+import { shapeStandIn, stairPart, standInOf, stillStandIns, withPlatformFallbacks } from '../standins.ts';
 import { UNIT, boatAway, boatFloor, boatHere, bowPoint, glideTicks, type LandingSlot } from './system.ts';
+
+// The platform list is specific to these sources, unit and models.
+const landingFallbacks = new WeakMap<readonly BuiltModel[], BuiltModel[]>();
+function withLandingFallbacks(sources: World['sources'], platforms: readonly BuiltModel[]): BuiltModel[] {
+  const cached = landingFallbacks.get(platforms);
+  if (cached) return cached;
+  const post = standInOf(UNIT, thingOf(sources, UNIT, 'post'));
+  const shapes = new Map([[post.part, post]]);
+  const steps = stairsOf(sources, UNIT).filter(step => step.key === 'step-off');
+  if (steps.length === 1) {
+    // One file for the whole step up. The numbered still tread would fail the loader’s piece check.
+    const part = stairPart(UNIT, 'step-off');
+    shapes.set(part, shapeStandIn(UNIT, part, steps[0].shape));
+  }
+  const fixed = platforms.map((model) => {
+    if (model.unit !== UNIT || model.piece !== undefined || model.node !== undefined) return model;
+    const failedStandIn = shapes.get(model.part);
+    if (failedStandIn === undefined) return model;
+    shapes.delete(model.part);
+    return model.failedStandIn === undefined ? { ...model, failedStandIn } : model;
+  });
+  landingFallbacks.set(platforms, fixed);
+  return fixed;
+}
 
 // A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
 // place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
@@ -78,9 +102,8 @@ export const drawing: FolderDrawing<LandingSlot> = {
     const waiting = waitingBoatOf(world.sources);
     const whole = models.some((model) => model.part === boatPart && model.piece === undefined);
     const made = away === null ? undefined : madeOf(world.sources, waiting.part, away.map((v, i) => boat.centre[i] - waiting.solid.centre[i] + v));
-    // Where a file fails (BuiltModel.failedStandIn): a platform keeps the layout's box, and the boat's one body
-    // the floor the walk has under it at this tick (boatFloor: up to the walking height, not the hull's top).
-    const fixed = withPlatformFallbacks(world.sources, UNIT, models);
+    // Fixed supports use their layout boxes. The boat needs its own moving floor at this tick, not the hull top.
+    const fixed = withLandingFallbacks(world.sources, withPlatformFallbacks(world.sources, UNIT, models));
     const body = away === null ? undefined : { failedStandIn: shapeStandIn(UNIT, boatPart, boatFloor(world.sources, away).shape) };
     // A row of the boat's part at this tick: none once the boat has gone, and no second body beside the made file.
     const boatRow = (model: BuiltModel): BuiltModel[] => {

@@ -14,6 +14,10 @@ import { areaOf, buildOf, grown, partOf, stairsOf, thingOf, within, type UnitBui
 import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { ownParts, stairPart, stillStandIns } from '../standins.ts';
 import { UNIT } from './system.ts';
+import live from '../../../public/models/boardwalk/landing.models.json';
+import { builtModels } from '../boardwalk/models.ts';
+import { shapeStandIn, standInOf } from '../standins.ts';
+import { drawingOf } from '../../../tests/scenes/checks.ts';
 
 const config = sources.config as unknown as { repo: { hostedFileMaxMb: number }; look: { file: string }; units: Record<string, { build?: { models?: string } }> };
 const json = <T>(path: string): T => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as T;
@@ -102,6 +106,89 @@ describe('the landing\'s first built pass', () => {
     expect(sheets).toHaveLength(1);
     expect(standInsOf(list).filter((thing) => thing.shape.kind === 'water' || sheets.some((sheet) => sheet.part === thing.part))).toEqual([]);
     expect(laid.filter((part) => !parts.includes(part) && !sheets.some((sheet) => sheet.part === part) && !standInsOf(list).some((thing) => thing.part === part))).toEqual([]);
+  });
+
+  it('backs the whole step and post without numbering the file or changing the shared table', () => {
+    const steps = stairsOf(sources, UNIT).filter((s) => s.key === 'step-off');
+    expect(steps).toHaveLength(1);
+    const [step] = steps;
+    expect(step.index).toBe(1);
+    const tread = shapeStandIn(UNIT, stairPart(UNIT, step.key), step.shape);
+    const post = standInOf(UNIT, thingOf(sources, UNIT, 'post'));
+    const numbered = { ...tread, piece: String(step.index) };
+    const still = stillStandIns(sources, UNIT);
+    expect(still.filter((s) => s.part === tread.part)).toEqual([numbered]);
+    const cached = builtModels(live as ModelTable, tablePath);
+    const original = builtModels(table, tablePath);
+    expect(cached).toStrictEqual(original);
+    const state = makeState(world, SEED, UNIT);
+    const read = () => {
+      const list = drawn(UNIT, state);
+      expect(standInsOf(list).filter((s) => things.some((t) => t.part === s.part))).toEqual([]);
+      return list.filter((m) => m.is === 'model').filter((m) => !moving.includes(m.part));
+    };
+    const check = (models: ReturnType<typeof read>) => {
+      for (const expected of [tread, post]) {
+        const found = models.filter((m) => m.part === expected.part);
+        expect(found, expected.part).toHaveLength(1);
+        const [{ failedStandIn, ...whole }] = found;
+        expect(whole).toStrictEqual(original.find((m) => m.part === expected.part));
+        expect(whole).toMatchObject({ unit: UNIT, standIn: false });
+        expect(whole.node).toBeUndefined();
+        expect(whole.piece).toBeUndefined();
+        expect(failedStandIn).toStrictEqual(expected);
+        expect(failedStandIn?.piece).toBeUndefined();
+      }
+      const platforms = models.filter((m) => m.part !== post.part && m.part !== tread.part && m.failedStandIn !== undefined);
+      const dock = [thingOf(sources, UNIT, 'platform'), thingOf(sources, UNIT, 'run')];
+      expect(platforms.map((m) => m.part).sort()).toEqual(dock.map((s) => partOf(UNIT, s.name)).sort());
+      for (const m of platforms) expect(m.failedStandIn).toEqual(still.find((s) => s.part === m.part));
+    };
+    const first = read();
+    expect(first.map((m) => m.part)).toEqual(things.map((row) => row.part));
+    check(first);
+    const again = read();
+    check(again);
+    expect(again).toStrictEqual(first);
+    for (let i = 0; i < again.length; i++) expect(again[i]).toBe(first[i]);
+    expect(cached).toStrictEqual(original);
+    expect(builtModels(live as ModelTable, tablePath)).toEqual(original);
+    expect(stillStandIns(sources, UNIT).filter((s) => s.part === tread.part)).toEqual([numbered]);
+    expect(() => check(first.map((m) => m.part === tread.part ? { ...m, failedStandIn: numbered } : m))).toThrow();
+    expect(() => check(first.filter((m) => m.part !== post.part))).toThrow();
+    expect(() => check([...first, first.find((m) => m.part === post.part)!])).toThrow();
+  });
+
+  it('uses the current layout and never chooses one tread to stand for a longer stair', () => {
+    const state = makeState(world, SEED, UNIT);
+    const tread = stairPart(UNIT, 'step-off');
+    const post = partOf(UNIT, thingOf(sources, UNIT, 'post').name);
+    const read = (input: typeof sources) => {
+      const list = drawingOf(UNIT).draw(state.slots[UNIT], state.tick, { ...world, sources: input });
+      const rows = list.filter((m) => m.is === 'model');
+      const row = (part: string) => {
+        const found = rows.filter((m) => m.part === part);
+        expect(found, part).toHaveLength(1);
+        return found[0].failedStandIn;
+      };
+      return { step: row(tread), post: row(post) };
+    };
+    const first = read(sources);
+    expect(first.step).toBeDefined();
+    for (const multiple of [false, true]) {
+      const copy = structuredClone(sources);
+      const build = buildOf(copy, UNIT);
+      if (multiple) build.stairs['step-off'].rises += 1;
+      else build.stairs = {};
+      const moved = thingOf(copy, UNIT, 'post');
+      moved.centre[0] += 1;
+      const other = read(copy);
+      expect(other.step).toBeUndefined();
+      expect(other.post).toEqual(standInOf(UNIT, moved));
+      expect(other.post).not.toEqual(first.post);
+    }
+    expect(read(sources).step).toBe(first.step);
+    expect(read(sources).post).toBe(first.post);
   });
 
   it('holds each file to its row of the table and to the sheets of the folder it lies in, and a material of no table is found', () => {
