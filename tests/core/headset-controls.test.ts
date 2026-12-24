@@ -1512,6 +1512,147 @@ describe('session entry and teardown', () => {
       });
     });
   }
+
+  describe('a system menu interrupts the session even between two reports', () => {
+    type Visibility = 'visible' | 'visible-blurred' | 'hidden';
+    const menu = () => ({
+      ...makeSession(),
+      visibilityState: 'visible' as Visibility,
+      changed: () => {},
+      addEventListener(kind: 'end' | 'visibilitychange', listener: () => void) {
+        if (kind === 'end') this.finish = listener;
+        else this.changed = listener;
+      },
+      show(value: Visibility) {
+        this.visibilityState = value;
+        this.changed();
+      },
+    });
+
+    for (const gap of ['visible', 'hidden', 'visible-blurred', 'return only'] as const) {
+      it('checks the same trigger pair at tick 119 across a five-second frame gap: ' + gap, async () => {
+        const { state, device, times, enter } = fixture();
+        const xr = menu();
+        await withXR(async () => xr, async () => {
+          const visit = await enter('right');
+          const send = state.loop!;
+          const f = webFrame({ left: [0], right: [0] });
+          const upper = (pressed: boolean) => {
+            for (const source of f.session.inputSources) {
+              Object.assign(source[PAD_OF_SOURCE]!.buttons[5], { pressed, value: Number(pressed) });
+            }
+          };
+          const ending = new SessionEnding(holdTicks);
+          const ticks = (count: number) => {
+            const starts: number[] = [];
+            for (let i = 1; i <= count; i++) {
+              if (device.takeTriggerBreak()) ending.after(true, false);
+              if (ending.after(true, device.bothTriggersDown()).again) starts.push(i);
+            }
+            return starts;
+          };
+          device.setTurn('snap');
+          send(0, f);
+          expect(holdTicks).toBe(120);
+          expect(ticks(119)).toEqual([]);
+          if (gap !== 'visible') {
+            if (gap === 'return only') xr.visibilityState = 'hidden';
+            else xr.show(gap);
+            xr.show('visible');
+          }
+          upper(true);
+          send(5000, f);
+          expect(device.bothTriggersDown()).toBe(true);
+          if (gap === 'visible') {
+            expect(times).toEqual([0, 5]);
+            expect(ticks(1)).toEqual([1]);
+            expect(device.presses()).toEqual({ rest: 1, turn: 1 });
+          } else {
+            expect(times).toEqual([0, 0]);
+            expect(device.presses()).toEqual({ rest: 0, turn: 0 });
+            expect(device.turn).toBe('snap');
+            expect(ticks(119)).toEqual([]);
+            expect(ticks(1)).toEqual([1]);
+            upper(false);
+            send(5020, f);
+            expect(times).toEqual([0, 0, 0.02]);
+            upper(true);
+            send(5040, f);
+            expect(device.presses()).toEqual({ rest: 1, turn: 1 });
+            expect(device.turn).toBe('smooth');
+          }
+          await visit.leave();
+        });
+      });
+    }
+
+    it('draws only a posed blur at zero, never samples its inputs or rearms a spent snap', async () => {
+      const { state, device, times, enter } = fixture();
+      const xr = menu();
+      await withXR(async () => xr, async () => {
+        const visit = await enter('right');
+        const send = state.loop!;
+        const f = webFrame({ left: [0], right: [0, 1] });
+        const right = Array.from(f.session.inputSources).find(s => s.handedness === 'right')!;
+        right[PAD_OF_SOURCE] = { ...right[PAD_OF_SOURCE]!, axes: [0, 0, 1, 0] };
+        device.setTurn('snap');
+        send(10, f);
+        const initial = device.take(STILL);
+        expect([initial.grip.main, initial.turnDeg]).toEqual([true, -plain().snapDegrees]);
+        const guarded: FrameLike = {
+          getViewerPose: f.getViewerPose,
+          getPose(): never { throw new Error('Hand pose read behind the menu'); },
+          session: { get inputSources(): never { throw new Error('Controllers read behind the menu'); } },
+        };
+        expect(device.takeTriggerBreak()).toBe(false);
+        // A frame may reveal the interruption before its notification.
+        xr.visibilityState = 'hidden';
+        send(20, { ...guarded, getViewerPose(): never { throw new Error('Viewer read while hidden'); } });
+        expect(device.takeTriggerBreak()).toBe(true);
+        expect(times).toEqual([0]);
+        xr.visibilityState = 'visible-blurred';
+        send(30, { ...guarded, getViewerPose: () => null });
+        expect(times).toEqual([0]);
+        send(40, guarded);
+        send(60, guarded);
+        expect(times).toEqual([0, 0, 0]);
+        expect(device.frames).toBe(1);
+        expect(device.takeTriggerBreak()).toBe(true);
+        xr.show('visible');
+        send(1000, { ...f, getPose: () => null });
+        const back = device.take(STILL);
+        expect([back.grip.main, back.hands.main]).toEqual([true, initial.hands.main]);
+        send(1020, f);
+        expect(device.take(STILL).turnDeg).toBe(0);
+        expect(times).toEqual([0, 0, 0, 0, 0.02]);
+        await visit.leave();
+      });
+    });
+
+    it('ignores the ended session’s menu on a new visit with the same device', async () => {
+      const { state, device, times, enter } = fixture();
+      const old = menu();
+      let xr = old;
+      await withXR(async () => xr, async () => {
+        await enter('left');
+        old.finish();
+        expect([state.loop, state.ended]).toEqual([null, 1]);
+        xr = menu();
+        const current = await enter('right');
+        const send = state.loop!;
+        send(100, held);
+        expect(device.takeTriggerBreak()).toBe(false);
+        old.show('hidden');
+        old.show('visible');
+        send(120, held);
+        expect(device.takeTriggerBreak()).toBe(false);
+        expect(times).toEqual([0, 0.02]);
+        expect(state.ended).toBe(1);
+        await current.leave();
+        expect(state.ended).toBe(2);
+      });
+    });
+  });
 });
 
 describe('the last frame of a headset session', () => {

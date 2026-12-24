@@ -587,7 +587,8 @@ export const SESSION_MODE = 'immersive-vr';
 
 interface SessionLike {
   end(): Promise<void>;
-  addEventListener(kind: 'end', listener: () => void): void;
+  readonly visibilityState?: 'visible' | 'visible-blurred' | 'hidden';
+  addEventListener(kind: 'end' | 'visibilitychange', listener: () => void): void;
 }
 interface XrLike {
   requestSession(mode: string, init: { requiredFeatures: string[]; optionalFeatures: string[] }): Promise<SessionLike>;
@@ -625,9 +626,9 @@ export async function sessionOffered(allowed: boolean | null = null): Promise<bo
 }
 
 /**
- * Enters an immersive session with the page's own renderer, through three's session manager. Only frames with
- * a viewer pose read the device and call `each`, even if a hand is missing. The elapsed seconds passed to
- * `each` are zero on the first such frame and on the first frame back after losing the viewer pose.
+ * Enters an immersive session with the page's own renderer, through three's session manager. Only visible
+ * frames with a viewer pose sample the device. A blurred view with a pose may still draw at zero elapsed time.
+ * The first tracked frame and the first back after a tracking or visibility gap also measure zero.
  * `mainSide` is the side of the walker's main hand, read once, here: the constant of ./hand-side.ts where no
  * control has given another. Answers the way to leave. Fails loudly where the browser has no WebXR or gives no session.
  * An error escaping an active frame can stop the display loop. Notify the caller before rethrowing;
@@ -667,14 +668,30 @@ export async function enterSession(device: HeadsetDevice, manager: SessionManage
     await Promise.race([manager.setSession(session), interrupted]);
     check();
     let last: number | null = null;
+    const gap = (): void => {
+      last = null;
+      device.lostViewer();
+    };
+    // A menu can open and close between frames. Even a return to visible breaks continuity.
+    if ('visibilityState' in session) {
+      session.addEventListener('visibilitychange', () => {
+        if (started && !stopped) gap();
+      });
+      check();
+    }
     installingLoop = true;
     manager.setAnimationLoop((timeMs: number, frame: FrameLike): void => {
       if (!started || stopped) return;
       try {
+        const state = session.visibilityState;
+        if (state === 'hidden' || state === 'visible-blurred') {
+          gap();
+          if (state === 'visible-blurred' && frame.getViewerPose(manager.getReferenceSpace())) each(0);
+          return;
+        }
         const tracked = readTracked(frame, manager.getReferenceSpace());
         if (tracked === null) {
-          device.lostViewer();
-          last = null;
+          gap();
           return;
         }
         device.read(tracked);
