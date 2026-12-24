@@ -88,6 +88,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 1:27 AM MT. Keep the unassisted first visit intact, including the actual ending, restart and fresh Landing. Separately verify that a touch-only screen never offers Begin before headset support is known. This change is for review only.
 - Open step: Dec 24, 2:14 AM MT. Preserve the first uncoached walk through its ending, restart and fresh Landing. Then check whether a headset restart draws the new walk at the right time. Keep the restart frame distinct from the first frame without the fade. No live change.
 - Open step: Dec 24, 3:02 AM MT. Keep the first visit uncoached through the actual ending, restart and fresh Landing. Later, check the machete, lantern, disc and idol separately with successful, slow and failed loads. The change is on a review branch only.
+- Open step: Dec 24, 3:55 AM MT. Keep the first uncoached visit intact through the ending, restart and fresh Landing. On separate visits check the closed Gate through three swings, the fourth swing opening it and the fitted disc moving with the door. Review change only.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -474,6 +475,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 1:27 AM MT. Latest Pictures 1 and 2 are the earlier cleared Boardwalk and open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. No new capture. None shows the startup change.
 - Dec 24, 2:14 AM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. None shows this restart.
 - Dec 24, 3:02 AM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. None shows the new object handling.
+- Dec 24, 3:55 AM MT. Latest Pictures 1 and 2: earlier Boardwalk after the cut and open Gate. Preview 06: earlier silent, stepped 11:26 rehearsal with stand-ins. Neither the pictures nor the film show the new change.
 
 ## Clock
 
@@ -747,6 +749,8 @@ none
 ## Decisions made by the Builder
 
 - Dec 24, 3:02 AM MT. On a failed model read, offer a plain shape in the object's final position. Use the rotated bounds for the two tools, not the grip or hanging point as the centre. Keep the reported error and do not count the shape as finished artwork.
+
+- Dec 24, 3:55 AM MT. At the Gate keep a single whole curtain if available while the first cut pieces load. If a read fails, only one piece may supply the shape of the closed barrier. Stop offering both when the route clears. The fitted disc uses its own final pose. Keep errors visible.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1778,6 +1782,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - After the original visit, check the first visible controls and focus on desktop and on touch-only devices. Try early and late approval, refusal, timeout and failed startup separately. No flash of Begin while waiting on touch. A late approval should reveal it once, never revive an unrelated failure or steal focus a second time.
 - After the original visit, compare the Landing on first entry, after a restart inside a headset frame and after a desktop restart before headset entry. Match the walk tick, not time since page load. Keep the fade and the first uncovered view separate. Check pause and resume independently.
 - Only after the original visit, compare success, a slow response, a failed read and a failed parse for each of the four route objects. Check a dropped machete, a hanging lantern, a disc tilted across both hands and the idol. No duplicate, no substitute merely for waiting, no shape without a pose. Keep the error visible in diagnostics.
+- After that visit, check initial, partial, falling and settled vines separately on normal, delayed and failed reads. With and without a retained curtain, verify one barrier at most, never a closed shape after the last swing. Check the disc from fitting through turning, opening and the return. Confirm the first state on restart. Keep unmarked views.
 
 ## Review items not done
 
@@ -1841,6 +1846,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 1:27 AM MT. Orders closed. No game or test launch, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute Mountain Time wake and skip overlaps.
 - Dec 24, 2:14 AM MT. Source verification finished. No open order, game or test launch, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. The 15-minute Mountain Time wake remains active.
 - Dec 24, 3:02 AM MT. Both orders closed. No game or test launch, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute Mountain Time wake and skip overlaps.
+- Dec 24, 3:55 AM MT. Both readers idle. No open order, game or test launch, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and cost UNKNOWN. Keep the 15-minute Mountain Time wake and skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2177,6 +2183,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 3:02 AM MT | LARCH4294-Q | Returned the four object changes as text. Idle. |
 | aspen4273_reader | Dec 24, 3:02 AM MT | ASPEN4294-Q | Returned tests for the object shapes and poses as text. Idle. |
 | Lead | Dec 24, 3:02 AM MT | STAVE4294-Q | Verified the remote files, types and placement arithmetic. No open order. |
+| larch4273_reader | Dec 24, 3:55 AM MT | LARCH4295-G | Returned the Gate drawing changes as text. Idle. |
+| aspen4273_reader | Dec 24, 3:55 AM MT | ASPEN4295-G | Returned the Gate test additions as text. Idle. |
+| Lead | Dec 24, 3:55 AM MT | CEDAR4296-G | Preserved both inherited test groups. Verified the remote files, types and disc geometry. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -6089,6 +6098,18 @@ Earlier entries preserved:
 - Still owed on this exact revision: 401 quick and 95 slow checks, including 18 movement files and changed browser suites first-view-page and why-no-session-page individually with VITEST_MAX_WORKERS=1. No earlier result transfers. Keep previous stops.
 - No new GPU submission. Prior setup stopped on a write error, not a refusal of access. Earlier shutdown and cost UNKNOWN; charges possible. Require cloud hardware evidence before capture. Quality paused at 95.955078 of 156 hours, 60.044922 left. No score change. All 69 distinct kept charges reconcile to 1,937 of 3,000 credits using the quoted CSV fields. No new spend.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4294.md.
+
+### Dec 24, 2026, 3:55 AM MT · Keeping a blocked Gate visible and the fitted disc in place
+
+- Phase 2. Still missing the first uncoached visit at the working address. Preserve its uninterrupted original from before readiness or Begin through the actual ending before restart, the restart itself and a fresh Landing. Boarding is not the ending. Keep partial attempts before hints and record MT, device, mode, page, clean revision, configuration, layout and inventory from that same visit. No staged checks during it.
+- No independently verified setup yet combining offline isolation with loopback, read-only inputs and sandboxed native graphics. Hosted revision and physical headset results UNKNOWN. Keep local, guided, emulated, hosted and headset evidence separate. QA 4, 9–11, 17 and 19 remain open.
+- DUSK4295-G stopped before writes. The proposed append started from 531 lines, missing two earlier groups totalling 204 lines. Reconstructed both groups, checked their exact inverses and confirmed the parent's 735 lines. The new order preserved all 735 and appended 40. The other test also only gained lines.
+- CEDAR4296-G: [Gate visibility for review](https://github.com/BrandonChurch93/Swamp-Temple-Expedition/commit/c4b2fb0e4348b413e1f8be49c525427b7201f59b) on agent/visit-gate-visibility, parent 3e4cee3adfc1b8c1de55d02e2ab6a9e67b7aa416. Remote tip, parent, tree and all four changed blobs verified. No pull request, gameplay merge or deployment. The game inputs on main still match 348483bb34.
+- On a slow load the first of 66 partial vine nodes may retain the whole curtain. Only that node can offer a box on failure while the passage remains blocked. Release both at the fourth accepted swing, not at the end of the fall. A failed fitted disc read can use a cylinder 40 cm across and 10 cm thick, with the model's position and rotation. No change to loader, controls or walk rules.
+- MEASURED independently, not game output: compared the rotated cylinder's two rims with direct circle coordinates at 24 points per rim. Across 1,509 poses covering the quarter turn, 300 opening ticks, the return at centimetre intervals and 18 closing ticks, all 72,432 samples agreed within 0.000000000001 m per coordinate. The last gap before closure measures 0.50 m from the layout and the door offset.
+- MEASURED: strict TypeScript 5.9.3, no emit. Same 282 roots and 1,115 inputs, zero diagnostics on both sides. Two additional cases and 28 expectation sites, not executions. No game or test ran. On this exact revision still owe 401 quick and 95 slow checks, including the 18 movement files and changed browser suites first-view-page and why-no-session-page individually with VITEST_MAX_WORKERS=1. No earlier result transfers.
+- No new GPU job or result. Prior setup stopped on a write error, not refusal of access. Earlier shutdown and charges UNKNOWN. Require cloud hardware evidence before capture. Quality clock paused: 95.955078 of 156 hours used, 60.044922 left. No score change. Reconciled all 69 unique kept charges to 1,937 of 3,000 credits. No new spend.
+- Records only. Handoff: out/work/dec19-0905-instruments/resume4296.md.
 
 ### Dec 23, 2026, 7:30 PM MT · Keeping the instruction when the picture comes back
 
