@@ -24,7 +24,7 @@
 // words that are not its own, and the doors. Its words are src/copy.ts's.
 import {
   AT_A_COMPUTER_WORDS, BEGIN_WORDS, CANNOT_START_WORDS, CREDITS_WORDS, HEADSET_LINES, HOW_TO_MOVE_WORDS, IN_A_HEADSET_WORDS, NOTICES_LINK_WORDS,
-  ON_THIS_SCREEN_WORDS, READY_WORDS, SMOOTH_TURNING_WORDS, STILL_ALT_WORDS, WALKED_ELSEWHERE_WORDS,
+  ON_THIS_SCREEN_WORDS, PICTURE_WAIT_WORDS, READY_WORDS, SMOOTH_TURNING_WORDS, STILL_ALT_WORDS, WALKED_ELSEWHERE_WORDS,
 } from '../copy.ts';
 import { BROWSER_REFUSED_WORDS, IN_ANOTHER_PAGE_WORDS, OPEN_BY_ITSELF_WORDS, POLICY_FORBIDS_WORDS } from '../copy.ts';
 import { ownAddress } from './why-no-session.ts';
@@ -127,8 +127,10 @@ export interface FirstViewDoors {
   credits: readonly string[];
   /** Whether smooth turning is on at the start: the old box's own state at this address. */
   smooth: boolean;
+  /** The canvas can already be lost before its event reaches the page. */
+  pictureLost?(): boolean;
   /** Takes the cover of the scene away: the walk begins at the next frame. */
-  uncover(): void;
+  uncover(pictureLost: boolean): void;
   /**
    * Asks a headset session through the door that exists; called inside the press itself. Answers whether the
    * session was entered; a refusal is said on the page by the door's own side (src/capture/refused-press.ts).
@@ -149,6 +151,8 @@ export function howToMoveLines(keyLines: readonly string[]): string[] {
 export class FirstView {
   private now: FirstViewState = 'loading';
   private offered = false;
+  private waiting = false;
+  private starting = false;
   private readonly doc: Document;
   private readonly doors: FirstViewDoors;
 
@@ -272,21 +276,48 @@ export class FirstView {
     return this.stands;
   }
 
-  /** Once loading ends, both starts follow the same guard, even if the flat choice is not shown until later. */
+  /** A loss is sticky across a restore event, even if both happen between flat frames. */
+  get waitingForPicture(): boolean {
+    return this.waiting;
+  }
+
+  pictureLost(): void {
+    if (this.waiting || (this.now !== 'loading' && this.now !== 'ready' && this.now !== 'entering')) return;
+    this.waiting = true;
+    this.startButtons();
+  }
+
+  /** Only the flat loop after a successful draw can release the hold. Never replay a press. */
+  pictureDrawn(): void {
+    if (!this.waiting || this.doors.pictureLost?.()) return;
+    this.waiting = false;
+    this.startButtons();
+  }
+
   private startButtons(): void {
-    for (const id of [FIRST_VIEW_IDS.begin, FIRST_VIEW_IDS.onScreen]) {
+    const ids = FIRST_VIEW_IDS;
+    for (const id of [ids.begin, ids.onScreen]) {
       const button = this.part(id);
-      button.setAttribute('aria-disabled', String(this.now !== 'ready'));
-      button.removeAttribute('aria-describedby');
+      button.setAttribute('aria-disabled', String(this.now !== 'ready' || this.waiting));
+      if (this.now !== 'loading') button.removeAttribute('aria-describedby');
     }
+    const say = this.part(ids.say);
+    const words = this.waiting ? PICTURE_WAIT_WORDS : this.now === 'ready' ? READY_WORDS : '';
+    if (say.textContent !== words) say.textContent = words;
   }
 
   private ready(): void {
+    // Keep the loading guard through the old box's synchronous change listeners.
+    this.doors.setSmooth(this.part<HTMLInputElement>(FIRST_VIEW_IDS.smooth).checked);
+    if (this.now !== 'loading') return;
+    this.offerStarts();
+  }
+
+  private offerStarts(): void {
+    if (this.doors.pictureLost?.()) this.pictureLost();
+    if (this.now !== 'loading' && this.now !== 'entering') return;
     this.now = 'ready';
     this.startButtons();
-    // The box may have been set while the world loaded: the old box takes its state now, where it is wired.
-    this.doors.setSmooth(this.part<HTMLInputElement>(FIRST_VIEW_IDS.smooth).checked);
-    this.part(FIRST_VIEW_IDS.say).textContent = READY_WORDS;
   }
 
   /**
@@ -298,32 +329,40 @@ export class FirstView {
    * before the walker's own start (the lead's word SP-3 of Dec 14, 2026, point 2).
    */
   private begin(withSession: boolean): void {
-    if (this.now !== 'ready') return;
-    this.doors.pressed();
-    if (!withSession) {
-      this.go();
-      return;
-    }
-    this.now = 'entering';
-    this.startButtons();
-    void this.doors.enterSession().then((entered) => entered, () => false).then((entered) => {
-      if (this.now !== 'entering') return;
-      if (entered) {
+    if (this.now !== 'ready' || this.waiting || this.starting) return;
+    this.starting = true;
+    try {
+      if (this.doors.pictureLost?.()) this.pictureLost();
+      if (this.waiting || this.now !== 'ready') return;
+      this.doors.pressed();
+      if (this.waiting || this.now !== 'ready') return;
+      if (!withSession) {
         this.go();
         return;
       }
-      this.now = 'ready';
+      this.now = 'entering';
       this.startButtons();
-    });
+      void this.doors.enterSession().then((entered) => entered, () => false).then((entered) => {
+        if (this.now !== 'entering') return;
+        // A granted session can suspend flat frames. This press was already accepted.
+        if (entered) this.go();
+        else this.offerStarts();
+      });
+    } finally {
+      this.starting = false;
+    }
   }
 
   /** The visitor has begun: the first view goes, the parts under it take keys and the pointer again, and the cover goes. */
   private go(): void {
+    const lost = this.doors.pictureLost?.() ?? this.waiting;
     this.now = 'begun';
+    this.waiting = false;
+    this.part(FIRST_VIEW_IDS.say).textContent = '';
     this.closePanels(false);
     this.part(FIRST_VIEW_IDS.view).hidden = true;
     for (const id of UNDER_FIRST_VIEW) this.doc.getElementById(id)?.removeAttribute('inert');
-    this.doors.uncover();
+    this.doors.uncover(lost);
   }
 
   /** The still and one sentence, and nothing to press. */
@@ -354,7 +393,7 @@ export class FirstView {
    * again, once, with the address of that moment. Nothing once the visitor has begun.
    */
   notAllowed(answer: 'forbidden' | 'refused', inFrame: boolean, address: () => string): void {
-    if (this.now === 'begun') return;
+    if (this.now === 'begun' || this.now === 'failed') return;
     const link = this.part<HTMLAnchorElement>(FIRST_VIEW_IDS.whyLink);
     const own = inFrame ? ownAddress(address()) : null;
     this.part(FIRST_VIEW_IDS.whyWords).textContent = notAllowedWords(answer, inFrame);
@@ -433,6 +472,9 @@ export class FirstView {
   failed(): void {
     if (this.now !== 'loading' && this.now !== 'ready' && this.now !== 'entering') return;
     this.now = 'failed';
+    this.waiting = false;
+    this.startButtons();
+    this.part(FIRST_VIEW_IDS.why).hidden = true;
     this.sentence(CANNOT_START_WORDS);
   }
 }

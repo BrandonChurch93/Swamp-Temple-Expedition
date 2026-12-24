@@ -5,7 +5,7 @@
 // drawing that stopped) is never written over and never cleared from here.
 //
 // This file draws nothing and names no engine code: it is handed the notice, and asked at a press and at a refusal.
-import { COULD_NOT_ENTER_WORDS } from '../copy.ts';
+import { COULD_NOT_ENTER_WORDS, PICTURE_LOST_WORDS } from '../copy.ts';
 
 /** The class the notice carries while it says a refused press over the first view (index.html): it lies over that view then. */
 export const OVER_FIRST_VIEW = 'overFirstView';
@@ -29,7 +29,7 @@ export function messageOf(fault: unknown): string {
 
 /** The notice of a refused press, on the page's one notice. `overFirstView` says whether the first view stands now. */
 export class RefusedPress {
-  private shown = false;
+  private shown: { node: NoticeLike; words: string } | null = null;
   private readonly notice: () => NoticeLike | null;
   private readonly overFirstView: () => boolean;
 
@@ -38,17 +38,31 @@ export class RefusedPress {
     this.overFirstView = overFirstView;
   }
 
-  /** True while the notice holds the sentence of a refused press. */
-  get stands(): boolean {
-    return this.shown;
+  /** A replacement node or another writer's sentence is not ours to remove. */
+  private current(): NoticeLike | null {
+    if (!this.shown) return null;
+    const node = this.notice();
+    if (node && node === this.shown.node && !node.hidden && node.textContent === this.shown.words) return node;
+    this.shown = null;
+    return null;
   }
 
-  /** A press of a button that begins or enters: the sentence of the refusal before it, where it stands, is taken away. */
+  get stands(): boolean {
+    return this.current() !== null;
+  }
+
+  /** Hand the same visible notice to a new instruction without briefly hiding it. */
+  handOver(node: NoticeLike): boolean {
+    if (this.current() !== node) return false;
+    this.taken();
+    node.classList.remove(OVER_FIRST_VIEW);
+    return true;
+  }
+
   pressed(): void {
-    if (!this.shown) return;
-    this.shown = false;
-    const notice = this.notice();
+    const notice = this.current();
     if (!notice) return;
+    this.taken();
     notice.hidden = true;
     notice.textContent = '';
     notice.classList.remove(OVER_FIRST_VIEW);
@@ -57,16 +71,63 @@ export class RefusedPress {
   /** The browser gave no session: the notice says so, unless it holds another fault already. */
   refused(fault: unknown): void {
     const notice = this.notice();
-    if (!notice || (!notice.hidden && !this.shown)) return;
-    notice.textContent = refusedWords(messageOf(fault));
+    if (!notice || (!notice.hidden && this.current() !== notice)) return;
+    const words = refusedWords(messageOf(fault));
+    notice.textContent = words;
     if (this.overFirstView()) notice.classList.add(OVER_FIRST_VIEW);
     else notice.classList.remove(OVER_FIRST_VIEW);
     notice.hidden = false;
-    this.shown = true;
+    this.shown = { node: notice, words };
   }
 
   /** Another fault has taken the notice (src/main.ts, fail): it is no longer this file's to clear. */
   taken(): void {
-    this.shown = false;
+    this.shown = null;
+  }
+}
+
+/** The visitor's current prompt, temporarily covered while the shared canvas is lost. */
+export class VisitorNotice {
+  private ordinary: string | null = null;
+  private shown: { node: NoticeLike; words: string } | null = null;
+
+  constructor(
+    private readonly notice: () => NoticeLike | null,
+    private readonly press?: RefusedPress,
+    private readonly firstStands: () => boolean = () => false,
+  ) {}
+
+  private current(): NoticeLike | null {
+    const node = this.notice();
+    if (this.shown && (!node || node !== this.shown.node || node.hidden || node.textContent !== this.shown.words)) {
+      this.shown = null;
+      this.ordinary = null;
+    }
+    return node;
+  }
+
+  tell(text: string | null): void {
+    const node = this.current();
+    if (!node) return;
+    if (!node.hidden && !this.shown) {
+      // Only a fresh in-play instruction may succeed a refusal, never a graphics event.
+      if (text === null || text === PICTURE_LOST_WORDS || this.firstStands() || !this.press?.handOver(node)) return;
+    }
+    if (text !== PICTURE_LOST_WORDS) this.ordinary = text;
+    if (this.shown?.words !== PICTURE_LOST_WORDS) this.write(node, text);
+  }
+
+  /** A return between samples may have no corresponding notice to remove. */
+  restored(): void {
+    if (this.shown?.words !== PICTURE_LOST_WORDS) return;
+    const node = this.current();
+    if (node && this.shown) this.write(node, this.ordinary);
+  }
+
+  private write(node: NoticeLike, words: string | null): void {
+    if ((this.shown?.words ?? null) === words) return;
+    this.shown = words === null ? null : { node, words };
+    node.textContent = words ?? '';
+    node.hidden = words === null;
   }
 }

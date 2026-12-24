@@ -10,8 +10,8 @@ import { SESSION_MODE, TURNS } from './capture/headset.ts';
 import { readHost } from './capture/host.ts';
 import { listInPanel } from './capture/key-list.ts';
 import { PAUSE_LINE } from './capture/pause.ts';
-import { RefusedPress, messageOf } from './capture/refused-press.ts';
-import { CANNOT_START_WORDS, LOADING_WORDS, NO_DOOR_WORDS, STARTS_BY_ITSELF_WORDS, WALKED_ELSEWHERE_WORDS } from './copy.ts';
+import { RefusedPress, VisitorNotice, messageOf } from './capture/refused-press.ts';
+import { CANNOT_START_WORDS, LOADING_WORDS, NO_DOOR_WORDS, PICTURE_LOST_WORDS, STARTS_BY_ITSELF_WORDS, WALKED_ELSEWHERE_WORDS } from './copy.ts';
 import { notAllowedHere, sessionAnswer, type SessionAnswer, type XrAsked } from './capture/why-no-session.ts';
 import { strict } from './core/page-config.ts';
 import { cueVoice } from './capture/cue-voice.ts';
@@ -37,9 +37,11 @@ function firstViewOf(): FirstView | null {
       keyLines: listInPanel([...keyLines(), PAUSE_LINE]),
       credits: page.credits,
       smooth: config.walk.turn.headset === TURNS[1],
-      uncover: () => {
+      pictureLost: () => drawingSide()?.isContextLost() ?? false,
+      uncover: (pictureLost) => {
         filesGo();
         document.getElementById(STAGE_ID)?.classList.remove(COVERED);
+        if (pictureLost) tell(PICTURE_LOST_WORDS);
         walkUncovered?.();
       },
       // The door that exists (./capture/interface.ts, enterHeadset), asked inside the press. Refused or failed, the
@@ -73,8 +75,10 @@ function firstViewOf(): FirstView | null {
  * A press that the browser refused (./capture/refused-press.ts): one sentence in the notice, gone at the next press.
  * Made before the first view, whose doors name it; it reads `first` only when a press is refused, long after.
  */
-const refusedPress: RefusedPress = new RefusedPress(() => document.getElementById('notice'), () => Boolean(first && first.stands));
+const refusedPress: RefusedPress = new RefusedPress(() => first?.state === 'failed' ? null : document.getElementById('notice'), () => Boolean(first && first.stands));
 const first: FirstView | null = firstViewOf();
+// Listen on the canvas itself. A restore is not a new picture.
+if (first) document.getElementById('view')?.addEventListener('webglcontextlost', () => first.pictureLost());
 /**
  * The old start panel (index.html, `#startPanel`: the button that enters a headset, and its box). A walker cannot
  * enter a session before the world is ready (the lead's word SP-3 of Dec 14, 2026, point 1): the panel takes no
@@ -149,6 +153,8 @@ let filesTimer: number | null = null;
 let lineStands = true;
 /** Writes the count as it is now, under the line where the line stands; answers how many files failed. */
 function countFiles(dismissing = false): number {
+  // Ignore late timer callbacks. A failed start has only its still and sentence, not a final file count.
+  if (!lineStands || first?.state === 'failed' || (dismissing && first && !worldCame)) return 0;
   const counts = readFiles ? readFiles() : null;
   const count = document.getElementById(LOADING_FILES_ID);
   const line = document.getElementById(LOADING_ID);
@@ -173,13 +179,17 @@ function filesGo(): void {
 }
 
 function fail(text: string): never {
-  // The notice is the fault's from here on: a press never clears it.
-  refusedPress.taken();
-  // Where the first view still stands it says the failed start in its one sentence; the fault's own words go to the console.
+  // A terminal fault owns even a sentence identical to the one we last displayed.
+  visitorNotice = null;
+  // Remove only our own refusal before giving up its notice. Ignore later session answers.
   if (first && first.stands) {
+    if (refusedPress.stands) refusedPress.pressed();
     first.failed();
+    // A fatal draw need not settle readiness. Dismiss the line and its timer now, under the cover.
+    loaded();
     throw new Error(text);
   }
+  refusedPress.taken();
   const notice = document.getElementById('notice');
   if (notice) {
     notice.hidden = false;
@@ -188,20 +198,13 @@ function fail(text: string): never {
   throw new Error(text);
 }
 
-/** Words for the visitor that name no fault: they stand in the notice until `null` takes them away. A fault's words are never taken away. */
-let told: string | null = null;
+let visitorNotice: VisitorNotice | null = new VisitorNotice(
+  () => first?.state === 'failed' ? null : document.getElementById('notice'),
+  refusedPress,
+  () => Boolean(first && first.stands),
+);
 function tell(text: string | null): void {
-  const notice = document.getElementById('notice');
-  if (!notice) return;
-  if (text !== null) {
-    told = text;
-    notice.hidden = false;
-    notice.textContent = text;
-  } else if (told !== null && notice.textContent === told) {
-    told = null;
-    notice.hidden = true;
-    notice.textContent = '';
-  }
+  visitorNotice?.tell(text);
 }
 
 /**
@@ -293,10 +296,12 @@ async function start(): Promise<void> {
     build,
     fail,
     tell,
+    pictureRestored: () => visitorNotice?.restored(),
     happened: cueSounds(),
     flash,
     // A press of the old panel's button, and its refusal by the browser (./capture/refused-press.ts): null is the press.
     refused: (fault) => (fault === null ? refusedPress.pressed() : refusedPress.refused(fault)),
+    ...(first ? { firstPicture: first } : {}),
     // The count beside the loading line: read by a timer while the line stands (countFiles, above).
     files: (read) => {
       readFiles = read;
@@ -339,6 +344,7 @@ function ended(e: unknown): void {
   // Where the first view still stands it has said its one sentence (loaded(), above): the notice stays for the review menu.
   const notice = first && first.stands ? null : document.getElementById('notice');
   if (notice && notice.hidden) {
+    visitorNotice = null;
     notice.hidden = false;
     notice.textContent = `${CANNOT_START_WORDS} ${e instanceof Error ? e.message : String(e)}`;
   }

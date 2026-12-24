@@ -54,6 +54,8 @@ export const ON_THIS_SCREEN_WORDS = 'Walk on this screen instead';
 
 /** What the first view's polite live region says at the frame where the loading line goes: Begin can be pressed now. */
 export const READY_WORDS = 'The walk is ready.';
+export const PICTURE_WAIT_WORDS = 'Please wait for the picture to return before you begin.';
+export const PICTURE_LOST_WORDS = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
 
 /**
  * The one sentence of a phone or a tablet (kit/02-SUBJECT.md, The page), where the world is not loaded. It names

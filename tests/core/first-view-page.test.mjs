@@ -255,6 +255,103 @@ afterAll(async () => {
 }, TEST_MS);
 
 describe('the first view at a plain address', () => {
+  for (const pending of [false, true]) {
+    it(pending ? 'keeps the headset refusal while the covered picture returns' : 'blocks a press before the loss event and waits for a returned frame', async () => {
+      const ids = FIRST_VIEW_IDS;
+      const { page } = await openAt('', { init: [`(${framesHeld})();`, PENDING] });
+      await waitOnPage(page, () => Boolean(window.showcase?.ready));
+      await page.evaluate(() => window.showcase.ready);
+      await framesUntilTheLineGoes(page);
+      await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, ids.session);
+      const count = pending ? 1 : 0;
+      const shown = () => page.evaluate(() => window.showcase.info().shown);
+      const hit = (id) => page.evaluate((which) => {
+        const part = document.getElementById(which);
+        const r = part.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && getComputedStyle(part).opacity !== '0' &&
+          document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === part;
+      }, id);
+      const start = await viewNow(page, true);
+      expect(start).toMatchObject({ covered: true, stands: true, tick: 0, notice: null, say: copy.READY_WORDS });
+      expect(start.starts.map((s) => s.unavailable)).toEqual(['false', 'false']);
+      expect(await page.evaluate(() => window.sessionsAsked)).toBe(0);
+      const before = await shown();
+      if (pending) {
+        expect(await page.evaluate((id) => {
+          document.getElementById(id).click();
+          return window.sessionsAsked;
+        }, ids.begin)).toBe(1);
+      }
+      const immediate = await page.evaluate(({ ids, pending }) => {
+        const canvas = document.getElementById('view');
+        const gl = canvas.getContext('webgl2');
+        window.contextSaid = [];
+        canvas.addEventListener('webglcontextlost', () => window.contextSaid.push('lost'));
+        canvas.addEventListener('webglcontextrestored', () => window.contextSaid.push('back'));
+        window.taker = WebGL2RenderingContext.prototype.getExtension.call(gl, 'WEBGL_lose_context');
+        if (!window.taker) throw new Error('WEBGL_lose_context is required');
+        window.taker.loseContext();
+        if (!pending) {
+          document.getElementById(ids.begin).click();
+          document.getElementById(ids.onScreen).click();
+        }
+        return [gl.isContextLost(), window.contextSaid.length, window.sessionsAsked,
+          document.getElementById('stage').classList.contains('covered'), window.showcase.state().tick];
+      }, { ids, pending });
+      expect(immediate).toEqual([true, 0, count, true, 0]);
+      await waitOnPage(page, () => window.contextSaid.includes('lost'));
+      expect((await viewNow(page)).notice).toBeNull();
+      let refusal = null;
+      if (pending) {
+        await page.evaluate(() => window.refusePending());
+        await waitOnPage(page, () => !document.getElementById('notice').hidden);
+        refusal = (await viewNow(page)).notice;
+        expect(refusal.startsWith(copy.COULD_NOT_ENTER_WORDS + ' ')).toBe(true);
+        expect(refusal).toContain('the stub gives no session');
+      }
+      const covered = async (ready) => {
+        const now = await viewNow(page, true);
+        expect(now).toMatchObject({ stands: true, covered: true, tick: 0, notice: refusal,
+          say: ready ? copy.READY_WORDS : copy.PICTURE_WAIT_WORDS });
+        expect(await hit(ids.say)).toBe(true);
+        if (pending) expect(await hit('notice')).toBe(true);
+        expect(now.starts).toHaveLength(2);
+        for (const button of now.starts) {
+          expect(button).toMatchObject({ shown: true, disabled: false, unavailable: String(!ready) });
+        }
+        expect(await page.evaluate(() => window.sessionsAsked)).toBe(count);
+      };
+      const tryBoth = async () => {
+        await covered(false);
+        expect(await page.evaluate((ids) => {
+          document.getElementById(ids.begin).click();
+          document.getElementById(ids.onScreen).click();
+          return [window.sessionsAsked, document.getElementById('stage').classList.contains('covered')];
+        }, ids)).toEqual([count, true]);
+        await covered(false);
+      };
+      await tryBoth();
+      expect(await frame(page)).toBeGreaterThan(0);
+      expect(await shown()).toMatchObject({ frames: before.frames, lost: before.lost + 1 });
+      await covered(false);
+      await page.evaluate(() => window.taker.restoreContext());
+      await waitOnPage(page, () => window.contextSaid.includes('back'));
+      expect(await page.evaluate(() => document.getElementById('view').getContext('webgl2').isContextLost())).toBe(false);
+      await tryBoth();
+      expect((await shown()).frames).toBe(before.frames);
+      expect(await frame(page)).toBeGreaterThan(0);
+      expect(await shown()).toMatchObject({ frames: before.frames + 1, lost: before.lost + 1 });
+      await covered(true);
+      await page.evaluate((id) => document.getElementById(id).click(), ids.onScreen);
+      expect(await viewNow(page)).toMatchObject({ covered: false, stands: false, notice: null, tick: 0 });
+      expect(await frame(page)).toBeGreaterThan(0);
+      expect((await viewNow(page)).tick).toBe(0);
+      expect(await frame(page)).toBeGreaterThan(0);
+      expect((await viewNow(page)).tick).toBeGreaterThan(0);
+      expect(await page.evaluate(() => window.sessionsAsked)).toBe(count);
+    }, TEST_MS);
+  }
+
   it('is there before ready, with its heading, Begin and the small buttons; Begin holds the focus and cannot be pressed; when the loading line goes Begin can be pressed and a live region says so, the focus not moved; no tick runs before the press, the cover goes at the press, and ticks run after it', async () => {
     const { page, said, asked, letLoad } = await openAt('', { init: [`(${framesHeld})();`], hold: true });
     // The page's own script has run and nothing it asked for afterwards has come: the world is not there at all.
@@ -1009,6 +1106,81 @@ describe('the count of the world\'s files beside the loading line', () => {
     await page.keyboard.press('Enter');
     await waitOnPage(page, () => window.showcase.state().tick > 0);
     expect((await countNow(page)).shown, 'gone with the cover').toBe(false);
+  }, TEST_MS);
+
+  it('removes an already visible missing-file count when the first view fails to start', async () => {
+    const hold = `(() => {
+      let current;
+      Object.defineProperty(window, 'showcase', {
+        configurable: true,
+        get: () => current,
+        set: (made) => {
+          current = made;
+          let ready = made.ready;
+          Object.defineProperty(made, 'ready', {
+            configurable: true, enumerable: true,
+            get: () => ready,
+            set: (given) => {
+              ready = given.then(() => new Promise((_, reject) => {
+                window.rejectCountReady = (reason) => reject(new Error(reason));
+              }));
+            },
+          });
+        },
+      });
+    })();`;
+    const { page } = await openAt(search('none'), { init: [hold] });
+    const warning = '1 of 2 model files loaded. 1 did not load.';
+    await waitOnPage(page, (words) => {
+      const count = document.getElementById('loadingFiles');
+      return typeof window.rejectCountReady === 'function' &&
+        document.getElementById('loading').getClientRects().length > 0 &&
+        count.getClientRects().length > 0 && count.textContent === words;
+    }, warning);
+    expect(await countNow(page)).toMatchObject({ shown: true, words: warning, line: copy.LOADING_WORDS });
+    expect(await viewNow(page)).toMatchObject({ stands: true, covered: true, sentence: null, line: copy.LOADING_WORDS });
+    const reason = 'Readiness rejected after the missing-file warning';
+    await expect(page.evaluate((message) => {
+      const held = window.showcase.ready;
+      window.rejectCountReady(message);
+      return held;
+    }, reason)).rejects.toThrow(reason);
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+    expect(await viewNow(page)).toMatchObject({
+      stands: true, covered: true, sentence: copy.CANNOT_START_WORDS, buttons: [], notice: null, line: null,
+    });
+    expect((await countNow(page)).shown).toBe(false);
+  }, TEST_MS);
+
+  it('removes the missing-file warning when drawing stops before readiness settles', async () => {
+    const { page } = await openAt(search('none'), { init: [READY_HELD] });
+    const warning = '1 of 2 model files loaded. 1 did not load.';
+    await waitOnPage(page, (words) => {
+      const count = document.getElementById('loadingFiles');
+      return count.getClientRects().length > 0 && count.textContent === words;
+    }, warning);
+    expect(await countNow(page)).toMatchObject({ shown: true, words: warning, line: copy.LOADING_WORDS });
+    expect(await viewNow(page)).toMatchObject({ stands: true, covered: true, tick: 0, line: copy.LOADING_WORDS });
+
+    const reason = 'Interrupted the covered draw after the missing-file warning';
+    await page.evaluate((message) => {
+      const gl = document.getElementById('view').getContext('webgl2');
+      const own = Object.getOwnPropertyDescriptor(gl, 'clear');
+      Object.defineProperty(gl, 'clear', {
+        configurable: true,
+        value() {
+          if (own) Object.defineProperty(gl, 'clear', own);
+          else delete gl.clear;
+          throw new Error(message);
+        },
+      });
+    }, reason);
+    await waitOnPage(page, (words) => window.showcase.state().fault?.words === words, reason);
+    expect(await page.evaluate(() => window.showcase.state().fault)).toMatchObject({ words: reason, tick: 0 });
+    expect(await viewNow(page)).toMatchObject({
+      stands: true, covered: true, tick: 0, sentence: copy.CANNOT_START_WORDS, buttons: [], notice: null, line: null,
+    });
+    expect((await countNow(page)).shown).toBe(false);
   }, TEST_MS);
 
   it('at an address of the review menu, where no first view stands, the count goes with the line, a failed file or none', async () => {
