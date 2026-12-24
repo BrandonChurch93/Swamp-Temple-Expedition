@@ -34,7 +34,7 @@ import { guideKeyList, listInPanel, writeDesktopHint } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
-import { StartHold, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
+import { StartHold, firstModelBytes, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
 import { afterRest, followDisplay, stopwatch, visibleWalkTime } from './realtime.ts';
 import { graphicsFrame, shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -396,6 +396,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A file of the site itself. A failed spare read does not use up the visible list's one chance.
+        if (mode === 'live' && o.firstPicture?.stands) {
+          return firstModelBytes(address, fetch, (run, ms) => {
+            const timer = window.setTimeout(run, ms);
+            return () => window.clearTimeout(timer);
+          });
+        }
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();

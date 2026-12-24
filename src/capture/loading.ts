@@ -33,6 +33,88 @@ export const LOADING_FILES_ID = 'loadingFiles';
 /** How often the page reads the count while the line stands, in milliseconds: a timer of the page, not the display's frames, which a loading page may be handed seldom. */
 export const FILES_EVERY_MS = 250;
 
+/** On the first view, a silent model must not keep Begin waiting forever. This is not a total time limit. */
+export const MODEL_SILENCE_MS = 60_000;
+
+/** The page supplies both the request and its timer. A stall is an ordinary failed read for ModelsDrawer. */
+export async function firstModelBytes(
+  address: string,
+  ask: (address: string, options: { signal: AbortSignal }) => Promise<Response>,
+  later: (run: () => void, ms: number) => () => void,
+): Promise<ArrayBuffer> {
+  const controller = new AbortController();
+  const chunks: Uint8Array[] = [];
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+  let disarm: (() => void) | undefined;
+  let generation = 0;
+
+  // Neither a rejected cancellation nor one that never answers may keep the next group of files waiting.
+  function discard(part: { cancel(): Promise<void> } | null | undefined): void {
+    try { void part?.cancel().catch(() => undefined); } catch { /* Already closed or locked. */ }
+  }
+
+  return new Promise<ArrayBuffer>((resolve, reject) => {
+    function clear(): void {
+      generation++;
+      disarm?.();
+      disarm = undefined;
+    }
+
+    function renew(): void {
+      clear();
+      const mine = generation;
+      disarm = later(() => {
+        if (mine !== generation) return;
+        clear();
+        reject(new Error('model download stalled'));
+        chunks.length = 0;
+        controller.abort();
+        discard(reader);
+      }, MODEL_SILENCE_MS);
+    }
+
+    async function read(): Promise<void> {
+      try {
+        renew();
+        const answer = await ask(address, { signal: controller.signal });
+        if (controller.signal.aborted) { discard(answer.body); return; }
+        if (!answer.ok) {
+          discard(answer.body);
+          throw new Error(`the site answered ${answer.status}`);
+        }
+        renew();
+        if (!answer.body) {
+          const bytes = await answer.arrayBuffer();
+          if (!controller.signal.aborted) resolve(bytes);
+          return;
+        }
+        reader = answer.body.getReader();
+        let total = 0;
+        for (;;) {
+          const part = await reader.read();
+          if (controller.signal.aborted) return;
+          if (part.done) break;
+          if (!part.value.byteLength) continue;
+          chunks.push(part.value);
+          total += part.value.byteLength;
+          renew();
+        }
+        const bytes = new Uint8Array(total);
+        let at = 0;
+        for (const chunk of chunks) {
+          bytes.set(chunk, at);
+          at += chunk.byteLength;
+        }
+        resolve(bytes.buffer);
+      } finally {
+        clear();
+        reader?.releaseLock();
+      }
+    }
+    void read().catch(reject);
+  });
+}
+
 /** The files of the world's models, counted: how many the world names, how many are still on their way, how many failed. */
 export interface FileCounts { files: number; loading: number; failed: number }
 

@@ -23,6 +23,7 @@ import * as copy from '../../src/copy.ts';
 import { MAIN_HAND_SIDE as MAIN_HAND, OTHER_HAND_SIDE as OTHER_HAND } from '../../src/capture/hand-side.ts';
 // @ts-expect-error a plain module of the tools' kind, with no types of its own
 import { addressesOpened, countOf } from './first-view-addresses.mjs';
+import { MODEL_SILENCE_MS, firstModelBytes } from '../../src/capture/loading.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const read = (...parts: string[]): string => readFileSync(resolve(ROOT, ...parts), 'utf8');
@@ -1217,6 +1218,158 @@ describe('the still in the phone\'s view and at a failed start', () => {
       const { doc, view } = stood();
       view[end]();
       expect(stillNow(doc), end).toEqual([true, '', '']);
+    }
+  });
+});
+
+describe('model downloads while the first view stands', () => {
+  function held<T>() {
+    let give!: (value: T) => void;
+    const promise = new Promise<T>(resolve => { give = resolve; });
+    return { promise, give };
+  }
+
+  // Keep even cleared callbacks so a case can deliver them out of date.
+  function clock() {
+    const alarms: { run: () => void; active: boolean }[] = [];
+    function later(run: () => void, ms: number): () => void {
+      expect(ms).toBe(60_000);
+      expect(alarms.some(a => a.active)).toBe(false);
+      const alarm = { run, active: true };
+      alarms.push(alarm);
+      return () => { alarm.active = false; };
+    }
+    function finished() {
+      expect(alarms.some(a => a.active)).toBe(false);
+      for (const alarm of alarms) alarm.run();
+    }
+    return { alarms, later, finished };
+  }
+
+  it('uses the silence limit only for a live request made before Begin', () => {
+    const page = withoutComments(read('src', 'capture', 'interface.ts'));
+    const start = page.indexOf('new ModelsDrawer(');
+    const ordinary = page.indexOf('return answer.arrayBuffer();', start);
+    expect(start).toBeGreaterThan(-1);
+    expect(ordinary).toBeGreaterThan(start);
+    expect(page.match(/\bfirstModelBytes\(/g)).toHaveLength(1);
+    const guarded = page.slice(start, ordinary);
+    expect(guarded).toMatch(/if \(mode === 'live' && o\.firstPicture\?\.stands\) \{\s+return firstModelBytes\(address, fetch, /);
+    expect(guarded).toContain('window.setTimeout(run, ms)');
+    expect(guarded).toContain('window.clearTimeout(timer)');
+    expect(MODEL_SILENCE_MS).toBe(60_000);
+  });
+
+  it('ends even an unanswered request that ignores abort and discards its late reply', async () => {
+    const { alarms, later, finished } = clock();
+    const reply = held<Response>(), discarded = held<void>();
+    let signal!: AbortSignal;
+    const bytes = firstModelBytes('held.glb', (address, { signal: s }) => {
+      expect(address).toBe('held.glb');
+      signal = s;
+      expect(alarms).toHaveLength(1);
+      return reply.promise;
+    }, later);
+    expect(signal.aborted).toBe(false);
+    alarms[0]!.run();
+    await expect(bytes).rejects.toThrow('model download stalled');
+    expect(signal.aborted).toBe(true);
+    reply.give(new Response(new ReadableStream<Uint8Array>({
+      cancel() { discarded.give(); return Promise.reject(new Error('late cancellation')); },
+    }, { highWaterMark: 0 })));
+    await discarded.promise;
+    expect(alarms).toHaveLength(1);
+    finished();
+  });
+
+  it('renews on headers and real bytes only, and joins just the views in order', async () => {
+    const { alarms, later, finished } = clock();
+    const raw = new Uint8Array([99, 4, 5, 6, 98]);
+    const parts = [raw.subarray(1, 3), new Uint8Array(0), raw.subarray(3, 4)];
+    const counts: number[] = [];
+    const body = new ReadableStream<Uint8Array>({
+      pull(out) {
+        counts.push(alarms.length);
+        for (const alarm of alarms.slice(0, -1)) alarm.run();
+        const part = parts.shift();
+        if (part) out.enqueue(part);
+        else out.close();
+      },
+    }, { highWaterMark: 0 });
+    let signal!: AbortSignal;
+    const bytes = await firstModelBytes('model.glb', async (_address, { signal: s }) => { signal = s; return new Response(body); }, later);
+    expect(counts).toEqual([2, 3, 3, 4]);
+    expect([...new Uint8Array(bytes)]).toEqual([4, 5, 6]);
+    expect(body.locked).toBe(false);
+    finished();
+    expect(signal.aborted).toBe(false);
+  });
+
+  it('rejects instead of returning partial bytes, without waiting for stream cancellation', async () => {
+    const { alarms, later, finished } = clock();
+    const reading = held<void>();
+    let sent = false, cancelled = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(out) {
+        if (sent) { reading.give(); return; }
+        sent = true;
+        out.enqueue(new Uint8Array([8]));
+      },
+      cancel() { cancelled++; return new Promise<void>(() => {}); },
+    }, { highWaterMark: 0 });
+    let signal!: AbortSignal;
+    const bytes = firstModelBytes('model.glb', async (_address, { signal: s }) => { signal = s; return new Response(body); }, later);
+    await reading.promise;
+    expect(alarms).toHaveLength(3);
+    alarms[2]!.run();
+    await expect(bytes).rejects.toThrow('model download stalled');
+    expect(signal.aborted).toBe(true);
+    expect(cancelled).toBe(1);
+    expect(body.locked).toBe(false);
+    finished();
+  });
+
+  it('keeps request, site and stream errors and clears the last timer on each', async () => {
+    const request = new Error('no route'), stream = new Error('broken stream');
+    const body = new ReadableStream<Uint8Array>({ start(out) { out.error(stream); } });
+    for (const [ask, reason] of [
+      [() => Promise.reject(request), request],
+      [async () => new Response(null, { status: 503 }), 'the site answered 503'],
+      [async () => new Response(body), stream],
+    ] as const) {
+      const { later, finished } = clock();
+      let signal!: AbortSignal;
+      const bytes = firstModelBytes('model.glb', (_address, { signal: s }) => { signal = s; return ask(); }, later);
+      if (typeof reason === 'string') await expect(bytes).rejects.toThrow(reason);
+      else await expect(bytes).rejects.toBe(reason);
+      finished();
+      expect(signal.aborted).toBe(false);
+    }
+    expect(body.locked).toBe(false);
+  });
+
+  it('keeps the bound around arrayBuffer when there is no stream', async () => {
+    for (const stall of [false, true]) {
+      const { alarms, later, finished } = clock();
+      const began = held<void>(), reply = held<ArrayBuffer>();
+      const answer = new Response(null);
+      answer.arrayBuffer = () => { began.give(); return reply.promise; };
+      let signal!: AbortSignal;
+      const bytes = firstModelBytes('model.glb', async (_address, { signal: s }) => { signal = s; return answer; }, later);
+      await began.promise;
+      expect(alarms).toHaveLength(2);
+      const data = new Uint8Array([7]).buffer;
+      if (stall) {
+        alarms[1]!.run();
+        await expect(bytes).rejects.toThrow('model download stalled');
+        reply.give(data);
+        await reply.promise;
+      } else {
+        reply.give(data);
+        await expect(bytes).resolves.toBe(data);
+      }
+      finished();
+      expect(signal.aborted).toBe(stall);
     }
   });
 });
