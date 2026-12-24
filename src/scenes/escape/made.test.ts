@@ -30,6 +30,7 @@ import { SLOW_TEST_MS } from '../../walk/testworld.ts';
 import { travellers } from './system.ts';
 import { poseOf, thingsOf } from '../logrun/blockout.ts'; // where a thing's stand-in stands at rest: its solid's centre, or for water the middle of its surface (the deputy's note n3581 of Dec 9, 2026, 3:49 PM MT)
 import { boatOf, lengthOf } from './system.ts'; // the boat's line and its length: the places of the boat at which the wave's hold is tried (the deputy's note n3605 of Dec 9, 2026, 4:56 PM MT)
+import { boatFloor } from './system.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; turn_y_deg?: number }
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
@@ -441,5 +442,33 @@ describe('the made things of the escape', () => {
     expect(flagFaults((m) => (m.part === waiting[0] ? { ...m, standIn: false } : m))).toEqual([waiting[0]]);
     // The check of the placed files itself finds the first of the two.
     expect(placedFaults((slot) => drawing.draw(slot, 0, world).map((t) => (t.is === 'model' && t.part === plain.part ? { ...t, standIn: true } : t))).some((f) => f.endsWith(`${plain.part} is not drawn as its handed-in file`))).toBe(true);
+  });
+
+  it('gives only the escape boat a fallback at its current deck, waiting and moving', () => {
+    const boat = boatOf(sources);
+    const states = slots();
+    const before = states.find(slot => !begun(slot, world));
+    const after = states.find(slot => begun(slot, world));
+    if (!before || !after) throw new Error('Expected both sides of the boat handoff');
+    for (const slot of [before, { ...after, boatM: 0 }, { ...after, boatM: lengthOf(boat.line) / 2 }]) {
+      const list = drawing.draw(slot, 0, world);
+      const models = modelsOf(list);
+      expect(standInsOf(list).some(s => s.part === boat.part)).toBe(false);
+      expect(models.filter(m => m.part !== boat.part && m.failedStandIn !== undefined)).toEqual([]);
+      const boats = models.filter(m => m.part === boat.part);
+      expect(boats).toHaveLength(slot === before ? 0 : 1);
+      if (slot === before) continue;
+      const model = boats[0]!;
+      const { shape } = boatFloor(slot, sources);
+      if (shape.kind !== 'box') throw new Error('Expected a box for the escape deck');
+      expect(shape.turnYDeg).toBe(0);
+      expect(model.unit).toBe(UNIT);
+      expect(model.piece).toBeUndefined();
+      expect(model.failedStandIn).toEqual({
+        is: 'standin', standIn: true, unit: model.unit, part: model.part,
+        shape: { kind: 'box', size: shape.size },
+        pose: { p: shape.centre, q: [0, 0, 0, 1] },
+      });
+    }
   });
 });

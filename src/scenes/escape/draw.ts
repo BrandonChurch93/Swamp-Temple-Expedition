@@ -17,10 +17,11 @@
 import { builtWaterOf, type DrawList, type FolderDrawing, type PlanPoint, type StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, poseOf, standIn, thingsOf } from '../logrun/blockout.ts';
+import { shapeStandIn } from '../standins.ts';
 import { goesDown, lowered, swamp, swampOver } from './sinking.ts';
 import { bake, dressingOf, madeOf } from './made.ts';
 import { torrentSources } from './torrents.ts';
-import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
+import { begun, boatBy, boatFloor, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
 /** The rising water where it stands at a slot: one sheet at its surface, over what the walk is handed as water. None where none stands. */
 export function risingOf(slot: EscapeSlot, world: World): StandIn[] {
@@ -65,7 +66,9 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     // layout, so it is moved by what the escape has moved its stand-in from that place (into the roof's hole,
     // along its fall, down with the room). A thing the table holds no file for stays a grey stand-in.
     const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, poseOf(thing.solid).p]));
-    const things = greyDrawing(part, world).map((thing) => {
+    const slot = part ?? mechanism.rest(world);
+    const boat = boatOf(world.sources).part;
+    const things = greyDrawing(slot, world).map((thing) => {
       if (thing.is !== 'standin') return thing;
       // The rising water: the sheet as it lies after it is lowered with its room, handed in as a built sheet.
       if (thing.part === rising.part && thing.shape.kind === 'water') return builtWaterOf(thing);
@@ -74,10 +77,11 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
       // on ruling W3; the deputy's note n4037). A first pass, unjudged.
       if (thing.part === swamp.part) return builtWaterOf(thing);
       const [at, p] = [places.get(thing.part), thing.pose.p];
-      return (at && madeOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]])) || thing;
+      const model = at && madeOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]]);
+      if (!model || model.part !== boat) return model ?? thing;
+      return { ...model, failedStandIn: shapeStandIn(model.unit, model.part, boatFloor(slot, world.sources).shape) };
     });
     // The dressing (the torrents) has no stand-in: it is in the scene only in the escape, and goes down with its room as the blocks do.
-    const slot = part ?? mechanism.rest(world);
     if (!begun(slot, world)) return things;
     const down = goesDown(world);
     const downM = slot.sink?.downM ?? 0;
