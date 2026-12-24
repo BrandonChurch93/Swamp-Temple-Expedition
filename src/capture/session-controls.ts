@@ -45,6 +45,11 @@ export function restPressed(o: { live: boolean; underTake: boolean; hasRun: bool
   return o.held || !o.ended;
 }
 
+/** A resume is read at the end of the interval. None of that interval belongs to the moving walk. */
+export function walkFrameSeconds(seconds: number, resumed: boolean): number {
+  return resumed ? 0 : seconds;
+}
+
 /** The line that names the way of turning: it stands from a change of the turn through a count of the walk's ticks, and a new change starts the count again. */
 export class TurnLine {
   private left = 0;

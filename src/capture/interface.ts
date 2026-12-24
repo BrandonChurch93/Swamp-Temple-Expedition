@@ -26,7 +26,7 @@ import { sessionStrength } from '../core/session-flash.ts';
 import { sessionFrameTimes, type SessionDrawn } from '../core/session-measure.ts';
 import { boxNameAt, HEADSET_SET, SessionSpare, spareValuesOf, type SessionSpared, type SpareSet } from '../core/session-spare.ts';
 import { AGAIN_DARK_COLOUR, clearSessionEnding, Ending, FirstWalkEnding, SessionEnding, sessionRestingWords } from './ending.ts';
-import { ReachCue, restPressed, TurnLine } from './session-controls.ts';
+import { ReachCue, restPressed, TurnLine, walkFrameSeconds } from './session-controls.ts';
 import { MAIN_HAND_SIDE, type Side } from './hand-side.ts';
 import { Flash, SESSION_FLASH_COLOUR } from './flash.ts';
 import { Pause, PAUSE_KEY, PAUSE_LINE } from './pause.ts';
@@ -535,7 +535,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
    * before its ticks are made, and the line they lay, set after them; and what is put away when the session is
    * left. They do nothing until the device and the session stand (below), and nothing outside a visitor's page.
    */
-  let buttonsOfFrame: () => void = () => undefined;
+  let buttonsOfFrame: () => boolean = () => false;
   let saysOfFrame: () => void = () => undefined;
   let sessionLeft: () => void = () => undefined;
   /** Drop only the words and placement from the previous display, not the wait for the next act. */
@@ -1136,7 +1136,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         });
         buttonsOfFrame = () => {
           const pressed = headset.presses();
-          if (session === null || handed.loaded || run === null) return;
+          if (session === null || handed.loaded || run === null) return false;
           // Read the tracked height before this frame's ticks, including a frame under a hold.
           if (reachCue?.watching) reachCue.tracked(headset.head()?.p[1], headset.lift);
           if (pressed.turn > 0) {
@@ -1145,11 +1145,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             const box = document.getElementById('smooth') as HTMLInputElement | null;
             if (box) box.checked = headset.turn === TURNS[1];
           }
+          let resumed = false;
           for (let press = 0; press < pressed.rest; press += 1) {
             if (!restPressed({ live: mode === 'live', underTake: handed.loaded, hasRun: true, held: pause.held, ended: seam!.ended?.(run.state) === true })) continue;
             // The page's own words name a key and are not seen in a session: they are not told. Words the page told for a pause made by its key are taken away where the button lets the walk go.
             if (pause.press(PAUSE_KEY, clock, desktop) === null) o.tell?.(null);
+            // Keep any release in this batch, even when two presses leave the same final state.
+            if (!pause.held) resumed = true;
           }
+          return resumed;
         };
         // At a frame: a line that is new, or says other words than the one laid last, is laid before the head as the device has it at this frame, on the rig of the state.
         saysOfFrame = () => {
@@ -1248,9 +1252,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const seconds = visitorMode ? pictureTime(true, elapsedSeconds) : elapsedSeconds;
     if (seconds !== null) sessionTimes.add(elapsedSeconds);
     // The buttons that are pressed once are read first: a press that holds the walk holds it before this frame's ticks.
-    buttonsOfFrame();
+    const resumed = buttonsOfFrame();
     if (seconds === null) return;
-    elapsedSeconds = seconds;
+    elapsedSeconds = walkFrameSeconds(seconds, resumed);
     // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
     if (visitorMode) clock.follow(elapsedSeconds);
     saysOfFrame();

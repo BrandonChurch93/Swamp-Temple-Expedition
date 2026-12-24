@@ -2441,3 +2441,97 @@ describe('the first ending of an ordinary walk', () => {
     }
   });
 });
+
+import { FixedClock } from '../../src/core/clock.ts';
+import { walkFrameSeconds } from '../../src/capture/session-controls.ts';
+
+describe('the headset frame that lets a resting walk go', () => {
+  const walk = () => {
+    const clock = new FixedClock({ tickHz: HZ, physicsSubsteps: 2, captureFps: 30, maxCatchUpTicks: 4 });
+    const pause = new Pause();
+    const device = new HeadsetDevice(plain(TURNS[0]));
+    const inputs: TickInputs[] = [];
+    clock.onTick(() => { inputs.push(device.take(STILL)); });
+    const track = (upper: boolean, pushed = false, turn = false) => {
+      const tracked = frame(EYES);
+      tracked.hands[OTHER_HAND_SIDE] = controller(OTHER_AT, { upper }, [0, pushed ? -1 : 0], 1);
+      tracked.hands[MAIN_HAND_SIDE] = controller(MAIN_AT, { upper: turn }, [pushed ? 1 : 0, 0], 1);
+      device.read(tracked);
+    };
+    const follow = (ms: number, ended = false) => {
+      let resumed = false;
+      const { rest } = device.presses();
+      for (let i = 0; i < rest; i += 1) {
+        if (!restPressed({ live: true, underTake: false, hasRun: true, held: pause.held, ended })) continue;
+        if (pause.press(PAUSE_KEY, clock) === null) resumed = true;
+      }
+      return clock.follow(walkFrameSeconds(ms / 1000, resumed));
+    };
+    device.enter();
+    track(false);
+    return { track, follow, inputs, pause };
+  };
+
+  it.each([8, 11, 14, 17, 67, 1230])('discards all %i ms of the release, including fractional ticks', (ms) => {
+    const { track, follow, inputs, pause } = walk();
+    track(true);
+    expect(follow(67)).toBe(0);
+    expect(pause.held).toBe(true);
+    track(false);
+    expect(follow(67)).toBe(0);
+    track(true, true);
+    expect(follow(ms)).toBe(0);
+    expect(pause.held).toBe(false);
+    expect(inputs).toHaveLength(0);
+    track(false);
+    expect(follow(10)).toBe(0);
+    track(false);
+    expect(follow(10)).toBe(1);
+    expect(inputs[0]).toMatchObject({ move: STILL.move, turnDeg: 0, grip: { main: true, other: true } });
+    track(false, true);
+    expect(follow(17)).toBe(1);
+    expect(inputs[1]!.move.forward).toBeGreaterThan(0);
+    expect(inputs[1]!.turnDeg).toBe(-config.walk.turn.snapDegrees);
+  });
+
+  it('counts a queued hold and release even when the final held bit is unchanged', () => {
+    const { track, follow, pause } = walk();
+    track(true);
+    track(false);
+    track(true);
+    expect(follow(67)).toBe(0);
+    expect(pause.held).toBe(false);
+    track(true);
+    expect(follow(67)).toBe(4);
+  });
+
+  it('keeps active time on a turn change, a refused rest and a normal long frame', () => {
+    const { track, follow, pause } = walk();
+    track(false, false, true);
+    expect(follow(10)).toBe(0);
+    track(true);
+    expect(follow(10, true)).toBe(1);
+    expect(pause.held).toBe(false);
+    track(false);
+    expect(follow(67)).toBe(4);
+  });
+
+  it('records raw session time but feeds only walk time to the clock before drawing', () => {
+    const page = read('src/capture/interface.ts');
+    const buttons = page.slice(page.indexOf('buttonsOfFrame = () => {'), page.indexOf('saysOfFrame = () => {'));
+    const changed = ['let resumed = false;', 'press < pressed.rest;', 'if (!restPressed(', 'continue;',
+      'pause.press(PAUSE_KEY, clock, desktop)', 'if (!pause.held) resumed = true;', 'return resumed;'];
+    let previous = -1;
+    for (const step of changed) {
+      const at = buttons.indexOf(step, previous + 1);
+      expect(at, step).toBeGreaterThan(previous);
+      previous = at;
+    }
+    const start = page.indexOf('const sessionFrame =');
+    const body = page.slice(start, page.indexOf('showWorld();', start) + 'showWorld();'.length);
+    const order = ['if (seconds !== null) sessionTimes.add(elapsedSeconds);', 'const resumed = buttonsOfFrame();',
+      'if (seconds === null) return;', 'elapsedSeconds = walkFrameSeconds(seconds, resumed);',
+      'if (visitorMode) clock.follow(elapsedSeconds);', 'saysOfFrame();', 'showWorld();'].map((row) => body.indexOf(row));
+    expect(order.every((pos, i) => pos > (order[i - 1] ?? -1))).toBe(true);
+  });
+});
