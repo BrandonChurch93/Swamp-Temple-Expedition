@@ -239,3 +239,65 @@ describe('the live flat walk only follows visible time', () => {
     }
   });
 });
+
+describe('the headset draws the current walk, not the age of the page', () => {
+  it('samples once after the ticks and world update for both the marked and ordinary draws (source contract)', () => {
+    const start = page.indexOf('const sessionFrame = (elapsedSeconds: number): void => {');
+    const end = page.indexOf('const door = headsetDoor(', start);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    const frame = page.slice(start, end).replace(/\/\/[^\n]*/g, '');
+    expect(page).toContain('const tickNow = (): number => (run ? run.tick : clock.tick);');
+    expect(page).toContain('const secondsNow = (): number => tickNow() / config.clock.tickHz;');
+    expect(page).toContain('drawAt(secondsNow(), { kind: mode }, visitorMode);');
+    expect(frame).not.toMatch(/\bclock\s*\.\s*seconds\b/);
+    expect(frame.match(/\bsecondsNow\s*\(/g)).toHaveLength(1);
+    expect(frame.match(/\.drawInSession\s*\(/g)).toHaveLength(2);
+    let previous = -1;
+    for (const line of [
+      'if (visitorMode) clock.follow(elapsedSeconds);',
+      'saysOfFrame();',
+      'showWorld();',
+      'const worldSeconds = secondsNow();',
+      'grey!.drawInSession(renderer!, worldSeconds, tier, EYE_MARK, cover);',
+      'sessionShown.passes = grey!.drawInSession(renderer!, worldSeconds, tier, null, cover);',
+    ]) {
+      const at = frame.indexOf(line);
+      expect(at, line).toBeGreaterThan(previous);
+      previous = at;
+    }
+  });
+
+  // Clock examples only: count ticks since the restart, without running the page or drawing.
+  it('counts only the remaining ticks when a restart lands inside a session frame', () => {
+    const clock = new FixedClock(numbers);
+    let walk = 0;
+    clock.onTick(() => { walk += 1; });
+    clock.onTick((tick) => { if (tick === 5) walk = 0; });
+    const times = () => [clock.seconds, walk / numbers.tickHz];
+    const hz = numbers.tickHz;
+    expect(clock.follow(3 / hz)).toBe(3);
+    expect(times()).toEqual([3 / hz, 3 / hz]);
+    // Page ticks 4, 5 (restart), 6, 7. Neither the pre-frame tick nor the page tick is right.
+    expect(clock.follow(4 / hz)).toBe(4);
+    expect(times()).toEqual([7 / hz, 2 / hz]);
+    expect(clock.follow(0)).toBe(0);
+    clock.step(0); // Hold real time without stepping the walk.
+    expect(clock.follow(1)).toBe(0);
+    expect(times()).toEqual([7 / hz, 2 / hz]);
+    clock.resume();
+    expect(clock.follow(1 / hz)).toBe(1);
+    expect(times()).toEqual([8 / hz, 3 / hz]);
+  });
+
+  it('starts a session on the new walk after a desktop restart between frames', () => {
+    const clock = new FixedClock(numbers);
+    expect(clock.follow(1, CATCH_UP_TOP)).toBe(numbers.tickHz);
+    const restartedAt = clock.tick;
+    expect(clock.follow(0)).toBe(0);
+    expect([clock.seconds, clock.tick - restartedAt]).toEqual([1, 0]);
+    expect(clock.follow(clock.tickSeconds)).toBe(1);
+    expect(clock.seconds).toBe((numbers.tickHz + 1) / numbers.tickHz);
+    expect((clock.tick - restartedAt) / numbers.tickHz).toBe(clock.tickSeconds);
+  });
+});

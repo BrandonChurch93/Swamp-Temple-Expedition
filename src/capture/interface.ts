@@ -1244,6 +1244,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (visitorMode) clock.follow(elapsedSeconds);
     saysOfFrame();
     showWorld();
+    // A tick in follow can restart the walk without resetting the page clock.
+    const worldSeconds = secondsNow();
     // The set-back's sign in the session's own picture (./flash.ts; ../core/session-flash.ts): the flat page's cover
     // is no part of what a session draws, so the drawer lays a cover of its own over the eyes, at the strength the
     // state has at this tick. Its colour is the page's own dark and not the flat page's white (the lead's ruling
@@ -1277,10 +1279,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // What this frame spares, asked once and handed to both draws: the area is the one the walker's eyes stand in, by the layout's boxes.
       grey!.spareInSession(spare.frame(eyesShown === null ? null : boxNameAt(seam?.viewCameras?.unitBoxes ?? {}, eyesShown)));
       if (eyesAsked.length) {
-        grey!.drawInSession(renderer!, clock.seconds, tier, EYE_MARK, cover);
+        grey!.drawInSession(renderer!, worldSeconds, tier, EYE_MARK, cover);
         marked = three.xr.getCamera().cameras.map(bytesOf);
       }
-      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier, null, cover);
+      sessionShown.passes = grey!.drawInSession(renderer!, worldSeconds, tier, null, cover);
       sessionShown.spared = grey!.sessionSpared;
       // What the drawer says it laid over the eyes, read back from the drawer and not from what it was asked for.
       sessionShown.cover = grey!.sessionCover;
