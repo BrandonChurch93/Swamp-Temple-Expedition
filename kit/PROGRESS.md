@@ -94,6 +94,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 6:34 AM MT. Preserve the unaided visit through the ending, restart and fresh Landing first. Later, check four ring releases, right-side targeting and the sinking doorway on normal and failed loads. Review only.
 - Open step: Dec 24, 7:29 AM MT. Preserve the unaided first visit through the ending, restart and fresh Landing. Then check the Crossing on normal and failed loads. Compare walking with a full run. The second step may be missed at some approaches. Prediction only.
 - Open step: Dec 24, 8:29 AM MT. Preserve the first unaided visit through the ending, restart and fresh Landing. Only later compare both routes through the Hall of Roots and whether the lantern reveals a readable clue. No live change.
+- Open step: Dec 24, 9:23 AM MT. Preserve an unaided visit through the actual ending, restart and fresh Landing first. Later compare carrying a still blade with swinging it during a step or turn. The spider change is separate from the live game.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -486,6 +487,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 6:34 AM MT. Latest Pictures 1 and 2: earlier unmarked views of the Boardwalk after the cut and the open Gate. Preview 06: silent, stepped 11:26 rehearsal with stand-ins. No new capture. None shows this Flooded Room change.
 - Dec 24, 7:29 AM MT. No new capture. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. None shows the Crossing change.
 - Dec 24, 8:29 AM MT. Latest Pictures 1 and 2: the Boardwalk after the cut and the open Gate. Preview 06: silent, stepped 11:26 rehearsal with stand-ins. These earlier captures do not show the Hall of Roots change.
+- Dec 24, 9:23 AM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped 11:26 rehearsal with stand-ins. None shows the spider change.
 
 ## Clock
 
@@ -768,6 +770,7 @@ none
 
 - Dec 24, 7:29 AM MT. Use one stepped shape for the broken descent and the existing bed box for missing Crossing models. Keep them inside their respective model entries. Do not change how the walker moves on the strength of a calculation alone.
 - Dec 24, 8:29 AM MT. Reuse each remaining floor or action box in the Hall of Roots only if its required model fails without a retained copy. Keep the order clue separate from mural paint. A calculated reach or sheet width does not justify changing the walk.
+- Dec 24, 9:23 AM MT. Compare consecutive blade positions in the walker's own frame when judging the swing. Still use world position for contact and world motion during the wait and quiet approach. Keep reach, timing and recovery unchanged.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1805,6 +1808,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Later Flooded Room visits: compare ordinary, slow, spare and failed required loads, with and without a retained model. Check both hands, wrong order, release, closest ring, door clearance, lowering and restart. Keep diagnostics. No duplicates.
 - Later Crossing visits: separate a hidden top from a missing model. Check the stairs and bed singly and together on ordinary, smaller, pending, spare and failed required loads. Keep diagnostics. Compare requested and actual movement at the second step, including any sideways slide. Check return and restart.
 - Later Hall of Roots visits: compare the open gap with cutting the curtains. Test the lantern response and the words separately. Check missing, pending and retained models, cut persistence, held webs through a setback, release, lowering, return and restart. Keep the original first visit uncoached.
+- Later spider checks: compare a held pose during a run, turn, lean, lowering and shared step with a genuine stroke during a retreat. Separate thumbstick motion from room tracking. Use synthetic input for opposing movements. Check the first open tick, a slow sweep, held contact, release, repeat, recovery, return and restart.
 
 ## Review items not done
 
@@ -1874,6 +1878,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 6:34 AM MT. Both readers idle. No open order, game, automated test, gameplay merge, deployment, paid call or GPU submission. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 - Dec 24, 7:29 AM MT. Readers idle, orders closed. No gameplay merge, deployment, game, project test, new GPU submission, capture or paid call. Earlier GPU shutdown and cost UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 - Dec 24, 8:29 AM MT. Both readers idle. No open order, gameplay merge, deployment, project test, game, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Active wake every 15 minutes Mountain Time. Skip overlaps.
+- Dec 24, 9:23 AM MT. Two readers idle. Orders closed. No gameplay merge, deployment, launch, project test, capture, new GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Verified the active 15-minute Mountain Time wake. Skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2228,6 +2233,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 7:56 AM MT | LARCH4301-D | Returned the Hall of Roots drawing proposal as text. Idle. |
 | aspen4273_reader | Dec 24, 7:56 AM MT | ASPEN4301-T | Returned the Hall of Roots test proposal as text. Idle. |
 | Lead | Dec 24, 8:29 AM MT | CYPRESS4301-L | Verified the review change and measured the lantern contact and clue placement. No open order. |
+| larch4273_reader | Dec 24, 8:55 AM MT | LARCH4302-S | Returned the spider motion proposal as text. Idle. |
+| aspen4273_reader | Dec 24, 8:56 AM MT | ASPEN4302-T | Returned the movement checks as text. Idle. |
+| Lead | Dec 24, 9:23 AM MT | OSIER4302-L | Verified the review revision, strict source comparison and movement thresholds. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2346,6 +2354,7 @@ none
 - Dec 24, 2026, 6:34 AM MT. Verified agent/visit-flooded-motion at 239fe254e088b11a17e4aabcfec58d288b72c938, tree 73991a01a32f54ef6cea552866a78f67d9b4488c, sole parent 694aa49660. Main fetched and merged at 6197789724. Records only on main.
 - Dec 24, 2026, 7:29 AM MT. Verified agent/visit-crossing-footing at c12c9c57ba1fc5034bc79498f0f0696c7cd5842b, tree 0b35cacdc0298fa0ebbff492d60a6b26897706cb, sole parent 239fe254e0. Main fetched and merged at e56d60e913. Records only on main.
 - Dec 24, 2026, 8:29 AM MT. Verified agent/visit-roots-passage at a73387e797bb44a44b609b41d04a22fccdef4243, tree 8753e1a88a242974b59bc5acfc5422a2ad4cdabb, sole parent c12c9c57ba. Main fetched and merged at f75e628ea5. Records only on main.
+- Dec 24, 2026, 9:23 AM MT. Verified agent/visit-spider-motion at 9e7573d67ef55e4e8b70e3c07ccdf7fee3ba2020, tree a64e8c886e507008c02f8ede2ea8d47073c16768, sole parent a73387e797. Main fetched and merged at e32ed0cb35. Records only on main.
 
 ## Session log
 
@@ -6182,6 +6191,18 @@ Earlier entries preserved:
 - No game or suite ran. This exact revision still owes all 401 quick files including logs.test.ts and 95 slow files including 18 movement files, made.test.ts, first-view-page and why-no-session-page. Each slow file alone with VITEST_MAX_WORKERS=1. No earlier results transfer.
 - No new GPU work sent or returned. Earlier setup failed to write output, not a refusal. Earlier shutdown and charges UNKNOWN. Require cloud hardware evidence before capture. Quality paused, 95.955078 of 156 hours used, 60.044922 left. No new rating. Verified 69 distinct ledger charges and running totals: 1,937 of 3,000 credits. No new spend.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4298.md.
+
+### Dec 24, 2026, 9:23 AM MT · Spider encounter: carrying the tool versus swinging it
+
+- Phase 2. The first uncoached visit is still owed. Save a private original from before readiness or Begin through the actual ending before restart, then restart and fresh Landing. Boarding alone is not the ending. Save partial attempts before any hints. Keep device, mode, MT, page, clean revision, configuration, layout and inventory together. No guided, local or emulated result stands in for a hosted visitor or a physical headset.
+- MEASURED: review 9e7573d67e pairs consecutive blade reads with their own body positions. The threshold for a fast swing and the accumulated distance for a slow sweep use the hand's movement, not the distance the rig carries it. Keep world contact, timing, the quiet approach and recovery separate. A new placement breaks the pair.
+- MEASURED from settings, not play: at 60 ticks a second a full run alone moves a held blade 43.333 mm per tick. The fast threshold is 33.333 mm. Turning six degrees with the blade midpoint 0.995 m out moves it 104.149 mm. Equal and opposite hand and thumbstick movement can leave a real stroke stationary in the world.
+- In the controlled 350 mm sweep comparison, 20 increments give 337.349 mm and 21 give 354.217 mm. Check the following read, not just the input tick. From the nominal low pose the reach margin is 490.173 mm, still 450.784 mm after one straight retreat. The animated centre decides contact.
+- A shared step inside a fixed rig is different: if the stroke leaves one tracked hand still, the two hands do not agree on the step. Keep this case distinct from leaning and thumbstick motion. No claim of headset behaviour. Preserve first attempts before controlled comparisons.
+- Verified all three GitHub blobs and the saved change. Kept the 799 prior spider test lines. Strict TypeScript source comparison, no emit: 290 roots, 1,123 inputs, zero diagnostics before and after. Across 14 selected test sources: 359 to 360 cases and 2,557 to 2,583 expectation sites. These are counts, not passes.
+- All 401 quick and 95 slow files remain due on this exact revision, including 18 movement files and the changed spider case. Each slow file alone with VITEST_MAX_WORKERS=1 when cleared. No project test ran. No gameplay merge or deployment.
+- No GPU work sent or returned this turn. Earlier cloud setup failed to write output before submission, not a refusal. Earlier shutdown and charges UNKNOWN. Hardware evidence required before capture. Quality clock paused at 95.955078 of 156 hours used, 60.044922 left. No new score.
+- Reconciled 69 distinct kept charges and every running total: 1,937 of 3,000 ElevenLabs credits. No new spend. Records only. Handoff: out/work/dec19-0905-instruments/resume4302.md.
 
 ### Dec 24, 2026, 8:29 AM MT · Hall of Roots, the passage and its clue
 
