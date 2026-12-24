@@ -150,6 +150,8 @@ let filesTimer: number | null = null;
 let lineStands = true;
 /** Writes the count as it is now, under the line where the line stands; answers how many files failed. */
 function countFiles(dismissing = false): number {
+  // Ignore late timer callbacks. A failed start has only its still and sentence, not a final file count.
+  if (!lineStands || first?.state === 'failed' || (dismissing && first && !worldCame)) return 0;
   const counts = readFiles ? readFiles() : null;
   const count = document.getElementById(LOADING_FILES_ID);
   const line = document.getElementById(LOADING_ID);
@@ -180,7 +182,8 @@ function fail(text: string): never {
   if (first && first.stands) {
     if (refusedPress.stands) refusedPress.pressed();
     first.failed();
-    filesGo();
+    // A fatal draw need not settle readiness. Dismiss the line and its timer now, under the cover.
+    loaded();
     throw new Error(text);
   }
   refusedPress.taken();

@@ -970,6 +970,81 @@ describe('the count of the world\'s files beside the loading line', () => {
     expect((await countNow(page)).shown, 'gone with the cover').toBe(false);
   }, TEST_MS);
 
+  it('removes an already visible missing-file count when the first view fails to start', async () => {
+    const hold = `(() => {
+      let current;
+      Object.defineProperty(window, 'showcase', {
+        configurable: true,
+        get: () => current,
+        set: (made) => {
+          current = made;
+          let ready = made.ready;
+          Object.defineProperty(made, 'ready', {
+            configurable: true, enumerable: true,
+            get: () => ready,
+            set: (given) => {
+              ready = given.then(() => new Promise((_, reject) => {
+                window.rejectCountReady = (reason) => reject(new Error(reason));
+              }));
+            },
+          });
+        },
+      });
+    })();`;
+    const { page } = await openAt(search('none'), { init: [hold] });
+    const warning = '1 of 2 model files loaded. 1 did not load.';
+    await waitOnPage(page, (words) => {
+      const count = document.getElementById('loadingFiles');
+      return typeof window.rejectCountReady === 'function' &&
+        document.getElementById('loading').getClientRects().length > 0 &&
+        count.getClientRects().length > 0 && count.textContent === words;
+    }, warning);
+    expect(await countNow(page)).toMatchObject({ shown: true, words: warning, line: copy.LOADING_WORDS });
+    expect(await viewNow(page)).toMatchObject({ stands: true, covered: true, sentence: null, line: copy.LOADING_WORDS });
+    const reason = 'Readiness rejected after the missing-file warning';
+    await expect(page.evaluate((message) => {
+      const held = window.showcase.ready;
+      window.rejectCountReady(message);
+      return held;
+    }, reason)).rejects.toThrow(reason);
+    await waitOnPage(page, (id) => document.getElementById(id).getClientRects().length > 0, FIRST_VIEW_IDS.sentence);
+    expect(await viewNow(page)).toMatchObject({
+      stands: true, covered: true, sentence: copy.CANNOT_START_WORDS, buttons: [], notice: null, line: null,
+    });
+    expect((await countNow(page)).shown).toBe(false);
+  }, TEST_MS);
+
+  it('removes the missing-file warning when drawing stops before readiness settles', async () => {
+    const { page } = await openAt(search('none'), { init: [READY_HELD] });
+    const warning = '1 of 2 model files loaded. 1 did not load.';
+    await waitOnPage(page, (words) => {
+      const count = document.getElementById('loadingFiles');
+      return count.getClientRects().length > 0 && count.textContent === words;
+    }, warning);
+    expect(await countNow(page)).toMatchObject({ shown: true, words: warning, line: copy.LOADING_WORDS });
+    expect(await viewNow(page)).toMatchObject({ stands: true, covered: true, tick: 0, line: copy.LOADING_WORDS });
+
+    const reason = 'Interrupted the covered draw after the missing-file warning';
+    await page.evaluate((message) => {
+      const gl = document.getElementById('view').getContext('webgl2');
+      const own = Object.getOwnPropertyDescriptor(gl, 'clear');
+      Object.defineProperty(gl, 'clear', {
+        configurable: true,
+        value() {
+          if (own) Object.defineProperty(gl, 'clear', own);
+          else delete gl.clear;
+          throw new Error(message);
+        },
+      });
+    }, reason);
+    await waitOnPage(page, (words) => window.showcase.state().fault?.words === words, reason);
+    expect(await page.evaluate(() => window.showcase.state().fault)).toMatchObject({ words: reason, tick: 0 });
+    expect(await viewNow(page)).toMatchObject({
+      stands: true, covered: true, tick: 0, sentence: copy.CANNOT_START_WORDS, buttons: [], notice: null, line: null,
+    });
+    expect((await countNow(page)).shown).toBe(false);
+  }, TEST_MS);
+
   it('at an address of the review menu, where no first view stands, the count goes with the line, a failed file or none', async () => {
     const { page } = await openAt(search('none', { mode: 'live' }));
     await lineGone(page);
