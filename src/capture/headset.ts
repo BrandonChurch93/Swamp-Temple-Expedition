@@ -131,6 +131,7 @@ export interface Presses {
 export class HeadsetDevice {
   private n: HeadsetNumbers;
   private tracked: Tracked | null = null;
+  private currentView = false;
   private framesAtEntry = 0;
   private squeezes?: Squeezes;
   private held: Partial<Record<Side, { squeeze: Squeeze; pose: Pose }>> = {};
@@ -173,6 +174,11 @@ export class HeadsetDevice {
     this.n = numbers;
   }
 
+  /** A held picture behind a system menu is not a fresh view of this visit. */
+  get viewerReady(): boolean {
+    return this.currentView;
+  }
+
   /** The way the stick turns the walker now: one of TURNS. */
   get turn(): string {
     return this.n.turn;
@@ -192,6 +198,9 @@ export class HeadsetDevice {
    */
   enter(mainSide: Side = MAIN_HAND_SIDE): void {
     this.framesAtEntry = this.frames;
+    this.currentView = false;
+    this.tracked = null;
+    this.triggers = {};
     this.triggerBreak = false;
     this.triggerFrame = undefined;
     this.triggerHold = undefined;
@@ -275,6 +284,7 @@ export class HeadsetDevice {
 
   read(tracked: Tracked): void {
     this.tracked = tracked;
+    this.currentView = true;
     this.squeezes = squeezesOf.get(tracked);
     // A release or a change of source between ticks ends the grip even if it comes back closed.
     for (const side of ['left', 'right'] as const) {
@@ -362,6 +372,7 @@ export class HeadsetDevice {
 
   /** Neither controller was sampled. A button held on return is not a new press. */
   lostViewer(): void {
+    this.currentView = false;
     this.upperWas = {};
     this.breakTriggerHold();
   }

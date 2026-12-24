@@ -1629,6 +1629,84 @@ describe('session entry and teardown', () => {
       });
     });
 
+    it('waits for a clear view before reading ahead, not the first posed redraw behind a menu', async () => {
+      const { device, state, manager } = fixture();
+      const xr = menu();
+      const starts: number[] = [];
+      const times: number[] = [];
+      let lost = false;
+      let uncover = (): void => {};
+      const shown = walkDrawGate('live', true, null, {
+        walkStart: () => ({ ready: true, first: 'begun' }),
+        covered: () => false,
+        onWalkUncovered: arm => { uncover = arm; },
+      }, () => ({ diagnostic: null, stopped: false, lost, viewerReady: device.viewerReady }),
+      rows => { starts.push(rows.length); });
+      await withXR(async () => xr, async () => {
+        xr.show('visible-blurred');
+        const visit = await enterSession(device, manager, seconds => {
+          times.push(seconds);
+          shown();
+        }, () => {});
+        uncover();
+        const send = state.loop!;
+        send(0, held);
+        expect(times).toEqual([0]);
+        expect(starts).toEqual([]);
+        expect(device.frames).toBe(0);
+        lost = true;
+        xr.show('visible');
+        send(20, held);
+        expect(device.viewerReady).toBe(true);
+        expect(starts).toEqual([]);
+        lost = false;
+        xr.show('visible-blurred');
+        expect(device.viewerReady).toBe(false);
+        send(40, held);
+        expect(starts).toEqual([]);
+        xr.show('visible');
+        send(5000, { ...held, getViewerPose: () => null });
+        expect(device.viewerReady).toBe(false);
+        expect(starts).toEqual([]);
+        send(5020, held);
+        expect(times).toEqual([0, 0, 0, 0]);
+        expect(starts).toEqual([7]);
+        send(5040, held);
+        expect(starts).toEqual([7]);
+        await visit.leave();
+      });
+    });
+
+    it('never lays a previous visit’s head and hands into the first blurred view', async () => {
+      const { state, device, enter } = fixture();
+      let xr = menu();
+      await withXR(async () => xr, async () => {
+        const first = await enter('left');
+        state.loop!(10, held);
+        expect(device.head()).not.toBeNull();
+        expect(device.hands()?.main).toBeDefined();
+        expect(device.bothTriggersDown()).toBe(true);
+        await first.leave();
+        xr = menu();
+        xr.show('visible-blurred');
+        const second = await enter('right');
+        state.loop!(100, held);
+        expect(device.frames).toBe(1);
+        expect(device.viewerReady).toBe(false);
+        expect(device.head()).toBeNull();
+        expect(device.hands()).toBeNull();
+        expect(device.take(STILL)).toEqual(STILL);
+        expect(device.bothTriggersDown()).toBe(false);
+        xr.show('visible');
+        state.loop!(120, held);
+        expect(device.frames).toBe(2);
+        expect(device.viewerReady).toBe(true);
+        expect(device.head()).not.toBeNull();
+        expect(device.hands()?.main).toBeDefined();
+        await second.leave();
+      });
+    });
+
     it('ignores the ended session’s menu on a new visit with the same device', async () => {
       const { state, device, times, enter } = fixture();
       const old = menu();
@@ -1880,6 +1958,7 @@ describe('the returning headset wearer waits for the view to settle', () => {
 
 import { ReachCue } from '../../src/capture/session-controls.ts';
 import { SESSION_SETTLE_WORDS } from '../../src/capture/ending.ts';
+import { walkDrawGate } from '../../src/capture/interface.ts';
 import { headsetDoor } from '../../src/capture/interface.ts';
 
 import { SessionEnding, SESSION_HOLDING_WORDS } from '../../src/capture/ending.ts';

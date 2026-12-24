@@ -236,7 +236,7 @@ export function aheadFor(mode: Mode, drawsWorld: boolean, page: Pick<StartOption
 export function walkDrawGate(
   mode: Mode, drawsWorld: boolean, partAsked: string | null,
   o: Pick<StartOptions, 'walkStart' | 'covered' | 'onWalkUncovered'>,
-  status: () => { diagnostic: string | null; lost: boolean; stopped: boolean },
+  status: () => { diagnostic: string | null; lost: boolean; stopped: boolean; viewerReady?: boolean },
   send: (rows: ReturnType<typeof aheadFor>) => void,
 ): () => void {
   let phase: 'waiting' | 'armed' | 'started' = 'waiting';
@@ -245,8 +245,8 @@ export function walkDrawGate(
   }
   return () => {
     if (phase !== 'armed') return;
-    const { diagnostic, lost, stopped } = status();
-    if (diagnostic !== null || lost || stopped) return;
+    const { diagnostic, lost, stopped, viewerReady } = status();
+    if (diagnostic !== null || lost || stopped || viewerReady === false) return;
     const rows = aheadFor(mode, drawsWorld, o);
     if (!rows.length) return;
     phase = 'started';
@@ -579,7 +579,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   /** The fault that stopped the page's own drawing (live, autopilot): it stands from then on. */
   let stoppedBy: DrawingFault | null = null;
   const askAheadAfterDraw = walkDrawGate(mode, drawsWorld, partAsked, o,
-    () => ({ diagnostic, lost: renderer!.lost, stopped: stoppedBy !== null }),
+    () => ({
+      diagnostic, lost: renderer!.lost, stopped: stoppedBy !== null,
+      // The first usable frame can have zero elapsed time, just like a menu redraw.
+      viewerReady: session === null || headset?.viewerReady === true,
+    }),
     rows => grey!.askAhead(rows));
   /**
    * The fault of the drawing at the tick the run is at, or null where the list is whole. The state is the walk's
