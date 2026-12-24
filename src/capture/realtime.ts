@@ -21,6 +21,22 @@ export function followDisplay(each: (elapsedSeconds: number) => void): () => voi
   };
 }
 
+/** A tab can hide and return between display frames. Skip the time away, not a slow visible frame. */
+export function visibleWalkTime(page: EventTarget & { readonly hidden: boolean }, signal: AbortSignal): (seconds: number) => number | null {
+  let wasHidden = page.hidden;
+  // The page may already be visible again when we hear about the change.
+  page.addEventListener('visibilitychange', () => { wasHidden = true; }, { signal });
+  return seconds => {
+    if (page.hidden) {
+      wasHidden = true;
+      return null;
+    }
+    if (!wasHidden) return seconds;
+    wasHidden = false;
+    return 0;
+  };
+}
+
 /** A stopwatch for measuring only: how many seconds a piece of drawing took. */
 export function stopwatch(): () => number {
   const start = performance.now();

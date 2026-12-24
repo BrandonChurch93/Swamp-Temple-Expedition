@@ -8,6 +8,7 @@
 // What is read here, by name:
 //   - `catchUpOf(search, mode, device, configured)` and `CATCH_UP_WORD` of src/capture/catch-up.ts;
 //   - `FixedClock.follow(elapsedSeconds, most)` of src/core/clock.ts;
+//   - visibleWalkTime(page, signal) of src/capture/realtime.ts;
 //   - src/capture/interface.ts as text: which frame follows with the switch's most, which without, and what
 //     info() tells;
 //   - `clock.maxCatchUpTicks` of config/showcase.json.
@@ -18,6 +19,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { FixedClock } from '../../src/core/clock.ts';
 import { CATCH_UP_TOP, CATCH_UP_WORD, catchUpOf } from '../../src/capture/catch-up.ts';
+import { visibleWalkTime } from '../../src/capture/realtime.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const config = readRawConfig(ROOT) as { clock: { tickHz: number; physicsSubsteps: number; captureFps: number; maxCatchUpTicks: number } };
@@ -136,5 +138,104 @@ describe('the most ticks of one drawn frame', () => {
     // And the clock at the top runs no more than the top for one drawn frame, however long the frame took.
     const clock = new FixedClock(numbers);
     expect(clock.follow(3600, catchUpOf('?catchup=36000', 'live', null, CONFIGURED).most)).toBe(600);
+  });
+});
+
+describe('the live flat walk only follows visible time', () => {
+  class Tab extends EventTarget {
+    hidden = false;
+    setHidden(hidden: boolean): void {
+      this.hidden = hidden;
+      this.dispatchEvent(new Event('visibilitychange'));
+    }
+  }
+
+  it('remembers a tab already hidden at setup without needing a hidden sample', () => {
+    const tab = new Tab();
+    tab.hidden = true;
+    const life = new AbortController();
+    const time = visibleWalkTime(tab, life.signal);
+    tab.hidden = false;
+    expect(time(45)).toBe(0);
+    expect(time(0.017)).toBe(0.017);
+    life.abort();
+  });
+
+  for (const most of [CONFIGURED, CATCH_UP_TOP]) {
+    it('discards only interrupted intervals with a limit of ' + most, () => {
+      const clock = new FixedClock(numbers);
+      const tab = new Tab();
+      const life = new AbortController();
+      const time = visibleWalkTime(tab, life.signal);
+      const sample = (seconds: number) => {
+        const walking = time(seconds);
+        return walking === null ? null : clock.follow(walking, most);
+      };
+      const step = clock.tickSeconds;
+      expect(sample(step)).toBe(1);
+      // Identical intervals, but only the first was entirely visible.
+      expect(sample(45)).toBe(most);
+      tab.setHidden(true);
+      tab.setHidden(false);
+      expect(sample(45)).toBe(0);
+      expect(clock.tick).toBe(1 + most);
+      expect(sample(step)).toBe(1);
+
+      tab.hidden = true;
+      expect(sample(step)).toBeNull();
+      expect(sample(45)).toBeNull();
+      tab.hidden = false;
+      expect(sample(step)).toBe(0);
+      expect(clock.tick).toBe(2 + most);
+      expect(sample(2 * step)).toBe(2);
+      expect(clock.tick).toBe(4 + most);
+      expect(time(45)).toBe(45);
+
+      // Only a return was reported. Drop the gap, not the fraction earned before hiding.
+      expect(sample(step / 2)).toBe(0);
+      tab.hidden = true;
+      tab.setHidden(false);
+      expect(sample(45)).toBe(0);
+      expect(sample(step / 2)).toBe(1);
+      expect(clock.tick).toBe(5 + most);
+      life.abort();
+    });
+  }
+
+  it('stops observing between-frame visibility changes with the display lifetime', () => {
+    const tab = new Tab();
+    const life = new AbortController();
+    const time = visibleWalkTime(tab, life.signal);
+    life.abort();
+    tab.setHidden(true);
+    tab.setHidden(false);
+    expect(time(0.031)).toBe(0.031);
+  });
+
+  it('filters only live world frames, after raw timing and before the start hold and pause', () => {
+    const install = "const visibleTime = mode === 'live' && drawsWorld ? visibleWalkTime(document, displayLife.signal) : null;";
+    const loop = page.indexOf('const stop = followDisplay((elapsed) => {');
+    expect(page.split('visibleWalkTime(')).toHaveLength(2);
+    expect(page.indexOf(install)).toBeGreaterThanOrEqual(0);
+    expect(page.indexOf(install)).toBeLessThan(loop);
+    const flat = page.slice(loop);
+    let previous = -1;
+    for (const line of [
+      'if (session) return;',
+      'const seconds = pictureTime(false, elapsed);',
+      'if (seconds === null) return;',
+      'shownTimer.passed(elapsed);',
+      'const walking = visibleTime ? visibleTime(seconds) : seconds;',
+      'if (walking === null) return;',
+      'const waits = startHold.frame();',
+      'elapsed = waits ? 0 : walking;',
+      'elapsed = pause.flatSeconds(elapsed);',
+      'const ran = clock.follow(elapsed, catchUp.most);',
+      'shownTimer.shown()',
+    ]) {
+      const at = flat.indexOf(line);
+      expect(at, line).toBeGreaterThan(previous);
+      previous = at;
+    }
   });
 });

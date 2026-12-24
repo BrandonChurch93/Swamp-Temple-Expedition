@@ -35,7 +35,7 @@ import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
 import { StartHold, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
-import { afterRest, followDisplay, stopwatch } from './realtime.ts';
+import { afterRest, followDisplay, stopwatch, visibleWalkTime } from './realtime.ts';
 import { graphicsFrame, shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
@@ -1977,12 +1977,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const startHold = new StartHold(o.covered);
   const prepareLoading = loadingProgress(() => grey!.modelFiles(), () => grey!.prepareModels());
   let startPending = true;
+  const visibleTime = mode === 'live' && drawsWorld ? visibleWalkTime(document, displayLife.signal) : null;
   const stop = followDisplay((elapsed) => {
     // While a session runs its own frames beat the ticks and draw: the flat view rests.
     if (session) return;
     const seconds = pictureTime(false, elapsed);
     if (seconds === null) return;
     shownTimer.passed(elapsed);
+    const walking = visibleTime ? visibleTime(seconds) : seconds;
+    if (walking === null) return;
     // The walk holds its start while the page covers the scene (the loading line stands; ./loading.ts, StartHold):
     // nothing happens to a walker who sees nothing. No tick runs and the device hears no mouse, as under a pause
     // (./pause.ts). Let go, the device hears again unless a pause holds the clock meanwhile.
@@ -1990,7 +1993,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (waits && desktop) desktop.held = startHold.held || !clock.followsRealTime;
     // The page's own frame follows in its one line, as it stood. While the walk waits the time handed to it is
     // nought: the clock then runs no tick and carries nothing over (../core/clock.ts, follow).
-    elapsed = waits ? 0 : seconds;
+    elapsed = waits ? 0 : walking;
     elapsed = pause.flatSeconds(elapsed);
     const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
