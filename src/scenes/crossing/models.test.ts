@@ -5,6 +5,9 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { standInsOf } from '../../core/draw.ts';
+import { turnedBy } from '../../walk/geometry.ts';
+import live from '../../../public/models/boardwalk/crossing.models.json';
+import { drawingOf } from '../../../tests/scenes/checks.ts';
 import { makeState } from '../../walk/state.ts';
 import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
 import { type Glb, readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
@@ -516,5 +519,110 @@ describe('the built way down off the broken end', () => {
     const broken = footOverWidest(strips);
     expect(broken.tresses).toBe(now.tresses);
     expect(broken.middle).toBeGreaterThan(FOOT_OVER_WIDEST);
+  });
+
+  it('keeps only the whole bed and climb as nested failure shapes without changing the shared models', () => {
+    const bed = partOf(UNIT, areaOf(sources, UNIT).solids.find((s) => s.kind === 'floor')!.name);
+    const climb = stairPart(UNIT, 'climb');
+    const original = [...things, ...builtBefore(sources)];
+    const snapshot = JSON.stringify([table, original]);
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    const models = list.filter((t) => t.is === 'model');
+    expect(JSON.stringify([table, original])).toBe(snapshot);
+    expect(builtModels(table, tablePath)).toEqual(things);
+    expect(things.every((m) => m.failedStandIn === undefined)).toBe(true);
+    const plain = models.map(({ failedStandIn, ...model }) => {
+      if (model.part !== bed && model.part !== climb) expect(failedStandIn, model.part).toBeUndefined();
+      return model;
+    });
+    const byPart = (a: { part: string }, b: { part: string }) => a.part.localeCompare(b.part);
+    expect(plain.sort(byPart)).toEqual([...original].sort(byPart));
+    expect(standInsOf(list).filter((s) => s.part === bed || s.part === climb)).toEqual([]);
+    const nested = (part: string) => {
+      const found = models.filter((m) => m.part === part);
+      expect(found).toHaveLength(1);
+      const [model] = found;
+      expect(model).toMatchObject({ unit: UNIT, standIn: false });
+      expect(model.piece).toBeUndefined();
+      const box = model.failedStandIn!;
+      expect(box).toMatchObject({ is: 'standin', part, unit: UNIT, standIn: true });
+      expect(box.piece).toBeUndefined();
+      return box;
+    };
+    expect(nested(bed)).toEqual(stillStandIns(sources, UNIT).find((s) => s.part === bed));
+
+    const { pose, shape } = nested(climb);
+    if (shape.kind !== 'floor') throw new Error('the climb needs a single extruded stair profile');
+    const { start, d, width, depth, tops, lower } = wayOf('climb');
+    expect(tops).toHaveLength(7);
+    expect(shape.thicknessM).toBeCloseTo(width, 9);
+    const profile = tops.flatMap((y, i) => [[i * depth, y], [(i + 1) * depth, y]]);
+    profile.push([tops.length * depth, lower], [0, lower]);
+    expect(shape.outline).toHaveLength(profile.length);
+
+    // Match each complete perimeter in order, allowing either winding and any starting corner.
+    const sides = new Set<number>();
+    for (const localY of [0, -shape.thicknessM]) {
+      const actual = shape.outline.map(([x, z]) => turnedBy([x, localY, z], pose.q).map((v, i) => v + pose.p[i]));
+      const across = (actual[0][2] - start[1]) * d[0] - (actual[0][0] - start[0]) * d[1];
+      const side = Math.sign(across) * width / 2;
+      sides.add(side);
+      const expected = profile.map(([along, y]) => [
+        start[0] + along * d[0] - side * d[1], y, start[1] + along * d[1] + side * d[0],
+      ]);
+      const near = (p: number[], q: number[]) => p.every((v, i) => Math.abs(v - q[i]) < 1e-8);
+      const n = actual.length;
+      const first = actual.findIndex((p) => near(p, expected[0]));
+      expect(first).toBeGreaterThanOrEqual(0);
+      const step = near(actual[(first + 1) % n], expected[1]) ? 1 : -1;
+      expected.forEach((p, i) => {
+        const corner = actual[(first + n + step * i) % n];
+        p.forEach((v, axis) => expect(corner[axis]).toBeCloseTo(v, 8));
+      });
+    }
+    expect(sides).toEqual(new Set([-width / 2, width / 2]));
+  });
+
+  it('keeps the shared Crossing files clean and the climb profile local to its layout', () => {
+    const clean = () => {
+      const cached = builtModels(live as ModelTable, tablePath);
+      expect(cached).toEqual(things);
+      expect(cached.every((m) => m.failedStandIn === undefined)).toBe(true);
+    };
+    clean();
+    const state = makeState(world, SEED, UNIT);
+    const original = [...things, ...builtBefore(sources)];
+    const part = stairPart(UNIT, 'climb');
+    const profile = (list: ReturnType<typeof drawn>) => {
+      const models = list.filter((m) => m.is === 'model');
+      expect(models.map(({ failedStandIn: _nested, ...model }) => model)).toEqual(original);
+      const fallback = models.find((m) => m.part === part)?.failedStandIn;
+      if (fallback?.shape.kind !== 'floor') throw new Error(part);
+      return fallback;
+    };
+    const originalProfile = profile(drawn(UNIT, state));
+    const first = structuredClone(originalProfile);
+    clean();
+
+    const variant = { ...sources, layout: structuredClone(sources.layout) };
+    const width = build.stairs.climb.widthM;
+    areaOf(variant, UNIT).path[0].p[0] += width;
+    const { shape, pose } = profile(drawingOf(UNIT).draw(state.slots[UNIT], state.tick, { ...world, sources: variant }));
+    if (shape.kind !== 'floor') throw new Error(part);
+    const a = pointAt(variant, UNIT, -1);
+    const b = pointAt(variant, UNIT, 0);
+    const dx = b[0] - a[0], dz = b[2] - a[2];
+    const half = width / (2 * Math.hypot(dx, dz));
+    const corners = shape.outline.flatMap(([x, z]) => [0, -shape.thicknessM].map((y) =>
+      turnedBy([x, y, z], pose.q).map((v, i) => v + pose.p[i])));
+    for (const side of [-1, 1]) {
+      const end = [b[0] - side * dz * half, b[1], b[2] + side * dx * half];
+      expect(corners.some((p) => p.every((v, i) => Math.abs(v - end[i]) < 1e-8))).toBe(true);
+    }
+    clean();
+    const again = profile(drawn(UNIT, state));
+    expect(again).toBe(originalProfile);
+    expect(again).toEqual(first);
+    clean();
   });
 });
