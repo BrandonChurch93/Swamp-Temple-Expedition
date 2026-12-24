@@ -82,6 +82,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 11:09 AM MT. Preserve the first uninterrupted, unaided visit from actual entry through restart, including device, build, ending and fresh landing. Later check whether graphics recovery leaves the visitor facing a premature Begin.
 - Open step: Dec 23, 12:08 PM MT. Preserve the first unaided visit through restart with original ending, fresh landing, build and device. Separately check both trees from the departing boat. Keep the Gate descent draft out of gameplay.
 - Open step: Dec 23, 4:47 PM MT. Preserve the first unaided visit from readiness or Begin through the ending, restart and fresh Landing. Keep the original, device, page and exact build before hints. Check late vines separately afterward. No launch on an unverified setup.
+- Open step: Dec 23, 7:30 PM MT. Keep the first uncoached visit through restart, device, page and exact build. Afterward, separately check entry, pause and restart across graphics loss. Neither recovery branch is in the playable build.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -462,6 +463,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 11:09 AM MT. No new capture. Latest Pictures 1 and 2 show the Boardwalk after the cut and the open Gate. Both are earlier unmarked frames. Preview 06 is the earlier silent, stepped rehearsal with stand-ins.
 - Dec 23, 12:08 PM MT. Earlier unmarked Latest Picture 1 shows the cleared Boardwalk, Latest Picture 2 the open Gate. Preview 06 is a silent, stepped rehearsal with stand-ins. No new pictures or recording.
 - Dec 23, 4:47 PM MT. No new capture. Latest Pictures 1 and 2 show the earlier cleared Boardwalk and open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. None shows the private drafts.
+- Dec 23, 7:30 PM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. None demonstrates recovery.
 
 ## Clock
 
@@ -733,6 +735,8 @@ No unit is passed on a still alone.
 none
 
 ## Decisions made by the Builder
+
+- Dec 23, 7:30 PM MT. When graphics return, remove only the warning about the missing picture. Restore the current instruction, not one the visitor has already acted on. Never erase a later error. Keep these changes separate until played.
 
 - Dec 23, 4:47 PM MT. A visitor should not meet an invisible wall if the Boardwalk vines arrive late. In the draft the closed route gets one temporary barrier only when no real piece is placed. A refused swing does not open the way. A late file must not close it again.
 
@@ -1750,6 +1754,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - After the on-screen start verify Tab and Shift+Tab between the walk and headset controls. Check W, H, paging, headset refusal, return and restart. The keyboard draft stays separate until verified in play.
 - Verify that only the Gate front descends. Keep the paving and fallen vines still. Separate roof moss from forest moss. Check the last look back on a physical headset without changing the global distance limit.
 - After the original visit, check the Boardwalk in motion with normal, late, missing and partial vines. Compare what stops the walker, what is visible and what the hint says before and after the accepted cut, on return and after restart. Check that the walker can pass.
+- After the original visit, interrupt graphics separately during entry, pause and the ending. Check recovery with and without an intervening resume or restart. Repeat with a declined headset request and a replacement error. Confirm the first movement.
 
 ## Review items not done
 
@@ -1807,6 +1812,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 11:09 AM MT. No open order, game run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier shutdown and charges UNKNOWN; charges may continue. The 15-minute wake remains active, the original paused.
 - Dec 23, 12:08 PM MT. No open order, game run, gameplay merge, deployment, render, paid call or new GPU submission. Prior shutdown and charges UNKNOWN. The 15-minute wake stands; the original remains paused.
 - Dec 23, 4:47 PM MT. All orders closed. No game or test run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and cost UNKNOWN; charges possible. The 15-minute wake remains active, the original paused.
+- Dec 23, 7:30 PM MT. All orders closed. No game or test run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and cost UNKNOWN; charges possible. The 15-minute wake stands, the original paused.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2125,6 +2131,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 23, 4:47 PM MT | 4277–4281 | Boarding, loading, turns, leaves, fallback and test reviews closed. Idle. |
 | aspen4273_reader | Dec 23, 4:47 PM MT | 4277–4281 | Distance, placement errors, height, shadow, swings and production reviews closed. Idle. |
 | Lead | Dec 23, 4:47 PM MT | 4277–4281 | Separate private proposals only. Confirmed Boardwalk type checks and exact reversal. No active assignment. |
+| larch4273_reader | Dec 23, 7:30 PM MT | LARCH4284-U | Visitor notice changes returned. Idle. |
+| aspen4273_reader | Dec 23, 7:30 PM MT | ASPEN4284-S | Eight additional cases returned. Idle. |
+| Lead | Dec 23, 7:30 PM MT | 4282–4284 | Verified both recovery branches against the saved changes. Separate from gameplay. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -5977,6 +5986,18 @@ Earlier entries preserved:
 - MARSH4281, Dec 23, 4:41 PM MT: removed only four idle ignored pre-edit scratch duplicates, 1,224,704 allocated bytes, after saving restoration instructions and matching the pushed history byte for byte. Verified the retained originals. Kept the unmatched backup. This scope is spent.
 - Records only. Gameplay 348483bb34 unchanged. The separate e6de3cc825 still owes its own checks. No publication or GPU job. Managed setup previously failed to write before submission, not a GPU refusal. Keep the bounded cloud hardware proof ahead of any capture.
 - Handoff: out/work/dec19-0905-instruments/resume4281.md. Quality paused at 95.955078 of 156 hours, 60.044922 left. No change to scoring or reviews. Ledger: 69 kept, 1,937 of 3,000 credits, none new.
+
+### Dec 23, 2026, 7:30 PM MT · Keeping the instruction when the picture comes back
+
+- Phase 2. No uninterrupted first visit yet. Preserve the original from readiness or Begin through the actual ending, restart and fresh Landing, including any early stop, before help. No verified setup combining offline isolation, loopback, read-only inputs and sandboxed hardware graphics. Hosted revision and physical headset UNKNOWN. QA 4, 9–11, 17 and 19 remain open.
+- 4282: the Boardwalk geometry study found a possible gap between the hanging pieces after two near-centre strokes. The route stays blocked until the third accepted cut. This is not a play result. Check what a visitor sees and when they can actually walk through. No change to the obstacle.
+- 4283: separate agent/first-picture-recovery at 60ab973446, from records 71079c6d69. Hold new starts during loss until the page can draw again. Do not mistake a graphics return for a new press, or keep an already granted headset waiting for the flat page. No live result.
+- 4284: separate agent/visitor-prompt-recovery at b06e40b8ef, based on 60ab973446. Restoring graphics no longer issues the command that clears a pause or restart message. The proposed notice remembers the current instruction under the warning, forgets one cancelled during loss and yields to a newer error.
+- MEASURED: all six changed files on the first branch and all four on the second matched the reconstructed changes byte for byte on GitHub. The second adds eight cases without changing earlier test bodies. TypeScript 5.9.3 strict, no emit, 274 roots and 1,105 inputs on both sides of the second change, zero diagnostics. No tests ran.
+- Keep both revisions and e6de3cc825 distinct. Each still owes its own 401 quick and 95 slow checks, the 18 movement checks individually with VITEST_MAX_WORKERS=1, and any changed slow page test alone. Nothing merged into gameplay 348483bb34. No deployment.
+- LEAFLET4283 and BERM4284 are spent. Removed only inactive, ignored duplicate exports with originals retained and restoration instructions saved. The latter covered eight comparison copies totalling 2,162,688 allocated bytes. Keep all exclusions.
+- No new GPU submission or render. The managed setup previously failed to write before submission, not a GPU refusal. Hardware proof remains required. No change to the reviews or scores. Quality paused at 95.955078 of 156 hours, 60.044922 left. Verified the 69 ledger rows: 1,937 of 3,000 credits, none new.
+- Records only. Handoff: out/work/dec19-0905-instruments/resume4284.md. Verify ordinary play before deliberately interrupting the picture. Do not replace the first visit with a fault exercise, a guided replay or an emulator.
 
 ### Dec 22, 2026, 2:46 PM MT · Holding a controller button through a missing report
 
