@@ -84,6 +84,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 23, 4:47 PM MT. Preserve the first unaided visit from readiness or Begin through the ending, restart and fresh Landing. Keep the original, device, page and exact build before hints. Check late vines separately afterward. No launch on an unverified setup.
 - Open step: Dec 23, 7:30 PM MT. Keep the first uncoached visit through restart, device, page and exact build. Afterward, separately check entry, pause and restart across graphics loss. Neither recovery branch is in the playable build.
 - Open step: Dec 23, 11:59 PM MT. Verify the visitor setup before play. Preserve the first unaided walk, actual ending and fresh Landing after restart. The combined entry and headset changes are for review only. No hosted or headset pass.
+- Open step: Dec 24, 12:41 AM MT. Obtain an uncoached visit on a verified setup. Save the ending before restart and the fresh Landing afterward. Only then compare returning from another tab with an uninterrupted slow frame. The proposed desktop change is not live.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -466,6 +467,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 23, 4:47 PM MT. No new capture. Latest Pictures 1 and 2 show the earlier cleared Boardwalk and open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. None shows the private drafts.
 - Dec 23, 7:30 PM MT. No new capture. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier silent, stepped rehearsal with stand-ins. None demonstrates recovery.
 - Dec 23, 11:59 PM MT. No new frames. Latest Pictures 1 and 2 remain the cleared Boardwalk and open Gate. The silent, stepped Preview 06 uses stand-ins. None shows the proposed controls.
+- Dec 24, 12:41 AM MT. No new capture. Latest Pictures 1 and 2 show the earlier Boardwalk after the cut and the open Gate. Preview 06 is the earlier 11:26 silent, stepped rehearsal with stand-ins. These do not show the timing change.
 
 ## Clock
 
@@ -1760,6 +1762,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - After the original visit, check the Boardwalk in motion with normal, late, missing and partial vines. Compare what stops the walker, what is visible and what the hint says before and after the accepted cut, on return and after restart. Check that the walker can pass.
 - After the original visit, interrupt graphics separately during entry, pause and the ending. Check recovery with and without an intervening resume or restart. Repeat with a declined headset request and a replacement error. Confirm the first movement.
 - After the original visit, compare a normal headset entry and exit against a stop before permission, during the request, during binding and at loop installation. Check late grants, first tracked view, menu interruption, held buttons and keyboard return independently.
+- After the original visit, compare equal desktop intervals with the tab visible throughout and with it hidden between frames. Check loading, pause and ordinary movement separately. Save the first frame back and the next two updates, including any partial tick earned before hiding.
 
 ## Review items not done
 
@@ -1819,6 +1822,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 23, 4:47 PM MT. All orders closed. No game or test run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and cost UNKNOWN; charges possible. The 15-minute wake remains active, the original paused.
 - Dec 23, 7:30 PM MT. All orders closed. No game or test run, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and cost UNKNOWN; charges possible. The 15-minute wake stands, the original paused.
 - Dec 23, 11:59 PM MT. Orders closed. No game or test launch, gameplay join, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. The 15-minute wake remains active.
+- Dec 24, 12:41 AM MT. Orders closed. No game or test launch, gameplay merge, deployment, render, paid call or new GPU submission. Earlier GPU shutdown and charges UNKNOWN. The 15-minute Mountain Time wake is active.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2143,6 +2147,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 23, 11:59 PM MT | LARCH4289-D | Headset entry changes returned. Idle. |
 | aspen4273_reader | Dec 23, 11:59 PM MT | ASPEN4289-D | Interruption checks returned. Idle. |
 | Lead | Dec 23, 11:59 PM MT | 4285–4290 | Verified separate remote revisions and recorded the space recovered. No open order. |
+| larch4273_reader | Dec 24, 12:41 AM MT | LARCH4291-V | Desktop timing change returned as text. Idle. |
+| aspen4273_reader | Dec 24, 12:41 AM MT | ASPEN4291-V | Tab and timing checks returned as text. Idle. |
+| Lead | Dec 24, 12:41 AM MT | TIDE4291-V | Verified the separate revision and checked the source with TypeScript. No open order. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -6009,6 +6016,17 @@ Earlier entries preserved:
 - TIDELINE4290 spent at 11:52 PM MT. Removed only 17 ignored Dec 8 scratch model copies under out/work/far66/stone and out/work/near155 after comparison with their Git originals. Recorded gain 10,686,464 bytes (14,745,600 to 25,432,064 free); 10,694,656 allocated. Recovery list and instructions in out/work/dec19-0905-instruments/2586/tideline4290.tsv and .md. An additional read-only audit stopped at the output buffer limit; no retry.
 - No new GPU job. The managed setup stopped on a write error before submission, not an entitlement refusal. Hardware proof still required. Earlier job shutdown and cost UNKNOWN; charges possible. No scoring, review or clock change. Quality paused at 95.955078 of 156 hours, 60.044922 left. All 69 kept charges reconciled: 1,937 of 3,000 credits. No new spend.
 - Records only. Handoff: out/work/dec19-0905-instruments/resume4290.md. Ordinary play comes before interruption checks. No merge into gameplay or site update.
+
+### Dec 24, 2026, 12:41 AM MT · Returning to a hidden desktop tab
+
+- Phase 2. Still missing the first uncoached visit from before readiness or Begin through the actual ending, restart and a fresh Landing. Preserve the original even if incomplete, plus same-visit MT, page, device, mode, clean revision, configuration, layout and inventory before hints. No independent proof of isolation with loopback, read-only inputs and sandboxed native graphics together. Hosted revision and physical headset behavior UNKNOWN. QA 4, 9–11, 17 and 19 stay open.
+- On the previous desktop path, returning to a tab could count time spent away as play. This is a reading of the code, not an incident observed in play. In the separate proposal, hidden frames do not advance the walk. The first visible frame takes no step. An uninterrupted slow frame keeps its normal catch-up limit.
+- TIDE4291-V: agent/visit-visible-time at 1359ace0a8792f427474795370c5c4a8141635e1 on d6d91b2981aa6588991ed8c2e85479b39f6d06a7. Verified the remote tip, parent, tree and all three changed blobs against the saved patch (+122/−2). No gameplay merge, pull request or site change. Main gameplay remains 348483bb34.
+- The visibility check is confined to the live flat world after raw frame timing and before loading and pause. Hidden samples cannot consume their pending first frames. Passing zero to the clock preserves an existing fraction of a tick. The session loop and recorded takes are unchanged. Check a tab hidden at setup, a return-only notification, no intervening frame, a partial tick, listener disposal and both catch-up limits in a separate controlled visit.
+- MEASURED: strict TypeScript 5.9.3, no emit, zero diagnostics before and after across the compared 276 roots and 1,108 inputs. Direct test and expectation call sites in the comparison went from 187 and 1,022 to 191 and 1,045. These are source counts, not runs. This head still owes 401 quick and 95 slow checks, including 18 movement files and the changed first-view-page suite individually with VITEST_MAX_WORKERS=1. No transfer of results.
+- A separate comparison of an older browser test stopped on the wrong starting revision. An additional ledger expression rejected a row. Neither was retried or counted as proof. The last ledger balance and the previous reconciliation agree: 1,937 of 3,000 credits. No new spending.
+- No GPU work sent or returned. Earlier managed setup stopped on a write error before submission, not a refusal. Earlier job shutdown and cost UNKNOWN; charges may continue. Cloud hardware proof remains necessary before capture. Quality paused at 95.955078 of 156 hours, 60.044922 left. No review or score change.
+- Records only. Handoff: out/work/dec19-0905-instruments/resume4291.md. Keep the visitor original separate from guided replay, interruption tests, hosted verification and physical headset play.
 
 ### Dec 23, 2026, 7:30 PM MT · Keeping the instruction when the picture comes back
 
