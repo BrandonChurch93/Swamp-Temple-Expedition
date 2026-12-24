@@ -10,7 +10,7 @@ import { SESSION_MODE, TURNS } from './capture/headset.ts';
 import { readHost } from './capture/host.ts';
 import { listInPanel } from './capture/key-list.ts';
 import { PAUSE_LINE } from './capture/pause.ts';
-import { RefusedPress, messageOf } from './capture/refused-press.ts';
+import { RefusedPress, VisitorNotice, messageOf } from './capture/refused-press.ts';
 import { CANNOT_START_WORDS, LOADING_WORDS, NO_DOOR_WORDS, PICTURE_LOST_WORDS, STARTS_BY_ITSELF_WORDS, WALKED_ELSEWHERE_WORDS } from './copy.ts';
 import { notAllowedHere, sessionAnswer, type SessionAnswer, type XrAsked } from './capture/why-no-session.ts';
 import { strict } from './core/page-config.ts';
@@ -174,6 +174,8 @@ function filesGo(): void {
 }
 
 function fail(text: string): never {
+  // A terminal fault owns even a sentence identical to the one we last displayed.
+  visitorNotice = null;
   // Remove only our own refusal before giving up its notice. Ignore later session answers.
   if (first && first.stands) {
     if (refusedPress.stands) refusedPress.pressed();
@@ -190,23 +192,13 @@ function fail(text: string): never {
   throw new Error(text);
 }
 
-/** Words for the visitor that name no fault: they stand in the notice until `null` takes them away. A fault's words are never taken away. */
-let told: string | null = null;
+let visitorNotice: VisitorNotice | null = new VisitorNotice(
+  () => first?.state === 'failed' ? null : document.getElementById('notice'),
+  refusedPress,
+  () => Boolean(first && first.stands),
+);
 function tell(text: string | null): void {
-  const notice = document.getElementById('notice');
-  if (!notice) return;
-  if (text !== null) {
-    if (text === PICTURE_LOST_WORDS && !notice.hidden && (told === null || notice.textContent !== told)) return;
-    // Another writer now owns the notice; a subsequent press must not clear its words.
-    if (refusedPress.stands) refusedPress.taken();
-    told = text;
-    notice.hidden = false;
-    notice.textContent = text;
-  } else if (told !== null && notice.textContent === told) {
-    told = null;
-    notice.hidden = true;
-    notice.textContent = '';
-  }
+  visitorNotice?.tell(text);
 }
 
 /**
@@ -297,6 +289,7 @@ async function start(): Promise<void> {
     build,
     fail,
     tell,
+    pictureRestored: () => visitorNotice?.restored(),
     happened: cueSounds(),
     flash,
     // A press of the old panel's button, and its refusal by the browser (./capture/refused-press.ts): null is the press.
@@ -342,6 +335,7 @@ function ended(e: unknown): void {
   // Where the first view still stands it has said its one sentence (loaded(), above): the notice stays for the review menu.
   const notice = first && first.stands ? null : document.getElementById('notice');
   if (notice && notice.hidden) {
+    visitorNotice = null;
     notice.hidden = false;
     notice.textContent = `${CANNOT_START_WORDS} ${e instanceof Error ? e.message : String(e)}`;
   }

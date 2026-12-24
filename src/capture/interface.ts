@@ -190,6 +190,8 @@ export interface StartOptions {
   fail(text: string): never;
   /** Words for the visitor that name no fault, shown on the page until `null` takes them away. Where the page gives none, they go to the console. */
   tell?(text: string | null): void;
+  /** A graphics return, not a request to dismiss the visitor's current prompt. */
+  pictureRestored?(): void;
   /** What happened in a tick of the visitor's walk or of a take that is played (the run's events of that tick), for the page's sound (./cue-sound.ts). Called only where something happened. */
   happened?(events: readonly unknown[]): void;
   /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
@@ -1162,7 +1164,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       buffersNew = true;
       // The old shadow map went with the context. The next flat draw still owes its graphics check.
       if (inSession) spare.begin();
-      if (!first) o.tell?.(null);
+      if (!first) {
+        if (o.pictureRestored) o.pictureRestored();
+        else o.tell?.(null);
+      }
     }
     return frame.elapsed;
   };

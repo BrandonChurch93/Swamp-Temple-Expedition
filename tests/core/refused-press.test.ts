@@ -241,3 +241,188 @@ describe('one headset entry for the button and the API', () => {
 });
 
 import { headsetDoor } from '../../src/capture/interface.ts';
+import { VisitorNotice } from '../../src/capture/refused-press.ts';
+import { AGAIN_KEY, ENDED_WORDS, Ending } from '../../src/capture/ending.ts';
+import { PAUSE_KEY, PAUSED_WORDS, Pause } from '../../src/capture/pause.ts';
+import { PICTURE_LOST_WORDS } from '../../src/copy.ts';
+
+describe('the visitor notice when the picture returns', () => {
+  function visitor() {
+    const n = notice();
+    const words = new VisitorNotice(() => n);
+    const shown = (text: string) => expect([n.hidden, n.textContent]).toEqual([false, text]);
+    const clear = () => expect([n.hidden, n.textContent]).toEqual([true, '']);
+    return { n, words, shown, clear };
+  }
+
+  it('recovers the one end instruction without a second announcement from the walk, unless restarted', () => {
+    const { words, shown, clear } = visitor();
+    const end = new Ending();
+    const first = end.after(true);
+    expect(first).toBe(ENDED_WORDS);
+    words.tell(first);
+    shown(ENDED_WORDS);
+    words.tell(PICTURE_LOST_WORDS);
+    shown(PICTURE_LOST_WORDS);
+    words.tell(PICTURE_LOST_WORDS);
+    words.restored();
+    shown(ENDED_WORDS);
+    expect(end.after(true)).toBeNull();
+    words.restored();
+    shown(ENDED_WORDS);
+
+    words.tell(PICTURE_LOST_WORDS);
+    expect(end.again(AGAIN_KEY, true)).toBe(true);
+    words.tell(null);
+    shown(PICTURE_LOST_WORDS);
+    words.restored();
+    clear();
+    expect(end.after(false)).toBeNull();
+    words.tell(end.after(true));
+    shown(ENDED_WORDS);
+  });
+
+  it('keeps the current pause whether made before or during loss, but not a pause released under it', () => {
+    for (const before of [true, false]) {
+      const { words, shown, clear } = visitor();
+      const pause = new Pause();
+      const clock = { step: () => 0, resume: () => undefined };
+      const toggle = () => {
+        const line = pause.press(PAUSE_KEY, clock);
+        if (line === undefined) throw new Error('Pause did not handle its key');
+        words.tell(line);
+      };
+      if (before) {
+        toggle();
+        shown(PAUSED_WORDS);
+        // A loss and return between samples gave no loss notice.
+        words.restored();
+        shown(PAUSED_WORDS);
+      }
+      words.tell(PICTURE_LOST_WORDS);
+      if (!before) toggle();
+      shown(PICTURE_LOST_WORDS);
+      words.restored();
+      shown(PAUSED_WORDS);
+      words.tell(PICTURE_LOST_WORDS);
+      toggle();
+      expect(pause.held).toBe(false);
+      shown(PICTURE_LOST_WORDS);
+      words.restored();
+      clear();
+    }
+  });
+
+  it('clears a loss handed over at grant even without a second loss report or underlying instruction', () => {
+    const { words, shown, clear } = visitor();
+    words.tell(PICTURE_LOST_WORDS);
+    shown(PICTURE_LOST_WORDS);
+    words.restored();
+    clear();
+    words.restored();
+    clear();
+  });
+
+  it('leaves a refusal to its next press, even for a loss followed by repeated returns', () => {
+    const { n, words, shown, clear } = visitor();
+    const press = new RefusedPress(() => n, () => true);
+    const fault = new Error('No session was granted.');
+    press.refused(fault);
+    const refusal = refusedWords(fault.message);
+    shown(refusal);
+    words.restored();
+    shown(refusal);
+    words.tell(PICTURE_LOST_WORDS);
+    shown(refusal);
+    words.restored();
+    words.restored();
+    shown(refusal);
+    expect(n.classes.has(OVER_FIRST_VIEW)).toBe(true);
+    press.pressed();
+    clear();
+    expect(n.classes.has(OVER_FIRST_VIEW)).toBe(false);
+    words.restored();
+    clear();
+  });
+
+  it('does not reclaim the notice from a fault that took it during loss', () => {
+    const { n, words, shown } = visitor();
+    words.tell(PAUSED_WORDS);
+    words.tell(PICTURE_LOST_WORDS);
+    shown(PICTURE_LOST_WORDS);
+    n.textContent = CANNOT_START_WORDS;
+    words.restored();
+    shown(CANNOT_START_WORDS);
+    words.restored();
+    shown(CANNOT_START_WORDS);
+  });
+});
+
+describe('who owns a headset refusal on the visitor notice', () => {
+  it('yields after entry to a real instruction, not to loss, return or an empty update', () => {
+    for (const instruction of [ENDED_WORDS, PAUSED_WORDS]) {
+      const n = notice();
+      const press = new RefusedPress(() => n);
+      const words = new VisitorNotice(() => n, press, instruction === ENDED_WORDS ? undefined : () => false);
+      const fault = new Error('Session unavailable.');
+      press.refused(fault);
+      const refused = () => {
+        expect(press.stands).toBe(true);
+        expect([n.hidden, n.textContent]).toEqual([false, refusedWords(fault.message)]);
+      };
+      words.tell(null);
+      refused();
+      words.tell(PICTURE_LOST_WORDS);
+      refused();
+      words.restored();
+      refused();
+      const end = new Ending();
+      if (instruction === ENDED_WORDS) {
+        words.tell(end.after(true));
+        expect(end.after(true)).toBeNull();
+      } else words.tell(PAUSED_WORDS);
+      expect([n.hidden, n.textContent]).toEqual([false, instruction]);
+      expect(press.stands).toBe(false);
+      press.pressed();
+      expect([n.hidden, n.textContent]).toEqual([false, instruction]);
+      words.tell(null);
+      expect([n.hidden, n.textContent]).toEqual([true, '']);
+    }
+  });
+
+  it('preserves the first-view refusal until a fresh press even when ordinary words arrive', () => {
+    const n = notice();
+    const first = () => true;
+    const press = new RefusedPress(() => n, first);
+    const words = new VisitorNotice(() => n, press, first);
+    const fault = new Error('Session unavailable.');
+    press.refused(fault);
+    for (const text of [PAUSED_WORDS, PICTURE_LOST_WORDS, ENDED_WORDS, null]) {
+      words.tell(text);
+      expect([n.hidden, n.textContent]).toEqual([false, refusedWords(fault.message)]);
+    }
+    words.restored();
+    expect([n.hidden, n.textContent]).toEqual([false, refusedWords(fault.message)]);
+    expect(n.classes.has(OVER_FIRST_VIEW)).toBe(true);
+    expect(press.stands).toBe(true);
+    press.pressed();
+    expect([n.hidden, n.textContent]).toEqual([true, '']);
+    expect(n.classes.has(OVER_FIRST_VIEW)).toBe(false);
+  });
+
+  it('does not mistake a replacement fault for a refusal that can yield to a prompt', () => {
+    const n = notice();
+    const press = new RefusedPress(() => n);
+    const words = new VisitorNotice(() => n, press);
+    press.refused(new Error('Session unavailable.'));
+    expect(press.stands).toBe(true);
+    // The same handoff as fail() after entry.
+    press.taken();
+    n.hidden = false;
+    n.textContent = CANNOT_START_WORDS;
+    words.tell(ENDED_WORDS);
+    expect([n.hidden, n.textContent]).toEqual([false, CANNOT_START_WORDS]);
+    press.pressed();
+    expect([n.hidden, n.textContent]).toEqual([false, CANNOT_START_WORDS]);
+  });
+});
