@@ -332,9 +332,11 @@ export function step(table: WalkTable, walker: Walker, input: Input, heldInPrior
   if (missing.length > 0) {
     const events: WalkEvent[] = [{ kind: 'shut', missing }];
     if (row.wayForward) {
-      // The words at the shut way: left behind for a thing never taken, its dropped words for one let go.
+      // A lost tool still shuts the way, but there is nothing to pick up until it returns.
       for (const t of missing) {
-        const id = `${t}.${walker.tools[t] === 'found' ? 'leftBehind' : 'dropped'}`;
+        const place = walker.tools[t];
+        if (place !== 'found' && place !== 'down') continue;
+        const id = `${t}.${place === 'found' ? 'leftBehind' : 'dropped'}`;
         if (ix.messages.has(id)) events.push({ kind: 'message', id, change: 'shows' });
       }
     }

@@ -554,7 +554,8 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
     // words at reading distance and at the shut way, when the thing neither lies nor is in a hand.
     const lay = m.floats === 'above' || m.floats === 'far' || m.id.endsWith('.shutWay');
     const place = table.tools[m.thing];
-    if (lay && place !== 'down' && place !== 'hand') return m;
+    // A tool can be taken and lost while its dock or curtain words are still fading.
+    if (place === 'lost' || (lay && place !== 'down' && place !== 'hand')) return m;
     // The tick it shows no longer is the first tick of its going, whichever asking of that tick finds it so.
     const left = last.showing ? Math.min(last.goesInTicks ?? fade.goes, fade.goes) - 1 : (last.goesInTicks as number) - ticked;
     if (left <= 0) return m;

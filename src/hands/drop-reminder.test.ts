@@ -7,6 +7,7 @@ import { stepState } from '../walk/state.ts';
 import { messagesShowing, step, withinReach, wordsWait } from '../walk/step.ts';
 import type { Input, Walker, WalkTable } from '../walk/types.ts';
 import { wordsMade } from './messages.ts';
+import { shutSolid, wordsOf } from './messages.ts';
 import { buildOf } from './numbers.ts';
 import { fadeTicksOf, letterHeightOf } from './numbers.ts';
 import { gapToThing, gripPoint } from './places.ts';
@@ -668,6 +669,146 @@ describe('Dropped things in one direction', () => {
       if (end === 'timeout') expect(now.far.disc).toMatchObject({ state: 'shown', ticksLeft: 0 });
       else expect(now.far.disc).toBeUndefined();
       expect(settle(xs, now, true)).toEqual(now);
+    });
+  }
+});
+
+describe('Missing tools at the first vine curtain', () => {
+  // Table actions, not a blade swing or a timed walk between the dock and the curtain.
+  const open = { verb: 'cut', thing: 'curtain' };
+  const take = (thing: string) => ({ verb: 'take', thing });
+  const leave = (thing: string) => ({ verb: 'set down', thing });
+  const lose = (thing: string) => ({ verb: 'lose', thing });
+  type Words = ReturnType<typeof wordsOf>;
+
+  function dock() {
+    const h = new Walk().to('landing.dock');
+    const { world } = h;
+    const { table } = world;
+    let w = h.table;
+    const act = (...inputs: Input[]) => {
+      for (const input of inputs) {
+        const result = step(table, w, input);
+        if (!result.ok) throw new Error(w.at + ': ' + input.verb + ': ' + result.why);
+        w = result.walker;
+      }
+      return w;
+    };
+    const shut = (missing: string[], ids: string[]) => {
+      const before = structuredClone(w);
+      const result = step(table, w, open);
+      expect(result).toMatchObject({ ok: false, why: 'shut', act: 'boardwalk.curtain:cut:curtain' });
+      expect(result.walker).toEqual(before);
+      expect(result.events).toEqual([{ kind: 'shut', missing },
+        ...ids.map(id => ({ kind: 'message', id, change: 'shows' }))]);
+    };
+    // These are synthetic sight lines. The table, not the eye position, records each legal move.
+    const light = table.tools.find(t => t.id === 'lantern');
+    const pose = h.hands.things.lantern.pose;
+    const solid = shutSolid(world);
+    if (!light || !pose || !solid) throw new Error('Missing dock tool or curtain');
+    const grip = gripPoint(world, light, pose);
+    const door = solid.centre;
+    const y = h.state.walker.head.p[1];
+    const near: Vec3 = [grip[0], y, grip[2]];
+    const ahead: Vec3 = [door[0], y, door[2] + table.numbers.readDistanceM / 2];
+    function settle(last?: Words, same = false) {
+      const things = { ...h.hands.things };
+      for (const id of ['machete', 'lantern']) {
+        const place = w.tools[id];
+        things[id] = { ...things[id], place, pose: place === 'lost' ? null : things[id].pose };
+      }
+      return wordsOf(world, w, things, w.at === 'boardwalk.curtain' ? ahead : near,
+        last?.messages ?? [], last?.far ?? {}, same);
+    }
+    return { world, table, act, shut, settle };
+  }
+
+  function quiet(words: Words) {
+    const rows = words.messages.filter(m => m.thing === 'lantern');
+    expect(rows.map(m => m.id)).toContain('lantern.take');
+    for (const m of rows) expect(m).toMatchObject({ showing: false, shownTicks: 0, goesInTicks: null });
+    expect(words.far.lantern).toBeUndefined();
+  }
+
+  it('keeps the curtain closed without giving a false pickup instruction, then allows the cut', () => {
+    const { world, table, act, shut } = dock();
+    act(take('machete'), take('lantern'), walk, walk, lose('lantern'));
+    shut(['lantern'], []);
+    const ticks = ticksUntil(world, table.numbers.returnSeconds);
+    const tick = wait(world.tickSeconds);
+    for (let i = 1; i < ticks; i++) act(tick);
+    expect(act().tools.lantern).toBe('lost');
+    shut(['lantern'], []);
+    const backOnBelt = step(table, act(), tick);
+    expect(backOnBelt.ok).toBe(true);
+    expect(backOnBelt.events).toEqual([{ kind: 'tool', tool: 'lantern', place: 'rides', how: 'came back' }]);
+    expect(backOnBelt.walker.seconds.lantern).toBe(0);
+    expect(step(table, backOnBelt.walker, open)).toMatchObject({ ok: true, walker: { at: 'boardwalk.cut' } });
+  });
+
+  it('distinguishes never taken from a reachable drop even before the usual delay', () => {
+    const { act, shut, table } = dock();
+    act(take('machete'), walk, walk);
+    shut(['lantern'], ['lantern.leftBehind']);
+    act(back, back, take('lantern'), leave('lantern'), walk, walk);
+    expect(messagesShowing(table, act())).not.toContain('lantern.dropped');
+    shut(['lantern'], ['lantern.dropped']);
+    act(wait(table.numbers.dropSeconds));
+    expect(messagesShowing(table, act())).toContain('lantern.dropped');
+    shut(['lantern'], ['lantern.dropped']);
+  });
+
+  it('reports both missing tools in order while speaking only for those still available', () => {
+    const { act, shut, settle } = dock();
+    const both = ['machete', 'lantern'];
+    act(walk, walk);
+    shut(both, ['machete.leftBehind', 'lantern.leftBehind']);
+    act(back, back, take('lantern'), leave('lantern'), walk, walk);
+    shut(both, ['machete.leftBehind', 'lantern.dropped']);
+    const before = settle(settle());
+    expect(before.messages.find(m => m.id === 'lantern.dropped.shutWay')?.showing).toBe(true);
+    act(lose('lantern'));
+    shut(both, ['machete.leftBehind']);
+    const after = settle(before, true);
+    quiet(after);
+    expect(after.messages.find(m => m.id === 'machete.leftBehind')?.showing).toBe(true);
+    act(back, back, take('machete'), leave('machete'), walk, walk);
+    shut(both, ['machete.dropped']);
+    act(lose('machete'));
+    shut(both, []);
+  });
+
+  for (const id of ['lantern.take', 'lantern.leftBehind']) {
+    it('ends the ' + id + ' line on loss, including a second settle in the same tick', () => {
+      const { act, settle, world, table } = dock();
+      const { goes } = fadeTicksOf(world);
+      if (id === 'lantern.leftBehind') act(walk, walk);
+      const shown = settle(settle());
+      const row = (words: Words) => words.messages.find(m => m.id === id);
+      expect(row(shown)?.showing).toBe(true);
+      expect(row(shown)?.shownTicks).toBeGreaterThan(0);
+      if (id === 'lantern.leftBehind') act(back, back);
+      act(take('lantern'));
+      const held = settle(shown, true);
+      expect(row(held)).toMatchObject({ showing: false, goesInTicks: goes - 1 });
+      expect(row(settle(held, true))?.goesInTicks).toBe(goes - 1);
+      const fading = settle(held);
+      expect(row(fading)?.goesInTicks).toBe(goes - 2);
+      // Control: an ordinary pickup continues to fade all the way to zero.
+      let ordinary = fading;
+      for (let i = 2; i < goes - 1; i++) ordinary = settle(ordinary);
+      expect(row(ordinary)?.goesInTicks).toBe(1);
+      expect(row(settle(ordinary))?.goesInTicks).toBeNull();
+      act(lose('lantern'));
+      // Compare different observation schedules of the same table transition.
+      quiet(settle(shown));
+      quiet(settle(fading));
+      const gone = settle(held, true);
+      quiet(gone);
+      quiet(settle(gone, true));
+      expect(act(wait(table.numbers.returnSeconds)).tools.lantern).toBe('rides');
+      quiet(settle(gone));
     });
   }
 });
