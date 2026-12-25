@@ -328,6 +328,8 @@ export interface WalkTable {
   areas: AreaRows[];
   tools: ToolRow[];
   numbers: {
+    /** The fixed clock rate for a one-tick hand wait. Other waits still name seconds. */
+    tickHz: number;
     dropSeconds: number;
     dropFarM: number;
     returnSeconds: number;

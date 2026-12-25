@@ -10,7 +10,7 @@ import type { Moving, Shape, System, TickContext, Vec3, World } from '../walk/co
 import { floorAt, floorsIn } from '../walk/state.ts';
 import { bottomOf, inside, quatOfYaw, topOf, turned, turnedBy, yawOf } from '../walk/geometry.ts';
 import { turnOf } from '../capture/hand-rest.ts';
-import { actsFrom } from '../walk/step.ts';
+import { actsFrom, handSecondsAfter } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
@@ -217,7 +217,7 @@ function makeRoom(slot: HandsSlot, tick: TickContext): void {
   if (!HAND_NAMES.every((h) => slot.hands[h].holds !== null || stoneIn(slot.stones, h))) return;
   for (const tool of world.table.tools) {
     if (tool.returnPlace !== 'hand' || table.tools[tool.id] !== 'lost') continue;
-    if (table.seconds[tool.id] + world.tickSeconds < world.table.numbers.returnSeconds) continue;
+    if (handSecondsAfter(world.table, table.seconds[tool.id], world.tickSeconds) < world.table.numbers.returnSeconds) continue;
     const hand = slot.things[tool.id]?.lastHand ?? null;
     const held = world.table.tools.find((t) => hand !== null && t.id === slot.hands[hand].holds);
     if (hand === null || !held || table.tools[held.id] !== 'hand') continue;

@@ -595,6 +595,7 @@ export function buildWalkTable(src: WalkSources, upTo?: number): WalkTable {
     areas: t.areas,
     tools,
     numbers: {
+      tickHz: src.config.clock.tickHz,
       dropSeconds: m.dropSeconds, dropFarM: m.dropFarM, returnSeconds: m.returnSeconds, readDistanceM: m.readDistanceM, hands,
       flashSeconds: src.config.danger.flashSeconds, returnCue: src.config.danger.returnCue, hitsToFall,
     },

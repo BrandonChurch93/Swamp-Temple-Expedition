@@ -217,6 +217,17 @@ export function pickUpAtGrip(thing: string, grip: FloorGrip): StepResult {
   return hand(table, indexOf(table), grip.tick.table(), { verb: 'pick up', thing }, grip);
 }
 
+/** Advance only an exact tick count by an exact tick. Repeated addition can leave a timer just
+ * short on its due tick. Never round a free-duration wait or an off-tick starting time. */
+export function handSecondsAfter(table: WalkTable, elapsed: number, dt: number): number {
+  const hz = table.numbers.tickHz;
+  if (dt === 1 / hz && Number.isSafeInteger(hz) && hz > 0) {
+    const ticks = Math.round(elapsed * hz);
+    if (ticks >= 0 && Number.isSafeInteger(ticks + 1) && elapsed === ticks / hz) return (ticks + 1) / hz;
+  }
+  return elapsed + dt;
+}
+
 function hand(table: WalkTable, ix: Index, walker: Walker, input: Input, grip?: FloorGrip): StepResult {
   const n = table.numbers;
   const events: WalkEvent[] = [];
@@ -228,9 +239,11 @@ function hand(table: WalkTable, ix: Index, walker: Walker, input: Input, grip?: 
     if (!(Number.isFinite(dt) && dt >= 0)) return refuse(walker, 'a wait is a number of seconds, none below zero');
     w = copyOf(walker);
     for (const t of table.tools) {
-      if (w.tools[t.id] === 'down' && !wordsWait(table, w, t.id)) w.seconds[t.id] = Math.min(n.dropSeconds, w.seconds[t.id] + dt);
+      if (w.tools[t.id] === 'down' && !wordsWait(table, w, t.id)) {
+        w.seconds[t.id] = Math.min(n.dropSeconds, handSecondsAfter(table, w.seconds[t.id], dt));
+      }
       if (w.tools[t.id] === 'lost') {
-        w.seconds[t.id] += dt;
+        w.seconds[t.id] = handSecondsAfter(table, w.seconds[t.id], dt);
         if (w.seconds[t.id] >= n.returnSeconds) {
           // It comes back at its returnsTo, with no message.
           if (t.returnPlace === 'hand') intoHand(table, w, t, events);

@@ -812,3 +812,54 @@ describe('Missing tools at the first vine curtain', () => {
     });
   }
 });
+
+for (const lost of [false, true]) {
+  it('meets the disc ' + (lost ? 'return' : 'reminder') + ' deadline on the exact tick but not just short', () => {
+    const { table, doActs, changes, hands } = route('causeway');
+    const dt = hands.world.tickSeconds;
+    const limit = lost ? table.numbers.returnSeconds : table.numbers.dropSeconds;
+    const due = limit / dt;
+    expect(Number.isSafeInteger(due)).toBe(true);
+    expect(ticksUntil(hands.world, limit)).toBe(due);
+    const start = doActs(lost ? { verb: 'lose', thing: 'disc' } : drop);
+    expect(start.seconds.disc).toBe(0);
+    function pending(w: Walker) {
+      expect(w.tools.disc).toBe(lost ? 'lost' : 'down');
+      expect(w.seconds.disc).toBeLessThan(limit);
+      expect(messagesShowing(table, w)).not.toContain(line);
+    }
+
+    // Branch from the start without advancing the fixed-tick sequence.
+    const short = limit - Number.EPSILON * limit;
+    const direct = step(table, start, wait(short));
+    expect(direct.ok).toBe(true);
+    expect(direct.walker.seconds.disc).toBe(short);
+    pending(direct.walker);
+    const zero = step(table, direct.walker, wait(0));
+    expect(zero.ok).toBe(true);
+    expect(zero.walker).toEqual(direct.walker);
+    expect(zero.events).toEqual([]);
+    const early = step(table, start, wait(short - dt));
+    expect(early.ok).toBe(true);
+    const next = step(table, early.walker, wait(dt));
+    expect(next.ok).toBe(true);
+    expect(next.walker.seconds.disc).toBe(short - dt + dt);
+    pending(next.walker);
+
+    for (let i = 1; i < due; i++) doActs(wait(dt));
+    pending(doActs());
+    expect(changes).toEqual([]);
+    const result = step(table, doActs(), wait(dt));
+    expect(result.ok).toBe(true);
+    reminder(table, result.walker, true, false, !lost);
+    expect(result.walker.seconds.disc).toBe(lost ? 0 : limit);
+    expect(result.events).toEqual([lost
+      ? { kind: 'tool', tool: 'disc', place: 'down', how: 'came back' }
+      : { kind: 'message', id: line, change: 'shows' }]);
+  });
+}
+
+it('does not infer a different clock from a fractional wait', () => {
+  const { doActs } = route('causeway');
+  expect(doActs(drop, wait(0.2), wait(0.1)).seconds.disc).toBe(0.2 + 0.1);
+});

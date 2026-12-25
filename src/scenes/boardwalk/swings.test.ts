@@ -339,6 +339,13 @@ it('refuses the last swing before the lantern returns that tick, then opens only
   const due = ticksUntil(w, w.table.numbers.returnSeconds);
   let seconds = 0;
   for (let i = 0; i < due - 5; i++) seconds += w.tickSeconds;
+  // Check the old running sum against the clock, then give the single setup wait the exact
+  // duration of those ticks. A direct fractional wait must not get rounded up by the table.
+  const hz = w.table.numbers.tickHz;
+  expect(due).toBe(w.table.numbers.returnSeconds * hz);
+  const elapsedTicks = Math.round(seconds * hz);
+  expect(elapsedTicks).toBe(due - 5);
+  seconds = elapsedTicks / hz;
   const waited = step(w.table, lost.walker, { verb: 'wait', seconds });
   expect(waited.ok).toBe(true);
   let state = stateIn(UNIT, waited.walker, w);

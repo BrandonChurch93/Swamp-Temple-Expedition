@@ -185,13 +185,10 @@ export class Walk {
   }
 }
 
-/**
- * The ticks after which the table's count of a tick's seconds, added a tick at a time as the hands report them
- * (src/walk/HANDING-IN.md, Who reports an act, point 4), has reached a number of seconds.
- */
+/** First whole tick at or past the deadline. Derive it from the rate independently of the hand timer. */
 export function ticksUntil(world: World, seconds: number): number {
-  let sum = 0;
-  let ticks = 0;
-  while (sum < seconds) { sum += world.tickSeconds; ticks += 1; }
-  return ticks;
+  if (seconds <= 0) return 0;
+  const hz = world.table.numbers.tickHz;
+  const whole = Math.floor(seconds * hz);
+  return whole / hz < seconds ? whole + 1 : whole;
 }
