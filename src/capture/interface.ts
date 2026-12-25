@@ -1053,7 +1053,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       clock.onTick(() => {
         const words = ending.after(endedNow());
         if (words !== null) {
-          firstEnding?.ended(run);
+          firstEnding?.ended(run, session === null && desktop?.touched === true &&
+            diagnostic === null && clock.followsRealTime);
           (o.tell ?? note)(words);
         }
       });
@@ -1261,6 +1262,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   };
   /** One frame of the session, after the device was read: the ticks of real time, then the picture, each eye. */
   const sessionFrame = (elapsedSeconds: number): void => {
+    firstEnding?.excludeDeparture(); // A frame can precede the entry notification.
     const seconds = visitorMode ? pictureTime(true, elapsedSeconds) : elapsedSeconds;
     if (seconds !== null) sessionTimes.add(elapsedSeconds);
     // The buttons that are pressed once are read first: a press that holds the walk holds it before this frame's ticks.
@@ -1359,6 +1361,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     clearVisitHint();
     session = active ? true : null;
     if (!active) return sessionLeft();
+    firstEnding?.excludeDeparture(); // Entry also counts if no tracked frame follows.
     if (!handed.loaded && run?.inputCount === 0) reachCue?.entered();
     pause.clearFlatResume();
     refreshKeyList();
@@ -1434,6 +1437,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const showcase = {
     /** Resolves to info() when everything a frame needs is loaded. Set below. */
     ready: null as unknown as Promise<Record<string, unknown>>,
+
+    /** Only on request, for this page alone. Neither the current world nor proof of unaided play. */
+    firstDeparture: () => firstEnding?.readDeparture() ?? null,
 
     info(): Record<string, unknown> {
       const final = finalSize(config);
@@ -1538,12 +1544,16 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     },
 
     setTier(name: string): Record<string, unknown> {
+      firstEnding?.excludeDeparture();
       if (!isTierName(name)) throw new Error(`"${String(name)}" is not a tier. The tiers are: rough, preview, film.`);
       tier = name;
       return { name: tier, samples: tierSamples() };
     },
 
-    setDiagnostic,
+    setDiagnostic(name: string | null, group: string | null = null) {
+      firstEnding?.excludeDeparture();
+      return setDiagnostic(name, group);
+    },
 
     /**
      * Turns the floating words off or on in the page, in capture mode: what `words=off` of the address does, at a

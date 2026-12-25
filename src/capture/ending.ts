@@ -1,7 +1,7 @@
 // The end of the walk on the visitor's page (kit/05-ARCHITECTURE.md, Modes: live). The table of the walk has a
 // last state, which no act leaves (the seam's `ended`, ./walked.ts). There the page tells the visitor once that
 // the walk is over, and one key starts it again from the start; before the end the key does nothing. This file
-// holds only that rule: it reads no device and no state and draws nothing, so it runs in node as it runs on the
+// also keeps a first ending from the run it is given. It reads no device and draws nothing, on node or on the
 // page (./interface.ts makes the ticks and reads the key). In a headset's session the same end has words and an
 // act of its own (SESSION_ENDED_WORDS, SessionEnding, below); the page's words and its key stand as they stood.
 // The session's other words stand here beside them: the line of a rest and the line that names the turn (below).
@@ -63,6 +63,75 @@ type FirstEndingRecord = Readonly<{
   landingAt: 0 | null;
 }>;
 
+/** Virtual feet, travel and ownership on one desktop tick. No input or pose history. */
+type FirstDeparture = Readonly<{
+  tick: number;
+  at: 'escape.away';
+  feet: readonly [number, number, number] | null;
+  boatM: number | null;
+  tableHand: boolean | null;
+  thingHand: boolean | null;
+  pose: boolean | null;
+  mainIdol: boolean | null;
+  otherIdol: boolean | null;
+}>;
+
+// The run's seam is opaque. Copy only plain own values; do not keep a reference to a slot.
+function field(value: unknown, key: string): unknown {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.getOwnPropertyDescriptor(value, key)?.value : undefined;
+}
+
+function vector(value: unknown, length: number): number[] | null {
+  if (!Array.isArray(value) || value.length !== length) return null;
+  const out: number[] = [];
+  for (let i = 0; i < length; i++) {
+    const n: unknown = Object.getOwnPropertyDescriptor(value, i)?.value;
+    if (typeof n !== 'number' || !Number.isFinite(n)) return null;
+    out.push(n);
+  }
+  return out;
+}
+
+function inHand(place: unknown): boolean | null {
+  if (place === 'hand') return true;
+  return typeof place === 'string' && ['found', 'rides', 'down', 'lost', 'done'].includes(place) ? false : null;
+}
+
+function holdsIdol(palm: unknown): boolean | null {
+  const holds = field(palm, 'holds');
+  if (holds === null) return false;
+  return typeof holds === 'string' && holds.trim() !== '' ? holds === 'idol' : null;
+}
+
+function heldIdolPose(thingHand: boolean | null, pose: unknown): boolean | null {
+  if (pose === null || thingHand === false) return false;
+  if (thingHand === null || !vector(field(pose, 'p'), 3)) return null;
+  const q = vector(field(pose, 'q'), 4);
+  // A held idol has a unit turn. A broken turn is not evidence of an empty hand.
+  return q && Math.abs(Math.hypot(...q) - 1) < 1e-6 ? true : null;
+}
+
+function departureAt(state: unknown, tick: number): FirstDeparture | null {
+  const walker = field(state, 'walker'), table = field(walker, 'table');
+  if (!Number.isSafeInteger(tick) || field(state, 'tick') !== tick || field(state, 'preset') !== START_PRESET ||
+      field(table, 'at') !== 'escape.away') return null;
+  const slots = field(state, 'slots'), hands = field(slots, 'hands');
+  const idol = field(field(hands, 'things'), 'idol'), palms = field(hands, 'hands');
+  const thingHand = inHand(field(idol, 'place'));
+  const p = vector(field(walker, 'feet'), 3);
+  const boatM = field(field(slots, 'escape'), 'boatM');
+  // Keep contrary facts and zeroes. Deck margins belong to a later comparison with this build's layout.
+  return Object.freeze({
+    tick, at: 'escape.away' as const,
+    feet: p ? Object.freeze([p[0]!, p[1]!, p[2]!] as const) : null,
+    boatM: typeof boatM === 'number' && Number.isFinite(boatM) ? boatM : null,
+    tableHand: inHand(field(field(table, 'tools'), 'idol')), thingHand,
+    pose: heldIdolPose(thingHand, field(idol, 'pose')),
+    mainIdol: holdsIdol(field(palms, 'main')), otherIdol: holdsIdol(field(palms, 'other')),
+  });
+}
+
 function tableAt(state: unknown): unknown {
   if (!state || typeof state !== 'object' || !('walker' in state)) return null;
   const { walker } = state;
@@ -81,19 +150,29 @@ function awayTick(run: EndingRun): number | null {
     tableAt(run.state) === 'escape.away' ? run.tick : null;
 }
 
-/** The first ordinary walk's end and restart, not a record of the walker or time on screen. */
+/** The first ordinary ending and restart. A separate desktop observation can survive the same restart. */
 export class FirstWalkEnding {
   private sealed: boolean;
+  private desktopOnly = true;
+  private departure: FirstDeparture | null = null;
   private value: FirstEndingRecord | null = null;
 
   constructor(run: EndingRun, ordinary: boolean) {
     this.sealed = !ordinary || !freshLanding(run);
   }
 
-  ended(run: EndingRun): void {
+  ended(run: EndingRun, liveDesktop = false): void {
     if (this.sealed || this.value) return;
     const endedAt = awayTick(run);
     if (endedAt !== null) this.value = Object.freeze({ endedAt, restart: null, acceptedAt: null, landingAt: null });
+    // A restart may be accepted on this very tick. Inspect once, never from a later state or a read.
+    if (endedAt === null || !liveDesktop || !this.desktopOnly) return;
+    try {
+      if (run?.inputCount === 0) this.departure = departureAt(run.state, endedAt);
+    } catch {
+      // A bad optional slot must not withhold the ending words or interfere with a restart.
+      this.departure = null;
+    }
   }
 
   accepted(run: EndingRun, by: 'Enter' | 'triggers'): void {
@@ -118,6 +197,15 @@ export class FirstWalkEnding {
 
   exclude(): void {
     this.sealed = true;
+  }
+
+  /** A headset visit or display override rules out a future desktop sample, not the restart note. */
+  excludeDeparture(): void {
+    this.desktopOnly = false;
+  }
+
+  readDeparture(): FirstDeparture | null {
+    return this.departure;
   }
 
   read(): FirstEndingRecord | null {

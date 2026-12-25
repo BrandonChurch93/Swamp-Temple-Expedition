@@ -2440,6 +2440,192 @@ describe('the first ending of an ordinary walk', () => {
       expect(record.read()).toStrictEqual(phase === 'before' ? null : phase === 'ended' ? ended : entered);
     }
   });
+
+  function departure() {
+    return {
+      ...away, inputCount: 0,
+      state: {
+        tick: 40, preset: 'start',
+        walker: { feet: [-0.45, -1.1, 24.9], table: { at: 'escape.away', tools: { idol: 'hand' } } },
+        slots: {
+          escape: { boatM: 2.75 },
+          hands: {
+            things: { idol: { place: 'hand', loose: true, pose: { p: [1, 0, 2], q: [0, 0, 0, 1] } } },
+            hands: { main: { holds: 'lantern' as string | null }, other: { holds: 'idol' as string | null } },
+          },
+        },
+      },
+    };
+  }
+  const expected = { tick: 40, at: 'escape.away', feet: [-0.45, -1.1, 24.9], boatM: 2.75,
+    tableHand: true, thingHand: true, pose: true, mainIdol: false, otherIdol: true };
+
+  it('keeps only the first desktop departure even when Enter is accepted before any read', () => {
+    const record = new FirstWalkEnding(start, true), original = departure();
+    expect(record.readDeparture()).toBeNull();
+    record.ended(run('escape.boat', 39), true);
+    expect(record.readDeparture()).toBeNull();
+    record.ended(original, true);
+    record.accepted(original, 'Enter');
+    record.landed(start);
+    original.state.walker.feet[1] = 0;
+    original.state.slots.escape.boatM = 0;
+    original.state.walker.table.tools.idol = 'down';
+    original.state.slots.hands.hands.other.holds = null;
+    original.state.slots.hands.things.idol.pose.q[3] = 0;
+    record.ended(original, true);
+    const result = record.readDeparture();
+    expect(result).toStrictEqual(expected);
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(Object.isFrozen(result!.feet)).toBe(true);
+    expect(Reflect.set(result!, 'tick', 41)).toBe(false);
+    expect(Reflect.set(result!.feet!, 0, 9)).toBe(false);
+    expect(record.readDeparture()).toBe(result);
+    expect(record.read()).toStrictEqual({ ...entered, landingAt: 0 });
+  });
+
+  it('retains contrary ownership and actual travel without inferring success from the table or grip', () => {
+    for (const main of [true, false]) for (const other of [true, false]) {
+      const record = new FirstWalkEnding(start, true), trial = departure();
+      const palms = trial.state.slots.hands.hands;
+      palms.main.holds = main ? 'idol' : null;
+      palms.other.holds = other ? 'idol' : 'lantern';
+      trial.state.slots.escape.boatM = 0;
+      record.ended(trial, true);
+      expect(record.readDeparture()).toStrictEqual({ ...expected, boatM: 0, mainIdol: main, otherIdol: other });
+      expect(record.read()).toStrictEqual(ended);
+    }
+    const record = new FirstWalkEnding(start, true), trial = departure();
+    trial.state.walker.table.tools.idol = 'down';
+    trial.state.slots.hands.things.idol.place = 'found';
+    record.ended(trial, true);
+    expect(record.readDeparture()).toStrictEqual({ ...expected, tableHand: false, thingHand: false, pose: false });
+  });
+
+  it('does not use the table to complete a missing thing, or use the thing to repair the table', () => {
+    const trial = departure(), { walker, slots } = trial.state;
+    const { hands } = slots;
+    for (const [place, tableHand] of [['down', false], ['unknown', null]] as const) {
+      const record = new FirstWalkEnding(start, true);
+      const table = { ...walker.table, tools: { idol: place } };
+      record.ended({ ...trial, state: { ...trial.state, walker: { ...walker, table } } }, true);
+      expect(record.readDeparture()).toStrictEqual({ ...expected, tableHand });
+    }
+    const missing = new FirstWalkEnding(start, true);
+    missing.ended({ ...trial, state: { ...trial.state, slots: { ...slots, hands: { ...hands, things: {} } } } }, true);
+    expect(missing.readDeparture()).toStrictEqual({ ...expected, thingHand: null, pose: null });
+    const broken = new FirstWalkEnding(start, true);
+    hands.things.idol.pose.p = new Array<number>(3);
+    broken.ended(trial, true);
+    expect(broken.readDeparture()).toStrictEqual({ ...expected, pose: null });
+  });
+
+  it('distinguishes missing fields from explicit negatives and never fills a gap at a later tick', () => {
+    const trial = departure(), record = new FirstWalkEnding(start, true);
+    const state = { ...trial.state, slots: { hands: {
+      things: { idol: { place: 'hand', pose: null } }, hands: { main: { holds: null }, other: {} },
+    } } };
+    record.ended({ ...trial, state }, true);
+    record.ended(trial, true);
+    expect(record.readDeparture()).toStrictEqual({ ...expected, boatM: null, pose: false, otherIdol: null });
+    const other = new FirstWalkEnding(start, true);
+    other.ended({ ...trial, state: { ...trial.state, walker: { table: { at: 'escape.away' } }, slots: {} } }, true);
+    expect(other.readDeparture()).toStrictEqual({ ...expected, boatM: null, feet: null, tableHand: null,
+      thingHand: null, pose: null, mainIdol: null, otherIdol: null });
+    expect(other.read()).toStrictEqual(ended);
+  });
+
+  it('does not coerce a malformed slot or report an inherited, sparse or invalid sample', () => {
+    for (const feet of [[1, 2], [1, 2, 3, 4], [NaN, 0, 1], ['1', 0, 0], [0, -Infinity, 0], new Array(3)]) {
+      const trial = departure(), record = new FirstWalkEnding(start, true);
+      const { walker, slots } = trial.state;
+      const state = { ...trial.state, walker: { ...walker, feet }, slots: { ...slots, escape: { boatM: Infinity },
+        hands: { ...slots.hands, hands: { main: Object.create({ holds: 'idol' }), other: { holds: 0 } } } } };
+      record.ended({ ...trial, state }, true);
+      expect(record.readDeparture()).toStrictEqual({ ...expected, boatM: null, feet: null, mainIdol: null, otherIdol: null });
+    }
+    for (const q of [[0, 0, 0, 0], [0, 0, 0, 2], [0, 0, 1], [0, NaN, 0, 1], new Array<number>(4)]) {
+      const trial = departure(), record = new FirstWalkEnding(start, true);
+      trial.state.slots.hands.things.idol.pose.q = q;
+      record.ended(trial, true);
+      expect(record.readDeparture()).toStrictEqual({ ...expected, pose: null });
+    }
+  });
+
+  it('never replaces a missed or mismatched sample, including on a later clean walk', () => {
+    const trial = departure();
+    for (const invalid of [away, { ...trial, inputCount: 1 }, { ...trial, state: { ...trial.state, tick: 39 } },
+      { ...trial, state: { ...trial.state, preset: 'escape' } }]) {
+      const record = new FirstWalkEnding(start, true);
+      record.ended(invalid, true);
+      record.ended(trial, true);
+      record.accepted(trial, 'Enter');
+      record.landed(start);
+      record.ended(trial, true);
+      expect(record.readDeparture()).toBeNull();
+      expect(record.read()).toStrictEqual({ ...entered, landingAt: 0 });
+    }
+    const failed = new FirstWalkEnding(start, true);
+    const bad = new Proxy({}, { getOwnPropertyDescriptor() { throw new Error('bad slot'); } });
+    failed.ended({ ...trial, state: { ...trial.state, slots: bad } }, true);
+    expect(failed.readDeparture()).toBeNull();
+    expect(failed.read()).toStrictEqual(ended);
+  });
+
+  it('excludes headset and mixed walks independently of the original restart method', () => {
+    const trial = departure();
+    for (const by of ['Enter', 'triggers'] as const) {
+      const mixed = new FirstWalkEnding(start, true);
+      mixed.excludeDeparture();
+      mixed.ended(trial, true); // Even a return without a tracked headset frame cannot re-arm it.
+      mixed.accepted(trial, by);
+      mixed.landed(start);
+      expect(mixed.readDeparture()).toBeNull();
+      expect(mixed.read()).toStrictEqual({ ...entered, restart: by, landingAt: 0 });
+    }
+    const vr = new FirstWalkEnding(start, true);
+    vr.ended(trial);
+    vr.ended(trial, true);
+    expect(vr.readDeparture()).toBeNull();
+    const flat = new FirstWalkEnding(start, true);
+    flat.ended(trial, true);
+    flat.excludeDeparture();
+    flat.accepted(trial, 'triggers');
+    flat.landed(start);
+    expect(flat.readDeparture()).toStrictEqual(expected);
+    expect(flat.read()).toStrictEqual({ ...entered, restart: 'triggers', landingAt: 0 });
+  });
+
+  it('keeps helper and nonordinary starts out and does not erase an earlier observation', () => {
+    const trial = departure(), blocked = new FirstWalkEnding(start, true);
+    blocked.exclude();
+    for (const record of [blocked, new FirstWalkEnding(start, false), ...invalidStarts.map(s => new FirstWalkEnding(s, true))]) {
+      record.ended(trial, true);
+      expect(record.readDeparture()).toBeNull();
+      expect(record.read()).toBeNull();
+    }
+    const past = new FirstWalkEnding(start, true);
+    past.ended(trial, true);
+    past.exclude();
+    expect(past.readDeparture()).toStrictEqual(expected);
+  });
+
+  it('takes the optional sample before notification, not in info, state, the restart or a draw', () => {
+    const page = read('src/capture/interface.ts');
+    expect(page.match(/firstEnding\?\.ended\(/g)).toHaveLength(1);
+    expect(page).toMatch(/firstEnding\?\.ended\(run, session === null && desktop\?\.touched === true &&\s+diagnostic === null && clock\.followsRealTime\);\s+\(o\.tell \?\? note\)\(words\);/);
+    expect(page).toMatch(/if \(!active\) return sessionLeft\(\);\s+firstEnding\?\.excludeDeparture\(\);/);
+    expect(page).toMatch(/const sessionFrame = [^{]+\{\s+firstEnding\?\.excludeDeparture\(\);/);
+    expect(page).toMatch(/setDiagnostic\(name: [^{]+\{\s+firstEnding\?\.excludeDeparture\(\);/);
+    expect(page).toMatch(/setTier\(name: string\): Record<string, unknown> \{\s+firstEnding\?\.excludeDeparture\(\);/);
+    expect(page.match(/firstEnding\?\.exclude\(\)/g)).toHaveLength(6);
+    expect(page.match(/firstEnding\?\.readDeparture\(\)/g)).toHaveLength(1);
+    expect(page).toContain('firstDeparture: () => firstEnding?.readDeparture() ?? null,');
+    expect(page).toContain('firstEnding: firstEnding?.read() ?? null,');
+    expect(page.match(/firstDeparture/g)).toHaveLength(1);
+    expect(page.indexOf('    firstDeparture:')).toBeGreaterThan(page.indexOf('  const showcase = {'));
+    expect(page.indexOf('    info():')).toBeGreaterThan(page.indexOf('    firstDeparture:'));
+  });
 });
 
 import { FixedClock } from '../../src/core/clock.ts';
