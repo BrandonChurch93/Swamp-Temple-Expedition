@@ -406,3 +406,4 @@ src/hands/drop-reminder.test.ts
 src/hands/recovered-idol.test.ts
 src/scenes/flooded/door-sill.test.ts
 src/hands/occupied-disc.test.ts
+src/build/entry-facts.test.ts

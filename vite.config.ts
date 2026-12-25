@@ -16,6 +16,7 @@ import { unitBoxes, viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 import { creditsForPage } from './src/build/credits.ts';
 import { markupWithStill, stillOf } from './src/build/page-still.ts';
+import { entryStamp } from './src/build/entry-facts.ts';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { packSite } from './src/build/pack-site.ts';
 import { soundStepOfTheBuild } from './src/build/sound-packs.ts';
@@ -37,13 +38,26 @@ function git(...args: string[]): string | null {
 function showcaseFacts(): Plugin {
   const id = 'virtual:showcase-facts';
   const resolved = '\0' + id;
+  const entry = entryStamp(root, resolved);
+  let productionBuild = false;
   return {
     name: 'showcase-facts',
+    configResolved(config) {
+      productionBuild = config.command === 'build' && config.isProduction && !config.build.watch;
+    },
+    buildStart() {
+      entry.start(productionBuild);
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) { return entry.markup(html, ctx); },
+    },
     resolveId(source) {
       return source === id ? resolved : null;
     },
     load(which) {
       if (which !== resolved) return null;
+      entry.loading();
       const raw = readRawConfig(root);
       const facts = readConfigFacts(root, raw);
       // Throws, and so fails the build, on any startup failure.
@@ -76,6 +90,7 @@ function showcaseFacts(): Plugin {
         still: stillOf(raw, (path) => existsSync(resolve(root, PUBLIC_DIR, path))),
         credits: creditsForPage(readFileSync(resolve(root, 'CREDITS.md'), 'utf8')),
       };
+      entry.emitted(build, page.hashes);
       return `export const page = ${JSON.stringify(page)};\nexport const build = ${JSON.stringify(build)};\n`;
     },
   };
