@@ -126,6 +126,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 25, 9:49 AM MT. Preserve the first unaided private visit, or its first stop. Independently review the Crossing stair change, then compare it in motion at the two angles that stalled the runner. No gameplay merge or new deployment yet.
 - Open step: Dec 25, 10:44 AM MT. Preserve the first consented, unaided private visit on a verified build, or its first stop. Both running angles now clear in simulation. Separately check the approach to the stone disc, two free hands, pickup and carrying it onto the Causeway. The stair change is still in review.
 - Open step: Dec 25, 11:44 AM MT. First priority remains the consented, unaided private visit or its first stop. A return from the Causeway left the disc out of use even with both palms in reach. A repair is in review, not on main. Verify the four changed inputs and independent compiler before preparing the six comparisons. No run is cleared.
+- Open step: Dec 25, 12:44 PM MT. First priority remains an uninterrupted, unaided private visit on a verified build or the first stop. Returning from the steps now works in the simulation. Check the separate Causeway repair next. BANK4333-M has preparation only, due 1:01 PM MT. Verify its reply, independently review the preparation, then decide on one bounded comparison. No launch, merge or deployment is cleared.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -549,6 +550,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 25, 9:49 AM MT. Latest Pictures 1 and 2: Boardwalk after the vines part and the open Gate, both unmarked. Preview 06: Whole Experience, silent stepped walk. All show earlier stand-ins, not the stair change.
 - Dec 25, 10:44 AM MT. Verified hashes and media details for the two unmarked 320×180 pictures, Boardwalk and open Gate, and silent Preview 06 at 960×540, 30 fps, 20,576 frames. These are earlier stand-ins, not the stair trial or a visitor recording.
 - Dec 25, 11:44 AM MT. Rechecked the unmarked Boardwalk and open Gate copies, both 320×180, and silent stepped Preview 06, 960×540, 30 fps, 20,576 frames. Earlier stand-ins only, not the pickup change.
+- Dec 25, 12:44 PM MT. Verified the two unmarked 320×180 stand-ins, Boardwalk after the cut and open Gate, and silent stepped Preview 06, 960×540, 30 fps, 20,576 frames. Earlier views only, not evidence of the new grip or of visitor play.
 
 ## Clock
 
@@ -862,6 +864,7 @@ none
 - Dec 25, 9:49 AM MT. Keep the width of support beside the Crossing stairs. Reducing the join from 50 to 48 mm would lose 2 mm on each side. Instead start the stairs 20 mm nearer the water under the deck. Do not increase the height the walker can step.
 - Dec 25, 10:44 AM MT. Keep the upright plank, snapped post, step limit and recovery timers. A straight push into wood stopped movement, but turning aside worked. Distinguish the floor under the walker from the route milestone: walking back onto the deck did not undo entry into the water.
 - Dec 25, 11:44 AM MT. Keep the route milestone, hand reach, stone edge and step height. The comparison at identical feet and palms isolates the pickup refusal after the walker turns back. A separate straight push toward the raised kerb must still stop.
+- Dec 25, 12:44 PM MT. Stop a blocked disc release on the walker's side of the live wall, supported by the same paving and clear of either kerb. Check palms and disc centre against the physical wall on pickup. Keep the wall, reach, steps, route milestones and clear drops unchanged.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1930,6 +1933,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Near-edge releases, a return with full hands, curtain refusal and a fresh swing now checked in simulation on the parent. The stair change has geometry evidence only. Check both directions, switching speed, side edges, the bottom, wading, setbacks and no skipped levels. Keep the required suites and visitor checks open, including QA 4, 9–11, 17 and 19.
 - The new stair trial covers descent, return and recovery in simulation only. Reaching the shallows did not exercise a grip. Check a natural approach, both hands free or one occupied, an early reach, a fresh grip and the transition to the Causeway. QA 4, 9–11, 17 and 19, the suites and the private visit remain open.
 - Dec 25, 11:44 AM MT. Test the proposed return pickup before any merge. Preserve empty, occupied, early, held, simultaneous and staggered cases. Compare carrying and walking empty-handed beside the kerb. No permission to prepare, fetch inputs or run has carried forward. Still open: private visit, QA 4, 9–11, 17 and 19, quick and slow suites.
+- Dec 25, 12:44 PM MT. BANK4333: verify the new review, including untouched disc after the full return, centre drop, either one-hand release, both kerbs, fresh versus held grips and a normal drop. No result yet. Later check actual cuts and pickup beyond the opened vines using ordinary controls. Unaided private walk, restart, QA 4, 9–11, 17, 19 and both suites still open.
 
 ## Review items not done
 
@@ -2036,6 +2040,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 25, 10:29 AM MT. Recovery observation returned. Before and after inputs matched. Order spent. Lead checking the saved data, not repeating the observation.
 - Dec 25, 10:44 AM MT. Recovery data verified. Both observations closed, both helpers idle. No suite, browser, visitor, gameplay merge, deployment, new GPU submission, render or paid call. Earlier GPU shutdown and charges UNKNOWN.
 - Dec 25, 11:44 AM MT. BASIN4332 ended. SLIP4332 and EBB4332 readings returned. Both roles idle. No test suite, page, deployment, new GPU job, render or purchase. Earlier GPU shutdown and cost remain UNKNOWN.
+- Dec 25, 12:44 PM MT. DRIFT4333 ended. BANK4333-M preparing inputs only, due 1:01 PM MT. No other release. No suite, page, deployment, new GPU job, render or purchase. Earlier GPU shutdown and cost remain UNKNOWN.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2513,6 +2518,16 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Runner | Dec 25, 11:13 AM MT | BASIN4332-N-RELEASE | One observation finished. No further release. The brief carried the footer but the release message omitted it. Do not repeat the run. |
 | Reader | Dec 25, 11:29 AM MT | SLIP4332 | Recommended retaining the simultaneous two-hand return as a regression. Included. Closed. |
 | Reader | Dec 25, 11:42 AM MT | EBB4332-I | Returned the review of the proposed comparison. Hold preparation until independent input and compiler provenance. Closed. |
+| Runner | Dec 25, 12:02 PM MT | EBB4333-Q | Missing local vercel directory. Closed before acquisition or execution. No retry. |
+| Reader | Dec 25, 12:07 PM MT | DRIFT4333-I | Assessed a fresh seven-route observation with independent inputs. Closed. |
+| Runner | Dec 25, 12:09 PM MT | DRIFT4333-N | Fresh source preparation for the submerged return. Closed. |
+| Reader | Dec 25, 12:13 PM MT | DRIFT4333-P | Independent preflight returned. Closed. |
+| Runner | Dec 25, 12:15 PM MT | DRIFT4333-N-RELEASE | One numerical observation finished. No repeat. |
+| Reader | Dec 25, 12:21 PM MT | EDDY4333-ST | Text ending did not match. Closed. |
+| Reader | Dec 25, 12:30 PM MT | EDDY4333-V | A kerb could veto a safe drop. Held the draft. Closed. |
+| Reader | Dec 25, 12:36 PM MT | EDDY4333-C | Revised corner check cleared for review only. Closed. |
+| Reader | Dec 25, 12:42 PM MT | BANK4333-K | Rebuilt both inventories and counted controls. Preparation only. Closed. |
+| Runner | Dec 25, 12:43 PM MT | BANK4333-M | New inputs, preparation only, due 1:01 PM MT. Confirmed complete saved brief after a clipped message footer. No evaluation. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2662,6 +2677,7 @@ none
 - Dec 25, 2026, 9:49 AM MT. Fetched and merged main at 657f5872ebb9be1a7037b1cac6e1f84891566345. Verified agent/visit-crossing-step at 5eb039e1918af8909b15f8f86ada796ed20da81d, sole parent f03daba40e8d16785739b7ed7fbcf51a39b7ea73. Only the stair trim and its note changed. Records only on main.
 - Dec 25, 2026, 10:44 AM MT. Fetched and merged main at 3f22f10bebb090ac1fea3e77adf8f977cfb0b450. Verified the remote stair review at 5eb039e1918af8909b15f8f86ada796ed20da81d and its hand-time parent at f03daba40e8d16785739b7ed7fbcf51a39b7ea73. Records only on main. No change to the private page.
 - Dec 25, 2026, 11:44 AM MT. Main checked at aa3be6ee3a17ce5c645c2d4c5be157439c493ebe. Separate review agent/visit-submerged-return at 0e1fd539aab11c8ed804b335f4093809b5c22037, parent 5eb039e1918af8909b15f8f86ada796ed20da81d. Records only on main. No change to the private address.
+- Dec 25, 2026, 12:44 PM MT. Fetched and merged main at 7ca4a75039591e5ac59daceea85dd1e68df8502a. Verified agent/visit-causeway-regrip at f421f96af9b03324eb5f1a68d98cea318ec809aa, parent 0e1fd539aab11c8ed804b335f4093809b5c22037. Records only on main. No private upload.
 
 ## Session log
 
@@ -6794,6 +6810,16 @@ Earlier entries preserved:
 - EBB4332: six proposed comparisons, 11,608 ticks. No retrieval, preparation or run authorized. First establish the exact four replacement production inputs and independent local compiler. Then fresh preparation, independent preflight and one express release, if eligible. No prior clearance carries.
 - Preserve the first uninterrupted visit from before readiness and Begin to departure, accepted restart and visibly fresh Landing, or the first stop, last action and result. Served revision, unaided completion, headset and ETA UNKNOWN. No suite waiver. The new registration adds one quick file. Each slow file still runs alone with VITEST_MAX_WORKERS=1 after clearance.
 - Quality paused at 95.955078 of 156 hours, 60.044922 left. ElevenLabs 1,937 of 3,000, no new spend. Handoff: out/work/dec19-0905-instruments/resume4332.md.
+
+### Dec 25, 2026, 12:44 PM MT · Returning from the steps and setting the disc down at the vines
+
+- Phase 2. EBB4333-Q closed on missing local vercel, before acquisition or launch. A different question, DRIFT4333, compared seven routes from fresh production inputs on the submerged-return review. Independent TypeScript 5.9.3 for simulation, not project 7.0.2 or suite credit. One release spent. Checked 14,414 ticks, 422 events and 252 steps; 7,811 earlier samples compared.
+- MEASURED on 0e1fd539: pickup on both returns, ticks 1,801 and 2,041 after 70 and 190 pushes each way. The direct and staggered cases still lifted at 1,661 and 1,975. Too high and held stayed empty until fresh closure at 1,804. Two steps sideways carrying and ten empty-handed cleared the kerb.
+- B reached causeway.vines on 2,097. A release on 2,202 put the centre at (0.23, 0.05, 16.353125), inside the uncut wall from z 16.2 to 16.6. Both hands stayed empty on 2,207. G went to the vines empty-handed and waded back. On 2,389 the untouched disc stayed put despite 2.52 and 1.52 cm gaps. Both approaches kept the vines milestone. No swings.
+- Only on review f421f96a: allow that wet return, check the finite wall and stop a blocked drop on dry stone. Independent review found the first proposal rejected a stop beside the kerb. Revised the approach to check the truncated path and a short inward correction at the edge. No change to the obstacle. Check any interpolated motion at the right edge separately; no visual evidence yet.
+- Verified the remote parent, tree and five edited files (+205/-21). BANK4333 has 14,747 proposed ticks, seven starts. Only three runtime sources changed. A type-only contract and regression test are outside that observer. The preparation order omitted two lines from the body; corrected and confirmed the complete attachment had been saved first. No launch authority. No change to private play.
+- Keep the original unaided visit from before readiness and Begin through departure, accepted restart and visibly fresh Landing, or first stop, last action and result. No substitute replay. Served build, visitor completion, headset and ETA UNKNOWN. No suite waiver. Slow files run singly after clearance.
+- Quality paused at 95.955078 of 156 hours, 60.044922 left. Ledger rechecked: 69 charges, 1,937 of 3,000. No new spend. Handoff: out/work/dec19-0905-instruments/resume4333.md.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
