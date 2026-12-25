@@ -16,6 +16,13 @@ import { poseOfNode } from './moves.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
 import { stepCut } from '../cut.ts';
 import { standInOf } from '../standins.ts';
+import type { TickEvent } from '../../walk/contract.ts';
+import { makeWorld, stillInputs } from '../../walk/state.ts';
+import { step } from '../../walk/step.ts';
+import { handsOf } from '../../hands/shapes.ts';
+import { systems as handSystems } from '../../hands/systems.ts';
+import { ticksUntil } from '../../hands/testing.ts';
+import { systems as sceneSystems } from '../systems.ts';
 
 const curtainOf = (state: WorldState) => (state.slots[UNIT] as BoardwalkSlot).curtain;
 const vines = thingOf(sources, UNIT, CUT);
@@ -322,4 +329,70 @@ it('keeps one failure box on the blocking curtain through a refused last swing, 
   check(falling, build.swings, true);
   check(rest(falling, total + 1), build.swings, false);
   check(start(), 0, false);
+});
+
+it('refuses the last swing before the lantern returns that tick, then opens only on a fresh swing', () => {
+  const w = makeWorld(sources, [...sceneSystems, ...handSystems]);
+  const lost = step(w.table, tableBefore(row.id), { verb: 'lose', thing: 'lantern' });
+  expect(lost.ok).toBe(true);
+  // Leave five real ticks: swing, rest, swing, rest, refusal. Add like the table, not by multiplication.
+  const due = ticksUntil(w, w.table.numbers.returnSeconds);
+  let seconds = 0;
+  for (let i = 0; i < due - 5; i++) seconds += w.tickSeconds;
+  const waited = step(w.table, lost.walker, { verb: 'wait', seconds });
+  expect(waited.ok).toBe(true);
+  let state = stateIn(UNIT, waited.walker, w);
+  const startTick = state.tick;
+  const hand = bladeHand(UNIT);
+  const still = stillInputs(w);
+  const grip = { ...still.grip, [hand]: true };
+  expect(handsOf(state).hands[hand].holds).toBe('machete');
+
+  function move(across: number, expected: TickEvent[] = []) {
+    const events: TickEvent[] = [];
+    state = tick(state, handAt(state, hand, before(across), { ...still, grip }), events, w);
+    const slot = handsOf(state);
+    expect(slot.hands[hand].holds).toBe('machete');
+    const words = slot.messages.filter(m => m.thing === 'lantern');
+    expect(words.some(m => m.id === 'lantern.dropped.shutWay')).toBe(true);
+    expect(words.filter(m => m.showing || m.goesInTicks !== null)).toEqual([]);
+    // A spurious prompt in the refusal could be gone already by the time the hands settle.
+    const reports = events.filter(e => e.kind === 'refused' || (e.kind === 'table' && (
+      e.event.kind === 'shut' || e.event.kind === 'moved' ||
+      (e.event.kind === 'message' && e.event.id.startsWith('lantern.')) ||
+      (e.event.kind === 'tool' && e.event.tool === 'lantern'))));
+    expect(reports).toStrictEqual(expected);
+    return curtainOf(state);
+  }
+
+  const p = state.walker.hands[hand].p;
+  const side = far(p, before(-0.1)) > far(p, before(0.1)) ? -0.1 : 0.1;
+  expect(move(side).swings).toBe(1);
+  move(side);
+  expect(move(0).swings).toBe(2);
+  const two = move(0);
+  const kept = two.passes?.map(pass => ({ ...pass })) ?? [];
+  expect(kept.map(pass => pass.tick)).toEqual([startTick + 1, startTick + 3]);
+  expect(state.walker.table.tools.lantern).toBe('lost');
+
+  const refused = move(-side, [
+    { kind: 'refused', system: UNIT, what: 'cut curtain', why: 'shut' },
+    { kind: 'table', act: row.id, event: { kind: 'shut', missing: ['lantern'] } },
+    { kind: 'table', event: { kind: 'tool', tool: 'lantern', place: 'rides', how: 'came back' } },
+  ]);
+  expect(state.walker.table.at).toBe(row.from);
+  expect(state.walker.table.tools.lantern).toBe('rides');
+  expect(state.walker.table.seconds.lantern).toBe(0);
+  expect(handsOf(state).things.lantern.place).toBe('rides');
+  expect(refused).toMatchObject({ cut: false, swings: 2, swinging: true, passes: kept });
+  expect(movingCut(refused, w, UNIT)).toMatchObject([{ solid: true }]);
+
+  // Keep moving fast in the same direction. Only a rest and another swing may open the way.
+  expect(move(-2 * side)).toMatchObject({ cut: false, swings: 2, swinging: true, passes: kept });
+  expect(move(-2 * side).swinging).toBe(false);
+  const open = move(0, [{ kind: 'table', act: row.id, event: { kind: 'moved', from: row.from, to: row.to } }]);
+  expect(open).toMatchObject({ cut: true, swings: 3, fallenTicks: 0 });
+  expect(open.passes).toMatchObject([...kept, { tick: state.tick }]);
+  expect(state.walker.table.at).toBe(row.to);
+  expect(movingCut(open, w, UNIT)).toEqual([]);
 });
