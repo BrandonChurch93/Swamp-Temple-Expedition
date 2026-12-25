@@ -1,8 +1,10 @@
 // Full scene and hand systems. Each case walks down independently; no injected table acts
 // or assigned state. These are tick inputs, not evidence of a live desktop or headset visit.
 import { expect, it } from 'vitest';
-import { handResting, turnOf, type HandRestingKeys } from '../capture/hand-rest.ts';
+import { DesktopDevice, keyTurnPerTick } from '../capture/desktop.ts';
+import { handResting, turnOf, type HandRestKeys, type HandRestingKeys } from '../capture/hand-rest.ts';
 import type { Pose, TickEvent } from '../walk/contract.ts';
+import { inside } from '../walk/geometry.ts';
 import { makeState, makeWorld, stepState } from '../walk/state.ts';
 import { actsFrom, step } from '../walk/step.ts';
 import { gatherSystems } from '../walk/systems.ts';
@@ -11,6 +13,7 @@ import { buildOf, HAND_NAMES } from './numbers.ts';
 import { gapToThing } from './places.ts';
 import { handsOf } from './shapes.ts';
 import { handsHolding } from './slot.ts';
+import { stoneIn } from './stones.ts';
 import { sources } from './testing.ts';
 
 it.each([
@@ -208,5 +211,118 @@ it.each([
     for (const cue of ['C07', 'C08']) expect(events.filter(e => e.kind === 'cue' && e.cue === cue)).toHaveLength(1);
   }
   expect(events.filter(e => e.kind === 'cue' && e.cue === 'P11')).toHaveLength(1);
+  expect(events.filter(e => e.kind === 'refused' || e.kind === 'setBack')).toEqual([]);
+}, SLOW_TEST_MS);
+
+// Pass the submerged disc with both tools in hand. Come back after the first
+// cut, after reaching the next curtain, or after cutting both. Only the last
+// route has its own return rows. Never set an action, position, grip or stage.
+it.each([
+  { turnAt: 'causeway.open', returned: 'causeway.open', liftAt: 2503 },
+  { turnAt: 'gate.vines', returned: 'gate.vines', liftAt: 3247 },
+  { turnAt: 'gate.socket', returned: 'gate.backShallows', liftAt: 3402 },
+])('keeps the cuts and lifts just once on returning from $turnAt', ({ turnAt, returned, liftAt }) => {
+  const world = makeWorld(sources, gatherSystems());
+  const { config } = sources;
+  const engine = config.engine as typeof config.engine & HandRestKeys & HandRestingKeys & {
+    desktopMouseDegreesPerPixel: number; desktopPitchLimitDegrees: number;
+    desktopLoweredHeadM: number; desktopHandFarM: number; desktopHandWheelStepM: number;
+  };
+  const device = new DesktopDevice({
+    eyeHeightM: config.walk.eyeHeightM,
+    keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
+    mouseDegreesPerPixel: engine.desktopMouseDegreesPerPixel, pitchLimitDegrees: engine.desktopPitchLimitDegrees,
+    loweredHeadM: engine.desktopLoweredHeadM, handSideM: engine.desktopHandSideM,
+    handDownM: engine.desktopHandDownM, handNearM: engine.desktopHandNearM,
+    handFarM: engine.desktopHandFarM, handWheelStepM: engine.desktopHandWheelStepM,
+    handRestDownM: engine.desktopHandRestDownM, handRestNearM: engine.desktopHandRestNearM,
+  });
+  let state = makeState(world, config.seed, 'setback.boardwalk.end');
+  const events: TickEvent[] = [];
+  let held: string[] = [];
+  function keys(n: number, down: string[] = [], squeeze = false) {
+    for (const k of held) if (!down.includes(k)) device.key(k, false);
+    for (const k of down) if (!held.includes(k)) device.key(k, true);
+    held = down;
+    if (squeeze) for (const k of ['KeyF', 'KeyG']) {
+      device.key(k, true);
+      device.key(k, false);
+    }
+    for (let i = 0; i < n; i++) {
+      const next = stepState(world, state, device.take());
+      state = next.state;
+      events.push(...next.events);
+    }
+  }
+  function cut() {
+    keys(6); keys(4, ['KeyE']);
+    for (const [i, sweep] of ['KeyJ', 'KeyL', 'KeyJ', 'KeyL'].entries()) {
+      if (i > 0) keys(7, ['KeyE']);
+      keys(10, ['KeyE', sweep]);
+    }
+    keys(7); keys(72, ['KeyR']); keys(5);
+  }
+  const run = (n: number, key: string) => keys(n, ['ShiftLeft', key]);
+  keys(10, ['ShiftLeft', 'KeyD'], true);
+  run(20, 'KeyW'); run(6, 'KeyA'); run(1320, 'KeyW'); run(97, 'KeyD');
+  keys(90, ['KeyC', 'ShiftLeft', 'KeyW']);
+  expect(state.walker.table.tools).toMatchObject({ machete: 'hand', lantern: 'hand', disc: 'found' });
+  run(111, 'KeyA'); run(234, 'KeyW');
+  expect(state.walker.table.at).toBe('causeway.vines');
+  cut();
+  expect(state.walker.table.at).toBe('causeway.open');
+  const atGate = turnAt !== 'causeway.open';
+  const bothCut = turnAt === 'gate.socket';
+  if (atGate) {
+    run(372, 'KeyW');
+    expect(state.walker.table.at).toBe('gate.vines');
+    if (bothCut) cut();
+  }
+  expect(state.walker.table.at).toBe(turnAt);
+  const turn = events.length;
+  keys(56, ['KeyK']); keys(1, [], true); keys(56, ['KeyI']);
+  expect(state.walker.table.tools).toMatchObject({ machete: 'rides', lantern: 'rides', disc: 'found' });
+  run(atGate ? 603 : 231, 'KeyS'); run(111, 'KeyD');
+  keys(4, ['KeyC']);
+  expect(state.tick).toBe(liftAt - 1);
+  expect(state.walker.table.at).toBe(returned);
+  const wayBack = events.slice(turn).flatMap(e => e.kind === 'table' && e.event.kind === 'moved' ? [e.event.to] : []);
+  expect(wayBack).toEqual(bothCut ? ['gate.backCauseway', 'gate.backFlight', 'gate.backShallows'] : []);
+  expect(state.walker.waterYM).not.toBeNull();
+  const [x, , z] = state.walker.feet;
+  expect(world.ground.places.some(p => (p.state === 'crossing.shallows' || p.state === 'causeway.flight') &&
+    inside(p.shape, x, z))).toBe(true);
+  expect(state.walker.grip).toEqual({ main: false, other: false });
+  expect(state.walker.table.tools.disc).toBe('found');
+  const disc = world.table.tools.find(t => t.id === 'disc')!;
+  const free = handsOf(state);
+  expect(free.things.disc.place).toBe('found');
+  expect(free.journal).toBeFalsy();
+  const pose = free.things.disc.pose!;
+  for (const h of HAND_NAMES) {
+    expect(free.hands[h].holds).toBeNull();
+    expect(stoneIn(free.stones, h)).toBeFalsy();
+    expect(gapToThing(world, disc, pose, state.walker.hands[h].p)).toBeLessThanOrEqual(buildOf(world).reachM);
+  }
+  // The two extra cases are physical grips, not new table actions.
+  if (!bothCut) expect(step(world.table, state.walker.table, { verb: 'take', thing: 'disc' }).ok).toBe(false);
+  const lift = actsFrom(world.table, bothCut ? 'gate.backShallows' : 'crossing.shallows').find(r => r.gives === 'disc')!;
+  const edge = events.length;
+  keys(1, ['KeyC'], true);
+  expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
+  const taken = {
+    kind: 'table', act: lift.id, event: { kind: 'tool', tool: 'disc', place: 'hand', how: 'taken' },
+  };
+  expect(events.slice(edge)).toContainEqual(taken);
+  expect(events.slice(edge)).toContainEqual(expect.objectContaining({ kind: 'cue', cue: 'P11', from: lift.id }));
+  keys(7, ['KeyC']); keys(9);
+  expect(state.tick).toBe(liftAt + 16);
+  expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
+  expect(events.filter(e => e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === 'disc')).toEqual([taken]);
+  expect(state.walker.table.at).toBe(returned);
+  expect(state.walker.table.tools).toMatchObject({ machete: 'rides', lantern: 'rides', disc: 'hand' });
+  expect(state.slots.causeway).toMatchObject({ vines: { cut: true, swings: 4 } });
+  expect(state.slots.gate).toMatchObject({ vines: { cut: bothCut, swings: bothCut ? 4 : 0 } });
+  for (const cue of ['C07', 'C08', 'P11']) expect(events.filter(e => e.kind === 'cue' && e.cue === cue)).toHaveLength(1);
   expect(events.filter(e => e.kind === 'refused' || e.kind === 'setBack')).toEqual([]);
 }, SLOW_TEST_MS);

@@ -217,11 +217,13 @@ export function pickUpAtGrip(thing: string, grip: FloorGrip): StepResult {
   return hand(table, indexOf(table), grip.tick.table(), { verb: 'pick up', thing }, grip);
 }
 
-/** Before cutting the Causeway vines the walker can wade back from either the
- * stairs or the paving without a reverse movement row. Keep the milestone. */
+/** Until the Gate vines are cut, walking back into the water has no reverse row.
+ * Keep the climb and any cut already made. From the bare socket onward the
+ * Gate owns the way back and its own lift at gate.backShallows. */
 export function discOnReturn(tick: FloorGrip['tick']): ActRow | undefined {
   const w = tick.table();
-  if (w.at !== 'causeway.flight' && w.at !== 'causeway.vines') return;
+  if (w.at !== 'causeway.flight' && w.at !== 'causeway.vines' &&
+      w.at !== 'causeway.open' && w.at !== 'gate.vines') return;
   if (w.tools.disc !== 'found' || !backInWater(tick)) return;
   return actsFrom(tick.world.table, 'crossing.shallows').find(r => r.by === 'walker' &&
     r.to === r.from && r.verb === 'take' && r.thing === 'disc' && r.gives === 'disc');
