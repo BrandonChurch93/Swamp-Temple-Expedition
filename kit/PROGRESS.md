@@ -107,6 +107,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 5:00 PM MT. Preserve an uncoached first private visit from before Begin through departure, restart and a fresh Landing, or save the first stop. Verify the served revision separately. The opening download change is on a review branch, not the live page.
 - Open step: Dec 24, 5:46 PM MT. Preserve an uncoached private visit from before readiness or Begin through departure, restart and a fresh Landing, or save the first stop. Verify the served revision. Keyboard return is for review only.
 - Open step: Dec 24, 6:41 PM MT. Verify the private build and preserve an unaided first visit through actual departure, restart and a fresh Landing, or keep the first stop. Idol return and disc reminders changed on a review branch only.
+- Open step: Dec 24, 7:36 PM MT. Verify the private build. Preserve an unaided visit through departure, restart and fresh Landing, or the first stop. Check the Flooded Room door separately afterwards. Review only.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -511,6 +512,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 5:00 PM MT. Latest Pictures 1 and 2: Boardwalk after the cut and the open Gate. Preview 06: the earlier silent, stepped walk with stand-ins. No new capture. These do not show the startup change.
 - Dec 24, 5:46 PM MT. Latest Pictures 1 and 2 show the Boardwalk after cutting the vines and the open Gate. Preview 06 is the earlier silent stepped walk with stand-ins. None shows the keyboard change.
 - Dec 24, 6:41 PM MT. Latest Pictures 1 and 2: Boardwalk after cutting the vines and the open Gate. Preview 06 is the earlier silent, stepped walk with stand-ins. No new pictures or footage of the returning idol.
+- Dec 24, 7:36 PM MT. Latest Pictures 1 and 2 show the cut Boardwalk vines and open Gate. Preview 06 is the earlier silent stepped walk with stand-ins. No new capture. None shows the door change.
 
 ## Clock
 
@@ -805,6 +807,7 @@ none
 - Dec 24, 5:00 PM MT. For an ordinary live model request made before Begin, a minute with no response or progress counts as a failed read. Restart that minute on successful headers or actual bytes, not empty chunks. A slow download that keeps making progress may take longer. This is not a limit on all startup work.
 - Dec 24, 5:46 PM MT. Make the desktop walk reachable by keyboard without relying on scrolling help. Use ordinary Tab order. Do not move focus on resize or headset return. Buttons and checkboxes keep their own keys.
 - Dec 24, 6:41 PM MT. Count a held stone when choosing a hand for the returning idol. Prefer an empty hand. If a stone must fall, give it no throwing speed. Only a disc set down at the current cutting place waits for the cut.
+- Dec 24, 7:36 PM MT. Only the sinking Flooded Room door must block the body right down to floor level. Keep its true size, the normal step allowance elsewhere, sideways sliding, retreat and pickup geometry.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1854,6 +1857,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Later startup checks, only after saving the first visit: compare an unanswered model request, a body that stops partway and a slow file that keeps delivering bytes. Check a late response, a spare read followed by demand, and ordinary fallback in the live view. Do not induce a stall on the first attempt.
 - After the first visit, check Tab and Shift+Tab from both headset controls with help hidden, short and scrolling. Check pause, resume, restart, first view and headset return. Confirm ordinary controls still work and focus never jumps on resize.
 - After the first visit, compare timed idol return and return after a setback with an empty palm, a stone, a tool or two occupied hands. Check release on the return tick. Compare the disc reminder at the cut and when the disc was left farther back.
+- After the unassisted visit, check the last ring and descending door. Compare a forward push, tracked steps and diagonal motion. Check retreat and the first free step after the door settles. Use a normal low obstacle as a control.
 
 ## Review items not done
 
@@ -1935,6 +1939,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 5:00 PM MT. Both readers idle, orders closed. No project launch, test run, gameplay merge, deployment, GPU submission, new render or paid call. Earlier GPU shutdown and charges UNKNOWN. The 15-minute wake remains active. Skip overlaps.
 - Dec 24, 5:46 PM MT. Readers idle, orders closed. No game launch, project tests, gameplay merge, deployment, GPU submission, render or paid call. Prior GPU shutdown and charges UNKNOWN. Keep the 15-minute wake and skip overlaps.
 - Dec 24, 6:41 PM MT. Both readers idle. No open order, game run, gameplay merge, deployment, GPU submission, render or paid call. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute wake and skip overlaps.
+- Dec 24, 7:36 PM MT. Both readers idle, orders closed. No gameplay run, merge, deployment, GPU submission, render or paid call. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute wake and skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2325,6 +2330,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 6:41 PM MT | REED4313-H2 | Hand return review returned. Idle. |
 | aspen4273_reader | Dec 24, 6:41 PM MT | CEDAR4313-W2 | Independent walk and reminder review returned. Idle. |
 | Lead | Dec 24, 6:41 PM MT | TIDE4313-L | Verified the separate idol return revision. Not played, merged or deployed. |
+| aspen4273_reader | Dec 24, 7:36 PM MT | BANK4314-W | Walk contract, movement and timing proposal returned. Idle. |
+| larch4273_reader | Dec 24, 7:36 PM MT | REED4314-F | Door and boundary checks proposed. Idle. |
+| Lead | Dec 24, 7:36 PM MT | SILL4314-L | Verified the separate Flooded Room door revision. No gameplay result or deployment. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2455,6 +2463,7 @@ none
 - Dec 24, 2026, 5:00 PM MT. Verified agent/visit-first-model at afd5a8f4d58281c574148b8ac5755961650c18c5, tree 9a1d064cf4c374eb14f6377ba1c5b37fed51303b, sole parent dac9d8831613e9b86ef024735d09d8b0bee35f73. Main fetched and merged at 432214764e. Records only on main.
 - Dec 24, 2026, 5:46 PM MT. Verified agent/visit-key-return at 8f5696c79f8cc901937288c145e3531a775dfa43, tree 551b392213923bfd71c6dfa11e28c74f352e666e, sole parent afd5a8f4d58281c574148b8ac5755961650c18c5. Main fetched and merged at 82e00d060b. Only records go to main.
 - Dec 24, 2026, 6:41 PM MT. Verified agent/visit-idol-return at 9706a57b6f36c9da5be39414a6ebdf33aa945c26, tree 550573290af99e61e7ec48ba0d3fa896744adfb5, sole parent 8f5696c79f8cc901937288c145e3531a775dfa43. Main fetched and merged at e720122b3d. Only records go to main.
+- Dec 24, 2026, 7:36 PM MT. Verified agent/visit-door-sill at 1e944562cdd041378dd5d7197aa8a0e946e5e0ee, tree 8c25c4f0d062bf82429d564adf50f3716fc45d74, sole parent 9706a57b6f36c9da5be39414a6ebdf33aa945c26. Main fetched and merged at 395b38f9e9. Records only on main.
 
 ## Session log
 
@@ -6371,6 +6380,20 @@ Earlier entries preserved:
 - Still no verified isolated player setup, uncoached first visit or physical headset result. Preserve departure before restart, not just boarding. Served revision and completion time UNKNOWN. No deployment.
 - No change to scores or pictures. Cloud GPU setup previously stopped before submission. Quality clock paused: 95.955078 of 156 hours used, 60.044922 left. Ledger: 69 distinct kept charges, 1,937 of 3,000 ElevenLabs credits. No new charge.
 - Handoff: out/work/dec19-0905-instruments/resume4313.md. Keep the review and main separate.
+
+### Dec 24, 2026, 7:36 PM MT · Waiting for the Flooded Room door to settle
+
+- Phase 2. Found in code, not in play: the last part of the sinking door could count as a low step. Only that solid opts out of the ordinary step rule. Keep real geometry and ordered references for pickups.
+- MEASURED from the layout and settings: the door descends 2.6 m in 120 ticks. A normal step is 0.25 m. After 108 ticks the slab stands 0.26 m high; after 109 it stands about 0.238 m high.
+- Movement reads the preceding state. The former rule allowed steps 110 through 120, about 0.128 m at full wading speed. This overlaps the door but does not take the walker through. The first clear step is 121.
+- The proposed approach starts at the last ring, then covers 1.081 m in 93 pushes. Static geometry leaves at least 0.141 m between the body and the nearest fixed obstacle on that segment, and 1 mm before the moving door.
+- Two independent text proposals returned. Kept the real final grip and actual table actions for the earlier catches. Added push, tracked motion, slide and retreat checks and an ordinary low obstacle control. No earlier check replaced.
+- MEASURED: verified the branch, sole parent, tree, trailer, patches and changed bytes on GitHub. Strict TypeScript 5.9.3 without emit: 297 to 298 roots, 1,130 to 1,131 inputs, zero diagnostics before and after.
+- Selected test sources: 447 to 451 direct cases, 3,415 to 3,444 expectation sites. Counts only. No project test ran. Under 024 rule 10 all 404 quick and 95 slow files remain due on this exact revision.
+- The 95 include 18 slow walk and performer files. Each slow file runs alone with VITEST_MAX_WORKERS=1 only when separately cleared. No earlier result transfers. No change to test discovery.
+- No verified isolated player setup or unaided visit. Keep the first stop if incomplete. Boarding alone is not departure. The served revision, headset outcome and finish time remain UNKNOWN. No gameplay merge or deployment.
+- No new pictures, scores or render. Cloud GPU setup previously stopped before submission. Quality paused: 95.955078 of 156 hours used, 60.044922 left. Rechecked 69 distinct kept charges and running totals: 1,937 of 3,000 ElevenLabs credits. No new charge.
+- Handoff: out/work/dec19-0905-instruments/resume4314.md. Keep the review separate from main.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
