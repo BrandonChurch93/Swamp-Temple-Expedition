@@ -28,6 +28,7 @@ import type { BuiltModel, GroupLight, Lights, Pose, StandIn, Vec3 } from './draw
 import { rank, unrank } from './draw-order.ts';
 import { PUBLIC_DIR } from './public-dir.ts';
 import { bindFolio, sameFolio } from './folio.ts';
+import { carrySpheres, VinePress } from './vine-press.ts';
 
 export { PUBLIC_DIR };
 /** The ending of a model's file: binary glTF (kit/06-ASSETS.md, Sizes and formats). */
@@ -102,6 +103,7 @@ interface Loaded {
 
 interface Placed {
   folio?: ReturnType<typeof bindFolio>;
+  press?: VinePress;
   file: string;
   thing: BuiltModel;
   root: THREE.Object3D;
@@ -353,11 +355,12 @@ export class ModelsDrawer {
    * Tells what the gathering of frames is told (./moved.ts): a thing that is not where it was laid last, by the
    * numbers of its pose and of the bones it sets, with a ball round where it stood and one round where it stands.
    */
-  private tell(placed: Placed): void {
+  private tell(placed: Placed, contacts: ReturnType<typeof carrySpheres>): void {
     const { pose, bones } = placed.thing;
     const at: number[] = [pose.p[0], pose.p[1], pose.p[2], pose.q[0], pose.q[1], pose.q[2], pose.q[3]];
     if (placed.thing.folio) at.push(placed.thing.folio.turn01);
-    let names = '';
+    if (placed.thing.yieldsToCarry && !placed.press) placed.press = new VinePress(placed.own.keys(), placed.root);
+    let names = placed.press?.apply(placed.thing, contacts) ?? '';
     for (const [name, set] of Object.entries(bones ?? {})) {
       names += `${name}${set.p ? '+' : ''}\u0000`;
       at.push(set.q[0], set.q[1], set.q[2], set.q[3]);
@@ -421,6 +424,7 @@ export class ModelsDrawer {
     this.moved.gone(was.stood);
     for (const shape of was.shapes) unrank(shape);
     was.folio?.dispose();
+    was.press?.dispose();
     was.flat.dispose();
     this.placed.delete(key);
   }
@@ -438,6 +442,8 @@ export class ModelsDrawer {
     let complete = true;
     this.without.clear();
     const seen = new Set<string>();
+    // A hand's file may still be loading or have failed. Contact belongs to the list, not the visible roots.
+    const contacts = carrySpheres(models);
     let waiting: BuiltModel[] | undefined;
     for (const thing of models) {
       const key = keyOf(thing);
@@ -506,7 +512,7 @@ export class ModelsDrawer {
         if (lacking !== null) {
           this.without.set(key, { file: drawn, why: lacking });
           this.drop(key);
-        } else this.tell(placed);
+        } else this.tell(placed, contacts);
       }
     }
     // Keep a previous root at the replacement's rank only. Requests, counts and failures still describe the new list.
@@ -518,6 +524,8 @@ export class ModelsDrawer {
       if (!old || old.thing.unit !== thing.unit || old.thing.piece !== thing.keepPieceWhileLoading || seen.has(key)) continue;
       seen.add(key);
       (kept ??= new Map()).set(thing, old);
+      // The old piece is now only a visual substitute. Release any bend and report the changed bounds.
+      if (old.press) this.tell(old, []);
       // No stand-in over a piece that is kept: nothing is drawn twice.
       this.retained.add(keyOf(thing));
     }

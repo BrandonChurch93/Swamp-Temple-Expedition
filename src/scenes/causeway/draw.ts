@@ -44,8 +44,9 @@ export function builtVines(sources: WalkSources, cut: boolean): BuiltModel[] {
   const part = partOf(UNIT, solid.name);
   const whole = standing.findIndex((model) => model.unit === UNIT && model.part === part &&
     model.node === undefined && (model.piece === undefined || model.piece === PIECES.whole));
+  // Only the whole uncut vines yield to a carried object.
   return standing.map((model, i) => i === whole
-    ? { ...model, failedStandIn: standInOf(UNIT, solid, { piece: model.piece }) }
+    ? { ...model, failedStandIn: standInOf(UNIT, solid, { piece: model.piece }), yieldsToCarry: true }
     : model);
 }
 

@@ -139,7 +139,17 @@ export const drawing: HandsDrawing = {
       if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
       else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
       else if (hasFile(world, tool.id)) {
-        const file = plainModel(world, tool.id, part, carriedPose(world, slot, tool, thing.place, thing.pose) ?? thing.pose);
+        const carried = carriedPose(world, slot, tool, thing.place, thing.pose);
+        const file = plainModel(world, tool.id, part, carried ?? thing.pose);
+        if (tool.id === 'disc' && carried) {
+          const [x, y, z] = sizeOf(world, tool);
+          const radiusM = Math.hypot(...buildOf(world).handSizeM) / 2;
+          file.carryPress = [
+            { at: [...file.pose.p], radiusM: Math.hypot(Math.max(x, z), y) / 2 },
+            { at: [...slot.hands.main.pose.p], radiusM },
+            { at: [...slot.hands.other.pose.p], radiusM },
+          ];
+        }
         if (tool.id === 'disc' || tool.id === 'idol') file.failedStandIn = plainStandIn(world, tool, part, file.pose);
         list.push(file);
       } else list.push(plainStandIn(world, tool, part, thing.pose));

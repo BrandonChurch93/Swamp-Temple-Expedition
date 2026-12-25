@@ -201,6 +201,10 @@ export function wordsForEyes(words: Words, eyes: readonly number[]): Words {
  */
 export interface BuiltModel {
   is: 'model';
+  /** Contact spheres of the carry at this tick, in world metres, independent of which file is drawn. */
+  carryPress?: readonly { at: Vec3; radiusM: number }[];
+  /** The whole, world-space model gives way inside its own unturned stand-in box. */
+  yieldsToCarry?: true;
   /** A right leaf on the one whole held journal. Centre and yaw are in the authored file, not the palm. */
   folio?: {
     centre: Vec3; yawDeg: number; turn01: number; bowRad: number; inkColour: Vec3;
@@ -593,6 +597,32 @@ function shapeFaults(shape: StandInShape | undefined): string[] {
 }
 
 const three = (v: unknown): v is Vec3 => Array.isArray(v) && v.length === 3 && finite(v);
+
+// Read each coordinate: Array.every skips holes, which would put undefined in the field.
+const carryPoint = (v: unknown): v is Vec3 => Array.isArray(v) && v.length === 3 &&
+  Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+
+export function validPress(sphere: NonNullable<BuiltModel['carryPress']>[number]): boolean {
+  return carryPoint(sphere?.at) && positive(sphere.radiusM);
+}
+
+function validContacts(list: BuiltModel['carryPress']): boolean {
+  if (!Array.isArray(list)) return false;
+  for (const sphere of list) if (!validPress(sphere)) return false;
+  return true;
+}
+
+/** Only a whole file authored in place can take a press in the world's frame. */
+export function carryBox(thing: BuiltModel): { at: Vec3; size: Vec3 } | null {
+  const box = thing.failedStandIn;
+  const unturned = (pose: Pose) => Array.isArray(pose?.q) && pose.q.length === 4 && NO_TURN.every((n, i) => pose.q[i] === n);
+  if (thing.yieldsToCarry !== true || thing.node !== undefined || thing.bones !== undefined || thing.folio !== undefined ||
+      !unturned(thing.pose) || !carryPoint(thing.pose.p) || thing.pose.p.some(n => n !== 0) ||
+      box?.is !== 'standin' || box.standIn !== true || box.part !== thing.part || box.unit !== thing.unit || box.piece !== thing.piece ||
+      !unturned(box.pose) || !carryPoint(box.pose.p) || box.shape?.kind !== 'box' || !carryPoint(box.shape.size) || !box.shape.size.every(positive)) return null;
+  return { at: box.pose.p, size: box.shape.size };
+}
+
 const notUnder = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
 /** What is wrong with a source of particles, in words; empty where nothing is. */
@@ -690,6 +720,8 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
       else shapeFaults(thing.shape).forEach(say);
     } else {
       if (typeof thing.standIn !== 'boolean') say('it is a built model and its flag is neither true nor false');
+      if (thing.carryPress !== undefined && !validContacts(thing.carryPress)) say('its carry contacts are not spheres with finite centres and positive radii');
+      if (thing.yieldsToCarry !== undefined && !carryBox(thing)) say('the model yielding to a carry needs an identity pose and its own unturned box, without node, bones or folio');
       if (!named(thing.file)) say('its model names no file');
       if (thing.files !== undefined && !filesByTier(thing.files)) say('its files by tier are not one path under each name');
       if (thing.failedStandIn !== undefined) {
