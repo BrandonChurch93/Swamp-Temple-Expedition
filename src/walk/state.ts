@@ -1042,9 +1042,15 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
       // is in the state he is put back to already, and the set-back's own cues sound.
       // Use this tick's settled holds: either hand may have changed since the tick began.
       const settled = slots.hands as HandsSlot | undefined;
-      const heldInPriorHand = (thing: string): string | null => {
+      const heldInPriorHand = (thing: string) => {
         const hand = settled?.things?.[thing]?.lastHand;
-        return hand ? settled?.hands?.[hand]?.holds ?? null : null;
+        if (!hand) return null;
+        const held = settled?.hands?.[hand]?.holds ?? null;
+        if (held === null) return null;
+        const spare = hand === 'main' ? 'other' : 'main';
+        // Use the stone after this tick’s grips, not one just released.
+        const busy = settled?.stones?.stones.some((s) => s.is === 'held' && s.hand === spare);
+        return busy ? { held, spareBusy: true as const } : held;
       };
       const r = danger
         ? stepTable(world.table, table, { verb: danger.verb, ...(danger.thing === undefined ? {} : { thing: danger.thing }) }, heldInPriorHand)

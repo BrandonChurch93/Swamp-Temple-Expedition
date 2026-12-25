@@ -10,7 +10,7 @@ import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, sideOf, type Body } from './places.ts';
 import { wordsOf, type FarWords, type Message } from './messages.ts';
-import { stonesMade, type StonesPart } from './stones.ts';
+import { stoneIn, stonesMade, type StonesPart } from './stones.ts';
 import { spannerHeld, spannerMade, type Spanner } from './spanner.ts';
 
 export interface HandPart {
@@ -203,13 +203,20 @@ function emptySlot(world: World, walker: WalkerPart): HandsSlot {
 }
 
 /** The hand a thing comes into when the table puts it in a hand: the one that held it, else the one the config gives it, else a free one. */
-function handFor(world: World, slot: HandsSlot, tool: ToolRow): HandName[] {
+function handFor(world: World, slot: HandsSlot, tool: ToolRow, stones?: StonesPart): HandName[] {
   if (tool.hands > 1) return [...HAND_NAMES];
   const free = (h: HandName | null): h is HandName => h !== null && slot.hands[h].holds === null;
   const given = (world.sources.config.hands.items[tool.id] as { hand?: string }).hand;
   const own = HAND_NAMES.find((h) => h === given) ?? null;
   const last = slot.things[tool.id].lastHand;
-  return [free(last) ? last : free(own) ? own : HAND_NAMES.find((h) => free(h)) ?? own ?? HAND_NAMES[0]];
+  const hand = free(last) ? last : free(own) ? own : HAND_NAMES.find((h) => free(h)) ?? own ?? HAND_NAMES[0];
+  // A return goes to a genuinely empty palm before it can displace a stone.
+  // If neither is free, carried() lets the stone in the former hand fall.
+  if (tool.returnPlace === 'hand' && stoneIn(stones, hand)) {
+    const empty = HAND_NAMES.find((h) => free(h) && !stoneIn(stones, h));
+    if (empty) return [empty];
+  }
+  return [hand];
 }
 
 /**
@@ -248,7 +255,7 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
   }
   for (const t of world.table.tools) {
     if (table.tools[t.id] !== 'hand' || handsHolding(slot, t.id).length > 0) continue;
-    for (const h of handFor(world, slot, t)) slot.hands[h].holds = t.id;
+    for (const h of handFor(world, slot, t, before?.stones)) slot.hands[h].holds = t.id;
     slot.things[t.id].loose = true;
   }
 

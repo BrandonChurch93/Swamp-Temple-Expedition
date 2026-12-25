@@ -129,7 +129,8 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
 function makeRoom(slot: HandsSlot, tick: TickContext): void {
   const { world } = tick;
   const table = tick.table();
-  if (!HAND_NAMES.every((h) => slot.hands[h].holds !== null)) return;
+  // A held stone is outside the table. It can occupy the only other hand.
+  if (!HAND_NAMES.every((h) => slot.hands[h].holds !== null || stoneIn(slot.stones, h))) return;
   for (const tool of world.table.tools) {
     if (tool.returnPlace !== 'hand' || table.tools[tool.id] !== 'lost') continue;
     if (table.seconds[tool.id] + world.tickSeconds < world.table.numbers.returnSeconds) continue;
@@ -203,9 +204,13 @@ const hands: System<HandsSlot> = {
           if (stones !== undefined && slot.hands[hand].holds === null && !stoneIn(stones, hand) && !thingWithinReach(slot, hand, tick)) stones = pickUp(stones, hand, tick);
         }
       }
-      if (tick.letGo[hand] && held !== null && !slot.things[held].loose) slot = open(slot, hand, tick);
-      // An opening hand lets its stone go, with the hand's own speed.
-      if (tick.letGo[hand] && stones !== undefined) stones = letGo(stones, hand, tick);
+      if (tick.letGo[hand]) {
+        // The returned thing already owns this palm. Let carried() drop any
+        // displaced stone from its last position, without a throwing speed.
+        if (held !== null && slot.things[held].loose) continue;
+        if (held !== null) slot = open(slot, hand, tick);
+        if (stones !== undefined) stones = letGo(stones, hand, tick);
+      }
     }
     const settled = settle(tick.world, slot, tick.walker, tick.table(), false, true);
     const next = withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));

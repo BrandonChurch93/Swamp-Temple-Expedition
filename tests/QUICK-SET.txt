@@ -402,3 +402,5 @@ tests/core/loading-files.test.ts
 tests/core/over-canvas.test.ts
 tests/core/page-still.test.mjs
 tests/core/why-no-session.test.ts
+src/hands/drop-reminder.test.ts
+src/hands/recovered-idol.test.ts

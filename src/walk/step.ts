@@ -146,7 +146,8 @@ export function hitsToFall(table: WalkTable, walker: Walker, creature: string): 
  * row needs in his hand. Its count stands still and its words do not show; the row itself sets the count to 0.
  */
 export function wordsWait(table: WalkTable, walker: Walker, tool: string): boolean {
-  if (walker.tools[tool] !== 'down') return false;
+  // Only a thing set down at this cutting place waits. It may still lie on an earlier stretch.
+  if (!withinReach(table, walker, tool)) return false;
   for (const r of indexOf(table).actsFrom.get(walker.at) ?? []) {
     if (r.holdsWords?.includes(tool) && (r.needs?.inHand ?? []).every((t) => walker.tools[t] === 'hand')) return true;
   }
@@ -183,12 +184,19 @@ function copyOf(w: Walker): Walker {
   return { ...w, tools: { ...w.tools }, seconds: { ...w.seconds }, lies: { ...w.lies } };
 }
 
+// A caller without physical hands still reports just a tool id or null. A carried
+// object outside the table can reserve the spare hand on a set-back.
+type ReturnHold = string | null | { held: string; spareBusy: true };
+
 /** Puts a thing into a hand that may be full: what the hands hold goes to its own place until it fits. */
-function intoHand(table: WalkTable, w: Walker, tool: ToolRow, events: WalkEvent[], first?: string | null): void {
+function intoHand(table: WalkTable, w: Walker, tool: ToolRow, events: WalkEvent[], hold?: ReturnHold): void {
+  const pair = typeof hold === 'object' ? hold : null;
+  const first = typeof hold === 'string' ? hold : pair?.held;
+  const reserved = pair?.spareBusy && w.tools[pair.held] === 'hand' ? 1 : 0;
   const preferred = first == null ? undefined : indexOf(table).tools.get(first);
   const order = preferred ? [preferred, ...table.tools.filter((t) => t.id !== first)] : table.tools;
   for (const other of order) {
-    if (handsFull(table, w, tool.id) + tool.hands <= table.numbers.hands) break;
+    if (handsFull(table, w, tool.id) + tool.hands + reserved <= table.numbers.hands) break;
     if (other.id === tool.id || w.tools[other.id] !== 'hand') continue;
     // What the hand holds goes to its own returnsTo, or is let fall where it has none (the pick-up messages, on a thing that comes back to a hand).
     if (other.returnPlace === 'rides') { w.tools[other.id] = 'rides'; w.seconds[other.id] = 0; } else putDown(w, other.id);
@@ -285,7 +293,7 @@ function messageChanges(table: WalkTable, before: string[], w: Walker, events: W
 }
 
 /** What the hand that last held a returning thing holds now, where a hands system is present. */
-type HeldInPriorHand = (thing: string) => string | null;
+type HeldInPriorHand = (thing: string) => ReturnHold;
 
 /** Shared by a danger act and a set-back on the point itself. Only the caller's copy changes.
  * The disc stays in hand or down; out of reach it comes back by messages.returnSeconds. */
@@ -357,7 +365,8 @@ export function step(table: WalkTable, walker: Walker, input: Input, heldInPrior
     delete w.lies[row.uses];
     events.push({ kind: 'tool', tool: row.uses, place: 'done', how: 'used' });
   }
-  for (const t of row.holdsWords ?? []) if (w.tools[t] === 'down') w.seconds[t] = 0;
+  // Check the same drop place as wordsWait, before moving to the next state.
+  for (const t of row.holdsWords ?? []) if (withinReach(table, w, t)) w.seconds[t] = 0;
 
   if (row.hits !== undefined) {
     const of = hitsToFall(table, w, row.hits);
