@@ -23,8 +23,16 @@ export const mouseHold: MouseHold = {
   words: 'Click the picture first, so that the mouse is held by the page; Esc gives it back',
   isHeld: (canvas) => canvas.ownerDocument.pointerLockElement === canvas,
   ask(canvas, refused) {
-    const asked = canvas.requestPointerLock?.() as unknown;
-    if (asked instanceof Promise) asked.catch(refused);
+    // A missing method or a synchronous exception means the browser cannot take the mouse.
+    // A successful call can return nothing: older browsers report the outcome by event.
+    let asked: Promise<void> | void;
+    try {
+      asked = canvas.requestPointerLock();
+    } catch {
+      refused();
+      return;
+    }
+    if (asked !== undefined) void Promise.resolve(asked).catch(refused);
   },
   onRefused(doc, refused) {
     doc.addEventListener('pointerlockerror', refused);

@@ -452,6 +452,66 @@ describe('the mouse on the page', () => {
     expect(mouseHeld.holds).toBe(true);
   });
 
+  for (const failure of ['missing', 'throws'] as const) {
+    it(`spends only the first click asking when the request ${failure === 'missing' ? 'is missing' : 'throws'}`, () => {
+      const page = pageOfTheTest(), d = device();
+      if (failure === 'missing') expect(Reflect.deleteProperty(page.canvas, 'requestPointerLock')).toBe(true);
+      else page.canvas.requestPointerLock = () => { page.asked.times++; throw new Error('refused'); };
+      let presses = 0, prevented = 0;
+      const off = attachDesktop(d, page.canvas, {
+        free: false, hold: mouseHeld, onList: () => undefined, onHandPress: () => { presses++; },
+      });
+      const press = () => page.send('mousedown', { button: 0, isTrusted: true, preventDefault: () => { prevented++; } });
+      press();
+      expect(d.touched).toBe(false);
+      expect(d.take().grip).toEqual({ main: false, other: false });
+      expect([presses, prevented]).toEqual([0, 0]);
+
+      page.send('mousemove', { movementX: 40, movementY: 0 });
+      expect(d.take().turnDeg).toBeCloseTo(-40 * numbers.mouseDegreesPerPixel, 12);
+      page.send('wheel', { deltaY: -1 });
+      expect(-d.take().hands.main.p[2]).toBeCloseTo(numbers.handNearM + numbers.handWheelStepM, 12);
+      page.send('keydown', { code: 'KeyE' });
+      page.send('mousemove', { movementX: -40, movementY: 0 });
+      const aimed = d.take();
+      expect(aimed.turnDeg).toBe(0);
+      expect(aimed.hands.main.p[0]).toBeLessThan(numbers.handSideM);
+      page.send('keyup', { code: 'KeyE' });
+      press();
+      expect(d.take().grip).toEqual({ main: true, other: false });
+      expect([presses, prevented]).toEqual([1, 1]);
+      expect(page.asked.times).toBe(failure === 'missing' ? 0 : 1);
+      off();
+      expect(page.listening()).toEqual([]);
+    });
+  }
+
+  for (const outcome of ['event success', 'event refusal', 'promise success'] as const) {
+    it(`waits for a held mouse or refusal and respects release: ${outcome}`, async () => {
+      const page = pageOfTheTest(), d = device();
+      if (outcome === 'promise success') page.asked.answer = Promise.resolve();
+      const off = attachDesktop(d, page.canvas, { free: false, hold: mouseHeld, onList: () => undefined });
+      const move = () => page.send('mousemove', { movementX: 40, movementY: 0 });
+      page.send('mousedown', { button: 0 });
+      expect(page.asked.times).toBe(1);
+      expect(d.take().grip.main).toBe(false);
+      await Promise.resolve();
+      move();
+      expect(d.take().turnDeg).toBe(0);
+      if (outcome === 'event refusal') page.send('pointerlockerror');
+      else page.doc.pointerLockElement = page.canvas;
+      move();
+      expect(d.take().turnDeg).toBeCloseTo(-40 * numbers.mouseDegreesPerPixel, 12);
+      if (outcome !== 'event refusal') {
+        page.doc.pointerLockElement = null;
+        move();
+        expect(d.take().turnDeg).toBe(0);
+      }
+      off();
+      expect(page.listening()).toEqual([]);
+    });
+  }
+
   it('is asked of nobody where the build does not hold it: the mouse turns the view at once, the first click closes the hand, and the canvas is never asked', () => {
     const page = pageOfTheTest();
     const d = device();
