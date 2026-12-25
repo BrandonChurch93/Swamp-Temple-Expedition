@@ -129,6 +129,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 25, 12:44 PM MT. First priority remains an uninterrupted, unaided private visit on a verified build or the first stop. Returning from the steps now works in the simulation. Check the separate Causeway repair next. BANK4333-M has preparation only, due 1:01 PM MT. Verify its reply, independently review the preparation, then decide on one bounded comparison. No launch, merge or deployment is cleared.
 - Open step: Dec 25, 1:42 PM MT. First priority remains the original unaided, consented private walk on a verified build, or its first stop. Six disc releases recovered on the Causeway review. Inspect the two additional pickup stages and three keyboard regressions in LAGOON4334. Check the Gate swing counts, pickup cue and post-lift holds before integration. No pending launch, release, merge or upload. TURNBACK4334 held before observation.
 - Open step: Dec 25, 2:40 PM MT. Prioritize the original, consented, unaided private walk on a verified build, or the first stop. Check the new dry Causeway drops independently before integrating anything. Preserve clear under-palm releases, six prior recoveries, wet returns and tracked hands. The disc crosses the closed stems while carried; establish whether this affects the player. No old order, runner, merge or upload authorized.
+- Open step: Dec 25, 4:39 PM MT. First priority remains the consented, unaided private visit from before readiness and Begin through departure, restart and visibly fresh Landing, or record its first stop. Address the separate post-cut socket overreach found on the keyboard return. Check the release of the Causeway strands on both dry drops. Do not force tracked hands, change the route, auto-fit, or move any live wall to hide clipping. Review changes only; no earlier execution permission carries forward.
 - Open step: Dec 25, 3:41 PM MT. Prioritize the original consented unaided private walk, before readiness and Begin through departure, restart and a fresh Landing, or record the first stop. For the uncut Causeway investigate local stem response or another contact solution that preserves the walker stop, both hands, drops, cuts and tracked controllers. Pullback alone cannot clear one measured pose. No prior runner, order, integration or upload authorized.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
@@ -557,6 +558,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 25, 1:42 PM MT. Checked both unmarked 320×180 copies (Boardwalk after the cut, open Gate) and silent stepped Preview 06, 960×540, 30 fps, 20,576 frames. Earlier stand-ins, not this revision.
 - Dec 25, 2:40 PM MT. Verified both 320×180 unmarked status images and the silent, stepped whole Preview 06 (960×540, 30 fps, 20,576 frames) by size, digest and media metadata. Boardwalk after the cut and open Gate are earlier stand-ins, not the new review.
 - Dec 25, 3:41 PM MT. Rechecked both unmarked 320×180 status copies (Boardwalk after the cut and open Gate) and silent stepped Preview 06 (960×540, 30 fps, 20,576 frames) by digest, size and media metadata. These earlier stand-ins do not show the review changes.
+- Dec 25, 4:39 PM MT. Latest unmarked stand-ins verified by exact digests, lengths and media metadata: Boardwalk after the cut and open Gate 320×180; silent stepped Preview 06 at 960×540, 30 fps, 20,576 frames. They predate both vine changes.
 
 ## Clock
 
@@ -874,6 +876,7 @@ none
 - Dec 25, 1:42 PM MT. Preserve both the opened Causeway and the still-closed Gate milestone on walking back to the disc. No new table action. The bare socket already has its own return, lift and climb. Keep the return checks physical: wet location, untouched disc, free palms in reach and a fresh close.
 - Dec 25, 2:40 PM MT. A disc released toward a Causeway kerb should rest on clear paving when the rim would overlap the live stone. Test the end position, not the whole hand path. Preserve safe inward drops, wall interception, wet or unsupported ground and actual hand tracking. Do not solve the separate carry contact by changing the established stop at the vines.
 - Dec 25, 3:41 PM MT. Keep the earlier simultaneous lifts and add a three-tick delay for each return. One grip must not take the disc. After the second, check both palms all the way back to the Gate. Reaching the socket is not insertion. Do not move the feet or force tracked hands to hide vine contact.
+- Dec 25, 4:39 PM MT. Use the intact model's own box and carry contacts to bend only its placed geometry. At the Gate the stone makes a backward movement unsuitable; flex left in front of the stone, holding jamb and header fixed. Preserve the authored files, walk solids and cut state. Do not present measurements on recorded poses as in-game checks.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1946,6 +1949,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 25, 1:42 PM MT. BANK4333 closed. Check the carried disc against the actual displayed vines separately from supported drops. Three post-cut routes remain unobserved. No retry of MARCH or TURNBACK. Any new work needs limits enforced before writing and enough time to stop safely. Private visit and restart, QA 4, 9–11, 17, 19 and both suites still due.
 - Dec 25, 2:40 PM MT. Three returns after the cuts and both hands at four edges remain untested on the new code. PAPYRUS4335 release spent before launch. Do not retry. The six previously observed rests did not cross the vine mesh, but the carried disc did. QA 4, 9–11, 17, 19, both suites, private visit, restart and headset remain open.
 - Dec 25, 3:41 PM MT. The dry and wet observations are isolated keyboard evidence, not an unaided private visit or test-suite result. Disc and vine surfaces still cross while carried. Check the response and actual visibility separately. QA 4, 9–11, 17, 19, both suites, visit, restart and headset remain open.
+- Dec 25, 4:39 PM MT. Independent geometry on the prior keyboard routes clears both uncut curtains with the proposed changes. With Gate vines already gone, the carried disc intersects the stone on 37 ticks and each hand on 32. Check reach, release, turning and backing away together. Review tests unrun. Original QA 4, 9–11, 17, 19, suites, unaided play, restart and headset evidence outstanding.
 
 ## Review items not done
 
@@ -2056,6 +2060,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 25, 1:42 PM MT. BANK4333 observation finished. MARCH4334 stopped. TURNBACK4334 inputs held, no launch. LAGOON4334 local draft only. All three roles idle. No suite, private upload, new GPU job, render or spending. Earlier GPU shutdown and charges UNKNOWN.
 - Dec 25, 2:40 PM MT. PAPYRUS4335 closed without launch. SHORE4335 review verified remotely. All roles idle. No suite, new GPU job, private upload, render or paid sound. Earlier GPU shutdown and charges UNKNOWN.
 - Dec 25, 3:41 PM MT. CREEK4336 and SKIFF4336 closed. FORD4336 returned one completed isolated observation. FERRY4336 verified remotely, tests only. All nine roles idle. No suite, upload, new GPU job, render or paid sound. Earlier GPU shutdown and charges UNKNOWN.
+- Dec 25, 4:39 PM MT. REED4337 and ARCH4337 both verified, review only. Six roles idle. No new runner, suite, upload, render, GPU submission or sound generation. Earlier GPU shutdown and cost UNKNOWN. Wake verified active every 15 minutes; overlapping wakes do not start work.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2563,6 +2568,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Reader | Dec 25, by 3:41 PM MT | ford4336_reader / ford4336_reviewer | Independent static checks. Closed. |
 | Runner | Dec 25, by 3:41 PM MT | ford4336_observer | Single sealed observation returned. Closed. |
 | Builder | Dec 25, 3:35 PM MT | ferry4336_builder | Staggered lift and carry checks delivered as text. Closed. |
+| Builder | Dec 25, by 4:39 PM MT | reed4337_engineer / reed4337_hands / reed4337_causeway | Local carry contact, engine response and scene opt-in. Closed. |
+| Reviewer | Dec 25, by 4:39 PM MT | reed4337_unit / reed4337_integration / reed4337_reviewer | Test drafts and static review. No test execution. Closed. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2716,6 +2723,7 @@ none
 - Dec 25, 2026, 1:42 PM MT. Fetched and merged main at 62caf42cbfd725059443867459d8e4d129202e19. Verified separate agent/visit-causeway-regrip still at f421f96af9b03324eb5f1a68d98cea318ec809aa. Records only on main. No private upload.
 - Dec 25, 2026, 2:40 PM MT. Fetched and merged main at ee1378409dce1dab5249ca040afbefcf17e8ce93. Verified agent/visit-return-after-cut at b5b61205591abad47f9d9390a8bfcd3aaa867cc7 and its child agent/visit-causeway-edge at 57e8a4046015696457541348173403a20405b89a. Both review only. Main records only; no private upload.
 - Dec 25, 2026, 3:41 PM MT. Main fetched and merged at 7c4642359ea76875e139f29bede020cf7474ab27. Verified review child agent/visit-return-carry at 0ccbb97ac265b6de9e1a637667de468620aee813 on agent/visit-causeway-edge 57e8a4046015696457541348173403a20405b89a. No main gameplay integration or private upload.
+- Dec 25, 2026, 4:39 PM MT. Fetched and fast-forward checked main at 5c1fb88b45312cf31267613e5eed0500ec699b09. Review children in order: agent/visit-causeway-vines 2b6f15836d2d3585f7a44a8f1a77dcbda197da8e on 0ccbb97ac265b6de9e1a637667de468620aee813, agent/visit-gate-vines 72d7be6f66260f1970946937e511fc1b045b7752 on the first child. Both verified against their parent, exact changed paths, file bytes and remote refs. No gameplay merge or deployment.
 
 ## Session log
 
@@ -6878,6 +6886,15 @@ Earlier entries preserved:
 - MARINA4335, Dec 25, 2:16 PM MT: under the approved reproducible-copy rule, removed only six inactive local Dec 4 staging duplicates (26,434,396 bytes; 26,443,776 allocated). Free 14,520,320 to 40,947,712 bytes, net +26,427,392. Originals and reconstruction record rechecked; out/work/dec19-0905-instruments/2586/marina4335.md. Order spent.
 - Preserve the original unaided private attempt from before readiness and Begin to departure, accepted restart and visibly fresh Landing, or first stop, last action and outcome. Served build, visitor, restart, headset and ETA UNKNOWN. No quality pass or review stop.
 - Clock paused, 95.955078 of 156 hours used, 60.044922 left. Ledger verified, 69 charges, 1,937 of 3,000 credits, 1,063 left. No new spend. Handoff: out/work/dec19-0905-instruments/resume4335.md.
+
+### Dec 25, 2026, 4:39 PM MT · Carrying the disc up to the uncut vines
+
+- Phase 2. Review only. REED4337 tree 9a5cda6d4348b237d4811de38db145e66b98790a (+543/-5) changes an individual placement, not its shared source. The whole Causeway stems bend; hands, body stop, existing cuts and collision stay as before. Added malformed-input, transformed-mesh, release, loading, failed replacement and rewind cases. No project code or tests executed this turn.
+- MEASURED independently on the sealed keyboard observation and mesh data, not pixels. H: 702 carry ticks, 430 unique. Before, 81 disc intersections, eight right and nine left non-arm hand intersections. With the calculated bend, no overlapping depth bounds for the disc or either non-arm hand at either hand detail level. Minimum disc gap 23.06 mm; feet still stop at z 16.803125 m. 107 ticks moved. Peak movement 514.45 mm. Check the return to rest after ticks 2201 and 2280, not just the carry.
+- Gate: J and L are the same 773 positions offset by 744 ticks, not independent paths. Each had 45 disc crossings and no hand crossings. A backward trial intersected the stone on 44 ticks of J. ARCH4337 tree d42ca07d10aaaaa736c47612f8960349182e672d (+121/-19) bends the intact strands to the left instead and preserves depth. The lower-detail and full door and vine positions and indices match.
+- Neither return had an overlapping bound with the sideways calculation. The 205 equally spaced samples between and including J 3223–3240 gave a minimum separating margin of 8.44 mm at the disc and at least 30.97 mm for the non-arm hands. The moving strands remained at least 50 mm in front of the stone. These are geometry results only, not proof of gameplay or a headset check.
+- M after the cut: separate stone intersections at ticks 4141–4177 for the disc and 4146–4177 for each hand. At 4138 the front of the disc still clears the face by 27.99 mm and the grip midpoint is 284.79 mm from the face, inside the configured 350 mm reach in depth. No release or insertion observed. Investigate this without changing tracked controller coordinates or automatic fitting.
+- Prior private visit and restart still unconfirmed. No review stop. Quality paused at 95.955078 of 156 hours, 60.044922 left. Ledger verified 69 distinct charges, 1,937 of 3,000, 1,063 left. No paid call. Handoff: out/work/dec19-0905-instruments/resume4337.md.
 
 ### Dec 25, 2026, 3:41 PM MT · The return from the shallows and the carried disc
 
