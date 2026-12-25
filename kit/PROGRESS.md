@@ -111,6 +111,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 8:33 PM MT. Establish which private version is running. Keep the first unaided visit to departure, restart and a fresh Landing, or its first stop. Then test the door and both disc pickups separately.
 - Open step: Dec 24, 9:21 PM MT. Check which version opened even if startup fails. Keep an uncoached first visit from before Begin to departure, accepted restart and a fresh Landing, or its first stop. No live version inferred from the review.
 - Open step: Dec 24, 10:11 PM MT. Get an unassisted visit on a verified build. Save the first stop or departure, accepted restart and a fresh Landing. Check the mouse afterwards. The private address does not establish this revision.
+- Open step: Dec 24, 11:02 PM MT. Keep an unaided private visit from before readiness or Begin to departure, accepted restart and a fresh Landing, or its first stop. Verify the running version. Check dropped-item reminders separately afterwards.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -519,6 +520,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 8:33 PM MT. Rechecked Latest Pictures 1 and 2 (Boardwalk after the cut and the open Gate) and silent Preview 06. Earlier stand-ins and stepped motion, not new footage or evidence of the disc fix.
 - Dec 24, 9:21 PM MT. Verified the earlier Boardwalk and open Gate stills (Latest Pictures 1 and 2) and silent Preview 06. Stepped rehearsal with stand-ins. No new capture and no evidence of the startup label.
 - Dec 24, 10:11 PM MT. Verified Latest Pictures 1 and 2 (Boardwalk after the cut, open Gate) and silent Preview 06. Earlier stepped rehearsal with stand-ins. No new capture or proof of mouse behavior.
+- Dec 24, 11:02 PM MT. Verified Latest Pictures 1 and 2 (Boardwalk after cutting the vines, open Gate) and silent Preview 06 by size, digest and media details. Earlier stepped walk with stand-ins, not a recording of the reminders.
 
 ## Clock
 
@@ -817,6 +819,7 @@ none
 - Dec 24, 8:33 PM MT. A loose stone occupies a hand even though the tool table does not list it. Require both hands free to lift the disc. Leave a one-handed tool available to the spare hand.
 - Dec 24, 9:21 PM MT. Separate the version of the opening page from the code that actually runs. A clean page may identify itself before startup. Match its label to the same visit's runtime details when available. Neither identifies every loaded asset.
 - Dec 24, 10:11 PM MT. If the browser cannot capture the mouse, let the visitor use it freely. The asking click must not grip. A request returning nothing can still succeed by event. Preserve the working copy’s free mouse from the start.
+- Dec 24, 11:02 PM MT. A fading reminder still needs its space. Place the next distant reminder around it, without moving an earlier line or resetting its timer. Limit the lift near the visitor’s eyes.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1870,6 +1873,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Separately after the first visit, try a stone in each hand in turn. Check the first disc lift and picking it back up. Expect no premature lift or cue, then one pickup on a fresh grip after release. Check the spare hand can still draw the machete.
 - On the next separately cleared build, check the initial response, the first still and the running world's revision and inputs on the same visit. Keep a startup failure with its original page even if runtime details never appear. Missing or conflicting evidence cannot establish the running version.
 - After the unaided visit, check a missing mouse request, an immediate error, an event refusal, a rejected promise and ordinary capture and release. Compare the first press with the next grip, aiming, turning and reach. Test the working copy separately: its first focused click already grips.
+- After the first visit, check staggered and simultaneous drops in one direction, picking a tool back up, loss and expiry. Approach a standing reminder closely. Check both readability and whether the new line stays in view. Keep the curtain check separate.
 
 ## Review items not done
 
@@ -1955,6 +1959,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 8:33 PM MT. Both readers idle and orders closed. No gameplay run, merge, deployment, capture, GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. The 15-minute wake remains active; skip overlaps.
 - Dec 24, 9:21 PM MT. Both readers idle, orders closed. No project test, gameplay merge, launch, deployment, GPU submission, render or paid call. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute wake and skip overlaps.
 - Dec 24, 10:11 PM MT. Both readers idle, orders closed. No gameplay merge, project test, launch, private update, render, GPU submission or paid call. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute wake, skipping overlaps.
+- Dec 24, 11:02 PM MT. Both readers idle. Review verified and orders closed. No gameplay merge, project test, launch, upload of the world, GPU submission, render or paid call. Earlier GPU shutdown and charges UNKNOWN. Active 15-minute wake, skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2357,6 +2362,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | aspen4273_reader | Dec 24, 10:11 PM MT | JUNIPER4317-M | Mouse refusal proposal and coverage check returned. Idle. |
 | larch4273_reader | Dec 24, 10:11 PM MT | CYPRESS4317-T | Independent event and grip cases returned. Idle. |
 | Lead | Dec 24, 10:11 PM MT | PALM4317-L | Verified the separate revision against the returned bytes. Not tested in play. |
+| aspen4273_reader | Dec 24, 11:02 PM MT | WILLOW4318-M | Reviewed the order of distant reminders and proposed a spacing rule. Idle. |
+| larch4273_reader | Dec 24, 11:02 PM MT | CEDAR4318-T | Independently checked placement and cases for timing, pickup and loss. Idle. |
+| Lead | Dec 24, 11:02 PM MT | LEVEL4318-L | Verified the separate revision, strict types and spacing calculations. No play result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2491,6 +2499,7 @@ none
 - Dec 24, 2026, 8:33 PM MT. Verified agent/visit-disc-grip at f6fe3e5568cc8d50538ee5a3927995bd2638c540, tree dceb60eb89c9a19380a9f8218c1479d0f47d0e72, sole parent 1e944562cdd041378dd5d7197aa8a0e946e5e0ee. Main fetched and merged at 0595084c3f. Records only on main.
 - Dec 24, 2026, 9:21 PM MT. Verified agent/visit-entry-facts at 84c459119ac4e792b235c12e1a849708906f972c, tree 319a8c4cde2f14c9b99d64e4323b2c9236f27fc9, sole parent f6fe3e5568cc8d50538ee5a3927995bd2638c540. Main fetched and merged at 017bebaefe. Records only on main.
 - Dec 24, 2026, 10:11 PM MT. Verified agent/visit-mouse-fallback at d20581fe0ff99edbe2d7eeb0ca0bad6b49d55f23, tree ec845e8b544565a620771f8582d83599bb4c96cf, sole parent 84c459119ac4e792b235c12e1a849708906f972c. Main fetched and merged at 812fd67166. Records only on main.
+- Dec 24, 2026, 11:02 PM MT. Verified agent/visit-drop-spacing at 9d3d73c3a4c669a46a3847c25fe387a0927d2cd7, tree 57d65c6db327c1fec8fc99adc484d6c521ca963b, sole parent d20581fe0ff99edbe2d7eeb0ca0bad6b49d55f23. Main fetched and merged at 15648478f8. Records only on main.
 
 ## Session log
 
@@ -6460,6 +6469,19 @@ Earlier entries preserved:
 - Ordinary visitor play remains unverified. Keep one uninterrupted private record from before readiness or Begin through departure, accepted restart and the fresh Landing, or the first stop with the last action. No guided substitute. Served revision, physical headset and ETA UNKNOWN.
 - No new picture, score, deployment or render. Managed GPU setup previously stopped while writing a download before submission, not a GPU refusal. Quality clock paused: 95.955078 of 156 hours used, 60.044922 left. Verified 69 distinct kept charges and totals, 1,937 of 3,000 ElevenLabs credits. No new spend.
 - Handoff: out/work/dec19-0905-instruments/resume4317.md. Keep the review separate from main.
+
+### Dec 24, 2026, 11:02 PM MT · Give dropped-item reminders separate places
+
+- Phase 2, QA 9. A new reminder could take the exact place of an older one listed later in the table. The old count also missed a line still fading after pickup.
+- The review reserves visible and fading distant lines after timing is known. It raises only an arriving line, measuring the gap at the nearer depth. Existing positions and timers stay fixed. No changes to the close words, curtain rule, controls or route.
+- Two readers advised separately. Added ten cases for both arrival orders, three tools, changing depth, a surviving line, pickup, loss, expiry and repeated evaluation of a tick. The sight lines are synthetic. These cases have not run.
+- MEASURED: verified the GitHub head, parent, tree, single trailer and exact two changed files, +184/−0. GitHub returned no check runs, statuses or deployments for that head at 10:57 PM MT. Not a test pass.
+- Strict TypeScript 5.9.3 without emit: 303 roots and 1,140 inputs each side, zero diagnostics. Selected direct test sites 506 to 512, expectation sites 3,874 to 3,913. These counts are not test results.
+- Independent calculation, not play: three reminders at equal depth on one bearing shared a row in five of six arrival orders before, none after. The configured gap is 0.085 m. Old and new lifetimes at the example arrival are 215 and 240 ticks. A pickup fade has 35 then 34 ticks left.
+- Limit: for a level eye, one old line 0.05 m above it and a new line 1.5 m ahead on that bearing, the lift cap excludes an old anchor closer than about 0.131 m. Check close approaches in motion. This is not a guarantee for every view.
+- Combined review under 024 rule 10: all 406 quick and 95 slow files still owed, including the 18 movement and performer files. Each slow file singly with VITEST_MAX_WORKERS=1. Real commands require separate clearance. Preserve every hold and borrow no results.
+- No new unaided visitor evidence, capture or score. Served revision, physical headset play and ETA UNKNOWN. Cloud GPU setup previously stopped writing a download before submission, not a GPU refusal. Clock paused at 95.955078 of 156 quality hours, 60.044922 left. Verified 69 distinct kept charges and running totals, 1,937 of 3,000 ElevenLabs credits. No new spend.
+- Handoff: out/work/dec19-0905-instruments/resume4318.md. Keep the review separate from main.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
