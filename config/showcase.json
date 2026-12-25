@@ -541,11 +541,11 @@
               0
             ],
             "widthM": 0.8,
-            "trimStartM": 0.55,
+            "trimStartM": 0.57,
             "rises": 8
           }
         },
-        "stairsNote": "Ways of steps that world/layout.json does not give and the walk needs: the way down off the broken end of the boardwalk into the water, 1.5 m in 8 rises over 0.65 m, 0.8 m across. A stretch as in places, with rises of one height. Each is the build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
+        "stairsNote": "The broken Boardwalk descends to the crossing bed in eight equal rises. The seven treads span 0.63 m and are 0.8 m wide. Leave 0.03 m under the deck, so the first tread still meets it but the tread’s downhill edge cannot add a second deck seam over the next tread. This leaves room for a running tick on each level. Phase 2, Dec 25, 2026; the starting trim was 0.55 m (addendum 005, rule 23).",
         "falls": [],
         "fallsNote": "Floors a fall ends on: none of the crossing's own (the bed in front of the broken end is the boardwalk's). The build's starting number (addendum 005, rule 23), set in Phase 2 by the builder of src/scenes/.",
         "noFloorIn": {
