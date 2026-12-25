@@ -214,7 +214,8 @@ export const system: System<LogRunSlot> = {
     return {
       shapes: logsOf(world.sources).map((log, i) => {
         const { stands, shape } = logAt(slot, i, tick, world);
-        return { id: log.name, shape, solid: stands !== 'swings', touch: stands === 'swings' };
+        return { id: log.name, shape, solid: stands !== 'swings', touch: stands === 'swings',
+          ...(stands === 'down' ? { fallenLog: true as const } : {}) };
       }),
       waters: [],
       floors: [],

@@ -931,12 +931,15 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const stops = world.ground.solids.map((x) => x.shape);
   const leads = new Map<Shape, readonly [number, number]>();
   const blocksStep: Shape[] = [];
+  const logs: BoxShape[] = [];
   for (const { moving } of was) for (const x of moving.shapes) {
     if (!x.solid) continue;
     stops.push(x.shape);
+    if (x.fallenLog && x.shape.kind === 'box') logs.push(x.shape);
     if (x.leadsTo) leads.set(x.shape, x.leadsTo);
     if (x.blocksStep) blocksStep.push(x.shape);
   }
+  const dropGround = !deck && logs.length ? { logs, stops, holes, waters } : undefined;
   const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1], blocksStep };
   const soles = deck ? undefined : world.ground.soleObstacles;
   // A room step, even mixed with a push, keeps its own direction.
@@ -987,6 +990,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     }
     const ctx: TickContext = {
       world, seed: before.seed, tick, inputs, before, walker, gripped, letGo, claimedGrip,
+      dropGround,
       table: () => table,
       stream: streamOf(before.seed, s.name, `tick/${tick}`),
       canPickUp: (thing, palm) => evaluate({ verb: 'pick up', thing }, palm).ok,

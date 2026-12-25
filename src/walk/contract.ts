@@ -142,6 +142,8 @@ export interface MovingShape {
   shape: Shape;
   /** It stops the walker's body like a wall (the round door; a log that lies fallen). */
   solid: boolean;
+  /** The box of a log already lying on the floor, not one stopped in midair. */
+  fallenLog?: true;
   /** On a solid: even the last part above the floor stops the body. A sinking door is never a step. */
   blocksStep?: true;
   /** Meeting the walker's body gets the walker: the set-back of the obstacle the walker is in. */
@@ -291,6 +293,14 @@ export interface TickContext {
   /** Checks a competing grip against the current table and floor without committing
    * a step or reporting events. Only act can put the thing in a hand. */
   canPickUp?(thing: string, palm: Vec3): boolean;
+  /** Prior-tick solids for the lantern's resting place only. The walk still owns
+   * the shapes. No fallen log, or riding a moving deck: no adjustment. */
+  readonly dropGround?: {
+    logs: readonly BoxShape[];
+    stops: readonly Shape[];
+    holes: readonly Shape[];
+    waters: readonly Water[];
+  };
   /** A stream of this system's own, new for this tick. `part` names a second one under it. */
   stream(part?: string): Stream;
   /**

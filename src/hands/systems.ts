@@ -6,9 +6,9 @@
 // mechanism and none on a creature. It draws nothing: ./draw.ts draws what the slot holds.
 // The loose stones are the hands' too (./stones.ts): a stone is no thing of the table, so the hands keep it in
 // their slot, and report its pick-up and its landing by the table's two rows of the thing `stone`.
-import type { Moving, System, TickContext, Vec3, World } from '../walk/contract.ts';
+import type { Moving, Shape, System, TickContext, Vec3, World } from '../walk/contract.ts';
 import { floorAt, floorsIn } from '../walk/state.ts';
-import { quatOfYaw, turnedBy, yawOf } from '../walk/geometry.ts';
+import { bottomOf, inside, quatOfYaw, topOf, turned, turnedBy, yawOf } from '../walk/geometry.ts';
 import { turnOf } from '../capture/hand-rest.ts';
 import { actsFrom } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
@@ -102,6 +102,77 @@ function overDeepPool(world: World, at: Vec3): boolean {
     .some((box) => [0, 2].every((i) => at[i] >= box.min[i] && at[i] <= box.max[i])));
 }
 
+/** The lantern slides along the line from the walker to the opening palm, at
+ * floor height. Intersect the allowed times on both boxes' axes: checking only
+ * the log's axes clips clear corners for a turned lantern. A round obstruction
+ * uses its enclosing square to veto a slide, never to cause one. */
+function lampSweep(from: Vec3, to: Vec3, size: Vec3, yaw: number, s: Shape): [number, number] | null {
+  const turn = s.kind === 'box' ? s.turnYDeg : 0;
+  let enter = -Infinity;
+  let leave = Infinity;
+  for (const angle of [turn, yaw]) {
+    const [x, z] = turned(s.centre[0] - from[0], s.centre[2] - from[2], -angle);
+    const [dx, dz] = turned(to[0] - from[0], to[2] - from[2], -angle);
+    const [c, sn] = turned(1, 0, yaw - angle);
+    const [u, v] = turned(1, 0, turn - angle);
+    const w = s.kind === 'box' ? s.size[0] : 2 * s.radiusM;
+    const d = s.kind === 'box' ? s.size[2] : 2 * s.radiusM;
+    const across = (Math.abs(c) * size[0] + Math.abs(sn) * size[2] + Math.abs(u) * w + Math.abs(v) * d) / 2;
+    const along = (Math.abs(sn) * size[0] + Math.abs(c) * size[2] + Math.abs(v) * w + Math.abs(u) * d) / 2;
+    for (const [p, speed, extent] of [[x, dx, across], [z, dz, along]]) {
+      if (speed === 0) {
+        if (Math.abs(p) >= extent) return null;
+        continue;
+      }
+      const a = (p - extent) / speed;
+      const b = (p + extent) / speed;
+      enter = Math.max(enter, Math.min(a, b));
+      leave = Math.min(leave, Math.max(a, b));
+      if (enter >= leave || enter >= 1 || leave <= 0) return null;
+    }
+  }
+  return [enter, leave];
+}
+
+/** Only a release that would put the light inside an already fallen log can
+ * shift. Stay on the near side of the first log, regardless of listing order.
+ * If the whole strip of floor cannot be certified, keep the normal drop. */
+function clearOfLogs(tick: TickContext, at: Vec3, floor: number, yaw: number): Vec3 {
+  const ground = tick.dropGround;
+  const from = tick.walker.feet;
+  if (!ground || Math.abs(from[1] - floor) > 1e-7) return at;
+  const size = buildOf(tick.world).lanternBodyM;
+  const sweep = (s: Shape) => lampSweep(from, at, size, yaw, s);
+  const level = (s: Shape) => topOf(s) > floor && bottomOf(s) < floor + size[1];
+  let first = 1;
+  let overlaps = false;
+  for (const log of ground.logs) {
+    if (!level(log)) continue;
+    const hit = sweep(log);
+    if (!hit) continue;
+    first = Math.min(first, hit[0]);
+    if (hit[1] > 1) overlaps = true;
+  }
+  if (!overlaps || first <= 0) return at;
+  const dx = at[0] - from[0];
+  const dz = at[2] - from[2];
+  const t = first - 1e-6 / Math.hypot(dx, dz);
+  if (!(t > 0)) return at;
+  // A single convex, static floor under both end footprints supports the sweep.
+  const corners: Vec3[] = [];
+  for (const p of [from, at]) for (const i of [-1, 1]) for (const j of [-1, 1]) {
+    const [x, z] = turned(i * size[0] / 2, j * size[2] / 2, yaw);
+    corners.push([p[0] + x, floor, p[2] + z]);
+  }
+  const floors = floorsIn(tick.world, tick.table().at);
+  if (!floors.some(f => !f.fall && topOf(f.shape) === floor && corners.every(p => inside(f.shape, p[0], p[2])))) return at;
+  if (floors.some(f => topOf(f.shape) > floor && sweep(f.shape)) ||
+      ground.holes.some(sweep) || ground.waters.some(w => topOf(w.shape) > floor && sweep(w.shape)) ||
+      ground.stops.some(s => level(s) && !(s.kind === 'box' && ground.logs.includes(s)) && sweep(s))) return at;
+  const near: Vec3 = [from[0] + t * dx, floor, from[2] + t * dz];
+  return overDeepPool(tick.world, near) ? at : near;
+}
+
 /** An opening hand lets its thing go: into the place where it rides if the hand is there, else down onto the floor under the hand, else, over no floor, out of reach. */
 function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const { world } = tick;
@@ -125,7 +196,10 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
   // The table itself says whether it lies within reach or is out of reach where it fell.
   const place = tick.table().tools[id];
-  return gone({ ...was, place, pose: place === 'down' ? lyingPose(world, tool, at[0], floor, at[2], yawOf(slot.hands[hand].pose.q)) : null, lastHand: hand });
+  if (place !== 'down') return gone({ ...was, place, pose: null, lastHand: hand });
+  const yaw = yawOf(slot.hands[hand].pose.q);
+  const p = id === n.lightThing ? clearOfLogs(tick, at, floor, yaw) : at;
+  return gone({ ...was, place, pose: lyingPose(world, tool, p[0], floor, p[2], yaw), lastHand: hand });
 }
 
 /**

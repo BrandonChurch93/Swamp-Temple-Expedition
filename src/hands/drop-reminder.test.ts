@@ -2,6 +2,8 @@
 // a table and the hands' plain floor. No room physics or picture is asserted here.
 import { describe, expect, it } from 'vitest';
 import type { Vec3 } from '../walk/contract.ts';
+import { yawOf } from '../walk/geometry.ts';
+import { stepState } from '../walk/state.ts';
 import { messagesShowing, step, withinReach, wordsWait } from '../walk/step.ts';
 import type { Input, Walker, WalkTable } from '../walk/types.ts';
 import { wordsMade } from './messages.ts';
@@ -10,6 +12,7 @@ import { fadeTicksOf, letterHeightOf } from './numbers.ts';
 import { gapToThing, gripPoint } from './places.ts';
 import { systems } from './systems.ts';
 import { ticksUntil, Walk } from './testing.ts';
+import { handInputs, inRig } from './testing.ts';
 
 const walk = { verb: 'walk' };
 const back = { verb: 'walk back' };
@@ -254,6 +257,140 @@ it('uses the first eligible fixed tick after a local cut, not the release tick',
   h.tick();
   expect(h.hands.messages.find(m => m.id === line)?.showing).toBe(true);
   expect(h.hands.messages.find(m => m.id === line)?.shownTicks).toBe(0);
+});
+
+describe('Setting the lantern down over an already fallen log', () => {
+  type Mode = 'down' | 'unmarked' | 'absent' | 'raised' | 'wet' | 'blocked' | 'near first' | 'far first';
+  // Use the real hands on the test path. At rest the other palm is just past
+  // the log's front face, but high enough that a point test there misses it.
+  function prepare(mode: Mode = 'down') {
+    const obstacle: import('../walk/contract.ts').System<Vec3> = {
+      name: 'test fallen wood',
+      make: ({ walker }) => [...walker.feet],
+      step: slot => slot,
+      moving([x, y, z]) {
+        const pair = mode === 'near first' || mode === 'far first';
+        function wood(id: string, front: number, length: number) {
+          return { id, solid: true, touch: false, ...(mode === 'unmarked' ? {} : { fallenLog: true as const }),
+            shape: { kind: 'box' as const, centre: [x - 0.22, y + (mode === 'raised' ? 1 : 0.375), z - front - length / 2] as Vec3,
+              size: [0.75, 0.75, length] as Vec3, turnYDeg: 0 } };
+        }
+        const far = wood('far', pair ? 0.40 : 0.30, 1.6);
+        const near = wood('near', 0.27, 0.06);
+        const shapes: import('../walk/contract.ts').MovingShape[] = pair
+          ? (mode === 'near first' ? [near, far] : [far, near]) : mode === 'absent' ? [] : [far];
+        const edge: import('../walk/contract.ts').BoxShape = {
+          kind: 'box', centre: [x - 0.11, y + 0.12, z - 0.22], size: [0.02, 0.24, 0.02], turnYDeg: 0,
+        };
+        if (mode === 'blocked') shapes.push({ id: 'post', shape: edge, solid: true, touch: false });
+        return { shapes, floors: [], waters: mode === 'wet' ? [{ id: 'puddle', shape: edge }] : [] };
+      },
+    };
+    const h = new Walk({ hands: [obstacle, ...systems] }).to('landing.dock');
+    const [x, y, z] = h.state.walker.feet;
+    const at: Vec3 = [x - 0.22, y + 1.50, z - 0.45];
+    h.scene({ verb: 'take', thing: 'lantern' });
+    expect(h.told.said.every(r => r.ok)).toBe(true);
+    expect(h.hands.hands.other.holds).toBe('lantern');
+    h.tick({ other: { at, closed: true } }).tick();
+    expect(h.hands.things.lantern).toMatchObject({ place: 'hand', loose: false });
+    const mark = h.events.length;
+    function open(p = at, yaw = 0) {
+      const input = handInputs(h.world, h.state, { other: { at: p, closed: false } });
+      input.hands.other = inRig(h.state, p, yaw);
+      const result = stepState(h.world, h.state, input);
+      h.state = result.state;
+      h.events.push(...result.events);
+      expect(h.state.walker.feet).toEqual([x, y, z]);
+      expect(h.hands.hands.other.holds).toBeNull();
+      expect(h.state.walker.hands.other.p[2]).toBeCloseTo(p[2], 9);
+      return h.hands.things.lantern.pose!;
+    }
+    const events = () => h.events.slice(mark).flatMap(e => e.kind === 'table' ? [e.event] : []).filter(e =>
+      (e.kind === 'tool' && e.tool === 'lantern') || (e.kind === 'message' && e.id === 'lantern.dropped'));
+    return { h, x, y, z, at, open, events };
+  }
+
+  it('rests clear, stays put, reminds on time and comes up once on a fresh low grip', () => {
+    const { h, x, y, z, at, open, events } = prepare();
+    const pose = open();
+    const placed = { kind: 'tool', tool: 'lantern', place: 'down', how: 'set down' };
+    expect(events()).toEqual([placed]);
+    expect(h.table.lies.lantern).toBe(h.table.at);
+    expect(h.table.seconds.lantern).toBe(0);
+    expect(h.hands.things.lantern).toMatchObject({ place: 'down', lastHand: 'other', loose: false });
+    const [width, height, depth] = buildOf(h.world).lanternBodyM;
+    expect(pose.p[0]).toBeCloseTo(x - 0.22 * (0.30 - depth / 2) / 0.45, 5);
+    expect(pose.p[1]).toBeCloseTo(y + height / 2, 9);
+    expect(pose.p[2] - depth / 2).toBeGreaterThan(z - 0.30);
+    expect(pose.p[2] - depth / 2).toBeCloseTo(z - 0.30, 5);
+    expect(Math.abs(pose.p[0] - at[0]) + width / 2).toBeLessThan(0.375);
+    const resting = [...pose.p];
+    const showing = () => h.hands.messages.find(m => m.id === 'lantern.dropped')?.showing;
+    expect(showing()).toBe(false);
+    const due = ticksUntil(h.world, h.world.table.numbers.dropSeconds);
+    h.wait(due - 1);
+    expect(showing()).toBe(false);
+    h.tick();
+    expect(showing()).toBe(true);
+    expect(h.hands.things.lantern.pose!.p).toEqual(resting);
+    const palm: Vec3 = [at[0], y + 0.15, at[2]];
+    const tool = h.world.table.tools.find(t => t.id === 'lantern')!;
+    expect(gapToThing(h.world, tool, pose, palm)).toBeLessThan(buildOf(h.world).reachM);
+    h.tick({ other: { at: palm, closed: true } }).tick();
+    expect(events()).toEqual([placed, { kind: 'message', id: 'lantern.dropped', change: 'shows' },
+      { kind: 'tool', tool: 'lantern', place: 'hand', how: 'picked up' },
+      { kind: 'message', id: 'lantern.dropped', change: 'clears' }]);
+    expect(h.table.lies.lantern).toBeUndefined();
+    expect(h.table.seconds.lantern).toBe(0);
+    expect(showing()).toBe(false);
+    expect(h.hands.hands.other.holds).toBe('lantern');
+    expect(h.hands.hands.main.holds).toBeNull();
+  });
+
+  it('keeps the full turned footprint clear when just a corner extends across the face', () => {
+    const { x, y, z, open } = prepare();
+    const pose = open([x - 0.22, y + 1.5, z - 0.20], 45);
+    expect(yawOf(pose.q)).toBeCloseTo(45, 9);
+    expect(pose.p[2] - Math.SQRT2 * 0.08).toBeGreaterThan(z - 0.30);
+    expect(pose.p[2] - Math.SQRT2 * 0.08).toBeCloseTo(z - 0.30, 5);
+  });
+
+  it('leaves a clear turned corner alone even inside the enlarged axis-aligned bounds', () => {
+    const { x, y, z, open } = prepare();
+    const at: Vec3 = [x + 0.24, y + 1.5, z - 0.22];
+    const pose = open(at, 45);
+    expect(pose.p[0]).toBeCloseTo(at[0], 9);
+    expect(pose.p[2]).toBeCloseTo(at[2], 9);
+    expect(yawOf(pose.q)).toBeCloseTo(45, 9);
+  });
+
+  for (const mode of ['near first', 'far first'] as const) {
+    it('stays this side of the first obstruction: ' + mode, () => {
+      const { z, open } = prepare(mode);
+      const p = open().p;
+      expect(p[2] - 0.08).toBeGreaterThan(z - 0.27);
+      expect(p[2] - 0.08).toBeCloseTo(z - 0.27, 5);
+    });
+  }
+
+  for (const mode of ['absent', 'unmarked', 'raised', 'wet', 'blocked'] as const) {
+    it('does not invent a new place: ' + mode, () => {
+      const { h, at, open } = prepare(mode);
+      const pose = open();
+      expect(h.table.tools.lantern).toBe('down');
+      expect(pose.p[0]).toBeCloseTo(at[0], 9);
+      expect(pose.p[2]).toBeCloseTo(at[2], 9);
+    });
+  }
+
+  it('still puts the light away at the belt', () => {
+    const { h, open, events } = prepare();
+    open(h.hands.rides.lantern);
+    expect(events()).toEqual([{ kind: 'tool', tool: 'lantern', place: 'rides', how: 'stowed' }]);
+    expect(h.table.tools.lantern).toBe('rides');
+    expect(h.table.lies.lantern).toBeUndefined();
+  });
 });
 
 describe('Simultaneous grips at a floor join', () => {
