@@ -118,6 +118,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 25, 2:39 AM MT. Verify the setup and running version. Keep the first unaided private visit from before readiness or Begin through departure, restart and a fresh Landing, or save its first stop.
 - Open step: Dec 25, 3:31 AM MT. Verify the environment and running version for the first unaided private visit. Preserve the continuous original through departure and restart at the Landing, or keep its first stop. Test interrupted downloads only afterwards.
 - Open step: Dec 25, 4:23 AM MT. Preserve one uncoached private visit and its first stop or return to the Landing. For the desktop route, keep the original departure state with the clip before restart. Check the idol and the moving deck at that instant.
+- Open step: Dec 25, 5:01 AM MT. Verify the setup and running version for the first unaided private walk. Keep the original through departure, restart and visible Landing, or the first stop. The new desktop departure record is in review only, not on the private page.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -533,6 +534,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 25, 2:39 AM MT. Latest Pictures 1 and 2 show the earlier Boardwalk and open Gate. Preview 06 is the earlier silent, stepped walk with stand-ins. Media checks match. None shows this change.
 - Dec 25, 3:31 AM MT. Rechecked both earlier 320×180 pictures (Boardwalk and open Gate) and silent Preview 06. The stepped walk uses stand-ins. None shows the download change. No new render.
 - Dec 25, 4:23 AM MT. Rechecked the unmarked Boardwalk and open Gate pictures (320×180) and silent Preview 06 (960×540, 30 fps, 20,576 frames). These are earlier views with stand-ins, not proof of the current page or a hand-played finish. No new render.
+- Dec 25, 5:01 AM MT. Same unmarked Boardwalk and open Gate stills and silent Preview 06. Confirmed hashes, sizes and media details. Earlier stand-ins, not views of this change or a visitor recording. No new render.
 
 ## Clock
 
@@ -838,6 +840,7 @@ none
 - Dec 25, 2:39 AM MT. Correct only an accepted lantern floor drop that overlaps a settled log and has a supported, clear approach. Leave reach, stowing, loss, the event position and the walk unchanged. Review only.
 - Dec 25, 3:31 AM MT. Limit silence, not total download time. After Begin, use a separate interval for each model on the active display. Do not change the opening timer, model order, failure policy or pace of the walk. Review only.
 - Dec 25, 4:23 AM MT. A restart accepted by the game, a new walk at tick zero and a Landing seen by the player are separate observations. None supplies the old hand or boat position. Compare only one visit at a time, after preserving its original.
+- Dec 25, 5:01 AM MT. Keep just the first eligible desktop departure in page memory, before notifications or an immediate restart. It cannot establish who played, prove the return to the Landing or replace the original clip. Missing or conflicting observations stay distinct.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1898,6 +1901,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - On a cleared matching version after the visit, check the lantern against the fallen log from the release point and one step back. Keep the actual view, hand clearance, reminder, grip, ownership and any failed attempt.
 - After the first visit, on a separate cleared build, compare a slow transfer with a stalled one. Check old demand, a spare needed later, a late reply and recovery. Preserve both views before and after a hidden tab or a loss of tracking. No induced failure during the unaided visit.
 - The first visit still needs a verified environment and running version. Do not interrupt it for measurements. If it stops, preserve the last action and visible state. If the original end state was not kept before restart, report it missing. A later try cannot replace it.
+- Verify the combined review and preserve a real visit separately. For a version with firstDeparture, compare its tick with firstEnding and its feet with the deck at the recorded travel. Check both hands, the idol and the walk table. A missing or incompatible record is not a pass.
 
 ## Review items not done
 
@@ -1990,6 +1994,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 25, 2:39 AM MT. Both reviews closed. No project tests, gameplay merge, launch, deployment, GPU submission, render or paid call this turn. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake skips overlaps.
 - Dec 25, 3:31 AM MT. Both readers idle. Orders closed. No project tests, gameplay merge, launch, deployment, GPU submission, render or paid call this turn. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake skips overlaps.
 - Dec 25, 4:23 AM MT. Both readers returned and are idle. Offline checks finished. No project run, gameplay merge, deployment, launch, GPU submission, render or paid call this turn. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake skips overlaps.
+- Dec 25, 5:01 AM MT. Both readers returned. The separate review and static checks finished. No project tests, play, gameplay merge, deployment, GPU submission, render or paid call this turn. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake remains active.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2413,6 +2418,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | aspen4273_reader | Dec 25, 4:23 AM MT | FIR4324-E | Reviewed the ending, restart timing and the difference between fresh state and visible return. Advice returned. Idle. |
 | larch4273_reader | Dec 25, 4:23 AM MT | FIR4324-I | Reviewed matching the original visit to the entry page, running version and device without private data. Advice returned. Idle. |
 | Lead | Dec 25, 4:23 AM MT | CEDAR4324-L | Checked the private comparison of one visit and the original boat and idol state. Invented examples only. |
+| aspen4273_reader | Dec 25, 5:01 AM MT | FIR4325-P | Reviewed first-walk eligibility, headset changes, privacy and when to take the departure record. Advice returned. Idle. |
+| larch4273_reader | Dec 25, 5:01 AM MT | FIR4325-S | Reviewed the boat, feet, idol and hand evidence, including absent or conflicting values. Advice returned. Idle. |
+| Lead | Dec 25, 5:01 AM MT | CEDAR4325-L | Kept the first desktop departure across restart on a separate review. Verified the remote code and strict types. Project checks and real play still due. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2554,6 +2562,7 @@ none
 - Dec 25, 2026, 2:39 AM MT. Verified agent/visit-drop-clearance at 41cb9e6db3b579badc6ccad48c6d71cbc1adf66d, tree 3c18d00f9519591c69f0883e00483b4000ad6f0f, sole parent c90ebd2352c7d0251e5f03b53923e7169c4c02fb. Fetched and merged main at e32b93cb314a13c71b09469d8b2633dba8b94d82. Records only on main.
 - Dec 25, 2026, 3:31 AM MT. Verified agent/visit-late-model at 52a994a4985d880c7330928889da29fe62aa0a59, tree f317308e17732735e6ee3d6167f7d01f8e42d330, sole parent 41cb9e6db3b579badc6ccad48c6d71cbc1adf66d. Fetched and merged main at 787aaf92ec1c66d6a99e6b6045f9eec4021329c5. Records only on main.
 - Dec 25, 2026, 4:23 AM MT. Fetched and merged main at 26d60b9f6740b4b33423706c55d4c214599f5b14. Confirmed the separate review 52a994a4985d880c7330928889da29fe62aa0a59 and its input hashes. Records only on main.
+- Dec 25, 2026, 5:01 AM MT. Fetched and merged main at 5c6e131602ca8c0dd2b8b5dea93b1c4d19cebecc. Separate review agent/visit-departure at 6bd583c89671270061d1d16511797a2d5545d358, sole parent 52a994a4985d880c7330928889da29fe62aa0a59, tree 50b75f71c46aa79124c4c8d706e235b093004cf3. Records only on main.
 
 ## Session log
 
@@ -6603,6 +6612,16 @@ Earlier entries preserved:
 - Still need an independent walk on a verified setup, from before readiness or Begin through escape.away, restart and a fresh Landing, or the first stop. QA 4, 9–11, 17 and 19 remain open. Served version, headset play and ETA UNKNOWN.
 - All 406 quick and 95 slow files remain due on the combined review, including 18 movement and performer files. Each slow file alone with VITEST_MAX_WORKERS=1. Real commands need separate clearance. No waiver.
 - Quality paused at 95.955078 of 156 hours, 60.044922 left. Checked 69 distinct charges and each running total: 1,937 of 3,000 ElevenLabs credits. No new GPU work. Handoff: out/work/dec19-0905-instruments/resume4324.md.
+
+### Dec 25, 2026, 5:01 AM MT · Keep the first desktop departure across an immediate restart
+
+- Phase 2, QA 4. Enter can restart the walk on the departure tick. The current state then belongs to the new walk. The separate review copies the old facts once, before the ending announcement, without delaying play or changing restart.
+- The new firstDeparture read gives the tick, virtual feet, actual boat travel and five checks on the idol: table, item, valid held pose and both palms. It preserves zeroes, disagreements and unknowns. No input history, device identity, stored recording or transmission. It expires with the page.
+- The record requires a first ordinary real-time desktop walk. Exclude headset handoffs and frames, helper modes and later walks. Keep firstEnding separate. No later observation repairs a missing sample. The record does not certify unaided play.
+- MEASURED: the three changed files matched GitHub byte for byte (+289/−5). Strict TypeScript 5.9.3, no emit, on the parent and the code read back from GitHub: 303 roots, 1,140 inputs, zero diagnostics on both. Nine test cases added, not run. GitHub showed no check runs, statuses or deployments for this revision at 4:59 AM MT.
+- All 406 quick and 95 slow files remain due on this exact review, including 18 movement and performer files. Each slow file alone with VITEST_MAX_WORKERS=1. Real commands need separate clearance. No waiver, gameplay merge or deployment.
+- Next: preserve the first uncoached private walk from before readiness or Begin through departure, accepted restart and a visible new Landing, or the first stop with last action and visible result. Identify the running version, device and time. QA 4, 9–11, 17 and 19 remain open. Served revision, physical headset play and ETA UNKNOWN.
+- Quality paused at 95.955078 of 156 hours, 60.044922 left. Verified all 69 charges and running totals: 1,937 of 3,000 ElevenLabs credits. Earlier GPU setup stopped before submission, not a refusal. No new submission. Handoff: out/work/dec19-0905-instruments/resume4325.md.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
