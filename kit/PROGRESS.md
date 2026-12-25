@@ -114,6 +114,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 11:02 PM MT. Keep an unaided private visit from before readiness or Begin to departure, accepted restart and a fresh Landing, or its first stop. Verify the running version. Check dropped-item reminders separately afterwards.
 - Open step: Dec 24, 11:48 PM MT. Verify the running version on a private, unaided visit. Keep the original through departure, accepted restart and a fresh Landing, or the first stop. Check the two-handed Gate turn separately after the visit.
 - Open step: Dec 25, 12:42 AM MT. First, verify the running version and keep one unaided private visit from before readiness or Begin through departure, accepted restart and a fresh Landing, or its first stop. Test competing grips separately afterwards.
+- Open step: Dec 25, 1:40 AM MT. Keep the first unaided visit separate from the Log Run and final doorway checks. Verify the running version and record from before readiness or Begin through departure, accepted restart and a fresh Landing, or the first stop.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -525,6 +526,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 11:02 PM MT. Verified Latest Pictures 1 and 2 (Boardwalk after cutting the vines, open Gate) and silent Preview 06 by size, digest and media details. Earlier stepped walk with stand-ins, not a recording of the reminders.
 - Dec 24, 11:48 PM MT. Verified Latest Pictures 1 and 2 (Boardwalk after the cut and open Gate) and silent Preview 06 by size, digest and media details. These earlier views with stand-ins do not show the new hand rules.
 - Dec 25, 12:42 AM MT. Checked the sizes, digests and media details of Latest Pictures 1 and 2 (Boardwalk and open Gate) and Preview 06. These earlier views and the silent stepped walk with stand-ins do not show the pickup change.
+- Dec 25, 1:40 AM MT. Sizes, digests and media details match for Latest Pictures 1 and 2 (Boardwalk and open Gate) and Preview 06. The pictures and silent stepped walk with stand-ins predate these checks. No new render.
 
 ## Clock
 
@@ -826,6 +828,7 @@ none
 - Dec 24, 11:02 PM MT. A fading reminder still needs its space. Place the next distant reminder around it, without moving an earlier line or resetting its timer. Limit the lift near the visitor’s eyes.
 - Dec 24, 11:48 PM MT. A palm carrying a loose stone is not free to turn the fitted disc. Honor an earlier claim on either grip. When both hands engage the disc, reserve each fresh grip so it cannot also pick up a stone.
 - Dec 25, 12:42 AM MT. When both hands close on a dropped one-handed tool, a blocked first hand must not use up the other hand’s chance. Check both paths without changing the table. Keep the other hand’s distance order and report the outcome once.
+- Dec 25, 1:40 AM MT. No change to the door, logs, water or grip distance on a calculation alone. The model found room to pass. Overlap with a collision box does not establish what is visible or retrievable in play.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1882,6 +1885,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - After the first visit, check staggered and simultaneous drops in one direction, picking a tool back up, loss and expiry. Approach a standing reminder closely. Check both readability and whether the new line stays in view. Keep the curtain check separate.
 - After the unaided visit, check the fitted disc with both hands free, then interrupt and resume the turn in both directions. Check one release cue and the door timing. Use separate fixtures for an occupied palm or competing pickup. No stone starts at the Gate.
 - After the first visit, check a lantern left on the dock beside the leaning post. Step onto the first run, then close both hands together. Compare a blocked first hand with the reverse, both blocked, a fresh retry and a nearer tool. Check the words and owner.
+- After the first visit, separately check a lantern dropped against the first fallen log, including visibility, pickup, ownership and reminder. At the final door compare a straight approach with the steep approach away from the gap. Keep the actual head, water and movement trace if a return occurs.
 
 ## Review items not done
 
@@ -1970,6 +1974,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 11:02 PM MT. Both readers idle. Review verified and orders closed. No gameplay merge, project test, launch, upload of the world, GPU submission, render or paid call. Earlier GPU shutdown and charges UNKNOWN. Active 15-minute wake, skip overlaps.
 - Dec 24, 11:48 PM MT. Both readers idle, orders closed. No gameplay merge, project tests, launch, world upload, GPU submission, render or paid call. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake remains active and skips overlaps.
 - Dec 25, 12:42 AM MT. Both readers idle, orders closed. No gameplay merge, project tests, launch, world upload, GPU submission, render or paid call. Earlier GPU shutdown and cost UNKNOWN. Active 15-minute wake, skip overlaps.
+- Dec 25, 1:40 AM MT. Both reviews closed. No project tests, launch, deployment, new GPU submission, render or paid call. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake continues, skipping overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2381,6 +2386,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | aspen4273_reader | Dec 25, 12:42 AM MT | MAPLE4320-M | Reviewed the competing grips, reach and order of pickup. Returned advice. Idle. |
 | larch4273_reader | Dec 25, 12:42 AM MT | PINE4320-T | Checked the test setup, refusal, ownership and retry independently. Returned advice. Idle. |
 | Lead | Dec 25, 12:42 AM MT | FERRY4320-L | Verified the separate revision, strict types and a possible placement at the Landing. No play result. |
+| aspen4273_reader | Dec 25, 1:40 AM MT | ALDER4321-A | Checked steering geometry and the final opening independently. Returned advice. Idle. |
+| larch4273_reader | Dec 25, 1:40 AM MT | ALDER4321-B | Checked how the last bends count toward forward progress. Returned advice. Idle. |
+| Lead | Dec 25, 1:40 AM MT | BANK4321-L | Measured stationary log clearance, a possible lantern overlap and final approaches with and without lost ground to regain. No play result. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2518,6 +2526,7 @@ none
 - Dec 24, 2026, 11:02 PM MT. Verified agent/visit-drop-spacing at 9d3d73c3a4c669a46a3847c25fe387a0927d2cd7, tree 57d65c6db327c1fec8fc99adc484d6c521ca963b, sole parent d20581fe0ff99edbe2d7eeb0ca0bad6b49d55f23. Main fetched and merged at 15648478f8. Records only on main.
 - Dec 24, 2026, 11:48 PM MT. Verified agent/visit-gate-palms at b5eec86965197a83ef4c96a0ae71c0990c8da408, tree 58f975e14e77e7652ec936762b6fdcfe0b6bcc49, sole parent 9d3d73c3a4c669a46a3847c25fe387a0927d2cd7. Main fetched and merged at 038d09bdaf. Records only on main.
 - Dec 25, 2026, 12:42 AM MT. Verified agent/visit-second-grip at c90ebd2352c7d0251e5f03b53923e7169c4c02fb, tree 80ec95db8ea5460cb68b0a23ac6def6b67b9f69b, sole parent b5eec86965197a83ef4c96a0ae71c0990c8da408. Main fetched and merged at 77d7cf88d4. Records only on main.
+- Dec 25, 2026, 1:40 AM MT. Fetched and merged main at 1b9256e33277778da96eecf0bea92d9b4e0ad2d0. Pickup review remains separate at c90ebd2352c7d0251e5f03b53923e7169c4c02fb. Records only on main.
 
 ## Session log
 
@@ -6523,6 +6532,17 @@ Earlier entries preserved:
 - Keep separate under 024 rule 10. All 406 quick and 95 slow files remain due on the combined revision, including 18 movement and performer files. Each slow file alone with VITEST_MAX_WORKERS=1. Separate clearance for real commands. No existing hold lifted.
 - No new visitor evidence, capture or score. Running version, headset play and ETA UNKNOWN. Earlier GPU setup stopped before submission while writing the download. No new job. Quality paused at 95.955078 of 156 hours, 60.044922 left. Verified all 69 charges and running totals: 1,937 of 3,000 ElevenLabs credits.
 - Handoff: out/work/dec19-0905-instruments/resume4320.md. No change to gameplay on main.
+
+### Dec 25, 2026, 1:40 AM MT · Returning past the logs and through the last gap
+
+- Phase 2. Independent numerical model of the layout and rules at 348483bb347fadbf690dde9688374cdfd20de5b1, not a run of the game. Two readers checked the geometry and the water rule separately. No new visitor evidence or score. QA 4, 9–11, 17 and 19 remain open.
+- MEASURED: the eight rope combinations after two log set-backs and the eight on the way out share a straight lane for the body center at x between 0.575 and 0.900 m. At x 0.7375 m there is 16.25 cm to spare on either side. This does not cover swinging logs.
+- Possible desktop drop: feet (x,z) = (0.22,−1.30) clear the log by 10 cm. The lantern at (0,−1.75) fits inside its collision box. The belt is 71.1 cm from the release point. A lowered palm at 45 cm is 15 cm above the grip, within 35 cm. A real drop, visibility and pickup remain unverified.
+- At the last 50 cm opening a centered 40 cm body has 5 cm per side. From z −1.36 m, all seven horizontal starts at each of 17 headings from −45° to +45° reached z ≥ 0.20 m in 142–334 ticks. Straight from x −0.7375 and +0.7375 m took 164 and 275 ticks. A jump in projected route distance at the bend is not a jump of the body.
+- Assumptions: fixed final opening, flat floor, no head movement, 1.65 m eye height, steady wading at 0.70 m/s, 60 Hz. With no prior distance to regain, 112 approaches gained every tick. The seven at +45° toward +x lost the water limit for 1–88 ticks. Starting with the full 0.50 m to regain raised the worst count to 130 ticks.
+- Conditional bound: the 12 m stretch takes 17.14 s. With the water already at wading depth, no initial climb, surface at most 1.40 m and rise at most 0.048125 m/s, 130 unrestricted ticks add at most 10.43 cm above the limit. The eyes remain over 14.5 cm clear in this model. Higher starting water, pauses, leaning and actual door motion need separate checks.
+- No gameplay merge or waiver. On the combined revision all 406 quick and 95 slow files remain due, including 18 movement and performer files. Each slow file alone with VITEST_MAX_WORKERS=1. The running version, headset play and ETA are UNKNOWN. Earlier GPU setup failed writing the download before submission. No retry.
+- Quality paused at 95.955078 of 156 hours, 60.044922 left. Rechecked 69 distinct kept charges and their running totals: 1,937 of 3,000 ElevenLabs credits. Handoff: out/work/dec19-0905-instruments/resume4321.md.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
