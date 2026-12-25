@@ -67,7 +67,8 @@ export function vinesModels(models: readonly BuiltModel[], vines: CutSlot, tick:
   if (!vines.cut && passes.length === 0) {
     return standingModels(models, false).map((model) =>
       model.unit === table.unit && model.part === part && model.piece === PIECES.whole
-        ? { ...model, failedStandIn: standInOf(table.unit, thing, { piece: model.piece }) }
+        // A solid door stands immediately behind these strands. They slide left, never into the stone.
+        ? { ...model, yieldsToCarry: 'left' as const, failedStandIn: standInOf(table.unit, thing, { piece: model.piece }) }
         : model);
   }
   const taken = takenBy(strandsOf(cutNodes(cutTable), (p) => acrossOf(thing, p)), passes, cutBuildOf(world.sources, table.unit).swings);

@@ -192,3 +192,47 @@ it('requires an opted-in whole model at identity with its own unturned box', () 
   expect(carryBox(plain)).toBeNull();
   expect(faultsOf([plain], ['gate'])).toEqual([]);
 });
+
+it('sweeps left in front of stone, with a pinned jamb, lintel, floor and unchanged depth', () => {
+  // x spans -6..6, width limit 3. The right edge moves by 3, halfway across the ramp by 1.5.
+  const mover = piece(6, 0, -1, 1.5, 0, -2, -3, 0, 0, 6, 3, 0, 6, -6, 0);
+  const rest = mover.geometry;
+  const press = new VinePress([mover]);
+  const side: BuiltModel = { ...vine, yieldsToCarry: 'left' };
+  expect(faultsOf([side], ['gate'])).toEqual([]);
+  const initial = Array.from(rest.getAttribute('position').array);
+  const signature = press.apply(side, [hit()]);
+  expect(signature).not.toBe('');
+  expect(Array.from(mover.geometry.getAttribute('position').array)).toEqual([
+    3, 0, -1, 0, 0, -2, -3, 0, 0, 6, 3, 0, 6, -6, 0,
+  ]);
+  expect(Array.from(rest.getAttribute('position').array)).toEqual(initial);
+  expect(press.apply(vine, [hit()])).not.toBe(signature);
+  expect(mover.geometry.getAttribute('position').getX(1)).toBe(1.5);
+  expect(mover.geometry.getAttribute('position').getZ(1)).toBeLessThan(-2);
+  expect(press.apply(side, [hit()])).toBe(signature);
+  expect(mover.geometry.getAttribute('position').getZ(1)).toBe(-2);
+  expect(press.apply(side, [hit(9)])).toBe('');
+  expect(mover.geometry).toBe(rest);
+  press.dispose();
+});
+
+it('preserves the tangent plane on a sideways bend and leaves the tangent sign alone', () => {
+  const mover = piece(6, 1.5, -1);
+  const g = mover.geometry;
+  g.setAttribute('normal', new Float32BufferAttribute([1, 0, 0], 3));
+  g.setAttribute('tangent', new Float32BufferAttribute([0, 1, 0, -1], 4));
+  const press = new VinePress([mover]);
+  press.apply({ ...vine, yieldsToCarry: 'left' }, [hit()]);
+  // Halfway to the lintel: y slope -1.5; the normal is (1,-1.5,0), tangent (1.5,1,0).
+  const a = Math.fround(1 / Math.hypot(1.5, 1)), b = Math.fround(1.5 / Math.hypot(1.5, 1));
+  expect(frame(mover.geometry)).toEqual([[4.5, 1.5, -1], [a, -b, 0], [b, a, 0, -1]]);
+  press.dispose();
+  expect(mover.geometry).toBe(g);
+});
+
+it('rejects unknown directions rather than bending through a backing surface', () => {
+  const bad = { ...vine, yieldsToCarry: 'right' } as unknown as BuiltModel;
+  expect(carryBox(bad)).toBeNull();
+  expect(faultsOf([bad], ['gate']).join()).toContain('yielding to a carry');
+});

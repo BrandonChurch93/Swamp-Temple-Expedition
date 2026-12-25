@@ -21,32 +21,47 @@ function fieldOf(thing: BuiltModel, spheres: readonly Sphere[]) {
   const { at: [cx, cy, cz], size: [w, h, d] } = box;
   const left = cx - w / 2, right = cx + w / 2, bottom = cy - h / 2, top = cy + h / 2;
   const loZ = cz - d / 2, hiZ = cz + d / 2;
-  const sx = 1.5 * d, sy = 2 * d;
+  const side = thing.yieldsToCarry === 'left';
+  // Spread a sideways movement over the right three quarters. A quarter-width limit
+  // keeps the greatest displacement slope at or below one half, even on full contact.
+  const sx = side ? 3 * w / 4 : 1.5 * d, sy = 2 * d;
   const contacts: { x: number; y: number; rx: number; ry: number; depth: number }[] = [];
   for (const sphere of spheres) {
     if (!validPress(sphere)) continue;
     const { at: [x, y, z], radiusM: r } = sphere;
     const rx = r + d / 3, ry = r + 2 * d / 3;
     if (x <= left - rx - sx || x >= right + rx + sx || y <= bottom - ry - sy || y >= top + ry + sy) continue;
-    const depth = Math.min(1.5 * d, Math.max(0, hiZ + r + d / 32 - z)) * smooth((z - (loZ - d)) / d);
+    const distance = hiZ + r + d / 32 - z;
+    if (distance <= 0) continue;
+    const pressure = side
+      ? Math.min(w / 4, 1.5 * d, Math.max(0, right - x + r + d / 32))
+        * smooth((x - left + r + d / 2) / d) * smooth(distance / (0.8 * d))
+      : Math.min(1.5 * d, distance);
+    const depth = pressure * smooth((z - (loZ - d)) / d);
     if (depth > 0) contacts.push({ x, y, rx, ry, depth });
   }
-  return contacts.length ? { left, right, bottom, top, loZ, hiZ, d, sx, sy, contacts } : null;
+  return contacts.length ? { left, right, bottom, top, loZ, hiZ, d, sx, sy, side, contacts } : null;
 }
 
 type Field = NonNullable<ReturnType<typeof fieldOf>>;
 const directions = ['normal', 'tangent'] as const;
 
 // For z' = z - f the last row of the Jacobian is (-fx, -fy, 1-fz).
+// For x' = x - f the first row is (1-fx, -fy, 0) and z stays fixed.
 // Carry the tangent by that matrix and the normal by its inverse transpose, up to scale.
-// 1-fz >= 1/2, so handedness is unchanged. Never merge the two sides of a seam.
-function turnFrame(g: THREE.BufferGeometry, i: number, fx: number, fy: number, fz: number): void {
-  const k = 1 - fz;
+// In either case the determinant is at least 1/2, so handedness is unchanged. Never merge the two sides of a seam.
+function turnFrame(g: THREE.BufferGeometry, i: number, fx: number, fy: number, fz: number, side: boolean): void {
+  const k = 1 - (side ? fx : fz);
   for (const name of directions) {
     const a = g.getAttribute(name);
     if (!a) continue;
     let x = a.getX(i), y = a.getY(i), z = a.getZ(i);
-    if (name === 'normal') {
+    if (side) {
+      if (name === 'normal') {
+        y = k * y + fy * x;
+        z = k * z;
+      } else x = k * x - fy * y;
+    } else if (name === 'normal') {
       x = k * x + fx * z;
       y = k * y + fy * z;
     } else z = k * z - fx * x - fy * y;
@@ -57,7 +72,7 @@ function turnFrame(g: THREE.BufferGeometry, i: number, fx: number, fy: number, f
 
 /** Clone on the first moved corner only. A reused clone starts from the file, including authored directions. */
 function bend(rest: THREE.BufferGeometry, prior: THREE.BufferGeometry | undefined, field: Field) {
-  const { left, right, bottom, top, loZ, hiZ, d, sx, sy, contacts } = field;
+  const { left, right, bottom, top, loZ, hiZ, d, sx, sy, side, contacts } = field;
   const p = rest.getAttribute('position');
   if (!p || !(p.array instanceof Float32Array) || p.itemSize !== 3) return null;
   const bounds = rest.boundingBox;
@@ -69,18 +84,23 @@ function bend(rest: THREE.BufferGeometry, prior: THREE.BufferGeometry | undefine
     if (x < left || x > right || y <= bottom || y >= top || z < loZ || z > hiZ) continue;
     let best = 0, dx = 0, dy = 0, dz = 0;
     for (const s of contacts) {
-      const push = s.depth - (hiZ - z) / 2;
+      const push = side ? s.depth : s.depth - (hiZ - z) / 2;
       if (push <= best) continue;
-      const tx = (Math.abs(x - s.x) - s.rx) / sx, ty = (Math.abs(y - s.y) - s.ry) / sy;
+      const tx = side ? (right - x) / sx : (Math.abs(x - s.x) - s.rx) / sx;
+      const ty = (Math.abs(y - s.y) - s.ry) / sy;
       const wx = 1 - smooth(tx), wy = 1 - smooth(ty);
       const amount = push * wx * wy;
       if (amount <= best) continue;
       best = amount;
-      dx = -push * wy * slope(tx) * Math.sign(x - s.x) / sx;
+      dx = push * wy * slope(tx) * (side ? 1 : -Math.sign(x - s.x)) / sx;
       dy = -push * wx * slope(ty) * Math.sign(y - s.y) / sy;
-      dz = wx * wy / 2;
+      dz = side ? 0 : wx * wy / 2;
     }
     if (!best) continue;
+    // Keep the header fixed where the door strands attach at the lintel.
+    const u = 2 * (y - bottom) / d, v = (top - y) / d - (side ? 1 : 0);
+    const pin = smooth(u) * smooth(v);
+    if (!pin) continue;
     if (!out) {
       out = prior ?? rest.clone();
       for (const name of ['position', ...directions]) {
@@ -90,11 +110,11 @@ function bend(rest: THREE.BufferGeometry, prior: THREE.BufferGeometry | undefine
         a.needsUpdate = true;
       }
     }
-    const u = 2 * (y - bottom) / d, v = (top - y) / d;
-    const pin = smooth(u) * smooth(v);
     const pinY = (2 * slope(u) * smooth(v) - smooth(u) * slope(v)) / d;
-    out.getAttribute('position').setZ(i, z - best * pin);
-    turnFrame(out, i, dx * pin, dy * pin + best * pinY, dz * pin);
+    const moved = out.getAttribute('position');
+    if (side) moved.setX(i, x - best * pin);
+    else moved.setZ(i, z - best * pin);
+    turnFrame(out, i, dx * pin, dy * pin + best * pinY, dz * pin, side);
   }
   out?.computeBoundingBox();
   out?.computeBoundingSphere();

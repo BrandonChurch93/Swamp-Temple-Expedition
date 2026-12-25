@@ -204,7 +204,7 @@ export interface BuiltModel {
   /** Contact spheres of the carry at this tick, in world metres, independent of which file is drawn. */
   carryPress?: readonly { at: Vec3; radiusM: number }[];
   /** The whole, world-space model gives way inside its own unturned stand-in box. */
-  yieldsToCarry?: true;
+  yieldsToCarry?: true | 'left';
   /** A right leaf on the one whole held journal. Centre and yaw are in the authored file, not the palm. */
   folio?: {
     centre: Vec3; yawDeg: number; turn01: number; bowRad: number; inkColour: Vec3;
@@ -616,7 +616,7 @@ function validContacts(list: BuiltModel['carryPress']): boolean {
 export function carryBox(thing: BuiltModel): { at: Vec3; size: Vec3 } | null {
   const box = thing.failedStandIn;
   const unturned = (pose: Pose) => Array.isArray(pose?.q) && pose.q.length === 4 && NO_TURN.every((n, i) => pose.q[i] === n);
-  if (thing.yieldsToCarry !== true || thing.node !== undefined || thing.bones !== undefined || thing.folio !== undefined ||
+  if ((thing.yieldsToCarry !== true && thing.yieldsToCarry !== 'left') || thing.node !== undefined || thing.bones !== undefined || thing.folio !== undefined ||
       !unturned(thing.pose) || !carryPoint(thing.pose.p) || thing.pose.p.some(n => n !== 0) ||
       box?.is !== 'standin' || box.standIn !== true || box.part !== thing.part || box.unit !== thing.unit || box.piece !== thing.piece ||
       !unturned(box.pose) || !carryPoint(box.pose.p) || box.shape?.kind !== 'box' || !carryPoint(box.shape.size) || !box.shape.size.every(positive)) return null;

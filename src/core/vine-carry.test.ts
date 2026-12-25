@@ -127,3 +127,40 @@ it('releases while the cut loads, replaces the whole and can return to the same 
   drawer.show([], undefined);
   expect(drawer.rootsOf('vine')).toEqual([]);
 });
+
+it('restores the same placement when a sideways contact leaves and reports the x bounds', async () => {
+  const drawer = new ModelsDrawer('https://test.invalid/', async () => triangle());
+  const standing: BuiltModel = {
+    ...whole, yieldsToCarry: 'left',
+    failedStandIn: { ...whole.failedStandIn!, shape: { kind: 'box', size: [2, 6, 1] } },
+  };
+  // Keep the source loaded and present throughout so only the bent shape changes the bounds.
+  const idle: BuiltModel = { ...hand, file: standing.file, carryPress: [] };
+  const pressing = { ...idle, carryPress: hand.carryPress! };
+  drawer.show([idle, standing, twin], undefined);
+  await drawer.settled();
+  drawer.show([idle, standing, twin], undefined);
+  const mesh = drawer.rootsOf(standing.part)[0]?.getObjectByProperty('isMesh', true);
+  if (!(mesh instanceof Mesh)) throw new Error('Missing whole');
+  const rest = mesh.geometry;
+  drawer.takeMoved();
+  drawer.show([pressing, standing, twin], undefined);
+  const bounds = drawer.takeMoved();
+  expect(bounds).toHaveLength(2);
+  const p = mesh.geometry.getAttribute('position');
+  expect(p.getX(2)).toBeLessThan(1);
+  expect(p.getZ(2)).toBe(0);
+  expect(p.getX(1)).toBe(-1);
+  expect(Array.from(rest.getAttribute('position').array)).toEqual(corners);
+  drawer.show([idle, standing, twin], undefined);
+  expect(mesh.geometry).toBe(rest);
+  expect(drawer.takeMoved()).toEqual([...bounds].reverse());
+  const cut: BuiltModel = { ...sheet('vine'), piece: 'cut' };
+  delete cut.failedStandIn;
+  drawer.show([pressing, cut, twin], undefined);
+  const replacement = drawer.rootsOf(cut.part)[0]?.getObjectByProperty('isMesh', true);
+  if (!(replacement instanceof Mesh)) throw new Error('Missing cut');
+  expect(replacement.geometry).toBe(rest);
+  expect(Array.from(replacement.geometry.getAttribute('position').array)).toEqual(corners);
+  drawer.show([], undefined);
+});
