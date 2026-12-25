@@ -9,6 +9,8 @@ import { describe, expect, it } from 'vitest';
 import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { HINTS, HintWatch, type Hints } from '../../core/hint-line.ts';
 import { settle } from '../../hands/slot.ts';
+import { HANDS, handsOf, type HandName } from '../../hands/shapes.ts';
+import { gatherSystems } from '../../walk/systems.ts';
 import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { PIECES } from '../boardwalk/models.ts';
@@ -419,6 +421,114 @@ describe('the gate', () => {
       }
     }
   }
+
+  describe('two palms on the fitted disc', () => {
+    const of = makeWorld(sources, [...systems, ...gatherSystems().filter((s) => s.name === HANDS)]);
+    const home = buildOf<GateBuild>(sources, UNIT).disc.turnHomeDeg;
+    const take = of.table.free.find((row) => row.verb === 'pick up' && row.thing === 'stone')!;
+    const stoneOfHand = (state: WorldState) => handsOf(state).stones!.stones.find((s) => s.unit === 'boardwalk')!;
+
+    // Put one loose stone in reach of either palm, or inject an interruption while
+    // turning. The positions are synthetic; both systems and the grip edges are real.
+    function withStone(state: WorldState, held?: HandName): WorldState {
+      const slot = handsOf(state), part = slot.stones!, stone = stoneOfHand(state);
+      const at: Vec3 = [socket[0], socket[1], front];
+      const placed = held ? { ...stone, is: 'held' as const, hand: held, at: state.walker.hands[held].p } : { ...stone, at };
+      const stones = { ...part, stones: part.stones.map((s) => s === stone ? placed : s) };
+      return { ...state, slots: { ...state.slots, [HANDS]: { ...slot, stones } } };
+    }
+
+    const start = () => stateIn(UNIT, tableBefore(turn.id), of);
+    const discAndStone = (events: TickEvent[]) => actsIn(events).filter((id) => [take.id, turn.id, letGo!.id].includes(id));
+
+    it('uses a closing pair once, at the socket, not also for a loose pickup', () => {
+      const events: TickEvent[] = [];
+      let state = withStone(start());
+      for (const deg of [0, home - 5, home + 5]) {
+        state = tick(state, atSocket(state, deg, true), events, of);
+        expect(stoneOfHand(state).is).toBe('lies');
+      }
+      expect(slotOf(state)).toMatchObject({ disc: 'home', turnedDeg: home, rolledTicks: 0 });
+      expect(state.walker.table.at).toBe(turn.to);
+      expect(discAndStone(events)).toEqual([turn.id]);
+      expect(refusedIn(events)).toEqual([]);
+    });
+
+    for (const busy of ['main', 'other'] as const) {
+      const sign = busy === 'main' ? 1 : -1;
+      it('lets the ' + busy + ' hand take a stone alone, then waits for its release', () => {
+        const events: TickEvent[] = [];
+        let state = withStone(start());
+        state = tick(state, atSocket(state, 0, true, [busy]), events, of);
+        const grip = (deg: number, closed = true) => { state = tick(state, atSocket(state, sign * deg, closed), events, of); };
+        for (const deg of [0, 60, home + 5, 0]) {
+          grip(deg);
+          expect(stoneOfHand(state)).toMatchObject({ is: 'held', hand: busy });
+          expect(handsOf(state).hands[busy].holds).toBeNull();
+          expect(slotOf(state)).toMatchObject({ disc: 'fitted', turnedDeg: 0, handsDeg: null, turning: false, rolledTicks: 0 });
+          expect(state.walker.table.at).toBe(turn.from);
+          expect(discAndStone(events)).toEqual([take.id]);
+        }
+        grip(0, false);
+        expect(stoneOfHand(state)).toMatchObject({ is: 'flies', flownTicks: 0 });
+        grip(0);
+        expect(slotOf(state).handsDeg).not.toBeNull();
+        grip(home - 5);
+        expect(slotOf(state).turnedDeg).toBeCloseTo(sign * (home - 5), 6);
+        grip(home + 5);
+        expect(slotOf(state)).toMatchObject({ disc: 'home', turnedDeg: sign * home, rolledTicks: 0 });
+        expect(state.walker.table.at).toBe(turn.to);
+        expect(discAndStone(events)).toEqual([take.id, turn.id]);
+        expect(refusedIn(events)).toEqual([]);
+      });
+
+      it('rests at the last angle once if the ' + busy + ' palm becomes occupied', () => {
+        const events: TickEvent[] = [];
+        let state = start();
+        const grip = (deg: number, closed = true) => { state = tick(state, atSocket(state, sign * deg, closed), events, of); };
+        grip(0);
+        grip(60);
+        const angle = slotOf(state).turnedDeg;
+        expect(angle).toBeCloseTo(sign * 60, 6);
+        state = withStone(state, busy);
+        for (const deg of [home + 5, 120, 0]) {
+          grip(deg);
+          expect(slotOf(state)).toMatchObject({ disc: 'fitted', turnedDeg: angle, handsDeg: null, turning: false, rolledTicks: 0 });
+          expect(discAndStone(events)).toEqual([letGo!.id]);
+        }
+        grip(0, false);
+        grip(0);
+        expect(slotOf(state).turnedDeg).toBe(angle);
+        grip(home - 60 - 5);
+        expect(slotOf(state).turnedDeg).toBeCloseTo(sign * (home - 5), 6);
+        grip(home - 60 + 5);
+        expect(slotOf(state)).toMatchObject({ disc: 'home', turnedDeg: sign * home, rolledTicks: 0 });
+        expect(discAndStone(events)).toEqual([letGo!.id, turn.id]);
+        const cues = events.flatMap((e) => e.kind === 'cue' && e.from === letGo!.id ? [[e.cue, e.p]] : []);
+        expect(cues).toEqual(letGo!.cues.map((cue) => [cue, socket]));
+        expect(refusedIn(events)).toEqual([]);
+      });
+
+      it('respects a prior claim on the ' + busy + ' closing grip for that tick alone', () => {
+        const first = makeWorld(sources, [{
+          name: 'prior-claim', make: () => null,
+          step(slot, ctx) {
+            if (ctx.gripped[busy]) ctx.claimedGrip![busy] = true;
+            return slot;
+          },
+        }, ...systems]);
+        const events: TickEvent[] = [];
+        let state = stateIn(UNIT, tableBefore(turn.id), first);
+        state = tick(state, atSocket(state, 0, true), events, first);
+        expect(slotOf(state).handsDeg).toBeNull();
+        state = tick(state, atSocket(state, 45, true), events, first);
+        expect(slotOf(state).handsDeg).toBeCloseTo(45, 6);
+        expect(slotOf(state).turnedDeg).toBe(0);
+        expect(actsIn(events)).toEqual([]);
+        expect(refusedIn(events)).toEqual([]);
+      });
+    }
+  });
 
   it('turns the disc home with both hands, reports the turn once, and rolls the door aside by the ticks of the slot', () => {
     const start = stateIn(UNIT, tableBefore(turn.id));

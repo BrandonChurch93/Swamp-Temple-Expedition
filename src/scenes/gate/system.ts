@@ -16,6 +16,7 @@ import type { WalkSources } from '../../walk/sources.ts';
 import type { ActRow, FreeRow } from '../../walk/types.ts';
 import { actOf, areaOf, buildOf, grown, groundOf, movedBy, partOf, pointAt, shapeOf, solidOf, statesAfter, thingOf, within, type UnitBuild } from '../area.ts';
 import { makeCut, movingCut, reachCut, stepCut, type CutBuild, type CutSlot } from '../cut.ts';
+import { HANDS, type HandsSlot } from '../../hands/shapes.ts';
 import { handsNow, holding } from '../hands.ts';
 import { named } from '../named.ts';
 import type { ReachOf } from '../reach.ts';
@@ -241,12 +242,18 @@ function stepDisc(slot: GateSlot, tick: TickContext): GateSlot {
   const hands = handsNow(tick);
   // A closed grip is not a free hand. Pause at the last valid angle before the table would refuse the turn.
   const blocked = turn.needs?.riding?.some((tool) => tools[tool] !== 'rides');
-  if (at !== turn.from || blocked || !hands.every((h) => h.grips && within(socket, h.p))) {
+  // A loose stone is carried outside the table. Read last tick's hands, if installed,
+  // but use this tick's grip and position. An interrupted turn follows the ordinary release path.
+  const prior = tick.before.slots[HANDS] as HandsSlot | undefined;
+  const occupied = prior?.stones?.stones.some((stone) => stone.is === 'held');
+  if (at !== turn.from || blocked || occupied || !hands.every((h) => h.grips && !tick.claimedGrip?.[h.name] && within(socket, h.p))) {
     if (slot.handsDeg === null) return slot;
     // The hands let go before it locks: the disc comes to rest where it was turned to, and that is said once, at the socket.
     if (slot.turning && letGo && at === turn.from) tick.act({ verb: letGo.verb, ...(letGo.thing === undefined ? {} : { thing: letGo.thing }) }, { p: centre });
     return { ...slot, handsDeg: null, turning: false };
   }
+  // Once both palms engage, a closing grip cannot also pick something up later this tick.
+  if (tick.claimedGrip) for (const h of hands) if (tick.gripped[h.name]) tick.claimedGrip[h.name] = true;
   const handsDeg = (Math.atan2(hands[1].p[1] - hands[0].p[1], hands[1].p[0] - hands[0].p[0]) * 180) / Math.PI;
   if (slot.handsDeg === null) return { ...slot, handsDeg };
   const turnedDeg = slot.turnedDeg + turnBetween(slot.handsDeg, handsDeg);
