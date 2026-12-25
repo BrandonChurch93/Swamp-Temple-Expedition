@@ -980,14 +980,18 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const gripped = { main: inputs.grip.main && !before.walker.grip.main, other: inputs.grip.other && !before.walker.grip.other };
   const claimedGrip: Partial<Record<HandName, true>> = {};
   for (const s of world.systems) {
+    function evaluate(input: Input, palm?: Vec3): StepResult {
+      return input.verb === 'pick up' && input.thing && palm && !deck
+        ? pickUpAtGrip(input.thing, { system: s, tick: ctx, palm, floors, stops, holes, waters })
+        : stepTable(world.table, table, input);
+    }
     const ctx: TickContext = {
       world, seed: before.seed, tick, inputs, before, walker, gripped, letGo, claimedGrip,
       table: () => table,
       stream: streamOf(before.seed, s.name, `tick/${tick}`),
+      canPickUp: (thing, palm) => evaluate({ verb: 'pick up', thing }, palm).ok,
       act(input: Input, where?: { p?: Vec3; met?: string }): StepResult {
-        const r = input.verb === 'pick up' && input.thing && where?.p && !deck
-          ? pickUpAtGrip(input.thing, { system: s, tick: ctx, palm: where.p, floors, stops, holes, waters })
-          : stepTable(world.table, table, input);
+        const r = evaluate(input, where?.p);
         if (r.ok) table = r.walker;
         else events.push({ kind: 'refused', system: s.name, what: `${input.verb}${input.thing === undefined ? '' : ` ${input.thing}`}`, why: r.why ?? '' });
         for (const event of r.events) events.push({ kind: 'table', ...(r.act === undefined ? {} : { act: r.act }), event });

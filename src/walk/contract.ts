@@ -288,6 +288,9 @@ export interface TickContext {
   readonly claimedGrip?: Partial<Record<HandName, true>>;
   /** The state of the table now: the acts taken earlier in this tick are in it. */
   table(): Walker;
+  /** Checks a competing grip against the current table and floor without committing
+   * a step or reporting events. Only act can put the thing in a hand. */
+  canPickUp?(thing: string, palm: Vec3): boolean;
   /** A stream of this system's own, new for this tick. `part` names a second one under it. */
   stream(part?: string): Stream;
   /**

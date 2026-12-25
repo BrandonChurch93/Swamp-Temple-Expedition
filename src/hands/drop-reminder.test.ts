@@ -7,6 +7,8 @@ import type { Input, Walker, WalkTable } from '../walk/types.ts';
 import { wordsMade } from './messages.ts';
 import { buildOf } from './numbers.ts';
 import { fadeTicksOf, letterHeightOf } from './numbers.ts';
+import { gapToThing, gripPoint } from './places.ts';
+import { systems } from './systems.ts';
 import { ticksUntil, Walk } from './testing.ts';
 
 const walk = { verb: 'walk' };
@@ -252,6 +254,138 @@ it('uses the first eligible fixed tick after a local cut, not the release tick',
   h.tick();
   expect(h.hands.messages.find(m => m.id === line)?.showing).toBe(true);
   expect(h.hands.messages.find(m => m.id === line)?.shownTicks).toBe(0);
+});
+
+describe('Simultaneous grips at a floor join', () => {
+  type Tool = 'machete' | 'lantern';
+  // Only the table crosses the join. The test path under the stationary walker
+  // is dry and level. The narrow post clears the body and obstructs just one palm.
+  function setup(id: Tool, mode: 'join' | 'local' | 'claimed' | 'nearer' | 'water' = 'join') {
+    const post: import('../walk/contract.ts').System<Vec3> = {
+      name: 'test post',
+      make: ({ walker }) => [...walker.feet],
+      step(slot, tick) {
+        if (mode === 'claimed' && tick.gripped.main && tick.gripped.other) tick.claimedGrip!.other = true;
+        return slot;
+      },
+      moving([x, y, z]) {
+        return {
+          shapes: [{ id: 'post', solid: true, touch: false,
+            shape: { kind: 'box', centre: [x + 0.27, y + 0.5, z], size: [0.02, 1, 0.08], turnYDeg: 0 } }],
+          waters: mode === 'water' ? [{ id: 'channel',
+            shape: { kind: 'box', centre: [x + 0.025, y, z], size: [0.01, 0.2, 0.08], turnYDeg: 0 } }] : [],
+          floors: [],
+        };
+      },
+    };
+    // Use the installed hands themselves: a wrapper is not a certified floor grip.
+    const h = new Walk({ hands: [post, ...systems] }).to('landing.dock');
+    const feet = h.state.walker.feet;
+    const [x, y, z] = feet;
+    function leave(thing: Tool, dx: number) {
+      const owner = thing === 'machete' ? 'main' : 'other';
+      const at: Vec3 = [x + dx, y + 0.12, z];
+      h.scene({ verb: 'take', thing });
+      expect(h.hands.hands[owner].holds).toBe(thing);
+      h.tick({ [owner]: { at, closed: true } }).tick({ [owner]: { at, closed: false } });
+      expect(h.table.tools[thing]).toBe('down');
+      expect(h.table.lies[thing]).toBe('landing.dock');
+      const tool = h.world.table.tools.find(t => t.id === thing)!;
+      const pose = h.hands.things[thing].pose!;
+      expect(pose.p[0]).toBeCloseTo(at[0], 9);
+      expect(pose.p[2]).toBeCloseTo(z, 9);
+      return gripPoint(h.world, tool, pose);
+    }
+    const clear = leave(id, 0.05);
+    const peer = mode === 'nearer' ? leave('lantern', -0.05) : clear;
+    const blocked: Vec3 = [x + 0.35, clear[1], z];
+    if (mode !== 'local') h.scene(walk);
+    h.wait(ticksUntil(h.world, h.world.table.numbers.dropSeconds) + 1);
+    expect(h.told.said.every(r => r.ok)).toBe(true);
+    expect(h.table.at).toBe(mode === 'local' ? 'landing.dock' : 'landing.run');
+    expect(h.state.walker.feet).toEqual(feet);
+    expect(h.state.walker.waterYM).toBeNull();
+    expect(h.hands.messages.find(m => m.id === id + '.dropped')?.showing).toBe(true);
+    expect(step(h.world.table, h.table, { verb: 'pick up', thing: id }).ok).toBe(mode === 'local');
+    const tool = h.world.table.tools.find(t => t.id === id)!;
+    for (const palm of [blocked, peer]) {
+      expect(gapToThing(h.world, tool, h.hands.things[id].pose!, palm)).toBeLessThanOrEqual(buildOf(h.world).reachM);
+    }
+    const mark = h.events.length;
+    const close = (main: Vec3, other: Vec3) => h.tick({ main: { at: main, closed: true }, other: { at: other, closed: true } });
+    function check(thing: Tool, held: 'main' | 'other' | null, since = mark) {
+      const events = h.events.slice(since);
+      const dropped = thing + '.dropped';
+      const refused = events.filter(e => e.kind === 'refused' && e.what === 'pick up ' + thing);
+      const changes = events.flatMap(e => e.kind === 'table' ? [e.event] : []).filter(e =>
+        (e.kind === 'tool' && e.tool === thing) || (e.kind === 'message' && e.id === dropped));
+      expect(refused).toEqual(held ? [] : [expect.objectContaining({ system: 'hands', why: expect.stringContaining('landing.dock') })]);
+      expect(changes).toEqual(held ? [
+        { kind: 'tool', tool: thing, place: 'hand', how: 'picked up' },
+        { kind: 'message', id: dropped, change: 'clears' },
+      ] : []);
+      expect(h.table.tools[thing]).toBe(held ? 'hand' : 'down');
+      expect(h.table.seconds[thing]).toBe(held ? 0 : h.world.table.numbers.dropSeconds);
+      expect(h.table.lies[thing]).toBe(held ? undefined : 'landing.dock');
+      expect(h.hands.messages.find(m => m.id === dropped)?.showing).toBe(!held);
+      expect(h.hands.hands.main.holds === thing).toBe(held === 'main');
+      expect(h.hands.hands.other.holds === thing).toBe(held === 'other');
+      if (held) expect(h.hands.things[thing]).toMatchObject({ place: 'hand', lastHand: held, loose: false });
+    }
+    return { h, clear, blocked, peer, close, check };
+  }
+
+  for (const id of ['machete', 'lantern'] as const) {
+    it('lifts the ' + id + ' once with the unobstructed second palm and clears its words', () => {
+      const { clear, blocked, close, check } = setup(id);
+      close(blocked, clear).tick();
+      check(id, 'other');
+    });
+  }
+
+  it('keeps first choice when both paths are clear, even if the other palm is closer', () => {
+    const { clear, close, check } = setup('lantern');
+    close([clear[0] + 0.1, clear[1], clear[2]], clear);
+    check('lantern', 'main');
+  });
+
+  it('keeps first choice when only the second palm is obstructed', () => {
+    const { clear, blocked, close, check } = setup('machete');
+    close(clear, blocked);
+    check('machete', 'main');
+  });
+
+  it('reports two blocked palms once, waits for a new edge and then accepts the other palm', () => {
+    const { h, clear, blocked, close, check } = setup('machete');
+    close(blocked, [blocked[0] - 0.02, blocked[1], blocked[2]]);
+    h.tick({ other: { at: clear } });
+    check('machete', null);
+    h.tick({ other: { closed: false } });
+    const mark = h.events.length;
+    h.tick({ other: { closed: true } });
+    check('machete', 'other', mark);
+  });
+
+  for (const mode of ['claimed', 'water'] as const) {
+    it('does not borrow an ineligible second palm: ' + mode, () => {
+      const { clear, blocked, close, check } = setup('lantern', mode);
+      close(blocked, clear).tick();
+      check('lantern', null);
+    });
+  }
+
+  it('preserves ordinary pickup in the drop place', () => {
+    const { clear, blocked, close, check } = setup('lantern', 'local');
+    close(blocked, clear);
+    check('lantern', 'main');
+  });
+
+  it('lets the other palm choose a nearer lantern without losing the original refusal', () => {
+    const { blocked, peer, close, check } = setup('machete', 'nearer');
+    close(blocked, peer).tick();
+    check('machete', null);
+    check('lantern', 'other');
+  });
 });
 
 describe('Dropped things in one direction', () => {

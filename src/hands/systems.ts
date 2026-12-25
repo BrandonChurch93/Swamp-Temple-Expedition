@@ -26,8 +26,10 @@ function takeOf(world: World, id: string, at: string): { verb: string; thing?: s
   return row ? { verb: row.verb, ...(row.thing === undefined ? {} : { thing: row.thing }) } : null;
 }
 
+type GripReports = Map<string, 'reported' | 'deferred'>;
+
 /** A closing hand takes the nearest thing within reach that the table lets it have. Returns the slot with the thing in the hand, or the slot as it was. */
-function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<string>, stones: StonesPart | undefined): HandsSlot {
+function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: GripReports, stones: StonesPart | undefined): HandsSlot {
   const { world } = tick;
   const n = buildOf(world);
   const table = tick.table();
@@ -49,9 +51,17 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<st
   for (const { tool } of near) {
     const place = table.tools[tool.id];
     const input = place === 'found' ? takeOf(world, tool.id, table.at) : { verb: place === 'rides' ? 'hold' : 'pick up', thing: tool.id };
-    // An act is reported once: where both hands close on one thing in the same tick, the second asks nothing again.
-    if (!input || asked.has(tool.id)) continue;
-    asked.add(tool.id);
+    if (!input || asked.get(tool.id) === 'reported') continue;
+    // The first palm can be behind a post even though both are close enough.
+    // Let the second try in its own distance order, not in the first hand's order.
+    if (place === 'down' && tool.hands === 1 && hand === 'main' && tick.gripped.other &&
+        !tick.claimedGrip?.other && slot.hands.other.holds === null && slot.journal?.hand !== 'other' &&
+        !stoneIn(stones, 'other') && tick.canPickUp && !tick.canPickUp(tool.id, at) &&
+        tick.canPickUp(tool.id, slot.hands.other.pose.p)) {
+      asked.set(tool.id, 'deferred');
+      continue;
+    }
+    asked.set(tool.id, 'reported');
     if (!tick.act(input, { p: at }).ok) continue;
     const hands = { ...slot.hands };
     for (const h of tool.hands > 1 ? HAND_NAMES : [hand]) hands[h] = { ...hands[h], holds: tool.id };
@@ -191,7 +201,7 @@ const hands: System<HandsSlot> = {
     if (journal) slot.journal = journal;
     // The stones in the air fly first, each by this one tick; one that is let go below flies from the next tick.
     let stones = before.stones === undefined ? undefined : flown(before.stones, tick);
-    const asked = new Set<string>();
+    const asked: GripReports = new Map();
     for (const hand of HAND_NAMES) {
       if (journal?.hand === hand) continue;
       const held = slot.hands[hand].holds;
@@ -211,6 +221,13 @@ const hands: System<HandsSlot> = {
         if (held !== null) slot = open(slot, hand, tick);
         if (stones !== undefined) stones = letGo(stones, hand, tick);
       }
+    }
+    // A nearer thing may have won the other palm. Report the original miss once,
+    // but never turn a deferred miss into a pickup after the table has changed.
+    for (const [thing, report] of asked) {
+      if (report !== 'deferred' || tick.table().tools[thing] !== 'down') continue;
+      const p = slot.hands.main.pose.p;
+      if (tick.canPickUp?.(thing, p) === false) tick.act({ verb: 'pick up', thing }, { p });
     }
     const settled = settle(tick.world, slot, tick.walker, tick.table(), false, true);
     const next = withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
