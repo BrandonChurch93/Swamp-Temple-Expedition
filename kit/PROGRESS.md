@@ -123,6 +123,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 25, 6:52 AM MT. Verify the running version and preserve a first uninterrupted private visit or its first stop. Separately secure a test setup that can load the real scene systems and drawings. The new lantern case is in review, not run or deployed.
 - Open step: Dec 25, 7:51 AM MT. Confirm the running version and retain the first uninterrupted private visit, or its first stop. Separately check the fixed-tick correction in the actual hand and scene systems. The numerical departures used the preceding review, not this correction.
 - Open step: Dec 25, 8:50 AM MT. Preserve the first unaided private visit through departure and a visible restart, or its first stop. The corrected lantern deadlines now hold in two simulations. Check a release near the plank edge, a return with occupied hands and the curtain swing separately.
+- Open step: Dec 25, 9:49 AM MT. Preserve the first unaided private visit, or its first stop. Independently review the Crossing stair change, then compare it in motion at the two angles that stalled the runner. No gameplay merge or new deployment yet.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -543,6 +544,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 25, 6:52 AM MT. Verified the saved bytes and media details of both unmarked stills (Boardwalk after the cut and open Gate, 320×180) and silent Preview 06 (960×540, 30 fps, 20,576 frames). Earlier stepped walk with stand-ins, not the review or an unaided visit.
 - Dec 25, 7:51 AM MT. Confirmed the bytes, sizes and media details of the latest unmarked Boardwalk and open Gate stills (320×180) and Preview 06. The silent stepped walk runs 20,576 frames at 960×540, 30 fps. Earlier stand-ins, not the timer change or live play.
 - Dec 25, 8:50 AM MT. The latest unmarked stills remain the earlier Boardwalk and open Gate. Preview 06 remains the silent, stepped walk with stand-ins. No frame was drawn for the grip study.
+- Dec 25, 9:49 AM MT. Latest Pictures 1 and 2: Boardwalk after the vines part and the open Gate, both unmarked. Preview 06: Whole Experience, silent stepped walk. All show earlier stand-ins, not the stair change.
 
 ## Clock
 
@@ -853,6 +855,7 @@ none
 - Dec 25, 6:52 AM MT. Check the exact swing on which the lantern returns. The swing is considered first. A continuing sweep must not count again. Keep the normal scene discovery and the real hand system in the test; a substitute cannot clear it.
 - Dec 25, 7:51 AM MT. Use the configured clock only for a full tick from an exact tick boundary. The hand that makes room and the returning tool must agree. Keep genuinely short waits short. Never add a tolerance to the deadline or change the configured delays.
 - Dec 25, 8:50 AM MT. Measure from the release, not the start. A closed grip first takes control of the preset lantern. Opening on the next tick starts its clock at zero. Test a small change at the deck edge before inferring what a visitor can reach.
+- Dec 25, 9:49 AM MT. Keep the width of support beside the Crossing stairs. Reducing the join from 50 to 48 mm would lose 2 mm on each side. Instead start the stairs 20 mm nearer the water under the deck. Do not increase the height the walker can step.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1918,6 +1921,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - The Boardwalk check needs more than its direct imports. Its fixtures load drawings and systems across scenes. Do not run a stripped version, lift any holds or treat an import list as a cleared environment. QA 4, 9–11, 17 and 19 remain open.
 - The old test clock repeated the same addition as the game. Exercise the corrected clock independently on the new review: ticks 179/180 and 479/480 from loss or drop, the Boardwalk refusal before return, and the full-hand return. Check ordinary waits too. Keep QA 4, 9–11, 17 and 19 open.
 - The lantern check covered the deck centre and a point far beyond the map, not a natural drop over the edge. Check a nearby pair against actual floors, seams, belt and grip. Still due: occupied-hand return, curtain refusal on the return tick and a new swing, other waits, required suites and an unaided visit. QA 4, 9–11, 17 and 19 stay open.
+- Near-edge releases, a return with full hands, curtain refusal and a fresh swing now checked in simulation on the parent. The stair change has geometry evidence only. Check both directions, switching speed, side edges, the bottom, wading, setbacks and no skipped levels. Keep the required suites and visitor checks open, including QA 4, 9–11, 17 and 19.
 
 ## Review items not done
 
@@ -2015,6 +2019,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 25, 6:52 AM MT. Both review assignments closed. GitHub readback and focused static checks finished. No project test, visitor session, gameplay merge, deployment, GPU submission, render or paid call this turn. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake remains active.
 - Dec 25, 7:51 AM MT. Isolated table observation closed, receipts checked. Both timing advisers and the numerical runner are idle. The separate review and static comparison finished. No project suite, browser, visitor, gameplay merge, deployment, GPU submission, render or paid call. Earlier GPU cost and shutdown UNKNOWN.
 - Dec 25, 8:50 AM MT. First launcher stopped before the game ran. Separate grip observation finished. Checked the saved events and samples without replay. All orders closed. No browser, gameplay merge, deployment, new GPU work, render or paid call. Earlier GPU shutdown and charges UNKNOWN.
+- Dec 25, 9:49 AM MT. Both numerical observations ended with unchanged inputs. Arithmetic review and separate stair proposal finished. All orders closed. No suite, visitor session, deployment, new GPU work, render or paid call. Earlier GPU shutdown and charges UNKNOWN.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2456,6 +2461,21 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 25, 8:50 AM MT | DOCK4329C-D | Checked the separate grip plan and its exact prepared inputs before release. Idle. |
 | baobab4328_runner | Dec 25, 8:50 AM MT | DOCK4329C-N | One observation of two grip releases using the review's hand and scene systems. Returned the records. Idle. |
 | Lead | Dec 25, 8:50 AM MT | DOCK4329C | Verified the recorded steps, event order, timer, fade and return. Measured a near-edge comparison from the layout only. |
+| larch4273_reader | Dec 25, 9:07 AM MT | REED4330-I | Conditional eligibility for preparation only. Independently matched the production inventories. No launch. |
+| baobab4328_runner | Dec 25, 9:09 AM MT | REED4330-N | Prepare a separate moving comparison using only checked input copies. No game execution pending independent review. |
+| larch4273_reader | Dec 25, 9:12 AM MT | REED4330-P | Text view truncated a long line. Review stopped without a ruling; no observed mismatch. |
+| larch4273_reader | Dec 25, 9:14 AM MT | REED4330-F | Readable copy and original equivalent. Independently matched all declared inputs and reviewed guard and scripts. No execution. |
+| baobab4328_runner | Dec 25, 9:15 AM MT | REED4330-N-RELEASE | One bounded observation of moving drops and distinct tool interactions, not a project suite or visitor. |
+| Lead | Dec 25, 9:22 AM MT | REED4330 | Both roles returned. Checked the sealed outputs, moving positions, step counts, order of events and reminder boundaries without replay. Closed. |
+| larch4273_reader | Dec 25, 9:29 AM MT | FORD4330-I | Cleared a separate Crossing descent preparation subject to exact input checks. No launch. |
+| baobab4328_runner | Dec 25, 9:30 AM MT | FORD4330-N | Prepare an isolated comparison of running and walking down the Crossing stairs. No game execution pending independent checks. |
+| larch4273_reader | Dec 25, 9:32 AM MT | FORD4330-P | Check the complete Crossing inputs, scripts and limits. Inert copies only. |
+| larch4273_reader | Dec 25, 9:33 AM MT | FORD4330-F | The first review lacked the exact appointment text. Supplied it for the remaining seal and script checks. No launch. |
+| baobab4328_runner | Dec 25, 9:34 AM MT | FORD4330-N-RELEASE | Independent review complete. One sealed numerical observation of the Crossing from the broken end, no changes to the game. |
+| Lead | Dec 25, 9:38 AM MT | FORD4330 | Both assignments closed. Checked the saved steps and events. At both 2.5° offsets, running moved the walker sideways for 44 pushes without descending. Walking recovered. |
+| larch4273_reader | Dec 25, 9:40 AM MT | SILL4330-I | Independently challenge a narrower overlap on the stairs. Arithmetic only. No execution. |
+| larch4273_reader | Dec 25, 9:49 AM MT | SILL4330-J | Checked the alternative stair start by arithmetic. Both reviews closed. No game execution. Idle. |
+| Lead | Dec 25, 9:49 AM MT | SILL4330 | Compared support by direction and edge. Verified the separate review change on GitHub. No launch order remains. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2602,6 +2622,7 @@ none
 - Dec 25, 2026, 6:52 AM MT. Fetched and merged main at 673943eab2822be03e961f92c9666c5730b30cb6. Test-only review agent/visit-curtain-return at 870293522178322c48c7f49fe48e1100f4b8066d, sole parent 68118ba208e9d9c2ff56dc53c88569512f1107f9, tree 61e91f8a52b532e324780528c7c105762dc8c18f. Records only on main.
 - Dec 25, 2026, 7:51 AM MT. Main fetched and merged at 2bae292bd157ced5d53cb16512b52f8976186527. Review agent/visit-hand-time at f03daba40e8d16785739b7ed7fbcf51a39b7ea73, sole parent 870293522178322c48c7f49fe48e1100f4b8066d, tree 69c40102f16d9cdd4801bac68551753111944a5e. Records only on main.
 - Dec 25, 2026, 8:50 AM MT. Fetched and merged main at f8281f36b37c3d0c085fd663dfdcae7d3fc8909c. Verified agent/visit-hand-time at f03daba40e8d16785739b7ed7fbcf51a39b7ea73. Records only on main. No change to gameplay or the private site.
+- Dec 25, 2026, 9:49 AM MT. Fetched and merged main at 657f5872ebb9be1a7037b1cac6e1f84891566345. Verified agent/visit-crossing-step at 5eb039e1918af8909b15f8f86ada796ed20da81d, sole parent f03daba40e8d16785739b7ed7fbcf51a39b7ea73. Only the stair trim and its note changed. Records only on main.
 
 ## Session log
 
@@ -6702,6 +6723,16 @@ Earlier entries preserved:
 - MEASURED from the layout only: at bend 2 with the body 0.36 m left of centre, a 0.14 m lateral hand change spans 0.06 m inside to 0.08 m outside the plank. This is a candidate for a later controlled comparison, not an observation of a visitor or a tested drop.
 - The first consented, private recording must start before readiness or Begin. Keep it unassisted through departure, accepted restart and a visibly fresh Landing, or through the first stop with the last action and result. Keep build, device, input and Mountain Time together. Served version, unaided finish, headset and ETA UNKNOWN.
 - Still due on this review after independent clearance: 406 quick and 95 slow files, including the 18 movement and performer files. Run each slow file alone with VITEST_MAX_WORKERS=1. No old result substitutes. No change to quality scores or approvals. Clock paused at 95.955078 of 156 hours, 60.044922 left. ElevenLabs 1,937 of 3,000. Handoff: out/work/dec19-0905-instruments/resume4329.md.
+
+### Dec 25, 2026, 9:49 AM MT · The lantern at the edge and a catch on the Crossing stairs
+
+- Phase 2. Two bounded observations on f03daba40e8d16785739b7ed7fbcf51a39b7ea73, 60 ticks per second. Neither ran the proposed stair change. The recorded hand and scene events are not visitor or headset evidence.
+- Six centimetres inside the bend the lantern rested and gave a reminder 180 ticks after release. Picking it up cleared the reminder. Eight centimetres outside, it gave no reminder, returned to the belt at 480 and went back in hand at 483.
+- With a deliberately distant drop at the curtain, swings at 476 and 478 counted. At 480 the curtain refused the swing before the return. Continuing the motion at 481 did not count. A fresh swing at 483 opened the way. The idol returned at 480 with both hands busy: the machete went away and the lantern stayed in hand.
+- From the Boardwalk end, running at either 2.5° offset slid the walker sideways for pushes 17–60 without descending. The proposed stride missed a level, asking for 37.5 cm instead of the allowed 25 cm. Switching to a walk after 24 pushes cleared the catch on push 25. Reaching bed height does not prove entry into the water.
+- Review only: changing the hidden start from 0.55 to 0.57 m removes the extra deck connection, keeping 28 side and four bed connections. The first exposed tread is 60 mm deep, then six of 90 mm, against a 43.33 mm dry running tick. Of 9,100 starting offsets in each direction, 100 skipped a level before and none after in the geometry calculation. No playthrough inferred.
+- Next: independent review and a new movement comparison before integration. Preserve the first consented private visit from before Begin through departure and a visibly fresh Landing after restart, or first stop with last action and result. Served revision, unaided finish, headset and ETA UNKNOWN.
+- After clearance, 406 quick and 95 slow files remain due, including 18 movement and performer files. Each slow file alone with VITEST_MAX_WORKERS=1. Quality paused at 95.955078 of 156 hours, 60.044922 left. ElevenLabs 1,937 of 3,000. Handoff: out/work/dec19-0905-instruments/resume4330.md.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
