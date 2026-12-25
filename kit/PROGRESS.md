@@ -122,6 +122,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 25, 5:59 AM MT. Obtain one uninterrupted private visit on an identified build, or its first stop. Verify the test environment independently first. The missing-tool change is separate for review. Neither setup checks nor table cases establish visitor play.
 - Open step: Dec 25, 6:52 AM MT. Verify the running version and preserve a first uninterrupted private visit or its first stop. Separately secure a test setup that can load the real scene systems and drawings. The new lantern case is in review, not run or deployed.
 - Open step: Dec 25, 7:51 AM MT. Confirm the running version and retain the first uninterrupted private visit, or its first stop. Separately check the fixed-tick correction in the actual hand and scene systems. The numerical departures used the preceding review, not this correction.
+- Open step: Dec 25, 8:50 AM MT. Preserve the first unaided private visit through departure and a visible restart, or its first stop. The corrected lantern deadlines now hold in two simulations. Check a release near the plank edge, a return with occupied hands and the curtain swing separately.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -541,6 +542,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 25, 5:59 AM MT. Matched both earlier unmarked stills (Boardwalk and open Gate) and Preview 06 to the saved sizes and hashes. Silent stepped walk, 960×540 at 30 fps, 20,576 frames. Stand-ins remain. No picture of the latest review.
 - Dec 25, 6:52 AM MT. Verified the saved bytes and media details of both unmarked stills (Boardwalk after the cut and open Gate, 320×180) and silent Preview 06 (960×540, 30 fps, 20,576 frames). Earlier stepped walk with stand-ins, not the review or an unaided visit.
 - Dec 25, 7:51 AM MT. Confirmed the bytes, sizes and media details of the latest unmarked Boardwalk and open Gate stills (320×180) and Preview 06. The silent stepped walk runs 20,576 frames at 960×540, 30 fps. Earlier stand-ins, not the timer change or live play.
+- Dec 25, 8:50 AM MT. The latest unmarked stills remain the earlier Boardwalk and open Gate. Preview 06 remains the silent, stepped walk with stand-ins. No frame was drawn for the grip study.
 
 ## Clock
 
@@ -850,6 +852,7 @@ none
 - Dec 25, 5:59 AM MT. A tool out of reach still blocks the first vine curtain. Do not tell the walker to pick it up until it is available. Keep the other tool's message independent. No change to the three-second reminder or eight-second return.
 - Dec 25, 6:52 AM MT. Check the exact swing on which the lantern returns. The swing is considered first. A continuing sweep must not count again. Keep the normal scene discovery and the real hand system in the test; a substitute cannot clear it.
 - Dec 25, 7:51 AM MT. Use the configured clock only for a full tick from an exact tick boundary. The hand that makes room and the returning tool must agree. Keep genuinely short waits short. Never add a tolerance to the deadline or change the configured delays.
+- Dec 25, 8:50 AM MT. Measure from the release, not the start. A closed grip first takes control of the preset lantern. Opening on the next tick starts its clock at zero. Test a small change at the deck edge before inferring what a visitor can reach.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1914,6 +1917,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Test the combined review on a separately cleared setup. At the curtain distinguish an item left on the dock, one still retrievable and one lost. Check the last tick before return and the next legal cut. Preserve the unaided original first; no prompts to the visitor.
 - The Boardwalk check needs more than its direct imports. Its fixtures load drawings and systems across scenes. Do not run a stripped version, lift any holds or treat an import list as a cleared environment. QA 4, 9–11, 17 and 19 remain open.
 - The old test clock repeated the same addition as the game. Exercise the corrected clock independently on the new review: ticks 179/180 and 479/480 from loss or drop, the Boardwalk refusal before return, and the full-hand return. Check ordinary waits too. Keep QA 4, 9–11, 17 and 19 open.
+- The lantern check covered the deck centre and a point far beyond the map, not a natural drop over the edge. Check a nearby pair against actual floors, seams, belt and grip. Still due: occupied-hand return, curtain refusal on the return tick and a new swing, other waits, required suites and an unaided visit. QA 4, 9–11, 17 and 19 stay open.
 
 ## Review items not done
 
@@ -2010,6 +2014,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 25, 5:59 AM MT. All three assignments closed. The isolated restart setup stopped before game evaluation. The review and its static comparison finished. No project tests, gameplay merge, deployment, GPU submission, render or paid call this turn. Earlier GPU shutdown and cost UNKNOWN.
 - Dec 25, 6:52 AM MT. Both review assignments closed. GitHub readback and focused static checks finished. No project test, visitor session, gameplay merge, deployment, GPU submission, render or paid call this turn. Earlier GPU shutdown and cost UNKNOWN. The 15-minute wake remains active.
 - Dec 25, 7:51 AM MT. Isolated table observation closed, receipts checked. Both timing advisers and the numerical runner are idle. The separate review and static comparison finished. No project suite, browser, visitor, gameplay merge, deployment, GPU submission, render or paid call. Earlier GPU cost and shutdown UNKNOWN.
+- Dec 25, 8:50 AM MT. First launcher stopped before the game ran. Separate grip observation finished. Checked the saved events and samples without replay. All orders closed. No browser, gameplay merge, deployment, new GPU work, render or paid call. Earlier GPU shutdown and charges UNKNOWN.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2447,6 +2452,10 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 25, 7:51 AM MT | BAOBAB4328 / DELTA4328-I | Reviewed the observation plan and separately challenged clock rounding and the occupied-hand check. Idle. |
 | aspen4273_reader | Dec 25, 7:51 AM MT | DELTA4328-A | Returned proposed cases for the two disc deadlines. Idle. |
 | Lead | Dec 25, 7:51 AM MT | DELTA4328-C | Verified parent receipts, isolated the late tick, made a separate review and checked the exact GitHub files. No execution of the correction. |
+| tupelo4329_runner | Dec 25, 8:50 AM MT | TUPELO4329-R | Launcher could not start the numerical study. No game result. Idle, no repeat. |
+| larch4273_reader | Dec 25, 8:50 AM MT | DOCK4329C-D | Checked the separate grip plan and its exact prepared inputs before release. Idle. |
+| baobab4328_runner | Dec 25, 8:50 AM MT | DOCK4329C-N | One observation of two grip releases using the review's hand and scene systems. Returned the records. Idle. |
+| Lead | Dec 25, 8:50 AM MT | DOCK4329C | Verified the recorded steps, event order, timer, fade and return. Measured a near-edge comparison from the layout only. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2592,6 +2601,7 @@ none
 - Dec 25, 2026, 5:59 AM MT. Fetched and merged main at 05204deb0951ced21b0bdd4682a19ddd79517c9c. New separate review agent/visit-missing-tool at 68118ba208e9d9c2ff56dc53c88569512f1107f9, sole parent 6bd583c89671270061d1d16511797a2d5545d358, tree 5e77c73bb32b416278f158915612ec60b1d8b57c. Records only on main.
 - Dec 25, 2026, 6:52 AM MT. Fetched and merged main at 673943eab2822be03e961f92c9666c5730b30cb6. Test-only review agent/visit-curtain-return at 870293522178322c48c7f49fe48e1100f4b8066d, sole parent 68118ba208e9d9c2ff56dc53c88569512f1107f9, tree 61e91f8a52b532e324780528c7c105762dc8c18f. Records only on main.
 - Dec 25, 2026, 7:51 AM MT. Main fetched and merged at 2bae292bd157ced5d53cb16512b52f8976186527. Review agent/visit-hand-time at f03daba40e8d16785739b7ed7fbcf51a39b7ea73, sole parent 870293522178322c48c7f49fe48e1100f4b8066d, tree 69c40102f16d9cdd4801bac68551753111944a5e. Records only on main.
+- Dec 25, 2026, 8:50 AM MT. Fetched and merged main at f8281f36b37c3d0c085fd663dfdcae7d3fc8909c. Verified agent/visit-hand-time at f03daba40e8d16785739b7ed7fbcf51a39b7ea73. Records only on main. No change to gameplay or the private site.
 
 ## Session log
 
@@ -6682,6 +6692,16 @@ Earlier entries preserved:
 - MEASURED: compared the parent with the seven changed files read back from GitHub (+83/−12). Strict TypeScript 5.9.3, same 303 roots and 1,140 inputs on each side, zero diagnostics. No check runs, statuses or deployments reported. All 406 quick and 95 slow files including the 18 movement and performer files remain due on the exact review. Each slow file alone with VITEST_MAX_WORKERS=1 after independent clearance. No stripped fixtures, stopped actions or borrowed results.
 - Preserve the first consented, unaided private original from before readiness or Begin through departure, accepted restart and visible fresh Landing, or first stop with the last action and result. Same build, input, device and Mountain Time. Served version, unaided finish, headset and ETA UNKNOWN.
 - Quality paused at 95.955078 of 156 hours, 60.044922 left. Verified 69 distinct charges and all running totals: 1,937 of 3,000 ElevenLabs credits. No new score. Handoff: out/work/dec19-0905-instruments/resume4328.md.
+
+### Dec 25, 2026, 8:50 AM MT · Boardwalk: release, reminder and return
+
+- Phase 2. The first launcher exited before the game ran. It reported no working provider and could not start curl. No result from that attempt and no rerun. A different, separately reviewed study used a verified native runtime and ordinary grip inputs on f03daba40e8d16785739b7ed7fbcf51a39b7ea73. No project suite, page or drawing.
+- MEASURED in simulation only: two Boardwalk presets, seed 1936, all 15 systems, one step at a time at 60 Hz. Closed grip on tick 1, opened on 2. Both clocks started at zero on release. Checked the unchanged inputs, 23 saved samples, final states and ordered events independently without replay.
+- On the second bend the lantern rested on the planks. No reminder after 179 ticks. “Pick up your lantern.” became active once at 180 (3 s). A new grip picked it up three ticks later and cleared the active reminder. The fade had 35 ticks left then, one at tick 219 and none at 220. No second reminder.
+- With no supporting floor the lantern stayed lost without a reminder through 479 ticks. It returned to the belt once at 480 (8 s), then the hand took it from the belt three ticks later. Neither case triggered curtain words. Both hand positions were synthetic, the second far beyond a person's reach. No inference about legibility, play or the hosted version.
+- MEASURED from the layout only: at bend 2 with the body 0.36 m left of centre, a 0.14 m lateral hand change spans 0.06 m inside to 0.08 m outside the plank. This is a candidate for a later controlled comparison, not an observation of a visitor or a tested drop.
+- The first consented, private recording must start before readiness or Begin. Keep it unassisted through departure, accepted restart and a visibly fresh Landing, or through the first stop with the last action and result. Keep build, device, input and Mountain Time together. Served version, unaided finish, headset and ETA UNKNOWN.
+- Still due on this review after independent clearance: 406 quick and 95 slow files, including the 18 movement and performer files. Run each slow file alone with VITEST_MAX_WORKERS=1. No old result substitutes. No change to quality scores or approvals. Clock paused at 95.955078 of 156 hours, 60.044922 left. ElevenLabs 1,937 of 3,000. Handoff: out/work/dec19-0905-instruments/resume4329.md.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
