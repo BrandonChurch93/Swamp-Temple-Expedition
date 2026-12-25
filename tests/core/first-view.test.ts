@@ -24,6 +24,11 @@ import { MAIN_HAND_SIDE as MAIN_HAND, OTHER_HAND_SIDE as OTHER_HAND } from '../.
 // @ts-expect-error a plain module of the tools' kind, with no types of its own
 import { addressesOpened, countOf } from './first-view-addresses.mjs';
 import { MODEL_SILENCE_MS, firstModelBytes } from '../../src/capture/loading.ts';
+import { WalkModelReads } from '../../src/capture/loading.ts';
+import { visibleWalkTime } from '../../src/capture/realtime.ts';
+import { graphicsFrame } from '../../src/capture/frame-times.ts';
+import type { BuiltModel } from '../../src/core/draw.ts';
+import { ModelsDrawer } from '../../src/core/models.ts';
 import { vi } from 'vitest';
 import { guideKeyList } from '../../src/capture/key-list.ts';
 import { desktopKeyAllowed } from '../../src/capture/desktop.ts';
@@ -1374,6 +1379,231 @@ describe('model downloads while the first view stands', () => {
       finished();
       expect(signal.aborted).toBe(stall);
     }
+  });
+});
+
+describe('model downloads started on the ordinary walk after Begin', () => {
+  function pending<T>() {
+    let give!: (value: T) => void;
+    const promise = new Promise<T>(resolve => { give = resolve; });
+    return { promise, give };
+  }
+
+  it('keeps the opening timer first and uses only owned intervals, not the walk clock or both displays', () => {
+    const page = withoutComments(read('src', 'capture', 'interface.ts'));
+    const ordered = (...rows: string[]) => {
+      let prev = -1;
+      for (const row of rows) {
+        const at = page.indexOf(row, prev + 1);
+        expect(at, row).toBeGreaterThan(prev);
+        prev = at;
+      }
+    };
+    ordered('new ModelsDrawer(', "if (mode === 'live' && o.firstPicture?.stands) {",
+      'return firstModelBytes(address, fetch, ', 'if (walkModels && diagnostic === null && !handed.loaded) return walkModels.read(address, fetch);',
+      'if (!answer.ok) throw new Error(', 'return answer.arrayBuffer();');
+    ordered('let diagnostic:', 'const handed: Handed', 'if (drawsWorld) {',
+      "if (mode === 'live' && o.firstPicture && partAsked === null && !params.has('preset') && !params.has(TAKE_WORD))",
+      'walkModels = new WalkModelReads();', 'startRun(seed, preset);');
+    ordered('const sessionFrame =', 'pictureTime(true, elapsedSeconds)', 'if (seconds === null) return;',
+      'if (walkModels && headset?.viewerReady) walkModels.frame(seconds);', 'walkFrameSeconds(seconds, resumed)');
+    ordered('const stop = followDisplay(', 'if (session) return;', 'pictureTime(false, elapsed)', 'visibleTime(seconds)',
+      'if (walking === null) return;', 'walkModels?.frame(walking);', 'pause.flatSeconds(elapsed)');
+    expect(page.match(/walkModels\??\.frame\(/g)).toHaveLength(2);
+    expect(page.match(/new WalkModelReads\(/g)).toHaveLength(1);
+  });
+
+  it('renews just the advancing read at headers and real bytes, even across a long frame', async () => {
+    const walk = new WalkModelReads(), headers = pending<Response>();
+    const reads = [pending<ReadableStreamDefaultController<Uint8Array>>(), pending<ReadableStreamDefaultController<Uint8Array>>()];
+    let turn = 0, live!: AbortSignal, silent!: AbortSignal;
+    const continuing = walk.read('near.glb', (_, { signal }) => { live = signal; return headers.promise; });
+    const other = walk.read('still.glb', (_, { signal }) => { silent = signal; return pending<Response>().promise; });
+    walk.frame(90); // Both started during the preceding interval.
+    walk.frame(59);
+    expect([live.aborted, silent.aborted]).toEqual([false, false]);
+    headers.give(new Response(new ReadableStream<Uint8Array>({
+      pull(out) { reads[turn++]!.give(out); },
+    }, { highWaterMark: 0 })));
+    const first = await reads[0]!.promise;
+    walk.frame(1);
+    await expect(other).rejects.toThrow('model download stalled');
+    expect(silent.aborted).toBe(true);
+    walk.frame(59);
+    expect(live.aborted).toBe(false);
+    first.enqueue(new Uint8Array([4, 8]));
+    const second = await reads[1]!.promise;
+    walk.frame(75);
+    walk.frame(59);
+    expect(live.aborted).toBe(false);
+    second.close();
+    expect([...new Uint8Array(await continuing)]).toEqual([4, 8]);
+    walk.frame(90);
+    expect(live.aborted).toBe(false);
+  });
+
+  it('keeps elapsed silence across hiding, loss and display changes; empty chunks do not renew', async () => {
+    const walk = new WalkModelReads(), life = new AbortController();
+    const tab = Object.assign(new EventTarget(), { hidden: false }), visible = visibleWalkTime(tab, life.signal);
+    const flat = (seconds: number | null) => {
+      if (seconds === null) return;
+      const elapsed = visible(seconds);
+      if (elapsed !== null) walk.frame(elapsed);
+    };
+    const sent = pending<void>(), empty = pending<void>(), consumed = pending<void>();
+    let pulls = 0, cancelled = 0, observed!: AbortSignal;
+    const body = new ReadableStream<Uint8Array>({
+      pull(out) {
+        if (++pulls === 1) out.enqueue(new Uint8Array([7]));
+        else if (pulls === 2) {
+          sent.give();
+          return empty.promise.then(() => { out.enqueue(new Uint8Array(0)); });
+        } else consumed.give();
+      },
+      cancel() { cancelled++; },
+    }, { highWaterMark: 0 });
+    const bytes = walk.read('paused.glb', async (_, { signal }) => { observed = signal; return new Response(body); });
+    await sent.promise;
+    flat(0);
+    flat(35);
+    tab.hidden = true;
+    flat(240);
+    tab.hidden = false;
+    flat(240);
+    tab.dispatchEvent(new Event('visibilitychange'));
+    flat(240);
+    const page = { session: false, lost: false, givenBacks: 0 };
+    const loss = { ...page, lost: true }, back = { ...page, givenBacks: 1 };
+    flat(graphicsFrame(page, loss, 500).elapsed);
+    flat(graphicsFrame(loss, back, 500).elapsed);
+    walk.frame(0); // First tracked frame after entry or a tracking gap.
+    walk.frame(24);
+    flat(graphicsFrame({ ...back, session: true }, back, 500).elapsed);
+    empty.give();
+    await consumed.promise; // The empty view has been read and the reader is waiting for more.
+    expect(pulls).toBe(3);
+    for (const dt of [NaN, Infinity, -15, 0]) walk.frame(dt);
+    expect(observed.aborted).toBe(false);
+    flat(1);
+    await expect(bytes).rejects.toThrow('model download stalled');
+    walk.frame(100);
+    expect([cancelled, observed.aborted, body.locked]).toEqual([1, true, false]);
+    life.abort();
+  });
+
+  function thing(unit: string, z: number): BuiltModel {
+    const pose: BuiltModel['pose'] = { p: [0, 0, z], q: [0, 0, 0, 1] };
+    const label = { part: unit + '.stone', piece: 'whole', unit, pose };
+    return { ...label, is: 'model', standIn: false, file: 'public/' + unit + '.glb',
+      failedStandIn: { ...label, is: 'standin', standIn: true, shape: { kind: 'box', size: [1, 1, 1] } } };
+  }
+
+  // Use the real demand and spare queues. Never open an address or pass invented bytes to the parser.
+  function queue(ask: Parameters<WalkModelReads['read']>[1]) {
+    const walk = new WalkModelReads(), calls: string[] = [];
+    const drawer = new ModelsDrawer('https://walk.invalid/', address => {
+      const file = new URL(address).pathname.slice(1);
+      calls.push(file);
+      return walk.read(file, ask);
+    }, null, null, () => null);
+    const show = (...models: BuiltModel[]) => drawer.show(models, undefined, [0, 0, 0]);
+    return { walk, calls, drawer, show };
+  }
+
+  it('releases the newest wave after old demand goes silent, with no reread or substitute for a different piece', async () => {
+    const old = thing('gate', 1), obsolete = thing('distant', 9), current = thing('hall', 2);
+    let stalled!: AbortSignal, refused!: AbortSignal;
+    const { walk, calls, drawer, show } = queue((file, { signal }) => {
+      if (file === 'gate.glb') { stalled = signal; return pending<Response>().promise; }
+      refused = signal;
+      return Promise.reject(new Error('offline'));
+    });
+    show(old, obsolete);
+    show(current);
+    const ready = drawer.settled();
+    walk.frame(0);
+    walk.frame(59);
+    expect(calls).toEqual(['gate.glb']);
+    expect(drawer.loading).toBe(true);
+    expect(drawer.substituteOf(old)).toBeNull();
+    walk.frame(1);
+    await ready;
+    expect(drawer.describe().failed).toEqual([{ file: current.file, why: 'offline' }]);
+    show(old, current);
+    expect(drawer.fileCounts()).toEqual({ files: 2, loading: 0, failed: 2 });
+    expect(drawer.describe().failed[0]).toEqual({ file: old.file, why: 'model download stalled' });
+    expect(drawer.substituteOf(old)).toBe(old.failedStandIn);
+    expect(drawer.substituteOf({ ...old, piece: 'other' })).toBeNull();
+    expect(drawer.aheadFailures()).toEqual([]);
+    walk.frame(0);
+    walk.frame(100);
+    expect([stalled.aborted, refused.aborted]).toEqual([true, false]);
+    expect(calls).toEqual(['gate.glb', 'hall.glb']);
+  });
+
+  it('lets demand pass a silent spare and gives the now visible file its own chance, ignoring the late spare', async () => {
+    const spare = thing('near', 1), other = thing('hall', 4);
+    const late = pending<Response>(), demand = pending<Response>(), requested = pending<void>(), discarded = pending<void>();
+    let prefetch!: AbortSignal, visible!: AbortSignal, tries = 0;
+    const { walk, calls, drawer, show } = queue((file, { signal }) => {
+      if (file === 'hall.glb') return Promise.reject(new Error('offline'));
+      if (++tries === 1) { prefetch = signal; return late.promise; }
+      visible = signal;
+      requested.give();
+      return demand.promise;
+    });
+    show();
+    drawer.askAhead([spare, spare]);
+    show(spare, other);
+    show(other);
+    await drawer.settled();
+    expect(calls).toEqual(['near.glb', 'hall.glb']);
+    expect(drawer.loading).toBe(false);
+    show(spare);
+    let settled = false;
+    const ready = drawer.settled().then(() => { settled = true; });
+    walk.frame(0);
+    walk.frame(59);
+    expect(drawer.loading).toBe(true);
+    expect(drawer.aheadFailures()).toEqual([]);
+    walk.frame(1);
+    await requested.promise;
+    expect([prefetch.aborted, visible.aborted]).toEqual([true, false]);
+    expect(drawer.aheadFailures()).toEqual([{ file: spare.file, why: 'model download stalled' }]);
+    expect(drawer.substituteOf(spare)).toBeNull();
+    late.give(new Response(new ReadableStream<Uint8Array>({
+      cancel() { discarded.give(); },
+    }, { highWaterMark: 0 })));
+    await discarded.promise;
+    expect(settled).toBe(false);
+    expect(drawer.fileCounts()).toEqual({ files: 1, loading: 1, failed: 0 });
+    demand.give(new Response(null, { status: 503 }));
+    await ready;
+    show(spare);
+    expect(drawer.describe().failed).toEqual([{ file: spare.file, why: 'the site answered 503' }]);
+    expect(drawer.substituteOf(spare)).toBe(spare.failedStandIn);
+    expect(calls).toEqual(['near.glb', 'hall.glb', 'near.glb']);
+  });
+
+  it('skips a repeated miss in the spare list without demanding an absent file', async () => {
+    const one = thing('one', 1), two = thing('two', 2);
+    const next = pending<void>();
+    const { walk, calls, drawer, show } = queue(file => {
+      if (file === 'one.glb') return pending<Response>().promise;
+      next.give();
+      return Promise.reject(new Error('offline'));
+    });
+    show();
+    drawer.askAhead([one, one, two]);
+    walk.frame(0);
+    walk.frame(59);
+    expect(calls).toEqual(['one.glb']);
+    walk.frame(1);
+    await next.promise;
+    expect(calls).toEqual(['one.glb', 'two.glb']);
+    expect(drawer.aheadFailures()[0]).toEqual({ file: one.file, why: 'model download stalled' });
+    expect(drawer.substituteOf(one)).toBeNull();
+    expect(drawer.fileCounts()).toEqual({ files: 0, loading: 0, failed: 0 });
   });
 });
 

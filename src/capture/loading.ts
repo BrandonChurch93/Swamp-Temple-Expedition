@@ -115,6 +115,36 @@ export async function firstModelBytes(
   });
 }
 
+/**
+ * After Begin, only the display that owns the picture can count a model's silence. A held walk
+ * can still see new models. A hidden tab or a missing view supplies no interval, not a new minute.
+ * The first view keeps its own wall timer: it need not be getting display frames at all.
+ */
+export class WalkModelReads {
+  private readonly alarms = new Set<{ run: () => void; leftMs: number; started: boolean }>();
+
+  read(address: string, ask: Parameters<typeof firstModelBytes>[1]): Promise<ArrayBuffer> {
+    return firstModelBytes(address, ask, (run, ms) => {
+      const alarm = { run, leftMs: ms, started: false };
+      this.alarms.add(alarm);
+      return () => { this.alarms.delete(alarm); };
+    });
+  }
+
+  /** The real interval of a usable flat or tracked frame, before any pause or tick limit. */
+  frame(seconds: number): void {
+    if (!this.alarms.size || !Number.isFinite(seconds) || seconds < 0) return;
+    // An abort may cancel another alarm or add a new one. Neither is due in this batch.
+    for (const alarm of [...this.alarms]) {
+      // A request, headers or a new chunk may have arrived between callbacks. Begin at the
+      // first owned frame, even a zero on return, never at the start of a possibly long interval.
+      if (!alarm.started) { alarm.started = true; continue; }
+      alarm.leftMs -= seconds * 1000;
+      if (alarm.leftMs <= 0 && this.alarms.delete(alarm)) alarm.run();
+    }
+  }
+}
+
 /** The files of the world's models, counted: how many the world names, how many are still on their way, how many failed. */
 export interface FileCounts { files: number; loading: number; failed: number }
 

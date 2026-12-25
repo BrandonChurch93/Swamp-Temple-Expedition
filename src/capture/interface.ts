@@ -34,7 +34,7 @@ import { guideKeyList, listInPanel, writeDesktopHint } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
-import { StartHold, firstModelBytes, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
+import { StartHold, WalkModelReads, firstModelBytes, keepLoadingFrame, loadingProgress, type FileCounts } from './loading.ts';
 import { afterRest, followDisplay, stopwatch, visibleWalkTime } from './realtime.ts';
 import { graphicsFrame, shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
@@ -378,6 +378,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const spare = new SessionSpare(spareValuesOf(config.engine));
   /** Whether a session stands: given below, where the session is held. */
   let sessionStands: () => boolean = () => false;
+  let walkModels: WalkModelReads | null = null;
   const grey = drawsWorld
     ? new StandInWorld({
         fovWidthDegrees: config.formats.captureFovDegrees,
@@ -402,6 +403,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
             return () => window.clearTimeout(timer);
           });
         }
+        if (walkModels && diagnostic === null && !handed.loaded) return walkModels.read(address, fetch);
         const answer = await fetch(address);
         if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
         return answer.arrayBuffer();
@@ -925,6 +927,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   };
   let firstEnding: FirstWalkEnding | undefined;
   if (drawsWorld) {
+    // Only the ordinary visit supplies this picture. Keep one queue across restarts and display changes.
+    if (mode === 'live' && o.firstPicture && partAsked === null && !params.has('preset') && !params.has(TAKE_WORD)) {
+      walkModels = new WalkModelReads();
+    }
     startRun(seed, preset);
     // Only the ordinary page supplies a first picture. Its panel need not still be visible.
     firstEnding = new FirstWalkEnding(run, mode === 'live' && drawsWorld && !!o.firstPicture &&
@@ -1260,6 +1266,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // The buttons that are pressed once are read first: a press that holds the walk holds it before this frame's ticks.
     const resumed = buttonsOfFrame();
     if (seconds === null) return;
+    if (walkModels && headset?.viewerReady) walkModels.frame(seconds);
     elapsedSeconds = walkFrameSeconds(seconds, resumed);
     // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
     if (visitorMode) clock.follow(elapsedSeconds);
@@ -2017,6 +2024,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     shownTimer.passed(elapsed);
     const walking = visibleTime ? visibleTime(seconds) : seconds;
     if (walking === null) return;
+    walkModels?.frame(walking);
     // The walk holds its start while the page covers the scene (the loading line stands; ./loading.ts, StartHold):
     // nothing happens to a walker who sees nothing. No tick runs and the device hears no mouse, as under a pause
     // (./pause.ts). Let go, the device hears again unless a pause holds the clock meanwhile.
