@@ -187,6 +187,58 @@ it.each([
       ticks(1, 0, 0, 0, true);
       expect(state.tick).toBe(again);
       expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
+      // Fork both releases from the same grip, clear of the vines. Only the
+      // outboard palm would put the rim inside the kerb. Keep the walk intact.
+      for (const outboard of [true, false]) {
+        let branch = state;
+        const log: TickEvent[] = [];
+        const sample = (low: boolean, main: boolean, other: boolean) => {
+          const head: Pose = { p: [0, low ? engine.desktopLoweredHeadM : config.walk.eyeHeightM, 0], q: turnOf(0, pitch) };
+          const next = stepState(world, branch, {
+            head, hands: { main: handResting('main', head, engine), other: handResting('other', head, engine) },
+            turnDeg: 0, move: { forward: 0, right: 0, run: false }, grip: { main, other },
+          });
+          branch = next.state;
+          log.push(...next.events);
+        };
+        for (let i = 0; i < 8; i++) sample(i < 3, true, true);
+        const held = handsOf(branch).things.disc.pose!.p;
+        const opening = outboard ? release : release === 'main' ? 'other' : 'main';
+        sample(false, opening !== 'main', opening !== 'other');
+        expect(branch.tick).toBe(again + 9);
+        expect(branch.walker.table.at).toBe('causeway.vines');
+        expect(branch.walker.waterYM).toBeNull();
+        const palm = branch.walker.hands[opening].p;
+        expect(palm[2] - 0.2).toBeGreaterThan(16.6);
+        expect(side * palm[0] + 0.2 > 1.1).toBe(outboard);
+        expect(branch.walker.table.tools.disc).toBe('down');
+        const dropped = handsOf(branch);
+        expect(dropped.things.disc.lastHand).toBe(opening);
+        for (const h of HAND_NAMES) expect(dropped.hands[h].holds).toBeNull();
+        const rest = dropped.things.disc.pose!;
+        const target = outboard ? held : palm;
+        expect(rest.p[0]).toBeCloseTo(target[0], 6);
+        expect(rest.p[1]).toBeCloseTo(0.05, 6);
+        expect(rest.p[2]).toBeCloseTo(target[2], 6);
+        expect(Math.abs(rest.p[0]) + 0.2).toBeLessThan(1.1);
+        const changes = () => log.filter(e => e.kind === 'table' || e.kind === 'refused' || e.kind === 'setBack');
+        expect(changes()).toEqual([
+          { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'down', how: 'set down' } },
+        ]);
+        if (!outboard) continue;
+        for (let i = 0; i < 4; i++) sample(true, false, false);
+        expect(branch.walker.table.tools.disc).toBe('down');
+        expect(handsOf(branch).things.disc.pose).toEqual(rest);
+        for (const h of HAND_NAMES) {
+          expect(gapToThing(world, disc, rest, branch.walker.hands[h].p)).toBeLessThanOrEqual(buildOf(world).reachM);
+        }
+        sample(true, true, true);
+        expect(handsHolding(handsOf(branch), 'disc')).toEqual(['main', 'other']);
+        expect(changes()).toEqual([
+          { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'down', how: 'set down' } },
+          { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'hand', how: 'picked up' } },
+        ]);
+      }
       ticks(3, 0, 0, 0, true); ticks(8);
       expect(events.slice(beforeDrop).filter(e => e.kind === 'table')).toEqual([
         { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'down', how: 'set down' } },

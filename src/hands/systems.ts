@@ -192,8 +192,8 @@ function clearToLift(tick: TickContext, tool: ToolRow, item: Vec3): boolean {
     clear(item, held, sizeOf(tick.world, tool));
 }
 
-/** Leave a clear drop under its opening palm. If the wall intercepts it,
- * stop the held centre just short of the wall instead. Only the strip as
+/** Leave a clear drop under its opening palm. If the wall or a kerb blocks it,
+ * try the held centre, stopping short of the wall. Only the strip as
  * far as the new resting place needs to be safe, not the discarded reach.
  * A blocked release with no safe stone uses the usual out-of-reach rule. */
 function clearOfVines(tick: TickContext, tool: ToolRow, at: Vec3, held: Vec3, floor: number): Vec3 | null {
@@ -202,10 +202,14 @@ function clearOfVines(tick: TickContext, tool: ToolRow, at: Vec3, held: Vec3, fl
   if (!ground || !vines || tick.table().at !== 'causeway.vines' || tool.hands !== 2 || !isRound(world, tool)) return at;
   const size = sizeOf(world, tool), radius = size[0] / 2;
   const sweep = (a: Vec3, b: Vec3, s: Shape) => boxSweep(a, b, size, vines.turnYDeg, s);
-  if (size[2] !== size[0] || topOf(vines) <= from[1] || bottomOf(vines) >= from[1] + size[1] ||
-      !sweep(from, at, vines)) return at;
-  if (walker.waterYM !== null || floor !== from[1]) return null;
+  if (size[2] !== size[0] || topOf(vines) <= from[1] || bottomOf(vines) >= from[1] + size[1]) return at;
+  const wall = sweep(from, at, vines);
+  if (walker.waterYM !== null || floor !== from[1]) return wall ? null : at;
   const level = (s: Shape) => topOf(s) > floor && bottomOf(s) < floor + size[1];
+  // Test the resting rim, not the sweep: the feet may start closer to
+  // the kerb than the opening palm. Leave a tangent disc alone.
+  if (!wall && !world.ground.wingReturns?.some(({ stone }) =>
+    level(stone) && ground.stops.includes(stone) && gapOrDepth(stone, at[0], at[2]) < radius - 1e-9)) return at;
   const floors = floorsIn(world, tick.table().at);
   const safe = (p: Vec3, receding?: BoxShape) => {
     // Two discs wholly on a single convex support certify the strip between.
