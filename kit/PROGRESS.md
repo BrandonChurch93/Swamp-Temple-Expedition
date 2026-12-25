@@ -106,6 +106,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 24, 4:15 PM MT. Save the first unaided private visit through departure, restart and fresh Landing, or its first stop. Verify the page revision independently. Check controller changes on that revision only afterwards. The replacement-button change is for review, not deployed.
 - Open step: Dec 24, 5:00 PM MT. Preserve an uncoached first private visit from before Begin through departure, restart and a fresh Landing, or save the first stop. Verify the served revision separately. The opening download change is on a review branch, not the live page.
 - Open step: Dec 24, 5:46 PM MT. Preserve an uncoached private visit from before readiness or Begin through departure, restart and a fresh Landing, or save the first stop. Verify the served revision. Keyboard return is for review only.
+- Open step: Dec 24, 6:41 PM MT. Verify the private build and preserve an unaided first visit through actual departure, restart and a fresh Landing, or keep the first stop. Idol return and disc reminders changed on a review branch only.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
 - Open step: Continue eligible disjoint checks on this revision only. Confirm an independent visitor environment before testing entry through restart. The older live page does not establish this change. Keep earlier stops.
 - Open step: both unlabelled beds have reported wading cues in simulation on 52f50769cf. Check the first step and the pause in ordinary play. Keep earlier stops and the unresolved desktop key route. No repeated order or workaround.
@@ -509,6 +510,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 24, 4:15 PM MT. Latest Pictures 1 and 2 are the earlier Boardwalk after the cut and the open Gate. Preview 06 remains the silent stepped rehearsal with stand-ins. No new capture. None shows the controller handoff.
 - Dec 24, 5:00 PM MT. Latest Pictures 1 and 2: Boardwalk after the cut and the open Gate. Preview 06: the earlier silent, stepped walk with stand-ins. No new capture. These do not show the startup change.
 - Dec 24, 5:46 PM MT. Latest Pictures 1 and 2 show the Boardwalk after cutting the vines and the open Gate. Preview 06 is the earlier silent stepped walk with stand-ins. None shows the keyboard change.
+- Dec 24, 6:41 PM MT. Latest Pictures 1 and 2: Boardwalk after cutting the vines and the open Gate. Preview 06 is the earlier silent, stepped walk with stand-ins. No new pictures or footage of the returning idol.
 
 ## Clock
 
@@ -802,6 +804,7 @@ none
 - Dec 24, 4:15 PM MT. An upper-button release belongs to the live controller that reported it. It cannot arm another controller on the same side. A fresh pad on the same input is not a swap. With two different controllers on one side, ignore that side's upper button until a single controller reports a release. Keep the other hand independent.
 - Dec 24, 5:00 PM MT. For an ordinary live model request made before Begin, a minute with no response or progress counts as a failed read. Restart that minute on successful headers or actual bytes, not empty chunks. A slow download that keeps making progress may take longer. This is not a limit on all startup work.
 - Dec 24, 5:46 PM MT. Make the desktop walk reachable by keyboard without relying on scrolling help. Use ordinary Tab order. Do not move focus on resize or headset return. Buttons and checkboxes keep their own keys.
+- Dec 24, 6:41 PM MT. Count a held stone when choosing a hand for the returning idol. Prefer an empty hand. If a stone must fall, give it no throwing speed. Only a disc set down at the current cutting place waits for the cut.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
 
@@ -1850,6 +1853,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Later controller checks: with either main hand, replace each controller directly with one whose upper button is already held. Check both orders of overlap, one grip out of view, a fresh pad on the same input, the opposite hand's real press and a fresh release followed by a press. Verify turn mode and pause separately.
 - Later startup checks, only after saving the first visit: compare an unanswered model request, a body that stops partway and a slow file that keeps delivering bytes. Check a late response, a spare read followed by demand, and ordinary fallback in the live view. Do not induce a stall on the first attempt.
 - After the first visit, check Tab and Shift+Tab from both headset controls with help hidden, short and scrolling. Check pause, resume, restart, first view and headset return. Confirm ordinary controls still work and focus never jumps on resize.
+- After the first visit, compare timed idol return and return after a setback with an empty palm, a stone, a tool or two occupied hands. Check release on the return tick. Compare the disc reminder at the cut and when the disc was left farther back.
 
 ## Review items not done
 
@@ -1930,6 +1934,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 24, 4:15 PM MT. Orders closed, both readers idle. No game launch, project tests, gameplay merge, deployment, GPU submission, render or paid call. Prior GPU shutdown and charges UNKNOWN. The 15-minute wake remains in place. Skip overlapping turns.
 - Dec 24, 5:00 PM MT. Both readers idle, orders closed. No project launch, test run, gameplay merge, deployment, GPU submission, new render or paid call. Earlier GPU shutdown and charges UNKNOWN. The 15-minute wake remains active. Skip overlaps.
 - Dec 24, 5:46 PM MT. Readers idle, orders closed. No game launch, project tests, gameplay merge, deployment, GPU submission, render or paid call. Prior GPU shutdown and charges UNKNOWN. Keep the 15-minute wake and skip overlaps.
+- Dec 24, 6:41 PM MT. Both readers idle. No open order, game run, gameplay merge, deployment, GPU submission, render or paid call. Earlier GPU shutdown and charges UNKNOWN. Keep the 15-minute wake and skip overlaps.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
 
@@ -2317,6 +2322,9 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | larch4273_reader | Dec 24, 5:46 PM MT | LARCH4312-D | Desktop keyboard proposal returned. Idle, available for later play checks. |
 | aspen4273_reader | Dec 24, 5:46 PM MT | ASPEN4312-T | Independent keyboard cases returned. Idle, available for later play checks. |
 | Lead | Dec 24, 5:46 PM MT | WEIR4312-L | Separate keyboard review verified. Awaiting runtime evidence, not merged. |
+| larch4273_reader | Dec 24, 6:41 PM MT | REED4313-H2 | Hand return review returned. Idle. |
+| aspen4273_reader | Dec 24, 6:41 PM MT | CEDAR4313-W2 | Independent walk and reminder review returned. Idle. |
+| Lead | Dec 24, 6:41 PM MT | TIDE4313-L | Verified the separate idol return revision. Not played, merged or deployed. |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2446,6 +2454,7 @@ none
 - Dec 24, 2026, 4:15 PM MT. Verified agent/visit-headset-handoff at dac9d8831613e9b86ef024735d09d8b0bee35f73, tree df8752e556cfa5882344da340ac554d8039d2f32, sole parent 84e89de99f4ba0fbbe48c27f216fe9a9ff156078. Main fetched and merged at 2f7ecf56d6. Records only on main.
 - Dec 24, 2026, 5:00 PM MT. Verified agent/visit-first-model at afd5a8f4d58281c574148b8ac5755961650c18c5, tree 9a1d064cf4c374eb14f6377ba1c5b37fed51303b, sole parent dac9d8831613e9b86ef024735d09d8b0bee35f73. Main fetched and merged at 432214764e. Records only on main.
 - Dec 24, 2026, 5:46 PM MT. Verified agent/visit-key-return at 8f5696c79f8cc901937288c145e3531a775dfa43, tree 551b392213923bfd71c6dfa11e28c74f352e666e, sole parent afd5a8f4d58281c574148b8ac5755961650c18c5. Main fetched and merged at 82e00d060b. Only records go to main.
+- Dec 24, 2026, 6:41 PM MT. Verified agent/visit-idol-return at 9706a57b6f36c9da5be39414a6ebdf33aa945c26, tree 550573290af99e61e7ec48ba0d3fa896744adfb5, sole parent 8f5696c79f8cc901937288c145e3531a775dfa43. Main fetched and merged at e720122b3d. Only records go to main.
 
 ## Session log
 
@@ -6349,6 +6358,19 @@ Earlier entries preserved:
 - No verified isolated runner, ordinary first visit or physical headset result. Served revision and completion estimate UNKNOWN. Preserve the first uninterrupted attempt before giving hints or testing keyboard navigation. Boarding alone is not the ending.
 - No new render or score. Cloud GPU setup previously stopped before submission. Quality paused: 95.955078 of 156 hours used, 60.044922 left. Checked 69 distinct kept charges and running totals: 1,937 of 3,000 ElevenLabs credits. Nothing new spent.
 - Handoff: out/work/dec19-0905-instruments/resume4312.md. Preserve the separate heads. The live page was not updated.
+
+### Dec 24, 2026, 6:41 PM MT · Returning the idol without throwing a stone
+
+- Phase 2. A hand carrying a stone could look empty to the returning idol. A distant disc could also lose its reminder when vines were cut somewhere else. Found in code, not observed in play.
+- Count stones as occupying a hand. Prefer a free palm. If both are occupied, make room for the idol and let a displaced stone fall without throwing it. Ignore a report about a tool no longer held.
+- The timer runs before grips. Room and point setbacks use the hands after grips. Preserve journal, wrench, claimed grips, ordinary releases and voluntary disc pickup. Pause and reset the disc reminder only within reach of its drop, before moving.
+- The first reader had no shared workspace. Closed that request. Both readers returned proposals using verified text copies. The lead adapted the single prior proposal, added a stale-tool case and verified the forward and reverse changes.
+- MEASURED: read back the GitHub branch, parent, tree, trailer and all changed blobs. Strict TypeScript 5.9.3 without emit: 295 to 297 roots, 1,128 to 1,130 inputs, zero diagnostics before and after.
+- In the selected tests, 423 to 447 direct cases and 3,202 to 3,415 expectation sites. Source counts only. Registered both new files without replacing an earlier check. No game or test ran.
+- Under 024 rule 10 the exact review head owes all 403 quick and 95 slow files, including 18 slow walk and performer files, each slow alone with VITEST_MAX_WORKERS=1 when cleared. No earlier run transfers.
+- Still no verified isolated player setup, uncoached first visit or physical headset result. Preserve departure before restart, not just boarding. Served revision and completion time UNKNOWN. No deployment.
+- No change to scores or pictures. Cloud GPU setup previously stopped before submission. Quality clock paused: 95.955078 of 156 hours used, 60.044922 left. Ledger: 69 distinct kept charges, 1,937 of 3,000 ElevenLabs credits. No new charge.
+- Handoff: out/work/dec19-0905-instruments/resume4313.md. Keep the review and main separate.
 
 ### Dec 24, 2026, 12:57 PM MT · Boardwalk: a failed vine model must not hide a closed path
 
