@@ -293,10 +293,11 @@ export interface TickContext {
   /** Checks a competing grip against the current table and floor without committing
    * a step or reporting events. Only act can put the thing in a hand. */
   canPickUp?(thing: string, palm: Vec3): boolean;
-  /** Prior-tick solids for the lantern's resting place only. The walk still owns
-   * the shapes. No fallen log, or riding a moving deck: no adjustment. */
+  /** The same solids as the walk uses, never an inferred wall from a stage.
+   * Fallen logs guard the lamp; the closed Causeway guards the disc. No boat. */
   readonly dropGround?: {
     logs: readonly BoxShape[];
+    causewayVines?: BoxShape;
     stops: readonly Shape[];
     holes: readonly Shape[];
     waters: readonly Water[];

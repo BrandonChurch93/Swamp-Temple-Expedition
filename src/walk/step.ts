@@ -217,11 +217,12 @@ export function pickUpAtGrip(thing: string, grip: FloorGrip): StepResult {
   return hand(table, indexOf(table), grip.tick.table(), { verb: 'pick up', thing }, grip);
 }
 
-/** A walker who steps onto the flight and wades back before the vines has no reverse
- * movement row. Offer the original first lift, never a new edge in the route graph. */
+/** Before cutting the Causeway vines the walker can wade back from either the
+ * stairs or the paving without a reverse movement row. Keep the milestone. */
 export function discOnReturn(tick: FloorGrip['tick']): ActRow | undefined {
   const w = tick.table();
-  if (w.at !== 'causeway.flight' || w.tools.disc !== 'found' || !backInWater(tick)) return;
+  if (w.at !== 'causeway.flight' && w.at !== 'causeway.vines') return;
+  if (w.tools.disc !== 'found' || !backInWater(tick)) return;
   return actsFrom(tick.world.table, 'crossing.shallows').find(r => r.by === 'walker' &&
     r.to === r.from && r.verb === 'take' && r.thing === 'disc' && r.gives === 'disc');
 }

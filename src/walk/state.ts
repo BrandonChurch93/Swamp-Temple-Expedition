@@ -932,14 +932,16 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const leads = new Map<Shape, readonly [number, number]>();
   const blocksStep: Shape[] = [];
   const logs: BoxShape[] = [];
+  let causewayVines: BoxShape | undefined;
   for (const { moving } of was) for (const x of moving.shapes) {
     if (!x.solid) continue;
     stops.push(x.shape);
     if (x.fallenLog && x.shape.kind === 'box') logs.push(x.shape);
+    // movingCut only returns this solid while the strands still bar the way.
+    if (x.id === 'causeway.thick-vines-that-close-the-way' && x.shape.kind === 'box') causewayVines = x.shape;
     if (x.leadsTo) leads.set(x.shape, x.leadsTo);
     if (x.blocksStep) blocksStep.push(x.shape);
   }
-  const dropGround = !deck && logs.length ? { logs, stops, holes, waters } : undefined;
   const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1], blocksStep };
   const soles = deck ? undefined : world.ground.soleObstacles;
   // A room step, even mixed with a push, keeps its own direction.
@@ -982,6 +984,9 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const slots: WorldState['slots'] = {};
   const gripped = { main: inputs.grip.main && !before.walker.grip.main, other: inputs.grip.other && !before.walker.grip.other };
   const claimedGrip: Partial<Record<HandName, true>> = {};
+  const vines = table.at === 'causeway.vines' ? causewayVines : undefined;
+  const dropGround = !deck && (logs.length || vines)
+    ? { logs, stops, holes, waters, ...(vines ? { causewayVines: vines } : {}) } : undefined;
   for (const s of world.systems) {
     function evaluate(input: Input, palm?: Vec3): StepResult {
       if (input.verb === 'take' && input.thing === 'disc' && palm && !deck) {

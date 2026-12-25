@@ -6,15 +6,15 @@
 // mechanism and none on a creature. It draws nothing: ./draw.ts draws what the slot holds.
 // The loose stones are the hands' too (./stones.ts): a stone is no thing of the table, so the hands keep it in
 // their slot, and report its pick-up and its landing by the table's two rows of the thing `stone`.
-import type { Moving, Shape, System, TickContext, Vec3, World } from '../walk/contract.ts';
+import type { BoxShape, Moving, Shape, System, TickContext, Vec3, World } from '../walk/contract.ts';
 import { floorAt, floorsIn } from '../walk/state.ts';
-import { bottomOf, inside, quatOfYaw, topOf, turned, turnedBy, yawOf } from '../walk/geometry.ts';
+import { bottomOf, gapOrDepth, inside, quatOfYaw, topOf, turned, turnedBy, yawOf } from '../walk/geometry.ts';
 import { turnOf } from '../capture/hand-rest.ts';
 import { actsFrom, discOnReturn, handSecondsAfter } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { apart, gapToThing, lyingPose } from './places.ts';
+import { apart, gapToThing, heldPose, isRound, lyingPose, sizeOf } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { handsHolding, settle, type HandsSlot } from './slot.ts';
 import { carried, flown, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
@@ -46,6 +46,7 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: GripRe
     if (tool.hands > 1 && (slot.journal || !HAND_NAMES.every((h) =>
       tick.walker.grip[h] && !tick.claimedGrip?.[h] && slot.hands[h].holds === null && !stoneIn(stones, h) &&
       gapToThing(world, tool, pose, slot.hands[h].pose.p) <= n.reachM))) continue;
+    if (place === 'down' && tool.id === 'disc' && !clearToLift(tick, tool, pose.p)) continue;
     near.push({ tool, gap });
   }
   near.sort((a, b) => a.gap - b.gap);
@@ -103,11 +104,10 @@ function overDeepPool(world: World, at: Vec3): boolean {
     .some((box) => [0, 2].every((i) => at[i] >= box.min[i] && at[i] <= box.max[i])));
 }
 
-/** The lantern slides along the line from the walker to the opening palm, at
- * floor height. Intersect the allowed times on both boxes' axes: checking only
+/** Sweep a box at floor height. Intersect the allowed times on both boxes' axes: checking only
  * the log's axes clips clear corners for a turned lantern. A round obstruction
  * uses its enclosing square to veto a slide, never to cause one. */
-function lampSweep(from: Vec3, to: Vec3, size: Vec3, yaw: number, s: Shape): [number, number] | null {
+function boxSweep(from: Vec3, to: Vec3, size: Vec3, yaw: number, s: Shape): [number, number] | null {
   const turn = s.kind === 'box' ? s.turnYDeg : 0;
   let enter = -Infinity;
   let leave = Infinity;
@@ -141,9 +141,9 @@ function lampSweep(from: Vec3, to: Vec3, size: Vec3, yaw: number, s: Shape): [nu
 function clearOfLogs(tick: TickContext, at: Vec3, floor: number, yaw: number): Vec3 {
   const ground = tick.dropGround;
   const from = tick.walker.feet;
-  if (!ground || Math.abs(from[1] - floor) > 1e-7) return at;
+  if (!ground?.logs.length || Math.abs(from[1] - floor) > 1e-7) return at;
   const size = buildOf(tick.world).lanternBodyM;
-  const sweep = (s: Shape) => lampSweep(from, at, size, yaw, s);
+  const sweep = (s: Shape) => boxSweep(from, at, size, yaw, s);
   const level = (s: Shape) => topOf(s) > floor && bottomOf(s) < floor + size[1];
   let first = 1;
   let overlaps = false;
@@ -174,6 +174,70 @@ function clearOfLogs(tick: TickContext, at: Vec3, floor: number, yaw: number): V
   return overDeepPool(tick.world, near) ? at : near;
 }
 
+/** Test the actual finite wall, not the whole plane through it. Neither
+ * palm may reach through it. The disc must also clear the lift from its
+ * resting place to the midpoint where the two hands will hold it. */
+function clearToLift(tick: TickContext, tool: ToolRow, item: Vec3): boolean {
+  const vines = tick.dropGround?.causewayVines;
+  if (!vines || tick.table().at !== 'causeway.vines') return true;
+  const { feet, hands } = tick.walker;
+  const palms = [hands.main, hands.other];
+  const held = heldPose(tick.world, tool, palms).p;
+  const point: Vec3 = [0, 0, 0];
+  const clear = (a: Vec3, b: Vec3, size: Vec3 = point) =>
+    Math.min(a[1], b[1]) - size[1] / 2 >= topOf(vines) ||
+    Math.max(a[1], b[1]) + size[1] / 2 < bottomOf(vines) ||
+    !boxSweep(a, b, size, vines.turnYDeg, vines);
+  return clear(feet, item) && palms.every(({ p }) => clear(feet, p) && clear(p, item)) &&
+    clear(item, held, sizeOf(tick.world, tool));
+}
+
+/** Leave a clear drop under its opening palm. If the wall intercepts it,
+ * stop the held centre just short of the wall instead. Only the strip as
+ * far as the new resting place needs to be safe, not the discarded reach.
+ * A blocked release with no safe stone uses the usual out-of-reach rule. */
+function clearOfVines(tick: TickContext, tool: ToolRow, at: Vec3, held: Vec3, floor: number): Vec3 | null {
+  const { world, walker } = tick, from = walker.feet;
+  const ground = tick.dropGround, vines = ground?.causewayVines;
+  if (!ground || !vines || tick.table().at !== 'causeway.vines' || tool.hands !== 2 || !isRound(world, tool)) return at;
+  const size = sizeOf(world, tool), radius = size[0] / 2;
+  const sweep = (a: Vec3, b: Vec3, s: Shape) => boxSweep(a, b, size, vines.turnYDeg, s);
+  if (size[2] !== size[0] || topOf(vines) <= from[1] || bottomOf(vines) >= from[1] + size[1] ||
+      !sweep(from, at, vines)) return at;
+  if (walker.waterYM !== null || floor !== from[1]) return null;
+  const level = (s: Shape) => topOf(s) > floor && bottomOf(s) < floor + size[1];
+  const floors = floorsIn(world, tick.table().at);
+  const safe = (p: Vec3, receding?: BoxShape) => {
+    // Two discs wholly on a single convex support certify the strip between.
+    const meets = (s: Shape) => sweep(from, p, s) !== null;
+    return floors.some(f => f.ground === 'stone' && !f.fall && topOf(f.shape) === floor &&
+        [from, p].every(q => gapOrDepth(f.shape, q[0], q[2]) <= -radius)) &&
+      !floors.some(f => (topOf(f.shape) > floor || f.fall) && meets(f.shape)) &&
+      !ground.holes.some(meets) && !ground.waters.some(w => topOf(w.shape) > floor && meets(w.shape)) &&
+      !ground.stops.some(s => level(s) && (s === receding ? sweep(p, p, s) !== null : meets(s))) &&
+      !overDeepPool(world, p);
+  };
+  const hit = sweep(from, held, vines);
+  const dx = held[0] - from[0], dz = held[2] - from[2];
+  const length = Math.hypot(dx, dz);
+  const t = hit && length > 0 ? Math.max(0, hit[0] - 1e-6 / length) : 1;
+  const near: Vec3 = [from[0] + t * dx, floor, from[2] + t * dz];
+  if (safe(near)) return near;
+  if (safe(from)) return from;
+
+  // A sole can stand closer to a low kerb than a disc can lie. Move only
+  // away from its flat side, never across it, and test the final disc too.
+  for (const { stone } of world.ground.wingReturns ?? []) {
+    if (stone.turnYDeg !== 0 || !level(stone) || !ground.stops.includes(stone) ||
+        Math.abs(from[2] - stone.centre[2]) + radius > stone.size[2] / 2) continue;
+    const offset = from[0] - stone.centre[0], gap = Math.abs(offset) - stone.size[0] / 2;
+    if (!(gap > 0 && gap < radius)) continue;
+    const p: Vec3 = [from[0] + Math.sign(offset) * (radius - gap + 1e-6), floor, from[2]];
+    if (safe(p, stone)) return p;
+  }
+  return null;
+}
+
 /** An opening hand lets its thing go: into the place where it rides if the hand is there, else down onto the floor under the hand, else, over no floor, out of reach. */
 function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const { world } = tick;
@@ -193,13 +257,15 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   // Only count static floors available when the hand opens. On the way out the submerged
   // steps still count, but the bed beyond them does not (addendum 013, rule 3).
   const floor = floorAt({ floors: [...floorsIn(world, tick.table().at)] }, at[0], at[2]);
-  if (floor === null) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
+  const drop = floor === null ? null : id === 'disc' && was.pose && handsHolding(slot, id).length === 2
+    ? clearOfVines(tick, tool, at, was.pose.p, floor) : at;
+  if (floor === null || !drop) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
   if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
   // The table itself says whether it lies within reach or is out of reach where it fell.
   const place = tick.table().tools[id];
   if (place !== 'down') return gone({ ...was, place, pose: null, lastHand: hand });
   const yaw = yawOf(slot.hands[hand].pose.q);
-  const p = id === n.lightThing ? clearOfLogs(tick, at, floor, yaw) : at;
+  const p = id === n.lightThing ? clearOfLogs(tick, at, floor, yaw) : drop;
   return gone({ ...was, place, pose: lyingPose(world, tool, p[0], floor, p[2], yaw), lastHand: hand });
 }
 
