@@ -24,6 +24,9 @@ import { MAIN_HAND_SIDE as MAIN_HAND, OTHER_HAND_SIDE as OTHER_HAND } from '../.
 // @ts-expect-error a plain module of the tools' kind, with no types of its own
 import { addressesOpened, countOf } from './first-view-addresses.mjs';
 import { MODEL_SILENCE_MS, firstModelBytes } from '../../src/capture/loading.ts';
+import { vi } from 'vitest';
+import { guideKeyList } from '../../src/capture/key-list.ts';
+import { desktopKeyAllowed } from '../../src/capture/desktop.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const read = (...parts: string[]): string => readFileSync(resolve(ROOT, ...parts), 'utf8');
@@ -1371,5 +1374,125 @@ describe('model downloads while the first view stands', () => {
       finished();
       expect(signal.aborted).toBe(stall);
     }
+  });
+});
+
+describe('returning to the desktop walk by keyboard', () => {
+  it('places the walk before help and the headset controls and shows keyboard focus', () => {
+    const order = ['view', 'keys', 'enter', 'smooth'].map(id => html.indexOf('id="' + id + '"'));
+    expect(order.every((at, i) => at >= 0 && (i === 0 || order[i - 1]! < at))).toBe(true);
+    expect(html).toMatch(/#view:focus-visible\s*\{[^}]*outline:\s*2px solid currentColor;/);
+    expect(copy.WALK_VIEW_WORDS).toMatch(/\S/);
+    expect(copy.WALK_VIEW_WORDS).not.toBe(copy.WALK_KEYS_WORDS);
+  });
+
+  // A model of the elements and their eligibility, not a simulation of browser focus traversal.
+  it('keeps the walk reachable with hidden, short or scrolling help, except under cover or in a session', () => {
+    let covered = true, session = false;
+    let refresh!: () => void, keydown!: (e: KeyboardEvent) => void;
+    const change = new Map<object, () => void>(), resize = new Map<object, () => void>();
+    const stage = { classList: { contains: (name: string) => name === 'covered' && covered } };
+    const doc = {
+      activeElement: null as object | null, hidden: false, hasFocus: () => true,
+      getElementById: (id: string) => id === 'stage' ? stage : null,
+      defaultView: { addEventListener(type: string, fn: typeof keydown) { if (type === 'keydown') keydown = fn; } },
+    };
+    const node = (id: string, tag = 'pre') => {
+      const attrs = new Map<string, string>();
+      return {
+        id, ownerDocument: doc, parentElement: id === 'view' ? stage : null,
+        hidden: false, inert: false, clientHeight: 100, scrollHeight: 100, scrollTop: 0,
+        focus: vi.fn(), blur: vi.fn(() => { doc.activeElement = null; }),
+        matches: (selectors: string) => selectors.split(/,\s*/).includes(tag), closest: () => null,
+        setAttribute: (k: string, v: string) => attrs.set(k, String(v)),
+        removeAttribute: (k: string) => attrs.delete(k), getAttribute: (k: string) => attrs.get(k) ?? null,
+        get tabIndex() { return Number(attrs.get('tabindex') ?? (tag === 'button' || tag === 'input' ? 0 : -1)); },
+        set tabIndex(n: number) { attrs.set('tabindex', String(n)); },
+      };
+    };
+    const view = node('view', 'canvas'), list = node('keys'), guide = node('keyGuide');
+    const enter = node('enter', 'button'), smooth = node('smooth', 'input');
+    const tabs = () => [view, list, enter, smooth].filter(el => el.tabIndex === 0).map(el => el.id);
+    const allowed = (target: typeof view, code: string, repeat = false) => desktopKeyAllowed(
+      { target, code, repeat } as unknown as KeyboardEvent, doc as unknown as Document);
+    const page = (target: typeof view, key: string, shiftKey = false) => {
+      const preventDefault = vi.fn();
+      keydown({ target, key, shiftKey, preventDefault } as unknown as KeyboardEvent);
+      return preventDefault.mock.calls.length;
+    };
+    const blocked = () => covered || session;
+    const check = (overflow: boolean) => {
+      expect(view.getAttribute('tabindex')).toBe(blocked() ? null : '0');
+      expect(view.getAttribute('role')).toBe(blocked() ? null : 'region');
+      expect(view.getAttribute('aria-label')).toBe(blocked() ? null : copy.WALK_VIEW_WORDS);
+      expect(tabs()).toEqual([...(blocked() ? [] : ['view']), ...(overflow ? ['keys'] : []), 'enter', 'smooth']);
+      expect(guide.hidden).toBe(!overflow);
+      expect(list.getAttribute('aria-describedby')).toBe(overflow ? 'keyGuide' : null);
+      expect(view.focus).not.toHaveBeenCalled();
+      expect(enter.blur).not.toHaveBeenCalled();
+      expect(smooth.blur).not.toHaveBeenCalled();
+    };
+    try {
+      vi.stubGlobal('MutationObserver', class {
+        constructor(private update: () => void) {}
+        observe(target: object, options: MutationObserverInit) {
+          expect(options.attributeFilter).toContain(target === stage ? 'class' : 'hidden');
+          change.set(target, this.update);
+        }
+      });
+      vi.stubGlobal('ResizeObserver', class {
+        constructor(private update: (entries: unknown[]) => void) {}
+        observe(target: object) { resize.set(target, () => this.update([{ target }])); }
+      });
+      list.hidden = true;
+      const element = (el: typeof view) => el as unknown as HTMLElement;
+      guideKeyList(element(list), element(guide), element(view), blocked, update => { refresh = update; });
+      check(false);
+      expect(allowed(view, 'Enter')).toBe(false);
+      covered = false;
+      change.get(stage)!();
+      check(false); // Hidden help.
+      doc.activeElement = enter;
+      list.hidden = false;
+      change.get(list)!();
+      check(false); // All lines fit.
+      expect(doc.activeElement).toBe(enter);
+      for (const code of ['KeyW', 'KeyH', 'KeyP', 'Enter']) {
+        expect(allowed(view, code)).toBe(true);
+        expect(allowed(enter, code)).toBe(false);
+        expect(allowed(smooth, code)).toBe(false);
+      }
+      for (const code of ['KeyP', 'Enter']) expect(allowed(view, code, true)).toBe(false);
+      doc.activeElement = smooth;
+      list.scrollHeight = 350;
+      resize.get(list)!();
+      check(true);
+      expect(doc.activeElement).toBe(smooth);
+      expect(page(view, 'Tab')).toBe(0);
+      expect(page(enter, 'Tab', true)).toBe(0);
+      expect(page(smooth, 'End')).toBe(0);
+      expect(page(view, 'End')).toBe(1);
+      expect(list.scrollTop).toBe(250);
+      session = true;
+      refresh();
+      check(false);
+      expect(doc.activeElement).toBe(smooth);
+      expect(page(view, 'Home')).toBe(0);
+      session = false;
+      refresh();
+      check(true);
+      expect(doc.activeElement).toBe(smooth);
+      doc.activeElement = view;
+      list.hidden = true;
+      change.get(list)!();
+      check(false);
+      expect(view.blur).not.toHaveBeenCalled();
+      covered = true;
+      change.get(stage)!();
+      check(false);
+      expect(view.blur).toHaveBeenCalledTimes(1);
+      expect(doc.activeElement).toBeNull();
+      expect(allowed(view, 'KeyP')).toBe(false);
+    } finally { vi.unstubAllGlobals(); }
   });
 });

@@ -4,7 +4,7 @@
 // the words of its own row. The panel's letters are all one width (index.html, `#keys`: a monospace face, as
 // wide as KEY_LIST_WIDTH of them), so a line of at most that many characters ends inside the panel.
 
-import { PAGE_KEYS_WORDS, WALK_KEYS_WORDS } from '../copy.ts';
+import { PAGE_KEYS_WORDS, WALK_KEYS_WORDS, WALK_VIEW_WORDS } from '../copy.ts';
 
 /** The most characters of one line of the list; index.html's `#keys` is as many letters wide. */
 export const KEY_LIST_WIDTH = 96;
@@ -82,7 +82,20 @@ export function guideKeyList(list: HTMLElement, guide: HTMLElement, canvas: HTML
   list.setAttribute('aria-label', WALK_KEYS_WORDS);
   guide.textContent = PAGE_KEYS_WORDS;
   const update = () => {
-    const overflow = !list.hidden && !list.inert && !blocked() && list.clientHeight > 0 && list.scrollHeight > list.clientHeight;
+    // A keyboard route back from the headset controls, even when the list fits or is hidden.
+    // Leave navigation to the browser. Neither a resize nor leaving a session should take focus.
+    const unavailable = blocked();
+    if (unavailable) {
+      if (doc.activeElement === canvas) canvas.blur();
+      canvas.removeAttribute('tabindex');
+      canvas.removeAttribute('role');
+      canvas.removeAttribute('aria-label');
+    } else {
+      canvas.setAttribute('role', 'region');
+      canvas.setAttribute('aria-label', WALK_VIEW_WORDS);
+      canvas.tabIndex = 0;
+    }
+    const overflow = !list.hidden && !list.inert && !unavailable && list.clientHeight > 0 && list.scrollHeight > list.clientHeight;
     guide.hidden = !overflow;
     list.tabIndex = overflow ? 0 : -1;
     if (overflow) list.setAttribute('aria-describedby', guide.id);
