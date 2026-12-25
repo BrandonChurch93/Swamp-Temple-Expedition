@@ -2,7 +2,7 @@
 // Pure and fixed: no clock, no draw of the language's own. The one drawn number, the hits a creature takes in a fight,
 // comes from the seed (creatures.note). Time passes only by the input `wait`, in the seconds it names.
 import { hash01, hashText } from '../core/random.ts';
-import { acrossFloor, type FloorGrip } from './floor-grip.ts';
+import { acrossFloor, backInWater, gripsFoundDisc, type FloorGrip } from './floor-grip.ts';
 import type { ActRow, BeatRow, Input, MechanismRow, MessageRow, SetBackRow, StateRow, StepResult, ToolPlace, ToolRow, WalkEvent, WalkTable, Walker } from './types.ts';
 
 /** The inputs of the hands, good in every state. Every other verb is a row of the table. */
@@ -217,6 +217,26 @@ export function pickUpAtGrip(thing: string, grip: FloorGrip): StepResult {
   return hand(table, indexOf(table), grip.tick.table(), { verb: 'pick up', thing }, grip);
 }
 
+/** A walker who steps onto the flight and wades back before the vines has no reverse
+ * movement row. Offer the original first lift, never a new edge in the route graph. */
+export function discOnReturn(tick: FloorGrip['tick']): ActRow | undefined {
+  const w = tick.table();
+  if (w.at !== 'causeway.flight' || w.tools.disc !== 'found' || !backInWater(tick)) return;
+  return actsFrom(tick.world.table, 'crossing.shallows').find(r => r.by === 'walker' &&
+    r.to === r.from && r.verb === 'take' && r.thing === 'disc' && r.gives === 'disc');
+}
+
+/** Keep the row's id, checks, mechanism and cue. A lift is a self-loop here too:
+ * no climb, replay of a creature beat or change of progress. Table-only step stays strict. */
+export function liftDiscAtGrip(grip: FloorGrip): StepResult | undefined {
+  const row = discOnReturn(grip.tick);
+  if (!row) return;
+  const table = grip.tick.world.table, ix = indexOf(table), w = grip.tick.table();
+  const disc = ix.tools.get('disc');
+  if (!disc || !gripsFoundDisc(grip, disc)) return;
+  return applyRow(table, ix, w, { ...row, from: w.at, to: w.at });
+}
+
 /** Advance only an exact tick count by an exact tick. Repeated addition can leave a timer just
  * short on its due tick. Never round a free-duration wait or an off-tick starting time. */
 export function handSecondsAfter(table: WalkTable, elapsed: number, dt: number): number {
@@ -339,6 +359,10 @@ export function step(table: WalkTable, walker: Walker, input: Input, heldInPrior
 
   const row = (ix.actsFrom.get(walker.at) ?? []).find((r) => r.verb === input.verb && r.thing === input.thing);
   if (!row) return freeAct(table, walker, input) ?? refuse(walker, 'no such act here');
+  return applyRow(table, ix, walker, row, heldInPriorHand);
+}
+
+function applyRow(table: WalkTable, ix: Index, walker: Walker, row: ActRow, heldInPriorHand?: HeldInPriorHand): StepResult {
 
   const need = row.needs ?? {};
   const missing = (need.withWalker ?? []).filter((t) => !withWalker(walker.tools[t]));

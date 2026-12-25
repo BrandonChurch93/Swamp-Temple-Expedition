@@ -10,7 +10,7 @@ import { handActsIn, handRingsOf, ringBorn, ringsOf, walkerOnWater, WALKER_SLOT,
 import { lampAt, lampStep, LAMP_SLOT } from './lampstep.ts';
 import { bottomOf, facing, gapOrDepth, gapTo, headingOf, inside, moveBasis, quatOfYaw, quatTimes, topOf, turned } from './geometry.ts';
 import type { LayoutSolid, WalkSources } from './sources.ts';
-import { actsFrom, pickUpAtGrip, play, restoreAtPoint, startWalk, step as stepTable } from './step.ts';
+import { actsFrom, liftDiscAtGrip, pickUpAtGrip, play, restoreAtPoint, startWalk, step as stepTable } from './step.ts';
 import { floorUnder, headOf, headUnder, isStepCue, stepFalls, stepOf } from './steps.ts';
 import { speedInWaterMps } from './timing.ts';
 import { allActs, allBeats, allMechanisms, allSetBacks, allStates, buildWalkTable, outlineOf } from './table.ts';
@@ -984,6 +984,10 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const claimedGrip: Partial<Record<HandName, true>> = {};
   for (const s of world.systems) {
     function evaluate(input: Input, palm?: Vec3): StepResult {
+      if (input.verb === 'take' && input.thing === 'disc' && palm && !deck) {
+        const lift = liftDiscAtGrip({ system: s, tick: ctx, palm, floors, stops, holes, waters });
+        if (lift) return lift;
+      }
       return input.verb === 'pick up' && input.thing && palm && !deck
         ? pickUpAtGrip(input.thing, { system: s, tick: ctx, palm, floors, stops, holes, waters })
         : stepTable(world.table, table, input);

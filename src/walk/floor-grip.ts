@@ -5,7 +5,7 @@ import { gapToThing, sizeOf } from '../hands/places.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { systems as hands } from '../hands/systems.ts';
 import type { Floor, Shape, System, TickContext, Vec3, Water } from './contract.ts';
-import { bottomOf, topOf, turned } from './geometry.ts';
+import { bottomOf, inside, topOf, turned } from './geometry.ts';
 import type { ToolRow } from './types.ts';
 
 // The span of a segment inside a box, including its ends. A round obstruction can only
@@ -37,6 +37,28 @@ export interface FloorGrip {
   stops: readonly Shape[];
   holes: readonly Shape[];
   waters: readonly Water[];
+}
+
+/** The walker's feet are back in the water at the flight or the shallows. The lower treads
+ * are themselves under water. The label alone is not a position or proof of a grip. */
+export function backInWater({ walker, world }: TickContext): boolean {
+  const [x, , z] = walker.feet;
+  return walker.waterYM !== null && world.ground.places.some(({ state, shape }) =>
+    (state === 'crossing.shallows' || state === 'causeway.flight') && inside(shape, x, z));
+}
+
+/** Only close in the real hands system can report this. It already checks both empty
+ * palms, loose stones, the journal and the nearer objects. Recheck the closing edge
+ * and both grips against the untouched found pose, not a point supplied by a scene. */
+export function gripsFoundDisc({ system, tick, palm }: FloorGrip, disc: ToolRow): boolean {
+  if (!hands.includes(system) || disc.id !== 'disc' || disc.hands !== 2) return false;
+  const found = (tick.before.slots[system.name] as HandsSlot).things.disc;
+  const pose = found?.pose;
+  if (!pose || found.place !== 'found') return false;
+  const { walker, world } = tick;
+  if (!HAND_NAMES.some(h => tick.gripped[h] && walker.hands[h].p.every((x, i) => x === palm[i]))) return false;
+  return HAND_NAMES.every(h => walker.grip[h] && !tick.claimedGrip?.[h] &&
+    gapToThing(world, disc, pose, walker.hands[h].p) <= buildOf(world).reachM);
 }
 
 // Use the actual state ids, not their movement aliases. The uncovered murals are on

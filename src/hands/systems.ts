@@ -10,7 +10,7 @@ import type { Moving, Shape, System, TickContext, Vec3, World } from '../walk/co
 import { floorAt, floorsIn } from '../walk/state.ts';
 import { bottomOf, inside, quatOfYaw, topOf, turned, turnedBy, yawOf } from '../walk/geometry.ts';
 import { turnOf } from '../capture/hand-rest.ts';
-import { actsFrom, handSecondsAfter } from '../walk/step.ts';
+import { actsFrom, discOnReturn, handSecondsAfter } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
@@ -20,9 +20,10 @@ import { handsHolding, settle, type HandsSlot } from './slot.ts';
 import { carried, flown, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
 import { resting, spannerStep } from './spanner.ts';
 
-/** The act of the table that takes a thing from the state the walker is in; null where that state has no taking of it, and then the hands report none. */
-function takeOf(world: World, id: string, at: string): { verb: string; thing?: string } | null {
-  const row = actsFrom(world.table, at).find((a) => a.gives === id && a.by === 'walker');
+/** Current rows win, including the Gate's own return. Only the submerged first lift has a physical fallback. */
+function takeOf(tick: TickContext, id: string): { verb: string; thing?: string } | null {
+  const row = actsFrom(tick.world.table, tick.table().at).find((a) => a.gives === id && a.by === 'walker')
+    ?? (id === 'disc' ? discOnReturn(tick) : undefined);
   return row ? { verb: row.verb, ...(row.thing === undefined ? {} : { thing: row.thing }) } : null;
 }
 
@@ -50,7 +51,7 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: GripRe
   near.sort((a, b) => a.gap - b.gap);
   for (const { tool } of near) {
     const place = table.tools[tool.id];
-    const input = place === 'found' ? takeOf(world, tool.id, table.at) : { verb: place === 'rides' ? 'hold' : 'pick up', thing: tool.id };
+    const input = place === 'found' ? takeOf(tick, tool.id) : { verb: place === 'rides' ? 'hold' : 'pick up', thing: tool.id };
     if (!input || asked.get(tool.id) === 'reported') continue;
     // The first palm can be behind a post even though both are close enough.
     // Let the second try in its own distance order, not in the first hand's order.
