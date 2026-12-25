@@ -270,10 +270,13 @@ it.each([
 // cut, after reaching the next curtain, or after cutting both. Only the last
 // route has its own return rows. Never set an action, position, grip or stage.
 it.each([
-  { turnAt: 'causeway.open', returned: 'causeway.open', liftAt: 2503 },
-  { turnAt: 'gate.vines', returned: 'gate.vines', liftAt: 3247 },
-  { turnAt: 'gate.socket', returned: 'gate.backShallows', liftAt: 3402 },
-])('keeps the cuts and lifts just once on returning from $turnAt', ({ turnAt, returned, liftAt }) => {
+  { turnAt: 'causeway.open', returned: 'causeway.open', liftAt: 2503, first: null },
+  { turnAt: 'gate.vines', returned: 'gate.vines', liftAt: 3247, first: null },
+  { turnAt: 'gate.socket', returned: 'gate.backShallows', liftAt: 3402, first: null },
+  { turnAt: 'causeway.open', returned: 'causeway.open', liftAt: 2506, first: 'KeyF' },
+  { turnAt: 'gate.vines', returned: 'gate.vines', liftAt: 3250, first: 'KeyG' },
+  { turnAt: 'gate.socket', returned: 'gate.backShallows', liftAt: 3405, first: 'KeyF' },
+])('keeps the cuts and lifts just once on returning from $turnAt at tick $liftAt', ({ turnAt, returned, liftAt, first }) => {
   const world = makeWorld(sources, gatherSystems());
   const { config } = sources;
   const engine = config.engine as typeof config.engine & HandRestKeys & HandRestingKeys & {
@@ -292,18 +295,22 @@ it.each([
   let state = makeState(world, config.seed, 'setback.boardwalk.end');
   const events: TickEvent[] = [];
   let held: string[] = [];
+  function tap(key: string) {
+    device.key(key, true);
+    device.key(key, false);
+  }
   function keys(n: number, down: string[] = [], squeeze = false) {
     for (const k of held) if (!down.includes(k)) device.key(k, false);
     for (const k of down) if (!held.includes(k)) device.key(k, true);
     held = down;
-    if (squeeze) for (const k of ['KeyF', 'KeyG']) {
-      device.key(k, true);
-      device.key(k, false);
-    }
+    if (squeeze) for (const k of ['KeyF', 'KeyG']) tap(k);
     for (let i = 0; i < n; i++) {
       const next = stepState(world, state, device.take());
       state = next.state;
       events.push(...next.events);
+      if (first && state.tick > liftAt) {
+        expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
+      }
     }
   }
   function cut() {
@@ -336,7 +343,7 @@ it.each([
   expect(state.walker.table.tools).toMatchObject({ machete: 'rides', lantern: 'rides', disc: 'found' });
   run(atGate ? 603 : 231, 'KeyS'); run(111, 'KeyD');
   keys(4, ['KeyC']);
-  expect(state.tick).toBe(liftAt - 1);
+  expect(state.tick).toBe(liftAt - (first ? 4 : 1));
   expect(state.walker.table.at).toBe(returned);
   const wayBack = events.slice(turn).flatMap(e => e.kind === 'table' && e.event.kind === 'moved' ? [e.event.to] : []);
   expect(wayBack).toEqual(bothCut ? ['gate.backCauseway', 'gate.backFlight', 'gate.backShallows'] : []);
@@ -360,18 +367,36 @@ it.each([
   if (!bothCut) expect(step(world.table, state.walker.table, { verb: 'take', thing: 'disc' }).ok).toBe(false);
   const lift = actsFrom(world.table, bothCut ? 'gate.backShallows' : 'crossing.shallows').find(r => r.gives === 'disc')!;
   const edge = events.length;
-  keys(1, ['KeyC'], true);
+  if (first) {
+    tap(first);
+    for (let i = 0; i < 3; i++) {
+      keys(1, ['KeyC']);
+      expect(state.walker.grip.main).not.toBe(state.walker.grip.other);
+      for (const h of HAND_NAMES) expect(handsOf(state).hands[h].holds).toBeNull();
+      expect(state.walker.table.tools.disc).toBe('found');
+      expect(events).toHaveLength(edge);
+    }
+    expect(state.tick).toBe(liftAt - 1);
+    tap(first === 'KeyF' ? 'KeyG' : 'KeyF');
+  }
+  keys(1, ['KeyC'], !first);
+  expect(state.tick).toBe(liftAt);
   expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
   const taken = {
     kind: 'table', act: lift.id, event: { kind: 'tool', tool: 'disc', place: 'hand', how: 'taken' },
   };
   expect(events.slice(edge)).toContainEqual(taken);
   expect(events.slice(edge)).toContainEqual(expect.objectContaining({ kind: 'cue', cue: 'P11', from: lift.id }));
-  keys(7, ['KeyC']); keys(9);
-  expect(state.tick).toBe(liftAt + 16);
+  keys(first ? 4 : 7, ['KeyC']); keys(9);
+  expect(state.tick).toBe(liftAt + (first ? 13 : 16));
   expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
-  expect(events.filter(e => e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === 'disc')).toEqual([taken]);
   expect(state.walker.table.at).toBe(returned);
+  if (first) {
+    run(111, 'KeyA'); run(640, 'KeyW'); keys(8);
+    expect(state.tick).toBe(liftAt + 772);
+    expect(state.walker.table.at).toBe(bothCut ? 'gate.socket' : 'gate.vines');
+  }
+  expect(events.filter(e => e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === 'disc')).toEqual([taken]);
   expect(state.walker.table.tools).toMatchObject({ machete: 'rides', lantern: 'rides', disc: 'hand' });
   expect(state.slots.causeway).toMatchObject({ vines: { cut: true, swings: 4 } });
   expect(state.slots.gate).toMatchObject({ vines: { cut: bothCut, swings: bothCut ? 4 : 0 } });
