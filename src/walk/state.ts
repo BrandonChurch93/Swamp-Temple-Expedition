@@ -259,8 +259,8 @@ export function floorAt(ground: Pick<Ground, 'floors'>, x: number, z: number): n
   return top;
 }
 
-/** The body as the moving reads it: half its width, the rise of a step, and how high the head is over the feet. */
-interface Body { halfM: number; riseM: number; headM: number }
+/** The body and the solid shapes for which it cannot use its normal step allowance this tick. */
+interface Body { halfM: number; riseM: number; headM: number; blocksStep: readonly Shape[] }
 
 /**
  * Where the walker can stand at a point of the plan, coming from a floor at `fromY`: the highest floor there
@@ -314,7 +314,9 @@ function crosses(s: BoxShape, from: readonly [number, number], dx: number, dz: n
  */
 function stopOf(stops: readonly Shape[], from: readonly [number, number], to: readonly [number, number], floorY: number, body: Body): Shape | null {
   for (const s of stops) {
-    if (topOf(s) <= floorY + body.riseM + EPS_M || bottomOf(s) >= floorY + body.headM) continue;
+    const top = topOf(s);
+    if (top <= floorY || bottomOf(s) >= floorY + body.headM) continue;
+    if (top <= floorY + body.riseM + EPS_M && !body.blocksStep.includes(s)) continue;
     const gap = gapOrDepth(s, to[0], to[1]);
     if (gap < body.halfM && gap < gapOrDepth(s, from[0], from[1])) return s;
   }
@@ -925,9 +927,17 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   }
   // Walls and solid things stop the body; he cannot leave the floors; a rise or a drop over walk.build.stepRiseM
   // is no step.
-  const stops = [...world.ground.solids.map((x) => x.shape), ...was.flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => x.shape))];
-  const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1] };
-  const leads = new Map(was.flatMap((m) => m.moving.shapes.flatMap((x) => (x.solid && x.leadsTo ? [[x.shape, x.leadsTo] as const] : []))));
+  // Keep the actual shapes, in order, for both movement and pickup. Only the body reads the step exception.
+  const stops = world.ground.solids.map((x) => x.shape);
+  const leads = new Map<Shape, readonly [number, number]>();
+  const blocksStep: Shape[] = [];
+  for (const { moving } of was) for (const x of moving.shapes) {
+    if (!x.solid) continue;
+    stops.push(x.shape);
+    if (x.leadsTo) leads.set(x.shape, x.leadsTo);
+    if (x.blocksStep) blocksStep.push(x.shape);
+  }
+  const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1], blocksStep };
   const soles = deck ? undefined : world.ground.soleObstacles;
   // A room step, even mixed with a push, keeps its own direction.
   // Room roundoff: subtracting the rig from the feet and turning can lose a few bits of a

@@ -260,7 +260,7 @@ export const system: System<FloodedSlot> = {
   },
   // The far door stops the body until it is wholly down, where it stands on its way; down, its top lies at the floor and it stops nobody.
   moving: (slot, _tick, world) => ({
-    shapes: down(slot) ? [] : sinkersOf(world.sources, world.table).filter((t) => standsOnTheFloor(world.sources, t)).map((t) => ({ id: t.name, shape: walkShape(t.solid, sunkBy(slot, t)), solid: true, touch: false })),
+    shapes: down(slot) ? [] : sinkersOf(world.sources, world.table).filter((t) => standsOnTheFloor(world.sources, t)).map((t) => ({ id: t.name, shape: walkShape(t.solid, sunkBy(slot, t)), solid: true, touch: false, blocksStep: true as const })),
     waters: [],
     floors: [],
   }),

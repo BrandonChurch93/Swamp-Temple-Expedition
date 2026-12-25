@@ -404,3 +404,4 @@ tests/core/page-still.test.mjs
 tests/core/why-no-session.test.ts
 src/hands/drop-reminder.test.ts
 src/hands/recovered-idol.test.ts
+src/scenes/flooded/door-sill.test.ts

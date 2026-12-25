@@ -142,6 +142,8 @@ export interface MovingShape {
   shape: Shape;
   /** It stops the walker's body like a wall (the round door; a log that lies fallen). */
   solid: boolean;
+  /** On a solid: even the last part above the floor stops the body. A sinking door is never a step. */
+  blocksStep?: true;
   /** Meeting the walker's body gets the walker: the set-back of the obstacle the walker is in. */
   touch: boolean;
   /**
