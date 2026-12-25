@@ -6,6 +6,7 @@ import { messagesShowing, step, withinReach, wordsWait } from '../walk/step.ts';
 import type { Input, Walker, WalkTable } from '../walk/types.ts';
 import { wordsMade } from './messages.ts';
 import { buildOf } from './numbers.ts';
+import { fadeTicksOf, letterHeightOf } from './numbers.ts';
 import { ticksUntil, Walk } from './testing.ts';
 
 const walk = { verb: 'walk' };
@@ -251,4 +252,151 @@ it('uses the first eligible fixed tick after a local cut, not the release tick',
   h.tick();
   expect(h.hands.messages.find(m => m.id === line)?.showing).toBe(true);
   expect(h.hands.messages.find(m => m.id === line)?.shownTicks).toBe(0);
+});
+
+describe('Dropped things in one direction', () => {
+  // Legal drops at the flight. Only the sight lines are synthetic, as in the single-disc case.
+  function drops() {
+    const { table, doActs, hands } = route('causeway');
+    const { world } = hands;
+    const { dropSeconds, dropFarM: edge, readDistanceM: read } = table.numbers;
+    const down = doActs(drop, blade, { verb: 'set down', thing: 'machete' },
+      { verb: 'hold', thing: 'lantern' }, { verb: 'set down', thing: 'lantern' }, wait(dropSeconds));
+    const ids = ['machete', 'lantern', 'disc'];
+    for (const id of ids) {
+      expect(withinReach(table, down, id)).toBe(true);
+      expect(messagesShowing(table, down)).toContain(id + '.dropped');
+    }
+    const y = hands.state.walker.head.p[1], n = buildOf(world);
+    function settle(xs: Record<string, number>, last?: ReturnType<typeof wordsMade>, same = false, eyeX = 0) {
+      const walker = doActs();
+      const things = { ...hands.hands.things };
+      for (const id of ids) {
+        const place = walker.tools[id];
+        const p: Vec3 = [xs[id] ?? edge / 2, y - 2, 0];
+        things[id] = { ...things[id], place, pose: place === 'down' ? { p, q: [0, 0, 0, 1] }
+          : place === 'lost' ? null : things[id].pose };
+      }
+      return wordsMade(world, walker, things, [eyeX, y, 0], last?.messages ?? [], last?.far ?? {}, same);
+    }
+    return { settle, doActs, ids, edge, read, y, beyond: edge + read, base: y + n.wordsFarAboveEyesM,
+      gap: letterHeightOf(world) + n.wordsLineGapM, fade: fadeTicksOf(world),
+      count: Math.max(1, Math.round(n.wordsFarSeconds / world.tickSeconds)) };
+  }
+
+  for (const [first, next] of [['disc', 'machete'], ['machete', 'disc']]) {
+    it('keeps the anchor and remaining ticks when the first line is for the ' + first, () => {
+      const { settle, edge, beyond, read, y, gap, count, fade } = drops();
+      const xs = { [first]: beyond, [next]: edge };
+      const one = settle(xs);
+      expect(Object.keys(one.far)).toEqual([first]);
+      const anchor = [...one.far[first].at];
+      let standing = one;
+      for (let i = 0; i < fade.comes; i++) standing = settle(xs, standing);
+      const both = settle(xs, standing, false, -0.001);
+      expect(both.far[first]).toEqual({ state: 'showing', at: anchor, ticksLeft: count - fade.comes - 1 });
+      expect(both.far[next].ticksLeft).toBe(count);
+      expect(both.far[next].at[0]).toBeCloseTo(read - 0.001, 9);
+      // The old anchor stayed put, so from the new eye it is 1 mm farther away.
+      const projected = (anchor[1] - y) * read / (anchor[0] + 0.001);
+      const distance = both.far[next].at[1] - y - projected;
+      expect(distance).toBeGreaterThanOrEqual(gap - 1e-9);
+      expect(distance).toBeLessThan(gap + 0.001);
+      expect(both.messages.find(m => m.id === next + '.dropped.far')).toMatchObject({
+        at: both.far[next].at, showing: true, shownTicks: 0, goesInTicks: count,
+      });
+      expect(settle(xs, both, true, -0.001)).toEqual(both);
+      expect(standing.far[first]).toEqual({ state: 'showing', at: anchor, ticksLeft: count - fade.comes });
+      expect(one.far[first]).toEqual({ state: 'showing', at: anchor, ticksLeft: count });
+    });
+  }
+
+  for (const prior of ['none', 'disc']) {
+    it('allocates each new line just once with this line already present: ' + prior, () => {
+      const { settle, ids, beyond, base, read, count, gap } = drops();
+      const xs = { machete: beyond, lantern: beyond + 1, disc: beyond + 2 };
+      const before = prior === 'disc' ? settle({ disc: xs.disc }) : undefined;
+      const three = settle(xs, before, true);
+      const rows = Object.values(three.far).map(f => f.at[1]).sort((a, b) => a - b);
+      expect(rows).toHaveLength(3);
+      rows.forEach((v, i) => expect(v).toBeCloseTo(base + i * gap, 9));
+      for (const id of ids) {
+        const line = three.far[id];
+        expect([line.at[0], line.at[2], line.ticksLeft]).toEqual([read, 0, count]);
+        expect(three.messages.find(m => m.id === id + '.dropped')?.showing).toBe(true);
+        expect(three.messages.find(m => m.id === id + '.dropped.far')?.at).toEqual(line.at);
+      }
+      if (before) expect(three.far.disc).toEqual(before.far.disc);
+      expect(settle(xs, three, true)).toEqual(three);
+    });
+  }
+
+  it('allows for different depths without lifting a line on the opposite side', () => {
+    const { settle, beyond, read, gap, y, base } = drops();
+    const first = settle({ disc: beyond });
+    const advance = read / 6;
+    const both = settle({ disc: beyond, machete: beyond + 1 }, first, false, advance);
+    const seen = (both.far.machete.at[1] - y) * (read - advance) / read;
+    expect(seen - (base - y)).toBeCloseTo(gap, 9);
+    const opposite = settle({ disc: beyond, machete: -beyond }, first);
+    expect(opposite.far.machete.at).toEqual([-read, base, 0]);
+    const beside = settle({ disc: beyond, machete: beyond + read }, first, false, read);
+    expect(beside.far.machete.at).toEqual([2 * read, base, 0]);
+    const almost = settle({ disc: beyond, machete: beyond + read }, first, false, read - 1e-6);
+    expect(almost.far.machete.at[1]).toBe(base);
+  });
+
+  it('does not put a third line through a survivor when the bottom row goes', () => {
+    const { settle, doActs, beyond, gap } = drops();
+    const pair = settle({ machete: beyond, lantern: beyond + 1 });
+    doActs({ verb: 'lose', thing: 'machete' });
+    const next = settle({ lantern: beyond + 1, disc: beyond + 2 }, pair);
+    expect(next.far.machete).toBeUndefined();
+    expect(next.far.lantern.at).toEqual(pair.far.lantern.at);
+    expect(Math.abs(next.far.disc.at[1] - next.far.lantern.at[1])).toBeGreaterThanOrEqual(gap - 1e-9);
+  });
+
+  it('frees a fading row on the very tick it disappears', () => {
+    const { settle, doActs, beyond, base, gap, fade } = drops();
+    const one = { disc: beyond };
+    let last = settle(one);
+    for (let i = 0; i < fade.comes; i++) last = settle(one, last);
+    doActs(pick);
+    for (let i = 0; i < fade.goes - 2; i++) last = settle(one, last);
+    const xs = { ...one, machete: beyond + 1 };
+    const finalTick = settle(xs, last);
+    expect(finalTick.messages.find(m => m.id === 'disc.dropped.far')?.goesInTicks).toBe(1);
+    expect(finalTick.far.machete.at[1]).toBeCloseTo(base + gap, 9);
+    const cleared = settle(xs, settle(one, last));
+    expect(cleared.messages.find(m => m.id === 'disc.dropped.far')?.at).toBeNull();
+    expect(cleared.far.machete.at[1]).toBe(base);
+  });
+
+  for (const end of ['pickup', 'loss', 'timeout']) {
+    it('reserves only a line that is still drawn after ' + end, () => {
+      const { settle, doActs, beyond, base, count, gap, fade } = drops();
+      const one = { disc: beyond };
+      let last = settle(one);
+      const elapsed = end === 'timeout' ? count - 1 : fade.comes;
+      for (let i = 0; i < elapsed; i++) last = settle(one, last);
+      if (end === 'pickup') doActs(pick);
+      if (end === 'loss') doActs({ verb: 'lose', thing: 'disc' });
+      const xs = { ...one, machete: beyond + 1 };
+      const now = settle(xs, last);
+      const tail = now.messages.find(m => m.id === 'disc.dropped.far');
+      if (end === 'pickup') {
+        expect(tail).toMatchObject({ at: last.far.disc.at, showing: false, goesInTicks: fade.goes - 1 });
+        expect(now.far.machete.at[1]).toBeCloseTo(base + gap, 9);
+        const following = settle(xs, now);
+        expect(following.messages.find(m => m.id === tail?.id)?.goesInTicks).toBe(fade.goes - 2);
+        expect(following.far.machete.at).toEqual(now.far.machete.at);
+      } else {
+        expect(tail).toMatchObject({ at: null, showing: false, goesInTicks: null });
+        expect(now.far.machete.at[1]).toBeCloseTo(base, 9);
+      }
+      if (end === 'timeout') expect(now.far.disc).toMatchObject({ state: 'shown', ticksLeft: 0 });
+      else expect(now.far.disc).toBeUndefined();
+      expect(settle(xs, now, true)).toEqual(now);
+    });
+  }
 });

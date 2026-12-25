@@ -560,6 +560,42 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
     if (left <= 0) return m;
     return { ...m, at: m.at ?? last.at, letterHeightM: m.at ? m.letterHeightM : last.letterHeightM, shownTicks: last.shownTicks, goesInTicks: left };
   });
+  // The count in lineUp knows only earlier rows. A line already standing may come
+  // later in the table, or its neighbours may have gone. Once fades are known,
+  // give only new far lines room. Keep every old anchor and countdown intact.
+  const arriving = (m: Message) => m.floats === 'far' && m.showing && farBefore[m.thing] === undefined;
+  if (timed.some(arriving)) {
+    const placed = timed.filter(m => m.floats === 'far' && !arriving(m) && (m.showing || (m.goesInTicks ?? 0) > 0));
+    for (const m of timed) {
+      if (!arriving(m) || !m.at) continue;
+      const [x, y, z] = m.at;
+      const dx = x - eyes[0], dz = z - eyes[2];
+      const depth = Math.hypot(dx, dz);
+      const bands: [number, number][] = [];
+      for (const old of placed) {
+        if (!old.at) continue;
+        const ox = old.at[0] - eyes[0], oz = old.at[2] - eyes[2];
+        if (dx * ox + dz * oz <= 0) continue; // Behind the eyes or directly over them.
+        const apart = linesApart(world, old, m, eyes);
+        if (apart.acrossM >= apart.sideBySideM) continue;
+        // A step at the nearer depth (upOnPlan), expressed at the new line's depth.
+        const ratio = depth / Math.hypot(ox, oz);
+        const middle = eyes[1] + (old.at[1] - eyes[1]) * ratio;
+        const step = lineStepM * Math.max(1, ratio);
+        // Walking right up to an old anchor must not send a new one arbitrarily high.
+        if (middle + step <= y + numbers.readDistanceM) bands.push([middle - step, middle + step]);
+      }
+      let height = y;
+      for (const [low, high] of bands.sort(([a], [b]) => a - b)) {
+        if (height > low + 1e-9 && height < high - 1e-9) height = high;
+      }
+      if (height > y) {
+        m.at = [x, height, z];
+        far[m.thing] = { ...far[m.thing], at: m.at };
+      }
+      placed.push(m);
+    }
+  }
   return { messages: timed, far };
 }
 
