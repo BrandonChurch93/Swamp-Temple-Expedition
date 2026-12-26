@@ -3,7 +3,7 @@ import { buildOf, HANDS } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { thingOf } from '../scenes/area.ts';
 import { cutRow } from '../scenes/cut.ts';
-import { discRows, discSize, UNIT, type GateSlot } from '../scenes/gate/system.ts';
+import { discRows, discSize, doorOffset, rollTicks, UNIT, type GateSlot } from '../scenes/gate/system.ts';
 import type { TickInputs, World, WorldState } from '../walk/contract.ts';
 import { moveBasis, turned } from '../walk/geometry.ts';
 import { speedInWaterMps } from '../walk/timing.ts';
@@ -13,8 +13,10 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
   const gate = slots[UNIT] as GateSlot | undefined;
   const { forward, right, run } = input.move;
   const length = Math.hypot(forward, right);
-  if (!gate || gate.closing !== 'no' || gate.disc === 'home' || !length ||
+  if (!gate || gate.closing !== 'no' || !length ||
       walker.flashTicks > 0 || walker.stands !== undefined) return input;
+  const home = gate.disc === 'home';
+  if (home && gate.rolledTicks >= rollTicks(world)) return input;
 
   const { fit, turn } = discRows(world);
   const { at, tools } = walker.table;
@@ -25,7 +27,7 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
     const id = fit.thing;
     if ((!intact && at !== fit.from) || !id || tools[id] !== 'hand' ||
         prior?.hands.main.holds !== id || prior.hands.other.holds !== id) return input;
-  } else if (gate.disc !== 'fitted' || at !== turn.from) return input;
+  } else if (!home && (gate.disc !== 'fitted' || at !== turn.from)) return input;
 
   // Match stepState: this tick's heading, unit-length cap and depth at the old feet.
   const yaw = walker.rig.yawDeg + input.turnDeg;
@@ -37,10 +39,12 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
   const walk = world.sources.config.walk;
   const step = speedInWaterMps(world, run ? walk.runSpeedMps : walk.walkSpeedMps, walker.depthM) * world.tickSeconds;
 
-  // The shut gate faces +z. A turn pivots on the feet, not on the rig origin.
+  // Use the body's start-of-tick door position. A turn pivots on the feet.
   const door = thingOf(world.sources, UNIT, 'door');
   if (!door.size || door.turn_y_deg) return input;
-  const face = door.centre[2] + door.size[2] / 2;
+  const offset = home ? doorOffset(gate, world) : undefined;
+  const cx = door.centre[0] + (offset?.[0] ?? 0);
+  const face = door.centre[2] + (offset?.[2] ?? 0) + door.size[2] / 2;
   if (walker.feet[2] < face) return input;
   const [ox, oz] = turned(walker.feet[0] - walker.rig.p[0], walker.feet[2] - walker.rig.p[2], input.turnDeg);
   const palm = (p: number[]) => {
@@ -49,23 +53,27 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
   };
   const a = palm(input.hands.main.p), b = palm(input.hands.other.p);
 
-  // As in hands/draw.ts: roll rotates the entire tipped offset about the
-  // midpoint without changing its length. Keep that same room for re-grip.
   const n = buildOf(world) as ReturnType<typeof buildOf> & { discCarry?: { tipDeg: number; beforeHandsM: number } };
   const { acrossM, thickM } = discSize(world.sources);
-  const tip = (n.discCarry?.tipDeg ?? 0) * Math.PI / 180;
-  const out = n.discCarry?.beforeHandsM ?? 0;
-  const up = (thickM + n.handSizeM[1]) / 2 + Math.sin(tip) * out;
-  const offset = n.discCarry ? Math.hypot(Math.cos(tip) * out, up) : 0;
-  const disc = offset + Math.hypot(acrossM, thickM) / 2;
   const hand = Math.hypot(...n.handSizeM) / 2;
-  const clearance = (cx: number, half: number, front: number) => {
+  const clearance = (centre: number, half: number, front: number) => {
     const room = (px: number, pz: number, radius: number) =>
-      Math.abs(px - cx) > half + radius ? Infinity : pz - front - radius;
-    return Math.min(room(a.x, a.z, hand), room(b.x, b.z, hand),
-      room((a.x + b.x) / 2, (a.z + b.z) / 2, disc));
+      Math.abs(px - centre) > half + radius ? Infinity : pz - front - radius;
+    const palms = Math.min(room(a.x, a.z, hand), room(b.x, b.z, hand));
+    if (home) return palms;
+
+    // As in hands/draw.ts: roll rotates the entire tipped offset about the
+    // midpoint without changing its length. Keep that same room for re-grip.
+    const tip = (n.discCarry?.tipDeg ?? 0) * Math.PI / 180;
+    const out = n.discCarry?.beforeHandsM ?? 0;
+    const up = (thickM + n.handSizeM[1]) / 2 + Math.sin(tip) * out;
+    const reach = n.discCarry ? Math.hypot(Math.cos(tip) * out, up) : 0;
+    const disc = reach + Math.hypot(acrossM, thickM) / 2;
+    return Math.min(palms, room((a.x + b.x) / 2, (a.z + b.z) / 2, disc));
   };
-  let left = clearance(door.centre[0], door.size[0] / 2, face);
+  let left = clearance(cx, door.size[0] / 2, face);
+  // The locked disc now rides on the face, not between the hands.
+  if (home) left = Math.min(left, clearance(cx, acrossM / 2, face + thickM / 2));
   if (intact) {
     const vines = thingOf(world.sources, UNIT, 'cut');
     if (vines.size && !vines.turn_y_deg) {

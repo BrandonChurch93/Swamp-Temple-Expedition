@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { Stream } from '../core/random.ts';
 import { drawing, partOf } from '../hands/draw.ts';
+import { buildOf } from '../hands/numbers.ts';
 import { handsHolding, type HandsSlot } from '../hands/slot.ts';
 import { systems } from '../hands/systems.ts';
 import { within } from '../scenes/area.ts';
 import { cutRow } from '../scenes/cut.ts';
-import { discRows, doorState, socketShape, system, UNIT, type GateSlot } from '../scenes/gate/system.ts';
+import { discRows, discSize, doorState, rollTicks, socketShape, system, UNIT, type GateSlot } from '../scenes/gate/system.ts';
 import type { Pose, TickInputs, WalkerPart, WorldState } from '../walk/contract.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import { makeWorld, slotOf, stepState } from '../walk/state.ts';
@@ -177,7 +178,7 @@ describe('gate approach', () => {
     clear(next);
   });
 
-  it('fits, re-grips and turns home from desktop rest with W held throughout', () => {
+  it.each([false, true])('fits, re-grips and turns home from desktop rest with W held throughout, run after lock: %s', (run) => {
     const seam = walkSeam(world, [], { roundSides: desktopNumber('standInRoundSidesCount') });
     const { desktopInput, discTurn } = seam;
     if (!desktopInput) throw new Error('walkSeam is missing desktopInput');
@@ -241,6 +242,50 @@ describe('gate approach', () => {
     expect(next.move.forward).toBe(1);
     expect(desktopInput(state, structuredClone(next))).toEqual(next);
     expect(gateApproach(world, state, structuredClone(next))).toEqual(next);
+
+    const radius = Math.hypot(...buildOf(world).handSizeM) / 2;
+    const { acrossM, thickM } = discSize(sources);
+    const passage = (input: TickInputs) => {
+      const door = doorState(gate(state), world);
+      expect(door.stands).toBe('rolling aside');
+      const { shape } = door;
+      if (shape.kind !== 'box') throw new Error('Expected the rolling gate face');
+      const face = shape.centre[2] + shape.size[2] / 2;
+      expect(input.move.forward).toBe(1);
+      const before = state.walker.feet[2];
+      state = move(state, input);
+      expect(state.walker.flashTicks).toBe(0);
+      expect(seam.ended?.(state)).toBe(false);
+      for (const hand of Object.values(state.walker.hands)) {
+        const side = Math.abs(hand.p[0] - shape.centre[0]) - radius;
+        const front = hand.p[2] - radius;
+        if (side <= shape.size[0] / 2) expect(front).toBeGreaterThanOrEqual(face - 1e-9);
+        if (side <= acrossM / 2) expect(front).toBeGreaterThanOrEqual(face + thickM / 2 - 1e-9);
+      }
+      return before - state.walker.feet[2];
+    };
+    expect(passage(next)).toBeGreaterThan(0);
+    if (run) expect(device.key('ShiftLeft', true)).toBe(true);
+    const door = doorState(gate(state), world).shape;
+    if (door.kind !== 'box') throw new Error('Expected the rolling gate face');
+    const through = door.centre[2] - door.size[2] / 2 - walk.bodyWidthM / 2;
+    let paused = false;
+    for (let i = 0; i < rollTicks(world) && state.walker.feet[2] >= through; ++i) {
+      const input = device.take();
+      expect(input.move.run).toBe(run);
+      const progress = passage(input);
+      if (!paused && Math.abs(progress) < 1e-9) {
+        paused = true;
+        const x = state.walker.feet[0];
+        expect(device.key('KeyD', true)).toBe(true);
+        expect(passage(device.take())).toBeCloseTo(0, 8);
+        expect(state.walker.feet[0]).toBeGreaterThan(x);
+        expect(device.key('KeyD', false)).toBe(true);
+      }
+    }
+    expect(paused).toBe(true);
+    expect(state.walker.feet[2]).toBeLessThan(through);
+    expect(doorState(gate(state), world).stands).toBe('rolling aside');
   });
 
   for (const { reach, steps } of [{ reach: 0.9, steps: 0 }, { reach: 0.85, steps: 56 }]) {
