@@ -303,7 +303,8 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
   const bladePose = slot.things[n.bladeThing]?.pose;
   if (bladeHand !== undefined && bladePose && kindOf(world, n.bladeThing) === 'blade') {
     const edge = bladeEnds(world, bladePose);
-    const last = fresh ? null : before?.blade ?? null;
+    // A hand can release and the other take in one tick. The first settle's speed belongs to its own blade hand.
+    const last = !fresh && before?.blade?.hand === bladeHand ? before.blade : null;
     // The tip's speed is its own move against the body that carries it (../walk/geometry.ts, ownMoveM), where the
     // walker's part of the tick before is handed in (`carried`): his going, a run, the step of a floor and a turn of
     // the rig are no swing. Without it the tip's move in the world is read, as a caller with no tick before has it.
