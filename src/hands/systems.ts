@@ -14,11 +14,11 @@ import { actsFrom, discOnReturn, handSecondsAfter } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { apart, gapToThing, heldPose, isRound, lyingPose, sizeOf } from './places.ts';
+import { apart, bladeEnds, bodyOf, gapToThing, heldPose, isRound, lyingPose, ridePoint, ridePose, sizeOf } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { carryOf, handsHolding, settle, type HandsSlot } from './slot.ts';
-import { carried, flown, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
-import { resting, spannerStep } from './spanner.ts';
+import { carried, flown, holdPoint, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
+import { resting, spannerHeld, spannerStep } from './spanner.ts';
 
 /** Current rows win, including the Gate's own return. Only the submerged first lift has a physical fallback. */
 function takeOf(tick: TickContext, id: string): { verb: string; thing?: string } | null {
@@ -396,6 +396,38 @@ const hands: System<HandsSlot> = {
     if (before.spanner) next.spanner = spannerStep(before.spanner, next, tick, (h) => thingWithinReach(next, h, tick));
     const release = discRelease(before, next, tick.world);
     if (release) next.discRelease = release;
+    return next;
+  },
+  carriedByFloor(slot, walker, world) {
+    // Use the final tracked poses, not another settle. Leave releases, world objects and rig-space trails alone.
+    const body = bodyOf(walker);
+    const next: HandsSlot = { ...slot, body, hands: { ...slot.hands }, things: { ...slot.things }, rides: { ...slot.rides } };
+    for (const h of HAND_NAMES) {
+      const { p, q } = walker.hands[h];
+      next.hands[h] = { ...slot.hands[h], pose: { p: [...p], q: [...q] } };
+    }
+    for (const tool of world.table.tools) {
+      const id = tool.id;
+      const thing = slot.things[id];
+      const ride = ridePoint(world, tool, body);
+      if (ride) next.rides[id] = ride;
+      if (thing.place === 'rides') next.things[id] = { ...thing, pose: ridePose(world, tool, body) };
+      if (thing.place === 'hand') {
+        const pose = heldPose(world, tool, handsHolding(slot, id).map(h => walker.hands[h]));
+        next.things[id] = { ...thing, pose };
+      }
+    }
+    const n = buildOf(world);
+    const blade = next.things[n.bladeThing]?.pose;
+    const light = next.things[n.lightThing]?.pose;
+    if (slot.blade && blade) next.blade = { ...slot.blade, ...bladeEnds(world, blade) };
+    if (slot.light && light) next.light = { ...slot.light, at: [...light.p] };
+    if (slot.stones?.stones.some(s => s.is === 'held')) {
+      next.stones = { ...slot.stones, stones: slot.stones.stones.map(s =>
+        s.is === 'held' && s.hand !== undefined ? { ...s, at: holdPoint(world, walker.hands[s.hand]) } : s) };
+    }
+    const spanner = slot.spanner;
+    if (spanner && spanner.hand !== null) next.spanner = spannerHeld(world, spanner.rest, spanner.hand, walker.hands[spanner.hand]);
     return next;
   },
   moving(slot, _tick, world): Moving {

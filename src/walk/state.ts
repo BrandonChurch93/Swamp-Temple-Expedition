@@ -1031,13 +1031,20 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   let state: WorldState = { tick, seed: before.seed, preset: before.preset, walker, slots };
 
   // 3. What moves, as it stands now. A floor that moved carries the walker who stood on it.
-  const now = movingOf(world, state);
+  let now = movingOf(world, state);
   const stoodOn = was.flatMap((m) => m.moving.floors).find((f) => inside(f.shape, before.walker.feet[0], before.walker.feet[2]) && topOf(f.shape) === before.walker.feet[1]);
   const carriedTo = stoodOn && now.flatMap((m) => m.moving.floors).find((f) => f.id === stoodOn.id);
   const d = stoodOn && carriedTo ? [0, 1, 2].map((i) => carriedTo.shape.centre[i] - stoodOn.shape.centre[i]) : [0, 0, 0];
   const watersNow = [...world.ground.waters, ...now.flatMap((m) => m.moving.waters)];
   walker = placed(world, { p: [rig.p[0] + d[0], rig.p[1] + d[1], rig.p[2] + d[2]], yawDeg: rig.yawDeg }, inputs, { gait, flashTicks: walker.flashTicks, table }, watersNow, [to[0] + d[0], to[1] + d[2]]);
   state = { ...state, walker };
+  if (d[0] !== 0 || d[1] !== 0 || d[2] !== 0) {
+    for (const s of world.systems) {
+      if (s.carriedByFloor) slots[s.name] = s.carriedByFloor(slots[s.name], walker, world, [d[0], d[1], d[2]]);
+    }
+    // Read attached shapes at their new positions. Unchanged slots keep their cached moving shapes.
+    now = movingOf(world, state);
+  }
   // A shape that meets the body is a touch.
   const half = cfg.walk.bodyWidthM / 2;
   for (const { system, moving } of now) {

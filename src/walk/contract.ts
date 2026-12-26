@@ -341,6 +341,8 @@ export interface System<S = unknown> {
   permitsGoing?(slot: S, act: ActRow, world: World): boolean;
   /** Its slot at this tick, from the one of the tick before. */
   step(slot: S, tick: TickContext): S;
+  /** Purely reanchor this tick's slot to the final walker after a floor translation. No second step. */
+  carriedByFloor?(slot: S, walker: WalkerPart, world: World, delta: Vec3): S;
   /** Its moving shapes and waters as they stand with this slot at this tick. */
   moving?(slot: S, tick: number, world: World): Moving;
   /** Its slot after a set-back: its part of the obstacle put back as kit/02-SUBJECT.md, How danger works, says for it. */

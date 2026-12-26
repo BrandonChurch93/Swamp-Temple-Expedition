@@ -5,7 +5,7 @@ import type { HandsSlot } from '../hands/slot.ts';
 import { areaOf, slotAt } from '../scenes/logrun/blockout.ts';
 import { boarding, boatOf, lengthOf, mechanism, UNIT, waveAt, waveCues, wayOut, type EscapeSlot } from '../scenes/escape/system.ts';
 import { sinkingOf } from '../scenes/escape/sinking.ts';
-import type { WorldState } from '../walk/contract.ts';
+import type { Vec3, WorldState } from '../walk/contract.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../walk/state.ts';
 import { gatherSystems } from '../walk/systems.ts';
@@ -15,6 +15,7 @@ import { walkSeam } from './walked.ts';
 
 const escapeOf = (s: WorldState) => slotOf<EscapeSlot & { sink?: { downM: number } }>(s, UNIT);
 const handsOf = (s: WorldState) => slotOf<HandsSlot>(s, 'hands');
+const samePoint = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-8;
 
 it('carries the idol through passage before After, then allows a fresh landing', () => {
   const sources = readWalkSources(resolve(__dirname, '../..'));
@@ -65,6 +66,7 @@ it('carries the idol through passage before After, then allows a fresh landing',
     return [m > 0, w.frontM >= w.nearM, w.frontM > w.farM];
   };
   let passage = -1, first = -1, aboardAt = -1;
+  let checkedLag = false, checkedRest = false;
   const fresh = () => {
     const next = seam.make(config.seed, START_PRESET);
     expect([next.tick, next.preset, next.walker.table.at, escapeOf(next).boatM, seam.ended!(next)])
@@ -105,6 +107,21 @@ it('carries the idol through passage before After, then allows a fresh landing',
     if (aboardAt >= 0) {
       const metres = Math.min(length, (tick - aboardAt + 1) * speed / hz);
       if (Math.abs(now.boatM - metres) > 1e-7) throw new Error('Boat travel at tick ' + tick);
+      // Compare with the final walker from boarding through the short last step and rest.
+      // The idol sits at its one palm, but only follows the yaw of that palm.
+      const hands = state.walker.hands;
+      for (const h of ['main', 'other'] as const) {
+        if (!samePoint(palm.hands[h].pose.p, hands[h].p)) throw new Error(h + ' palm off at tick ' + tick);
+      }
+      if (idol.loose || !samePoint(idol.pose.p, hands[held[0]].p)) throw new Error('Idol off at tick ' + tick);
+      // Broken control: one tick back while standing still on the moving deck.
+      if (tick === aboardAt + 1) {
+        const lag = handsOf(before);
+        for (const h of ['main', 'other'] as const) expect(samePoint(lag.hands[h].pose.p, hands[h].p)).toBe(false);
+        expect(samePoint(lag.things.idol.pose!.p, hands[held[0]].p)).toBe(false);
+        checkedLag = true;
+      }
+      if (prior.boatM === length && now.boatM === length) checkedRest = true;
     }
 
     const ended = seam.ended!(state);
@@ -147,6 +164,7 @@ it('carries the idol through passage before After, then allows a fresh landing',
     }
   }
   expect(first).toBeGreaterThan(0);
+  expect([checkedLag, checkedRest]).toEqual([true, true]);
   expect(state.tick - first + 1).toBeGreaterThanOrEqual(2 * hold);
   expect(looks).toEqual([first]);
   const ordered = (events: typeof heard) => events.length === ids.length &&
