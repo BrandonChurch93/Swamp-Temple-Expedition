@@ -14,7 +14,7 @@ import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
 import type { World } from '../walk/contract.ts';
 import type { ToolPlace, ToolRow } from '../walk/types.ts';
-import { folioAt, handsHolding, tuckJournal, type HandsSlot } from './slot.ts';
+import { carryOf, folioAt, tuckJournal, type Carry, type HandsSlot } from './slot.ts';
 import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
@@ -41,17 +41,16 @@ function plainStandIn(world: World, tool: ToolRow, part: string, pose: Pose): St
  * so only: the state's pose stays the middle of the two hands, flat, and the gate's fitting reads that; the
  * hands' places are the performer's. Null for any other thing and any other hold.
  */
-function carriedPose(world: World, slot: HandsSlot, tool: ToolRow, place: ToolPlace, pose: Pose): Pose | null {
+function carriedPose(world: World, tool: ToolRow, carry: Carry): Pose | null {
   const n = buildOf(world) as ReturnType<typeof buildOf> & { discCarry?: { tipDeg: number; beforeHandsM: number } };
-  const held = handsHolding(slot, tool.id);
-  if (!n.discCarry || place !== 'hand' || !isRound(world, tool) || held.length < 2) return null;
+  if (!n.discCarry || !isRound(world, tool)) return null;
+  const { pose, main: a, other: b } = carry;
   const tip = (n.discCarry.tipDeg * Math.PI) / 180;
   const out = n.discCarry.beforeHandsM;
   const [fx, fz] = facing(yawOf(pose.q));
   const up = sizeOf(world, tool)[1] / 2 + n.handSizeM[1] / 2 + Math.sin(tip) * out;
   const tipped = quatTimes(pose.q, [Math.sin(tip / 2), 0, 0, Math.cos(tip / 2)]);
   const back: Pose['q'] = [-tipped[0], -tipped[1], -tipped[2], tipped[3]];
-  const [a, b] = held.map((h) => slot.hands[h].pose.p);
   const across = turnedBy([a[0] - b[0], a[1] - b[1], a[2] - b[2]], back);
   const roll = Math.atan2(across[0] < 0 ? -across[1] : across[1], Math.abs(across[0]));
   const q = quatTimes(tipped, [0, 0, Math.sin(roll / 2), Math.cos(roll / 2)]);
@@ -121,8 +120,20 @@ export const drawing: HandsDrawing = {
   draw(given, _tick, world, standing) {
     const slot = (standing ? drawing.stand(given, world, standing) : null) ?? given;
     const list: DrawThing[] = [];
+    const { handSizeM } = buildOf(world);
+    const radiusM = Math.hypot(...handSizeM) / 2;
+    const disc = slot.things.disc;
     // The two hands: each one skin over a skeleton, a built file, every bone set from the state at this tick (./rig.ts).
-    for (const hand of HAND_NAMES) list.push(handModel(world, slot, hand, partOf(hand)));
+    for (const hand of HAND_NAMES) {
+      const file = handModel(world, slot, hand, partOf(hand));
+      // A returning stem still meets the live palm after the old carry has faded.
+      if (disc?.place === 'down' && disc.pose) {
+        const [x, y, z] = file.pose.p;
+        const [dx, dy, dz] = turnedBy([0, 0, -handSizeM[2] / 2], file.pose.q);
+        file.carryPress = [{ at: [x + dx, y + dy, z + dz], radiusM, depthOnly: true }];
+      }
+      list.push(file);
+    }
 
     for (const tool of world.table.tools) {
       const thing = slot.things[tool.id];
@@ -139,15 +150,19 @@ export const drawing: HandsDrawing = {
       if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
       else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
       else if (hasFile(world, tool.id)) {
-        const carried = carriedPose(world, slot, tool, thing.place, thing.pose);
-        const file = plainModel(world, tool.id, part, carried ?? thing.pose);
-        if (tool.id === 'disc' && carried) {
+        // The old grip locates only the press. The fallen file stays on the floor.
+        const release = tool.id === 'disc' && thing.place === 'down' ? slot.discRelease : undefined;
+        const carry = release ?? carryOf(slot, tool.id);
+        const carried = carry && carriedPose(world, tool, carry);
+        const file = plainModel(world, tool.id, part, release ? thing.pose : carried ?? thing.pose);
+        if (tool.id === 'disc' && carry && carried) {
           const [x, y, z] = sizeOf(world, tool);
-          const radiusM = Math.hypot(...buildOf(world).handSizeM) / 2;
+          const u = release ? release.left / release.ticks : 1;
+          const fade = release ? { strength: u * u * (3 - 2 * u) } : {};
           file.carryPress = [
-            { at: [...file.pose.p], radiusM: Math.hypot(Math.max(x, z), y) / 2 },
-            { at: [...slot.hands.main.pose.p], radiusM },
-            { at: [...slot.hands.other.pose.p], radiusM },
+            { at: [...carried.p], radiusM: Math.hypot(Math.max(x, z), y) / 2, ...fade },
+            { at: [...carry.main], radiusM, ...fade },
+            { at: [...carry.other], radiusM, ...fade },
           ];
         }
         if (tool.id === 'disc' || tool.id === 'idol') file.failedStandIn = plainStandIn(world, tool, part, file.pose);

@@ -16,7 +16,7 @@ import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
 import { apart, gapToThing, heldPose, isRound, lyingPose, sizeOf } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
-import { handsHolding, settle, type HandsSlot } from './slot.ts';
+import { carryOf, handsHolding, settle, type HandsSlot } from './slot.ts';
 import { carried, flown, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
 import { resting, spannerStep } from './spanner.ts';
 
@@ -329,6 +329,22 @@ function journalAt(before: HandsSlot, slot: HandsSlot, tick: TickContext): Hands
     tilt, unlay: quatOfYaw(-book.yawDeg), support: [0, lift, 0] };
 }
 
+/** Count once per step, never in settle. A fit, loss or pickup leaves no pressure behind. */
+function discRelease(before: HandsSlot, next: HandsSlot, world: World): HandsSlot['discRelease'] {
+  if (next.things.disc?.place !== 'down') return;
+  const last = before.discRelease;
+  if (before.things.disc?.place === 'down') {
+    if (last && last.left > 1) return { ...last, left: last.left - 1 };
+    return;
+  }
+  const carry = carryOf(before, 'disc');
+  if (!carry) return;
+  const disc = world.table.tools.find((t) => t.id === 'disc');
+  if (!disc) return;
+  const ticks = Math.ceil(sizeOf(world, disc)[0] / world.sources.config.walk.walkSpeedMps / world.tickSeconds);
+  return { ...carry, left: ticks, ticks };
+}
+
 const hands: System<HandsSlot> = {
   name: HANDS,
   make(at) {
@@ -378,6 +394,8 @@ const hands: System<HandsSlot> = {
     const next = withStones(settled, stones === undefined ? undefined : ringsKept(carried(stones, tick.world, tick.walker, fullHands(settled), false), tick.world, tick.tick));
     if (journal) next.journal = journal;
     if (before.spanner) next.spanner = spannerStep(before.spanner, next, tick, (h) => thingWithinReach(next, h, tick));
+    const release = discRelease(before, next, tick.world);
+    if (release) next.discRelease = release;
     return next;
   },
   moving(slot, _tick, world): Moving {

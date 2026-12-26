@@ -37,6 +37,12 @@ export interface ThingPart {
   lastHand: HandName | null;
 }
 
+export interface Carry {
+  pose: Pose;
+  main: Vec3;
+  other: Vec3;
+}
+
 export interface HandsSlot {
   hands: Record<HandName, HandPart>;
   things: Record<string, ThingPart>;
@@ -59,6 +65,8 @@ export interface HandsSlot {
   stones?: StonesPart;
   /** One of the camp's old tools, not a required thing of the table. */
   spanner?: Spanner;
+  /** The last two-hand carry, in world space, for the vines to ease back after a drop. */
+  discRelease?: Carry & { left: number; ticks: number };
   /** The page and palm in their first world frame. Later poses apply only the change from that first grip. */
   journal?: { hand: HandName; startTick: number; centre: Vec3; offset: Vec3; back: Quat; tilt: Quat; unlay: Quat; support: Vec3 };
 }
@@ -184,10 +192,18 @@ export function tuckJournal(world: World, slot: HandsSlot, turn01: number): Hand
 export function withProps(world: World, slot: HandsSlot, view: HandsSlot): HandsSlot {
   const tool = slot.spanner;
   const spanner = tool?.hand ? spannerHeld(world, tool.rest, tool.hand, view.hands[tool.hand].pose) : tool;
-  return { ...view, ...(spanner && { spanner }), ...(slot.journal && { journal: slot.journal }) };
+  return { ...view, ...(spanner && { spanner }), ...(slot.journal && { journal: slot.journal }),
+    ...(slot.discRelease && { discRelease: slot.discRelease }) };
 }
 
 const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });
+
+/** Only an actual grip in both palms gives a carry. */
+export function carryOf(slot: HandsSlot, id: string): Carry | undefined {
+  const thing = slot.things[id], { main, other } = slot.hands;
+  if (thing?.place !== 'hand' || !thing.pose || main.holds !== id || other.holds !== id) return;
+  return { pose: thing.pose, main: main.pose.p, other: other.pose.p };
+}
 
 /** The hands of a slot that hold a thing, the main hand first. */
 export function handsHolding(slot: Pick<HandsSlot, 'hands'>, id: string): HandName[] {

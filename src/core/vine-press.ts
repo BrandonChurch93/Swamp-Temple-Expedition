@@ -2,14 +2,17 @@ import type * as THREE from 'three';
 import { carryBox, validPress, type BuiltModel } from './draw.ts';
 
 type Sphere = NonNullable<BuiltModel['carryPress']>[number];
+const active = (s: Sphere) => validPress(s) && s.strength !== 0;
 
 /** Canonical order also breaks ties between equal displacements with different slopes. */
 export function carrySpheres(models: readonly BuiltModel[]): Sphere[] {
   const spheres: Sphere[] = [];
   for (const { carryPress } of models) {
-    if (Array.isArray(carryPress)) for (const s of carryPress) if (validPress(s)) spheres.push(s);
+    if (Array.isArray(carryPress)) for (const s of carryPress) if (active(s)) spheres.push(s);
   }
-  return spheres.sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1] || a.at[2] - b.at[2] || a.radiusM - b.radiusM);
+  return spheres.sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1] || a.at[2] - b.at[2] ||
+    a.radiusM - b.radiusM || (a.strength ?? 1) - (b.strength ?? 1) ||
+    Number(a.depthOnly === true) - Number(b.depthOnly === true));
 }
 
 const smooth = (t: number) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
@@ -25,12 +28,15 @@ function fieldOf(thing: BuiltModel, spheres: readonly Sphere[]) {
   // Spread a sideways movement over the right three quarters. A quarter-width limit
   // keeps the greatest displacement slope at or below one half, even on full contact.
   const sx = side ? 3 * w / 4 : 1.5 * d, sy = 2 * d;
-  const contacts: { x: number; y: number; rx: number; ry: number; depth: number }[] = [];
+  const contacts: { x: number; y: number; rx: number; ry: number; depth: number; strength: number }[] = [];
   for (const sphere of spheres) {
-    if (!validPress(sphere)) continue;
-    const { at: [x, y, z], radiusM: r } = sphere;
+    if (!active(sphere) || (side && sphere.depthOnly)) continue;
+    const { at: [x, y, z], radiusM: r, strength = 1 } = sphere;
     const rx = r + d / 3, ry = r + 2 * d / 3;
     if (x <= left - rx - sx || x >= right + rx + sx || y <= bottom - ry - sy || y >= top + ry + sy) continue;
+    // A stem moves as one between its pins. Fade only as the sphere clears an end.
+    const weight = side ? strength : strength * smooth(1 - Math.max(0, bottom - y, y - top) / r);
+    if (!weight) continue;
     const distance = hiZ + r + d / 32 - z;
     if (distance <= 0) continue;
     const pressure = side
@@ -38,7 +44,7 @@ function fieldOf(thing: BuiltModel, spheres: readonly Sphere[]) {
         * smooth((x - left + r + d / 2) / d) * smooth(distance / (0.8 * d))
       : Math.min(1.5 * d, distance);
     const depth = pressure * smooth((z - (loZ - d)) / d);
-    if (depth > 0) contacts.push({ x, y, rx, ry, depth });
+    if (depth > 0) contacts.push({ x, y: side ? y : 0, rx, ry, depth, strength: weight });
   }
   return contacts.length ? { left, right, bottom, top, loZ, hiZ, d, sx, sy, side, contacts } : null;
 }
@@ -84,17 +90,18 @@ function bend(rest: THREE.BufferGeometry, prior: THREE.BufferGeometry | undefine
     if (x < left || x > right || y <= bottom || y >= top || z < loZ || z > hiZ) continue;
     let best = 0, dx = 0, dy = 0, dz = 0;
     for (const s of contacts) {
-      const push = side ? s.depth : s.depth - (hiZ - z) / 2;
+      // Scale after the depth offset so recessed corners fade at the same rate.
+      const push = (side ? s.depth : s.depth - (hiZ - z) / 2) * s.strength;
       if (push <= best) continue;
       const tx = side ? (right - x) / sx : (Math.abs(x - s.x) - s.rx) / sx;
-      const ty = (Math.abs(y - s.y) - s.ry) / sy;
+      const ty = side ? (Math.abs(y - s.y) - s.ry) / sy : 0;
       const wx = 1 - smooth(tx), wy = 1 - smooth(ty);
       const amount = push * wx * wy;
       if (amount <= best) continue;
       best = amount;
       dx = push * wy * slope(tx) * (side ? 1 : -Math.sign(x - s.x)) / sx;
-      dy = -push * wx * slope(ty) * Math.sign(y - s.y) / sy;
-      dz = side ? 0 : wx * wy / 2;
+      dy = side ? -push * wx * slope(ty) * Math.sign(y - s.y) / sy : 0;
+      dz = side ? 0 : wx * wy / 2 * s.strength;
     }
     if (!best) continue;
     // Keep the header fixed where the door strands attach at the lintel.
