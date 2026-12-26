@@ -7,11 +7,12 @@ import { systems } from '../hands/systems.ts';
 import { within } from '../scenes/area.ts';
 import { cutRow } from '../scenes/cut.ts';
 import { discRows, discSize, doorState, rollTicks, socketShape, system, UNIT, type GateSlot } from '../scenes/gate/system.ts';
+import { logsOf, system as logrun, type LogRunSlot } from '../scenes/logrun/system.ts';
 import type { Pose, TickInputs, WalkerPart, WorldState } from '../walk/contract.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import { makeWorld, slotOf, stepState } from '../walk/state.ts';
-import { play, startWalk, step } from '../walk/step.ts';
-import { allStates, outlineOf } from '../walk/table.ts';
+import { actsFrom, play, startWalk, step } from '../walk/step.ts';
+import { allSetBacks, allStates, outlineOf } from '../walk/table.ts';
 import { DesktopDevice, keyTurnPerTick } from './desktop.ts';
 import { gateApproach } from './gate-approach.ts';
 import { walkSeam } from './walked.ts';
@@ -49,7 +50,7 @@ function push(extension = 0.45, run = false): TickInputs {
   };
 }
 
-function standing(z: number, input: TickInputs, table = ready): WorldState {
+function standing(z: number, input: TickInputs, table = ready, scene = world): WorldState {
   // The unit is the preset. An intermediate table row need not be an entry preset.
   const preset = unitOf(table.at);
   if (!preset || !Object.hasOwn(sources.config.units, preset)) throw new Error(`No unit for ${table.at}`);
@@ -60,9 +61,9 @@ function standing(z: number, input: TickInputs, table = ready): WorldState {
     grip: { main: false, other: false }, waterYM: null, depthM: 0, gait: 'still', setBack: null, flashTicks: 0, table,
   };
   const slots: WorldState['slots'] = {};
-  for (const s of world.systems) {
+  for (const s of scene.systems) {
     const stream = (part?: string) => new Stream(seed, `${s.name}/preset/${preset}${part === undefined ? '' : `/${part}`}`);
-    slots[s.name] = s.make({ world, seed, preset, table, walker, stream });
+    slots[s.name] = s.make({ world: scene, seed, preset, table, walker, stream });
   }
   return { seed, preset, tick: 0, walker, slots };
 }
@@ -178,9 +179,14 @@ describe('gate approach', () => {
     clear(next);
   });
 
-  for (const edge of [null, 'panel', 'disc', 'rear', 'close rear', 'close side']) it.each(
+  const gateOnly = world;
+  const corridor = makeWorld(sources, [system, logrun, ...systems]);
+  for (const edge of [null, 'panel', 'disc', 'rear', 'close rear', 'close side', 'held W', 're-pressed W']) it.each(
     edge === 'rear' || edge === 'close rear' || edge === 'close side' ? [true] : [false, true])(
-    `fits, re-grips and turns home from desktop rest with W held ${edge ? 'until the ' + edge + ' edge' : 'throughout'}, run after lock: %s`, (run) => {
+    edge === 'held W' || edge === 're-pressed W'
+      ? `passes the rolling gate, stops on the sill and clears the piers after two returns with ${edge}, run: %s`
+      : `fits, re-grips and turns home from desktop rest with W held ${edge ? 'until the ' + edge + ' edge' : 'throughout'}, run after lock: %s`, (run) => {
+    const world = edge === 'held W' || edge === 're-pressed W' ? corridor : gateOnly;
     const seam = walkSeam(world, [], { roundSides: desktopNumber('standInRoundSidesCount') });
     const { desktopInput, discTurn } = seam;
     if (!desktopInput) throw new Error('walkSeam is missing desktopInput');
@@ -206,7 +212,7 @@ describe('gate approach', () => {
       }
     };
     const rest = device.take();
-    state = standing(0.5 - rest.hands.main.p[2], rest);
+    state = standing(0.5 - rest.hands.main.p[2], rest, ready, world);
     expect(state.walker.table.at).toBe(fit.from);
     expect(state.walker.table.tools).toMatchObject({ disc: 'hand', machete: 'rides', lantern: 'rides' });
     toggle();
@@ -271,6 +277,121 @@ describe('gate approach', () => {
     const door = doorState(gate(state), world).shape;
     if (door.kind !== 'box') throw new Error('Expected the rolling gate face');
     const through = door.centre[2] - door.size[2] / 2 - walk.bodyWidthM / 2;
+    if (world === corridor) {
+      const stride = world.tickSeconds * (run ? walk.runSpeedMps : walk.walkSpeedMps);
+      const ticks = (seconds: number) => Math.round(seconds / world.tickSeconds);
+      const go = (from: string) => actsFrom(world.table, from).find(a => a.by === 'walker' && a.thing === undefined)?.to;
+      const row = allSetBacks(world.table).find(r => r.to === go(turn.to));
+      if (!row) throw new Error('No sill beyond the gate');
+      const beside = go(row.to);
+      const past = beside && go(beside);
+      const place = world.ground.places.find(p => p.state === past)?.shape;
+      if (!past || place?.kind !== 'box') throw new Error('No place beyond the piers');
+      const far = place.centre[2] + place.size[2] / 2;
+      const z = () => state.walker.feet[2];
+      const slot = () => slotOf<LogRunSlot>(state, logrun.name);
+      const logs = logsOf(sources);
+      expect(logs).toHaveLength(3);
+      const press = (down: boolean) => expect(device.key('KeyW', down)).toBe(true);
+      for (let i = 0; i < rollTicks(world) && z() > row.point[2]; ++i) {
+        const input = device.take();
+        expect(input.move.run).toBe(run);
+        passage(input);
+      }
+      expect(z()).toBeLessThan(through);
+      expect(z()).toBeLessThanOrEqual(row.point[2]);
+      expect(z()).toBeGreaterThan(row.point[2] - stride);
+      expect(state.walker.table.at).toBe(row.to);
+      expect(slot().backs ?? 0).toBe(0);
+      const drive = (forward: number) => {
+        const input = device.take();
+        expect(input.move).toEqual({ forward, right: 0, run });
+        const next = stepState(world, state, desktopInput(state, input));
+        state = next.state;
+        const hits = next.events.filter(e => e.kind === 'setBack');
+        expect(hits.length).toBeLessThanOrEqual(1);
+        return hits[0];
+      };
+      press(false);
+      const stop = state.walker.feet;
+      for (let i = 0; i < 2 * ticks(walk.build.logSwingSeconds); ++i) {
+        expect(drive(0)).toBeUndefined();
+        expect(state.walker.feet).toEqual(stop);
+        expect(state.walker.table.at).toBe(row.to);
+        expect(state.walker.flashTicks).toBe(0);
+      }
+      press(true);
+      const flash = ticks(sources.config.danger.flashSeconds);
+      const release = edge === 're-pressed W';
+      const quiet = release ? walk.build.setBackRestTicks : 0;
+      const hold = release ? Math.max(flash, quiet) : flash + ticks(walk.build.setBackStandSeconds);
+      const cross = Math.ceil((row.point[2] - far + walk.bodyWidthM / 2) / stride);
+      const parked = () => {
+        const shapes = logrun.moving?.(slot(), state.tick, world).shapes;
+        expect(shapes).toHaveLength(logs.length);
+        logs.forEach(({ name, solid }, i) => {
+          const [x, y, depth] = solid.centre;
+          expect(shapes?.[i]).toMatchObject({ id: name, solid: true, touch: false,
+            shape: { kind: 'box', centre: [x - solid.travel![0], y, depth] } });
+        });
+      };
+      const tools = () => expect(state.walker.table.tools).toMatchObject({ disc: 'done', machete: 'rides', lantern: 'rides' });
+      const apart = ticks(walk.build.flashApartSeconds);
+      let firstTick = 0;
+      for (const count of [1, 2]) {
+        let hit: ReturnType<typeof drive> | undefined;
+        for (let i = 0; i < cross; ++i) {
+          const before = z();
+          const at = state.walker.table.at;
+          hit = drive(1);
+          if (hit) {
+            expect(at).toBe(beside);
+            break;
+          }
+          expect(before - z()).toBeCloseTo(stride, 8);
+        }
+        if (!hit || hit.kind !== 'setBack') throw new Error('Missed the swinging logs');
+        expect(hit).toMatchObject({ id: row.id, point: row.point });
+        expect(logs.map(l => l.name)).toContain(hit.by);
+        expect(state.walker.table.at).toBe(row.to);
+        expect(state.walker.feet).toEqual(row.point);
+        expect(slot().backs).toBe(count);
+        tools();
+        if (count === 1) firstTick = state.tick;
+        else {
+          const elapsed = state.tick - firstTick;
+          if (release) expect(elapsed).toBeLessThan(apart);
+          else expect(elapsed).toBeGreaterThanOrEqual(apart);
+          parked();
+        }
+        const expected = count === 2 && release ? 0 : flash;
+        expect(hit.flashTicks).toBe(expected);
+        expect(state.walker.flashTicks).toBe(expected);
+        if (!expected) expect(state.walker.stands?.holdTicks).toBe(flash);
+        // A second hit inside the flash spacing still holds for the full duration.
+        if (release) press(false);
+        for (let i = 0; i < hold; ++i) {
+          expect(drive(i < quiet ? 0 : 1)).toBeUndefined();
+          expect(state.walker.feet).toEqual(row.point);
+          if (i + 1 === quiet) press(true);
+        }
+        expect(state.walker.flashTicks).toBe(0);
+        expect(state.walker.stands).toBeUndefined();
+      }
+      for (let i = 0; i < cross; ++i) {
+        const before = z();
+        expect(drive(1)).toBeUndefined();
+        expect(before - z()).toBeCloseTo(stride, 8);
+        expect(state.walker.feet[0]).toBe(row.point[0]);
+      }
+      expect(z()).toBeLessThan(far);
+      expect(z() + walk.bodyWidthM / 2).toBeLessThan(far);
+      expect(state.walker.table.at).toBe(past);
+      expect(slot().backs).toBe(2);
+      tools();
+      parked();
+      return;
+    }
     if (edge) {
       const stride = world.tickSeconds * (run ? walk.runSpeedMps : walk.walkSpeedMps);
       const front = door.centre[2] + door.size[2] / 2 + (edge === 'disc' ? thickM / 2 : 0);
