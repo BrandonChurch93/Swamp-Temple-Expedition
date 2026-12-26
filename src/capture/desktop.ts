@@ -147,7 +147,7 @@ export class DesktopDevice {
   /** What the walker actually saw, not the aim a queued event would produce. */
   private readonly last: Record<HandName, {
     pose: Pose; height: number; yawDeg: number; pitchDeg: number; manual: boolean;
-    headPitchDeg: number; resting: boolean; pending: boolean;
+    headPitchDeg: number; resting: boolean; pending: boolean; closed: boolean;
   } | null> = { main: null, other: null };
   /** True while the mouse and the wheel have not moved a hand since it was last laid to rest: it lies where `handResting` puts it, and no reach reads that place. */
   private readonly rests: Record<HandName, boolean> = { main: true, other: true };
@@ -188,7 +188,9 @@ export class DesktopDevice {
     this.cancelSweep();
     for (const name of ['main', 'other'] as const) {
       this.offset[name] = null;
-      this.returning[name] = byKey && this.closed[name] && !!this.last[name]?.manual;
+      // R may fall between two toggles. Protect the grip the walk actually saw.
+      const last = this.last[name];
+      this.returning[name] = byKey && !!last?.manual && (this.restingKeys ? last.closed : this.closed[name]);
     }
     this.aim.main = this.rest();
     this.aim.other = this.rest();
@@ -591,9 +593,12 @@ export class DesktopDevice {
     if (!this.returning[hand] && !aim.easing) return target;
     const from = this.startPose(hand, head);
     if (this.held) return from;
-    const direct = !this.returning[hand] && (!this.closed[hand] || this.mouseStroke(hand, head));
     const last = this.last[hand];
-    if (direct && this.closed[hand] && aim.following && !aim.notching &&
+    // A real grip edge at visible rest uses this tick's palm, even mid-reset.
+    // carried() still protects the opposite hand during a duck or rise.
+    const restEdge = this.restingKeys && this.rests[hand] && last && last.closed !== this.closed[hand];
+    const direct = restEdge || (!this.returning[hand] && (!this.closed[hand] || this.mouseStroke(hand, head)));
+    if (direct && !restEdge && this.closed[hand] && aim.following && !aim.notching &&
         last?.manual && (!last.pending || aim.strokeTilt !== undefined)) {
       // Apply the mouse now at the old tilt. The head has already turned;
       // its part of the hand movement is still due at the quiet rate.
@@ -657,6 +662,7 @@ export class DesktopDevice {
         pose: { p: [...now.p], q: [...now.q] }, height: head[1],
         yawDeg: aim.yawDeg, pitchDeg: aim.pitchDeg, manual: !!aim.manual || this.returning[name],
         headPitchDeg: this.pitchDeg, resting: this.rests[name], pending: !!aim.easing || this.returning[name],
+        closed: this.closed[name],
       };
       const previous = this.lastSweep[name];
       if (name === active) this.lastSweep[name] = [...now.p];
