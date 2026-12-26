@@ -492,4 +492,62 @@ it.each([
   expect(state.slots.gate).toMatchObject({ vines: { cut: bothCut, swings: bothCut ? 4 : 0 } });
   for (const cue of ['C07', 'C08', 'P11']) expect(events.filter(e => e.kind === 'cue' && e.cue === cue)).toHaveLength(1);
   expect(events.filter(e => e.kind === 'refused' || e.kind === 'setBack')).toEqual([]);
+
+  if (first && !bothCut) {
+    // At the uncut Gate, release only the palm that closed first in the shallows.
+    const opening = first === 'KeyF' ? 'main' : 'other';
+    const kept = opening === 'main' ? 'other' : 'main';
+    const start = events.length;
+    const tick = () => {
+      const next = stepState(world, state, device.take());
+      state = next.state;
+      events.push(...next.events);
+      expect(state.walker.table.at).toBe('gate.vines');
+      expect(state.walker.waterYM).toBeNull();
+      expect(state.walker.grip[kept]).toBe(true);
+      expect(state.slots.causeway).toMatchObject({ vines: { cut: true, swings: 4 } });
+      expect(state.slots.gate).toMatchObject({ vines: { cut: false, swings: 0 } });
+    };
+    expect(state.walker.grip).toEqual({ main: true, other: true });
+    expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
+    tap(first); tick();
+    const palm = state.walker.hands[opening].p;
+    const rest = handsOf(state).things.disc.pose!;
+    expect(rest.p[0]).toBeCloseTo(palm[0], 6);
+    expect(rest.p[1]).toBeCloseTo(0.05, 6);
+    expect(rest.p[2]).toBeCloseTo(palm[2], 6);
+    const down = (closed: boolean) => {
+      expect(state.walker.grip[opening]).toBe(closed);
+      expect(state.walker.table.tools.disc).toBe('down');
+      const slot = handsOf(state);
+      expect(slot.things.disc.pose).toEqual(rest);
+      for (const h of HAND_NAMES) expect(slot.hands[h].holds).toBeNull();
+    };
+    down(false);
+    const reach = buildOf(world).reachM;
+    const gap = (h: 'main' | 'other') => gapToThing(world, disc, rest, state.walker.hands[h].p);
+    device.key('KeyC', true);
+    tick(); down(false);
+    expect(gap(opening)).toBeLessThanOrEqual(reach);
+    expect(gap(kept)).toBeGreaterThan(reach);
+    tap(first); tick(); down(true);
+
+    // Looking down brings the second palm into range without a new edge.
+    device.key('KeyK', true);
+    for (let i = 0; i < 8; i++) { tick(); down(true); }
+    device.key('KeyK', false);
+    for (const h of HAND_NAMES) expect(gap(h)).toBeLessThanOrEqual(reach);
+    tap(first); tick(); down(false);
+    tap(first); tick();
+    device.key('KeyC', false);
+    expect(state.tick).toBe(liftAt + 785);
+    expect(state.walker.grip).toEqual({ main: true, other: true });
+    expect(state.walker.table.tools.disc).toBe('hand');
+    expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
+    expect(events.slice(start).filter(e => e.kind === 'table' || e.kind === 'refused' || e.kind === 'setBack')).toEqual([
+      { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'down', how: 'set down' } },
+      { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'hand', how: 'picked up' } },
+    ]);
+    expect(events.filter(e => e.kind === 'cue' && e.cue === 'P11')).toHaveLength(1);
+  }
 }, SLOW_TEST_MS);
