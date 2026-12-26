@@ -437,9 +437,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   let runKind: RunKind = 'page';
   const startRun = (withSeed: number, withPreset: string, kind: RunKind): void => {
     run = new WorldRun(seam!, withSeed, withPreset, config.clock.tickHz);
-    runKind = kind;
     grey!.seed = withSeed;
     walkMadeAnew();
+    runKind = kind;
+    if (kind === 'page') take = null;
     // A walk made anew, a start-again among them: a session that keeps the sun's shadow map draws it anew in its next frame.
     spare.again();
   };
@@ -970,6 +971,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // A take handed to autopilot is played to its end and held there; no device moves the walker meanwhile.
       if (handed.loaded) {
         if (!hasEnded(handed, run!.tick)) run!.goTo(run!.tick + 1);
+        return;
+      }
+      // An explicitly loaded take owns every tick, even when its input list is empty.
+      if (runKind === 'take') {
+        run!.goTo(run!.tick + 1);
         return;
       }
       if (liveHands) {
