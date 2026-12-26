@@ -215,6 +215,131 @@ describe('gate approach', () => {
     expect(gateApproach(world, state, structuredClone(next))).toEqual(next);
   });
 
+  for (const { reach, steps } of [{ reach: 0.9, steps: 0 }, { reach: 0.85, steps: 56 }]) {
+    it(`recovers from a refused ${steps ? 'partial' : 'first'} desktop turn at ${reach} m`, () => {
+      const seam = walkSeam(world, [], { roundSides: desktopNumber('standInRoundSidesCount') });
+      const { desktopInput, discTurn } = seam;
+      if (!desktopInput) throw new Error('walkSeam is missing desktopInput');
+      if (!discTurn) throw new Error('walkSeam is missing discTurn');
+      const move = (before: WorldState, input: TickInputs) => {
+        const next = seam.step(before, desktopInput(before, input)).state;
+        expect(seam.ended?.(next)).toBe(false);
+        expect(next.walker.flashTicks).toBe(0);
+        return next;
+      };
+      const degrees = keyTurnPerTick(walk.turn.smoothDegreesPerSecond, sources.config.clock.tickHz);
+      expect(degrees).toBeCloseTo(1.5, 8);
+      let state: WorldState;
+      const device = new DesktopDevice({
+        eyeHeightM: walk.eyeHeightM, keyTurnDegreesPerTick: degrees,
+        mouseDegreesPerPixel: desktopNumber('desktopMouseDegreesPerPixel'),
+        pitchLimitDegrees: desktopNumber('desktopPitchLimitDegrees'),
+        loweredHeadM: desktopNumber('desktopLoweredHeadM'),
+        handSideM: desktopNumber('desktopHandSideM'), handDownM: desktopNumber('desktopHandDownM'),
+        handNearM: desktopNumber('desktopHandNearM'), handFarM: desktopNumber('desktopHandFarM'),
+        handWheelStepM: desktopNumber('desktopHandWheelStepM'),
+        handRestDownM: desktopNumber('desktopHandRestDownM'), handRestNearM: desktopNumber('desktopHandRestNearM'),
+      }, () => discTurn(state));
+
+      const tap = (key: string) => {
+        expect(device.key(key, true)).toBe(true);
+        expect(device.key(key, false)).toBe(true);
+      };
+      const toggle = () => { tap('KeyF'); tap('KeyG'); };
+      const rest = device.take();
+      for (const key of ['KeyE', 'KeyQ']) {
+        expect(device.key(key, true)).toBe(true);
+        for (let i = 0; i < Math.round((reach - 0.3) / 0.05); ++i) tap('KeyM');
+        expect(device.key(key, false)).toBe(true);
+      }
+      const aimed = device.take();
+      for (const hand of Object.values(aimed.hands)) expect(hand.p[2]).toBeCloseTo(-reach, 8);
+      state = standing(0.5 + reach, aimed);
+      toggle();
+      state = move(state, device.take());
+      expect(device.key('KeyW', true)).toBe(true);
+      const forward = () => {
+        const input = device.take();
+        expect(input.move.forward).toBe(1);
+        return input;
+      };
+      state = walkToStop(state, forward, move);
+      const far = state.walker.feet[2];
+      const atStop = (z: number) => {
+        state = move(state, forward());
+        expect(state.walker.feet[2]).toBeCloseTo(z, 8);
+        for (const hand of Object.values(state.walker.hands)) expect(within(socket, hand.p)).toBe(true);
+      };
+      toggle();
+      atStop(far);
+      expect(state.walker.table.at).toBe(turn.from);
+      expect(gate(state).disc).toBe('fitted');
+      expect(discTurn(state)).toBe(0);
+      toggle();
+      atStop(far);
+      expect(discTurn(state)).toBe(1);
+      expect(device.key('KeyT', true)).toBe(true);
+      // At .85 m the .22 m half-span can roll through 84 degrees, but not 85.5.
+      for (let i = 1; i <= steps; ++i) {
+        atStop(far);
+        expect(gate(state).turnedDeg).toBeCloseTo(i * degrees, 7);
+      }
+      const saved = gate(state).turnedDeg;
+      expect(saved).toBeCloseTo(steps * degrees, 7);
+      const palms = structuredClone(state.walker.hands);
+      const refused = () => {
+        atStop(far);
+        expect(state.walker.hands).toEqual(palms);
+        expect(gate(state)).toMatchObject({ disc: 'fitted', turnedDeg: saved, turning: steps > 0 });
+        expect(discTurn(state)).toBe(1);
+      };
+      refused();
+      expect(device.key('KeyT', true, true)).toBe(false);
+      refused();
+      device.key('KeyT', false);
+
+      // Check the reset at the old feet, before taking even one step closer.
+      device.key('KeyW', false);
+      toggle();
+      tap('KeyR');
+      const reset = device.take();
+      expect(reset.hands).toEqual(rest.hands);
+      expect(reset.grip).toEqual({ main: false, other: false });
+      state = move(state, reset);
+      expect(state.walker.feet[2]).toBeCloseTo(far, 8);
+      for (const hand of Object.values(state.walker.hands)) expect(within(socket, hand.p)).toBe(false);
+      const resting = () => {
+        expect(state.walker.table.at).toBe(turn.from);
+        expect(gate(state)).toMatchObject({ disc: 'fitted', turnedDeg: saved, handsDeg: null, turning: false });
+        expect(discTurn(state)).toBe(0);
+      };
+      resting();
+      expect(device.key('KeyW', true)).toBe(true);
+      const near = far - (reach - 0.45);
+      const stride = world.tickSeconds * walk.walkSpeedMps;
+      for (let i = 0; i < Math.ceil(0.5 / stride) + 2; ++i) {
+        const before = state.walker.feet[2];
+        state = move(state, forward());
+        resting();
+        if (Math.abs(state.walker.feet[2] - before) < 1e-9) break;
+      }
+      atStop(near);
+      resting();
+      toggle();
+      atStop(near);
+      expect(discTurn(state)).toBe(1);
+      atStop(near);
+      expect(gate(state)).toMatchObject({ turnedDeg: saved, turning: false });
+      expect(device.key('KeyT', true)).toBe(true);
+      atStop(near);
+      expect(gate(state).turnedDeg).toBeCloseTo(saved + degrees, 7);
+      for (let i = 0; i < Math.ceil(360 / degrees) && gate(state).disc !== 'home'; ++i) atStop(near);
+      expect(gate(state).disc).toBe('home');
+      expect(state.walker.table.at).toBe(turn.to);
+      expect(discTurn(state)).toBe(0);
+    });
+  }
+
   it('does not limit another scene or an empty approach', () => {
     const input = push();
     const z = approach(input).walker.feet[2];

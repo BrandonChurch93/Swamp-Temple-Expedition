@@ -1108,7 +1108,7 @@ describe('turning a fitted disc on the flat page', () => {
     const shown = (t: number, vr = false) => watch.shown(state, t, hz, vr, null, () => d.discCue());
     expect(shown(0)).toBeNull();
     expect(shown(due - 1)).toBeNull();
-    expect(shown(due)).toBe('Release T. Open both hands, look level, tap R, then tap F and G.');
+    expect(shown(due)).toBe('Release T. Open both hands, look level, tap R, step closer, then tap F and G.');
     expect(shown(due + 1, true)).toBe('Turn the disc with both hands.');
     expect(d.take()).toEqual(before);
     expect(d.key('KeyT', true)).toBe(true);
@@ -1159,6 +1159,67 @@ describe('turning a fitted disc on the flat page', () => {
     const hands = { hands: { main, other }, things, blade: null, light: null };
     return { walker: { table }, slots: { gate, hands } };
   }
+
+  it('keeps the step closer visible through opening, resetting and gripping out of reach', () => {
+    const hz = rates.clock.tickHz, due = hz * HINTS.afterSeconds;
+    const reset = 'Release T. Open both hands, look level, tap R, step closer, then tap F and G.';
+    for (const angle of [0, -20, 20]) {
+      const watch = new HintWatch(), state = missedSocket();
+      const { gate, hands: { hands: { main, other } } } = state.slots;
+      gate.turnedDeg = angle;
+      const touching = { ...state, slots: { ...state.slots, gate: { ...gate, handsDeg: 0 } } };
+      const show = (tick: number) => watch.shown(state, tick, hz, false, null, () => {
+        throw new Error('No contact after opening or gripping too far away');
+      });
+      expect(show(0)).toBeNull();
+      expect(watch.shown(touching, due, hz, false, null, () => 'reset')).toBe(reset);
+      main.closed = false;
+      expect(show(due + 1)).toBe(reset);
+      other.closed = false;
+      expect(show(due + 2)).toBe(reset);
+      expect(show(due + 3)).toBe(reset);
+      main.closed = true;
+      expect(show(due + 4)).toBe(reset);
+      other.closed = true;
+      expect(show(due + 5)).toBe(reset);
+      expect(watch.shown(touching, due + 6, hz, false, null, () => 'turn')).toBe('Hold T to turn. If stuck, release T and hold it again.');
+      expect(show(due + 7)).toBe(angle === 0 ? 'Open both hands and stand close. Face the disc, look level, tap R, F, G.'
+        : 'Regrip and turn the same way.');
+    }
+  });
+
+  it('forgets a shown reset outside the same visible, empty-handed fitted episode', () => {
+    const hz = rates.clock.tickHz, due = hz * HINTS.afterSeconds;
+    const partial = 'Regrip and turn the same way.';
+    const noTurn = () => { throw new Error('No turn without contact'); };
+    for (const stop of ['restart', 'headset', 'absent cue', 'hidden', 'tool', 'leave', 'occupied', 'incomplete']) {
+      const watch = new HintWatch(), state = missedSocket();
+      const { gate, hands } = state.slots, { table } = state.walker;
+      gate.turnedDeg = 20;
+      const touching = { ...state, slots: { ...state.slots, gate: { ...gate, handsDeg: 0 } } };
+      expect(watch.shown(state, 0, hz, false, null, noTurn)).toBeNull();
+      expect(watch.shown(touching, due + 1, hz, false, null, () => 'reset'))
+        .toBe('Release T. Open both hands, look level, tap R, step closer, then tap F and G.');
+      if (stop === 'restart') expect(watch.shown(state, due, hz, false, null, noTurn)).toBe(partial);
+      if (stop === 'headset') expect(watch.shown(state, due + 2, hz, true, null, noTurn)).toBe(partial);
+      if (stop === 'absent cue') expect(watch.shown(state, due + 2, hz)).toBe(partial);
+      // H hides the keys at due + 2: the page skips shown entirely until due + 3.
+      if (stop === 'hidden') expect(watch.shown(state, due + 3, hz, false, null, noTurn)).toBe(partial);
+      if (stop === 'tool' || stop === 'leave') {
+        if (stop === 'tool') table.tools.lantern = 'hand';
+        else table.at = 'gate.socket';
+        expect(watch.shown(state, due + 2, hz, false, null, noTurn)).toBeNull();
+        table.tools.lantern = 'rides';
+        table.at = 'gate.fitted';
+        expect(watch.shown(state, due + 3, hz, false, null, noTurn)).toBeNull();
+      }
+      if (stop === 'occupied' || stop === 'incomplete') {
+        const slot = stop === 'occupied' ? { ...hands, spanner: { hand: 'other' } } : { ...hands, things: {} };
+        expect(watch.shown({ ...state, slots: { gate, hands: slot } }, due + 2, hz, false, null, noTurn)).toBe(partial);
+      }
+      expect(watch.shown(state, 2 * due + 3, hz, false, null, noTurn)).toBe(partial);
+    }
+  });
 
   it('helps two fists that missed the fitted disc, only after the wait on a visible desktop', () => {
     const state = missedSocket(), { gate, hands } = state.slots;

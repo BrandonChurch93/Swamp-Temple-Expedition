@@ -34,7 +34,7 @@
     {"act": "fit disc", "verb": "fit", "thing": "disc", "states": ["gate.socket"], "words": "Release the disc in the socket.", "standIn": true,
       "whenFound": {"states": ["gate.socket", "gate.backCauseway", "gate.backFlight"], "words": "Find the disc in the shallows.", "standIn": true}},
     {"act": "turn disc", "verb": "turn", "thing": "disc", "states": ["gate.fitted"], "words": "Turn the disc with both hands.", "standIn": true,
-      "desktopTurn": {"turn":"Hold T to turn. If stuck, release T and hold it again.","reset":"Release T. Open both hands, look level, tap R, then tap F and G.","missed":"Open both hands and stand close. Face the disc, look level, tap R, F, G.","standIn":true},
+      "desktopTurn": {"turn":"Hold T to turn. If stuck, release T and hold it again.","reset":"Release T. Open both hands, look level, tap R, step closer, then tap F and G.","missed":"Open both hands and stand close. Face the disc, look level, tap R, F, G.","standIn":true},
       "recovery": {"words": "Regrip and turn the same way.", "standIn": true}},
     {"act": "hold lantern", "verb": "hold", "thing": "lantern", "states": ["logrun.sill"], "words": "Hold the lantern.", "standIn": true},
     {"act": "cut rope", "verb": "cut", "thing": "rope", "states": ["logrun.sill"], "words": "Cut the rope.", "standIn": true},

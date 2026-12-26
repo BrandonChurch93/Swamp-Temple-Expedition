@@ -238,7 +238,7 @@ function missedIdol(state: unknown, table: NonNullable<ReturnType<typeof tableOf
 }
 
 /** A fitted disc cannot move until both tools ride. A blocked stroke can leave the angle at zero. */
-function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, missed?: string): string | null {
+function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, missed?: string, resetting = false): string | null {
   const { tools, lies } = table;
   const slots = (state as { slots?: { hands?: HandsSlot; gate?: GateSlot } }).slots;
   const gate = slots?.gate, slot = slots?.hands;
@@ -267,9 +267,8 @@ function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnT
 
   const held = ids.find(id => tools[id] === 'hand');
   const down = ids.find(id => tools[id] === 'down');
-  // Stowed tools and two empty fists are not proof of socket contact. Only a live desktop
-  // can supply the reset instructions. Never replace a partial turn or a tool instruction.
-  if (!held && !down && gate.turnedDeg === 0 && main.closed && other.closed &&
+  // Only a reset already shown survives opening either hand or a partial turn.
+  if (!held && !down && (resetting || (gate.turnedDeg === 0 && main.closed && other.closed)) &&
       typeof missed === 'string' && missed.trim() && lies && typeof lies === 'object' && !Array.isArray(lies) &&
       slot.things.disc.pose === null && !Object.values(tools).includes('hand') &&
       Object.values(slot.things).every(thing => thing?.place && thing.place !== 'hand')) return missed;
@@ -280,8 +279,8 @@ function gearBeforeTurn(hints: Hints, state: unknown, table: NonNullable<ReturnT
 
 type DiscCue = () => 'turn' | 'reset' | null;
 
-/** Use the current grip, not a remembered attempt: releasing or closing again need not change the table. */
-function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, cue?: DiscCue): string | null {
+/** Tag reset advice so only a displayed reset can carry over to the next tick. */
+function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, owed: string, resetting: boolean, cue?: DiscCue): string | null | { reset: string } {
   const { at, tools } = table;
   const turning = at === 'gate.fitted';
   if (!turning && at !== 'crossing.shallows' && at !== 'gate.backShallows') return owed;
@@ -312,6 +311,10 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
     return keys;
   }
   const gate = slots?.gate;
+  if (resetting && cue && row?.desktopTurn && gate?.handsDeg === null) {
+    const reset = gearBeforeTurn(hints, state, table, row.desktopTurn.reset, true);
+    if (reset) return { reset };
+  }
   if (cue && row?.desktopTurn?.missed && gate?.handsDeg === null && gate.turnedDeg === 0) {
     return gearBeforeTurn(hints, state, table, row.desktopTurn.missed) ?? owed;
   }
@@ -319,7 +322,7 @@ function discWords(hints: Hints, state: unknown, table: NonNullable<ReturnType<t
       Number.isFinite(gate.turnedDeg) && tools.disc === 'done' && tools.machete === 'rides' && tools.lantern === 'rides') {
     const next = cue();
     const line = next && row.desktopTurn[next];
-    if (typeof line === 'string' && line.trim()) return line;
+    if (typeof line === 'string' && line.trim()) return next === 'reset' ? { reset: line } : line;
   }
   return gate?.disc === 'fitted' && Number.isFinite(gate.turnedDeg) && gate.turnedDeg !== 0 &&
     gate.turning === false && gate.handsDeg === null ? words : owed;
@@ -456,6 +459,7 @@ export class HintWatch {
   /** For `shown` alone: the acts said once (./hints.json, `once`) already told, each with the tick its telling began, and the last tick shown. */
   private readonly toldAt = new Map<string, number>();
   private shownTick = 0;
+  private resetShown = false;
 
   constructor(private readonly hints: Hints = HINTS, private readonly readDistanceM?: number, private readonly desktopLoweredHeadM?: number) {}
 
@@ -466,6 +470,7 @@ export class HintWatch {
     const mark = JSON.stringify([table.at, table.tools, table.hits, table.fight]);
     // A tick before the one counted from: the walk was started again.
     if (mark !== this.mark || tick < this.sinceTick) {
+      this.resetShown = false;
       this.mark = mark;
       this.sinceTick = tick;
     }
@@ -480,6 +485,8 @@ export class HintWatch {
    */
   shown(state: unknown, tick: number, tickHz: number, inHeadset = false, reader?: PickupReader | null, cue?: DiscCue): string | null {
     let owed = this.after(state, tick, tickHz);
+    const resetting = this.resetShown && (tick === this.shownTick || tick === this.shownTick + 1);
+    this.resetShown = false;
     // A tick before the last one shown: the walk was started again, and what was told is forgotten.
     if (tick < this.shownTick) this.toldAt.clear();
     this.shownTick = tick;
@@ -511,7 +518,15 @@ export class HintWatch {
         if (look) owed = m >= 3.25 && m < 7.8 && facesAway(ride.walker?.head?.q) ? look.words : null;
       }
     }
-    if (owed !== null && table) owed = discWords(this.hints, state, table, owed, inHeadset ? undefined : cue);
+    if (owed !== null && table) {
+      const line = discWords(this.hints, state, table, owed, resetting, inHeadset ? undefined : cue);
+      if (line !== null && typeof line === 'object') {
+        const tell = tellLine(this.hints, state, inHeadset);
+        this.resetShown = tell === null;
+        return tell ?? line.reset;
+      }
+      owed = line;
+    }
     if (owed !== null && table) owed = droppedDiscWords(this.hints, state, table, owed, inHeadset, this.readDistanceM, this.desktopLoweredHeadM);
     if (at === 'escape.logrun' && owed !== null) {
       // The door follows the walk, never the clock. At its last gap it stays there even if the walker backs up.
