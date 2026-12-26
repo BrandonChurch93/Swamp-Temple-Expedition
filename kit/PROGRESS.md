@@ -153,6 +153,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: Dec 26, 1:56 PM MT. Preserve the first uninterrupted consented unaided private visit on a verified build from before readiness and Begin through departure, restart and visibly fresh Landing, or first stop with last action and result. No coaching. Separately measure the revised finish, both hands, the idol, restart and fresh Landing through actual boat rest.
 - Open step: Dec 26, 2:55 PM MT. Preserve the first uninterrupted consented unaided visit to a verified private build from before readiness and Begin through departure, restart and visibly fresh Landing, or the first stop with last action and result. No coaching. Separately test the moving-deck hand correction and release behaviour.
 - Open step: Dec 26, 3:53 PM MT. Preserve the first uninterrupted, consented, unaided visit to a verified private build, from before readiness and Begin through restart and visibly fresh Landing, or the first stop, last action and result. No coaching. Separately measure a dropped idol during boarding, wave passage and the normal finish.
+- Open step: Dec 26, 4:50 PM MT. Preserve the first uninterrupted, consented, unaided visit to a verified private build from before readiness and Begin through departure, restart and visibly fresh Landing, or the first stop with last action and result. No coaching. Separately test the idol returning with both hands full and with one hand free.
 - Open step: Dec 25, 5:38 PM MT. Preserve the first consented, unaided private visit on a verified build from before readiness and Begin to departure, restart and fresh Landing, or its first stop. Check the Gate turn at full desktop extension separately: it fails the reach test at 1.5 degrees. Do not force a fit, relax tracked reach or change the performer. Check live restart after an empty recording.
 - Open step: Dec 25, 3:41 PM MT. Prioritize the original consented unaided private walk, before readiness and Begin through departure, restart and a fresh Landing, or record the first stop. For the uncut Causeway investigate local stem response or another contact solution that preserves the walker stop, both hands, drops, cuts and tracked controllers. Pullback alone cannot clear one measured pose. No prior runner, order, integration or upload authorized.
 - Open step: prioritize ordinary visitor play on a separately verified setup. Confirm pause and resume, the curtain opening, both clues, idol, boat and restart. Do not substitute a guided replay for a visitor, the live site or a physical headset.
@@ -606,6 +607,7 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 26, 1:56 PM MT. Rechecked the two earlier unmarked stand-ins, Boardwalk after the cut and open Gate at 320 by 180, and silent stepped Preview 06, 960 by 540 at 30 fps, 20,576 frames. They predate the new ending rule.
 - Dec 26, 2:55 PM MT. Verified both earlier unmarked stand-ins by hash and dimensions: Boardwalk after the cut and open Gate, 320 by 180. Silent stepped Preview 06 is 960 by 540 at 30 fps, 20,576 frames. None shows the revised ending.
 - Dec 26, 3:53 PM MT. Rechecked both unmarked 320 by 180 stand-ins (Boardwalk after the cut and open Gate) and silent stepped Preview 06 (960 by 540, 30 fps, 20,576 frames) by hash and metadata. These predate the revised ending.
+- Dec 26, 4:50 PM MT. Reverified the unmarked stand-ins, Boardwalk after the cut and open Gate, both 320 by 180, and silent stepped Preview 06 at 960 by 540, 30 fps, 20,576 frames. None shows this ending check.
 - Dec 25, 5:38 PM MT. Two unmarked stand-ins, Boardwalk after the cut and open Gate, and silent stepped Preview 06 rechecked by hash, length and media metadata. No new render. None shows these review changes.
 
 ## Clock
@@ -948,6 +950,7 @@ none
 - Dec 26, 1:56 PM MT. A separate review branch now holds back the last transition until the temple settles and the wave passes. Added a test for cue order, restart by Enter or both triggers, and a fresh start. Focused static checks only.
 - Dec 26, 2:55 PM MT. On the review branch the numerical walk now offers restart one tick after the wave clears, 9.383 seconds later than before. Both hand positions trail the moving deck by one step. A private correction is drafted, not tested or merged.
 - Dec 26, 3:53 PM MT. In the separate review build, both palms now followed the moving boat exactly in the numerical walk. The idol stayed upright in hand. No change to the route, wave, finish or restart timing. No browser or headset result.
+- Dec 26, 4:50 PM MT. The idol came back eight seconds after all five drops in a numerical check of the separate review build. Each ending ran once and accepted restart. A second drop after regripping also recovered. Not a browser, visitor or headset result.
 - Dec 25, 5:38 PM MT. Shorten only the inward component of a live desktop step with the disc at the cut Gate. Keep the original fit and turn rules. At uncut Causeway vines let the last held contacts fade while each free palm can still press. Never replace the existing safe drop and water-return edits with older hand code.
 
 - Dec 24, 2:14 AM MT. In the separate headset change, read the current walk's time once after advancing the frame and updating the world. Use it for both draws. Leave the page clock running. Do not reset the fade, erase later movement in the frame or change the restart controls.
@@ -2045,6 +2048,7 @@ Nine old lines lie whole in `kit/PROGRESS-archive.md`.
 - Dec 26, 1:56 PM MT. The predicted delay of 9.383 seconds has not been played. Check the revised route and end controls, palm and idol positions, release and recovery, project types, targeted tests, QA 4, 9–11, 17, 19 and both suites before integration. Private visit and hardware open. Served revision UNKNOWN.
 - Dec 26, 2:55 PM MT. Check the corrected hand positions from boarding to rest, held and released objects, recovery, set-backs and unchanged cues. Still owe project types, focused tests, QA 4, 9–11, 17, 19, both suites, integration, the private visit and device checks. Served revision UNKNOWN.
 - Dec 26, 3:53 PM MT. Check release, return, same-tick regrip, both hands occupied, tracked poses, blade speed, lighting anchors, other objects and contacts. Recovery test draft not run. Still owe project types, focused tests, QA 4, 9–11, 17, 19, both suites, integration, the private visit and device checks. Served revision UNKNOWN.
+- Dec 26, 4:50 PM MT. Test which hand gets the idol when both hands are full, when one is free and when a grip closes on the return tick. Check actual inventory, blade motion, light position, contacts, other objects and tracked poses. Project types, focused tests, QA 4, 9–11, 17, 19, both suites, integration, verified private play and device checks remain open. Served revision UNKNOWN.
 - Dec 25, 5:38 PM MT. Recorded-pose measurements only. Default Gate turn clears; maximum reach exceeds the limit. Examine early pickup at the Causeway, the live empty-take restart and wet return with occupied hands. No project test pass. QA 4, 9–11, 17, 19, both suites, unaided visitor, restart and physical headset still outstanding.
 
 ## Review items not done
@@ -2180,6 +2184,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Dec 26, 1:56 PM MT. Review branch verified. No active observation, gameplay merge, deployment, GPU submission, render or paid sound call. Earlier GPU shutdown and cost UNKNOWN; charges possible.
 - Dec 26, 2:55 PM MT. The isolated numerical observation closed. No gameplay merge, deployment, GPU submission, render or paid sound call. Prior GPU shutdown and cost UNKNOWN; charges possible.
 - Dec 26, 3:53 PM MT. Isolated hand and route check closed. No game merge, deployment, GPU submission, render or paid sound call. Prior GPU shutdown and cost UNKNOWN; charges possible.
+- Dec 26, 4:50 PM MT. Single isolated numerical observation finished. No game merge, deployment, GPU submission, rendering or paid sound call. Earlier GPU shutdown and cost UNKNOWN; charges possible.
 - Dec 25, 5:38 PM MT. SILL4338 and corrected STEM4338-H4 verified on separate review branches. All eleven helpers idle. No new runner, suite, deploy, render, sound call or GPU submission. Earlier GPU shutdown and cost UNKNOWN. Wake active every 15 minutes in this chat.
 
 - Dec 22, 1:39 AM MT. All orders closed. Five reports verified on the separate Gate revision. KEYSTONE, OAR and ECHO stopped before tests. WHARF stopped before confirming its checkout. No retry, launch, publication or new GPU order.
@@ -2732,6 +2737,8 @@ One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works o
 | Builder | Dec 26, by 2:55 PM MT | kestrel4352_reader / kestrel4352_pose / kestrel4352_links | Hand correction draft received. Regression assignment not sent for lack of room. All idle. |
 | Observer | Dec 26, by 3:53 PM MT | kestrel4352_observer / kestrel4352_auditor | Separate numerical route check and independent review closed. |
 | Builder | Dec 26, by 3:53 PM MT | kestrel4352_reader / kestrel4352_pose / kestrel4352_links | Hand change and regression reviewed. Idol release draft and static review returned. All five idle. |
+| Observer | Dec 26, by 4:50 PM MT | kestrel4352_observer / kestrel4352_auditor | REJOIN4362 prepared, independently reviewed, observed once and closed. |
+| Builder | Dec 26, by 4:50 PM MT | kestrel4352_reader / kestrel4352_pose / kestrel4352_links | No new orders. All five idle. |
 | Reviewer | Dec 25, by 8:31 PM MT | sill4341_reach | Static reach check and independent review of the fit case. Closed. |
 | Builder | Dec 25, by 5:38 PM MT | sill4338_gate / sill4338_desk / sill4338_hands / sill4338_core / sill4338_vine | Gate approach, live desktop binding, hands and vine release. H4 used the current hands parent. Closed. |
 | Reviewer | Dec 25, by 5:38 PM MT | sill4338_fit / sill4338_drop / sill4338_adapter / sill4338_entry_review / sill4338_press_review / sill4338_wire_review | Regression drafts and static checks only. Closed. |
@@ -2912,6 +2919,7 @@ none
 - Dec 26, 2026, 1:56 PM MT. Fetched and fast-forward checked main beeb43d15f9fd6b375b401362dde1432b200e7bf. Verified 24 heads. Review only: agent/visit-after-wave at 480eee0b091a0c6a46cebae884a369f669a5eb9c, tree 332286f93518136c68f1f43271a621d70869ab43, sole parent 4f0a73ec6196570771a05ab491606338194071bd. No gameplay integration.
 - Dec 26, 2026, 2:55 PM MT. Main 0b6a4e3c8bf29922c011f4a938c29eca01b7e084 fetched and fast-forward checked. Verified 24 heads. The observation used agent/visit-after-wave at 480eee0b091a0c6a46cebae884a369f669a5eb9c. No game change to main.
 - Dec 26, 2026, 3:53 PM MT. Main 6215e766bd44a3da367e50f99cb07c4f3b098a35 fetched and fast-forward checked. Verified 25 heads including agent/visit-deck-carry at 558b83a24f58d1a17906f054c10f9ba81b0ec21a. Game unchanged on main.
+- Dec 26, 2026, 4:50 PM MT. Main 2380516785e34b8413af86753c5c6e2ee8e3d3cc fetched and fast-forward checked. Verified 25 heads including separate review agent/visit-deck-carry at 558b83a24f58d1a17906f054c10f9ba81b0ec21a. No game change on main.
 - Dec 25, 2026, 5:38 PM MT. Fetched and fast-forward checked main at 5d114abc0e5e18d33a1d6562e4262329b80e500e. Review agent/visit-gate-approach 0f48286be4685de73d0203d555b6d5dfd3769c9b on 72d7be6f66260f1970946937e511fc1b045b7752, then agent/visit-carry-release 8e3e2c08868e0cd566d05cfe7cda4f3f7bcd9ffc on the first. Exact changes, parents, bytes and remote refs verified. No gameplay merge or deployment.
 
 ## Session log
@@ -7178,6 +7186,15 @@ Earlier entries preserved:
 - CURRENT4360-H. Reviewed a private three-file draft that reanchors attached poses after the floor carries the walker, without repeating the grip or time step. TypeScript 5.9.3 transpilation and syntax checks only; unchanged runtime import paths. No test or integration claim. The regression handoff would breach the space reserve and was not sent.
 - CLEAT4360 at 2:48:15 PM MT. Removed only six inactive duplicate outgoing copies after saving the restoration table and verifying the retained originals, checked again afterwards. Content 1,559,742 B; recovered 1,585,152 B, from 17,231,872 to 18,817,024 B free. Order spent.
 - Quality paused at 95.955078 of 156 hours, 60.044922 left. Verified 69 distinct charges, 1,937 of 3,000 credits, 1,063 left. No new score or review stop. Handoff: out/work/dec19-0905-instruments/resume4360.md.
+
+### Dec 26, 2026, 4:50 PM MT · The idol returns during the boat ride
+
+- REJOIN4362. One isolated numerical desktop route and four grip variations from its own earlier states, not five visits. The reviewer distinguished the full source inventory (119 units, 351 links) from the driver's reachable set (118 units, 340 links) and checked 248 pins. Single observation exited 0 in 41.685 s. Seed 1936, 15 systems, 60 Hz, 25,347 steps. All 21,143 baseline samples matched the prior run on the shared fields.
+- Five losses, each 480 ticks. Drop on boarding at 19582, return 20062, ordinary finish 20822. Drop as the wave clears at 20821, return 21301, finish 21302. Drop at the ordinary finish 20822, return 21302, finish 21303. Drop 20661, regrip on return 21141, reopen 21142, second return 21622, finish 21623. No finish while missing, no repeated wave, notice or false drop message.
+- Verified 5,771 detailed samples, 11,542 palm comparisons, 2,400 missing and 3,371 held idol samples. Enter, continuous hold and interrupted hold predicates on each path yielded 15 new tick-zero Landing states. These are state checks, not visible restarts. Recovery regression draft still unexecuted.
+- Reach study, not an occupied-hand trial. Across 994 moving baseline samples the recorded pose leaves a 0.121 m gap to the blade grip and 0.951 m to the lantern. With reset wrists and a 78-degree downward view the projected gaps are 0.104 m and 0.169 m against 0.35 m reach. Test the actual handoffs before drawing conclusions.
+- SHOAL4362 at 4:48:25 PM MT. Saved restoration table and verified three retained originals before and after clearing 12 closed duplicate outgoing input copies only, 2,822,144 B allocated. Free 17,506,304 to 20,418,560 B. Order spent.
+- Quality paused at 95.955078 of 156 hours, 60.044922 left. Ledger: 69 distinct charges, 1,937 of 3,000 credits, 1,063 left. No new score or review stop. Handoff: out/work/dec19-0905-instruments/resume4362.md.
 
 ### Dec 26, 2026, 3:53 PM MT · Hands follow the boat on arrival and departure
 
