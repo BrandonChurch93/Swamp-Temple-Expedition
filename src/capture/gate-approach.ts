@@ -2,6 +2,7 @@
 import { buildOf, HANDS } from '../hands/numbers.ts';
 import type { HandsSlot } from '../hands/slot.ts';
 import { thingOf } from '../scenes/area.ts';
+import { cutRow } from '../scenes/cut.ts';
 import { discRows, discSize, UNIT, type GateSlot } from '../scenes/gate/system.ts';
 import type { TickInputs, World, WorldState } from '../walk/contract.ts';
 import { moveBasis, turned } from '../walk/geometry.ts';
@@ -17,11 +18,12 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
 
   const { fit, turn } = discRows(world);
   const { at, tools } = walker.table;
+  const intact = gate.disc === 'none' && !gate.vines.cut && at === cutRow(world, UNIT).row.from;
   if (gate.disc === 'none') {
-    // fit.from is after the cut. Read possession BEFORE this sample opens a grip.
+    // Read possession BEFORE this sample opens a grip.
     const prior = slots[HANDS] as HandsSlot | undefined;
     const id = fit.thing;
-    if (at !== fit.from || !id || tools[id] !== 'hand' ||
+    if ((!intact && at !== fit.from) || !id || tools[id] !== 'hand' ||
         prior?.hands.main.holds !== id || prior.hands.other.holds !== id) return input;
   } else if (gate.disc !== 'fitted' || at !== turn.from) return input;
 
@@ -57,11 +59,20 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
   const offset = n.discCarry ? Math.hypot(Math.cos(tip) * out, up) : 0;
   const disc = offset + Math.hypot(acrossM, thickM) / 2;
   const hand = Math.hypot(...n.handSizeM) / 2;
-  const half = door.size[0] / 2;
-  const room = (px: number, pz: number, radius: number) =>
-    Math.abs(px - door.centre[0]) > half + radius ? Infinity : pz - face - radius;
-  const left = Math.min(room(a.x, a.z, hand), room(b.x, b.z, hand),
-    room((a.x + b.x) / 2, (a.z + b.z) / 2, disc));
+  const clearance = (cx: number, half: number, front: number) => {
+    const room = (px: number, pz: number, radius: number) =>
+      Math.abs(px - cx) > half + radius ? Infinity : pz - front - radius;
+    return Math.min(room(a.x, a.z, hand), room(b.x, b.z, hand),
+      room((a.x + b.x) / 2, (a.z + b.z) / 2, disc));
+  };
+  let left = clearance(door.centre[0], door.size[0] / 2, face);
+  if (intact) {
+    const vines = thingOf(world.sources, UNIT, 'cut');
+    if (vines.size && !vines.turn_y_deg) {
+      const front = vines.centre[2] + vines.size[2] / 2;
+      if (walker.feet[2] >= front) left = Math.min(left, clearance(vines.centre[0], vines.size[0] / 2, front));
+    }
+  }
   if (-z * step <= left || step <= 0) return input;
 
   // A reach or turn can already have spent the clearance. Never push back.

@@ -4,7 +4,8 @@ import { drawing, partOf } from '../hands/draw.ts';
 import { handsHolding, type HandsSlot } from '../hands/slot.ts';
 import { systems } from '../hands/systems.ts';
 import { within } from '../scenes/area.ts';
-import { discRows, doorState, socketShape, system, type GateSlot } from '../scenes/gate/system.ts';
+import { cutRow } from '../scenes/cut.ts';
+import { discRows, doorState, socketShape, system, UNIT, type GateSlot } from '../scenes/gate/system.ts';
 import type { Pose, TickInputs, WalkerPart, WorldState } from '../walk/contract.ts';
 import { readWalkSources } from '../walk/sources-node.ts';
 import { makeWorld, slotOf, stepState } from '../walk/state.ts';
@@ -111,6 +112,33 @@ function desktopNumber(key: string): number {
 }
 
 describe('gate approach', () => {
+  for (const run of [false, true]) {
+    it(`stops the carried disc at the intact curtain through release, ${run ? 'running' : 'walking'}`, () => {
+      const from = cutRow(world, UNIT).row.from;
+      const table = route.find((t) => t.at === from && t.tools.disc === 'hand');
+      if (!table) throw new Error('No disc at the intact gate on the walk outline');
+      expect(table.tools).toMatchObject({ machete: 'rides', lantern: 'rides' });
+      const input = push(0.45, run);
+      const z = 1.2183892304;
+      const half = world.tickSeconds * (run ? walk.runSpeedMps : walk.walkSpeedMps) / 2;
+      const held = advance(standing(z + half, input, table), still(input));
+      expect(gate(held).vines.cut).toBe(false);
+      expect(handsHolding(hands(held), 'disc')).toHaveLength(2);
+      const stop = advance(held, input);
+      expect(stop.walker.feet[2]).toBeCloseTo(z, 8);
+      expect(handsHolding(hands(stop), 'disc')).toHaveLength(2);
+      clear(stop);
+      const release = { ...input, grip: { main: false, other: false } };
+      const limited = gateApproach(world, stop, structuredClone(release));
+      expect(limited.move.forward).toBeCloseTo(0, 8);
+      expect({ ...limited, move: release.move }).toEqual(release);
+      const down = step(world.table, table, { verb: 'set down', thing: 'disc' }).walker;
+      expect(down.tools.disc).toBe('down');
+      const empty = standing(z, release, down);
+      expect(gateApproach(world, empty, structuredClone(release))).toEqual(release);
+    });
+  }
+
   for (const extension of [0.3, 0.45, 0.9]) for (const run of [false, true]) {
     it(`keeps both palms in reach and the disc clear at ${extension} m, ${run ? 'running' : 'walking'}`, () => {
       const input = push(extension, run);

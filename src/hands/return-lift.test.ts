@@ -2,7 +2,10 @@
 // or assigned state. These are tick inputs, not evidence of a live desktop or headset visit.
 import { expect, it } from 'vitest';
 import { DesktopDevice, keyTurnPerTick } from '../capture/desktop.ts';
+import { gateApproach } from '../capture/gate-approach.ts';
 import { handResting, turnOf, type HandRestKeys, type HandRestingKeys } from '../capture/hand-rest.ts';
+import { thingOf } from '../scenes/area.ts';
+import { discSize, UNIT } from '../scenes/gate/system.ts';
 import type { Pose, TickEvent } from '../walk/contract.ts';
 import { inside } from '../walk/geometry.ts';
 import { makeState, makeWorld, stepState } from '../walk/state.ts';
@@ -482,7 +485,62 @@ it.each([
   expect(handsHolding(handsOf(state), 'disc')).toEqual(['main', 'other']);
   expect(state.walker.table.at).toBe(returned);
   if (first) {
-    run(111, 'KeyA'); run(640, 'KeyW'); keys(8);
+    run(111, 'KeyA'); run(592, 'KeyW');
+    if (!bothCut) {
+      // Fork at liftAt + 716, before the first limited step. Keep the raw run below.
+      let branch = state;
+      const input = makeDevice();
+      const log: TickEvent[] = [];
+      const vines = thingOf(world.sources, UNIT, 'cut');
+      const face = vines.centre[2] + vines.size![2] / 2;
+      const palm = Math.hypot(...buildOf(world).handSizeM) / 2;
+      const { acrossM, thickM } = discSize(world.sources);
+      const rim = Math.hypot(acrossM, thickM) / 2;
+      const opening = first === 'KeyF' ? 'main' : 'other';
+      const sample = (phase: 'held' | 'open' | 'miss', ...down: string[]) => {
+        for (const k of down) input.key(k, true);
+        const raw = input.take();
+        for (const k of down) input.key(k, false);
+        const mapped = gateApproach(world, branch, raw);
+        const next = stepState(world, branch, mapped);
+        branch = next.state;
+        log.push(...next.events);
+        if (phase !== 'held' || mapped.move.forward < raw.move.forward) expect(branch.walker.table.at).toBe('gate.vines');
+        expect(branch.slots.causeway).toMatchObject({ vines: { cut: true, swings: 4 } });
+        expect(branch.slots.gate).toMatchObject({ vines: { cut: false, swings: 0 } });
+        const slot = handsOf(branch);
+        expect(branch.walker.table.tools.disc).toBe(phase === 'held' ? 'hand' : 'down');
+        expect(handsHolding(slot, 'disc')).toEqual(phase === 'held' ? ['main', 'other'] : []);
+        for (const h of HAND_NAMES) {
+          expect(branch.walker.grip[h]).toBe(h !== opening || phase !== 'open');
+          expect(branch.walker.hands[h].p[2] - palm).toBeGreaterThanOrEqual(face - 1e-9);
+        }
+        expect(slot.things.disc.pose!.p[2] - rim).toBeGreaterThanOrEqual(face - 1e-9);
+        return mapped.move.forward;
+      };
+      const push = (...down: string[]) => sample('held', 'ShiftLeft', 'KeyW', ...down);
+      expect(push('KeyF', 'KeyG')).toBe(1);
+      for (let i = 0; i < 6; i++) push();
+      const stop = branch.walker.feet[2];
+      expect(stop).toBeLessThan(state.walker.feet[2]);
+      expect(push()).toBeCloseTo(0, 8);
+      expect(branch.walker.feet[2]).toBeCloseTo(stop, 8);
+      sample('open', first);
+      sample('open', 'KeyC');
+      sample('miss', 'KeyC', first); // Coming into reach while closed cannot lift it.
+      for (let i = 0; i < 8; i++) sample('miss', 'KeyC', 'KeyK');
+      sample('open', 'KeyC', first);
+      sample('held', 'KeyC', first);
+      push(); // Stand and try to advance on the very next tick.
+      for (let i = 0; i < 8; i++) push();
+      expect(push()).toBeCloseTo(0, 8);
+      expect(log.filter(e => e.kind === 'table' || e.kind === 'refused' || e.kind === 'setBack' ||
+        (e.kind === 'cue' && e.cue === 'P11'))).toEqual([
+        { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'down', how: 'set down' } },
+        { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'hand', how: 'picked up' } },
+      ]);
+    }
+    run(48, 'KeyW'); keys(8);
     expect(state.tick).toBe(liftAt + 772);
     expect(state.walker.table.at).toBe(bothCut ? 'gate.socket' : 'gate.vines');
   }
