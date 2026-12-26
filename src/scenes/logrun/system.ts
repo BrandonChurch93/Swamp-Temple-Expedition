@@ -7,7 +7,8 @@
 // visit, and after `units.logrun.build.mercySetBacks` of them the logs that still hang give way: they hang still
 // at the far side of their swing, away from the wall the logged line goes along, and touch nobody. The tries
 // before that are as they were, and a walker who is never set back carries no count (./mercy.test.ts).
-import type { Ground, Moving, Place, Shape, System, World } from '../../walk/contract.ts';
+import { HANDS, handsOf, swingShape } from '../../hands/shapes.ts';
+import type { Ground, Moving, Place, Shape, System, TickContext, World } from '../../walk/contract.ts';
 import { logShape, swingAt, type Swing } from '../../walk/logline.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { allSetBacks, buildWalkTable } from '../../walk/table.ts';
@@ -17,7 +18,7 @@ import { topOf } from '../../walk/geometry.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
 import { gritNext, gritOff } from '../escape/grit.ts';
 import { rattleNext, rattleOff } from '../escape/shudder.ts';
-import { areaOf, boundsOf, boxBetween, buildOf, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, swings, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { actsOn, areaOf, boundsOf, boxBetween, buildOf, follow, groundOf, grown, handsHolding, holds, kept, meets, reachMarginM, report, slotAt, span, stateRow, swings, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
 import type { ReachOf } from '../reach.ts';
@@ -110,10 +111,56 @@ export const mechanism: Mechanism<LogRunSlot> = {
   },
 };
 
-/** What the machete reaches of the ropes: over each log that still swings, the whole width of its swing, from the log up to the roof. */
+/** The two ropes of each parked log. As in logs.ts, the line from the roof aims at the middle
+ * of the displaced log, not its top. Only the length above the spikes can be reached. */
+function parkedRopes(world: World): Reach[][] {
+  const { sources, table } = world;
+  return kept(sources, 'logrun/parked ropes', () => {
+    const logs = logsOf(sources);
+    const build = buildOf(sources, UNIT, ['parkedRopeDiameterM']);
+    const diameter = build.parkedRopeDiameterM;
+    const offsets = (build as Record<string, unknown>).parkedRopeOffsetsM;
+    if (!Array.isArray(offsets) || offsets.length !== logs.length ||
+        !offsets.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(Number.isFinite) && pair[0] > 0 && pair[1] < 0)) {
+      throw new Error('The log run: units.logrun.build.parkedRopeOffsetsM needs one near and far pair per log.');
+    }
+    const rope = ropeAct(table, sources);
+    const margin = reachMarginM(sources);
+    const swing = swingOf(sources);
+    const ceilings = areaOf(sources, UNIT).solids.filter(s => s.kind === KIND.ceiling && s.size);
+    return logs.map((log, i) => {
+      const [x, y, z] = log.solid.centre;
+      const top = topOf(logShape(log.solid, swing.spikeReachM, 0));
+      const across = stillAcrossM(sources, i);
+      const reaches: Reach[] = [];
+      for (const offset of offsets[i] as number[]) {
+        const at = z + offset;
+        const roof = Math.min(...ceilings.filter(s => Math.abs(x - s.centre[0]) <= s.size![0] / 2 &&
+          Math.abs(at - s.centre[2]) <= s.size![2] / 2).map(s => s.centre[1] - s.size![1] / 2));
+        if (!Number.isFinite(roof) || roof <= top) throw new Error(`The log run: no roof above ${log.part} at z ${at}.`);
+        const axisX = (height: number) => x + across * (roof - height) / (roof - y);
+        // Each short box encloses at most one diameter of rise. Grow it by the usual margin
+        // on all sides, keeping the two strands separate but giving both the same part id.
+        const count = Math.ceil((roof - top) / diameter);
+        const radius = diameter / 2;
+        for (let j = 0; j < count; j++) {
+          const lo = top + (roof - top) * j / count;
+          const hi = top + (roof - top) * (j + 1) / count;
+          const shape = boxBetween([Math.min(axisX(lo), axisX(hi)) - radius, lo, at - radius],
+            [Math.max(axisX(lo), axisX(hi)) + radius, hi, at + radius]);
+          reaches.push({ id: log.part, verb: rope.verb, thing: rope.thing, shape: grown(shape, margin), by: 'tool' });
+        }
+      }
+      return reaches;
+    });
+  }, table);
+}
+
+/** A swinging log keeps the whole width of its swing. Once still, only its two ropes remain. */
 export function reachOf(slot: LogRunSlot, world: World): Reach[] {
   const sources = world.sources;
   if (slot.dead) return [];
+  if (gaveWay(slot, sources)) return parkedRopes(world).flatMap((pair, i) => slot.down.includes(i) ? [] : pair);
   const rope = ropeAct(world.table, sources);
   const swing = swingOf(sources);
   const roof = boundsOf(areaOf(sources, UNIT)).max[1];
@@ -125,6 +172,32 @@ export function reachOf(slot: LogRunSlot, world: World): Reach[] {
     const shape = boxBetween([hung.centre[0] - half, topOf(hung), hung.centre[2] - hung.size[2] / 2], [hung.centre[0] + half, roof, hung.centre[2] + hung.size[2] / 2]);
     return [{ id: log.part, verb: rope.verb, thing: rope.thing, shape: grown(shape, margin), by: 'tool' }];
   });
+}
+
+/** Select by contact before collapsing the boxes to parts. report still checks the table and
+ * makes the act. Without hands, entry is into the union, not across an internal box edge. */
+function reportRopes(tick: TickContext, slot: LogRunSlot, done: (reach: Reach, row: ActRow) => void, was?: string[]): string[] {
+  const reaches = reachOf(slot, tick.world);
+  if (!reaches.length || !gaveWay(slot, tick.world.sources)) return report(tick, reaches, done, was);
+  const { verb, thing } = reaches[0];
+  const tool = actsFrom(tick.world.table, tick.table().at).find(row => actsOn(row, verb, thing))?.needs?.inHand?.[0];
+  if (!tool) return [];
+  const hands = handsHolding(tick, tool);
+  if (!hands.length) return [];
+  const parts = new Map<string, Reach>();
+  if (HANDS in tick.before.slots) {
+    const blade = swingShape(handsOf(tick.before), tick.world);
+    if (!blade) return [];
+    for (const r of reaches) if (!parts.has(r.id) && meets(blade, r.shape)) parts.set(r.id, r);
+    return report(tick, [...parts.values()], done, was);
+  }
+  const previous = new Set(was);
+  for (const r of reaches) {
+    if (hands.some(h => holds(r.shape, tick.before.walker.hands[h].p))) previous.add(r.id);
+    if (!parts.has(r.id) && hands.some(h => holds(r.shape, tick.walker.hands[h].p))) parts.set(r.id, r);
+  }
+  report(tick, [...parts.values()].filter(r => !previous.has(r.id)), done, was);
+  return [...parts.keys()];
 }
 
 /** How many logs lie fallen in each state a set-back of the logs stands the walker in: the cuts of a rope that lead to it from the one no cut leads to. */
@@ -203,7 +276,7 @@ export const system: System<LogRunSlot> = {
   step(before, tick) {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
     const logs = logsOf(tick.world.sources);
-    const met = report(tick, reachOf(slot, tick.world), (reach, row) => {
+    const met = reportRopes(tick, slot, (reach, row) => {
       slot = { ...withLogDown(slot, logs.length, logs.findIndex((l) => l.part === reach.id)), at: row.to };
     }, before.met);
     // With the mark of the escape's shudder while the log run's named things rattle (../escape/shudder.ts).

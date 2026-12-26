@@ -13,7 +13,8 @@
 // and a person who cuts nothing leaves the sill for the logs at the corridor's mouth. After a cut the lane along
 // the wall of the logged line is still the logs' from the mouth: who passes along that wall cuts nothing in passing.
 import { describe, expect, it, vi } from 'vitest';
-import { inside } from '../../walk/geometry.ts';
+import { handsOf, handsWith, swingShape } from '../../hands/shapes.ts';
+import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
 import { makeState, setBackPresets } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { allSetBacks, buildWalkTable } from '../../walk/table.ts';
@@ -21,8 +22,8 @@ import { SLOW_TEST_MS } from '../../walk/testworld.ts';
 import type { Shape, Vec3 } from '../../walk/contract.ts';
 import { refusedIn, SEED, sources } from '../../../tests/scenes/checks.ts';
 import { DESK_MISS_M, Walk } from '../../../tests/scenes/hands-walk.ts';
-import { areaOf, boundsOf, span, thingActs } from './blockout.ts';
-import { logsOf, placesOf, reachOf, swingOf, UNIT, type LogRunSlot } from './system.ts';
+import { areaOf, boundsOf, holds, meets, reachMarginM, span, thingActs } from './blockout.ts';
+import { gaveWay, logAt, logsOf, mercySetBacks, placesOf, reachOf, stillAcrossM, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
 import { BY_WALKER, KIND, TOOL_IN_HAND } from './words.ts';
 
 vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
@@ -98,7 +99,144 @@ function swingAtRope(walk: Walk): void {
   }
 }
 
+/** Walk straight into the logs until the room itself parks them. Let the return finish
+ * before drawing the blade. No writes to the count, the table, the hands or the logs. */
+function afterSetBacks(walk = onTheSill()): Walk {
+  walk.go([axis, point[1], pierFarZ - PAST_M], DESK_MISS_M, () => gaveWay(slotOf(walk), sources));
+  for (let i = 0; i < swingOf(sources).seconds / walk.of.tickSeconds &&
+    (walk.now.walker.stands || walk.now.walker.flashTicks > 0); i++) walk.beat();
+  expect(slotOf(walk).backs).toBe(mercySetBacks(sources));
+  expect(walk.events.filter(e => e.kind === 'setBack' && area.obstacles.some(o => o.name === e.id))).toHaveLength(mercySetBacks(sources));
+  expect(walk.now.walker.stands).toBeUndefined();
+  expect(walk.now.walker.flashTicks).toBe(0);
+  expect(walk.at).toBe(sill);
+  expect(slotOf(walk).down).toEqual([]);
+  return walk;
+}
+
+const parked = (sources.config.units as unknown as Record<string, {
+  build: { parkedRopeOffsetsM: number[][]; parkedRopeDiameterM: number };
+}>)[UNIT].build;
+const slab = area.solids.find(s => s.kind === KIND.ceiling && s.size &&
+  Math.abs(logs[0].solid.centre[2] - s.centre[2]) <= s.size[2] / 2)!;
+const underside = slab.centre[1] - slab.size![1] / 2;
+
+/** Look at the actual swings presented to the scene, not at the quiet last hand pose of
+ * a desktop beat. Only this Walk's local step wrapper is observed. No return stroke here. */
+function outward(walk: Walk, at: Vec3): Shape[] {
+  expect(handsWith(walk.hands, blade)).toEqual(['main']);
+  const scene = walk.of.systems.find(s => s.name === UNIT)!;
+  const step = vi.spyOn(scene, 'step');
+  try {
+    walk.beat({ main: { at, toward: true } });
+    return step.mock.calls.flatMap(([, tick]) => {
+      const swing = swingShape(handsOf(tick.before), tick.world);
+      return swing ? [swing] : [];
+    });
+  } finally {
+    step.mockRestore();
+  }
+}
+
+const movingLogs = (walk: Walk) => system.moving!(slotOf(walk), walk.now.tick, walk.of).shapes;
+
 describe('the ropes of the log run, at a desktop', () => {
+  it('after the set-backs both strands of every log follow the slant to the slab, with air between and beside them', () => {
+    const walk = afterSetBacks();
+    const targets = reachOf(slotOf(walk), walk.of);
+    const margin = reachMarginM(sources);
+    const diameter = parked.parkedRopeDiameterM;
+    for (const [i, log] of logs.entries()) {
+      const here = targets.filter(r => r.id === log.part);
+      const { shape, stands } = logAt(slotOf(walk), i, 0, walk.of);
+      expect(stands).toBe('still');
+      const obstacle = movingLogs(walk).find(s => s.id === log.name)!;
+      expect(obstacle).toMatchObject({ shape, solid: true, touch: false });
+      expect(obstacle.fallenLog).toBeUndefined();
+      const top = topOf(shape);
+      const [x, y, z] = shape.centre;
+      const pivot = log.solid.centre[0];
+      const pair = parked.parkedRopeOffsetsM[i].map(offset => z + offset);
+      expect(pair[0]).toBeGreaterThan(z);
+      expect(pair[1]).toBeLessThan(z);
+      for (const { shape: box } of here) {
+        if (box.kind !== 'box') throw new Error('Expected a rope box');
+        const t = (box.centre[1] - y) / (underside - y);
+        expect(box.centre[0]).toBeCloseTo(x + t * (pivot - x));
+        expect(pair.some(at => Math.abs(at - box.centre[2]) < 1e-9)).toBe(true);
+        expect(box.size[2]).toBeCloseTo(diameter + 2 * margin);
+        expect(box.size[0]).toBeLessThan(2 * (diameter + margin));
+      }
+      const hit = (p: Vec3) => here.some(r => holds(r.shape, p));
+      for (const at of pair) {
+        const strand = here.filter(r => Math.abs(r.shape.centre[2] - at) < 1e-9)
+          .sort((a, b) => bottomOf(a.shape) - bottomOf(b.shape));
+        // Remove the reach margin. Adjacent intervals cover the whole exposed rope.
+        // Its line is straight and a box is convex: check both ends inside the SAME box.
+        let through = top;
+        for (const { shape: box } of strand) {
+          const lo = bottomOf(box) + margin, hi = topOf(box) - margin;
+          expect(lo).toBeCloseTo(through, 8);
+          expect(hi).toBeGreaterThan(lo);
+          for (const h of [lo, hi]) {
+            const along = x + (pivot - x) * (h - y) / (underside - y);
+            expect(holds(box, [along, h, at])).toBe(true);
+            expect(hit([along, h, z])).toBe(false);
+          }
+          through = hi;
+        }
+        expect(through).toBeCloseTo(underside, 8);
+        expect(hit([pivot, top, at])).toBe(false);
+        expect(hit([x, underside, at])).toBe(false);
+      }
+    }
+  });
+
+  it('after the set-backs a swing down the middle misses; aiming at the near rope drops just its log with one cut', () => {
+    const walk = onTheSill();
+    const broad = reachOf(slotOf(walk), walk.of).find(r => r.id === logs[0].part)!.shape;
+    afterSetBacks(walk);
+    if (walk.tools[blade] !== TOOL_IN_HAND) walk.grasp(blade);
+    expect(walk.tools[blade]).toBe(TOOL_IN_HAND);
+    const cuts = () => walk.log.filter(l => l.input.verb === rope.verb && l.input.thing === rope.thing);
+    const parkedTargets = reachOf(slotOf(walk), walk.of);
+    const height = point[1] + sources.config.walk.eyeHeightM;
+    // Prove that the outward stroke reached the old target, without touching a parked rope.
+    const miss = outward(walk, [axis, height, nearEnd(0)]);
+    expect(miss.some(swing => meets(swing, broad))).toBe(true);
+    expect(miss.some(swing => parkedTargets.some(r => meets(swing, r.shape)))).toBe(false);
+    walk.home('main');
+    expect(walk.at).toBe(sill);
+    expect(slotOf(walk).down).toEqual([]);
+    expect(cuts()).toHaveLength(0);
+    // Move along the sill, then face down the corridor just short of the mouth.
+    const [x, y, z] = logs[0].solid.centre;
+    const across = stillAcrossM(sources, 0);
+    expect(walk.go([x + across, point[1], point[2]])).toBe(true);
+    expect(walk.go([walk.now.walker.feet[0], point[1], bounds.max[2]])).toBe(true);
+    expect(cuts()).toHaveLength(0);
+    expect(walk.at).toBe(sill);
+    const at: Vec3 = [x + across * (underside - height) / (underside - y), height, z + parked.parkedRopeOffsetsM[0][0]];
+    const aimed = outward(walk, at);
+    const nearRope = parkedTargets.filter(r => r.id === logs[0].part && r.shape.centre[2] > z);
+    expect(aimed.some(swing => nearRope.filter(r => meets(swing, r.shape)).length > 1)).toBe(true);
+    // Multiple boxes met on one stroke must produce just one accepted cut before the hand comes back.
+    expect(walk.at).toBe(chain[1]);
+    expect(slotOf(walk).down).toEqual([0]);
+    expect(cuts().map(c => c.ok)).toEqual([true]);
+    expect(movingLogs(walk).find(s => s.id === logs[0].name)).toMatchObject({ solid: true, touch: false, fallenLog: true });
+    expect(reachOf(slotOf(walk), walk.of).some(r => r.id === logs[0].part)).toBe(false);
+    walk.home('main');
+    expect(walk.go([lineX, point[1], walk.now.walker.feet[2]])).toBe(true);
+    expect(walk.go([walk.now.walker.feet[0], point[1], pierFarZ - PAST_M])).toBe(true);
+    expect(walk.now.walker.feet[2] + body / 2).toBeLessThan(pierFarZ);
+    expect(walk.events.filter(e => e.kind === 'setBack')).toHaveLength(mercySetBacks(sources));
+    expect(slotOf(walk).down).toEqual([0]);
+    expect(cuts().map(c => c.ok)).toEqual([true]);
+    expect(refusedIn(walk.events)).toEqual([]);
+    expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
+  });
+
   it('a visitor at a desktop cuts all three ropes: the first from the sill, each next one from beside the logs that lie fallen, and walks on past the piers', () => {
     expect(chain).toHaveLength(logs.length + 1);
     const walk = onTheSill();
