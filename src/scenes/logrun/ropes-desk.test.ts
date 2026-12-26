@@ -237,6 +237,101 @@ describe('the ropes of the log run, at a desktop', () => {
     expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
   });
 
+  it('after two set-backs a visitor cuts each parked log on first contact with its near rope and walks beside all three past the piers', () => {
+    const walk = afterSetBacks();
+    expect(slotOf(walk).backs).toBe(2);
+    expect(logs).toHaveLength(3);
+    expect(chain).toHaveLength(logs.length + 1);
+    if (walk.tools[blade] !== TOOL_IN_HAND) walk.grasp(blade);
+    const scene = walk.of.systems.find(s => s.name === UNIT)!;
+    const firstTouches: number[] = [];
+    const check = (down: number, state: string) => {
+      expect(walk.at).toBe(state);
+      expect(walk.tools[blade]).toBe(TOOL_IN_HAND);
+      expect(handsWith(walk.hands, blade)).toEqual(['main']);
+      expect(swingShape(walk.hands, walk.of)).toBeNull();
+      if (down < logs.length) expect(slotOf(walk).backs).toBe(2);
+      expect(slotOf(walk).down).toEqual(logs.slice(0, down).map((_, i) => i));
+      expect(walk.events.filter(e => e.kind === 'setBack')).toHaveLength(2);
+      expect(refusedIn(walk.events)).toEqual([]);
+      expect(walk.log.filter(l => !l.ok)).toEqual([]);
+      expect(walk.log.filter(l => l.input.thing === rope.thing).map(l => [l.by, l.tick, l.input.verb, l.ok]))
+        .toEqual(firstTouches.map(tick => [UNIT, tick, rope.verb, true]));
+      const shapes = movingLogs(walk);
+      const targets = reachOf(slotOf(walk), walk.of);
+      for (const [i, log] of logs.entries()) {
+        const { stands, shape } = logAt(slotOf(walk), i, walk.now.tick, walk.of);
+        expect(stands).toBe(i < down ? 'down' : 'still');
+        const obstacle = shapes.find(s => s.id === log.name)!;
+        expect(obstacle).toMatchObject({ shape, solid: true, touch: false });
+        expect(obstacle.fallenLog).toBe(i < down ? true : undefined);
+        // Check the actual obstacle against the floor and the layout, not just logAt.
+        if (i < down) {
+          expect(bottomOf(obstacle.shape)).toBeCloseTo(point[1], 8);
+          expect(obstacle.shape.centre[0]).toBeCloseTo(log.solid.centre[0], 8);
+        }
+        expect(targets.some(r => r.id === log.part)).toBe(i >= down);
+      }
+    };
+
+    // Across the sill to the left, then straight ahead, stopping just short of each cut boundary.
+    const left = axis + stillAcrossM(sources, 0);
+    expect(left).toBeLessThan(axis);
+    expect(walk.go([left, point[1], point[2]])).toBe(true);
+    check(0, sill);
+    const height = point[1] + sources.config.walk.eyeHeightM;
+    for (const [i, log] of logs.entries()) {
+      const boundary = bounds.max[2] + (nearEnd(i) - nearEnd(0));
+      expect(walk.go([walk.now.walker.feet[0], point[1], boundary])).toBe(true);
+      expect(walk.now.walker.feet[2]).toBeGreaterThan(boundary);
+      check(i, chain[i]);
+      const [x, y, z] = log.solid.centre;
+      const near = z + parked.parkedRopeOffsetsM[i][0];
+      const at: Vec3 = [x + stillAcrossM(sources, i) * (underside - height) / (underside - y), height, near];
+
+      // Keep all the strands that were up before this stroke, even after the first contact drops one.
+      const targets = reachOf(slotOf(walk), walk.of);
+      const start = walk.now.tick;
+      const step = vi.spyOn(scene, 'step');
+      try {
+        walk.beat({ main: { at, toward: true } });
+        expect(step.mock.calls).toHaveLength(walk.now.tick - start);
+        expect(step.mock.calls.length).toBeGreaterThan(1);
+        let firstHit: number | undefined;
+        for (const [k, [, tick]] of step.mock.calls.entries()) {
+          expect(tick.before.tick).toBe(start + k);
+          expect(tick.tick).toBe(start + k + 1);
+          expect(tick.before.walker.table.at).toBe(chain[firstHit === undefined ? i : i + 1]);
+          const swing = swingShape(handsOf(tick.before), tick.world);
+          // The first call reads the end of the approach. It cannot count as this stroke.
+          if (k === 0) expect(swing).toBeNull();
+          if (!swing) continue;
+          const hits = targets.filter(r => meets(swing, r.shape));
+          for (const r of hits) {
+            expect(r.id).toBe(log.part);
+            expect(r.shape.centre[2]).toBeCloseTo(near, 8);
+          }
+          if (hits.length && firstHit === undefined) firstHit = tick.tick;
+        }
+        if (firstHit === undefined) throw new Error(`No outward contact with the near rope of ${log.name}`);
+        expect(firstHit).toBeGreaterThan(start + 1);
+        firstTouches.push(firstHit);
+      } finally {
+        step.mockRestore();
+      }
+      check(i + 1, chain[i + 1]);
+      walk.home('main');
+      check(i + 1, chain[i + 1]);
+    }
+
+    expect(walk.go([walk.now.walker.feet[0], point[1], pierFarZ - PAST_M])).toBe(true);
+    expect(walk.now.walker.feet[2] + body / 2).toBeLessThan(pierFarZ);
+    const past = actsFrom(table, chain[logs.length]).find(a => a.by === BY_WALKER && a.thing === undefined)!.to;
+    check(logs.length, past);
+    // The helper can clamp a reach. The blade contacts above, not this bound, prove each hit.
+    expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
+  });
+
   it('a visitor at a desktop cuts all three ropes: the first from the sill, each next one from beside the logs that lie fallen, and walks on past the piers', () => {
     expect(chain).toHaveLength(logs.length + 1);
     const walk = onTheSill();
