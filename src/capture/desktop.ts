@@ -130,7 +130,11 @@ export class DesktopDevice {
   private pitchDeg = 0;
   private readonly closed: Record<HandName, boolean> = { main: false, other: false };
   /** Each hand's own aim away from the view, in degrees (to the left, and up), and its reach along it. */
-  private readonly aim: Record<HandName, { yawDeg: number; pitchDeg: number; reachM: number }>;
+  private readonly aim: Record<HandName, {
+    yawDeg: number; pitchDeg: number; reachM: number;
+    /** A mouse or wheel reach owns its last actual sample. A rest or a disc turn replaces the aim. */
+    manual?: { sample?: Pose };
+  }>;
   /** True while the mouse and the wheel have not moved a hand since it was last laid to rest: it lies where `handResting` puts it, and no reach reads that place. */
   private readonly rests: Record<HandName, boolean> = { main: true, other: true };
   private aimedLast: HandName = 'main';
@@ -171,6 +175,8 @@ export class DesktopDevice {
     this.cancelSweep();
     for (const name of ['main', 'other'] as const) {
       this.offset[name] = null;
+      // Never reset from an event the walker hasn't seen, or from a hand turning the disc.
+      if (byKey && this.closed[name] && !this.swept[name]) this.swept[name] = this.aim[name].manual?.sample ?? null;
       this.returning[name] = byKey && this.closed[name] && !!this.swept[name];
       if (!this.returning[name]) this.swept[name] = null;
     }
@@ -286,6 +292,7 @@ export class DesktopDevice {
       // During a reset the new aim changes the destination, never the speed limit.
       if (this.sweep?.hand === hand) this.sweep = null;
       this.rests[hand] = false;
+      a.manual ??= {};
       a.yawDeg = clamp(a.yawDeg + left, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
       a.pitchDeg = clamp(a.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
       return;
@@ -313,6 +320,7 @@ export class DesktopDevice {
     // A reach interrupts an active stroke. A pending reversal still needs a quiet sample.
     if (this.sweep?.hand === this.aimedLast && this.sweep.started) this.sweep = null;
     this.rests[this.aimedLast] = false;
+    a.manual ??= {};
     a.reachM = clamp(a.reachM - Math.sign(deltaY) * this.n.handWheelStepM, this.n.handNearM, this.n.handFarM);
   }
 
@@ -436,7 +444,7 @@ export class DesktopDevice {
     stroke.started = true;
   }
 
-  /** Only R after a keyboard stroke with a closed hand needs a gentle return.
+  /** R after aiming or swinging with a closed hand needs a gentle return.
    * Limit the turn as well as the hand's travel: the tip turns beyond the hand.
    * Releasing a swing key alone never starts this movement. */
   private onReturn(hand: HandName, target: Pose): Pose {
@@ -464,10 +472,12 @@ export class DesktopDevice {
   private sampleSweep(hands: TickInputs['hands']): void {
     const active = this.sweep?.started ? this.sweep.hand : null;
     for (const name of ['main', 'other'] as const) {
-      if (name !== active && !this.swept[name] && !this.lastSweep[name]) continue;
+      const manual = this.aim[name].manual;
+      if (name !== active && !this.swept[name] && !this.lastSweep[name] && !manual) continue;
       const now = this.onReturn(name, hands[name]);
       hands[name] = now;
       if (name === active || this.swept[name]) this.swept[name] = { p: [...now.p], q: [...now.q] };
+      else if (manual) manual.sample = { p: [...now.p], q: [...now.q] };
       const previous = this.lastSweep[name];
       if (name === active) this.lastSweep[name] = [...now.p];
       else if (previous) this.lastSweep[name] = now.p.every((x, i) => x === previous[i]) ? null : [...now.p];

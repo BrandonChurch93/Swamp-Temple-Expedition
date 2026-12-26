@@ -13,14 +13,15 @@
 // and a person who cuts nothing leaves the sill for the logs at the corridor's mouth. After a cut the lane along
 // the wall of the logged line is still the logs' from the mouth: who passes along that wall cuts nothing in passing.
 import { describe, expect, it, vi } from 'vitest';
-import { handsOf, handsWith, swingShape } from '../../hands/shapes.ts';
+import { DesktopDevice, keyTurnPerTick } from '../../capture/desktop.ts';
+import { bladeShape, handsOf, handsWith, swingShape, swingSpeedMps } from '../../hands/shapes.ts';
 import { bottomOf, inside, topOf } from '../../walk/geometry.ts';
 import { makeState, setBackPresets } from '../../walk/state.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { allSetBacks, buildWalkTable } from '../../walk/table.ts';
 import { SLOW_TEST_MS } from '../../walk/testworld.ts';
 import type { Shape, Vec3 } from '../../walk/contract.ts';
-import { refusedIn, SEED, sources } from '../../../tests/scenes/checks.ts';
+import { refusedIn, SEED, sources, tick } from '../../../tests/scenes/checks.ts';
 import { DESK_MISS_M, Walk } from '../../../tests/scenes/hands-walk.ts';
 import { areaOf, boundsOf, holds, meets, reachMarginM, span, thingActs } from './blockout.ts';
 import { gaveWay, logAt, logsOf, mercySetBacks, placesOf, reachOf, stillAcrossM, swingOf, system, UNIT, type LogRunSlot } from './system.ts';
@@ -140,6 +141,28 @@ function outward(walk: Walk, at: Vec3): Shape[] {
 
 const movingLogs = (walk: Walk) => system.moving!(slotOf(walk), walk.now.tick, walk.of).shapes;
 
+/** Walk.home steers a hand back with more mouse events. To exercise the actual R key,
+ * take the device's samples directly, including the lower, visible rest on both hands. */
+function visibleDesk(turn?: () => -1 | 0 | 1) {
+  const { walk, clock } = sources.config;
+  const number = (name: string): number => {
+    const value: unknown = Reflect.get(sources.config.engine, name);
+    if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(`Missing engine.${name}`);
+    return value;
+  };
+  return new DesktopDevice({
+    eyeHeightM: walk.eyeHeightM,
+    keyTurnDegreesPerTick: keyTurnPerTick(walk.turn.smoothDegreesPerSecond, clock.tickHz),
+    mouseDegreesPerPixel: number('desktopMouseDegreesPerPixel'),
+    pitchLimitDegrees: number('desktopPitchLimitDegrees'),
+    loweredHeadM: number('desktopLoweredHeadM'),
+    handSideM: number('desktopHandSideM'), handDownM: number('desktopHandDownM'),
+    handNearM: number('desktopHandNearM'), handFarM: number('desktopHandFarM'),
+    handWheelStepM: number('desktopHandWheelStepM'),
+    handRestDownM: number('desktopHandRestDownM'), handRestNearM: number('desktopHandRestNearM'),
+  }, turn);
+}
+
 describe('the ropes of the log run, at a desktop', () => {
   it('after the set-backs both strands of every log follow the slant to the slab, with air between and beside them', () => {
     const walk = afterSetBacks();
@@ -235,6 +258,128 @@ describe('the ropes of the log run, at a desktop', () => {
     expect(cuts().map(c => c.ok)).toEqual([true]);
     expect(refusedIn(walk.events)).toEqual([]);
     expect(walk.missM).toBeLessThanOrEqual(DESK_MISS_M);
+  });
+
+  it.each(['mouse', 'wheel'])('R after a closed %s reach returns without cutting; the next deliberate stroke still cuts', (control) => {
+    const walk = afterSetBacks();
+    if (walk.tools[blade] !== TOOL_IN_HAND) walk.grasp(blade);
+    expect(handsWith(walk.hands, blade)).toEqual(['main']);
+    const desk = visibleDesk();
+    desk.returnFromSession(walk.now.walker.grip);
+    const sample = () => {
+      const input = desk.take();
+      walk.now = tick(walk.now, input, walk.events, walk.of);
+      return input;
+    };
+    const home = sample();
+    expect(home.grip.main).toBe(true);
+    const cuts = () => walk.log.filter(l => l.input.thing === rope.thing);
+    const intact = () => {
+      expect(walk.at).toBe(sill);
+      expect(handsWith(walk.hands, blade)).toEqual(['main']);
+      expect(slotOf(walk).down).toEqual([]);
+      expect(cuts()).toEqual([]);
+      expect(swingShape(walk.hands, walk.of)).toBeNull();
+    };
+    // Aim on the centre line, out of reach, not beside the rope. No keyboard swing yet.
+    if (control === 'mouse') {
+      desk.key('KeyE', true);
+      desk.mouseMove(0, 250);
+      desk.key('KeyE', false);
+    } else desk.wheel(-1);
+    const aimed = sample();
+    expect(aimed.hands.main).not.toEqual(home.hands.main);
+    sample();
+    intact();
+    expect(walk.now.walker.rig.yawDeg).toBeCloseTo(0, 8);
+    const stride = sources.config.walk.walkSpeedMps * walk.of.tickSeconds;
+    const approach = (key: string, distance: number) => {
+      const steps = Math.ceil((distance - 0.05) / stride);
+      expect(steps).toBeGreaterThan(0);
+      expect(desk.key(key, true)).toBe(true);
+      for (let i = 0; i < steps; i++) sample();
+      desk.key(key, false);
+    };
+    const left = axis + stillAcrossM(sources, 0);
+    approach('KeyA', walk.now.walker.feet[0] - left);
+    approach('KeyW', walk.now.walker.feet[2] - bounds.max[2]);
+    sample();
+    expect(sample().hands.main).toEqual(aimed.hands.main);
+    intact();
+    const feet = walk.now.walker.feet;
+    expect(Math.abs(feet[0] - left)).toBeLessThanOrEqual(0.05);
+    expect(feet[2]).toBeGreaterThan(bounds.max[2]);
+    expect(feet[2] - bounds.max[2]).toBeLessThanOrEqual(0.05);
+    const near = reachOf(slotOf(walk), walk.of).filter(r =>
+      r.id === logs[0].part && r.shape.centre[2] > logs[0].solid.centre[2]);
+    const touches = (shape: Shape | null) => shape !== null && near.some(r => meets(shape, r.shape));
+    if (control === 'mouse') expect(touches(bladeShape(walk.hands, walk.of))).toBe(false);
+    const limit = (sources.config.hands as unknown as { build: { swingMinSpeedMps: number } }).build.swingMinSpeedMps;
+    const quiet = () => {
+      const before = walk.hands.blade!.tip;
+      const input = sample();
+      expect(input.grip).toEqual(home.grip);
+      expect(walk.now.walker.feet).toEqual(feet);
+      const tip = walk.hands.blade!.tip;
+      const speed = Math.hypot(...tip.map((v, i) => v - before[i])) / walk.of.tickSeconds;
+      expect(swingSpeedMps(walk.hands)).toBeCloseTo(speed, 7);
+      expect(speed).toBeLessThan(limit);
+      intact();
+      return input;
+    };
+    expect(desk.key('KeyR', true)).toBe(true);
+    desk.key('KeyR', false);
+    const first = quiet();
+    expect(first.hands.main).not.toEqual(aimed.hands.main);
+    expect(first.hands.main).not.toEqual(home.hands.main);
+    for (let i = 1; i < sources.config.clock.tickHz; i++) quiet();
+    // One more scene tick reads the last sample. The resting blade actually overlaps
+    // the rope target; excluding the target or losing the grip cannot make this pass.
+    expect(quiet().hands).toEqual(home.hands);
+    expect(touches(bladeShape(walk.hands, walk.of))).toBe(true);
+    desk.key('KeyE', true);
+    desk.key('KeyJ', true);
+    sample();
+    const due = walk.now.tick + 1;
+    expect(touches(swingShape(walk.hands, walk.of))).toBe(true);
+    expect(cuts()).toEqual([]);
+    desk.key('KeyJ', false);
+    desk.key('KeyE', false);
+    sample();
+    sample();
+    expect(cuts().map(l => [l.by, l.tick, l.input.verb, l.ok])).toEqual([[UNIT, due, rope.verb, true]]);
+    expect(slotOf(walk).down).toEqual([0]);
+    expect(walk.at).toBe(chain[1]);
+    expect(walk.events.filter(e => e.kind === 'setBack')).toHaveLength(2);
+    expect(refusedIn(walk.events)).toEqual([]);
+  });
+
+  it('R is immediate for an open reach and for two closed hands after a successful disc turn', () => {
+    const desk = visibleDesk(() => 1);
+    const rest = desk.take().hands;
+    const reset = () => {
+      desk.key('KeyR', true);
+      desk.key('KeyR', false);
+      return desk.take();
+    };
+    desk.wheel(-1);
+    expect(desk.take().hands.main).not.toEqual(rest.main);
+    expect(reset().hands).toEqual(rest);
+    for (const aim of ['KeyE', 'KeyQ']) {
+      desk.key(aim, true);
+      desk.wheel(-1);
+      desk.key(aim, false);
+    }
+    desk.press(0);
+    desk.press(2);
+    const held = desk.take();
+    expect(held.grip).toEqual({ main: true, other: true });
+    expect(desk.key('KeyT', true)).toBe(true);
+    const turned = desk.take();
+    desk.key('KeyT', false);
+    expect(turned.hands.main.p).not.toEqual(held.hands.main.p);
+    expect(turned.hands.other.p).not.toEqual(held.hands.other.p);
+    expect(reset()).toMatchObject({ hands: rest, grip: held.grip });
   });
 
   it('after two set-backs a visitor cuts each parked log on first contact with its near rope and walks beside all three past the piers', () => {
