@@ -967,6 +967,11 @@ export const system: System<EscapeSlot> = {
   name: UNIT,
   ground: (sources): Ground => groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))),
   make: (at) => sunkAtMake({ ...slotAt(mechanism, at.world, at.seed, at.table.at), alongM: alongOf(wayOut(at.world.sources), at.walker.feet) }, at),
+  permitsGoing(slot, act, world) {
+    // The last look back starts After. Let the wave pass and the temple settle on a prior tick (addendum 009, rule 8).
+    if (act.to !== world.table.last || act.from !== boarding(world.sources, world.table).carried[0]) return true;
+    return slot.sink !== undefined && slot.sink.downM >= sinkingOf(world).settledM && waveMoments(slot.boatM, world)[2];
+  },
   step(before, tick) {
     const world = tick.world;
     // The rows of the table that the walk took since the tick before, as they are taken: a run among them owes its cues at events (`eventCuesNext`).

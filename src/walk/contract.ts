@@ -48,7 +48,7 @@
 // A change to this file is a message to the lead first, with the reason: the other folders build against it.
 import type { Stream } from '../core/random.ts';
 import type { WalkSources } from './sources.ts';
-import type { Input, SetBackRow, StepResult, WalkEvent, WalkTable, Walker } from './types.ts';
+import type { ActRow, Input, SetBackRow, StepResult, WalkEvent, WalkTable, Walker } from './types.ts';
 
 /** [x, y, z] in metres, in the frame of world/layout.json. */
 export type Vec3 = [number, number, number];
@@ -337,6 +337,8 @@ export interface System<S = unknown> {
   ground?(sources: WalkSources): Ground;
   /** Its slot at a preset. */
   make(at: MakeContext): S;
+  /** Pure check on the prior slot. False defers only this automatic going, not movement or the systems' steps. */
+  permitsGoing?(slot: S, act: ActRow, world: World): boolean;
   /** Its slot at this tick, from the one of the tick before. */
   step(slot: S, tick: TickContext): S;
   /** Its moving shapes and waters as they stand with this slot at this tick. */

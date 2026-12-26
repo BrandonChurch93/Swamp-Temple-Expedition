@@ -965,7 +965,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // Where he has come to: a going of the table happens when the moving says so, one a tick, and never from outside.
   const going = goingOf(world, table, [to[0], y, to[1]], before.walker.stoodAt, { eyesYM: y + inputs.head.p[1], waterYM: waterAt(waters, to[0], to[1]) });
   let walkedIn = false;
-  if (going && !letsGoOfNeed(going, before, letGo)) {
+  if (going && !letsGoOfNeed(going, before, letGo) &&
+      world.systems.every(s => s.permitsGoing?.(before.slots[s.name], going, world) !== false)) {
     const r = stepTable(world.table, table, { verb: going.verb });
     if (r.ok) {
       table = r.walker;
