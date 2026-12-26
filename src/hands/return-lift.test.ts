@@ -525,6 +525,66 @@ it.each([
       expect(stop).toBeLessThan(state.walker.feet[2]);
       expect(push()).toBeCloseTo(0, 8);
       expect(branch.walker.feet[2]).toBeCloseTo(stop, 8);
+      // From the same stop, set it down, cut through and fit it without turning.
+      {
+        let play = branch;
+        const pad = makeDevice();
+        let pressed: string[] = [];
+        let down = false;
+        const toggle = (...codes: string[]) => {
+          for (const k of codes) { pad.key(k, true); pad.key(k, false); }
+        };
+        const span = (n: number, ...codes: string[]) => {
+          for (const k of pressed) if (!codes.includes(k)) pad.key(k, false);
+          for (const k of codes) if (!pressed.includes(k)) pad.key(k, true);
+          pressed = codes;
+          let forward = 0;
+          for (let i = 0; i < n; i++) {
+            const mapped = gateApproach(world, play, pad.take());
+            forward = mapped.move.forward;
+            const next = stepState(world, play, mapped);
+            play = next.state;
+            expect(next.events.filter(e => e.kind === 'refused' || e.kind === 'setBack' ||
+              (e.kind === 'cue' && e.cue === 'P11'))).toEqual([]);
+            if (down) expect(play.walker.table.tools.disc).toBe('down');
+          }
+          return forward;
+        };
+        const strokes = (swings: number) => {
+          expect(play.slots.gate).toMatchObject({ vines: { cut: swings === 4, swings } });
+          expect(play.walker.table.at).toBe(swings === 4 ? 'gate.socket' : 'gate.vines');
+        };
+        toggle('KeyF', 'KeyG'); span(1);
+        expect(handsHolding(handsOf(play), 'disc')).toEqual(['main', 'other']);
+        toggle('KeyF', 'KeyG'); down = true; span(1);
+        span(56, 'KeyK'); toggle('KeyF'); span(1);
+        expect(play.walker.table.tools.machete).toBe('hand');
+        span(56, 'KeyI'); span(6); span(4, 'KeyE');
+        for (const [i, sweep] of ['KeyJ', 'KeyL', 'KeyJ', 'KeyL'].entries()) {
+          if (i) span(7, 'KeyE');
+          strokes(i);
+          span(10, 'KeyE', sweep);
+          strokes(i + 1);
+        }
+        span(7); span(72, 'KeyR'); span(5);
+        span(56, 'KeyK'); toggle('KeyF'); span(1);
+        expect(play.walker.table.tools.machete).toBe('rides');
+        span(48, 'KeyI'); span(4, 'KeyC');
+        down = false; toggle('KeyF', 'KeyG'); span(1, 'KeyC');
+        expect(handsHolding(handsOf(play), 'disc')).toEqual(['main', 'other']);
+        span(8, 'KeyI');
+        let forward = span(1, 'KeyW');
+        expect(forward).toBeGreaterThan(0);
+        for (let i = 0; i < 360 && forward > 1e-8; i++) forward = span(1, 'KeyW');
+        expect(forward).toBeCloseTo(0, 7);
+        expect(play.walker.feet[2]).toBeLessThan(stop);
+        expect(handsHolding(handsOf(play), 'disc')).toEqual(['main', 'other']);
+        strokes(4);
+        toggle('KeyF', 'KeyG'); span(1);
+        expect(play.walker.table.at).toBe('gate.fitted');
+        expect(play.slots.gate).toMatchObject({ disc: 'fitted', vines: { cut: true, swings: 4 } });
+        expect(play.slots.causeway).toMatchObject({ vines: { cut: true, swings: 4 } });
+      }
       sample('open', first);
       sample('open', 'KeyC');
       sample('miss', 'KeyC', first); // Coming into reach while closed cannot lift it.
