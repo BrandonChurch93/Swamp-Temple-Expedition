@@ -1332,6 +1332,127 @@ describe('turning a fitted disc on the flat page', () => {
       });
     }
 
+    // J, tick 2502: back over the untouched disc, with the first vines already cut.
+    function back(at = 'causeway.open', blade = false, light = false) {
+      const { walker: { table }, slots: { hands: { things } } } = miss(at);
+      const feet = [1.305000000000003, -2, 23.451458333335573];
+      const pose = (p: number[]) => ({ p, q: [0, 0, 0, 1] });
+      const main = { pose: pose([1.525000000000003, -1.55, 23.001458333335574]), closed: blade, holds: blade ? 'machete' : null };
+      const other = { pose: pose([1.085000000000003, -1.55, 23.001458333335574]), closed: light, holds: light ? 'lantern' : null };
+      const tools = { ...table.tools, idol: 'found', machete: blade ? 'hand' : 'rides', lantern: light ? 'hand' : 'rides' };
+      const lamp = light ? other.pose : pose([1.105000000000003, -1.23, 23.451458333335573]);
+      const knife = blade ? main.pose : { p: [1.505000000000003, -0.98, 23.451458333335573],
+        q: [-Math.SQRT1_2, 0, 0, Math.SQRT1_2] };
+      const hands = {
+        hands: { main, other }, body: { feet: [...feet], yawDeg: 0, eyesUpM: 0.6000000000000001 },
+        things: {
+          disc: { place: tools.disc, pose: pose(things.disc.pose.p), loose: false, lastHand: null },
+          idol: { place: tools.idol, pose: pose([-0.1, 0.25, -46.9]), loose: false, lastHand: null },
+          machete: { place: tools.machete, pose: knife, loose: false, lastHand: 'main' },
+          lantern: { place: tools.lantern, pose: lamp, loose: false, lastHand: 'other' },
+        },
+        blade: blade ? { hand: 'main', from: main.pose.p, tip: [1.525, -1.55, 22.45], speedMps: 0, swings: false } : null,
+        light: light ? { hand: 'other', at: lamp.p, up: false } : null,
+        spanner: { hand: null, rest: [-6.45, -0.98, -38.155], pose: pose([-6.45, -0.98, -38.155]) },
+        stones: { stones: [{ id: 'boardwalk.1', unit: 'boardwalk', is: 'lies', at: [1.185, -0.65, 47.252] }] },
+      };
+      return { walker: { table: { ...table, tools, hits: 0, fight: 0 }, feet, waterYM: -1.2 }, slots: { hands } };
+    }
+
+    it('uses the same wait on entering and leaving the water, even over silent rows', () => {
+      for (const at of ['causeway.flight', 'causeway.vines', 'causeway.open', 'gate.vines']) {
+        const state = back(at), watch = new HintWatch(HINTS, 1.5);
+        const show = (tick: number) => watch.shown(state, tick, hz, false, null, noTurn);
+        const dry = at.endsWith('.vines') ? 'Hold the machete.' : null;
+        state.walker.waterYM = -2;
+        expect(show(0)).toBeNull();
+        state.walker.waterYM = -1.2;
+        expect(show(due - 1)).toBeNull();
+        expect(show(due)).toBe(ordinary);
+        expect(watch.after(state, due, hz)).toBe(dry);
+        expect(state).toEqual(back(at));
+        state.walker.waterYM = -2;
+        expect(show(due + 1)).toBe(dry);
+        state.walker.waterYM = -1.2;
+        expect(show(due + 2)).toBe(ordinary);
+      }
+    });
+
+    it('puts tells first, stows blade before light and waits anew on tool and route changes', () => {
+      const at = 'causeway.open', both = back(at, true, true);
+      const tell = { tell: 'pause', states: [at], words: 'Wait here.', standIn: true };
+      const message = new HintWatch({ ...HINTS, tells: [tell] }, 1.5);
+      expect(message.shown(both, 0, hz, false, null, noTurn)).toBe(tell.words);
+      expect(message.shown(both, due, hz, false, null, noTurn)).toBe(tell.words);
+      const watch = new HintWatch(HINTS, 1.5);
+      let t = 0;
+      function wait(state: ReturnType<typeof back>, words: string) {
+        const show = (tick: number) => watch.shown(state, tick, hz, false, null, noTurn);
+        expect(show(t)).toBeNull();
+        expect(show(t + due - 1)).toBeNull();
+        expect(show(t + due)).toBe(words);
+        t += due + 1;
+      }
+      wait(both, 'Stow the machete.');
+      expect(watch.after(both, t - 1, hz)).toBe('Keep the machete for the gate.');
+      wait(back(at, false, true), 'Stow the lantern.');
+      wait(back(at, true), 'Stow the machete.');
+      wait(back('gate.vines', true), 'Stow the machete.');
+      wait(back('gate.vines'), ordinary);
+    });
+
+    it('recovers only two empty misses and retires the advice once the disc is in both hands', () => {
+      const state = back('gate.vines'), watch = new HintWatch(HINTS, 1.5);
+      const { hands: { main, other }, things } = state.slots.hands;
+      const show = (tick: number) => watch.shown(state, tick, hz, false, null, noTurn);
+      expect(show(0)).toBeNull();
+      main.closed = true;
+      expect(show(due)).toBe(ordinary);
+      other.closed = true;
+      expect(watch.shown(state, due + 1, hz, true, null, noTurn)).toBe(generic);
+      expect(watch.shown(state, due + 1, hz)).toBe(generic);
+      expect(show(due + 1)).toBe(retry);
+      main.closed = false;
+      expect(show(due + 2)).toBe(ordinary);
+      main.closed = true;
+      state.walker.table.tools.disc = things.disc.place = 'hand';
+      main.holds = other.holds = 'disc';
+      things.disc.pose.p = [1.305, -1.55, 23.001458333335574];
+      expect(show(due + 3)).toBeNull();
+      expect(show(2 * due + 3)).toBe('Set down the stone disc.');
+    });
+
+    it('requires wet feet in horizontal reading distance and an unambiguous inventory', () => {
+      const state = back('gate.vines'), { walker, slots: { hands } } = state;
+      const { hands: palms, things } = hands;
+      const dry = 'Hold the machete.';
+      function read(w: unknown, slot: unknown, distance?: number) {
+        const watch = new HintWatch(HINTS, distance), sample = { walker: w, slots: { hands: slot } };
+        expect(watch.shown(sample, 0, hz, false, null, noTurn)).toBeNull();
+        return watch.shown(sample, due, hz, false, null, noTurn);
+      }
+      const edge = [1.3, -2, 24.5];
+      expect(read({ ...walker, feet: edge }, { ...hands, body: { ...hands.body, feet: edge } }, 1.5)).toBe(ordinary);
+      for (const distance of [undefined, 0, -1, Infinity, NaN, 0.4]) expect(read(walker, hands, distance)).toBe(dry);
+      for (const change of [
+        { feet: [1.3, -2, 24.501] }, { feet: [1.3, NaN, 23] }, { feet: [1.3, -1.2, 23] },
+        { waterYM: Infinity }, { waterYM: -1.54 }, { table: { ...walker.table, lies: { disc: 'gate.vines' } } },
+      ]) expect(read({ ...walker, ...change }, hands, 1.5)).toBe(dry);
+      for (const change of [
+        { hands: { main: palms.main } }, { hands: { ...palms, other: { ...palms.other, holds: 'idol' } } },
+        { things: { ...things, lantern: { ...things.lantern, place: 'down' } } },
+        { things: { ...things, disc: { ...things.disc, pose: { p: [NaN, -1.54, 23] } } } },
+        { spanner: { ...hands.spanner, hand: 'other' } }, { journal: { hand: 'main' } },
+        { stones: { stones: [{ is: 'held', hand: 'main' }] } }, { light: back('gate.vines', false, true).slots.hands.light },
+      ]) expect(read(walker, { ...hands, ...change }, 1.5)).toBe(dry);
+      const held = back('gate.vines', true);
+      expect(read(held.walker, { ...held.slots.hands, blade: null }, 1.5)).toBe('Cut the vines.');
+      const lost = { ...walker.table, tools: { ...walker.table.tools, machete: 'lost' } };
+      const missing = { ...things.machete, place: 'lost', pose: null };
+      expect(read({ ...walker, table: lost }, { ...hands, things: { ...things, machete: missing } }, 1.5)).toBeNull();
+      expect(read(back('gate.socket').walker, hands, 1.5)).toBe('Find the disc in the shallows.');
+    });
+
     it('keeps incomplete, contradictory and already dropped states out of the first-lift instructions', () => {
       const { walker: { table }, slots: { hands } } = miss('crossing.shallows');
       const { main, other } = hands.hands, { things } = hands;

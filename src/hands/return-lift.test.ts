@@ -283,7 +283,7 @@ it.each([
     desktopMouseDegreesPerPixel: number; desktopPitchLimitDegrees: number;
     desktopLoweredHeadM: number; desktopHandFarM: number; desktopHandWheelStepM: number;
   };
-  const device = new DesktopDevice({
+  const makeDevice = () => new DesktopDevice({
     eyeHeightM: config.walk.eyeHeightM,
     keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
     mouseDegreesPerPixel: engine.desktopMouseDegreesPerPixel, pitchLimitDegrees: engine.desktopPitchLimitDegrees,
@@ -292,6 +292,7 @@ it.each([
     handFarM: engine.desktopHandFarM, handWheelStepM: engine.desktopHandWheelStepM,
     handRestDownM: engine.desktopHandRestDownM, handRestNearM: engine.desktopHandRestNearM,
   });
+  const device = makeDevice();
   let state = makeState(world, config.seed, 'setback.boardwalk.end');
   const events: TickEvent[] = [];
   let held: string[] = [];
@@ -338,6 +339,95 @@ it.each([
     if (bothCut) cut();
   }
   expect(state.walker.table.at).toBe(turnAt);
+  // Fork only the first return. The cut ends level with hands reset and both
+  // toggles closed. Match those toggles by key presses on each fresh device.
+  if (!atGate && !first) {
+    const disc = world.table.tools.find(t => t.id === 'disc')!;
+    const lift = actsFrom(world.table, 'crossing.shallows').find(r => r.gives === 'disc')!;
+    expect(state.walker.grip).toEqual({ main: true, other: true });
+    for (const [occupied, tool, keep, release] of [
+      ['main', 'machete', 'KeyF', 'KeyG'],
+      ['other', 'lantern', 'KeyG', 'KeyF'],
+    ] as const) {
+      let branch = state;
+      const input = makeDevice();
+      const log: TickEvent[] = [];
+      function advance(n: number, down: string[] = []) {
+        for (const key of down) input.key(key, true);
+        for (let i = 0; i < n; i++) {
+          const next = stepState(world, branch, input.take());
+          branch = next.state;
+          log.push(...next.events);
+        }
+        for (const key of down) input.key(key, false);
+      }
+      const discEvents = () => log.filter(e => e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === 'disc');
+      const cues = () => log.filter(e => e.kind === 'cue' && e.cue === 'P11');
+      function wetReturn() {
+        expect(branch.walker.waterYM).not.toBeNull();
+        expect(branch.walker.table.at).toBe('causeway.open');
+        expect(branch.slots.causeway).toMatchObject({ vines: { cut: true, swings: 4 } });
+        expect(branch.slots.gate).toMatchObject({ vines: { cut: false, swings: 0 } });
+      }
+      function waiting(closed: boolean, carrying: boolean) {
+        wetReturn();
+        const slot = handsOf(branch);
+        expect(branch.walker.table.tools).toMatchObject({
+          machete: carrying && occupied === 'main' ? 'hand' : 'rides',
+          lantern: carrying && occupied === 'other' ? 'hand' : 'rides',
+          disc: 'found',
+        });
+        expect(slot.things.disc.place).toBe('found');
+        expect(slot.journal).toBeFalsy();
+        for (const h of HAND_NAMES) {
+          expect(branch.walker.grip[h]).toBe(h === occupied ? carrying : closed);
+          expect(slot.hands[h].holds).toBe(carrying && h === occupied ? tool : null);
+          expect(stoneIn(slot.stones, h)).toBeFalsy();
+          expect(gapToThing(world, disc, slot.things.disc.pose!, slot.hands[h].pose.p)).toBeLessThanOrEqual(buildOf(world).reachM);
+        }
+        expect(discEvents()).toEqual([]);
+        expect(cues()).toEqual([]);
+      }
+
+      advance(56, ['KeyK', 'KeyF', 'KeyG']);
+      advance(1, [release]);
+      expect(handsHolding(handsOf(branch), tool)).toEqual([occupied]);
+      advance(56, ['KeyI']);
+      advance(231, ['ShiftLeft', 'KeyS']); advance(111, ['ShiftLeft', 'KeyD']);
+      advance(4, ['KeyC']);
+      expect(branch.tick).toBe(2502);
+      waiting(false, true);
+      advance(1, ['KeyC', release]); // Close the empty palm while the other still carries its tool.
+      waiting(true, true);
+      advance(3, ['KeyC']);
+      waiting(true, true);
+
+      // Keep the empty palm closed. Stow standing, then lower both palms
+      // back into range before giving the newly empty palm a fresh edge.
+      advance(56, ['KeyK']); advance(1, [keep]);
+      expect(branch.walker.table.tools).toMatchObject({ machete: 'rides', lantern: 'rides', disc: 'found' });
+      advance(56, ['KeyI']); advance(4, ['KeyC']);
+      waiting(true, false);
+      const edge = log.length;
+      advance(1, ['KeyC', keep]);
+      expect(branch.tick).toBe(2624);
+      const taken = { kind: 'table', act: lift.id, event: { kind: 'tool', tool: 'disc', place: 'hand', how: 'taken' } };
+      const cue = expect.objectContaining({ kind: 'cue', cue: 'P11', from: lift.id });
+      expect(log.slice(edge)).toContainEqual(taken);
+      expect(log.slice(edge)).toContainEqual(cue);
+      for (let i = 0; i <= 16; i++) {
+        if (i) advance(1, i <= 7 ? ['KeyC'] : []);
+        expect(branch.walker.grip).toEqual({ main: true, other: true });
+        expect(handsHolding(handsOf(branch), 'disc')).toEqual(['main', 'other']);
+      }
+      wetReturn();
+      expect(branch.walker.table.tools).toMatchObject({ machete: 'rides', lantern: 'rides', disc: 'hand' });
+      expect(discEvents()).toEqual([taken]);
+      expect(cues()).toEqual([cue]);
+      expect(log.filter(e => e.kind === 'refused' || e.kind === 'setBack' ||
+        (e.kind === 'table' && e.event.kind === 'moved'))).toEqual([]);
+    }
+  }
   const turn = events.length;
   keys(56, ['KeyK']); keys(1, [], true); keys(56, ['KeyI']);
   expect(state.walker.table.tools).toMatchObject({ machete: 'rides', lantern: 'rides', disc: 'found' });

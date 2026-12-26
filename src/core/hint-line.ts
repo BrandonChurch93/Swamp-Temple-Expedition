@@ -353,6 +353,36 @@ function pickupPoint(p: unknown): p is [number, number, number] {
   return Array.isArray(p) && p.length === 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
 }
 
+/** Before the gate cut the route can still name dry ground. Reading distance
+ * beside the untouched disc selects a line, not proof that either palm can reach it. */
+function besideFoundDisc(state: unknown, table: NonNullable<ReturnType<typeof tableOf>>, distance?: number): boolean {
+  const { at, tools, lies } = table;
+  if (!['causeway.flight', 'causeway.vines', 'causeway.open', 'gate.vines'].includes(at) ||
+      tools.disc !== 'found' || tools.idol !== 'found' || !lies || typeof lies !== 'object' ||
+      Array.isArray(lies) || Object.keys(lies).length || distance === undefined || !Number.isFinite(distance) || distance <= 0) return false;
+  const view = state as { walker?: { feet?: unknown; waterYM?: unknown }; slots?: { hands?: HandsSlot } };
+  const feet = view.walker?.feet, water = view.walker?.waterYM, slot = view.slots?.hands;
+  const disc = slot?.things?.disc?.pose?.p;
+  if (!slot || !pickupPoint(feet) || !pickupPoint(disc) || typeof water !== 'number' || !Number.isFinite(water) ||
+      water <= feet[1] || water <= disc[1] || Math.hypot(feet[0] - disc[0], feet[2] - disc[2]) > distance ||
+      !clearOfProps(slot)) return false;
+
+  const { main, other } = slot.hands ?? {};
+  for (const palm of [main, other]) {
+    if (typeof palm?.closed !== 'boolean' || !pickupPoint(palm.pose?.p) || (palm.holds !== null &&
+        (!palm.closed || (palm.holds !== 'machete' && palm.holds !== 'lantern')))) return false;
+  }
+  for (const id of ['machete', 'lantern']) {
+    const place = tools[id], grip = id === 'machete' ? slot.blade : slot.light;
+    const count = Number(main.holds === id) + Number(other.holds === id);
+    if (place === 'hand' ? count !== 1 || grip?.hand !== (main.holds === id ? 'main' : 'other')
+      : place !== 'rides' || count !== 0 || grip !== null) return false;
+  }
+  const ids = ['disc', 'idol', 'machete', 'lantern'];
+  return Object.keys(tools).length === ids.length && Object.keys(slot.things).length === ids.length &&
+    ids.every(id => slot.things[id]?.place === tools[id] && pickupPoint(slot.things[id].pose?.p));
+}
+
 /** Only the distance on the ground matters, but an incomplete pose proves nothing. */
 function beyondPickup(feet: unknown, palm: unknown, drop: unknown, distance?: number): boolean {
   if (distance === undefined || !Number.isFinite(distance) || distance <= 0) return false;
@@ -492,7 +522,13 @@ export class HintWatch {
     this.shownTick = tick;
     // A sentence said once (the lead's ruling of Dec 10, 2026, 10:51 PM MT): one telling, as long as the wait
     // before it (`afterSeconds`), from the tick it first shows; after that not again, however long he stands.
-    const table = tableOf(state);
+    let table = tableOf(state);
+    // Count the actual route above, even when it owes no line. Borrow only the display rows.
+    const elapsed = (tick - this.sinceTick) / tickHz;
+    if (table && elapsed >= this.hints.afterSeconds && besideFoundDisc(state, table, this.readDistanceM)) {
+      table = { ...table, at: 'crossing.shallows' };
+      owed = lineFor(state, this.hints, table.at, doneByTools(this.hints, table.at, table.tools), elapsed, table.tools, table.lies);
+    }
     const at = table?.at;
     // The table has left the row's state: its telling is forgotten, so one who walks out and in again is told once more
     // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
