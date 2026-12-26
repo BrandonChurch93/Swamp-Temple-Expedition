@@ -35,7 +35,7 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
   const scale = Math.max(1, length);
   const z = (fz * forward + rz * right) / scale;
   const x = (fx * forward + rx * right) / scale;
-  if (z >= 0 && (!home || !x)) return input;
+  if (z >= 0 && !home) return input;
   const walk = world.sources.config.walk;
   const step = speedInWaterMps(world, run ? walk.runSpeedMps : walk.walkSpeedMps, walker.depthM) * world.tickSeconds;
   if (step <= 0) return input;
@@ -46,7 +46,9 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
   const offset = home ? doorOffset(gate, world) : undefined;
   const cx = door.centre[0] + (offset?.[0] ?? 0);
   const face = door.centre[2] + (offset?.[2] ?? 0) + door.size[2] / 2;
-  if (walker.feet[2] < face) return input;
+  // Short reaches can still meet the rolling side or rear after the feet pass.
+  const pastFace = walker.feet[2] < face;
+  if (pastFace && !home) return input;
   const [ox, oz] = turned(walker.feet[0] - walker.rig.p[0], walker.feet[2] - walker.rig.p[2], input.turnDeg);
   const palm = (p: number[]) => {
     const [dx, dz] = turned(p[0], p[2], yaw);
@@ -71,7 +73,8 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
         // A diagonal can leave the depth band before crossing the edge.
         const atEdge = p.z + z * gap / Math.abs(x);
         const end = p.z + z * step;
-        if (Math.max(atEdge, end) <= back - hand + epsilon ||
+        // If crossing behind the stone, leave x free and check the rear instead.
+        if (atEdge <= back - hand + epsilon ||
             Math.min(atEdge, end) >= front + hand - epsilon) continue;
         lateral = Math.sign(x) * gap / step;
       }
@@ -83,6 +86,19 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
   b.x += lateral * step;
   const clearance = (centre: number, half: number, front: number, back = -Infinity) => {
     const room = (px: number, pz: number, radius: number) => {
+      if (home && z > 0) {
+        // Only re-entry from behind. Retreat from the face or from an
+        // already overlapping pose must never push the walker back.
+        const gap = back - radius - pz;
+        if (gap < -epsilon || gap >= z * step) return Infinity;
+        // px already includes the slide. A diagonal may clear the side
+        // before reaching the rear plane, but not necessarily by then.
+        const atRear = px - lateral * (step - Math.max(0, gap) / z);
+        const span = half + radius - epsilon;
+        if (Math.max(atRear, px) <= centre - span || Math.min(atRear, px) >= centre + span) return Infinity;
+        return gap;
+      }
+      if (pastFace) return Infinity; // Never catch forward escape on the front.
       const distance = Math.abs(px - centre);
       if (home && (distance >= half + radius - epsilon || pz <= back - radius + epsilon)) return Infinity;
       return distance > half + radius ? Infinity : pz - front - radius;
@@ -110,7 +126,7 @@ export function gateApproach(world: World, state: WorldState, input: TickInputs)
     }
   }
   // A reach or turn can already have spent the clearance. Never push back.
-  const limited = z < 0 && -z * step > left ? -Math.max(0, left) / step : z;
+  const limited = Math.abs(z) * step > left ? Math.sign(z) * Math.max(0, left) / step : z;
   if (lateral === x && limited === z) return input;
   return { ...input, move: { forward: fx * lateral + fz * limited, right: rx * lateral + rz * limited, run } };
 }

@@ -178,7 +178,8 @@ describe('gate approach', () => {
     clear(next);
   });
 
-  for (const edge of [null, 'panel', 'disc']) it.each([false, true])(
+  for (const edge of [null, 'panel', 'disc', 'rear', 'close rear', 'close side']) it.each(
+    edge === 'rear' || edge === 'close rear' || edge === 'close side' ? [true] : [false, true])(
     `fits, re-grips and turns home from desktop rest with W held ${edge ? 'until the ' + edge + ' edge' : 'throughout'}, run after lock: %s`, (run) => {
     const seam = walkSeam(world, [], { roundSides: desktopNumber('standInRoundSidesCount') });
     const { desktopInput, discTurn } = seam;
@@ -285,14 +286,82 @@ describe('gate approach', () => {
         expect(state.walker.feet[0] - x).toBeCloseTo(dx, 8);
         expect(state.walker.feet[2] - z).toBeCloseTo(dz, 8);
       };
-      if (edge === 'disc') {
-        // Also cover spread palms and free lateral motion in front of both faces.
+      const rear = edge === 'rear' || edge === 'close rear';
+      const closeSide = edge === 'close side';
+      if (edge === 'disc' || rear || closeSide) {
         key('KeyR', true);
         key('KeyR', false);
         const reset = device.take();
         expect(reset.hands).toEqual(rest.hands);
         passage(reset);
         expect(entered()).toBe(false);
+        if (edge === 'close rear' || closeSide) {
+          for (const aim of ['KeyE', 'KeyQ']) {
+            key(aim, true);
+            key('KeyN', true);
+            key('KeyN', false);
+            key(aim, false);
+          }
+          const close = device.take();
+          for (const hand of Object.values(close.hands)) {
+            expect(hand.p[2]).toBeCloseTo(-desktopNumber('desktopHandNearM'), 8);
+          }
+          passage(close);
+        }
+      }
+      if (rear) {
+        // Keep W until both spread palms have just cleared the back.
+        const back = door.centre[2] - door.size[2] / 2;
+        const room = () => back - radius - Math.max(...Object.values(state.walker.hands).map(hand => hand.p[2]));
+        for (let i = 0; i < rollTicks(world) && room() < 0; ++i) passage(device.take());
+        expect(room()).toBeGreaterThan(0);
+        key('KeyW', false);
+        key('KeyD', true);
+        for (let i = 0; i < 7; ++i) travel(0, 1, stride, 0);
+        key('KeyD', false);
+        const underStone = () => {
+          const { shape, stands } = doorState(gate(state), world);
+          expect(stands).toBe('rolling aside');
+          if (shape.kind !== 'box') throw new Error('Expected the rolling gate face');
+          return Object.values(state.walker.hands).some(hand =>
+            Math.abs(hand.p[0] - shape.centre[0]) < shape.size[0] / 2 + radius);
+        };
+        expect(underStone()).toBe(true);
+        // An unguarded stride crosses the back from either side of the old feet cutoff.
+        expect(state.walker.feet[2] < front).toBe(edge === 'close rear');
+        expect(room()).toBeGreaterThan(0);
+        expect(room()).toBeLessThan(stride);
+        key('KeyS', true);
+        travel(-1, 0, 0, room());
+        expect(room()).toBeCloseTo(0, 8);
+        travel(-1, 0, 0, 0);
+        key('KeyS', false);
+        // Slide at contact, then move away while still under the panel.
+        key('KeyA', true);
+        travel(0, -1, -stride, 0);
+        key('KeyA', false);
+        expect(underStone()).toBe(true);
+        key('KeyW', true);
+        travel(1, 0, 0, -stride);
+        key('KeyW', false);
+        key('KeyA', true);
+        for (let i = 0; i < rollTicks(world) && underStone(); ++i) travel(0, -1, -stride, 0);
+        key('KeyA', false);
+        expect(underStone()).toBe(false);
+        key('KeyS', true);
+        travel(-1, 0, 0, stride);
+        travel(-1, 0, 0, stride);
+        key('KeyS', false);
+        key('KeyW', true);
+        for (let i = 0; i < rollTicks(world) && state.walker.feet[2] >= through; ++i) {
+          expect(passage(device.take())).toBeCloseTo(stride, 8);
+        }
+        expect(state.walker.feet[2]).toBeLessThan(through);
+        expect(doorState(gate(state), world).stands).toBe('rolling aside');
+        return;
+      }
+      if (edge === 'disc') {
+        // Also cover spread palms and free lateral motion in front of both faces.
         key('KeyW', false);
         key('KeyD', true);
         travel(0, 1, stride, 0);
@@ -302,10 +371,20 @@ describe('gate approach', () => {
       // Stop W on the very first step into this band, not at the earlier pause.
       for (let i = 0; i < rollTicks(world) && !entered(); ++i) passage(device.take());
       expect(entered()).toBe(true);
+      if (closeSide) {
+        // The feet have just passed the face, but the palms still flank the panel.
+        for (let i = 0; i < rollTicks(world) && state.walker.feet[2] >= front; ++i) {
+          expect(passage(device.take())).toBeCloseTo(stride, 8);
+        }
+        expect(state.walker.feet[2]).toBeLessThan(front);
+        for (const hand of Object.values(state.walker.hands)) {
+          expect(hand.p[2] + radius).toBeGreaterThan(front - door.size[2]);
+        }
+      }
       key('KeyW', false);
       key('KeyD', true);
       let clipped = false;
-      for (let i = 0; i < 10; ++i) {
+      for (let i = 0; i < (closeSide ? 6 : 10); ++i) {
         const { shape, stands } = doorState(gate(state), world);
         expect(stands).toBe('rolling aside');
         if (shape.kind !== 'box') throw new Error('Expected the rolling gate face');
@@ -320,6 +399,14 @@ describe('gate approach', () => {
       expect(clipped).toBe(true);
       key('KeyD', false);
       key('KeyW', true);
+      if (closeSide) {
+        for (let i = 0; i < rollTicks(world) && state.walker.feet[2] >= through; ++i) {
+          expect(passage(device.take())).toBeCloseTo(stride, 8);
+        }
+        expect(state.walker.feet[2]).toBeLessThan(through);
+        expect(doorState(gate(state), world).stands).toBe('rolling aside');
+        return;
+      }
       expect(passage(device.take())).toBeGreaterThan(0);
       key('KeyW', false);
       key('KeyA', true);
