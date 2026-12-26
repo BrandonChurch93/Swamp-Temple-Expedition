@@ -375,7 +375,7 @@ describe('the ropes of the log run, at a desktop', () => {
       expect(walk.events.filter(e => e.kind === 'setBack')).toHaveLength(2);
       expect(refusedIn(walk.events)).toEqual([]);
     };
-    return { walk, desk, home, aimed, quiet, touches, cut };
+    return { walk, desk, home, aimed, quiet, touches, cut, sample, intact, limit };
   }
 
   it.each(['mouse', 'wheel'])('R after a closed %s reach returns without cutting; the next deliberate stroke still cuts', (control) => {
@@ -391,6 +391,270 @@ describe('the ropes of the log run, at a desktop', () => {
     expect(quiet().hands).toEqual(home.hands);
     expect(touches(bladeShape(walk.hands, walk.of))).toBe(true);
     cut('keyboard');
+  });
+
+  it.each(['wheel', 'rest'])('looking up and down alone at closed %s never cuts the near rope', (control) => {
+    const { walk, desk, aimed, quiet, touches, cut } = atNearRope(control);
+    const open = visibleDesk();
+    if (control === 'wheel') open.wheel(-1);
+    expect(open.take().hands).toEqual(aimed.hands);
+    expect(-aimed.hands.main.p[2]).toBeCloseTo(control === 'wheel' ? 0.35 : 0.45, 8);
+    const onRope = () => {
+      const input = quiet();
+      expect(touches(bladeShape(walk.hands, walk.of))).toBe(true);
+      return input;
+    };
+    // Each excursion starts level. At .35 m even 19 pixels could swing the tip in one tick.
+    let before = onRope();
+    for (const dy of [-19, 19, 19, -19]) {
+      desk.mouseMove(0, dy);
+      open.mouseMove(0, dy);
+      const goal = open.take();
+      const first = onRope();
+      expect(first.head).toEqual(goal.head);
+      expect(first.head).not.toEqual(before.head);
+      expect(first.hands.main).not.toEqual(before.hands.main);
+      expect(first.hands.main).not.toEqual(goal.hands.main);
+      for (let i = 1; i < 4; i++) onRope();
+      expect(onRope().hands).toEqual(goal.hands);
+      before = onRope(); // The scene reads the settled pose.
+      expect(before.hands).toEqual(goal.hands);
+    }
+    expect(before.hands).toEqual(aimed.hands);
+    cut('mouse');
+  });
+
+  it.each(['rise', 'duck'])('a %s with R and an opposing open palm leaves the near rope to the next stroke', (action) => {
+    const { walk, desk, home, touches, sample, intact, cut, limit } = atNearRope();
+    expect(home.grip).toEqual({ main: true, other: false });
+    const check = () => {
+      const input = sample();
+      expect(input.grip).toEqual(home.grip);
+      // Read the real detector: subtracting the head height here would miss a
+      // palm moving against the rise and a false swing in the other hand.
+      expect(swingSpeedMps(walk.hands)).toBeLessThan(limit);
+      intact();
+      return input;
+    };
+    const rising = action === 'rise';
+    expect(touches(bladeShape(walk.hands, walk.of))).toBe(true);
+    if (rising) {
+      desk.key('KeyC', true);
+      check();
+    }
+    aim(desk, 0, rising ? -500 : 375, 'KeyQ');
+    for (let i = 0; i < 12; ++i) {
+      desk.key('KeyM', true);
+      desk.key('KeyM', false);
+    }
+    const far = check();
+    const elevation = (rising ? 60 : -45) * Math.PI / 180;
+    expect(far.hands.other.p[1] - far.head.p[1]).toBeCloseTo(-0.30 + 0.90 * Math.sin(elevation), 8);
+    expect(check().hands).toEqual(far.hands);
+    if (!rising) expect(touches(bladeShape(walk.hands, walk.of))).toBe(true);
+    desk.key('KeyC', !rising);
+    desk.key('KeyR', true);
+    desk.key('KeyR', false);
+    const moved = check();
+    const rise = moved.head.p[1] - far.head.p[1];
+    expect(rise * (rising ? 1 : -1)).toBeGreaterThan(0);
+    expect(moved.hands.main.p[1] - far.hands.main.p[1]).toBeCloseTo(rise, 8);
+    const dy = moved.hands.other.p[1] - far.hands.other.p[1];
+    const unguarded = moved.head.p[1] - 0.15 - far.hands.other.p[1];
+    expect(Math.abs(unguarded - rise)).toBeGreaterThanOrEqual(Math.abs(unguarded));
+    expect(Math.abs(dy - rise)).toBeLessThan(Math.abs(dy));
+    if (rising) expect(touches(bladeShape(walk.hands, walk.of))).toBe(true);
+    const reset = check(); // The scene consumes the preceding sample.
+    expect(reset.hands.other.p[1]).toBeCloseTo(home.hands.other.p[1] + reset.head.p[1] - home.head.p[1], 8);
+    if (!rising) desk.key('KeyC', false);
+    expect(check().hands).toEqual(home.hands);
+    expect(check().hands).toEqual(home.hands);
+    expect(touches(bladeShape(walk.hands, walk.of))).toBe(true);
+    cut('keyboard');
+  });
+
+  it('I and K carry the closed other hand gently to the pitch stop and back while crouching', () => {
+    const desk = visibleDesk(), open = visibleDesk();
+    for (const d of [desk, open]) {
+      d.key('KeyQ', true);
+      for (let i = 0; i < 12; i++) d.wheel(-1);
+      d.key('KeyQ', false);
+      expect(-d.take().hands.other.p[2]).toBeCloseTo(0.9, 8);
+      d.mouseMove(0, -690); // 82.8 degrees: one full key tick, then the stop.
+    }
+    let previous = desk.take();
+    expect(previous.hands).toEqual(open.take().hands);
+    desk.press(2);
+    // Pure pitch: follow the tip .52 m beyond the grip, relative to the common rise.
+    const tip = ({ hands, head }: typeof previous) => {
+      const { p, q: [x, , , w] } = hands.other;
+      return [p[0], p[1] - head.p[1] + 0.52 * 2 * w * x, p[2] + 0.52 * (2 * x * x - 1)];
+    };
+    const step = () => {
+      const now = desk.take(), goal = open.take();
+      expect(now.head).toEqual(goal.head);
+      expect(now.hands.main).toEqual(goal.hands.main);
+      expect(now.grip).toEqual({ main: false, other: true });
+      const from = tip(previous);
+      expect(Math.hypot(...tip(now).map((v, i) => v - from[i])) * sources.config.clock.tickHz).toBeLessThan(2);
+      previous = now;
+      return goal;
+    };
+    for (const key of ['KeyI', 'KeyK']) {
+      const up = key === 'KeyI';
+      const start = previous.head;
+      for (const d of [desk, open]) {
+        d.key('KeyC', up);
+        d.key(key, true);
+      }
+      const goal = step();
+      expect(goal.head.p[1]).not.toBe(start.p[1]);
+      expect(goal.head.q).not.toEqual(start.q);
+      expect(previous.hands.other).not.toEqual(goal.hands.other);
+      if (up) {
+        const stop = step();
+        expect(stop.head.q).not.toEqual(goal.head.q);
+        expect(step().head).toEqual(stop.head);
+      }
+      for (const d of [desk, open]) d.key(key, false);
+      for (let i = 0; i < 4; i++) step();
+      const settled = step();
+      expect(previous.hands).toEqual(settled.hands);
+    }
+  });
+
+  type Input = ReturnType<DesktopDevice['take']>;
+  const yawOf = ({ hands: { main: { q: [x, y, z, w] } } }: Input) =>
+    Math.atan2(2 * (x * z + w * y), 1 - 2 * (x * x + y * y)) * 180 / Math.PI;
+  const upOf = ({ hands: { main: { q: [x, y, z, w] } } }: Input) => 2 * (w * x - y * z);
+  const tipOf = (input: Input) => {
+    const { p, q: [x, y, z, w] } = input.hands.main;
+    return [p[0] - 0.52 * 2 * (x * z + w * y), p[1] + 0.52 * upOf(input), p[2] + 0.52 * (2 * (x * x + y * y) - 1)];
+  };
+  function quietAfterStroke(desk: DesktopDevice, previous: Input) {
+    const before = tipOf(previous), next = desk.take();
+    expect(next.grip).toEqual(previous.grip);
+    expect(Math.hypot(...tipOf(next).map((v, i) => v - before[i])) * sources.config.clock.tickHz).toBeLessThan(2);
+    return next;
+  }
+
+  it('looking up through a horizontal chord and back down does not change the hand’s own pitch', () => {
+    const desk = visibleDesk();
+    desk.wheel(-1);
+    desk.press(0);
+    let input = desk.take();
+    for (let i = 0; i < settleTicks; ++i) input = desk.take();
+    expect(input.hands.main.p[2]).toBeCloseTo(-0.35, 8);
+    const x = input.hands.main.p[0];
+    const chord = ['KeyE', 'KeyJ', 'KeyI'];
+    for (const key of chord) desk.key(key, true);
+    for (let i = 0; i < 10; ++i) {
+      const before = input.hands.main.p;
+      input = desk.take();
+      expect(input.hands.main.p[0]).toBeLessThan(before[0]);
+      expect(Math.hypot(...input.hands.main.p.map((v, k) => v - before[k]))).toBeLessThanOrEqual(0.05 + 1e-9);
+    }
+    for (const key of chord) desk.key(key, false);
+    for (let i = 0; i < settleTicks; ++i) input = quietAfterStroke(desk, input);
+    expect(upOf(input)).toBeCloseTo(Math.sin(15 * Math.PI / 180), 8);
+    desk.key('KeyK', true);
+    for (let i = 0; i < 10; ++i) input = quietAfterStroke(desk, input);
+    desk.key('KeyK', false);
+    for (let i = 0; i < settleTicks; ++i) input = quietAfterStroke(desk, input);
+    expect(upOf(input)).toBeCloseTo(0, 8);
+    expect(input.hands.main.p[0]).toBeLessThan(x);
+  });
+
+  it.each([0, 120])('one pixel after a mixed look and stroke cannot replay an old wrist after %i ticks', (wait) => {
+    for (const [handY, headY, goal] of [[-500, 500, 0], [-35, 710, -80.8]]) {
+      const desk = visibleDesk();
+      desk.press(0);
+      desk.take();
+      aim(desk, 0, handY);
+      for (let i = 0; i < settleTicks; ++i) desk.take();
+      const before = desk.take();
+      desk.mouseMove(0, headY);
+      desk.key('KeyE', true);
+      desk.key('KeyJ', true);
+      let input = desk.take();
+      const yaw = yawOf(input);
+      expect(input.hands.main.p[0]).toBeLessThan(before.hands.main.p[0]);
+      desk.key('KeyJ', false);
+      for (let i = 0; i < wait; ++i) input = quietAfterStroke(desk, input);
+      desk.mouseMove(1, 0);
+      desk.key('KeyE', false);
+      for (let i = 0; i <= 120; ++i) input = quietAfterStroke(desk, input);
+      expect(upOf(input)).toBeCloseTo(Math.sin(goal * Math.PI / 180), 8);
+      expect(yawOf(input)).toBeCloseTo(yaw - 0.12, 8);
+    }
+  });
+
+  it('a full reach still gets the 13 pixel stroke during I, without spending the tilt on it', () => {
+    const desk = visibleDesk();
+    for (let i = 0; i < 12; i++) desk.wheel(-1);
+    desk.press(0);
+    const last = desk.take();
+    expect(last.hands.main.p[2]).toBeCloseTo(-0.9, 8);
+    desk.key('KeyI', true);
+    aim(desk, 13, 0);
+    const hit = desk.take(), from = tipOf(last);
+    expect(hit.head).not.toEqual(last.head);
+    expect(yawOf(hit)).toBeCloseTo(-1.56, 8);
+    expect(upOf(hit)).toBeCloseTo(0, 8);
+    expect(Math.hypot(...tipOf(hit).map((v, i) => v - from[i])) * sources.config.clock.tickHz).toBeGreaterThan(2);
+    aim(desk, 13, 0);
+    const second = desk.take();
+    expect(yawOf(second)).toBeCloseTo(-3.12, 8);
+    expect(upOf(second)).toBeCloseTo(0, 8);
+    desk.key('KeyI', false);
+    let end = second;
+    for (let i = 0; i < 6; ++i) end = quietAfterStroke(desk, end);
+    expect(upOf(end)).toBeCloseTo(Math.sin(3 * Math.PI / 180), 8);
+  });
+
+  it('a wheel queue cannot swallow the reversal of a mixed stroke', () => {
+    const desk = visibleDesk();
+    desk.wheel(1);
+    desk.press(0);
+    expect(desk.take().hands.main.p[2]).toBeCloseTo(-0.3, 8);
+    for (let i = 0; i < 12; i++) desk.wheel(-1);
+    for (const key of ['KeyE', 'KeyJ', 'KeyI']) desk.key(key, true);
+    const hit = desk.take();
+    expect(yawOf(hit)).toBeGreaterThan(0);
+    for (const key of ['KeyI', 'KeyJ']) desk.key(key, false);
+    const still = quietAfterStroke(desk, hit);
+    expect(still.hands.main).toEqual(hit.hands.main);
+    desk.key('KeyL', true);
+    expect(yawOf(desk.take())).toBeLessThan(yawOf(still));
+  });
+
+  it('the disc cue predicts T from the sampled grips and the pending mouse and key tilt', () => {
+    for (const [dy, key, rolls] of [
+      [-707, '', false], [707, '', false], [-700, 'KeyI', false],
+      [-707, 'KeyK', true], [707, 'KeyI', true], [700, 'KeyK', false],
+    ] as const) {
+      const desk = visibleDesk(() => 1);
+      for (const aim of ['KeyE', 'KeyQ']) {
+        desk.key(aim, true);
+        for (let i = 0; i < 11; ++i) desk.wheel(-1);
+        desk.key(aim, false);
+      }
+      desk.take();
+      desk.press(0);
+      desk.press(2);
+      const level = desk.take();
+      expect(level.hands.main.p[2]).toBeCloseTo(-0.85, 8);
+      desk.mouseMove(0, dy);
+      if (key) desk.key(key, true);
+      for (let i = 0; i < 2; ++i) expect(desk.discCue()).toBe(rolls ? 'turn' : 'reset');
+      expect(desk.key('KeyT', true)).toBe(true);
+      const result = desk.take();
+      expect(result.head.q).not.toEqual(level.head.q);
+      expect(desk.key('KeyT', true, true)).toBe(rolls);
+      const { main, other } = result.hands;
+      expect(main.p[1] - other.p[1]).toBeCloseTo(rolls ? 0.44 * Math.sin(1.5 * Math.PI / 180) : 0, 8);
+      if (rolls) for (const hand of [main, other]) expect(hand.p[2]).toBeCloseTo(-0.85, 8);
+    }
   });
 
   it.each(['one pixel down', 'wheel out', 'wheel in'])('%s from closed rest on the near rope leaves the cut to a deliberate mouse stroke', (control) => {
@@ -599,6 +863,12 @@ describe('the ropes of the log run, at a desktop', () => {
     expect(turned.hands.main.p).not.toEqual(held.hands.main.p);
     expect(turned.hands.other.p).not.toEqual(held.hands.other.p);
     expect(reset()).toMatchObject({ hands: rest, grip: held.grip });
+    desk.key('KeyT', true);
+    expect(desk.take().hands).not.toEqual(rest);
+    desk.key('KeyT', false);
+    const open = visibleDesk();
+    for (const d of [desk, open]) d.key('KeyI', true);
+    expect(reset().hands).toEqual(open.take().hands);
   });
 
   it('after two set-backs a visitor cuts each parked log on first contact with its near rope and walks beside all three past the piers', () => {
