@@ -62,6 +62,13 @@ const HEADSET_WAY = "The page's own renderer enters a session through WebXR itse
 export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
 export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
 
+type RunKind = 'page' | 'take' | 'still';
+
+/** A take can have no inputs and its record can outlast the run. */
+export function desktopInputAllowed(mode: Mode, kind: RunKind, inSession: boolean, inputCount: number): boolean {
+  return mode === 'live' && kind === 'page' && !inSession && inputCount === 0;
+}
+
 /** The panel and the API share one request, made inside the gesture. Each visit owns its own end callback. */
 export function headsetDoor(
   enterSession: (frame: (elapsed: number) => void, ended: () => void, side: Side) => Promise<{ leave(): Promise<void> }>,
@@ -130,10 +137,12 @@ export class LiveHands {
 
   constructor(private readonly desktop: DesktopDevice | null) {}
 
-  take(inSession: boolean, written: boolean, sample: () => TickInputs): TickInputs | null {
+  take(inSession: boolean, written: boolean, sample: () => TickInputs, mapDesktop?: (input: TickInputs) => TickInputs): TickInputs | null {
     if (inSession) this.last = sample();
-    else if (this.desktop?.touched) this.last = this.desktop.take();
-    else if (written) return null;
+    else if (this.desktop?.touched) {
+      this.last = this.desktop.take();
+      if (!written && mapDesktop) return mapDesktop(this.last);
+    } else if (written) return null;
     return this.last;
   }
 
@@ -425,8 +434,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   const frameLists = new FrameLists(sha256Hex);
   /** What a device does when the walk is made anew: a headset's lift is one walk's (./headset.ts, again). Nothing until a device says so. */
   let walkMadeAnew: () => void = () => undefined;
-  const startRun = (withSeed: number, withPreset: string): void => {
+  let runKind: RunKind = 'page';
+  const startRun = (withSeed: number, withPreset: string, kind: RunKind): void => {
     run = new WorldRun(seam!, withSeed, withPreset, config.clock.tickHz);
+    runKind = kind;
     grey!.seed = withSeed;
     walkMadeAnew();
     // A walk made anew, a start-again among them: a session that keeps the sun's shadow map draws it anew in its next frame.
@@ -931,7 +942,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (mode === 'live' && o.firstPicture && partAsked === null && !params.has('preset') && !params.has(TAKE_WORD)) {
       walkModels = new WalkModelReads();
     }
-    startRun(seed, preset);
+    startRun(seed, preset, 'page');
     // Only the ordinary page supplies a first picture. Its panel need not still be visible.
     firstEnding = new FirstWalkEnding(run, mode === 'live' && drawsWorld && !!o.firstPicture &&
       partAsked === null && !params.has('preset') && !handed.loaded && !params.has(TAKE_WORD));
@@ -942,7 +953,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       const unitOfPart = grey!.partsOfList().find((p) => p.part === partAsked)?.unit;
       if (unitOfPart !== undefined && unitOfPart !== preset && presets.some((p) => p.name === unitOfPart) && seam!.presetLacks(unitOfPart) === null) {
         preset = unitOfPart;
-        startRun(seed, preset);
+        startRun(seed, preset, 'page');
         // The page opens where the part's unit starts: the show above was made to find that unit, and is not the opening's.
         frameLists.reopened();
       }
@@ -952,6 +963,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // Outside live, an explicit headset probe can still drive without a session.
     const liveHands = mode === 'live' && headset ? new LiveHands(desktop) : null;
     const sampleHeadset = () => headset!.take(seam!.still(run!.state) as TickInputs);
+    const mapDesktop = (input: TickInputs): TickInputs =>
+      desktopInputAllowed(mode, runKind, session !== null, run!.inputCount) && seam?.desktopInput
+        ? seam.desktopInput(run!.state, input) as TickInputs : input;
     clock.onTick(() => {
       // A take handed to autopilot is played to its end and held there; no device moves the walker meanwhile.
       if (handed.loaded) {
@@ -959,11 +973,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         return;
       }
       if (liveHands) {
-        const input = liveHands.take(session !== null && !!headset?.touched, run!.inputCount > 0, sampleHeadset);
+        const input = liveHands.take(session !== null && !!headset?.touched, run!.inputCount > 0, sampleHeadset, mapDesktop);
         if (input) run!.drive(input);
         else run!.goTo(run!.tick + 1);
       } else if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
-      else if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
+      else if (desktop && desktop.touched) run!.drive(mapDesktop(desktop.take()));
       else run!.goTo(run!.tick + 1);
     });
     // The lift of a session (./headset.ts): at the one tick at which it has come to rest at a new size, risen
@@ -1070,7 +1084,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
         firstEnding?.accepted(run, 'Enter');
-        startRun(seed, preset);
+        startRun(seed, preset, 'page');
         firstEnding?.landed(run);
         o.tell?.(null);
       });
@@ -1097,7 +1111,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           if (told.again) {
             preset = START_PRESET;
             firstEnding?.accepted(run, 'triggers');
-            startRun(seed, preset);
+            startRun(seed, preset, 'page');
             firstEnding?.landed(run);
             o.tell?.(null);
             line.clear();
@@ -1586,7 +1600,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (t.frames !== undefined && (!Number.isInteger(t.frames) || t.frames < 1)) throw new Error(`A take's frame count is a whole number, 1 or more; got ${String(t.frames)}.`);
       if (drawsWorld) {
         // The take's state: made anew from its preset and seed, with its inputs as the whole list.
-        startRun(wantSeed, wantPreset);
+        startRun(wantSeed, wantPreset, 'take');
         run!.add(inputs as WrittenInput[]);
       } else if (wantSeed !== scene.seed) {
         standIn = await o.loadStandIn(wantSeed);
@@ -1686,6 +1700,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         if (placeUnread) throw new Error(`The place of the view "${view}" cannot be read: ${placeUnread} (views.${view}.place of the config: { ofView }, or { p: [x, z], lookAt: [x, y, z] }, or the two by the layout's names: { pathStop: { area, stop }, lookAtSolid: { area, name } }).`);
         const place = mode === 'capture' ? seam!.viewCameras?.places?.[view] ?? null : null;
         const pageRun = run;
+        const pageKind = runKind;
         viewCamera = camera;
         // A still that sits beside a picture is drawn without the walker's hands, tools and messages, and its record names them.
         handsOut = seam!.viewCameras?.handsLeftOut?.includes(view) ?? false;
@@ -1693,7 +1708,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         shows = mode === 'capture' && !handsOut ? seam!.viewCameras?.ownUnits?.[view] ?? null : null;
         try {
           if (state) {
-            startRun(config.seed, state.preset);
+            startRun(config.seed, state.preset, 'still');
             run!.goTo(asked ?? state.tick);
           }
           if (handsOut) {
@@ -1758,6 +1773,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           // The page's own run stands again, at its own tick: the still of a view moves nothing of it.
           if (state) {
             run = pageRun;
+            runKind = pageKind;
             grey!.seed = pageRun ? pageRun.seed : seed;
           }
         }
