@@ -4,11 +4,13 @@ import { expect, it } from 'vitest';
 import { DesktopDevice, keyTurnPerTick } from '../capture/desktop.ts';
 import { gateApproach } from '../capture/gate-approach.ts';
 import { handResting, turnOf, type HandRestKeys, type HandRestingKeys } from '../capture/hand-rest.ts';
-import { thingOf } from '../scenes/area.ts';
-import { discSize, UNIT } from '../scenes/gate/system.ts';
+import { walkSeam } from '../capture/walked.ts';
+import { HINTS, HintWatch } from '../core/hint-line.ts';
+import { thingOf, within } from '../scenes/area.ts';
+import { discRows, discSize, doorState, rollTicks, socketShape, UNIT, type GateSlot } from '../scenes/gate/system.ts';
 import type { Pose, TickEvent } from '../walk/contract.ts';
 import { inside } from '../walk/geometry.ts';
-import { makeState, makeWorld, stepState } from '../walk/state.ts';
+import { makeState, makeWorld, slotOf, stepState } from '../walk/state.ts';
 import { actsFrom, step } from '../walk/step.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { SLOW_TEST_MS } from '../walk/testworld.ts';
@@ -283,18 +285,19 @@ it.each([
   const world = makeWorld(sources, gatherSystems());
   const { config } = sources;
   const engine = config.engine as typeof config.engine & HandRestKeys & HandRestingKeys & {
-    desktopMouseDegreesPerPixel: number; desktopPitchLimitDegrees: number;
+    desktopMouseDegreesPerPixel: number; desktopPitchLimitDegrees: number; standInRoundSidesCount: number;
     desktopLoweredHeadM: number; desktopHandFarM: number; desktopHandWheelStepM: number;
   };
-  const makeDevice = () => new DesktopDevice({
+  const degrees = keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz);
+  const makeDevice = (turnDisc?: () => -1 | 0 | 1) => new DesktopDevice({
     eyeHeightM: config.walk.eyeHeightM,
-    keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
+    keyTurnDegreesPerTick: degrees,
     mouseDegreesPerPixel: engine.desktopMouseDegreesPerPixel, pitchLimitDegrees: engine.desktopPitchLimitDegrees,
     loweredHeadM: engine.desktopLoweredHeadM, handSideM: engine.desktopHandSideM,
     handDownM: engine.desktopHandDownM, handNearM: engine.desktopHandNearM,
     handFarM: engine.desktopHandFarM, handWheelStepM: engine.desktopHandWheelStepM,
     handRestDownM: engine.desktopHandRestDownM, handRestNearM: engine.desktopHandRestNearM,
-  });
+  }, turnDisc);
   const device = makeDevice();
   let state = makeState(world, config.seed, 'setback.boardwalk.end');
   const events: TickEvent[] = [];
@@ -525,10 +528,20 @@ it.each([
       expect(stop).toBeLessThan(state.walker.feet[2]);
       expect(push()).toBeCloseTo(0, 8);
       expect(branch.walker.feet[2]).toBeCloseTo(stop, 8);
-      // From the same stop, set it down, cut through and fit it without turning.
-      {
+      // Fork twice at the same stop. Keep the direct fit; on the second walk
+      // drop under one palm, recover a miss and turn the fitted disc home.
+      const { messages } = config as typeof config & { messages: { readDistanceM: number } };
+      const { discTurn } = walkSeam(world, [], { roundSides: engine.standInRoundSidesCount });
+      if (!discTurn) throw new Error('walkSeam is missing discTurn');
+      const remaining = first === 'KeyF' ? 'KeyG' : 'KeyF';
+      const far = opening === 'main' ? 'other' : 'main';
+      for (const recover of [false, true]) {
         let play = branch;
-        const pad = makeDevice();
+        const pad = makeDevice(recover ? () => discTurn(play) : undefined);
+        const watch = new HintWatch(HINTS, messages.readDistanceM, engine.desktopLoweredHeadM);
+        const history: TickEvent[] = [];
+        const discEvents = () => history.filter(e => e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === 'disc');
+        let shown: string | null = null;
         let pressed: string[] = [];
         let down = false;
         const toggle = (...codes: string[]) => {
@@ -544,6 +557,8 @@ it.each([
             forward = mapped.move.forward;
             const next = stepState(world, play, mapped);
             play = next.state;
+            history.push(...next.events);
+            shown = watch.shown(play, play.tick, config.clock.tickHz);
             expect(next.events.filter(e => e.kind === 'refused' || e.kind === 'setBack' ||
               (e.kind === 'cue' && e.cue === 'P11'))).toEqual([]);
             if (down) expect(play.walker.table.tools.disc).toBe('down');
@@ -556,7 +571,28 @@ it.each([
         };
         toggle('KeyF', 'KeyG'); span(1);
         expect(handsHolding(handsOf(play), 'disc')).toEqual(['main', 'other']);
-        toggle('KeyF', 'KeyG'); down = true; span(1);
+        down = true;
+        if (recover) {
+          toggle(first); span(1);
+          expect(play.walker.grip[opening]).toBe(false);
+          expect(play.walker.grip[far]).toBe(true);
+          const dropped = handsOf(play).things.disc;
+          expect(dropped.lastHand).toBe(opening);
+          const [px, , pz] = play.walker.hands[opening].p;
+          expect(dropped.pose!.p[0]).toBeCloseTo(px, 6);
+          expect(dropped.pose!.p[1]).toBeCloseTo(0.05, 6);
+          expect(dropped.pose!.p[2]).toBeCloseTo(pz, 6);
+          expect(Math.sign(px - play.walker.feet[0])).toBe(opening === 'main' ? 1 : -1);
+          expect(handsHolding(handsOf(play), 'disc')).toEqual([]);
+          toggle(remaining); span(1);
+          expect(handsOf(play).things.disc.pose).toEqual(dropped.pose);
+        } else {
+          toggle('KeyF', 'KeyG'); span(1);
+        }
+        const rest = handsOf(play).things.disc.pose!;
+        const putDown = { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'down', how: 'set down' } };
+        expect(discEvents()).toEqual([putDown]);
+        expect(play.walker.grip).toEqual({ main: false, other: false });
         span(56, 'KeyK'); toggle('KeyF'); span(1);
         expect(play.walker.table.tools.machete).toBe('hand');
         span(56, 'KeyI'); span(6); span(4, 'KeyE');
@@ -569,10 +605,65 @@ it.each([
         span(7); span(72, 'KeyR'); span(5);
         span(56, 'KeyK'); toggle('KeyF'); span(1);
         expect(play.walker.table.tools.machete).toBe('rides');
-        span(48, 'KeyI'); span(4, 'KeyC');
+        const stowed = play.tick;
+        const tilt = recover ? 12 / degrees : 8;
+        expect(Number.isInteger(tilt)).toBe(true);
+        span(56 - tilt, 'KeyI'); span(4, 'KeyC');
+        if (recover) {
+          const gap = (h: 'main' | 'other') => gapToThing(world, disc, rest, play.walker.hands[h].p);
+          const reach = buildOf(world).reachM;
+          const missed = () => {
+            strokes(4);
+            expect(play.walker.grip).toEqual({ main: true, other: true });
+            expect(play.walker.table.tools).toMatchObject({ disc: 'down', machete: 'rides', lantern: 'rides' });
+            const slot = handsOf(play);
+            expect(slot.things.disc.pose).toEqual(rest);
+            for (const h of HAND_NAMES) expect(slot.hands[h].holds).toBeNull();
+            expect(discEvents()).toEqual([putDown]);
+          };
+          expect(play.walker.grip).toEqual({ main: false, other: false });
+          span(2, 'KeyC', opening === 'main' ? 'ArrowLeft' : 'ArrowRight');
+          toggle('KeyF', 'KeyG'); span(1, 'KeyC');
+          missed();
+          expect(gap(opening)).toBeLessThanOrEqual(reach);
+          expect(gap(far)).toBeGreaterThan(reach);
+          span(2, 'KeyC', 'KeyK');
+          missed();
+          for (const h of HAND_NAMES) expect(gap(h)).toBeLessThanOrEqual(reach);
+
+          // The stow was the last table change. Wait out the rest of its delay
+          // with both grips still closed, sampling the watcher on every tick.
+          const delay = Math.ceil(HINTS.afterSeconds * config.clock.tickHz);
+          const left = delay - (play.tick - stowed);
+          expect(left).toBeGreaterThan(1);
+          span(left - 1, 'KeyC');
+          expect(shown).toBeNull();
+          span(1, 'KeyC');
+          expect(play.tick - stowed).toBe(delay);
+          missed();
+          const pickup = HINTS.rows.find(row => row.act === 'pick up disc')!;
+          const lowered = pickup.pickupRecovery?.loweredDesktop;
+          expect(lowered).toBeTruthy();
+          expect(lowered).not.toBe(pickup.words);
+          expect(shown).toBe(lowered);
+          toggle(first); span(1, 'KeyC');
+          expect(play.walker.grip[opening]).toBe(false);
+          expect(play.walker.grip[far]).toBe(true);
+          expect(shown).toBe(pickup.words);
+          toggle(remaining); span(1, 'KeyC');
+          expect(play.walker.grip).toEqual({ main: false, other: false });
+          expect(discEvents()).toEqual([putDown]);
+        }
         down = false; toggle('KeyF', 'KeyG'); span(1, 'KeyC');
         expect(handsHolding(handsOf(play), 'disc')).toEqual(['main', 'other']);
-        span(8, 'KeyI');
+        const pickedUp = { kind: 'table', event: { kind: 'tool', tool: 'disc', place: 'hand', how: 'picked up' } };
+        expect(discEvents()).toEqual([putDown, pickedUp]);
+        if (recover) {
+          expect(shown).toBeNull();
+          span(2, 'KeyC', opening === 'main' ? 'ArrowRight' : 'ArrowLeft');
+          expect(play.walker.rig.yawDeg).toBeCloseTo(branch.walker.rig.yawDeg, 8);
+        }
+        span(recover ? tilt + 2 : tilt, 'KeyI');
         let forward = span(1, 'KeyW');
         expect(forward).toBeGreaterThan(0);
         for (let i = 0; i < 360 && forward > 1e-8; i++) forward = span(1, 'KeyW');
@@ -584,6 +675,104 @@ it.each([
         expect(play.walker.table.at).toBe('gate.fitted');
         expect(play.slots.gate).toMatchObject({ disc: 'fitted', vines: { cut: true, swings: 4 } });
         expect(play.slots.causeway).toMatchObject({ vines: { cut: true, swings: 4 } });
+        if (!recover) continue;
+
+        const gate = () => slotOf<GateSlot>(play, UNIT);
+        const socket = socketShape(world.sources);
+        const { fit, turn, letGo } = discRows(world);
+        if (!letGo) throw new Error('Missing the Gate release before the disc locks');
+        const cues = letGo.cues ?? [];
+        expect(cues).toHaveLength(1);
+        const releases = () => history.filter(e => e.kind === 'table' && e.event.kind === 'free' && e.event.id === letGo.id);
+        const releaseCues = () => history.filter(e => e.kind === 'cue' && e.from === letGo.id);
+        const door = () => doorState(gate(), world);
+        const engaged = () => {
+          expect(play.walker.grip).toEqual({ main: true, other: true });
+          for (const h of HAND_NAMES) expect(within(socket, play.walker.hands[h].p)).toBe(true);
+          expect(gate().handsDeg).not.toBeNull();
+          expect(Math.abs(discTurn(play))).toBe(1);
+        };
+        const paused = (angle: number) => {
+          expect(play.walker.table.at).toBe(turn.from);
+          expect(gate()).toMatchObject({ disc: 'fitted', turnedDeg: angle, handsDeg: null, turning: false, rolledTicks: 0 });
+          expect(discTurn(play)).toBe(0);
+          expect(door().stands).toBe('shut');
+        };
+        const atSocket = play.walker.feet[2];
+        expect(handsHolding(handsOf(play), 'disc')).toEqual([]);
+        expect(play.walker.grip).toEqual({ main: false, other: false });
+        paused(0);
+        expect(pad.key('KeyT', true)).toBe(false);
+        span(1); paused(0);
+        toggle('KeyF', 'KeyG'); span(2);
+        engaged();
+        expect(gate()).toMatchObject({ turnedDeg: 0, turning: false });
+        pad.key('KeyT', false);
+        span(4, 'KeyT');
+        const partial = gate().turnedDeg;
+        expect(Math.abs(partial)).toBeCloseTo(4 * degrees, 7);
+        expect(Math.abs(partial)).toBeCloseTo(6, 7);
+        expect(gate()).toMatchObject({ disc: 'fitted', turning: true });
+        expect(releases()).toEqual([]);
+        expect(releaseCues()).toEqual([]);
+        toggle(first); span(1, 'KeyT');
+        expect(releases()).toEqual([
+          { kind: 'table', act: letGo.id, event: { kind: 'free', id: letGo.id, cues } },
+        ]);
+        expect(releaseCues()).toEqual([
+          { kind: 'cue', from: letGo.id, cue: cues[0], p: socket.centre },
+        ]);
+        expect(play.walker.grip[opening]).toBe(false);
+        expect(play.walker.grip[far]).toBe(true);
+        paused(partial);
+        // Walk out of reach, then try both grips there before coming back.
+        const inRange = () => HAND_NAMES.some(h => within(socket, play.walker.hands[h].p));
+        for (let i = 0; i < 120 && inRange(); i++) {
+          span(1, 'KeyS'); paused(partial);
+        }
+        expect(inRange()).toBe(false);
+        expect(play.walker.feet[2]).toBeGreaterThan(atSocket);
+        toggle(first); span(1);
+        expect(play.walker.grip).toEqual({ main: true, other: true });
+        paused(partial);
+        toggle('KeyF', 'KeyG'); span(1);
+        forward = span(1, 'KeyW');
+        expect(forward).toBeGreaterThan(0);
+        paused(partial);
+        for (let i = 0; i < 120 && forward > 1e-8; i++) {
+          forward = span(1, 'KeyW'); paused(partial);
+        }
+        expect(forward).toBeCloseTo(0, 7);
+        expect(play.walker.feet[2]).toBeCloseTo(atSocket, 7);
+        toggle('KeyF', 'KeyG'); span(1);
+        engaged();
+        expect(gate().turnedDeg).toBe(partial);
+        for (let i = 0; i < Math.ceil(360 / degrees) && gate().disc !== 'home'; i++) span(1, 'KeyT');
+        expect(play.walker.table.at).toBe(turn.to);
+        expect(gate()).toMatchObject({ disc: 'home', turning: false, handsDeg: null, rolledTicks: 0 });
+        expect(Math.sign(gate().turnedDeg)).toBe(Math.sign(partial));
+        expect(discTurn(play)).toBe(0);
+        expect(door().stands).toBe('rolling aside');
+        const duration = rollTicks(world);
+        span(duration - 1);
+        expect(gate().rolledTicks).toBe(duration - 1);
+        expect(door().stands).toBe('rolling aside');
+        span(1);
+        expect(gate().rolledTicks).toBe(duration);
+        expect(door().stands).toBe('aside');
+        expect(releases()).toHaveLength(1);
+        expect(releaseCues()).toHaveLength(1);
+        expect(door().offset).toEqual(thingOf(world.sources, UNIT, 'door').travel);
+        expect(door().clearM).toBeGreaterThan(config.walk.bodyWidthM);
+        expect(discEvents()).toEqual([putDown, pickedUp, expect.objectContaining({
+          act: fit.id, event: expect.objectContaining({ place: 'done' }),
+        })]);
+        for (const row of [fit, turn]) {
+          expect(history.filter(e => e.kind === 'table' && 'act' in e && e.act === row.id && e.event.kind === 'moved')).toHaveLength(1);
+        }
+        for (const slot of [play.slots.causeway, play.slots.gate]) {
+          expect(slot).toMatchObject({ vines: { cut: true, swings: 4 } });
+        }
       }
       sample('open', first);
       sample('open', 'KeyC');
