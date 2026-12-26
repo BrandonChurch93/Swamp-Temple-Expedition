@@ -8,7 +8,7 @@
 // they lie the same on every layout. DESKTOP_KEYS below is the one list of them: the page shows it, and the
 // lines for README.md are the same lines.
 import type { HandName, Pose, TickInputs, Vec3 } from '../walk/contract.ts';
-import { handHeld, handResting, turnOf, type HandRestKeys, type HandRestingKeys } from './hand-rest.ts';
+import { handHeld, handResting, lookOf, turnOf, type HandRestKeys, type HandRestingKeys } from './hand-rest.ts';
 import { mouseHold, type MouseHold } from './mouse-held.ts';
 import { COVERED, STAGE_ID } from './loading.ts';
 
@@ -132,9 +132,16 @@ export class DesktopDevice {
   /** Each hand's own aim away from the view, in degrees (to the left, and up), and its reach along it. */
   private readonly aim: Record<HandName, {
     yawDeg: number; pitchDeg: number; reachM: number;
-    /** A mouse or wheel reach owns its last actual sample. A rest or a disc turn replaces the aim. */
-    manual?: { sample?: Pose };
+    /** A rest or a successful disc turn replaces the manual aim. */
+    manual?: boolean;
+    easing?: boolean;
+    /** During a keyboard takeover keep the sampled wrist, including any roll. */
+    wrist?: { tilt: number; q: Pose['q'] };
   }>;
+  /** What the walker actually saw, not the aim a queued event would produce. */
+  private readonly last: Record<HandName, {
+    pose: Pose; height: number; yawDeg: number; pitchDeg: number; manual: boolean;
+  } | null> = { main: null, other: null };
   /** True while the mouse and the wheel have not moved a hand since it was last laid to rest: it lies where `handResting` puts it, and no reach reads that place. */
   private readonly rests: Record<HandName, boolean> = { main: true, other: true };
   private aimedLast: HandName = 'main';
@@ -142,7 +149,6 @@ export class DesktopDevice {
   private readonly lastSweep: Record<HandName, Vec3 | null> = { main: null, other: null };
   private sweepReady = false;
   private readonly offset: Record<HandName, Vec3 | null> = { main: null, other: null };
-  private readonly swept: Record<HandName, Pose | null> = { main: null, other: null };
   private readonly returning: Record<HandName, boolean> = { main: false, other: false };
   /** True once a key or the mouse was used: from then on the device makes the ticks. */
   touched = false;
@@ -175,10 +181,7 @@ export class DesktopDevice {
     this.cancelSweep();
     for (const name of ['main', 'other'] as const) {
       this.offset[name] = null;
-      // Never reset from an event the walker hasn't seen, or from a hand turning the disc.
-      if (byKey && this.closed[name] && !this.swept[name]) this.swept[name] = this.aim[name].manual?.sample ?? null;
-      this.returning[name] = byKey && this.closed[name] && !!this.swept[name];
-      if (!this.returning[name]) this.swept[name] = null;
+      this.returning[name] = byKey && this.closed[name] && !!this.last[name]?.manual;
     }
     this.aim.main = this.rest();
     this.aim.other = this.rest();
@@ -189,6 +192,7 @@ export class DesktopDevice {
   /** Start the next walk on the same page. The page still owns the hold and the mouse. */
   restart(): void {
     this.lastSweep.main = this.lastSweep.other = null;
+    this.last.main = this.last.other = null;
     this.letGoOfKeys();
     this.turnDeg = 0;
     this.pitchDeg = 0;
@@ -280,6 +284,15 @@ export class DesktopDevice {
     return null;
   }
 
+  /** Only a closed hand with a visible rest needs to bridge that rest and
+   * each notch. The requested reach still advances a whole notch per event. */
+  private beginAim(hand: HandName, notch = false): void {
+    const a = this.aim[hand];
+    a.manual = true;
+    if (this.restingKeys && this.closed[hand] && !this.returning[hand] && (this.rests[hand] || notch)) a.easing = true;
+    this.rests[hand] = false;
+  }
+
   /** The mouse moved by so many pixels: to the right, and down. */
   mouseMove(dx: number, dy: number): void {
     if (this.held || !Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0)) return;
@@ -291,8 +304,8 @@ export class DesktopDevice {
       // The mouse takes the hand. A key still down can't restart on its next repeat.
       // During a reset the new aim changes the destination, never the speed limit.
       if (this.sweep?.hand === hand) this.sweep = null;
-      this.rests[hand] = false;
-      a.manual ??= {};
+      this.beginAim(hand);
+      delete a.wrist;
       a.yawDeg = clamp(a.yawDeg + left, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
       a.pitchDeg = clamp(a.pitchDeg + up, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
       return;
@@ -319,8 +332,7 @@ export class DesktopDevice {
     const a = this.aim[this.aimedLast];
     // A reach interrupts an active stroke. A pending reversal still needs a quiet sample.
     if (this.sweep?.hand === this.aimedLast && this.sweep.started) this.sweep = null;
-    this.rests[this.aimedLast] = false;
-    a.manual ??= {};
+    this.beginAim(this.aimedLast, true);
     a.reachM = clamp(a.reachM - Math.sign(deltaY) * this.n.handWheelStepM, this.n.handNearM, this.n.handFarM);
   }
 
@@ -380,12 +392,13 @@ export class DesktopDevice {
     }
     this.aim.main = aims.main;
     this.aim.other = aims.other;
+    this.lastSweep.main = this.lastSweep.other = null;
     this.offset.main = this.offset.other = null;
     this.rests.main = this.rests.other = false;
   }
 
   private discAims(head: Vec3, direction: -1 | 1, degrees: number) {
-    const main = this.hand('main', head).p, other = this.hand('other', head).p;
+    const main = this.startPose('main', head).p, other = this.startPose('other', head).p;
     const cx = (main[0] + other[0]) / 2, cy = (main[1] + other[1]) / 2;
     const rad = Math.PI / 180, angle = direction * degrees * rad;
     const c = Math.cos(angle), s = Math.sin(angle), limit = this.n.pitchLimitDegrees;
@@ -408,16 +421,19 @@ export class DesktopDevice {
     return { main: a, other: b };
   }
 
-  /** A partly completed move from the visible rest stays exactly where the hand stopped.
-   * A wheel movement still moves the underlying reach by its own notch. At full extension
-   * there's no room left for an offset: the extra distance must not extend the arm. */
-  private shifted(hand: HandName, pose: Pose): Pose {
+  /** Limit the resulting reach, not the length of the offset. An inward offset
+   * still matters when a stroke starts part way to a full-length reach. */
+  private shifted(hand: HandName, head: Vec3, pose: Pose): Pose {
     const gap = this.offset[hand];
     if (!gap) return pose;
-    const span = Math.hypot(...gap);
-    const room = Math.max(0, this.n.handFarM - this.aim[hand].reachM);
-    const scale = span > room ? room / span : 1;
-    return { p: pose.p.map((x, i) => x + gap[i] * scale) as Vec3, q: pose.q };
+    const shoulder = handHeld(hand, head, 0, this.restKeys, { yawDeg: 0, pitchDeg: 0, reachM: 0 }).p;
+    const p = pose.p.map((x, i) => x + gap[i]) as Vec3;
+    const span = Math.hypot(...p.map((x, i) => x - shoulder[i]));
+    if (span > this.n.handFarM) {
+      const scale = this.n.handFarM / span;
+      for (let i = 0; i < p.length; i++) p[i] = shoulder[i] + scale * (p[i] - shoulder[i]);
+    }
+    return { p, q: pose.q };
   }
 
   /** One notch of travel at a level aim. On entry we may be at a different rest:
@@ -427,7 +443,17 @@ export class DesktopDevice {
     if (!stroke || this.held || (!stroke.started && this.lastSweep[stroke.hand])) return;
     const hand = stroke.hand, aim = this.aim[hand], step = this.n.handWheelStepM;
     if (!(aim.reachM > 0 && step > 0)) return;
-    const start = this.hand(hand, head).p;
+    const pose = this.startPose(hand, head), start = pose.p;
+    const takeover = aim.easing || aim.wrist;
+    if (aim.easing) {
+      // A stroke starts at the sampled direction, not at the cursor's
+      // destination. Discard the unfinished motion rather than replaying it.
+      const look = lookOf(pose.q);
+      aim.yawDeg = look.yawDeg;
+      aim.pitchDeg = look.pitchDeg - this.pitchDeg;
+      aim.easing = false;
+    }
+    aim.manual = true;
     const before = aim.yawDeg, limit = this.n.pitchLimitDegrees;
     const degrees = 2 * Math.asin(Math.min(1, step / (2 * aim.reachM))) * 180 / Math.PI;
     this.rests[hand] = false;
@@ -441,26 +467,73 @@ export class DesktopDevice {
       const next = this.hand(hand, head).p;
       this.offset[hand] = start.map((x, i) => x + share * (end[i] - x) - next[i]) as Vec3;
     }
+    if (takeover) {
+      const [x, y, z, w] = pose.q;
+      const [, s, , c] = turnOf(aim.yawDeg - before, 0);
+      aim.wrist = { tilt: this.pitchDeg, q: [c * x + s * z, c * y + s * w, c * z - s * x, c * w - s * y] };
+    }
     stroke.started = true;
   }
 
-  /** R after aiming or swinging with a closed hand needs a gentle return.
-   * Limit the turn as well as the hand's travel: the tip turns beyond the hand.
-   * Releasing a swing key alone never starts this movement. */
-  private onReturn(hand: HandName, target: Pose): Pose {
-    const from = this.swept[hand];
-    if (!from || !this.returning[hand]) return target;
+  /** A crouch carries both hands. Move the sample with the head in height only:
+   * recomputing it at this tick's tilt would add a stroke the mouse never made. */
+  private startPose(hand: HandName, head: Vec3): Pose {
+    if (!this.aim[hand].easing && !this.returning[hand]) return this.hand(hand, head);
+    const last = this.last[hand];
+    if (last) {
+      const { p, q } = last.pose;
+      return { p: [p[0], p[1] + (head[1] - last.height), p[2]], q };
+    }
+    return this.restingKeys ? handResting(hand, { p: head, q: turnOf(0, this.pitchDeg) }, this.restingKeys)
+      : this.hand(hand, head);
+  }
+
+  private get restStepM(): number { return this.n.handWheelStepM / 4; }
+
+  /** Compare the two requested directions at the SAME reach and head tilt.
+   * A stop, a wheel event, head motion or a backlog of small moves is not a
+   * mouse stroke. Multiple events in one tick count by their net movement. */
+  private mouseStroke(hand: HandName, head: Vec3): boolean {
+    const aim = this.aim[hand], previous = this.last[hand] ?? this.rest();
+    // Average the near and requested angular thresholds (equivalently,
+    // measure at the harmonic mean reach). A queued wheel extension must
+    // not triple the leverage of the same small motion during entry.
+    const near = this.n.handNearM;
+    if (!(near > 0 && aim.reachM > 0)) return false;
+    const reachM = 2 * near * aim.reachM / (near + aim.reachM);
+    const point = ({ yawDeg, pitchDeg }: { yawDeg: number; pitchDeg: number }) =>
+      handHeld(hand, head, 0, this.restKeys, {
+        yawDeg, pitchDeg: this.tilt(pitchDeg), reachM,
+      }).p;
+    const from = point(previous), to = point(aim);
+    return Math.hypot(...to.map((x, i) => x - from[i])) >= this.restStepM;
+  }
+
+  /** A deliberate mouse stroke or an open hand can take over a reach.
+   * R keeps its own speed limit even when a new aim changes the destination. */
+  private transition(hand: HandName, head: Vec3, target: Pose): Pose {
+    const aim = this.aim[hand];
+    if (!this.returning[hand] && !aim.easing) return target;
+    const from = this.startPose(hand, head);
     if (this.held) return from;
+    const direct = !this.returning[hand] && (!this.closed[hand] || this.mouseStroke(hand, head));
+    const now = direct ? target : this.towards(from, target);
+    if (now === target) {
+      this.returning[hand] = false;
+      aim.easing = false;
+    }
+    return now;
+  }
+
+  /** Limit the turn as well as the hand's travel: the tip turns beyond the hand. */
+  private towards(from: Pose, target: Pose): Pose {
     const sign = target.q.reduce((s, x, i) => s + x * from.q[i], 0) < 0 ? -1 : 1;
     const dp = target.p.map((x, i) => x - from.p[i]);
     const dq = target.q.map((x, i) => x * sign - from.q[i]);
     const span = Math.max(Math.hypot(...dp), this.n.handFarM * Math.hypot(...dq));
-    const step = this.n.handWheelStepM / 4;
-    if (span <= step) {
-      this.returning[hand] = false;
-      this.swept[hand] = null;
-      return target;
-    }
+    const step = this.restStepM;
+    // Four equal steps make one notch. Do not leave an extra tick for round-off.
+    if (span <= step + 1e-12) return target;
     const share = step / span;
     const p = from.p.map((x, i) => x + share * dp[i]) as Vec3;
     const q = from.q.map((x, i) => x + share * dq[i]);
@@ -469,19 +542,24 @@ export class DesktopDevice {
   }
 
   /** Wait for a still point on the reversing hand only. The other hand can move immediately. */
-  private sampleSweep(hands: TickInputs['hands']): void {
+  private sampleSweep(hands: TickInputs['hands'], head: Vec3): void {
     const active = this.sweep?.started ? this.sweep.hand : null;
     for (const name of ['main', 'other'] as const) {
-      const manual = this.aim[name].manual;
-      if (name !== active && !this.swept[name] && !this.lastSweep[name] && !manual) continue;
-      const now = this.onReturn(name, hands[name]);
+      const aim = this.aim[name];
+      const now = this.transition(name, head, hands[name]);
       hands[name] = now;
-      if (name === active || this.swept[name]) this.swept[name] = { p: [...now.p], q: [...now.q] };
-      else if (manual) manual.sample = { p: [...now.p], q: [...now.q] };
+      if (!this.held) this.last[name] = {
+        pose: { p: [...now.p], q: [...now.q] }, height: head[1],
+        yawDeg: aim.yawDeg, pitchDeg: aim.pitchDeg, manual: !!aim.manual || this.returning[name],
+      };
       const previous = this.lastSweep[name];
       if (name === active) this.lastSweep[name] = [...now.p];
       else if (previous) this.lastSweep[name] = now.p.every((x, i) => x === previous[i]) ? null : [...now.p];
     }
+  }
+
+  private tilt(pitchDeg: number): number {
+    return clamp(this.pitchDeg + pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
   }
 
   /**
@@ -491,10 +569,12 @@ export class DesktopDevice {
    */
   private hand(name: HandName, head: Vec3): Pose {
     const a = this.aim[name];
-    const pitchDeg = clamp(this.pitchDeg + a.pitchDeg, -this.n.pitchLimitDegrees, this.n.pitchLimitDegrees);
+    const pitchDeg = this.tilt(a.pitchDeg);
     // In the rig's frame the walker faces ahead: the rig turns, and the head only tilts.
     if (this.rests[name] && this.restingKeys) return handResting(name, { p: head, q: turnOf(0, pitchDeg) }, this.restingKeys);
-    return this.shifted(name, handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM }));
+    const pose = handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM });
+    if (a.wrist?.tilt === this.pitchDeg) pose.q = [...a.wrist.q];
+    return this.shifted(name, head, pose);
   }
 
   /** The inputs of the tick that is made now. The turn gathered since the last tick goes into this tick and is gone. */
@@ -519,7 +599,7 @@ export class DesktopDevice {
     this.stepDisc(head);
     this.stepSweep(head);
     const hands = { main: this.hand('main', head), other: this.hand('other', head) };
-    this.sampleSweep(hands);
+    this.sampleSweep(hands, head);
     return {
       head: { p: head, q: turnOf(0, this.pitchDeg) },
       hands,

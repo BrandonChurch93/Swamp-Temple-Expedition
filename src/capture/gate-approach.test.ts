@@ -423,11 +423,30 @@ describe('gate approach', () => {
             key('KeyN', false);
             key(aim, false);
           }
-          const close = device.take();
-          for (const hand of Object.values(close.hands)) {
-            expect(hand.p[2]).toBeCloseTo(-desktopNumber('desktopHandNearM'), 8);
+          // Both closed hands pull in over the same samples. Never pause the
+          // stride, advance the door by itself, or skip clearance on the way.
+          const down = desktopNumber('desktopHandDownM') - desktopNumber('desktopHandRestDownM');
+          const inward = desktopNumber('desktopHandRestNearM') - desktopNumber('desktopHandNearM');
+          const distance = Math.hypot(down, inward);
+          const step = desktopNumber('desktopHandWheelStepM') / 4;
+          const ticks = Math.ceil(distance / step);
+          expect(ticks).toBe(17);
+          for (let i = 1; i <= ticks; ++i) {
+            const close = device.take();
+            expect(close.move).toEqual({ forward: 1, right: 0, run });
+            expect(close.grip).toEqual({ main: true, other: true });
+            const fraction = Math.min(1, i * step / distance);
+            for (const name of ['main', 'other'] as const) {
+              const hand = close.hands[name], from = rest.hands[name];
+              expect(hand.q).toEqual(from.q);
+              expect(hand.p[0]).toBeCloseTo((name === 'main' ? 1 : -1) * desktopNumber('desktopHandSideM'), 8);
+              expect(hand.p[1]).toBeCloseTo(from.p[1] - down * fraction, 8);
+              expect(hand.p[2]).toBeCloseTo(from.p[2] + inward * fraction, 8);
+              if (i === ticks) expect(hand.p[2]).toBeCloseTo(-desktopNumber('desktopHandNearM'), 8);
+            }
+            passage(close);
+            expect(entered()).toBe(false);
           }
-          passage(close);
         }
       }
       if (rear) {
