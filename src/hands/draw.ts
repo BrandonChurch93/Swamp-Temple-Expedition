@@ -112,6 +112,16 @@ export interface HandsDrawing extends FolderDrawing<HandsSlot> {
   marks(part: HandsSlot, tick: number, world: World): readonly WaterMark[];
 }
 
+// Integrate smoothstep speed up to 1.5 over the first sixth, cruise to halfway,
+// then integrate back from rest at the end. The three areas are 1/8, 1/2 and 3/8.
+function releaseStrength(remaining: number): number {
+  const integral = (u: number) => u * u * u * (1 - u / 2);
+  const elapsed = 1 - remaining;
+  if (elapsed < 1 / 6) return 1 - integral(6 * elapsed) / 4;
+  if (elapsed < 1 / 2) return 7 / 8 - 1.5 * (elapsed - 1 / 6);
+  return 3 / 4 * integral(2 * remaining);
+}
+
 /** The places of the table where a thing is in the world and not on the walker: where it is found (it waits), and down (it lies where it was let go). */
 const OFF_THE_WALKER: readonly ToolPlace[] = ['found', 'down'];
 
@@ -157,8 +167,7 @@ export const drawing: HandsDrawing = {
         const file = plainModel(world, tool.id, part, release ? thing.pose : carried ?? thing.pose);
         if (tool.id === 'disc' && carry && carried) {
           const [x, y, z] = sizeOf(world, tool);
-          const u = release ? release.left / release.ticks : 1;
-          const fade = release ? { strength: u * u * (3 - 2 * u) } : {};
+          const fade = release ? { strength: releaseStrength(release.left / release.ticks) } : {};
           file.carryPress = [
             { at: [...carried.p], radiusM: Math.hypot(Math.max(x, z), y) / 2, ...fade },
             { at: [...carry.main], radiusM, ...fade },

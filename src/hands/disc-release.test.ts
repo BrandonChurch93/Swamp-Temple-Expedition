@@ -151,3 +151,31 @@ test('a set-back clears the release and a new grip presses only at its own pose'
   full(raised);
   assert.deepEqual(contacts(step(raised, false, 1)), contacts(raised));
 });
+
+test('every release step respects peak speed and a late pickup replaces the old grip', () => {
+  let down = step(held(), false, 1.2, .15);
+  for (let left = ticks; left > 0; left--) {
+    const press = contacts(down);
+    assert.ok(press);
+    assert.equal(press.length, 3);
+    if (left === 4) {
+      for (const { strength } of press) assert.ok(strength <= 1 / ticks);
+      const pose = slot(down).things.disc.pose;
+      assert.ok(pose);
+      const picked = step(down, true, pose.p[1], .1, pose.p[0]);
+      assert.ok(slot(picked).discRelease == null);
+      const grip = full(picked);
+      assert.notDeepEqual(grip[0].at, press[0].at);
+      const reopened = step(picked, false, 1);
+      assert.deepEqual(contacts(reopened), contacts(picked));
+    }
+    down = step(down, false, 1.2, .15);
+    const next = contacts(down);
+    if (left === 1) assert.equal(next, undefined);
+    else assert.ok(next && next.length === press.length);
+    press.forEach(({ strength }, i) => {
+      const delta = strength - (next?.[i].strength ?? 0);
+      assert.ok(delta > 0 && delta <= 1.5 / ticks + 1e-12);
+    });
+  }
+});
