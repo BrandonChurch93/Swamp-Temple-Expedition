@@ -178,7 +178,8 @@ describe('gate approach', () => {
     clear(next);
   });
 
-  it.each([false, true])('fits, re-grips and turns home from desktop rest with W held throughout, run after lock: %s', (run) => {
+  for (const edge of [null, 'panel', 'disc']) it.each([false, true])(
+    `fits, re-grips and turns home from desktop rest with W held ${edge ? 'until the ' + edge + ' edge' : 'throughout'}, run after lock: %s`, (run) => {
     const seam = walkSeam(world, [], { roundSides: desktopNumber('standInRoundSidesCount') });
     const { desktopInput, discTurn } = seam;
     if (!desktopInput) throw new Error('walkSeam is missing desktopInput');
@@ -269,6 +270,71 @@ describe('gate approach', () => {
     const door = doorState(gate(state), world).shape;
     if (door.kind !== 'box') throw new Error('Expected the rolling gate face');
     const through = door.centre[2] - door.size[2] / 2 - walk.bodyWidthM / 2;
+    if (edge) {
+      const stride = world.tickSeconds * (run ? walk.runSpeedMps : walk.walkSpeedMps);
+      const front = door.centre[2] + door.size[2] / 2 + (edge === 'disc' ? thickM / 2 : 0);
+      const entered = () => Object.values(state.walker.hands).some(hand => hand.p[2] - radius < front - 1e-9);
+      const key = (code: string, down: boolean) => expect(device.key(code, down)).toBe(true);
+      const travel = (forward: number, right: number, dx: number, dz: number) => {
+        const input = device.take();
+        expect(input.move).toMatchObject({ forward, right, run });
+        const [x, , z] = state.walker.feet;
+        state = move(state, input);
+        expect(state.walker.flashTicks).toBe(0);
+        expect(seam.ended?.(state)).toBe(false);
+        expect(state.walker.feet[0] - x).toBeCloseTo(dx, 8);
+        expect(state.walker.feet[2] - z).toBeCloseTo(dz, 8);
+      };
+      if (edge === 'disc') {
+        // Also cover spread palms and free lateral motion in front of both faces.
+        key('KeyR', true);
+        key('KeyR', false);
+        const reset = device.take();
+        expect(reset.hands).toEqual(rest.hands);
+        passage(reset);
+        expect(entered()).toBe(false);
+        key('KeyW', false);
+        key('KeyD', true);
+        travel(0, 1, stride, 0);
+        key('KeyD', false);
+        key('KeyW', true);
+      }
+      // Stop W on the very first step into this band, not at the earlier pause.
+      for (let i = 0; i < rollTicks(world) && !entered(); ++i) passage(device.take());
+      expect(entered()).toBe(true);
+      key('KeyW', false);
+      key('KeyD', true);
+      let clipped = false;
+      for (let i = 0; i < 10; ++i) {
+        const { shape, stands } = doorState(gate(state), world);
+        expect(stands).toBe('rolling aside');
+        if (shape.kind !== 'box') throw new Error('Expected the rolling gate face');
+        const left = shape.centre[0] - (edge === 'disc' ? acrossM : shape.size[0]) / 2;
+        const outer = () => Math.max(...Object.values(state.walker.hands).map(hand => hand.p[0])) + radius;
+        const room = left - outer();
+        expect(room).toBeGreaterThan(0);
+        if (room < stride) clipped = true;
+        travel(0, 1, Math.min(stride, room), 0);
+        expect(outer()).toBeLessThanOrEqual(left + 1e-9);
+      }
+      expect(clipped).toBe(true);
+      key('KeyD', false);
+      key('KeyW', true);
+      expect(passage(device.take())).toBeGreaterThan(0);
+      key('KeyW', false);
+      key('KeyA', true);
+      travel(0, -1, -stride, 0);
+      key('KeyA', false);
+      key('KeyS', true);
+      travel(-1, 0, 0, stride);
+      key('KeyS', false);
+      key('KeyW', true);
+      expect(passage(device.take())).toBeGreaterThan(0);
+      for (let i = 0; i < rollTicks(world) && state.walker.feet[2] >= through; ++i) passage(device.take());
+      expect(state.walker.feet[2]).toBeLessThan(through);
+      expect(doorState(gate(state), world).stands).toBe('rolling aside');
+      return;
+    }
     let paused = false;
     for (let i = 0; i < rollTicks(world) && state.walker.feet[2] >= through; ++i) {
       const input = device.take();
