@@ -217,6 +217,32 @@ function stepDoor(slot: GateSlot, tick: TickContext): GateSlot {
   return done.ok ? { ...next, closing: 'slams', closedShare: 1, slamTicks: 0 } : next;
 }
 
+/** The final slam cuts off resting centres strictly beyond the inner face.
+ * An already resting thing is checked once, before the hands count time.
+ * For a new release the hands know its final placement, not the gate. */
+function cutOffDrops(before: GateSlot, next: GateSlot, tick: TickContext): void {
+  if (next.closing !== 'slams') return;
+  const end = slamTicks(tick.world);
+  if (next.slamTicks < end) return;
+  const justShut = before.closing !== 'slams' || before.slamTicks < end;
+  if (!justShut && !tick.letGo.main && !tick.letGo.other) return;
+
+  const { sources } = tick.world;
+  const { through } = doorLines(sources);
+  const half = (thingOf(sources, UNIT, 'door').size?.[through] ?? 0) / 2;
+  const cutOff = (centre: Vec3) => insideM(sources, centre) > half;
+  if (tick.dropRule) tick.dropRule.cutOff = cutOff;
+  if (!justShut) return;
+
+  const prior = tick.before.slots[HANDS] as HandsSlot | undefined;
+  if (!prior) return;
+  for (const { id } of tick.world.table.tools) {
+    const item = prior.things[id];
+    if (item?.place !== 'down' || !item.pose || tick.table().tools[id] !== 'down') continue;
+    if (cutOff(item.pose.p)) tick.act({ verb: 'lose', thing: id }, { p: item.pose.p });
+  }
+}
+
 const turnBetween = (from: number, to: number): number => ((((to - from) % 360) + 540) % 360) - 180;
 
 function stepDisc(slot: GateSlot, tick: TickContext): GateSlot {
@@ -283,6 +309,7 @@ export const system: System<GateSlot> = {
     const vines = stepCut(slot.vines, tick, UNIT);
     const disc = stepDisc(slot, tick);
     const next = stepDoor(disc, tick);
+    cutOffDrops(slot, next, tick);
     return vines === slot.vines ? next : { ...next, vines };
   },
   moving: (slot, _tick, world) => {

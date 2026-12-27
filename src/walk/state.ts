@@ -985,6 +985,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const slots: WorldState['slots'] = {};
   const gripped = { main: inputs.grip.main && !before.walker.grip.main, other: inputs.grip.other && !before.walker.grip.other };
   const claimedGrip: Partial<Record<HandName, true>> = {};
+  const dropRule: TickContext['dropRule'] = {};
   const vines = table.at === 'causeway.vines' ? causewayVines : undefined;
   const dropGround = !deck && (logs.length || vines)
     ? { logs, stops, holes, waters, ...(vines ? { causewayVines: vines } : {}) } : undefined;
@@ -1000,7 +1001,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     }
     const ctx: TickContext = {
       world, seed: before.seed, tick, inputs, before, walker, gripped, letGo, claimedGrip,
-      dropGround,
+      dropGround, dropRule,
       table: () => table,
       stream: streamOf(before.seed, s.name, `tick/${tick}`),
       canPickUp: (thing, palm) => evaluate({ verb: 'pick up', thing }, palm).ok,

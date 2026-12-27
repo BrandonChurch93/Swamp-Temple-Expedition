@@ -263,14 +263,24 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const floor = floorAt({ floors: [...floorsIn(world, tick.table().at)] }, at[0], at[2]);
   const drop = floor === null ? null : id === 'disc' && was.pose && handsHolding(slot, id).length === 2
     ? clearOfVines(tick, tool, at, was.pose.p, floor) : at;
-  if (floor === null || !drop) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
+  const lose = () => tick.act({ verb: 'lose', thing: id }, { p: at }).ok
+    ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
+  if (floor === null || !drop) return lose();
+  // Test the actual resting centre after any slide. Never publish a temporary
+  // set-down that the other hand could pick up in this same tick.
+  const rest = () => {
+    const yaw = yawOf(slot.hands[hand].pose.q);
+    const p = id === n.lightThing ? clearOfLogs(tick, at, floor, yaw) : drop;
+    return lyingPose(world, tool, p[0], floor, p[2], yaw);
+  };
+  const cutOff = tick.dropRule?.cutOff;
+  const proposed = cutOff ? rest() : null;
+  if (proposed && cutOff?.(proposed.p)) return lose();
   if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
   // The table itself says whether it lies within reach or is out of reach where it fell.
   const place = tick.table().tools[id];
   if (place !== 'down') return gone({ ...was, place, pose: null, lastHand: hand });
-  const yaw = yawOf(slot.hands[hand].pose.q);
-  const p = id === n.lightThing ? clearOfLogs(tick, at, floor, yaw) : drop;
-  return gone({ ...was, place, pose: lyingPose(world, tool, p[0], floor, p[2], yaw), lastHand: hand });
+  return gone({ ...was, place, pose: proposed ?? rest(), lastHand: hand });
 }
 
 /**
