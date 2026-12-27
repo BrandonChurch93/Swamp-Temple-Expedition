@@ -14,8 +14,8 @@ import { lightOf, lightOn, type Standing } from './light.ts';
 import { handModel } from './rig.ts';
 import type { World } from '../walk/contract.ts';
 import type { ToolPlace, ToolRow } from '../walk/types.ts';
-import { carryOf, folioAt, tuckJournal, type Carry, type HandsSlot } from './slot.ts';
-import { facing, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
+import { carriedPose, onFaces, carryOf, folioAt, tuckJournal, type Carry, type HandsSlot } from './slot.ts';
+import { turnedBy } from '../walk/geometry.ts';
 import { standingSlot } from './standing.ts';
 import { heldUpSlot } from './held-up.ts';
 import { trackedSlot, type Carries, type TrackedHands } from './tracked.ts';
@@ -30,32 +30,32 @@ function plainStandIn(world: World, tool: ToolRow, part: string, pose: Pose): St
   };
 }
 
-/**
- * Where the stone disc is drawn while two hands carry it (the lead's notes n2610, point 3, and n2620, points 1 to
- * 3, of Dec 4, 2026): a round plain thing held in both hands lies on the two hands, its middle
- * `hands.build.discCarry.beforeHandsM` before them, lifted by half its own height (its solid's in the layout) and
- * half a hand's thickness, its far edge tipped up toward the eyes by `tipDeg` about the line of the hands, and
- * rolled about its own line toward him until the line from the one hand to the other lies in its plane: it lies on
- * both hands where one is higher than the other (the lead's note n2650, point 5; the roll turns about the middle
- * of the two hands, so the disc stays over them as the key says). Drawn
- * so only: the state's pose stays the middle of the two hands, flat, and the gate's fitting reads that; the
- * hands' places are the performer's. Null for any other thing and any other hold.
- */
-function carriedPose(world: World, tool: ToolRow, carry: Carry): Pose | null {
-  const n = buildOf(world) as ReturnType<typeof buildOf> & { discCarry?: { tipDeg: number; beforeHandsM: number } };
-  if (!n.discCarry || !isRound(world, tool)) return null;
-  const { pose, main: a, other: b } = carry;
-  const tip = (n.discCarry.tipDeg * Math.PI) / 180;
-  const out = n.discCarry.beforeHandsM;
-  const [fx, fz] = facing(yawOf(pose.q));
-  const up = sizeOf(world, tool)[1] / 2 + n.handSizeM[1] / 2 + Math.sin(tip) * out;
-  const tipped = quatTimes(pose.q, [Math.sin(tip / 2), 0, 0, Math.cos(tip / 2)]);
-  const back: Pose['q'] = [-tipped[0], -tipped[1], -tipped[2], tipped[3]];
-  const across = turnedBy([a[0] - b[0], a[1] - b[1], a[2] - b[2]], back);
-  const roll = Math.atan2(across[0] < 0 ? -across[1] : across[1], Math.abs(across[0]));
-  const q = quatTimes(tipped, [0, 0, Math.sin(roll / 2), Math.cos(roll / 2)]);
-  const off = turnedBy(turnedBy([fx * Math.cos(tip) * out, up, fz * Math.cos(tip) * out], back), q);
-  return { p: [pose.p[0] + off[0], pose.p[1] + off[1], pose.p[2] + off[2]], q };
+/** Only the current world-aware sample may seat the drawn palms. Never
+ * resample a carry from these display positions or from a release record. */
+function rimPicture(world: World, slot: HandsSlot, carry: Carry | undefined): { view: HandsSlot; pose: Pose } | undefined {
+  if (carry?.rimGrip !== true) return;
+  const disc = slot.things.disc, { main, other } = slot.hands;
+  if (disc?.place !== 'hand' || !disc.pose || disc.loose || !slot.firstRim?.seat || slot.discRelease ||
+      slot.discBed || slot.discRest || slot.journal || !main.closed || !other.closed ||
+      main.holds !== 'disc' || other.holds !== 'disc') return;
+  // Zero is a real width-only sample, not a missing carry.
+  if (carry.flat === undefined || !(carry.flat >= 0 && carry.flat <= slot.firstRim.ceiling)) return;
+  if (![...carry.main, ...carry.other, ...carry.pose.p, ...carry.pose.q,
+        ...main.pose.q, ...other.pose.q].every(Number.isFinite)) return;
+  const tool = world.table.tools.find(t => t.id === 'disc');
+  if (!tool || tool.hands !== 2) return;
+  const kind = kindOf(world, tool.id);
+  if (kind === 'blade' || kind === 'light') return;
+  const pose = carriedPose(world, tool, carry);
+  if (!pose || ![...pose.p, ...pose.q].every(Number.isFinite) ||
+      !onFaces(world,tool,slot,carry,pose)) return;
+  // Absolute world centres, not deltas. Keep the sampled wrists, arms
+  // and ownership. Each rig sees the same pair, including its partner.
+  const view: HandsSlot = { ...slot, hands: {
+    main: { ...main, pose: { p: [...carry.main], q: [...main.pose.q] } },
+    other: { ...other, pose: { p: [...carry.other], q: [...other.pose.q] } },
+  } };
+  return { view, pose };
 }
 
 /**
@@ -133,9 +133,12 @@ export const drawing: HandsDrawing = {
     const { handSizeM } = buildOf(world);
     const radiusM = Math.hypot(...handSizeM) / 2;
     const disc = slot.things.disc;
-    // The two hands: each one skin over a skeleton, a built file, every bone set from the state at this tick (./rig.ts).
+    const sample = disc?.place === 'hand' && disc.pose ? carryOf(slot, 'disc', world) : undefined;
+    const rim = rimPicture(world, slot, sample);
+    // Refuse a marked pose on both sides if the pair cannot be drawn.
+    const live = sample?.rimGrip === true && !rim ? carryOf(slot, 'disc') : sample;
     for (const hand of HAND_NAMES) {
-      const file = handModel(world, slot, hand, partOf(hand));
+      const file = handModel(world, rim?.view ?? slot, hand, partOf(hand));
       // A returning stem still meets the live palm after the old carry has faded.
       if (disc?.place === 'down' && disc.pose) {
         const [x, y, z] = file.pose.p;
@@ -160,10 +163,10 @@ export const drawing: HandsDrawing = {
       if (kind === 'blade') list.push(bladeModel(world, part, thing.pose, thing.place));
       else if (kind === 'light') list.push(lightModel(world, part, thing.pose));
       else if (hasFile(world, tool.id)) {
-        // The old grip locates only the press. The fallen file stays on the floor.
+        // The opening grip locates only the press. Down uses the actual travelling world pose.
         const release = tool.id === 'disc' && thing.place === 'down' ? slot.discRelease : undefined;
-        const carry = release ?? carryOf(slot, tool.id);
-        const carried = carry && carriedPose(world, tool, carry);
+        const carry = release ?? (tool.id === 'disc' ? live : carryOf(slot, tool.id, world));
+        const carried = tool.id === 'disc' && rim ? rim.pose : carry && carriedPose(world, tool, carry);
         const file = plainModel(world, tool.id, part, release ? thing.pose : carried ?? thing.pose);
         if (tool.id === 'disc' && carry && carried) {
           const [x, y, z] = sizeOf(world, tool);
@@ -176,7 +179,7 @@ export const drawing: HandsDrawing = {
         }
         if (tool.id === 'disc' || tool.id === 'idol') file.failedStandIn = plainStandIn(world, tool, part, file.pose);
         list.push(file);
-      } else list.push(plainStandIn(world, tool, part, thing.pose));
+      } else list.push(plainStandIn(world, tool, part, tool.id === 'disc' && rim ? rim.pose : thing.pose));
     }
 
     if (slot.spanner) list.push(plainModel(world, 'spanner', partOf('spanner'), slot.spanner.pose));

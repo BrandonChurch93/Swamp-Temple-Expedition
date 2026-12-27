@@ -893,7 +893,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // The deck of a boat that comes in is his one floor till it lies at its rest, and the deck of one that carries
   // him off from the tick it has left its place: its edge is shut on every side.
   const deck = comingIn(world, before, was) ?? goingOut(world, before, was);
-  const floors = deck ? [deck] : [...floorsIn(world, before.walker.table.at), ...was.flatMap((m) => m.moving.floors)];
+  const movingFloors = was.flatMap((m) => m.moving.floors);
+  const floors = deck ? [deck] : [...floorsIn(world, before.walker.table.at), ...movingFloors];
   const holes = deck ? [] : boxesOf(world).shapes;
 
   // 1. The walker turns and moves. A turn of the rig is about the body, so that a turn alone moves nobody.
@@ -933,7 +934,21 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const blocksStep: Shape[] = [];
   const logs: BoxShape[] = [];
   let causewayVines: BoxShape | undefined;
+  const supportAt = before.walker.table.at;
+  const wallId = supportAt === 'causeway.vines' || supportAt === 'causeway.open'
+    ? 'causeway.thick-vines-that-close-the-way'
+    : supportAt === 'gate.vines' || supportAt === 'gate.socket'
+      ? 'gate.leafy-vines-and-hanging-roots-over-the-door' : undefined;
+  const touches: Shape[] = [];
+  let wallCount = 0;
+  let barrier: BoxShape | undefined;
   for (const { moving } of was) for (const x of moving.shapes) {
+    // Count every occurrence, including non-solid remnants and duplicate IDs.
+    if (x.touch) touches.push(x.shape);
+    if (x.id === wallId) {
+      wallCount++;
+      if (x.solid && x.shape.kind === 'box') barrier = x.shape;
+    }
     if (!x.solid) continue;
     stops.push(x.shape);
     if (x.fallenLog && x.shape.kind === 'box') logs.push(x.shape);
@@ -987,8 +1002,19 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   const claimedGrip: Partial<Record<HandName, true>> = {};
   const dropRule: TickContext['dropRule'] = {};
   const vines = table.at === 'causeway.vines' ? causewayVines : undefined;
-  const dropGround = !deck && (logs.length || vines)
-    ? { logs, stops, holes, waters, ...(vines ? { causewayVines: vines } : {}) } : undefined;
+  const ordinary = deck ? undefined :
+    { logs, stops, holes, waters, movingFloors, ...(vines ? { causewayVines: vines } : {}) };
+  let dropGround: TickContext['dropGround'] = ordinary;
+  if (ordinary && !walkedIn && table.at === supportAt && underFoot?.ground !== 'deck' &&
+      !movingFloors.some(f => f === underFoot)) {
+    if ((supportAt === 'causeway.vines' || supportAt === 'gate.vines') &&
+        wallCount === 1 && barrier && stops.includes(barrier)) {
+      dropGround = { ...ordinary, resting: { floors, carriers: movingFloors, touches, barriers: [barrier] } };
+    } else if ((supportAt === 'causeway.open' || supportAt === 'gate.socket') &&
+        wallCount === 0 && !causewayVines) {
+      dropGround = { ...ordinary, reseat: { at: supportAt, floors, touches } };
+    }
+  }
   for (const s of world.systems) {
     function evaluate(input: Input, palm?: Vec3): StepResult {
       if (input.verb === 'take' && input.thing === 'disc' && palm && !deck) {
@@ -1001,14 +1027,17 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
     }
     const ctx: TickContext = {
       world, seed: before.seed, tick, inputs, before, walker, gripped, letGo, claimedGrip,
-      dropGround, dropRule,
+      get dropGround() { return dropGround; }, dropRule,
       table: () => table,
       stream: streamOf(before.seed, s.name, `tick/${tick}`),
       canPickUp: (thing, palm) => evaluate({ verb: 'pick up', thing }, palm).ok,
       act(input: Input, where?: { p?: Vec3; met?: string }): StepResult {
         const r = evaluate(input, where?.p);
-        if (r.ok) table = r.walker;
-        else events.push({ kind: 'refused', system: s.name, what: `${input.verb}${input.thing === undefined ? '' : ` ${input.thing}`}`, why: r.why ?? '' });
+        if (r.ok) {
+          // A scene can change the stage before Hands. Never revive this move's evidence.
+          if (r.walker.at !== table.at) dropGround = ordinary;
+          table = r.walker;
+        } else events.push({ kind: 'refused', system: s.name, what: `${input.verb}${input.thing === undefined ? '' : ` ${input.thing}`}`, why: r.why ?? '' });
         for (const event of r.events) events.push({ kind: 'table', ...(r.act === undefined ? {} : { act: r.act }), event });
         for (const c of cuesOf(world, r, where?.met, named)) events.push({ kind: 'cue', ...c, ...(where?.p ? { p: where.p } : {}) });
         return r;
@@ -1033,7 +1062,7 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
 
   // 3. What moves, as it stands now. A floor that moved carries the walker who stood on it.
   let now = movingOf(world, state);
-  const stoodOn = was.flatMap((m) => m.moving.floors).find((f) => inside(f.shape, before.walker.feet[0], before.walker.feet[2]) && topOf(f.shape) === before.walker.feet[1]);
+  const stoodOn = movingFloors.find((f) => inside(f.shape, before.walker.feet[0], before.walker.feet[2]) && topOf(f.shape) === before.walker.feet[1]);
   const carriedTo = stoodOn && now.flatMap((m) => m.moving.floors).find((f) => f.id === stoodOn.id);
   const d = stoodOn && carriedTo ? [0, 1, 2].map((i) => carriedTo.shape.centre[i] - stoodOn.shape.centre[i]) : [0, 0, 0];
   const watersNow = [...world.ground.waters, ...now.flatMap((m) => m.moving.waters)];

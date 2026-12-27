@@ -305,6 +305,19 @@ export interface TickContext {
   readonly dropGround?: {
     logs: readonly BoxShape[];
     causewayVines?: BoxShape;
+    /** Exact moving floors of this move, even when empty. */
+    readonly movingFloors?: readonly Floor[];
+    readonly resting?: {
+      readonly floors: readonly Floor[];
+      readonly carriers: readonly Floor[];
+      readonly touches: readonly Shape[];
+      readonly barriers: readonly [BoxShape];
+    };
+    readonly reseat?: {
+      readonly at: 'causeway.open' | 'gate.socket';
+      readonly floors: readonly Floor[];
+      readonly touches: readonly Shape[];
+    };
     stops: readonly Shape[];
     holes: readonly Shape[];
     waters: readonly Water[];

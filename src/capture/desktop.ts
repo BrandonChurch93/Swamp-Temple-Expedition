@@ -1,5 +1,5 @@
 // The inputs of a desktop (kit/05-ARCHITECTURE.md, Modes; kit/02-SUBJECT.md, Moving and hands): the mouse
-// looks and aims a hand, the keys walk, a press closes or opens a hand, one key lowers the head. All of it
+// looks and aims a hand, the keys walk, a press closes or opens a hand, keys change height. All of it
 // becomes the inputs of a tick as the contract of src/walk/ has them, and nothing else of the device reaches
 // the state: no grab, no movement and no physics of its own. The device is read once a tick, when the tick is
 // made; between two ticks it only gathers what the mouse and the keys did.
@@ -49,7 +49,12 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'Left and Right arrows, held', does: 'turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot' },
   { with: 'I and K, held', does: 'tilt the head up and down, as the mouse does, between the same stops' },
   { with: 'Shift, held', does: 'run' },
-  { with: 'C, held', does: 'crouch to go underwater. Look down a bit for dropped tools' },
+  { with: 'C, held', does: 'quick duck outside paired or protected travel. Use X and V for paired work' },
+  { with: 'X and V, held separately', does: 'X levels and widens open resting hands as you lower. Paired hands keep their spacing. V rises. From a quick duck, hold V with C for a moment, then release C' },
+  { with: 'Hold B, hands open at rest', does: 'pair and level hands without moving your gaze. Release to pause; hold again to finish' },
+  { with: 'Once level: 1/2, 3/4, 5/6', does: 'down/up, nearer/farther, narrower/wider. Tap for one tenth notch. Hold Z first, then hold a digit for a full notch' },
+  { with: 'While paired', does: 'release either key to stop a long step. Tap B to cancel a pending step. F/G grip. R exits and restores aim, wheel, swing and T' },
+  { with: 'R while paired', does: 'open both hands to withdraw. Stay wide while low. After a new grip, focus loss or pause, open both and tap R again' },
   { with: 'Left mouse button', does: 'or F: close the main hand to grab or use. Tap again to open. Stand, tap R, look fully down (K). F: stow/take machete' },
   { with: 'Right mouse button', does: 'or G: close or open the other hand. Hold T to turn the disc' },
   { with: 'E, held, and the mouse', does: 'aims the main hand. Or hold E, then J (left) or L (right) to swing the machete. Release J or L between swings' },
@@ -75,6 +80,14 @@ export const LOOK_DOWN_KEY = 'KeyK';
 export const keyTurnPerTick = (degreesPerSecond: number, tickHz: number): number => degreesPerSecond / tickHz;
 const RUN_KEYS = ['ShiftLeft', 'ShiftRight'];
 const LOWER_KEY = 'KeyC';
+const SINK_KEY = 'KeyX';
+const RISE_KEY = 'KeyV';
+const PAIR_KEY = 'KeyB', LONG_KEY = 'KeyZ';
+// Integer units per palm: outward, up, forward. No scene coordinates.
+const NOTCH = 10, STRIDE = 2; // tenths per wheel notch and per long-step tick
+const PAIR_AXES: Record<string, readonly [0 | 1 | 2, number]> = {
+  Digit1: [1, -1], Digit2: [1, 1], Digit3: [2, -1], Digit4: [2, 1], Digit5: [0, -1], Digit6: [0, 1],
+};
 const AIM_KEYS: Record<string, HandName> = { KeyE: 'main', KeyQ: 'other' };
 const isHandKey = (code: string) => code === 'KeyF' || code === 'KeyG' || code === 'KeyN' || code === 'KeyM';
 const DISC_KEY = 'KeyT';
@@ -124,6 +137,28 @@ export class DesktopDevice {
   /** The keys of a hand that nothing holds, under the names ./hand-rest.ts reads them by. */
   private readonly restingKeys: HandRestingKeys | null;
   private readonly down = new Set<string>();
+  /** Integer position on the slow stroke. Zero is standing; a key is not a queue. */
+  private depthStep = 0;
+  private pair: [number, number, number] | null = null;
+  /** Incomplete entry stays at the sampled angle until B is held again. */
+  private latch: { pitch: number; start: number; at: number; count: number } | null = null;
+  private stroke: { code: string; left: number; long: boolean } | null = null;
+  private get pairStroke() { return this.stroke; }
+  private set pairStroke(value: DesktopDevice['stroke']) {
+    const ended = this.stroke !== null && value === null;
+    this.stroke = value;
+    if (ended && !this.hasKeysDown) for (const sync of this.strokeEnds) sync();
+  }
+  private leavingPair = false;
+  // Null means legacy rest follows the eyes. Otherwise hold a sampled
+  // wrist angle; only a slow descent or standing recovery spends its arc.
+  private restPitch: number | null = null;
+  private gripEdge = false;
+  private withdrawal: {
+    legs: { from: Vec3; to: Vec3; ticks: number }[];
+    frame: number; stopped: boolean; pitch: number; side: number;
+  } | null = null;
+  private readonly depthSteps: number;
   /** The turn the mouse asked for since the last tick, in degrees to the left. */
   private turnDeg = 0;
   /** How far the head is tilted up, in degrees. */
@@ -147,9 +182,9 @@ export class DesktopDevice {
   /** What the walker actually saw, not the aim a queued event would produce. */
   private readonly last: Record<HandName, {
     pose: Pose; height: number; yawDeg: number; pitchDeg: number; manual: boolean;
-    headPitchDeg: number; resting: boolean; pending: boolean; closed: boolean;
+    headPitchDeg: number; restMode: boolean; resting: boolean; pending: boolean; closed: boolean;
   } | null> = { main: null, other: null };
-  /** True while the mouse and the wheel have not moved a hand since it was last laid to rest: it lies where `handResting` puts it, and no reach reads that place. */
+  /** The desired hand mode. Only last.resting certifies a sampled rest. */
   private readonly rests: Record<HandName, boolean> = { main: true, other: true };
   private aimedLast: HandName = 'main';
   private sweep: { hand: HandName; sign: number; started: boolean } | null = null;
@@ -169,11 +204,20 @@ export class DesktopDevice {
   get held(): boolean { return this.paused; }
   set held(value: boolean) {
     this.paused = value;
-    if (value) this.cancelSweep();
+    if (value) {
+      if (this.withdrawal) this.withdrawal.stopped = true;
+      this.letGoOfKey(SINK_KEY);
+      this.letGoOfKey(RISE_KEY);
+      this.cancelSweep();
+    }
   }
 
   constructor(numbers: DesktopNumbers, private readonly discTurn?: () => -1 | 0 | 1) {
     this.n = numbers;
+    // Smoothstep's peak slope is 3/2. Bound a height step by one quiet
+    // hand step; a device without positive notch travel has no slow keys.
+    const travel = numbers.eyeHeightM - numbers.loweredHeadM;
+    this.depthSteps = travel > 0 && this.restStepM > 0 ? Math.ceil(1.5 * travel / this.restStepM) : 0;
     this.restKeys = { desktopHandSideM: numbers.handSideM, desktopHandDownM: numbers.handDownM, desktopHandNearM: numbers.handNearM };
     const [restDownM, restNearM] = [numbers.handRestDownM, numbers.handRestNearM];
     this.restingKeys = restDownM === undefined || restNearM === undefined ? null : { desktopHandSideM: numbers.handSideM, desktopHandRestDownM: restDownM, desktopHandRestNearM: restNearM };
@@ -185,12 +229,28 @@ export class DesktopDevice {
   }
 
   private restHands(byKey = false): void {
+    if (!byKey) {
+      this.withdrawal = null;
+      this.restPitch = null;
+      this.gripEdge = false;
+    } else if (this.withdrawal) {
+      // A new R can resume a suspended exit, never replay the spread.
+      if (!this.closed.main && !this.closed.other) this.withdrawal.stopped = false;
+      return;
+    } else if (this.pair) {
+      this.stopHeight();
+      this.restPitch = 0;
+      this.beginWithdrawal(this.pair);
+    }
+    this.leavingPair = byKey && (!!this.pair || this.leavingPair);
+    this.pair = null;
+    this.latch = null;
     this.cancelSweep();
     for (const name of ['main', 'other'] as const) {
       this.offset[name] = null;
       // R may fall between two toggles. Protect the grip the walk actually saw.
       const last = this.last[name];
-      this.returning[name] = byKey && !!last?.manual && (this.restingKeys ? last.closed : this.closed[name]);
+      this.returning[name] = this.leavingPair || (byKey && !!last?.manual && (this.restingKeys ? last.closed : this.closed[name]));
     }
     this.aim.main = this.rest();
     this.aim.other = this.rest();
@@ -202,6 +262,7 @@ export class DesktopDevice {
   restart(): void {
     this.lastSweep.main = this.lastSweep.other = null;
     this.last.main = this.last.other = null;
+    this.depthStep = 0;
     this.letGoOfKeys();
     this.turnDeg = 0;
     this.pitchDeg = 0;
@@ -224,6 +285,25 @@ export class DesktopDevice {
   private readonly keyListeners = new Set<(down: boolean) => void>();
   get hasKeysDown(): boolean { return this.down.size !== 0; }
 
+  // A released fine tap still needs focus protection until the next sample.
+  get hasKeyboardInput(): boolean { return this.hasKeysDown || this.pairStroke !== null; }
+
+  // Capture follows physical edges plus the end of an unsampled tap, not a fake key hold.
+  private readonly strokeEnds = new Set<() => void>();
+  onKeyboardInput(hear: (active: boolean) => void): () => void {
+    let active = false;
+    const sync = () => {
+      const next = this.hasKeyboardInput;
+      if (next === active) return;
+      active = next;
+      hear(active);
+    };
+    this.strokeEnds.add(sync);
+    const off = this.onKeysDown(sync);
+    sync(); // Attaching between release and take().
+    return () => { off(); this.strokeEnds.delete(sync); };
+  }
+
   /** Only the first press and the last release matter to the page. A restart counts as a release. */
   onKeysDown(hear: (down: boolean) => void): () => void {
     this.keyListeners.add(hear);
@@ -240,8 +320,29 @@ export class DesktopDevice {
   /** A key went down or came up. Answers whether the key is one of the desktop's own. */
   key(code: string, isDown: boolean, repeat = false): boolean {
     // Neither a release nor a repeat left over from the previous walk is a first press.
-    if (!isDown) return this.letGoOfKey(code);
+    if (!isDown) return this.releaseKey(code, true);
     if (repeat && !this.down.has(code)) return false;
+    if (code === PAIR_KEY || (this.pair && (code === LONG_KEY || code in PAIR_AXES)))
+      return this.pairKey(code);
+    if ((this.pair || this.withdrawal) && (code in AIM_KEYS || sweepKey(code) || code === DISC_KEY || code === 'KeyN' || code === 'KeyM')) {
+      this.cancelPairKeys();
+      return false;
+    }
+    if (code === LOWER_KEY && (this.pair || this.withdrawal || this.restPitch !== null)) return false;
+    if (code === REST_KEY && this.down.has(code)) return true;
+    if (code === SINK_KEY || code === RISE_KEY) {
+      if (this.held || !this.depthSteps) return false;
+      if (this.latch) { this.cancelPairKeys(); return false; }
+      if (this.withdrawal || (this.pair && (this.gripEdge || this.pairStroke ||
+          this.closed.main !== this.closed.other || this.down.has(PAIR_KEY)))) return false;
+      if (this.pair && this.down.has(code === SINK_KEY ? RISE_KEY : SINK_KEY)) {
+        this.stopHeight();
+        return false;
+      }
+      this.touched = true;
+      this.rememberKey(code);
+      return true;
+    }
     if (code === DISC_KEY) {
       if (this.down.has(code)) return true;
       // A press before both hands register must never start a later turn.
@@ -329,15 +430,20 @@ export class DesktopDevice {
   press(button: number): boolean {
     const hand = BUTTON_HANDS[button];
     if (!hand || this.held) return false;
+    this.gripEdge = true;
+    if (this.pair || this.restPitch !== null) this.stopHeight();
+    if (this.pair) this.cancelPairKeys();
     this.letGoOfKey(DISC_KEY);
     this.touched = true;
     this.closed[hand] = !this.closed[hand];
+    if (this.withdrawal && this.closed[hand]) this.withdrawal.stopped = true;
     return true;
   }
 
   /** The wheel turned: away from the walker reaches the hand aimed last farther out. */
   wheel(deltaY: number): void {
     if (this.held || !Number.isFinite(deltaY) || deltaY === 0) return;
+    if (this.pair || this.withdrawal) { this.cancelPairKeys(); return; }
     this.letGoOfKey(DISC_KEY);
     this.touched = true;
     const a = this.aim[this.aimedLast];
@@ -349,7 +455,14 @@ export class DesktopDevice {
 
   /** A shortcut took the key. Forget its press without counting the shortcut as use of the device. */
   letGoOfKey(code: string): boolean {
+    return this.releaseKey(code, false);
+  }
+
+  private releaseKey(code: string, physical: boolean): boolean {
     const wasDown = this.down.delete(code);
+    const stroke = this.pairStroke;
+    if ((stroke?.code === code && (!physical || stroke.long)) ||
+        (wasDown && code === LONG_KEY && stroke?.long)) this.pairStroke = null;
     if (wasDown && (sweepKey(code) || code in AIM_KEYS)) this.sweep = null;
     if (wasDown && !this.hasKeysDown) for (const hear of this.keyListeners) hear(false);
     return wasDown;
@@ -357,12 +470,26 @@ export class DesktopDevice {
 
   /** The page lost the keyboard: every key counts as let go, so that no key stays held behind the page's back. */
   letGoOfKeys(): void {
+    if (this.withdrawal) this.withdrawal.stopped = true;
     this.cancelSweep();
     for (const code of this.down) this.letGoOfKey(code);
   }
 
+  private stopHeight(): void {
+    this.letGoOfKey(SINK_KEY);
+    this.letGoOfKey(RISE_KEY);
+  }
+
+  private cancelPairKeys(): void {
+    this.pairStroke = null;
+    this.letGoOfKey(PAIR_KEY);
+    this.letGoOfKey(LONG_KEY);
+    for (const code of Object.keys(PAIR_AXES)) this.letGoOfKey(code);
+  }
+
   /** Drop the chord, not the aim, the wheel, or the grip. Never queue a tap. */
   cancelSweep(): void {
+    this.cancelPairKeys();
     this.letGoOfKey(DISC_KEY);
     this.sweep = null;
     this.sweepReady = false;
@@ -371,6 +498,7 @@ export class DesktopDevice {
   }
 
   private discDirection(): -1 | 0 | 1 {
+    if (this.pair || this.withdrawal) return 0;
     if (this.held || !this.closed.main || !this.closed.other || this.aiming() ||
       !((this.n.keyTurnDegreesPerTick ?? 0) > 0) ||
       this.down.has(REST_KEY) || this.down.has('KeyJ') || this.down.has('KeyL') ||
@@ -382,7 +510,8 @@ export class DesktopDevice {
   discCue(): 'turn' | 'reset' | null {
     const direction = this.discDirection();
     if (!direction) return null;
-    const head: Vec3 = [0, this.down.has(LOWER_KEY) ? this.n.loweredHeadM : this.n.eyeHeightM, 0];
+    // A turn takes priority over slow height travel, just as in take().
+    const head: Vec3 = [0, this.height(), 0];
     return this.discAims(head, direction, this.n.keyTurnDegreesPerTick ?? 0, this.nextPitch()) ? 'turn' : 'reset';
   }
 
@@ -539,12 +668,13 @@ export class DesktopDevice {
   }
 
   private followsLook(hand: HandName, pitch: number): boolean {
+    if (this.pair) return false;
     const last = this.last[hand];
     if (!last || !this.restingKeys || this.held || !this.closed[hand] || this.returning[hand]) return false;
     // A successful disc turn is not a manual grip. R after it still resets
     // immediately, including when the view changes on that same tick.
-    if (this.rests[hand] && !last.resting && !last.manual) return false;
-    return (this.rests[hand] && last.resting && last.pending) ||
+    if (this.rests[hand] && !last.restMode && !last.manual) return false;
+    return (this.rests[hand] && last.restMode && last.pending) ||
       ((this.rests[hand] || !!this.aim[hand].manual) && last.headPitchDeg !== pitch);
   }
 
@@ -594,6 +724,9 @@ export class DesktopDevice {
     const from = this.startPose(hand, head);
     if (this.held) return from;
     const last = this.last[hand];
+    // A paired exit is not yet visible rest. Pause both palms on either edge.
+    if (this.leavingPair && (['main', 'other'] as const).some(k =>
+      this.last[k] && this.last[k]?.closed !== this.closed[k])) return from;
     // A real grip edge at visible rest uses this tick's palm, even mid-reset.
     // carried() still protects the opposite hand during a duck or rise.
     const restEdge = this.restingKeys && this.rests[hand] && last && last.closed !== this.closed[hand];
@@ -650,18 +783,122 @@ export class DesktopDevice {
     return { p, q: pose.q };
   }
 
+  private get unitM(): number { return this.n.handWheelStepM / NOTCH; }
+
+  /** Use the slow stroke's flat end for the lateral travel. Reserve
+   * one notch at full descent, subject to the configured shell. */
+  private lowSide(): number {
+    let side = Math.min(NOTCH, STRIDE * this.depthStep);
+    while (side > 0 && !this.inPairRange([side, 0, 0])) side--;
+    return side;
+  }
+
+  private restingPose(name: HandName, head: Vec3, pitch: number, side: number): Pose {
+    const { p: [x, y, z], q } = handResting(name, { p: head, q: turnOf(0, pitch) }, this.restingKeys!);
+    return { p: [x + Math.sign(x) * side * this.unitM, y, z], q };
+  }
+
+  /** Limit both arc length and wrist rotation. Unlike the entry latch
+   * this also works on devices without a positive keyboard turn rate. */
+  private arcStep(pitch: number, goal: number): number {
+    const radius = Math.max(this.restingKeys!.desktopHandRestNearM, this.n.handFarM / 2);
+    const rate = this.restStepM / radius * 180 / Math.PI;
+    return Math.abs(goal - pitch) <= rate ? goal : pitch + Math.sign(goal - pitch) * rate;
+  }
+
+  /** Every level pair separates first, including a positive vertical
+   * offset. Return height and depth before narrowing to the slow stance.
+   * Never spend a queued digit or read the camera to select a branch. */
+  private beginWithdrawal([out, up, forward]: [number, number, number]): void {
+    if (!this.restingKeys) return;
+    const unit = this.unitM, home = this.lowSide();
+    const points: Vec3[] = [[out, up, forward]];
+    for (let spread = Math.max(home, out + NOTCH); spread >= out; spread--) {
+      if (this.inPairRange([spread, up, forward]) && this.inPairRange([spread, 0, forward]) &&
+          this.inPairRange([spread, 0, 0])) {
+        points.push([spread, up, forward], [spread, 0, forward], [spread, 0, 0]);
+        break;
+      }
+    }
+    if (points.length === 1) {
+      // At a reach limit there may be no room to spread. Move to
+      // shoulder height first; interpolate depth and side there.
+      const shoulder = (this.restingKeys.desktopHandRestDownM - this.n.handDownM) / unit;
+      points.push([out, shoulder, forward], [home, shoulder, 0]);
+    }
+    points.push([home, 0, 0]);
+    const legs: { from: Vec3; to: Vec3; ticks: number }[] = [];
+    for (let i = 1; i < points.length; i++) {
+      const from = points[i-1], to = points[i];
+      const units = Math.hypot(...to.map((x, j) => x - from[j]));
+      if (units > 0) legs.push({ from, to, ticks: Math.ceil(1.5 * units / (this.restStepM / unit)) });
+    }
+    this.withdrawal = { legs, frame: 0, stopped: false, pitch: this.latch?.pitch ?? 0, side: out };
+  }
+
+  /** One shared phase for both palms. An actual grip is never changed
+   * here. A height discontinuity belongs solely to the quick duck. */
+  private withdraw(hands: TickInputs['hands'], head: Vec3): boolean {
+    const exit = this.withdrawal, keys = this.restingKeys;
+    if (!exit || !keys) return false;
+    const names = ['main', 'other'] as const;
+    if (exit.stopped || this.held || this.gripEdge || names.some(k => {
+      const last = this.last[k];
+      return this.closed[k] || last?.closed || (last && last.height !== head[1]);
+    })) {
+      for (const k of names) hands[k] = this.startPose(k, head);
+      return true;
+    }
+    // Aborting an incomplete latch: finish its arc in place. Do not
+    // cut a chord or interpret the current gaze as the sampled wrist.
+    if (exit.pitch) {
+      exit.pitch = this.arcStep(exit.pitch, 0);
+      for (const k of names) hands[k] = this.restingPose(k, head, exit.pitch, exit.side);
+      return true;
+    }
+    const leg = exit.legs[0];
+    if (leg) {
+      const t = ++exit.frame / leg.ticks, s = t*t*(3 - 2*t);
+      const [out, up, forward] = leg.from.map((x, i) =>
+        (x + (leg.to[i] - x)*s) * this.unitM);
+      for (const k of names) {
+        const { p: [x, y, z], q } = handResting(k, { p: head, q: turnOf(0, 0) }, keys);
+        hands[k] = { p: [x + Math.sign(x)*out, y + up, z - forward], q };
+      }
+      if (exit.frame === leg.ticks) { exit.legs.shift(); exit.frame = 0; }
+      return true;
+    }
+    // Confirm the level rest together. Standing gaze recovery comes later.
+    let done = true;
+    for (const k of names) {
+      const target = hands[k];
+      hands[k] = this.towards(this.startPose(k, head), target);
+      if (hands[k] !== target) done = false;
+    }
+    if (done) {
+      this.withdrawal = null;
+      this.returning.main = this.returning.other = false;
+    }
+    return true;
+  }
+
   /** Wait for a still point on the reversing hand only. The other hand can move immediately. */
   private sampleSweep(hands: TickInputs['hands'], head: Vec3, swept?: Pose): void {
     const active = this.sweep?.started ? this.sweep.hand : null;
-    for (const name of ['main', 'other'] as const) {
-      const aim = this.aim[name];
+    // Both paired-reset decisions read BOTH previous grips. Do not publish
+    // the main hand's new sample before the other has seen the same edge.
+    if (!this.withdraw(hands, head)) for (const name of ['main', 'other'] as const) {
       const pose = swept && name === active ? swept : this.transition(name, head, hands[name]);
-      const now = this.carried(name, head, pose);
-      hands[name] = now;
+      hands[name] = this.carried(name, head, pose);
+    }
+    for (const name of ['main', 'other'] as const) {
+      const aim = this.aim[name], now = hands[name];
       if (!this.held) this.last[name] = {
         pose: { p: [...now.p], q: [...now.q] }, height: head[1],
         yawDeg: aim.yawDeg, pitchDeg: aim.pitchDeg, manual: !!aim.manual || this.returning[name],
-        headPitchDeg: this.pitchDeg, resting: this.rests[name], pending: !!aim.easing || this.returning[name],
+        headPitchDeg: this.pitchDeg, restMode: this.rests[name] && !this.pair && !this.withdrawal,
+        resting: this.rests[name] && !this.pair && !this.withdrawal && !this.returning[name] && !aim.easing,
+        pending: !!aim.easing || this.returning[name] || !!this.latch || !!this.pairStroke,
         closed: this.closed[name],
       };
       const previous = this.lastSweep[name];
@@ -680,13 +917,190 @@ export class DesktopDevice {
    * have moved is held by `handHeld`, from where every reach starts, and reads nothing of the rest.
    */
   private hand(name: HandName, head: Vec3, pitch = this.pitchDeg): Pose {
+    if (this.pair && this.restingKeys) {
+      const pose = handResting(name, { p: head, q: turnOf(0, this.latch?.pitch ?? 0) }, this.restingKeys);
+      const [out, up, forward] = this.pair, unit = this.unitM;
+      const [x, y, z] = pose.p;
+      return { p: [x + Math.sign(x)*out*unit, y + up*unit, z - forward*unit], q: pose.q };
+    }
     const a = this.aim[name];
     const pitchDeg = this.tilt(a.pitchDeg, pitch);
     // In the rig's frame the walker faces ahead: the rig turns, and the head only tilts.
-    if (this.rests[name] && this.restingKeys) return handResting(name, { p: head, q: turnOf(0, pitchDeg) }, this.restingKeys);
+    if (this.rests[name] && this.restingKeys) {
+      if (this.restPitch !== null) return this.restingPose(name, head, this.restPitch, this.lowSide());
+      return handResting(name, { p: head, q: turnOf(0, pitchDeg) }, this.restingKeys);
+    }
     const pose = handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM });
     if (a.wrist?.tilt === pitch) pose.q = [...a.wrist.q];
     return this.shifted(name, head, pose);
+  }
+
+  /** Enter only from a visible open rest, never from a pending aim or R.
+   * One physical press owns one axis. A second axis stops both until
+   * released; keyboard repeat never extends or resumes a stroke. */
+  private pairKey(code: string): boolean {
+    if (this.held || !this.restingKeys || !(this.n.handWheelStepM > 0)) return false;
+    if (this.down.has(code)) return true;
+    if (code === PAIR_KEY) {
+      this.pairStroke = null;
+      if (!this.pair || this.latch) {
+        if (this.aiming() || this.sweep || this.leavingPair || this.gripEdge ||
+            [REST_KEY, DISC_KEY, LOWER_KEY, SINK_KEY, RISE_KEY, 'KeyJ', 'KeyL', 'KeyN', 'KeyM'].some(k => this.down.has(k))) return false;
+        for (const name of ['main', 'other'] as const) {
+          const last = this.last[name];
+          if (this.closed[name] || !this.rests[name] || this.returning[name] || this.aim[name].easing ||
+              (last && (last.closed || last.height !== this.height() || last.manual ||
+                (!this.latch && (!last.resting || last.pending))))) return false;
+        }
+        // A paused latch is NOT a rest. Resume its exact phase rather
+        // than rejecting its pending flag or restarting its ease.
+        if (this.latch) {
+          this.rememberKey(code);
+          return true;
+        }
+        const sampled = this.last.main;
+        const side = sampled ? (Math.abs(sampled.pose.p[0]) - this.n.handSideM) / this.unitM : 0;
+        const out = Math.round(side);
+        // Same metre tolerance as towards(); no fractional reseeding.
+        if (Math.abs(out - side) * this.unitM > 1e-12 || !this.inPairRange([out, 0, 0])) return false;
+        if (this.last.other && Math.abs(Math.abs(this.last.other.pose.p[0]) -
+            (this.n.handSideM + out * this.unitM)) > 1e-12) return false;
+        // Both open resting poses came from the same sampled head pitch.
+        // Reuse that input to handResting, not an unsampled mouse delta.
+        // Only before the first sample is the current pitch the sole rest.
+        const pitch = sampled ? lookOf(sampled.pose.q).pitchDeg : this.pitchDeg;
+        const radius = this.restingKeys.desktopHandRestNearM;
+        const rate = Math.min(this.n.keyTurnDegreesPerTick ?? Infinity,
+          this.restStepM / Math.max(radius, this.n.handFarM / 2) * 180 / Math.PI);
+        if (pitch && !(rate > 0)) return false;
+        this.latch = pitch ? { pitch, start: pitch, at: 0, count: Math.ceil(1.5 * Math.abs(pitch) / rate) } : null;
+        this.pair = [out, 0, 0];
+      }
+    } else if (this.latch || this.gripEdge || this.closed.main !== this.closed.other ||
+               this.down.has(SINK_KEY) || this.down.has(RISE_KEY)) {
+      // No early notch, not even a modifier waiting for a later digit.
+      this.cancelPairKeys();
+      return false;
+    } else if (code !== LONG_KEY) {
+      const busy = Object.keys(PAIR_AXES).some(k => this.down.has(k));
+      // One slot: the latest separate tap replaces an unsampled tap; overlap cancels both.
+      const long = this.down.has(LONG_KEY);
+      this.pairStroke = busy ? null : { code, long, left: long ? NOTCH : 1 };
+    }
+    this.touched = true;
+    this.rememberKey(code);
+    return true;
+  }
+
+  /** Both shoulders have the same reach by reflection. Retain forward
+   * clearance and both angular stops without coupling wrist to gaze. */
+  private inPairRange([out, up, forward]: [number, number, number]): boolean {
+    if (!this.restingKeys) return false;
+    const unit = this.unitM;
+    const x = out*unit, y = this.n.handDownM - this.restingKeys.desktopHandRestDownM + up*unit;
+    const depth = this.restingKeys.desktopHandRestNearM + forward*unit;
+    const reach = Math.hypot(x, y, depth), limit = this.n.pitchLimitDegrees * Math.PI / 180;
+    return this.n.handSideM + x > 0 && depth >= this.n.handNearM &&
+      reach >= this.n.handNearM && reach <= this.n.handFarM &&
+      Math.atan2(Math.abs(x), depth) <= limit && Math.atan2(Math.abs(y), Math.hypot(x, depth)) <= limit;
+  }
+
+  private stepPair(head: Vec3): void {
+    if (this.latch) {
+      if (this.held || !this.down.has(PAIR_KEY)) return;
+      for (const name of ['main', 'other'] as const) {
+        const last = this.last[name];
+        if (this.closed[name] || (last && (last.closed || last.height !== head[1]))) {
+          this.cancelPairKeys();
+          return;
+        }
+      }
+      // Follow the rest arc. A straight chord from a steep downward
+      // rest could pass inside minimum reach. Smoothstep slope <= 1.5.
+      const ease = this.latch;
+      const t = ++ease.at / ease.count;
+      if (ease.at === ease.count) this.latch = null;
+      else ease.pitch = ease.start * (1 - t) * (1 - t) * (1 + 2*t);
+      return;
+    }
+    const stroke = this.pairStroke;
+    if (!this.pair || !stroke || this.held) return;
+    for (const name of ['main', 'other'] as const) {
+      const last = this.last[name];
+      if ((last?.closed ?? false) !== this.closed[name] || (last && last.height !== head[1])) {
+        this.pairStroke = null;
+        return;
+      }
+    }
+    const [axis, sign] = PAIR_AXES[stroke.code];
+    const steps = Math.min(STRIDE, stroke.left);
+    const next: [number, number, number] = [...this.pair];
+    next[axis] += sign * steps;
+    if (!this.inPairRange(next)) {
+      this.pairStroke = null;
+      return;
+    }
+    this.pair = next;
+    stroke.left -= steps;
+    if (!stroke.left) this.pairStroke = null;
+  }
+
+  /** Pure: previews never spend a step. C alone is still an immediate override. */
+  private height(): number {
+    if (this.down.has(LOWER_KEY)) return this.n.loweredHeadM;
+    if (!this.depthStep) return this.n.eyeHeightM;
+    if (this.depthStep === this.depthSteps) return this.n.loweredHeadM;
+    const t = this.depthStep / this.depthSteps;
+    return this.n.eyeHeightM - (this.n.eyeHeightM - this.n.loweredHeadM) * t*t*(3 - 2*t);
+  }
+
+  /** Spend at most one step, only on a sampled hold. While C supplies
+   * the low endpoint, either slow direction can adopt it without motion.
+   * Otherwise yield to the hands: even a small rise can make carried()
+   * suppress an opposing stroke. Compare targets at the OLD height;
+   * don't run transitions twice or replace a reset with a new aim. */
+  private stepHeight(): void {
+    const direction = Number(this.down.has(SINK_KEY)) - Number(this.down.has(RISE_KEY));
+    if (this.held || this.withdrawal || this.latch) return;
+    // Keep the level wrists through the entire rise. At standing only,
+    // rejoin gaze by arc, never in the same tick as a height step.
+    if (!this.pair && this.restPitch !== null && !this.depthStep && direction <= 0 &&
+        !this.gripEdge && !this.closed.main && !this.closed.other) {
+      this.restPitch = this.arcStep(this.restPitch, this.pitchDeg);
+      if (this.restPitch === this.pitchDeg) this.restPitch = null;
+      return;
+    }
+    if (!direction) return;
+    if (this.down.has(LOWER_KEY)) {
+      this.depthStep = this.depthSteps;
+      return;
+    }
+    if (this.down.has(DISC_KEY) || this.sweep || this.pairStroke) return;
+    if ((this.pair || this.restPitch !== null) && this.gripEdge) return;
+    if (this.pair && this.closed.main !== this.closed.other) return;
+    for (const name of ['main', 'other'] as const) {
+      const last = this.last[name];
+      if (this.returning[name] || this.aim[name].easing || this.lastSweep[name]) return;
+      if (!last) continue;
+      if (last.closed !== this.closed[name] ||
+          (!this.pair && this.restPitch === null && last.headPitchDeg !== this.pitchDeg)) return;
+      const target = this.hand(name, [0, last.height, 0]);
+      if (target.p.some((v, i) => v !== last.pose.p[i]) ||
+          target.q.some((v, i) => v !== last.pose.q[i])) return;
+    }
+    // From ordinary standing open rest, level first with X held. No
+    // lateral change on adoption. Paired X/V carry the chosen offsets
+    // unchanged; only unpaired protected rest spends the side ramp.
+    if (!this.pair && direction > 0 && !this.depthStep && this.restingKeys &&
+        this.rests.main && this.rests.other && !this.closed.main && !this.closed.other &&
+        !this.gripEdge && this.inPairRange([0, 0, 0])) {
+      this.restPitch ??= this.last.main ? lookOf(this.last.main.pose.q).pitchDeg : this.pitchDeg;
+      if (this.restPitch) {
+        this.restPitch = this.arcStep(this.restPitch, 0);
+        return;
+      }
+    }
+    this.depthStep = clamp(this.depthStep + direction, 0, this.depthSteps);
   }
 
   /** The inputs of the tick that is made now. The turn gathered since the last tick goes into this tick and is gone. */
@@ -706,7 +1120,9 @@ export class DesktopDevice {
     this.turnDeg = 0;
     // A tilt key held tilts the head by as much, before this tick's head is made: the tilt the mouse moves, between its stops.
     this.pitchDeg = this.nextPitch();
-    const head: Vec3 = [0, this.down.has(LOWER_KEY) ? this.n.loweredHeadM : this.n.eyeHeightM, 0];
+    this.stepHeight();
+    const head: Vec3 = [0, this.height(), 0];
+    this.stepPair(head);
     // Follow a look from the sampled hand and wrist, before a turn or stroke
     // can take them over. R replaces the aim but not an unfinished rest.
     // A disc grip is neither a manual reach nor a visible rest.
@@ -720,6 +1136,8 @@ export class DesktopDevice {
     const swept = this.stepSweep(head);
     const hands = { main: this.hand('main', head), other: this.hand('other', head) };
     this.sampleSweep(hands, head, swept);
+    if (!this.held) this.gripEdge = false;
+    if (this.leavingPair && !this.returning.main && !this.returning.other) this.leavingPair = false;
     return {
       head: { p: head, q: turnOf(0, this.pitchDeg) },
       hands,
@@ -758,13 +1176,13 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   let free = options.free || !hold.holds;
   const held = () => hold.isHeld(canvas);
   // Ownership can change without a window blur, even before the second key of a chord.
-  // Listen only while the device has keys. It knows about latches pressed during a pause too.
+  // Guard capture by input ownership, including a tap released before the next sample.
   // A field can stop propagation. Capture only releases and changes of owner; starting
   // a walk, clicking a grip and preventing defaults are still the window's decisions.
   const captured = new WeakMap<KeyboardEvent, 'page' | 'released' | 'unowned'>();
   const capture = { capture: true };
-  const unwatch = device.onKeysDown(down => {
-    if (down) {
+  const unwatch = device.onKeyboardInput(active => {
+    if (active) {
       doc.addEventListener('focusin', focus, capture);
       doc.addEventListener('visibilitychange', visibility, capture);
       doc.addEventListener('keydown', seePress, capture);
@@ -777,23 +1195,27 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     }
   });
   function blur() { device.letGoOfKeys(); }
-  function focus(event: Event) { if (pageControl(event.target)) blur(); }
-  function visibility() { if (doc.hidden) blur(); }
+  function focus(event: Event) { if (device.hasKeyboardInput && pageControl(event.target)) blur(); }
+  function visibility() { if (device.hasKeyboardInput && doc.hidden) blur(); }
   function passPress(e: KeyboardEvent, use: ReturnType<typeof keyboardUse>) {
     if (use === 'page') blur();
     else if (e.ctrlKey || e.metaKey || e.altKey) device.letGoOfKey(e.code);
   }
   function seePress(e: KeyboardEvent) {
+    if (!device.hasKeyboardInput) return;
     const use = keyboardUse(e, doc);
     if (use === 'walk') return;
     captured.set(e, 'page');
     passPress(e, use);
   }
   function seeRelease(e: KeyboardEvent) {
+    if (!device.hasKeyboardInput) return;
     // End just this press, even on pause. Do not release a second, fresh press
     // if a target handler makes one before this event bubbles back to the window.
-    const ours = device.letGoOfKey(e.code);
-    if (keyboardUse(e, doc) !== 'walk') captured.set(e, 'page');
+    const use = keyboardUse(e, doc);
+    if (use === 'page') { captured.set(e, 'page'); blur(); return; }
+    const ours = use === 'walk' ? device.key(e.code, false) : device.letGoOfKey(e.code);
+    if (use !== 'walk') captured.set(e, 'page');
     else if (ours) captured.set(e, 'released');
     // A shortcut may already have ended this key. Its later release is not a new press's release.
     else if (e.code !== LIST_KEY) captured.set(e, 'unowned');
@@ -808,7 +1230,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     // Events sent straight to the window have no document capture phase.
     const use = keyboardUse(e, doc);
     if (use !== 'walk') {
-      if (isDown) passPress(e, use);
+      if (isDown || (use === 'page' && device.hasKeyboardInput)) passPress(e, use);
       else device.letGoOfKey(e.code);
       return;
     }
@@ -837,7 +1259,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   // The pointer leaving alone says nothing about the keyboard. A lost document focus does.
   function mouseElsewhere() {
     const lost = doc.hidden || doc.hasFocus?.() === false;
-    if (lost && device.hasKeysDown) blur();
+    if (lost && device.hasKeyboardInput) blur();
     return lost;
   }
   const mouseBlocked = (e: MouseEvent) => doc.hidden || e.defaultPrevented || doc.getElementById?.(STAGE_ID)?.classList.contains(COVERED);

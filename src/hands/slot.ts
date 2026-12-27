@@ -5,10 +5,10 @@
 import type { Pose, Quat, Vec3, World, WalkerPart } from '../walk/contract.ts';
 import type { BuiltModel } from '../core/draw.ts';
 import { floorAt } from '../walk/state.ts';
-import { facing, ownMoveM, quatTimes, turnedBy } from '../walk/geometry.ts';
+import { facing, ownMoveM, quatTimes, turnedBy, yawOf } from '../walk/geometry.ts';
 import type { ToolPlace, ToolRow, Walker } from '../walk/types.ts';
 import { HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { bladeEnds, bodyOf, foundPose, heldPose, kindOf, lyingPose, ridePoint, ridePose, sideOf, type Body } from './places.ts';
+import { bladeEnds, bodyOf, foundPose, heldPose, isRound, kindOf, lyingPose, ridePoint, ridePose, sideOf, sizeOf, type Body } from './places.ts';
 import { wordsOf, type FarWords, type Message } from './messages.ts';
 import { stoneIn, stonesMade, type StonesPart } from './stones.ts';
 import { spannerHeld, spannerMade, type Spanner } from './spanner.ts';
@@ -41,7 +41,16 @@ export interface Carry {
   pose: Pose;
   main: Vec3;
   other: Vec3;
+  /** Sampled once for the outgoing press, never recomputed from the open hands. */
+  flat?: number;
+  /** Current drawing only: main/other are absolute authored palm centres. */
+  rimGrip?: true;
 }
+
+// Detached plan data: centre and radius, or centre, half spans and
+// the unit world direction of the box's local X axis.
+type Footprint = readonly [number, number, number] |
+  readonly [number, number, number, number, number, number];
 
 export interface HandsSlot {
   hands: Record<HandName, HandPart>;
@@ -67,6 +76,30 @@ export interface HandsSlot {
   spanner?: Spanner;
   /** The last two-hand carry, in world space, for the vines to ease back after a drop. */
   discRelease?: Carry & { left: number; ticks: number };
+  /** A quiet release or a completed flight issued this rest. The
+   * bearing records only the actual grip that lifted this landing. */
+  discRest?: { at: string; p: Vec3; landed?: true; grip?: {
+    mid: Vec3; backM: number;
+    /** Original world heading, only while this particular pickup remains seated. */
+    seated?: Quat;
+  } };
+  /** Logical origin of this two-hand hold only. No pose or landing authority. */
+  discPair?: true;
+  /** Released pair awaiting an actual both-open sample. */
+  discNeedsOpen?: true;
+  /** A released disc is already down on the table. Its actual pose is in things. */
+  discFall?: { at: string; floor: number; start: Pose; level: Quat; speed: number; age: number };
+  /** Picture only. A seated zero ceiling is width-only. Neither the
+   * remaining weight nor the committed half-spacing can grow again. */
+  firstRim?: Readonly<{ origin: Vec3; main: Vec3; other: Vec3; radius: number; ceiling: number;
+    sideLimitM?: number;
+    seat?: Readonly<{ feet: Vec3; right: Vec3 }> }>;
+  /** Evidence only: a lone closing edge from quiet, empty, open palms.
+   * Never used for ownership, proximity, allocation or drawing. */
+  rimQuiet?: true;
+  /** The same neighbourhood for all hand samples on this body tick. */
+  discBed?: Readonly<{ floor: number; radius: number; height: number; range: number;
+    supports: readonly Footprint[]; obstacles: readonly Footprint[] }>;
   /** The page and palm in their first world frame. Later poses apply only the change from that first grip. */
   journal?: { hand: HandName; startTick: number; centre: Vec3; offset: Vec3; back: Quat; tilt: Quat; unlay: Quat; support: Vec3 };
 }
@@ -192,17 +225,270 @@ export function tuckJournal(world: World, slot: HandsSlot, turn01: number): Hand
 export function withProps(world: World, slot: HandsSlot, view: HandsSlot): HandsSlot {
   const tool = slot.spanner;
   const spanner = tool?.hand ? spannerHeld(world, tool.rest, tool.hand, view.hands[tool.hand].pose) : tool;
-  return { ...view, ...(spanner && { spanner }), ...(slot.journal && { journal: slot.journal }),
+  const { firstRim: _rim, ...sample } = view;
+  const rim = slot.firstRim;
+  const approved = rim && (!rim.seat || carryOf(slot,'disc',world)?.rimGrip === true);
+  return { ...sample, ...(approved && rim && { firstRim: rim }),
+    ...(spanner && { spanner }), ...(slot.journal && { journal: slot.journal }),
     ...(slot.discRelease && { discRelease: slot.discRelease }) };
 }
 
 const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });
 
 /** Only an actual grip in both palms gives a carry. */
-export function carryOf(slot: HandsSlot, id: string): Carry | undefined {
+export function carryOf(slot: HandsSlot, id: string, world?: World): Carry | undefined {
   const thing = slot.things[id], { main, other } = slot.hands;
   if (thing?.place !== 'hand' || !thing.pose || main.holds !== id || other.holds !== id) return;
+  if (world && id === 'disc' && slot.firstRim && !slot.discBed && !slot.discRest &&
+      !thing.loose && !slot.journal && main.closed && other.closed) {
+    if (slot.firstRim.seat) {
+      const grip = seatedRim(world, slot, thing.pose, slot.firstRim);
+      if (grip) return grip;
+      // An expired seat must not reacquire weight via the general test.
+    } else {
+      const flat = rimWeight(world, slot, thing.pose, slot.firstRim);
+      if (flat > 0) return { pose: thing.pose, main: main.pose.p, other: other.pose.p, flat };
+    }
+  }
+  if (world && id === 'disc' && slot.discBed && !thing.loose && main.closed && other.closed) {
+    const flat = bearing(world, slot, thing.pose, slot.discBed);
+    if (flat > 0) {
+      const rest = slot.discRest;
+      if (rest?.landed && rest.grip && Math.abs(rest.grip.backM) <= buildOf(world).handSizeM[1]/20) {
+        // Registration along a tangent face, not a reach allowance.
+        // Sample the same centre for the model and its pressure. The
+        // simulation's authoritative heldPose remains the real midpoint.
+        const {p,q} = thing.pose, d = turnedBy([0,0,flat*rest.grip.backM],q);
+        const pose: Pose = { p:[p[0]+d[0], p[1]+d[1], p[2]+d[2]], q };
+        return { pose, main: main.pose.p, other: other.pose.p, flat };
+      }
+      return { pose: thing.pose, main: main.pose.p, other: other.pose.p, flat };
+    }
+  }
   return { pose: thing.pose, main: main.pose.p, other: other.pose.p };
+}
+
+/** A narrow, level, symmetric subset only. Test the actual START against
+ * the found cylinder; later narrowing belongs to the held midpoint.
+ * Never write pose, tracked hands, history or pressure from a view. */
+function seatedRim(world: World, slot: HandsSlot, pose: Pose,
+    rim: NonNullable<HandsSlot['firstRim']>): Carry | undefined {
+  const seat = rim.seat;
+  if (!seat || !Array.isArray(seat.feet) || !Array.isArray(seat.right) ||
+      seat.feet.length !== 3 || seat.right.length !== 3 || slot.rimQuiet ||
+      slot.discRelease || slot.spanner?.hand || slot.stones?.stones.some(s => s.is === 'held')) return;
+  const [w,h,d] = buildOf(world).handSizeM, r = rim.radius, eps = 1e-9;
+  const tool = world.table.tools.find(t => t.id === 'disc');
+  if (!tool || tool.hands !== 2 || !isRound(world,tool)) return;
+  const [width,height,depth] = sizeOf(world,tool);
+  // This authored contact is specific to these two shapes. Other
+  // builds keep the original unseated picture, not a resized grip.
+  if (!(width === .40 && depth === width && height === .10 && r === width/2 &&
+        w === .09 && h === .05 && d === .18)) return;
+  const touch = r + w/2, registration = h/4, skin = h/20;
+  // A quarter palm thickness plus one skin = three fine strokes here.
+  const allowance = registration + skin;
+  const diff = (a: Vec3, b: Vec3): Vec3 => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const mid = (a: Vec3, b: Vec3): Vec3 => [(a[0]+b[0])/2, (a[1]+b[1])/2, (a[2]+b[2])/2];
+  const dot = (a: Vec3, b: Vec3) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const size = (a: Vec3) => Math.hypot(...a);
+  const right = seat.right, [fx,fz] = facing(slot.body.yawDeg);
+  const forward: Vec3 = [fx,0,fz];
+  const start = mid(rim.main, rim.other), error = diff(rim.origin, start);
+  const a = slot.hands.main.pose, b = slot.hands.other.pose, centre = mid(a.p,b.p);
+  const initial = dot(diff(rim.main,start),right), side = dot(diff(a.p,centre),right);
+  const offset = diff(centre,start);
+  const limit = rim.sideLimitM ?? initial;
+  if (!(rim.ceiling >= 0 && rim.ceiling <= 1 &&
+      (rim.ceiling > 0 || rim.sideLimitM !== undefined) &&
+      Math.abs(size(right)-1) <= eps && size(diff(right,[-fz,0,fx])) <= eps &&
+      size(diff(slot.body.feet,seat.feet)) <= eps &&
+      Math.abs(dot(diff(start,seat.feet),right)) <= eps && dot(diff(start,seat.feet),forward) > r &&
+      Math.abs(dot(diff(centre,seat.feet),right)) <= eps && dot(diff(centre,seat.feet),forward) > r &&
+      Math.hypot(error[0],error[2]) <= registration+eps && Math.abs(error[1]) <= eps &&
+      Math.abs(dot(error,forward)) <= d/4 && size(diff(centre,pose.p)) <= eps &&
+      Math.hypot(pose.q[0],pose.q[2]) <= eps && Math.abs(Math.hypot(...pose.q)-1) <= eps &&
+      size(diff(turnedBy([1,0,0],pose.q),right)) <= eps &&
+      initial >= touch-eps && initial <= touch+allowance+eps &&
+      limit >= touch-eps && limit <= initial+eps &&
+      side >= touch-eps && side <= limit+eps)) return;
+  const fade = (value: number) => {
+    const t = Math.min(1,Math.max(0,value));
+    return (1-t)*(1-t)*(1+2*t);
+  };
+  // Only COMMON motion spends travel. Narrowing never spends the
+  // registration, and the original planar miss is not travel either.
+  const drift = Math.hypot(offset[0],offset[2]);
+  const flat = Math.min(rim.ceiling, fade(Math.hypot(drift/r, offset[1]/(offset[1]<0?h:2*r))),
+    fade(Math.max(0,drift-eps)/registration));
+  // At zero, a still-wide grip retains the original witness, not any
+  // blend. At tangency both the pose and the palms agree with raw carry.
+  if (!(flat >= 0) || (flat === 0 && side <= touch+eps)) return;
+  const base: Vec3 = [centre[0]+flat*error[0], centre[1], centre[2]+flat*error[2]];
+  const points: Record<HandName, Vec3> = { main: [...a.p], other: [...b.p] };
+  for (const key of HAND_NAMES) {
+    const sign = key === 'main' ? 1 : -1, { p,q } = slot.hands[key].pose;
+    const flank = (c: Vec3, distance: number): Vec3 =>
+      [c[0]+sign*distance*right[0], c[1], c[2]+sign*distance*right[2]];
+    // Coplanar parallel palms: the inside face is the separating plane.
+    // Opposed normals and the finite face are certified independently.
+    if (!(Math.abs(Math.hypot(...q)-1) <= eps &&
+        size(diff(turnedBy([1,0,0],q),right)) <= eps &&
+        size(diff(turnedBy([0,1,0],q),[0,1,0])) <= eps &&
+        size(diff(rim[key],flank(start,initial))) <= eps &&
+        sign*dot(diff(rim[key],rim.origin),right) >= touch-eps &&
+        size(diff(p,flank(centre,side))) <= eps)) return;
+    points[key] = flank(base,touch);
+    if (!(size(diff(points[key],p)) <= allowance+flat*registration+eps)) return;
+  }
+  return { pose: { p: base, q: [...pose.q] }, main: points.main, other: points.other, flat, rimGrip: true };
+}
+
+/** Re-evaluate the current sample without writing history from a view.
+ * Opposed centres define a diameter, not a demand for parallel faces.
+ * Each face owns its own tangent point on its flank of that diameter.
+ * Check a signed separating plane AND the finite face at rim midheight. */
+function rimWeight(world: World, slot: HandsSlot, pose: Pose, rim: NonNullable<HandsSlot['firstRim']>): number {
+  const [w, h, d] = buildOf(world).handSizeM, r = rim.radius, c = pose.p;
+  const { main, other } = slot.hands;
+  const delta = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a: Vec3, b: Vec3) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const fade = (distance: number, span: number) => {
+    const t = Math.max(0, Math.min(1, (distance - 1e-9) / (span - 1e-9)));
+    return (1 - t)*(1 - t)*(1 + 2*t);
+  };
+  // Spend one diameter upwards, one radius sideways or one hand
+  // thickness downwards. Rotation about a fixed centre moves palms too.
+  let weight = rim.ceiling;
+  for (const [p, start] of [[c, rim.origin], [main.pose.p, rim.main], [other.pose.p, rim.other]] as const) {
+    const [x, y, z] = delta(p, start);
+    weight = Math.min(weight, fade(Math.hypot(x/r, y/(y < 0 ? h : 2*r), z/r), 1));
+  }
+  if (!(weight > 0)) return 0;
+  const skin = h/20, edge = h/4;
+  // Bound the initial registration independently of lift. The planar
+  // error bounds the change in signed gap along ANY support normal:
+  // a good midpoint alone must not hide a palm inside the found disc.
+  const mx = (rim.main[0] + rim.other[0])/2 - rim.origin[0];
+  const my = (rim.main[1] + rim.other[1])/2 - rim.origin[1];
+  const mz = (rim.main[2] + rim.other[2])/2 - rim.origin[2];
+  const plan = Math.hypot(mx, mz);
+  const mid = Math.hypot(...c.map((x, i) => x - (main.pose.p[i] + other.pose.p[i])/2));
+  const span = delta(main.pose.p, other.pose.p), across = Math.hypot(span[0], span[2]);
+  if (!(across > 0)) return 0;
+  weight = Math.min(weight, fade(Math.hypot(plan, my) - skin/10, skin - skin/10),
+    fade(mid, skin), fade(2*r*Math.hypot(pose.q[0], pose.q[2]), skin));
+  for (const key of HAND_NAMES) {
+    const { p, q } = slot.hands[key].pose;
+    const u = turnedBy([1, 0, 0], q), v = turnedBy([0, 1, 0], q), z = turnedBy([0, 0, 1], q);
+    const length = Math.hypot(u[0], u[2]);
+    if (!(length > 0)) return 0;
+    const offset = delta(p, c);
+    const sign = Math.sign(offset[0]*u[0] + offset[2]*u[2]);
+    const normal: Vec3 = [sign*u[0]/length, 0, sign*u[2]/length];
+    const point: Vec3 = [r*normal[0], 0, r*normal[2]];
+    const rel = delta(point, offset);
+    const half = (w*Math.abs(dot(normal,u)) + h*Math.abs(dot(normal,v)) + d*Math.abs(dot(normal,z)))/2;
+    const gap = dot(offset, normal) - r - half;
+    // Opposite diameter endpoints, each with a bounded chord budget.
+    // An oblique but tangent face can use its depth; a palm on the
+    // same flank as its partner cannot. No angle winding or world yaw.
+    const scale = (key === 'main' ? r : -r)/across;
+    const chord = Math.hypot(point[0] - scale*span[0], point[2] - scale*span[2]);
+    // A clean gap can use the skin. Intrusion cannot: the much shorter
+    // shoulder inside zero keeps continuity without rewarding a squeeze.
+    // Include all three projected half axes so roll cannot bury a corner.
+    weight = Math.min(weight, fade(chord - (d/2 - edge), edge),
+      fade(gap + plan - skin, edge - skin), fade(plan - gap, skin/5),
+      fade(r*Math.abs(u[1]), edge),
+      fade(Math.abs(dot(rel,u)) - w/2 - skin, edge - skin),
+      fade(Math.abs(dot(rel,v)) - h/2, skin), fade(Math.abs(dot(rel,z)) - d/2, skin));
+  }
+  return weight;
+}
+
+/** Signed plan distance. Round and oriented box footprints stay in
+ * world space; no tick hand position enters this calculation. */
+function padGap(shape: Footprint, p: Vec3): number {
+  const x = p[0] - shape[0], z = p[2] - shape[1];
+  if (shape.length === 3) return Math.hypot(x, z) - shape[2];
+  const a = Math.abs(x * shape[4] + z * shape[5]) - shape[2];
+  const b = Math.abs(z * shape[4] - x * shape[5]) - shape[3];
+  return a <= 0 && b <= 0 ? Math.max(a, b) : Math.hypot(Math.max(a, 0), Math.max(b, 0));
+}
+
+/** One pure weight for the file and its pressure. No clock or last drawn frame.
+ * Re-evaluate both palm boxes even for a partially tracked view. */
+function bearing(world: World, slot: HandsSlot, pose: Pose, bed: NonNullable<HandsSlot['discBed']>): number {
+  const n = buildOf(world), [w, h, d] = n.handSizeM, { feet } = slot.body;
+  const { radius: r, height, floor } = bed, c = pose.p;
+  const dx = c[0] - feet[0], dz = c[2] - feet[2], reach = Math.hypot(dx, dz);
+  const eps = 4e-9, skin = h / 20;
+  if (!(reach > r) || Math.hypot(pose.q[0], pose.q[2]) > eps) return 0;
+  // Only excess beyond a WEIR limit costs weight. The visual shoulders
+  // outside that domain never grant an act, a grip or a new state pose.
+  const fade = (t: number) => {
+    const x = Math.max(0, Math.min(1, t));
+    return 1 - x * x * (3 - 2 * x);
+  };
+  const lift = c[1] - floor - height / 2;
+  let weight = fade((Math.abs(lift) - eps) / ((lift < 0 ? h / 10 : r) - eps));
+  if (!weight) return 0;
+  const foot = world.sources.config.walk.bodyWidthM / 2, palm = Math.hypot(w, h, d) / 2;
+  const pads = [{ p: c, radius: r }, ...HAND_NAMES.map(k => ({ p: slot.hands[k].pose.p, radius: palm }))];
+  // While held, crossing a conservative footprint edge does not move
+  // the hands. Ease the picture over one hand thickness OUTSIDE that
+  // edge. This number never certifies a floor or permits a release.
+  if (pads.some(a => Math.hypot(a.p[0] - feet[0], a.p[2] - feet[2]) + a.radius > bed.range)) return 0;
+  let proximity = 0;
+  for (const s of bed.supports) {
+    const sole = fade((padGap(s, feet) + foot - 1e-9) / (h / 2));
+    const room = Math.min(...pads.map(a => -padGap(s, a.p) - a.radius));
+    proximity = Math.max(proximity, Math.min(sole, fade(-room / h)));
+  }
+  for (const s of bed.obstacles) for (const a of pads)
+    proximity = Math.min(proximity, fade((a.radius - padGap(s, a.p)) / h));
+  weight *= proximity;
+  const [fx, fz] = facing(slot.body.yawDeg);
+  const outside = (metres: number) => fade((metres - eps) / (h / 2));
+  weight *= outside(foot + r - reach) * outside(reach - n.reachM - d / 2) * outside(-fx * dx - fz * dz);
+  if (slot.discRest) {
+    // A real tangency can lie off the middle of a finite face. Measure
+    // subsequent travel from those hands, not the error at acquisition.
+    const p = slot.discRest.grip?.mid ?? slot.discRest.p;
+    weight *= fade(Math.hypot(c[0] - p[0], c[2] - p[2]) / r);
+  }
+  const { main, other } = slot.hands;
+  for (let i = 0; i < 3; i++)
+    if (Math.abs(c[i] - (main.pose.p[i] + other.pose.p[i]) / 2) > eps) return 0;
+  // The midpoint gives opposite flanks. Use the same long-axis plane
+  // and the same point on the inner side as restingBetween, not a yaw
+  // target or radial distance to the middle of the face.
+  for (const key of HAND_NAMES) {
+    const { p, q } = slot.hands[key].pose;
+    const u = turnedBy([1, 0, 0], q), v = turnedBy([0, 1, 0], q), z = turnedBy([0, 0, 1], q);
+    const length = Math.hypot(z[0], z[2]);
+    if (!(length > 1e-9)) return 0;
+    const dot = (a: Vec3) => (a[0] * z[2] - a[2] * z[0]) / length;
+    const across = dot([c[0] - p[0], 0, c[2] - p[2]]);
+    const extent = (w * Math.abs(dot(u)) + h * Math.abs(dot(v)) + d * Math.abs(dot(z))) / 2;
+    const half = (w * Math.abs(u[1]) + h * Math.abs(v[1]) + d * Math.abs(z[1])) / 2;
+    // For an upright rotation dot(u) = v[1] / length > 0. Extend
+    // the same side through the roll shoulder rather than swapping faces.
+    const side = Math.sign(across) * w / 2;
+    const x0 = p[0] + side * u[0] - c[0], z0 = p[2] + side * u[2] - c[2];
+    const along = -(x0 * z[0] + z0 * z[2]) / (length * length);
+    const lateral = ((p[2] - c[2]) * dx - (p[0] - c[0]) * dz) / reach;
+    const miss = Math.max(r + extent - Math.abs(across),
+      Math.hypot(x0 + along * z[0], z0 + along * z[2]) - r - skin,
+      Math.abs(along) - d / 4,
+      Math.abs(p[1] + side * u[1] + along * z[1] - c[1]) - height / 2 + h / 4,
+      Math.abs(p[1] - c[1]) + half - height / 2);
+    weight *= fade((miss - eps) / (h / 4)) * outside(r - Math.abs(lateral)) *
+      outside(foot + palm - Math.hypot(p[0] - feet[0], p[2] - feet[2])) *
+      outside(z[0] * dx + z[2] * dz) * outside(-v[1] * h);
+  }
+  return weight;
 }
 
 /** The hands of a slot that hold a thing, the main hand first. */
@@ -323,4 +609,83 @@ export function settle(world: World, before: HandsSlot | null, walker: WalkerPar
   slot.messages = words.messages;
   slot.far = words.far;
   return slot;
+}
+
+/**
+ * The carried disc keeps its configured tip and lead at full carry. Seat its
+ * side generators against level tangent palms as the picture tips. Retain
+ * the roll about the hand midpoint for unequal heights, not a contact solve
+ * for arbitrary wrists. Only the picture moves; the gate reads the flat
+ * state pose and the performer's input poses never change.
+ */
+export function carriedPose(world: World, tool: ToolRow, carry: Carry): Pose | null {
+  const n = buildOf(world) as ReturnType<typeof buildOf> & { discCarry?: { tipDeg: number; beforeHandsM: number } };
+  if (!n.discCarry || !isRound(world, tool)) return null;
+  const { pose, main: a, other: b } = carry;
+  if (carry.flat === 1) return { p: [...pose.p], q: [...pose.q] };
+  const tip = (n.discCarry.tipDeg * Math.PI) / 180;
+  const out = n.discCarry.beforeHandsM;
+  const [fx, fz] = facing(yawOf(pose.q));
+  // The blend below follows a normalized quaternion chord. For a level
+  // diameter the roll vanishes: these are the chord's scalar and X parts
+  // before normalization, not the cosine and sine of a linear angle.
+  const t = 1 - (carry.flat ?? 0);
+  const scalar = 1 - t + t * Math.cos(tip / 2), axial = t * Math.sin(tip / 2);
+  const norm2 = scalar * scalar + axial * axial;
+  const cosine = (scalar * scalar - axial * axial) / norm2;
+  const sine = 2 * scalar * axial / norm2;
+  const [width, height] = sizeOf(world, tool);
+  const radius = width / 2, halfHeight = height / 2, halfPalm = n.handSizeM[1] / 2;
+  // Raise the centre by the change in vertical support, using
+  // cos(angle) - 1 = -2 sin²(angle/2) even very near the flat pose.
+  // Split the full-tip clearance with the side generators. If the
+  // dimensions cannot admit both constraints, keep the lower support.
+  const reserve = Math.max(0, halfHeight + halfPalm - radius * Math.abs(Math.sin(tip))) / 2;
+  const up = radius * Math.abs(sine) - 2 * halfHeight * axial * axial / norm2 + t * reserve;
+  const lead = t * cosine * out;
+  const tipped = quatTimes(pose.q, [Math.sin(tip / 2), 0, 0, Math.cos(tip / 2)]);
+  const back: Pose['q'] = [-tipped[0], -tipped[1], -tipped[2], tipped[3]];
+  const across = turnedBy([a[0] - b[0], a[1] - b[1], a[2] - b[2]], back);
+  const roll = Math.atan2(across[0] < 0 ? -across[1] : across[1], Math.abs(across[0]));
+  const q = quatTimes(tipped, [0, 0, Math.sin(roll / 2), Math.cos(roll / 2)]);
+  // Both components already follow the chord. Roll the offset once.
+  const off = turnedBy(turnedBy([fx * lead, up, fz * lead], back), q);
+  const p: Vec3 = [pose.p[0] + off[0], pose.p[1] + off[1], pose.p[2] + off[2]];
+  if (carry.flat) {
+    const sign = q.reduce((sum, x, i) => sum + x * pose.q[i], 0) < 0 ? -1 : 1;
+    const mix = q.map((x, i) => (1 - t) * pose.q[i] + sign * t * x);
+    const norm = Math.hypot(...mix);
+    return { p, q: [mix[0] / norm, mix[1] / norm, mix[2] / norm, mix[3] / norm] };
+  }
+  return { p, q };
+}
+
+/** Check the final tipped cylinder, not just the level base. Its two
+ * extreme side generators must each meet a finite palm face. Work in
+ * each sampled wrist frame; do not assume a world-forward direction. */
+export function onFaces(world: World, tool: ToolRow, slot: HandsSlot, carry: Carry, pose: Pose): boolean {
+  const [w,h,d] = buildOf(world).handSizeM, [width,height] = sizeOf(world,tool);
+  const eps = 1e-9;
+  const axis = turnedBy([0,1,0],pose.q), across = turnedBy([1,0,0],pose.q);
+  for (const k of HAND_NAMES) {
+    const { q } = slot.hands[k].pose, sign = k === 'main' ? 1 : -1;
+    const inverse: Pose['q'] = [-q[0],-q[1],-q[2],q[3]];
+    const normal = turnedBy(across,inverse), line = turnedBy(axis,inverse);
+    const centre = turnedBy([pose.p[0]-carry[k][0],pose.p[1]-carry[k][1],pose.p[2]-carry[k][2]],inverse);
+    if (!(Math.hypot(normal[0]-1,normal[1],normal[2]) <= eps && Math.abs(line[0]) <= eps &&
+        Math.abs(centre[0]+sign*(width+w)/2) <= eps)) return false;
+    let low = -height/2, high = height/2;
+    for (const i of [1,2] as const) {
+      const start = centre[i]+sign*width/2*normal[i], half = (i === 1 ? h : d)/2;
+      if (Math.abs(line[i]) <= eps) {
+        if (!(Math.abs(start) <= half+eps)) return false;
+      } else {
+        const a = (-half-start)/line[i], b = (half-start)/line[i];
+        low = Math.max(low,Math.min(a,b));
+        high = Math.min(high,Math.max(a,b));
+      }
+    }
+    if (!(low <= high+eps)) return false;
+  }
+  return true;
 }
