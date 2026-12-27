@@ -408,3 +408,9 @@ src/scenes/flooded/door-sill.test.ts
 src/hands/occupied-disc.test.ts
 src/build/entry-facts.test.ts
 src/hands/return-lift.test.ts
+src/capture/departure-order.test.ts
+src/capture/desktop-belt.test.ts
+src/capture/desktop-handoff.test.ts
+src/capture/gate-approach.test.ts
+src/capture/take-owner.test.ts
+src/hands/handoff.test.ts
