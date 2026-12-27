@@ -14,7 +14,7 @@ import { actsFrom, discOnReturn, handSecondsAfter } from '../walk/step.ts';
 import type { ToolRow } from '../walk/types.ts';
 import type { journalGrip } from '../scenes/sideroom/system.ts';
 import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
-import { apart, bladeEnds, bodyOf, gapToThing, heldPose, isRound, lyingPose, ridePoint, ridePose, sizeOf } from './places.ts';
+import { apart, bladeEnds, bodyOf, gapToThing, heldPose, isRound, kindOf, lyingPose, ridePoint, ridePose, sizeOf } from './places.ts';
 import { lanternShape, swingShape } from './shapes.ts';
 import { carryOf, handsHolding, settle, type HandsSlot } from './slot.ts';
 import { carried, flown, holdPoint, letGo, pickUp, ringsKept, stoneIn, type StonesPart } from './stones.ts';
@@ -242,6 +242,34 @@ function clearOfVines(tick: TickContext, tool: ToolRow, at: Vec3, held: Vec3, fl
   return null;
 }
 
+/** Only resting, plain one-hand boxes. A held pose may touch stone;
+ * neither the tracked hand nor the item in it is moved by this rule.
+ * Yaw keeps the up axis common. In plan, separate on both axes of
+ * each box: the stone's axes alone overstate an oblique corner. */
+function embedded(tick: TickContext, tool: ToolRow, pose: ReturnType<typeof lyingPose>): boolean {
+  const meets = tick.dropRule?.meetsStone;
+  const { world } = tick;
+  if (!meets || tool.hands !== 1 || kindOf(world, tool.id) !== 'plain' || isRound(world, tool)) return false;
+  const size = sizeOf(world, tool);
+  const yaw = yawOf(pose.q);
+  const [x, y, z] = pose.p;
+  const eps = 1e-9; // metres: ignore roundoff at tangency
+  return meets(stone => {
+    if (Math.abs(y - stone.centre[1]) >= (size[1] + stone.size[1]) / 2 - eps) return false;
+    for (const axis of [stone.turnYDeg, yaw]) {
+      const [a, b] = turned(x - stone.centre[0], z - stone.centre[2], -axis);
+      const [c, s] = turned(1, 0, yaw - axis);
+      const [u, v] = turned(1, 0, stone.turnYDeg - axis);
+      const across = Math.abs(c) * size[0] + Math.abs(s) * size[2] +
+        Math.abs(u) * stone.size[0] + Math.abs(v) * stone.size[2];
+      const along = Math.abs(s) * size[0] + Math.abs(c) * size[2] +
+        Math.abs(v) * stone.size[0] + Math.abs(u) * stone.size[2];
+      if (Math.abs(a) >= across / 2 - eps || Math.abs(b) >= along / 2 - eps) return false;
+    }
+    return true;
+  });
+}
+
 /** An opening hand lets its thing go: into the place where it rides if the hand is there, else down onto the floor under the hand, else, over no floor, out of reach. */
 function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const { world } = tick;
@@ -275,7 +303,7 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   };
   const cutOff = tick.dropRule?.cutOff;
   const proposed = cutOff ? rest() : null;
-  if (proposed && cutOff?.(proposed.p)) return lose();
+  if (proposed && (cutOff?.(proposed.p) || embedded(tick, tool, proposed))) return lose();
   if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
   // The table itself says whether it lies within reach or is out of reach where it fell.
   const place = tick.table().tools[id];
@@ -361,6 +389,15 @@ const hands: System<HandsSlot> = {
     return settle(at.world, null, at.walker, at.table, true);
   },
   step(before, tick) {
+    // The scene already dealt with centres beyond the shut stone. Check
+    // remaining resting boxes once, before wait, never the held item.
+    if (tick.dropRule?.justClosed) for (const tool of tick.world.table.tools) {
+      const item = before.things[tool.id];
+      if (item?.place !== 'down' || !item.pose || tick.table().tools[tool.id] !== 'down') continue;
+      if (!tick.dropRule.cutOff?.(item.pose.p) && embedded(tick, tool, item.pose)) {
+        tick.act({ verb: 'lose', thing: tool.id }, { p: item.pose.p });
+      }
+    }
     // Before the time is told: room in the hand a thing comes back to at this tick, where both are full.
     makeRoom(before, tick);
     // The time of the things that lie or are out of reach, once at every tick, in the shape src/walk/HANDING-IN.md

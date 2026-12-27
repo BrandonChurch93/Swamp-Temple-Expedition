@@ -288,9 +288,13 @@ export interface TickContext {
   /** A scene marks the hand whose grip an accepted act used. Shared for this tick only;
    * the hands still see the original closing and opening edges. */
   readonly claimedGrip?: Partial<Record<HandName, true>>;
-  /** A scene may cut off a resting centre before the hands step.
-   * Shared only for this tick, never stored in a slot or the table. */
-  readonly dropRule?: { cutOff?: (centre: Vec3) => boolean };
+  /** A scene may cut off a resting centre or offer the finite boxes it
+   * closed. The hands supply the resting shape. Shared for this tick only. */
+  readonly dropRule?: {
+    cutOff?: (centre: Vec3) => boolean;
+    justClosed?: boolean;
+    meetsStone?: (overlaps: (stone: BoxShape) => boolean) => boolean;
+  };
   /** The state of the table now: the acts taken earlier in this tick are in it. */
   table(): Walker;
   /** Checks a competing grip against the current table and floor without committing

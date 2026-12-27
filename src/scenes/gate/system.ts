@@ -231,7 +231,18 @@ function cutOffDrops(before: GateSlot, next: GateSlot, tick: TickContext): void 
   const { through } = doorLines(sources);
   const half = (thingOf(sources, UNIT, 'door').size?.[through] ?? 0) / 2;
   const cutOff = (centre: Vec3) => insideM(sources, centre) > half;
-  if (tick.dropRule) tick.dropRule.cutOff = cutOff;
+  if (tick.dropRule) {
+    tick.dropRule.cutOff = cutOff;
+    tick.dropRule.justClosed = justShut;
+    // The two jambs share the configured layout name before the side
+    // suffix. Use each actual solid, not a mirror or an infinite wall.
+    const area = areaOf(sources, UNIT);
+    const jamb = solidOf(area, build(sources).shut.jamb);
+    const family = jamb.name.split(',')[0];
+    const jambs = area.solids.filter(s => s.kind === jamb.kind && s.name.split(',')[0] === family);
+    const stone = [doorState(next, tick.world).shape, ...jambs.map(s => shapeOf(s))];
+    tick.dropRule.meetsStone = overlaps => stone.some(s => s.kind === 'box' && overlaps(s));
+  }
   if (!justShut) return;
 
   const prior = tick.before.slots[HANDS] as HandsSlot | undefined;
