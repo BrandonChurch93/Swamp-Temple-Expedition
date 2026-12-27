@@ -414,3 +414,6 @@ src/capture/desktop-handoff.test.ts
 src/capture/gate-approach.test.ts
 src/capture/take-owner.test.ts
 src/hands/handoff.test.ts
+src/capture/desktop-guard.test.ts
+src/core/vine-release.test.ts
+src/hands/disc-release.test.ts
