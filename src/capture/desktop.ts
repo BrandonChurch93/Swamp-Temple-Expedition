@@ -150,6 +150,8 @@ export class DesktopDevice {
     if (ended && !this.hasKeysDown) for (const sync of this.strokeEnds) sync();
   }
   private leavingPair = false;
+  // Only an applied T step can arm the next open reset. Not a cue or a key press.
+  private discReset: 'turned' | 'returning' | null = null;
   // Null means legacy rest follows the eyes. Otherwise hold a sampled
   // wrist angle; only a slow descent or standing recovery spends its arc.
   private restPitch: number | null = null;
@@ -242,6 +244,15 @@ export class DesktopDevice {
       this.restPitch = 0;
       this.beginWithdrawal(this.pair);
     }
+    // Last sampled grips AND current buttons must agree. A repeated R must
+    // not bypass an open return just because it has replaced the disc aims.
+    const retreat = byKey && !this.pair && !this.leavingPair && this.restStepM > 0 &&
+      !this.closed.main && !this.closed.other &&
+      this.last.main?.closed === false && this.last.other?.closed === false &&
+      (this.discReset === 'returning' || (this.discReset === 'turned' &&
+        !this.aim.main.manual && !this.aim.other.manual &&
+        !this.last.main.manual && !this.last.other.manual));
+    this.discReset = retreat ? 'returning' : null;
     this.leavingPair = byKey && (!!this.pair || this.leavingPair);
     this.pair = null;
     this.latch = null;
@@ -250,7 +261,8 @@ export class DesktopDevice {
       this.offset[name] = null;
       // R may fall between two toggles. Protect the grip the walk actually saw.
       const last = this.last[name];
-      this.returning[name] = this.leavingPair || (byKey && !!last?.manual && (this.restingKeys ? last.closed : this.closed[name]));
+      this.returning[name] = retreat || this.leavingPair ||
+        (byKey && !!last?.manual && (this.restingKeys ? last.closed : this.closed[name]));
     }
     this.aim.main = this.rest();
     this.aim.other = this.rest();
@@ -398,6 +410,8 @@ export class DesktopDevice {
    * each notch. The requested reach still advances a whole notch per event. */
   private beginAim(hand: HandName, notch = false): void {
     const a = this.aim[hand];
+    // The disc wrist must not request sweep easing or survive a wheel notch.
+    if (!a.manual) delete a.wrist;
     a.manual = true;
     if (this.restingKeys && this.closed[hand] && !this.returning[hand] && (this.rests[hand] || notch)) a.easing = true;
     if (notch && a.easing) a.notching = true;
@@ -436,6 +450,8 @@ export class DesktopDevice {
     this.letGoOfKey(DISC_KEY);
     this.touched = true;
     this.closed[hand] = !this.closed[hand];
+    // A new grasp cannot inherit an earlier turn's reset permission.
+    if (this.closed[hand] && this.discReset === 'turned') this.discReset = null;
     if (this.withdrawal && this.closed[hand]) this.withdrawal.stopped = true;
     return true;
   }
@@ -530,6 +546,7 @@ export class DesktopDevice {
       this.letGoOfKey(DISC_KEY);
       return;
     }
+    this.discReset = 'turned';
     this.aim.main = aims.main;
     this.aim.other = aims.other;
     this.lastSweep.main = this.lastSweep.other = null;
@@ -538,7 +555,8 @@ export class DesktopDevice {
   }
 
   private discAims(head: Vec3, direction: -1 | 1, degrees: number, tilt: number) {
-    const main = this.startPose('main', head, tilt).p, other = this.startPose('other', head, tilt).p;
+    const mainStart = this.startPose('main', head, tilt), otherStart = this.startPose('other', head, tilt);
+    const main = mainStart.p, other = otherStart.p;
     const cx = (main[0] + other[0]) / 2, cy = (main[1] + other[1]) / 2;
     const rad = Math.PI / 180, angle = direction * degrees * rad;
     const c = Math.cos(angle), s = Math.sin(angle), limit = this.n.pitchLimitDegrees;
@@ -558,7 +576,19 @@ export class DesktopDevice {
     };
     const a = rotate('main', main), b = rotate('other', other);
     if (!a || !b || (main[0] === other[0] && main[1] === other[1])) return null;
-    return { main: a, other: b };
+    // Enter from paired visible rest. On resumption carry only wrists still
+    // owned by the turn, never a sweep's sample or a cleared manual aim.
+    const entering = this.restingKeys && this.rests.main && this.rests.other;
+    const roll = (name: HandName, start: Pose, aim: NonNullable<ReturnType<typeof rotate>>) => {
+      const prior = this.aim[name];
+      if (!entering && (prior.manual || !prior.wrist)) return aim;
+      // Left multiplication by rig Z, same signed angle as the XY orbit.
+      const [x, y, z, w] = start.q, u = Math.cos(angle / 2), v = Math.sin(angle / 2);
+      const q: Pose['q'] = [u*x - v*y, u*y + v*x, u*z + v*w, u*w - v*z];
+      const norm = Math.hypot(...q);
+      return { ...aim, wrist: { tilt, q: q.map(n => n / norm) as Pose['q'] } };
+    };
+    return { main: roll('main', mainStart, a), other: roll('other', otherStart, b) };
   }
 
   /** Limit the resulting reach, not the length of the offset. An inward offset
@@ -630,6 +660,7 @@ export class DesktopDevice {
       stroke.started = true;
       return this.sweepLooking(hand, head, pose, stroke.sign);
     }
+    if (!aim.manual) delete aim.wrist;
     const takeover = aim.easing || aim.wrist;
     if (aim.easing) {
       // A stroke starts at the sampled direction, not at the cursor's
@@ -671,8 +702,8 @@ export class DesktopDevice {
     if (this.pair) return false;
     const last = this.last[hand];
     if (!last || !this.restingKeys || this.held || !this.closed[hand] || this.returning[hand]) return false;
-    // A successful disc turn is not a manual grip. R after it still resets
-    // immediately, including when the view changes on that same tick.
+    // A closed disc grip is not a manual grip. Its reset stays immediate;
+    // an open disc return is already protected by returning above.
     if (this.rests[hand] && !last.restMode && !last.manual) return false;
     return (this.rests[hand] && last.restMode && last.pending) ||
       ((this.rests[hand] || !!this.aim[hand].manual) && last.headPitchDeg !== pitch);
@@ -931,7 +962,8 @@ export class DesktopDevice {
       return handResting(name, { p: head, q: turnOf(0, pitchDeg) }, this.restingKeys);
     }
     const pose = handHeld(name, head, 0, this.restKeys, { yawDeg: a.yawDeg, pitchDeg, reachM: a.reachM });
-    if (a.wrist?.tilt === pitch) pose.q = [...a.wrist.q];
+    // Gaze changes the reach as before, not the rig-space disc roll.
+    if (a.wrist && (!a.manual || a.wrist.tilt === pitch)) pose.q = [...a.wrist.q];
     return this.shifted(name, head, pose);
   }
 
@@ -1138,6 +1170,7 @@ export class DesktopDevice {
     this.sampleSweep(hands, head, swept);
     if (!this.held) this.gripEdge = false;
     if (this.leavingPair && !this.returning.main && !this.returning.other) this.leavingPair = false;
+    if (this.discReset === 'returning' && !this.returning.main && !this.returning.other) this.discReset = null;
     return {
       head: { p: head, q: turnOf(0, this.pitchDeg) },
       hands,
