@@ -244,12 +244,13 @@ export class DesktopDevice {
       this.restPitch = 0;
       this.beginWithdrawal(this.pair);
     }
-    // Last sampled grips AND current buttons must agree. A repeated R must
-    // not bypass an open return just because it has replaced the disc aims.
+    // Both sampled and current opens are required to START the retreat.
+    // Once started, another R during a regrip must not strand either palm.
+    const continuing = this.discReset === 'returning' && (this.returning.main || this.returning.other);
     const retreat = byKey && !this.pair && !this.leavingPair && this.restStepM > 0 &&
-      !this.closed.main && !this.closed.other &&
-      this.last.main?.closed === false && this.last.other?.closed === false &&
-      (this.discReset === 'returning' || (this.discReset === 'turned' &&
+      (continuing || (this.discReset === 'turned' &&
+        !this.closed.main && !this.closed.other &&
+        this.last.main?.closed === false && this.last.other?.closed === false &&
         !this.aim.main.manual && !this.aim.other.manual &&
         !this.last.main.manual && !this.last.other.manual));
     this.discReset = retreat ? 'returning' : null;
@@ -758,9 +759,10 @@ export class DesktopDevice {
     // A paired exit is not yet visible rest. Pause both palms on either edge.
     if (this.leavingPair && (['main', 'other'] as const).some(k =>
       this.last[k] && this.last[k]?.closed !== this.closed[k])) return from;
-    // A real grip edge at visible rest uses this tick's palm, even mid-reset.
-    // carried() still protects the opposite hand during a duck or rise.
-    const restEdge = this.restingKeys && this.rests[hand] && last && last.closed !== this.closed[hand];
+    // During a disc retreat rest is still a destination. Publish both grip
+    // edges immediately, but keep this palm on its bounded path until arrival.
+    const inTransit = this.discReset === 'returning' && this.returning[hand];
+    const restEdge = !inTransit && this.restingKeys && this.rests[hand] && last && last.closed !== this.closed[hand];
     const direct = restEdge || (!this.returning[hand] && (!this.closed[hand] || this.mouseStroke(hand, head)));
     if (direct && !restEdge && this.closed[hand] && aim.following && !aim.notching &&
         last?.manual && (!last.pending || aim.strokeTilt !== undefined)) {
